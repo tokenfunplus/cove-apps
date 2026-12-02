@@ -1,0 +1,17 @@
+{
+  "name": "cove-apps",
+  "private": true,
+  "packageManager": "pnpm@10.11.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "apps:build": "node scripts/browser-app-distribution.mjs build",
+    "apps:check": "node scripts/browser-app-distribution.mjs check",
+    "apps:baseline": "node scripts/check-published-baseline.mjs",
+    "apps:validate": "node scripts/browser-app-distribution.mjs validate",
+    "test": "node --test tests/*.test.mjs",
+    "test:published": "node scripts/test-published-browser-apps.mjs",
+    "check": "pnpm apps:check && pnpm test"
+  }
+}

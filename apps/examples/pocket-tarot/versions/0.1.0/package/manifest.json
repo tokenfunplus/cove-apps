@@ -1,0 +1,9 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "examples",
+  "app": "pocket-tarot",
+  "name": "Pocket Tarot",
+  "version": "0.1.0",
+  "entry": "index.html",
+  "capabilities": ["ai.generate"]
+}

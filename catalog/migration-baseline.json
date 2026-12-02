@@ -1,0 +1,363 @@
+{
+  "format": "cove.browser-app/1",
+  "releases": [
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "japanese-review-book",
+        "name": "Japanese Review Book",
+        "description": "Turn study material into your own questions, review what is due, and keep your progress on this Mac.",
+        "version": "2.1.0",
+        "entry": "index.html",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach"
+        ],
+        "actions": [
+          {
+            "name": "review.listDue",
+            "description": "List questions due for review",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "description": "Optional local date, YYYY-MM-DD"
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "review.addQuestion",
+            "description": "Save a question and answer",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "question": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "answer": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              },
+              "required": [
+                "question",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "review.listDue",
+          "fields": [
+            {
+              "name": "question",
+              "description": "The saved study prompt."
+            },
+            {
+              "name": "answer",
+              "description": "The saved answer; user-authored or reviewed AI output."
+            },
+            {
+              "name": "due",
+              "description": "Local YYYY-MM-DD date when the question is next due."
+            },
+            {
+              "name": "reviews",
+              "description": "Consecutive successful reviews, reset after an incorrect answer."
+            },
+            {
+              "name": "archived",
+              "description": "Whether the question is excluded from due review."
+            }
+          ]
+        },
+        "views": {
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.16",
+      "category": "Learning",
+      "artwork": "book",
+      "features": [
+        "Practice due questions with revealable answers",
+        "Review again tomorrow or grow a 1 / 3 / 7 / 14 day interval",
+        "Edit, search, archive, restore and delete questions",
+        "Generate editable questions from pasted material with an optional model",
+        "Choose due questions or add a question from Chat"
+      ],
+      "sections": [
+        "Today’s review",
+        "Question library",
+        "Add questions"
+      ],
+      "download_url": "/apps/cove/japanese-review-book/2.1.0.coveapp",
+      "digest": "171d9c5f79a955b0575df3b1f7110245cb8e7c545545c11d52398e87b155acf3",
+      "source_digest": "3652bc4aa51495b2170bb6fc171275234df3e117bfaecbffcc825adabd26c137",
+      "bytes": 11469
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "bookshelf",
+        "app": "reading-inbox",
+        "name": "Reading Inbox",
+        "description": "A quiet reading queue. Keep notes, revisit something later, and bring an idea to Chat when you are ready.",
+        "version": "2.1.0",
+        "entry": "index.html",
+        "capabilities": [
+          "chat.attach"
+        ],
+        "actions": [
+          {
+            "name": "inbox.queue",
+            "description": "Choose reading that is ready today",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "inbox.add",
+            "description": "Save something to read",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                },
+                "note": {
+                  "type": "string",
+                  "maxLength": 3000
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "inbox.queue",
+          "fields": [
+            {
+              "name": "title",
+              "description": "Reading item title."
+            },
+            {
+              "name": "note",
+              "description": "User notes about the reading item."
+            },
+            {
+              "name": "source",
+              "description": "User-supplied reference URL or text; never fetched by this App."
+            },
+            {
+              "name": "status",
+              "description": "queued or archived."
+            },
+            {
+              "name": "revisit",
+              "description": "Local YYYY-MM-DD date when the item is next available."
+            },
+            {
+              "name": "deferrals",
+              "description": "Number of times this item has been deferred."
+            }
+          ]
+        },
+        "views": {
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.16",
+      "category": "Everyday tools",
+      "artwork": "inbox",
+      "features": [
+        "Save a title, a source reference and your own note",
+        "Defer for two days first, then seven days on later deferrals",
+        "Search Ready today, Upcoming, All reading and Archive",
+        "Edit, restore or explicitly delete an item",
+        "Bring reading to an unsent Chat draft"
+      ],
+      "sections": [
+        "Ready today",
+        "Upcoming",
+        "All reading",
+        "Archive"
+      ],
+      "download_url": "/apps/bookshelf/reading-inbox/2.1.0.coveapp",
+      "digest": "9db0c7648b6eb112f5305663f43e6781b82efcb7020bee1ebae904246d2c9210",
+      "source_digest": "18e476201b395700a0fef80bc0210ef7a461552d317139f6fb47e3afd85bea9f",
+      "bytes": 10551
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "japanese-review-book",
+        "name": "Japanese Review Book",
+        "description": "Turn study material into your own questions, review what is due, and keep your progress on this Mac.",
+        "version": "2.0.0",
+        "entry": "index.html",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach"
+        ],
+        "actions": [
+          {
+            "name": "review.listDue",
+            "description": "List questions due for review",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "description": "Optional local date, YYYY-MM-DD"
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "review.addQuestion",
+            "description": "Save a question and answer",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "question": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "answer": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              },
+              "required": [
+                "question",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ]
+      },
+      "channel": "previous",
+      "host_version": "0.1.0-beta.15",
+      "category": "Learning",
+      "artwork": "book",
+      "features": [
+        "Practice due questions with revealable answers",
+        "Review again tomorrow or grow a 1 / 3 / 7 / 14 day interval",
+        "Edit, search, archive, restore and delete questions",
+        "Generate editable questions from pasted material with an optional model",
+        "Choose due questions or add a question from Chat"
+      ],
+      "sections": [
+        "Today’s review",
+        "Question library",
+        "Add questions"
+      ],
+      "download_url": "/apps/cove/japanese-review-book/2.0.0.coveapp",
+      "digest": "a26ec59b8d38dbb8484f16cdc5c807e51bd9d3e234eefa7fe7c4c1a37ff1ec8d",
+      "source_digest": "bcabf24dc7bfadd7e6400393e92000ffcc67db23bdac5e2d035692e74c4feeac",
+      "bytes": 8285
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "bookshelf",
+        "app": "reading-inbox",
+        "name": "Reading Inbox",
+        "description": "A quiet reading queue. Keep notes, revisit something later, and bring an idea to Chat when you are ready.",
+        "version": "2.0.0",
+        "entry": "index.html",
+        "capabilities": [
+          "chat.attach"
+        ],
+        "actions": [
+          {
+            "name": "inbox.queue",
+            "description": "Choose reading that is ready today",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "inbox.add",
+            "description": "Save something to read",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                },
+                "note": {
+                  "type": "string",
+                  "maxLength": 3000
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ]
+      },
+      "channel": "previous",
+      "host_version": "0.1.0-beta.15",
+      "category": "Everyday tools",
+      "artwork": "inbox",
+      "features": [
+        "Save a title, a source reference and your own note",
+        "Defer for two days first, then seven days on later deferrals",
+        "Search Ready today, Upcoming, All reading and Archive",
+        "Edit, restore or explicitly delete an item",
+        "Bring reading to an unsent Chat draft"
+      ],
+      "sections": [
+        "Ready today",
+        "Upcoming",
+        "All reading",
+        "Archive"
+      ],
+      "download_url": "/apps/bookshelf/reading-inbox/2.0.0.coveapp",
+      "digest": "9bba2e3d96a6a8f24170f04c423c04d575d0ff78270abf3b85e5453a9c185a7d",
+      "source_digest": "04e78d81492b740b53c1b6795c832fd8782f9c93160bd577154d944e6ea094d6",
+      "bytes": 7351
+    }
+  ]
+}

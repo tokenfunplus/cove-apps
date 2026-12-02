@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Japanese Review Book</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="/cove-sdk.js"></script>
+    <script src="model-output.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">A LITTLE PRACTICE, EVERY DAY</p>
+        <h1>Japanese<br /><em>Review Book.</em></h1>
+        <p>Study at your pace. Keep what you learn.</p>
+      </header>
+      <p id="status" role="status" aria-live="polite">Opening your book…</p>
+      <nav aria-label="Book sections">
+        <button id="tab-review" aria-pressed="true">Today’s review</button
+        ><button id="tab-library" aria-pressed="false">Question library</button
+        ><button id="tab-create" aria-pressed="false">Add questions</button>
+      </nav>
+      <section id="review">
+        <div class="section-heading">
+          <h2>Your next small step</h2>
+          <span id="due-count"></span>
+        </div>
+        <div id="practice"></div>
+      </section>
+      <section id="library" hidden>
+        <div class="section-heading">
+          <h2>Your question library</h2>
+          <label
+            >Search
+            <input id="search" type="search" placeholder="Question or answer"
+          /></label>
+        </div>
+        <label
+          ><input id="archived" type="checkbox" /> Show archived
+          questions</label
+        >
+        <div id="questions"></div>
+        <div class="controls">
+          <button id="previous" disabled>Previous page</button
+          ><span id="page"></span><button id="next">Next page</button>
+        </div>
+      </section>
+      <section id="create" hidden>
+        <article class="panel">
+          <p class="eyebrow">FROM SOMETHING YOU WANT TO LEARN</p>
+          <h2>Make practice personal.</h2>
+          <label
+            >Study material<textarea
+              id="material"
+              maxlength="20000"
+              rows="6"
+              placeholder="Paste a short Japanese passage, vocabulary or grammar notes…"
+            ></textarea>
+          </label>
+          <div class="controls">
+            <label
+              >Questions<select id="count">
+                <option>3</option>
+                <option>5</option>
+              </select></label
+            ><button id="generate" class="primary">Generate with AI</button
+            ><button id="cancel" hidden>Cancel generation</button>
+          </div>
+          <p class="hint">
+            Choose your model in Cove’s App settings. Check and edit every
+            answer before saving.
+          </p>
+          <div id="candidates"></div>
+        </article>
+        <article class="panel">
+          <h2>Add your own question</h2>
+          <label
+            >Question<textarea
+              id="question"
+              maxlength="4096"
+              rows="2"
+            ></textarea></label
+          ><label
+            >Answer<textarea
+              id="answer"
+              maxlength="4096"
+              rows="3"
+            ></textarea></label
+          ><button id="add" class="primary">Save question</button>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

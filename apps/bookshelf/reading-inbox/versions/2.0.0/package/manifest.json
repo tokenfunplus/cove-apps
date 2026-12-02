@@ -1,0 +1,34 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "bookshelf",
+  "app": "reading-inbox",
+  "name": "Reading Inbox",
+  "description": "A quiet reading queue. Keep notes, revisit something later, and bring an idea to Chat when you are ready.",
+  "version": "2.0.0",
+  "entry": "index.html",
+  "capabilities": ["chat.attach"],
+  "actions": [
+    {
+      "name": "inbox.queue",
+      "description": "Choose reading that is ready today",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "inbox.add",
+      "description": "Save something to read",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+          "note": { "type": "string", "maxLength": 3000 }
+        },
+        "required": ["title"],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

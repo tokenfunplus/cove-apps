@@ -1,0 +1,35 @@
+import { createHash } from "node:crypto";
+import { appendFile, readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const project = fileURLToPath(new URL("../", import.meta.url));
+const pinnedStableHosts = new Map([
+  ["0.1.0-beta.15", "81624d0adbbcee8ba3b4e7567ae7e7ee892a8322"],
+  ["0.1.0-beta.16", "23b3d9d17b74bfb0652804dfc2173627667fee26"],
+]);
+
+async function revision(directory, channel) {
+  const root = join(project, "contracts", directory);
+  const contract = JSON.parse(await readFile(join(root, "contract.json"), "utf8"));
+  const schema = await readFile(join(root, "browser-app-manifest.schema.json"));
+  const digest = createHash("sha256").update(schema).digest("hex");
+  if (contract.format !== "cove-app-author-kit/1" || contract.channel !== channel ||
+      contract.source_dirty !== false || !/^[0-9a-f]{40}$/.test(contract.source_revision) ||
+      contract.files?.["browser-app-manifest.schema.json"] !== digest)
+    throw new Error(`Invalid ${channel} author-kit source revision or schema snapshot.`);
+  return contract.source_revision;
+}
+
+for (const [host, source] of pinnedStableHosts)
+  if (await revision(host, "stable") !== source)
+    throw new Error(`The published ${host} stable CLI source revision cannot change.`);
+const preview = await revision("preview", "preview");
+const index = JSON.parse(await readFile(join(project, "catalog/browser-app-index.json"), "utf8"));
+if (index.releases.some((release) => release.channel !== "preview" &&
+    !pinnedStableHosts.has(release.host_version)))
+  throw new Error("Add a pinned CI validator before publishing a new stable host version.");
+const output = `previous_ref=${pinnedStableHosts.get("0.1.0-beta.15")}\n` +
+  `stable_ref=${pinnedStableHosts.get("0.1.0-beta.16")}\npreview_ref=${preview}\n`;
+if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, output);
+else process.stdout.write(output);

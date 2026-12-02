@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 10.11.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - name: Check pull request publication history
+        if: github.event_name == 'pull_request'
+        run: pnpm apps:baseline origin/main
+      - name: Check push publication history
+        if: github.event_name == 'push'
+        env:
+          COVE_BASELINE_REF: ${{ github.event.before }}
+        run: pnpm apps:baseline "$COVE_BASELINE_REF"
+      - name: Read pinned Cove author-kit revisions
+        id: host_tools
+        run: node scripts/ci-host-tools.mjs
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: tokenfunplus/cove
+          ref: ${{ steps.host_tools.outputs.previous_ref }}
+          path: .cove-cli/previous
+          token: ${{ secrets.COVE_SOURCE_READ_TOKEN || github.token }}
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: tokenfunplus/cove
+          ref: ${{ steps.host_tools.outputs.stable_ref }}
+          path: .cove-cli/stable
+          token: ${{ secrets.COVE_SOURCE_READ_TOKEN || github.token }}
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: tokenfunplus/cove
+          ref: ${{ steps.host_tools.outputs.preview_ref }}
+          path: .cove-cli/preview
+          token: ${{ secrets.COVE_SOURCE_READ_TOKEN || github.token }}
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: .cove-cli/stable/services/local-service/go.mod
+          cache: true
+          cache-dependency-path: |
+            .cove-cli/previous/services/local-service/go.sum
+            .cove-cli/stable/services/local-service/go.sum
+            .cove-cli/preview/services/local-service/go.sum
+      - name: Build previous Cove App validator
+        working-directory: .cove-cli/previous/services/local-service
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/.artifacts"
+          go build -o "$GITHUB_WORKSPACE/.artifacts/coveapp-previous" ./cmd/coveapp
+      - name: Build stable Cove App validator
+        working-directory: .cove-cli/stable/services/local-service
+        run: go build -o "$GITHUB_WORKSPACE/.artifacts/coveapp-stable" ./cmd/coveapp
+      - name: Build preview Cove App validator
+        working-directory: .cove-cli/preview/services/local-service
+        run: go build -o "$GITHUB_WORKSPACE/.artifacts/coveapp-preview" ./cmd/coveapp
+      - name: Validate stable App sources and archives
+        env:
+          COVEAPP_CLI: ${{ github.workspace }}/.artifacts/coveapp-stable
+        run: pnpm apps:validate stable
+      - name: Validate previous App sources and archives
+        env:
+          COVEAPP_CLI: ${{ github.workspace }}/.artifacts/coveapp-previous
+        run: pnpm apps:validate previous
+      - name: Validate preview App sources and archives
+        env:
+          COVEAPP_CLI: ${{ github.workspace }}/.artifacts/coveapp-preview
+        run: pnpm apps:validate preview
+      - name: Test release building and signing with the pinned preview CLI
+        env:
+          COVEAPP_CLI: ${{ github.workspace }}/.artifacts/coveapp-preview
+        run: pnpm test
