@@ -1,0 +1,58 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "japanese-review-book",
+  "name": "Japanese Review Book",
+  "description": "Turn study material into your own questions, review what is due, and keep your progress on this Mac.",
+  "version": "2.0.0",
+  "entry": "index.html",
+  "capabilities": [
+    "ai.generate",
+    "chat.attach"
+  ],
+  "actions": [
+    {
+      "name": "review.listDue",
+      "description": "List questions due for review",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "Optional local date, YYYY-MM-DD"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "review.addQuestion",
+      "description": "Save a question and answer",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "answer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "question",
+          "answer"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

@@ -1,2 +1,139 @@
-# cove-mini-apps
-official cove mini apps
+# Cove Apps
+
+This is the source and release repository for Cove browser Apps. CoveWeb reads
+the checked-in catalog and copies the matching immutable `.coveapp` files into
+its public download paths. CoveWeb does not build or edit App releases.
+
+## Layout
+
+| Path | Purpose |
+| --- | --- |
+| `apps/<publisher>/<app>/versions/<version>/package/` | Exact source folder passed to `coveapp validate` and `coveapp pack` |
+| `apps/<publisher>/<app>/versions/<version>/release.json` | Channel, supported host version, and collection details for a published version |
+| `apps/<publisher>/<app>/package.json` | pnpm workspace metadata, outside the App archive |
+| `catalog/browser-app-index.json` | Generated public catalog (`cove.browser-app/1`) consumed by CoveWeb |
+| `catalog/migration-baseline.json` | Fixed record of the four pre-migration releases |
+| `releases/<publisher>/<app>/<version>.coveapp` | Immutable downloadable archive |
+| `contracts/<host-version>/` | Immutable stable author-kit snapshot used for compatibility checks |
+| `contracts/preview/` | Current preview author-kit snapshot and CI CLI source revision |
+| `tests/fixtures/` | Historical browser App package used by update acceptance |
+
+The `package/` folder is intentionally isolated from `package.json`,
+`node_modules`, tests, and publication metadata. The `Pocket Tarot` source in
+`apps/examples/pocket-tarot` is an unpublished development example: it has no
+`release.json`, catalog entry, or public archive.
+
+The existing Japanese Review Book and Reading Inbox 2.0.0 stable and 2.1.0
+preview archives were copied byte-for-byte from CoveWeb. Their source folders
+were also copied without changes, so the catalog's `source_digest`, `digest`,
+and `bytes` values remain unchanged. Some historical package READMEs mention
+CoveWeb; editing those files would change already published source digests.
+
+## Check the repository
+
+Use Node 22 or newer and pnpm 10.11.0:
+
+```sh
+pnpm install --frozen-lockfile
+pnpm check
+```
+
+`pnpm check` compares every ZIP resource byte with its package source (except
+the generated `signature.json` on signed releases), verifies archive SHA-256
+and size, the catalog, stable author-kit snapshots, and App behavior tests.
+The publication gate uses CoveWeb's limits: each complete `.coveapp` archive
+must be at most 32 MiB and the generated catalog at most 8 MiB. Public
+manifests need a nonblank name, a description string, and a capabilities array.
+CI builds two Cove CLIs from the exact source revisions recorded in the stable
+and preview author-kit snapshots. It uses each CLI to validate that channel's
+source folders and archives, then reruns the full test suite with the pinned
+preview CLI to exercise building, signing, and failed-build recovery. If the
+Cove repository is private, configure a
+`COVE_SOURCE_READ_TOKEN` secret with read-only access to `tokenfunplus/cove`;
+without access, CI fails instead of skipping validation.
+
+CI also runs `pnpm apps:baseline` against `origin/main` for pull requests and
+the prior commit for pushes to `main`. It keeps previously published release
+entries and stable author-kit snapshot files immutable. The fixed migration
+baseline is checked even while `main` has no catalog, including on a first
+push with an all-zero prior commit. The pre-migration beta.15 stable author-kit
+contract and schema are pinned to their published bytes as well.
+
+For local package-parser validation, use the CLIs built from the source
+revisions in `contracts/0.1.0-beta.15/contract.json` and
+`contracts/preview/contract.json`:
+
+```sh
+COVEAPP_CLI=/path/to/stable/coveapp pnpm apps:validate stable
+COVEAPP_CLI=/path/to/preview/coveapp pnpm apps:validate preview
+```
+
+The preview command includes unpublished Pocket Tarot. Run both before
+publishing a new release. The current stable host, Cove 0.1.0-beta.15, does
+not support signed App updates. The preview CLI supports `coveapp sign`;
+`coveapp --version` alone does not identify preview capability. A compatible
+Cove binary and browser are also required for the optional end-to-end
+acceptance:
+
+```sh
+COVE_REPO_DIR=../cove COVE_SERVICE_BIN=../cove/.artifacts/cove-local-service \
+  COVEAPP_CLI=/path/to/coveapp COVEWEB_TEST_URL=http://127.0.0.1:54977 \
+  pnpm test:published
+```
+
+The acceptance uses a temporary Cove data directory and a labelled local model
+fixture. It downloads from the running CoveWeb site, installs and updates the
+Apps, and checks their main flows. It does not use personal data or a Provider
+Key.
+
+## Add or publish a version
+
+1. Add `apps/<publisher>/<app>/versions/<new-version>/package/` with a
+   `manifest.json` whose identity and version match the path. Keep build tools,
+   tests, and dependencies outside `package/`.
+2. Add a sibling `release.json` with `channel` (`stable` or `preview`),
+   `host_version` (the matching stable Cove version, or `null` for preview),
+   `category`, `artwork`, `features`, and `sections`. For a new stable host
+   version, add its immutable author-kit `contract.json` and manifest schema
+   under `contracts/<host-version>/` first, then extend the CI toolchain mapping
+   to build and run that host's exact CLI. Advancing preview capabilities
+   requires updating `contracts/preview/` to the corresponding author-kit
+   snapshot.
+3. For a signed release on a host that supports signatures, add
+   `"signing": "ed25519"` to its `release.json`. Create the key with the
+   matching CLI and keep its private file outside this repository. A later
+   signed version of the same App must use the same key; after signing starts,
+   a later unsigned version is rejected. Existing 2.0.0/2.1.0 packages remain
+   unsigned. Set `COVEAPP_SIGNING_KEY` for one App, or provide a JSON
+   `COVEAPP_SIGNING_KEYS` map from `publisher/app` to private-key paths when
+   publishing multiple Apps in one build. A mapped key takes precedence over
+   the single-key fallback; keys and their contents never belong in Git.
+4. Run `pnpm apps:build` with `COVEAPP_STABLE_CLI` and
+   `COVEAPP_PREVIEW_CLI` set to the matching executables. If signing a new
+   release, also set `COVEAPP_SIGNING_KEY` or `COVEAPP_SIGNING_KEYS` to external
+   private-key paths.
+   The script validates source, packs or signs only new versions, validates
+   archives, and updates `catalog/browser-app-index.json` last. It never
+   overwrites an indexed archive. Failed builds roll back newly linked
+   archives; an interrupted build can reuse a matching archive on retry.
+
+   ```sh
+   COVEAPP_STABLE_CLI=/path/to/stable/coveapp \
+     COVEAPP_PREVIEW_CLI=/path/to/preview/coveapp \
+     pnpm apps:build
+   # For one signed preview release, also set COVEAPP_SIGNING_KEY=/path/to/private-key.
+   # For several signed Apps, set COVEAPP_SIGNING_KEYS='{"publisher/app":"/path/to/key"}'.
+   ```
+5. Run `pnpm check`, `pnpm apps:baseline`, and both channel-specific
+   `pnpm apps:validate` commands above. Review the catalog, source, archive,
+   and digest changes together. Run `pnpm test:published` with the intended
+   Cove host and site before deploying.
+6. After review, run `pnpm apps:sync` in CoveWeb against the selected Cove Apps
+   checkout, then commit the verified catalog and archive snapshot in CoveWeb.
+   CoveWeb serves each archive at the catalog's `download_url`.
+
+Retain all published versions. Multiple stable versions can coexist; CoveWeb
+chooses the highest numeric stable version as the current default. Promote a
+preview by publishing a new version rather than changing an existing release's
+channel. App identity and version are immutable; signer requirements for
+installed signed Apps also apply to future updates.

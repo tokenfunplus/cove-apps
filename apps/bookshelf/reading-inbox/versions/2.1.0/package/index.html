@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Reading Inbox</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="/cove-sdk.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">A LITTLE SPACE FOR CURIOSITY</p>
+        <h1>Keep a little<br /><em>reading room.</em></h1>
+        <p>Save what catches your eye. Come back when you have the space.</p>
+      </header>
+      <p id="status" role="status" aria-live="polite">Opening your inbox…</p>
+      <div class="layout">
+        <section class="panel capture" aria-labelledby="capture-title">
+          <p class="eyebrow">FOR ANOTHER QUIET MOMENT</p>
+          <h2 id="capture-title">Something worth keeping.</h2>
+          <label for="title">Title</label
+          ><input
+            id="title"
+            maxlength="180"
+            placeholder="An essay, a chapter, an idea…"
+          />
+          <label for="url">Source URL <span class="hint">optional</span></label
+          ><input
+            id="url"
+            type="url"
+            maxlength="1000"
+            placeholder="https://…"
+          />
+          <label for="note">A note to your future self</label
+          ><textarea
+            id="note"
+            maxlength="3000"
+            rows="5"
+            placeholder="Why did this catch your attention?"
+          ></textarea>
+          <button id="add" class="primary" disabled>Save to inbox</button>
+          <p class="hint">
+            Saved on this Mac. Source links are references; this app does not
+            fetch web pages.
+          </p>
+        </section>
+        <section aria-labelledby="queue-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">MAKE ROOM FOR A GOOD READ</p>
+              <h2 id="queue-title">Your reading queue</h2>
+            </div>
+            <span id="count"></span>
+          </div>
+          <nav aria-label="Reading views">
+            <button id="view-ready" aria-pressed="true">Ready today</button
+            ><button id="view-upcoming" aria-pressed="false">Upcoming</button
+            ><button id="view-all" aria-pressed="false">All reading</button
+            ><button id="view-archived" aria-pressed="false">Archive</button>
+          </nav>
+          <label for="search">Find something</label
+          ><input
+            id="search"
+            type="search"
+            maxlength="180"
+            placeholder="Search titles and notes"
+          />
+          <div id="items"></div>
+          <div class="controls">
+            <button id="previous" disabled>Previous page</button
+            ><span id="page">Page 1</span
+            ><button id="next" disabled>Next page</button>
+          </div>
+          <p class="hint">
+            Later gives you two days the first time, then a week. Restoring an
+            archived item starts a fresh reading cycle.
+          </p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

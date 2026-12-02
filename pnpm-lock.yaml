@@ -1,0 +1,15 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .: {}
+
+  apps/bookshelf/reading-inbox: {}
+
+  apps/cove/japanese-review-book: {}
+
+  apps/examples/pocket-tarot: {}
