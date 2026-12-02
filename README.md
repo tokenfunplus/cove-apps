@@ -23,8 +23,9 @@ The `package/` folder is intentionally isolated from `package.json`,
 `apps/examples/pocket-tarot` is an unpublished development example: it has no
 `release.json`, catalog entry, or public archive.
 
-The existing Japanese Review Book and Reading Inbox 2.0.0 stable and 2.1.0
-preview archives were copied byte-for-byte from CoveWeb. Their source folders
+The existing Japanese Review Book and Reading Inbox 2.0.0 previous (Cove
+0.1.0-beta.15) and 2.1.0 stable (Cove 0.1.0-beta.16) archives were copied
+byte-for-byte from CoveWeb. Their source folders
 were also copied without changes, so the catalog's `source_digest`, `digest`,
 and `bytes` values remain unchanged. Some historical package READMEs mention
 CoveWeb; editing those files would change already published source digests.
@@ -44,8 +45,9 @@ and size, the catalog, stable author-kit snapshots, and App behavior tests.
 The publication gate uses CoveWeb's limits: each complete `.coveapp` archive
 must be at most 32 MiB and the generated catalog at most 8 MiB. Public
 manifests need a nonblank name, a description string, and a capabilities array.
-CI builds two Cove CLIs from the exact source revisions recorded in the stable
-and preview author-kit snapshots. It uses each CLI to validate that channel's
+CI builds three Cove CLIs from the exact source revisions recorded in the
+beta.15, beta.16, and preview author-kit snapshots. It uses each CLI to validate
+the matching previous, stable, or preview channel's
 source folders and archives, then reruns the full test suite with the pinned
 preview CLI to exercise building, signing, and failed-build recovery. If the
 Cove repository is private, configure a
@@ -56,28 +58,29 @@ CI also runs `pnpm apps:baseline` against `origin/main` for pull requests and
 the prior commit for pushes to `main`. It keeps previously published release
 entries and stable author-kit snapshot files immutable. The fixed migration
 baseline is checked even while `main` has no catalog, including on a first
-push with an all-zero prior commit. The pre-migration beta.15 stable author-kit
-contract and schema are pinned to their published bytes as well.
+push with an all-zero prior commit. The published beta.15 and beta.16 stable
+author-kit contracts and schemas are pinned to their published bytes as well.
 
 For local package-parser validation, use the CLIs built from the source
-revisions in `contracts/0.1.0-beta.15/contract.json` and
-`contracts/preview/contract.json`:
+revisions in `contracts/0.1.0-beta.15/contract.json`,
+`contracts/0.1.0-beta.16/contract.json`, and `contracts/preview/contract.json`:
 
 ```sh
-COVEAPP_CLI=/path/to/stable/coveapp pnpm apps:validate stable
+COVEAPP_CLI=/path/to/beta15/coveapp pnpm apps:validate previous
+COVEAPP_CLI=/path/to/beta16/coveapp pnpm apps:validate stable
 COVEAPP_CLI=/path/to/preview/coveapp pnpm apps:validate preview
 ```
 
-The preview command includes unpublished Pocket Tarot. Run both before
-publishing a new release. The current stable host, Cove 0.1.0-beta.15, does
-not support signed App updates. The preview CLI supports `coveapp sign`;
+The preview command includes unpublished Pocket Tarot. Run all three before
+publishing a new release. The previous host, Cove 0.1.0-beta.15, does not
+support signed App updates. The preview CLI supports `coveapp sign`;
 `coveapp --version` alone does not identify preview capability. A compatible
 Cove binary and browser are also required for the optional end-to-end
 acceptance:
 
 ```sh
 COVE_REPO_DIR=../cove COVE_SERVICE_BIN=../cove/.artifacts/cove-local-service \
-  COVEAPP_CLI=/path/to/coveapp COVEWEB_TEST_URL=http://127.0.0.1:54977 \
+  COVEAPP_CLI=/path/to/beta16/coveapp COVEWEB_TEST_URL=http://127.0.0.1:54977 \
   pnpm test:published
 ```
 
@@ -91,8 +94,9 @@ Key.
 1. Add `apps/<publisher>/<app>/versions/<new-version>/package/` with a
    `manifest.json` whose identity and version match the path. Keep build tools,
    tests, and dependencies outside `package/`.
-2. Add a sibling `release.json` with `channel` (`stable` or `preview`),
-   `host_version` (the matching stable Cove version, or `null` for preview),
+2. Add a sibling `release.json` with `channel` (`stable` or `preview` for new
+   versions; `previous` records an older published stable release),
+   `host_version` (the matching Cove version for stable or previous, or `null` for preview),
    `category`, `artwork`, `features`, and `sections`. For a new stable host
    version, add its immutable author-kit `contract.json` and manifest schema
    under `contracts/<host-version>/` first, then extend the CI toolchain mapping
@@ -108,8 +112,9 @@ Key.
    `COVEAPP_SIGNING_KEYS` map from `publisher/app` to private-key paths when
    publishing multiple Apps in one build. A mapped key takes precedence over
    the single-key fallback; keys and their contents never belong in Git.
-4. Run `pnpm apps:build` with `COVEAPP_STABLE_CLI` and
-   `COVEAPP_PREVIEW_CLI` set to the matching executables. If signing a new
+4. Run `pnpm apps:build` with `COVEAPP_HOST_CLIS` mapping each versioned host
+   to its exact CLI and `COVEAPP_PREVIEW_CLI` set for unpublished or preview
+   sources. A missing host mapping stops the build. If signing a new
    release, also set `COVEAPP_SIGNING_KEY` or `COVEAPP_SIGNING_KEYS` to external
    private-key paths.
    The script validates source, packs or signs only new versions, validates
@@ -118,13 +123,13 @@ Key.
    archives; an interrupted build can reuse a matching archive on retry.
 
    ```sh
-   COVEAPP_STABLE_CLI=/path/to/stable/coveapp \
+   COVEAPP_HOST_CLIS='{"0.1.0-beta.15":"/path/to/beta15/coveapp","0.1.0-beta.16":"/path/to/beta16/coveapp"}' \
      COVEAPP_PREVIEW_CLI=/path/to/preview/coveapp \
      pnpm apps:build
    # For one signed preview release, also set COVEAPP_SIGNING_KEY=/path/to/private-key.
    # For several signed Apps, set COVEAPP_SIGNING_KEYS='{"publisher/app":"/path/to/key"}'.
    ```
-5. Run `pnpm check`, `pnpm apps:baseline`, and both channel-specific
+5. Run `pnpm check`, `pnpm apps:baseline`, and all three channel-specific
    `pnpm apps:validate` commands above. Review the catalog, source, archive,
    and digest changes together. Run `pnpm test:published` with the intended
    Cove host and site before deploying.
@@ -133,7 +138,10 @@ Key.
    CoveWeb serves each archive at the catalog's `download_url`.
 
 Retain all published versions. Multiple stable versions can coexist; CoveWeb
-chooses the highest numeric stable version as the current default. Promote a
-preview by publishing a new version rather than changing an existing release's
-channel. App identity and version are immutable; signer requirements for
-installed signed Apps also apply to future updates.
+chooses the highest numeric stable version as the current default. The 2.1.0
+packages became stable in Cove 0.1.0-beta.16 without changing their package
+bytes; the 2.0.0 packages remain available as previous releases. This
+migration captures those published statuses in its fixed baseline. For future
+promotions, publish a new version rather than editing an indexed release.
+App identity and version are immutable; signer requirements for installed
+signed Apps also apply to future updates.

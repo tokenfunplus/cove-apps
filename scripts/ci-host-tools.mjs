@@ -4,8 +4,10 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const project = fileURLToPath(new URL("../", import.meta.url));
-const stableHostVersion = "0.1.0-beta.15";
-const stableSourceRevision = "81624d0adbbcee8ba3b4e7567ae7e7ee892a8322";
+const pinnedStableHosts = new Map([
+  ["0.1.0-beta.15", "81624d0adbbcee8ba3b4e7567ae7e7ee892a8322"],
+  ["0.1.0-beta.16", "23b3d9d17b74bfb0652804dfc2173627667fee26"],
+]);
 
 async function revision(directory, channel) {
   const root = join(project, "contracts", directory);
@@ -19,14 +21,15 @@ async function revision(directory, channel) {
   return contract.source_revision;
 }
 
-const stable = await revision(stableHostVersion, "stable");
+for (const [host, source] of pinnedStableHosts)
+  if (await revision(host, "stable") !== source)
+    throw new Error(`The published ${host} stable CLI source revision cannot change.`);
 const preview = await revision("preview", "preview");
-if (stable !== stableSourceRevision)
-  throw new Error("The published beta.15 stable CLI source revision cannot change.");
 const index = JSON.parse(await readFile(join(project, "catalog/browser-app-index.json"), "utf8"));
-if (index.releases.some((release) => release.channel === "stable" &&
-    release.host_version !== stableHostVersion))
+if (index.releases.some((release) => release.channel !== "preview" &&
+    !pinnedStableHosts.has(release.host_version)))
   throw new Error("Add a pinned CI validator before publishing a new stable host version.");
-const output = `stable_ref=${stable}\npreview_ref=${preview}\n`;
+const output = `previous_ref=${pinnedStableHosts.get("0.1.0-beta.15")}\n` +
+  `stable_ref=${pinnedStableHosts.get("0.1.0-beta.16")}\npreview_ref=${preview}\n`;
 if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, output);
 else process.stdout.write(output);

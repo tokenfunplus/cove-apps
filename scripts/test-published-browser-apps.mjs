@@ -29,6 +29,7 @@ const evidence = resolve(
     join(repo, ".artifacts/browser-app-publication"),
 );
 await mkdir(evidence, { recursive: true });
+const fixtureProviderName = "Local publication fixture (not real inference)";
 const modelFixture = http.createServer((request, response) => {
   request.resume();
   if (request.url === "/v1/models") {
@@ -182,7 +183,7 @@ async function openApp(name, token) {
       call(
         (name) =>
           [...document.querySelectorAll("a.browser-app-open")].some((link) =>
-            link.textContent.includes(name),
+            link.textContent.trim() === name,
           ),
         name,
       ),
@@ -191,7 +192,7 @@ async function openApp(name, token) {
   await call(
     (name) =>
       [...document.querySelectorAll("a.browser-app-open")]
-        .find((link) => link.textContent.includes(name))
+        .find((link) => link.textContent.trim() === name)
         .click(),
     name,
   );
@@ -300,7 +301,7 @@ try {
     headers: { ...headers, "Content-Type": "application/json" },
     body: JSON.stringify({
       kind: "openai_compatible",
-      name: "Local publication fixture (not real inference)",
+      name: fixtureProviderName,
       endpoint: `http://127.0.0.1:${modelFixture.address().port}/v1`,
       auth_method: "none",
     }),
@@ -371,7 +372,8 @@ try {
   await screenshot("01-coveweb-collection");
   for (const release of index.releases) {
     const p = release.manifest;
-    await navigate(website + `/apps/${p.publisher}/${p.app}?version=${p.version}`);
+    const page = `/apps/${p.publisher}/${p.app}` + (release.channel === "stable" ? "" : `?version=${p.version}`);
+    await navigate(website + page);
     await until(
       () => call(() => !!document.querySelector("a[download]")),
       "download control",
@@ -402,7 +404,7 @@ try {
       release.digest,
     );
     release.raw = bytes;
-    await screenshot("02-" + p.app + "-download");
+    await screenshot("02-" + p.app + "-" + p.version + "-download");
   }
   check(
     "Production collection, both detail pages and exact downloadable archives",
@@ -531,6 +533,60 @@ try {
       "Japanese vocabulary: mizu means water.";
     document.getElementById("generate").click();
   });
+  const fixtureEndpoint = `http://127.0.0.1:${modelFixture.address().port}/v1`;
+  const promptState = await until(
+    async () => {
+      if (
+        await browserApp(
+          () => !!document.querySelector('[aria-label="Candidate question"]'),
+        )
+      ) {
+        return "candidates";
+      }
+      if (
+        await call(
+          (endpoint, providerName) =>
+            [...document.querySelectorAll('[role="dialog"]')].some(
+              (dialog) =>
+                dialog.getClientRects().length &&
+                dialog.textContent.includes(
+                  `Send prompt to ${providerName}?`,
+                ) &&
+                dialog.textContent.includes(endpoint) &&
+                [...dialog.querySelectorAll("button")].some(
+                  (button) =>
+                    !button.disabled &&
+                    button.textContent.trim() === "Send prompt",
+                ),
+              ),
+          fixtureEndpoint,
+          fixtureProviderName,
+        )
+      ) {
+        return "review";
+      }
+      return false;
+    },
+    "model prompt review or candidates",
+  );
+  if (promptState === "review") {
+    await call((endpoint, providerName) => {
+      const dialog = [...document.querySelectorAll('[role="dialog"]')].find(
+        (item) =>
+          item.getClientRects().length &&
+          item.textContent.includes(
+            `Send prompt to ${providerName}?`,
+          ) &&
+          item.textContent.includes(endpoint),
+      );
+      const send = [...(dialog?.querySelectorAll("button") ?? [])].find(
+        (button) =>
+          !button.disabled && button.textContent.trim() === "Send prompt",
+      );
+      if (!send) throw new Error("Model prompt review is no longer available");
+      send.click();
+    }, fixtureEndpoint, fixtureProviderName);
+  }
   await until(
     () =>
       browserApp(
@@ -740,7 +796,8 @@ try {
     recursive: true,
   });
   const manifest = JSON.parse(await readFile(join(next, "manifest.json")));
-  manifest.version = "2.0.1";
+  const [major, minor, patch] = reading.manifest.version.split(".").map(Number);
+  manifest.version = `${major}.${minor}.${patch + 1}`;
   await writeFile(join(next, "manifest.json"), JSON.stringify(manifest));
   const nextPackage = join(work, "inbox-next.coveapp");
   assert.equal(spawnSync(cli, ["pack", next, nextPackage]).status, 0);
@@ -802,5 +859,5 @@ try {
   await stopTestProcess(service);
   await stopTestProcess(chrome);
   await new Promise((resolve) => modelFixture.close(resolve));
-  await rm(work, { recursive: true, force: true });
+  await rm(work, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
 }

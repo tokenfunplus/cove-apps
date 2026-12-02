@@ -118,7 +118,7 @@ async function appVersions(root) {
   return versions;
 }
 
-async function checkStableContract(root, release) {
+async function checkVersionedContract(root, release) {
   const { host_version: hostVersion } = release.metadata;
   if (hostVersion === "0.1.0-beta.15" && release.metadata.signing)
     throw new Error("Cove 0.1.0-beta.15 does not support signed App updates.");
@@ -141,8 +141,8 @@ function checkMetadata(release) {
   if (Object.hasOwn(metadata, "signing")) fields.push("signing");
   if (!metadata || typeof metadata !== "object" || Array.isArray(metadata) ||
       !isDeepStrictEqual(Object.keys(metadata).sort(), fields) ||
-      !["stable", "preview"].includes(metadata.channel) ||
-      (metadata.channel === "stable" && (typeof metadata.host_version !== "string" ||
+      !["stable", "previous", "preview"].includes(metadata.channel) ||
+      (metadata.channel !== "preview" && (typeof metadata.host_version !== "string" ||
         !/^[a-zA-Z0-9][a-zA-Z0-9.+-]*$/.test(metadata.host_version))) ||
       (metadata.channel === "preview" && metadata.host_version !== null) ||
       (Object.hasOwn(metadata, "signing") && metadata.signing !== "ed25519") ||
@@ -239,14 +239,18 @@ export function assertSignerContinuity(releases) {
 export async function browserDistribution({
   root = project,
   mode = "check",
-  cli = process.env.COVEAPP_CLI,
+  cli,
   channel = "all",
   signingKey = process.env.COVEAPP_SIGNING_KEY,
   signingKeys,
+  hostClis,
 } = {}) {
   if (!["check", "validate", "build"].includes(mode)) throw new Error(`Unknown mode: ${mode}`);
-  if (!["all", "stable", "preview"].includes(channel)) throw new Error(`Unknown channel: ${channel}`);
-  if (mode === "validate" && !cli)
+  if (!["all", "stable", "previous", "preview"].includes(channel)) throw new Error(`Unknown channel: ${channel}`);
+  const configuredCli = cli ?? process.env.COVEAPP_CLI;
+  if (mode === "validate" && channel === "all")
+    throw new Error("Choose previous, stable, or preview when validating with one Cove CLI.");
+  if (mode === "validate" && !configuredCli)
     throw new Error("Set COVEAPP_CLI to the Cove CLI for the selected channel.");
   const keyMap = signingKeys ?? (mode === "build" && process.env.COVEAPP_SIGNING_KEYS
     ? JSON.parse(process.env.COVEAPP_SIGNING_KEYS) : {});
@@ -255,8 +259,16 @@ export async function browserDistribution({
         !/^[a-z][a-z0-9-]{0,63}\/[a-z][a-z0-9-]{0,63}$/.test(name) ||
         typeof path !== "string" || !path))
     throw new Error("COVEAPP_SIGNING_KEYS must map publisher/app to private-key paths.");
-  const cliFor = (item) => mode === "validate" ? cli :
-    (item.metadata?.channel === "stable" ? process.env.COVEAPP_STABLE_CLI : process.env.COVEAPP_PREVIEW_CLI) ?? cli;
+  const hostCliMap = hostClis ?? (process.env.COVEAPP_HOST_CLIS
+    ? JSON.parse(process.env.COVEAPP_HOST_CLIS) : {});
+  if (!hostCliMap || typeof hostCliMap !== "object" || Array.isArray(hostCliMap) ||
+      Object.entries(hostCliMap).some(([host, path]) =>
+        !/^[a-zA-Z0-9][a-zA-Z0-9.+-]*$/.test(host) || typeof path !== "string" || !path))
+    throw new Error("COVEAPP_HOST_CLIS must map Cove host versions to CLI paths.");
+  const cliFor = (item) => mode === "validate" ? configuredCli :
+    item.metadata?.host_version
+      ? hostCliMap[item.metadata.host_version] ?? cli
+      : process.env.COVEAPP_PREVIEW_CLI ?? configuredCli;
   const indexPath = join(root, "catalog", "browser-app-index.json");
   const priorBytes = await readFile(indexPath);
   if (priorBytes.length > maxIndexBytes)
@@ -278,11 +290,12 @@ export async function browserDistribution({
         !Array.isArray(capabilities) ||
         !capabilities.every((capability) => typeof capability === "string"))
       throw new Error(`Invalid public App manifest: ${item.publisher}/${item.app}/${item.version}`);
-    if (item.metadata.channel === "stable") await checkStableContract(root, item);
+    if (item.metadata.channel !== "preview") await checkVersionedContract(root, item);
   }
   assertStableReleases(published.map((item) => ({ manifest: item.manifest, channel: item.metadata.channel })));
+  const channelRank = { stable: 0, previous: 1, preview: 2 };
   published.sort((a, b) =>
-    compare(a.metadata.channel === "stable" ? 0 : 1, b.metadata.channel === "stable" ? 0 : 1) ||
+    compare(channelRank[a.metadata.channel], channelRank[b.metadata.channel]) ||
     compare(a.app, b.app) || compare(a.publisher, b.publisher) || compareVersions(a.version, b.version));
   const releases = [];
   const signatures = [];
@@ -351,7 +364,7 @@ export async function browserDistribution({
       throw new Error("Browser App index exceeds the website's 8 MiB limit.");
     if (mode !== "build" && JSON.stringify(prior) !== JSON.stringify(output))
       throw new Error("Catalog differs from App source or release archive.");
-    if (mode === "validate" || mode === "build" || cli) {
+    if (mode === "validate" || mode === "build") {
       for (const item of all) {
         const selectedChannel = item.metadata?.channel ?? "preview";
         if (mode === "validate" && channel !== "all" && selectedChannel !== channel) continue;

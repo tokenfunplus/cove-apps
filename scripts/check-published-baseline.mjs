@@ -7,10 +7,12 @@ import { fileURLToPath } from "node:url";
 const project = fileURLToPath(new URL("../", import.meta.url));
 const catalogPath = "catalog/browser-app-index.json";
 const migrationPath = "catalog/migration-baseline.json";
-const migrationDigest = "3c06eb633d2597fc897e8e80684f379232d6c40c95933e86eb122b7e7dd2c984";
+const migrationDigest = "acd9b2c27d6b1793f86ca8080a1a278adab84374a702828cd63777f3a35ff54c";
 const migrationStableKit = new Map([
   ["contracts/0.1.0-beta.15/contract.json", "5d53b3443868a80f4babda9a06c868a242b11e1151602a281cb7486016c66600"],
   ["contracts/0.1.0-beta.15/browser-app-manifest.schema.json", "f7a5a187f974eb3a4b8426f02be64a6eb0d9e8f752b0cca097d165882ef1fb67"],
+  ["contracts/0.1.0-beta.16/contract.json", "233f79213d037f3c40c7aae1391f2e96e329c99d18a0491132c657984b1fd68b"],
+  ["contracts/0.1.0-beta.16/browser-app-manifest.schema.json", "4e00949ea153b4ede3c7cb97e1e727cdde7420987723353524c2cc04e18b1ae3"],
 ]);
 
 function git(args, root) {

@@ -41,7 +41,9 @@ test("the public catalog matches the four exact browser App archives", async () 
     assert.equal(createHash("sha256").update(archive).digest("hex"), release.digest);
     assert.equal(archive.length, release.bytes);
     assert.equal(release.download_url, `/apps/${publisher}/${app}/${version}.coveapp`);
-    assert.equal(version, release.channel === "stable" ? "2.0.0" : "2.1.0");
+    assert.equal(version, release.channel === "stable" ? "2.1.0" : "2.0.0");
+    assert.equal(release.channel, version === "2.1.0" ? "stable" : "previous");
+    assert.equal(release.host_version, version === "2.1.0" ? "0.1.0-beta.16" : "0.1.0-beta.15");
   }
 });
 
@@ -171,18 +173,20 @@ test("first migration and an all-zero push base still enforce the fixed release 
   await writeFile(indexPath, JSON.stringify(changed) + "\n");
   await assert.rejects(checkPublishedBaseline({ root, ref: "HEAD" }), /changed or disappeared/);
   await writeFile(indexPath, original);
-  const schemaPath = join(root, "contracts/0.1.0-beta.15/browser-app-manifest.schema.json");
-  const schema = await readFile(schemaPath);
-  const changedSchema = Buffer.concat([schema, Buffer.from(" ")]);
-  await writeFile(schemaPath, changedSchema);
-  const contractPath = join(root, "contracts/0.1.0-beta.15/contract.json");
-  const originalContract = await readFile(contractPath);
-  const contract = JSON.parse(originalContract);
-  contract.files["browser-app-manifest.schema.json"] = createHash("sha256").update(changedSchema).digest("hex");
-  await writeFile(contractPath, JSON.stringify(contract) + "\n");
-  await assert.rejects(checkPublishedBaseline({ root, ref: "HEAD" }), /fixed stable author kit changed/);
-  await writeFile(schemaPath, schema);
-  await writeFile(contractPath, originalContract);
+  for (const host of ["0.1.0-beta.15", "0.1.0-beta.16"]) {
+    const schemaPath = join(root, "contracts", host, "browser-app-manifest.schema.json");
+    const schema = await readFile(schemaPath);
+    const changedSchema = Buffer.concat([schema, Buffer.from(" ")]);
+    await writeFile(schemaPath, changedSchema);
+    const contractPath = join(root, "contracts", host, "contract.json");
+    const originalContract = await readFile(contractPath);
+    const contract = JSON.parse(originalContract);
+    contract.files["browser-app-manifest.schema.json"] = createHash("sha256").update(changedSchema).digest("hex");
+    await writeFile(contractPath, JSON.stringify(contract) + "\n");
+    await assert.rejects(checkPublishedBaseline({ root, ref: "HEAD" }), /fixed stable author kit changed/);
+    await writeFile(schemaPath, schema);
+    await writeFile(contractPath, originalContract);
+  }
   const migration = join(root, "catalog/migration-baseline.json");
   await writeFile(migration, Buffer.concat([await readFile(migration), Buffer.from(" ")]));
   await assert.rejects(checkPublishedBaseline({ root, ref: "HEAD" }), /fixed browser App migration baseline changed/);
@@ -216,7 +220,7 @@ test("signed versions keep one signer and cannot return to unsigned updates", ()
   ]), /later unsigned/);
 });
 
-test("the beta.15 stable host cannot publish a signed update", async (t) => {
+test("the beta.15 previous host cannot publish a signed update", async (t) => {
   const root = await fixture(t);
   const base = join(root, "apps/bookshelf/reading-inbox/versions");
   await cp(join(base, "2.0.0"), join(base, "2.2.0"), { recursive: true });
@@ -231,18 +235,30 @@ test("the beta.15 stable host cannot publish a signed update", async (t) => {
   await assert.rejects(browserDistribution({ root }), /does not support signed App updates/);
 });
 
+test("a release build requires a CLI mapping for each versioned Cove host", async (t) => {
+  const root = await fixture(t);
+  await assert.rejects(browserDistribution({ root, mode: "build", hostClis: {} }), /compatible Cove CLI/);
+  assert.equal((await browserDistribution({ root })).length, 4);
+});
+
 test("the Cove CLI can add a new stable without changing old archives", {
   skip: !process.env.COVEAPP_CLI,
 }, async (t) => {
   const root = await fixture(t);
   const old = await browserDistribution({ root });
   const base = join(root, "apps/bookshelf/reading-inbox/versions");
-  await cp(join(base, "2.0.0"), join(base, "2.2.0"), { recursive: true });
+  await cp(join(base, "2.1.0"), join(base, "2.2.0"), { recursive: true });
   const manifestPath = join(base, "2.2.0/package/manifest.json");
   const manifest = JSON.parse(await readFile(manifestPath));
   manifest.version = "2.2.0";
   await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
-  const result = await browserDistribution({ root, mode: "build", cli: process.env.COVEAPP_CLI });
+  const result = await browserDistribution({
+    root, mode: "build",
+    hostClis: {
+      "0.1.0-beta.15": process.env.COVEAPP_CLI,
+      "0.1.0-beta.16": process.env.COVEAPP_CLI,
+    },
+  });
   assert.equal(result.length, 5);
   assert.deepEqual(result.filter((release) => release.manifest.version !== "2.2.0"), old);
   assert.equal(result.filter((release) => release.manifest.app === "reading-inbox" &&
@@ -311,6 +327,8 @@ test("two Apps can publish signed previews with separate persistent keys", {
     await writeFile(manifestPath, JSON.stringify(manifest) + "\n");
     const metadataPath = join(versions, to, "release.json");
     const metadata = JSON.parse(await readFile(metadataPath));
+    metadata.channel = "preview";
+    metadata.host_version = null;
     metadata.signing = "ed25519";
     await writeFile(metadataPath, JSON.stringify(metadata) + "\n");
   }
