@@ -4,6 +4,74 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "reading-room",
+        "app": "furi-reader",
+        "name": "Furi Reader",
+        "description": "Read Japanese one sentence at a time with furigana, a listening voice and a tutor in your language.",
+        "version": "1.2.0",
+        "min_host_version": "0.1.0-beta.16",
+        "entry": "index.html",
+        "capabilities": [
+          "ai.generate",
+          "speech.speak",
+          "files.open",
+          "files.save",
+          "chat.attach"
+        ],
+        "actions": [
+          {
+            "name": "reader.notebook",
+            "description": "Choose a saved Japanese sentence and its meaning",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "reader.notebook",
+          "fields": [
+            {
+              "name": "sentence",
+              "description": "The original Japanese sentence."
+            },
+            {
+              "name": "meaning",
+              "description": "An optional learner-reviewed explanation in the selected language."
+            }
+          ]
+        },
+        "views": {
+          "inline": "inline.html"
+        },
+        "icon": "after-the-rain.jpg"
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.16",
+      "category": "Learning",
+      "artwork": "book",
+      "features": [
+        "Read thirteen short Japanese passages or paste your own",
+        "Show furigana and listen to a selected sentence",
+        "Ask a tutor for explanations and examples in your language",
+        "Save sentences and reviewed explanations in your notebook",
+        "Export notes as Markdown or bring them to a Chat draft"
+      ],
+      "sections": [
+        "Reading room",
+        "Sentence guide",
+        "Notebook"
+      ],
+      "download_url": "/apps/reading-room/furi-reader/1.2.0.coveapp",
+      "digest": "64468159325494dccf5ae123cda593da7a49c3a43f807bd4140ba079fb71a967",
+      "source_digest": "88fecf8ab5f26b72a61c5a2e473b39fabc0468a2edcf9503b09ab1399edd0b1a",
+      "bytes": 8818494
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "cove",
         "app": "japanese-review-book",
         "name": "Japanese Review Book",

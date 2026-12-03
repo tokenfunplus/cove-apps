@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Furi Reader · Saved sentences</title>
+    <link rel="stylesheet" href="reader.css" />
+    <script src="/cove-sdk.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="mast">
+        <h1><span class="book-mark" aria-hidden="true"></span>Furi Reader</h1>
+        <button type="button" id="open" hidden>Open reader</button>
+      </header>
+      <p id="status" role="status"></p>
+      <section class="paper">
+        <p class="eyebrow" id="detail">Saved sentence</p>
+        <p class="jp" lang="ja" id="sentence"></p>
+        <div id="reveal" class="disclosure" hidden>
+          <button
+            type="button"
+            id="reveal-meaning"
+            class="disclosure-trigger"
+            aria-controls="meaning"
+            aria-expanded="false"
+          >
+            Reveal meaning
+          </button>
+          <p class="prose" id="meaning"></p>
+        </div>
+      </section>
+      <nav aria-label="Saved sentences" id="pages" hidden>
+        <button type="button" id="prev">Previous</button
+        ><span class="meta" id="position"></span
+        ><button type="button" id="next">Next</button>
+      </nav>
+    </main>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      let items = [],
+        index = 0,
+        lastSnapshot = "";
+      function render() {
+        const row = items[index];
+        const body = row?.content || "";
+        const split = body.indexOf("\n\n");
+        $("detail").textContent = row?.detail || "Saved sentence";
+        $("sentence").textContent = split < 0 ? body : body.slice(0, split);
+        $("meaning").textContent = split < 0 ? "" : body.slice(split + 2);
+        $("reveal").hidden = !$("meaning").textContent;
+        $("meaning").hidden = true;
+        $("reveal-meaning").setAttribute("aria-expanded", "false");
+        $("status").textContent = row
+          ? ""
+          : "No sentences were saved with this answer.";
+        $("pages").hidden = items.length < 2;
+        $("position").textContent = index + 1 + " / " + items.length;
+        $("prev").disabled = index === 0;
+        $("next").disabled = index + 1 >= items.length;
+      }
+      $("reveal-meaning").onclick = () => {
+        $("meaning").hidden = !$("meaning").hidden;
+        $("reveal-meaning").setAttribute(
+          "aria-expanded",
+          String(!$("meaning").hidden),
+        );
+      };
+      $("prev").onclick = () => {
+        index--;
+        render();
+      };
+      $("next").onclick = () => {
+        index++;
+        render();
+      };
+      $("open").onclick = () =>
+        cove.ui.openPanel().catch((error) => {
+          $("status").textContent = error.message;
+        });
+      cove.ready
+        .then(() => {
+          cove.ui.onContextChange(({ snapshot }) => {
+            $("open").hidden = !cove.supports("ui.openPanel");
+            const fingerprint = JSON.stringify(snapshot || {});
+            if (lastSnapshot === fingerprint) return;
+            lastSnapshot = fingerprint;
+            items =
+              snapshot?.items ||
+              (snapshot?.text ? [{ content: snapshot.text }] : []);
+            index = 0;
+            render();
+          });
+        })
+        .catch(() => {
+          $("status").textContent = "Reopen this saved view in Cove.";
+        });
+    </script>
+  </body>
+</html>

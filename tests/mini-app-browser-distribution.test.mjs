@@ -24,27 +24,42 @@ import {
 } from "../apps/bookshelf/reading-inbox/versions/2.1.0/package/rules.js";
 
 const project = new URL("../", import.meta.url);
+const migration = new URL("catalog/migration-baseline.json", project);
+const migrationBaseline = JSON.parse(await readFile(migration, "utf8"));
+
 async function fixture(t) {
   const root = await mkdtemp(join(tmpdir(), "cove-apps-test-"));
   t.after(() => rm(root, { recursive: true, force: true }));
-  for (const directory of ["apps", "catalog", "contracts", "releases"])
-    await cp(new URL(directory, project), join(root, directory), { recursive: true });
+  const paths = new Set(["contracts", "apps/examples/pocket-tarot"]);
+  for (const { manifest: { publisher, app, version } } of migrationBaseline.releases) {
+    const appRoot = `apps/${publisher}/${app}`;
+    paths.add(`${appRoot}/package.json`);
+    paths.add(`${appRoot}/versions/${version}`);
+    paths.add(`releases/${publisher}/${app}/${version}.coveapp`);
+  }
+  for (const path of paths)
+    await cp(new URL(path, project), join(root, path), { recursive: true, filter: (source) => !source.endsWith("/.DS_Store") });
+  await cp(migration, join(root, "catalog/migration-baseline.json"));
+  await cp(migration, join(root, "catalog/browser-app-index.json"));
   return root;
 }
 
-test("the public catalog matches the four exact browser App archives", async () => {
+test("the public catalog preserves migration releases and matches every browser App archive", async () => {
   const releases = await browserDistribution();
-  assert.equal(releases.length, 4);
+  assertPublishedBaseline(migrationBaseline, { format: migrationBaseline.format, releases });
   for (const release of releases) {
     const { publisher, app, version } = release.manifest;
     const archive = await readFile(new URL(`releases/${publisher}/${app}/${version}.coveapp`, project));
     assert.equal(createHash("sha256").update(archive).digest("hex"), release.digest);
     assert.equal(archive.length, release.bytes);
     assert.equal(release.download_url, `/apps/${publisher}/${app}/${version}.coveapp`);
-    assert.equal(version, release.channel === "stable" ? "2.1.0" : "2.0.0");
-    assert.equal(release.channel, version === "2.1.0" ? "stable" : "previous");
-    assert.equal(release.host_version, version === "2.1.0" ? "0.1.0-beta.16" : "0.1.0-beta.15");
   }
+});
+
+test("Finder metadata does not block listing App source folders", async (t) => {
+  const root = await fixture(t);
+  await writeFile(join(root, "apps", ".DS_Store"), "Finder metadata");
+  assert.deepEqual(await browserDistribution({ root }), migrationBaseline.releases);
 });
 
 test("a published source, archive, or metadata change needs a new version", async (t) => {

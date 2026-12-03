@@ -1,0 +1,46 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "reading-room",
+  "app": "furi-reader",
+  "name": "Furi Reader",
+  "description": "Read Japanese one sentence at a time with furigana, a listening voice and a tutor in your language.",
+  "version": "1.2.0",
+  "min_host_version": "0.1.0-beta.16",
+  "entry": "index.html",
+  "capabilities": [
+    "ai.generate",
+    "speech.speak",
+    "files.open",
+    "files.save",
+    "chat.attach"
+  ],
+  "actions": [
+    {
+      "name": "reader.notebook",
+      "description": "Choose a saved Japanese sentence and its meaning",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "reader.notebook",
+    "fields": [
+      {
+        "name": "sentence",
+        "description": "The original Japanese sentence."
+      },
+      {
+        "name": "meaning",
+        "description": "An optional learner-reviewed explanation in the selected language."
+      }
+    ]
+  },
+  "views": {
+    "inline": "inline.html"
+  },
+  "icon": "after-the-rain.jpg"
+}

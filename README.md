@@ -30,6 +30,9 @@ were also copied without changes, so the catalog's `source_digest`, `digest`,
 and `bytes` values remain unchanged. Some historical package READMEs mention
 CoveWeb; editing those files would change already published source digests.
 
+Furi Reader 1.2.0 supports Cove 0.1.0-beta.16 and later. It uses the installed
+Japanese system voice on hosts without managed Japanese speech.
+
 ## Check the repository
 
 Use Node 22 or newer and pnpm 10.11.0:

@@ -50,7 +50,8 @@ async function exists(path) {
 }
 
 async function directories(path) {
-  const entries = await readdir(path, { withFileTypes: true });
+  const entries = (await readdir(path, { withFileTypes: true }))
+    .filter((entry) => entry.name !== ".DS_Store" || !entry.isFile());
   for (const entry of entries) {
     if (!entry.isDirectory() || entry.isSymbolicLink())
       throw new Error(`Expected only directories in ${path}: ${entry.name}`);

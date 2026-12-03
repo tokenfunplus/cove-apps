@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Furi Reader</title>
+    <link rel="stylesheet" href="reader.css" />
+    <script src="/cove-sdk.js"></script>
+    <script defer src="study.js"></script>
+    <script defer src="controls.js"></script>
+    <script defer src="reader.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="mast">
+        <h1><span class="book-mark" aria-hidden="true"></span>Furi Reader</h1>
+        <nav aria-label="Workspace">
+          <button id="read-tab" type="button" aria-current="page">Reader</button
+          ><button id="book-tab" type="button">
+            Notebook <span id="count"></span>
+          </button>
+        </nav>
+      </header>
+      <p id="status" role="status">Opening reader…</p>
+      <section id="reader" hidden>
+        <header class="cover" id="cover">
+          <div class="cover-copy">
+            <p class="eyebrow" id="genre"></p>
+            <h2 id="title"></h2>
+            <p class="subheading" id="subtitle" lang="ja"></p>
+            <button
+              type="button"
+              id="choose"
+              aria-expanded="false"
+              aria-controls="chooser"
+            >
+              Change passage <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <img
+            id="illustration"
+            src="after-the-rain.jpg"
+            alt="A wooden bridge and a riverside path in Kyoto after the rain."
+            width="1050"
+            height="700"
+          />
+        </header>
+        <section class="sheet" id="chooser" hidden>
+          <h3>Choose a passage</h3>
+          <div
+            id="samples"
+            class="passage-list"
+            role="group"
+            aria-label="Reading passages"
+          ></div>
+          <label for="source">Or bring your own Japanese text</label>
+          <textarea
+            id="source"
+            lang="ja"
+            rows="4"
+            maxlength="2400"
+            placeholder="Paste up to 2,400 characters"
+          ></textarea>
+          <div class="tools">
+            <button id="use-text" class="primary" type="button">
+              Read this text</button
+            ><button id="import" type="button" hidden>Import text file</button
+            ><button id="close-chooser" class="quiet" type="button">
+              Close
+            </button>
+          </div>
+        </section>
+        <div class="spread">
+          <section class="passage paper" aria-labelledby="passage-heading">
+            <div class="section-head">
+              <h3 id="passage-heading">Passage</h3>
+              <button
+                id="furigana"
+                class="toggle"
+                aria-pressed="true"
+                title="Show dictionary readings above Japanese words"
+                type="button"
+              >
+                Furigana <span class="switch" aria-hidden="true"></span>
+              </button>
+            </div>
+            <p class="hint">Select a sentence to study.</p>
+            <div id="lines" role="group" aria-label="Passage sentences"></div>
+            <div class="listen-row">
+              <div class="tools">
+                <button type="button" id="listen" class="audio-control" hidden>
+                  Listen
+                </button>
+                <div
+                  id="speed"
+                  class="segments"
+                  role="group"
+                  aria-label="Reading speed"
+                  hidden
+                >
+                  <button type="button" data-rate="0.8" aria-pressed="true">
+                    0.8×
+                  </button>
+                  <button type="button" data-rate="1" aria-pressed="false">
+                    1×
+                  </button>
+                </div>
+              </div>
+              <button id="bookmark" type="button">Save sentence</button>
+            </div>
+          </section>
+          <section class="guide paper" aria-labelledby="guide-title">
+            <div class="section-head">
+              <h3 id="guide-title">Study guide</h3>
+              <span class="meta" id="position"></span>
+            </div>
+            <div class="language">
+              <span id="language-label">Explain in</span>
+              <div class="picker">
+                <button
+                  type="button"
+                  id="language"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-controls="language-options"
+                  aria-labelledby="language-label language-value"
+                >
+                  <span id="language-value"></span><i aria-hidden="true"></i>
+                </button>
+                <div
+                  id="language-options"
+                  role="listbox"
+                  aria-labelledby="language-label"
+                  tabindex="-1"
+                  hidden
+                ></div>
+              </div>
+            </div>
+            <label id="custom-label" for="custom-language" hidden
+              >Your language</label
+            ><input
+              id="custom-language"
+              maxlength="60"
+              placeholder="e.g. Catalan"
+              hidden
+            />
+            <div id="prestudy"></div>
+            <div class="tools" id="generate-tools">
+              <button id="explain" class="primary" type="button">
+                Explain sentence</button
+              ><button id="editor-guide" type="button" hidden>
+                Read editor’s guide</button
+              ><button id="cancel" class="quiet" type="button" hidden>
+                Cancel
+              </button>
+            </div>
+            <p class="hint" id="model-help">
+              For local tutoring, select an on-device model in this app’s Cove
+              settings.
+            </p>
+            <div id="lesson"></div>
+            <div id="follow" hidden>
+              <h4>Follow-up</h4>
+              <div id="thread"></div>
+              <button
+                id="suggestion"
+                class="question"
+                type="button"
+                hidden
+              ></button>
+              <div id="quick-questions" class="tools">
+                <button type="button" id="ask-example">Another example</button
+                ><button type="button" id="ask-usage">
+                  Explain the grammar
+                </button>
+              </div>
+              <label for="question">Your question or practice answer</label
+              ><textarea id="question" rows="2" maxlength="500"></textarea>
+              <button id="ask" type="button">Ask tutor</button>
+            </div>
+            <div id="guide-actions" class="tools">
+              <button id="save-guide" class="primary" type="button" hidden>
+                Save sentence</button
+              ><button id="share" type="button" hidden>
+                Add sentence to Chat</button
+              ><button id="export" type="button" hidden>
+                Export study note
+              </button>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section id="notebook" class="paper" hidden>
+        <p class="eyebrow">Your collection</p>
+        <h2>Notebook</h2>
+        <p class="hint" id="book-hint"></p>
+        <div id="saved"></div>
+        <div class="tools" id="pager">
+          <button type="button" id="previous">Previous</button
+          ><span class="meta" id="page"></span
+          ><button type="button" id="next">Next</button>
+        </div>
+      </section>
+      <footer>
+        <span>Furi Reader</span><span>Typeset with Furifont Serif</span>
+      </footer>
+    </main>
+  </body>
+</html>
