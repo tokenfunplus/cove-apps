@@ -253,8 +253,6 @@ export async function browserDistribution({
   const configuredCli = cli ?? process.env.COVEAPP_CLI;
   if (mode === "validate" && channel === "all")
     throw new Error("Choose previous, stable, or preview when validating with one Cove CLI.");
-  if (mode === "validate" && !configuredCli)
-    throw new Error("Set COVEAPP_CLI to the Cove CLI for the selected channel.");
   const keyMap = signingKeys ?? (mode === "build" && process.env.COVEAPP_SIGNING_KEYS
     ? JSON.parse(process.env.COVEAPP_SIGNING_KEYS) : {});
   if (!keyMap || typeof keyMap !== "object" || Array.isArray(keyMap) ||
@@ -268,10 +266,9 @@ export async function browserDistribution({
       Object.entries(hostCliMap).some(([host, path]) =>
         !/^[a-zA-Z0-9][a-zA-Z0-9.+-]*$/.test(host) || typeof path !== "string" || !path))
     throw new Error("COVEAPP_HOST_CLIS must map Cove host versions to CLI paths.");
-  const cliFor = (item) => mode === "validate" ? configuredCli :
-    item.metadata?.host_version
-      ? hostCliMap[item.metadata.host_version] ?? cli
-      : process.env.COVEAPP_PREVIEW_CLI ?? configuredCli;
+  const cliFor = (item) => item.metadata?.host_version
+    ? hostCliMap[item.metadata.host_version] ?? (mode === "validate" ? configuredCli : cli)
+    : process.env.COVEAPP_PREVIEW_CLI ?? configuredCli;
   const indexPath = join(root, "catalog", "browser-app-index.json");
   const priorBytes = await readFile(indexPath);
   if (priorBytes.length > maxIndexBytes)

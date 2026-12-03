@@ -34,6 +34,10 @@ CoveWeb; editing those files would change already published source digests.
 Furi Reader 1.2.0 supports Cove 0.1.0-beta.16 and later. It uses the installed
 Japanese system voice on hosts without managed Japanese speech.
 
+Arcana Atlas (星图塔罗) 1.1.0 is a Chinese three-card tarot journal for Cove
+0.1.0-beta.17 and later. Its identity is `personal/arcana-atlas` so existing
+copies can update in place.
+
 ## Check the repository
 
 Use Node 22 or newer and pnpm 10.11.0:
@@ -49,8 +53,8 @@ and size, the catalog, stable author-kit snapshots, and App behavior tests.
 The publication gate uses CoveWeb's limits: each complete `.coveapp` archive
 must be at most 32 MiB and the generated catalog at most 8 MiB. Public
 manifests need a nonblank name, a description string, and a capabilities array.
-CI builds three Cove CLIs from the exact source revisions recorded in the
-beta.15, beta.16, and preview author-kit snapshots. It uses each CLI to validate
+CI builds four Cove CLIs from the exact source revisions recorded in the
+beta.15, beta.16, beta.17, and preview author-kit snapshots. It uses each CLI to validate
 the matching previous, stable, or preview channel's
 source folders and archives, then reruns the full test suite with the pinned
 preview CLI to exercise building, signing, and failed-build recovery. If the
@@ -67,11 +71,11 @@ author-kit contracts and schemas are pinned to their published bytes as well.
 
 For local package-parser validation, use the CLIs built from the source
 revisions in `contracts/0.1.0-beta.15/contract.json`,
-`contracts/0.1.0-beta.16/contract.json`, and `contracts/preview/contract.json`:
+`contracts/0.1.0-beta.16/contract.json`, `contracts/0.1.0-beta.17/contract.json`, and `contracts/preview/contract.json`:
 
 ```sh
 COVEAPP_CLI=/path/to/beta15/coveapp pnpm apps:validate previous
-COVEAPP_CLI=/path/to/beta16/coveapp pnpm apps:validate stable
+COVEAPP_HOST_CLIS='{"0.1.0-beta.16":"/path/to/beta16/coveapp","0.1.0-beta.17":"/path/to/beta17/coveapp"}' pnpm apps:validate stable
 COVEAPP_CLI=/path/to/preview/coveapp pnpm apps:validate preview
 ```
 
@@ -142,7 +146,7 @@ are assigned to them. For a new App, add its topics before running
    archives; an interrupted build can reuse a matching archive on retry.
 
    ```sh
-   COVEAPP_HOST_CLIS='{"0.1.0-beta.15":"/path/to/beta15/coveapp","0.1.0-beta.16":"/path/to/beta16/coveapp"}' \
+   COVEAPP_HOST_CLIS='{"0.1.0-beta.15":"/path/to/beta15/coveapp","0.1.0-beta.16":"/path/to/beta16/coveapp","0.1.0-beta.17":"/path/to/beta17/coveapp"}' \
      COVEAPP_PREVIEW_CLI=/path/to/preview/coveapp \
      pnpm apps:build
    # For one signed preview release, also set COVEAPP_SIGNING_KEY=/path/to/private-key.

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>星图塔罗 · Arcana Atlas</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="/cove-sdk.js"></script>
+  <script defer src="deck.js"></script>
+  <script defer src="journal.js"></script>
+  <script defer src="tools.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="shell.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="masthead page-width">
+      <div class="brand"><span class="brand-seal" aria-hidden="true">✴</span><div><strong>星图塔罗</strong><em lang="en">Arcana Atlas</em></div></div>
+      <nav aria-label="主导航" class="navigation">
+        <button type="button" id="nav-reading" class="active" aria-current="page">牌桌</button>
+        <button type="button" id="nav-journal">我的日记<span id="journal-count" class="journal-count" hidden></span></button>
+      </nav>
+    </div>
+  </header>
+  <main class="page-width">
+    <section id="reading-view" aria-labelledby="reading-title">
+      <header class="intro">
+        <div><h1 id="reading-title">三牌占读<span class="heading-star" aria-hidden="true">✧</span></h1><p>从现状、启示与行动，读一读此刻的问题。</p></div>
+        <button id="expand" type="button" class="text-tool" hidden>展开牌桌 ↗</button>
+        <time class="today" id="today"></time>
+      </header>
+      <div class="desk-layout">
+        <section class="table-panel" aria-labelledby="table-title">
+          <div class="sky-chart" aria-hidden="true"><i></i><i></i><i></i></div>
+          <header class="panel-head">
+            <h2 id="table-title"><span aria-hidden="true" class="table-sigil">✦</span>三张牌阵</h2>
+            <span id="spread-state" class="spread-state">待抽牌</span>
+          </header>
+          <div id="cards" class="spread" aria-label="三张塔罗牌"></div>
+          <div class="table-hint"><span aria-hidden="true">✧</span><p id="draw-hint">写下一个问题，或直接抽牌。</p><span aria-hidden="true">✧</span></div>
+        </section>
+        <aside class="question-panel" aria-labelledby="question-title">
+          <span class="panel-mark" aria-hidden="true">✴</span>
+          <h2 id="question-title"><label for="question">你想问什么？</label></h2>
+          <p class="question-help" id="question-help">写下想探索的问题，也可以留白。</p>
+          <textarea id="question" rows="3" maxlength="500" placeholder="今天，我可以把精力放在哪里？" aria-describedby="question-help"></textarea>
+          <div class="prompts" id="prompts" aria-label="提问灵感">
+            <button type="button" data-prompt="工作中，我可以先推进哪一件小事？">工作</button>
+            <button type="button" data-prompt="我可以怎样更坦诚地表达自己的需要？">关系</button>
+            <button type="button" data-prompt="此刻，有什么值得我给自己多一点时间？">成长</button>
+          </div>
+          <div id="input-tools" class="input-tools">
+            <button type="button" class="text-tool" id="import-question" hidden>从文件取题</button>
+            <button type="button" class="text-tool" id="photo" title="选择一张不超过 4 MiB 的 PNG 牌阵照片" hidden>辨认实体牌</button>
+          </div>
+          <section id="photo-review" class="photo-review" hidden aria-label="核对实体牌">
+            <strong>核对三张牌</strong><p>按从左到右的顺序选择实际牌面。</p>
+            <div id="photo-picks"></div><button type="button" id="use-photo" class="button">采用牌阵</button>
+            <button type="button" id="close-photo" class="text-tool">取消</button>
+          </section>
+          <button type="button" id="draw" class="button primary">抽三张牌</button>
+          <div id="reading-tools" class="reading-tools" hidden>
+            <button type="button" id="interpret" class="button">AI 解读</button>
+            <button type="button" id="cancel" class="button" hidden>取消解读</button>
+            <button type="button" id="save" class="button">保存到日记</button>
+          </div>
+          <div id="ai-feedback" class="ai-feedback" hidden>
+            <p id="ai-feedback-text" role="status" aria-live="polite"></p>
+            <button type="button" id="view-ai" hidden>查看解读 ↓</button>
+          </div>
+          <div class="deck-meta"><span class="deck-fan" aria-hidden="true">♢</span>大阿卡纳<span class="dot">·</span>22 张牌</div>
+        </aside>
+      </div>
+      <p id="draft-alert" role="alert" hidden></p>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <section id="ai-result" class="response-panel" hidden>
+        <header><span aria-hidden="true" class="detail-star">✦</span><h2><label for="ai-output">AI 解读</label></h2></header>
+        <textarea id="ai-output" rows="7" aria-label="AI 解读正文" readonly></textarea>
+      </section>
+      <section id="notebook" class="notebook" hidden>
+        <header><h2><label for="reflection">我的手记</label></h2><span id="draft-status" role="status"></span></header>
+        <textarea id="reflection" rows="3" maxlength="1800" placeholder="看到这三张牌，你想到的第一件事是什么？"></textarea>
+        <figure id="illustration" hidden><img id="artwork" alt="为本次牌阵生成的意象插画"><figcaption>本次牌阵的意象</figcaption></figure>
+        <div class="tool-row">
+          <button type="button" id="to-chat" class="button" hidden>带到 Chat</button>
+          <button type="button" id="speak" class="button" hidden>朗读牌阵</button>
+          <button type="button" id="export" class="button" hidden>导出 Markdown</button>
+          <button type="button" id="illustrate" class="button" hidden>绘制牌阵意象</button>
+        </div>
+      </section>
+      <section id="reading-detail" class="details-panel" hidden>
+        <header><span aria-hidden="true" class="detail-star">✧</span><h2>牌面笔记</h2></header>
+        <div id="meaning-list" class="meaning-list"></div>
+      </section>
+    </section>
+    <section id="journal-view" aria-labelledby="journal-title" hidden>
+      <header class="intro"><div><h1 id="journal-title">我的日记<span class="heading-star" aria-hidden="true">✧</span></h1><p>重温保存过的问题、牌阵与解读。</p></div></header>
+      <div id="history" class="history"></div>
+    </section>
+  </main>
+</body>
+</html>
