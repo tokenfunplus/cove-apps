@@ -87,6 +87,89 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "arcana-atlas",
+        "name": "Arcana Atlas",
+        "description": "An illustrated three-card tarot journal for readings and reflection in English, Japanese, and Simplified Chinese.",
+        "version": "1.2.0",
+        "min_host_version": "0.1.0-beta.17",
+        "entry": "index.html",
+        "icon": "assets/card-back.jpg",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "files.open",
+          "files.save",
+          "speech.speak",
+          "images.recognize",
+          "images.generate"
+        ],
+        "actions": [
+          {
+            "name": "journal.recent",
+            "description": "Choose saved spreads from the journal, including two entries to compare",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "reading.current",
+            "description": "View the complete revealed spread at the card table",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "journal.recent",
+          "fields": [
+            {
+              "name": "spread",
+              "description": "The three revealed Major Arcana in their recorded order."
+            },
+            {
+              "name": "interpretation",
+              "description": "An optional, editable interpretation."
+            },
+            {
+              "name": "reflection",
+              "description": "The user's own reflection, distinct from the interpretation."
+            }
+          ]
+        },
+        "views": {
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.17",
+      "category": "Entertainment",
+      "artwork": "tarot",
+      "features": [
+        "Draw three illustrated Major Arcana or identify a photo of your own cards",
+        "Read, reflect, and journal in English, Japanese, or Simplified Chinese",
+        "Resume an unfinished spread and revisit readings in a local journal",
+        "Select journal entries in Cove Chat and compare their saved spreads",
+        "Listen to a reading, generate a journal illustration, or export Markdown"
+      ],
+      "sections": [
+        "Three-card spread",
+        "Reading and reflection",
+        "Journal"
+      ],
+      "download_url": "/apps/personal/arcana-atlas/1.2.0.coveapp",
+      "digest": "d0e63b93d2e4777aa353053cd65c111c074f78fdf4cc2bb9080351f10d20e430",
+      "source_digest": "db61adc3392011788fa3b00111c82daa4b54444cb518e75e0376f9bf391049b4",
+      "bytes": 1353946
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "reading-room",
         "app": "furi-reader",
         "name": "Furi Reader",

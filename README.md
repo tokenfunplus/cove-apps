@@ -34,9 +34,12 @@ CoveWeb; editing those files would change already published source digests.
 Furi Reader 1.2.0 supports Cove 0.1.0-beta.16 and later. It uses the installed
 Japanese system voice on hosts without managed Japanese speech.
 
-Arcana Atlas (星图塔罗) 1.1.0 is a Chinese three-card tarot journal for Cove
-0.1.0-beta.17 and later. Its identity is `personal/arcana-atlas` so existing
-copies can update in place.
+Arcana Atlas 1.2.0 is a three-card tarot journal for Cove 0.1.0-beta.17 and
+later. It opens in English and remembers English, Japanese, or Simplified
+Chinese per installed copy. New interpretations, speech, and export labels
+follow that preference. Saved questions, readings, and reflections keep
+their original text. Use the same `personal/arcana-atlas` copy to keep its
+journal and draft when updating from 1.1.0.
 
 ## Check the repository
 

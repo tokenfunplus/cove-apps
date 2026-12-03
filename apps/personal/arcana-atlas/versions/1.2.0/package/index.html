@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title data-i18n="brand">Arcana Atlas</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="/cove-sdk.js"></script>
+  <script defer src="language.js"></script>
+  <script defer src="deck.js"></script>
+  <script defer src="card-copy.js"></script>
+  <script defer src="journal.js"></script>
+  <script defer src="tools.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="shell.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="masthead page-width">
+      <div class="brand"><span class="brand-seal" aria-hidden="true">✴</span><strong data-i18n="brand">Arcana Atlas</strong></div>
+      <nav data-i18n-label="navigation" aria-label="Main navigation" class="navigation">
+        <button type="button" id="nav-reading" class="active" aria-current="page" data-i18n="reading">Card table</button>
+        <button type="button" id="nav-journal"><span data-i18n="journal">My journal</span><span id="journal-count" class="journal-count" hidden></span></button>
+      </nav>
+      <div class="language-switch" role="group" data-i18n-label="language" aria-label="Language">
+        <button type="button" data-language="en" lang="en" aria-pressed="true">English</button>
+        <button type="button" data-language="ja" lang="ja" aria-pressed="false">日本語</button>
+        <button type="button" data-language="zh-CN" lang="zh-CN" aria-pressed="false">简体中文</button>
+      </div>
+    </div>
+  </header>
+  <main class="page-width">
+    <section id="reading-view" aria-labelledby="reading-title">
+      <header class="intro">
+        <div><h1 id="reading-title"><span data-i18n="readingTitle">Three-card reading</span><span class="heading-star" aria-hidden="true">✧</span></h1><p data-i18n="readingIntro">Explore your question through situation, insight, and next action.</p></div>
+        <button id="expand" type="button" class="text-tool" data-i18n="expand" hidden>Expand table ↗</button>
+        <time class="today" id="today"></time>
+      </header>
+      <div class="desk-layout">
+        <section class="table-panel" aria-labelledby="table-title">
+          <div class="sky-chart" aria-hidden="true"><i></i><i></i><i></i></div>
+          <header class="panel-head">
+            <h2 id="table-title"><span aria-hidden="true" class="table-sigil">✦</span><span data-i18n="spreadTitle">Three-card spread</span></h2>
+            <span id="spread-state" class="spread-state">Ready to draw</span>
+          </header>
+          <div id="cards" class="spread" data-i18n-label="spreadLabel" aria-label="Three tarot cards"></div>
+          <div class="table-hint"><span aria-hidden="true">✧</span><p id="draw-hint">Click a card back or Draw three cards to begin.</p><span aria-hidden="true">✧</span></div>
+        </section>
+        <aside class="question-panel" aria-labelledby="question-title">
+          <span class="panel-mark" aria-hidden="true">✴</span>
+          <h2 id="question-title"><label for="question" data-i18n="questionTitle">What is on your mind?</label></h2>
+          <p class="question-help" id="question-help" data-i18n="questionHelp">Write a question to explore, or leave it blank.</p>
+          <textarea id="question" rows="3" maxlength="500" data-i18n-placeholder="questionExample" placeholder="Where could I put my energy today?" aria-describedby="question-help"></textarea>
+          <div class="prompts" id="prompts" data-i18n-label="promptIdeas" aria-label="Question ideas">
+            <button type="button" data-i18n="work" data-prompt="workQuestion">Work</button>
+            <button type="button" data-i18n="relationships" data-prompt="relationshipQuestion">Relationships</button>
+            <button type="button" data-i18n="growth" data-prompt="growthQuestion">Growth</button>
+          </div>
+          <div id="input-tools" class="input-tools">
+            <button type="button" class="text-tool" id="import-question" data-i18n="importQuestion" hidden>Open question from file</button>
+            <button type="button" class="text-tool" id="photo" data-i18n="recognizeCards" data-i18n-title="photoTitle" hidden>Recognize physical cards</button>
+          </div>
+          <section id="photo-review" class="photo-review" data-i18n-label="reviewCards" aria-label="Check the three cards" hidden>
+            <strong data-i18n="reviewCards">Check the three cards</strong><p data-i18n="selectActualCards">Select the cards you see, from left to right.</p>
+            <div id="photo-picks"></div><button type="button" id="use-photo" class="button" data-i18n="useSpread">Use this spread</button>
+            <button type="button" id="close-photo" class="text-tool" data-i18n="cancel">Cancel</button>
+          </section>
+          <button type="button" id="draw" class="button primary">Draw three cards</button>
+          <div id="reading-tools" class="reading-tools" hidden>
+            <button type="button" id="interpret" class="button">AI interpretation</button>
+            <button type="button" id="cancel" class="button" data-i18n="cancelInterpretation" hidden>Cancel interpretation</button>
+            <button type="button" id="save" class="button">Save to journal</button>
+          </div>
+          <div id="ai-feedback" class="ai-feedback" hidden>
+            <p id="ai-feedback-text" role="status" aria-live="polite"></p>
+            <button type="button" id="view-ai" data-i18n="viewInterpretation" hidden>View interpretation ↓</button>
+          </div>
+          <div class="deck-meta"><span class="deck-fan" aria-hidden="true">♢</span><span data-i18n="majorArcana">Major Arcana · 22 cards</span></div>
+        </aside>
+      </div>
+      <p id="draft-alert" role="alert" hidden></p>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <section id="ai-result" class="response-panel" hidden>
+        <header><span aria-hidden="true" class="detail-star">✦</span><h2><label for="ai-output" data-i18n="interpret">AI interpretation</label></h2></header>
+        <textarea id="ai-output" rows="7" data-i18n-label="interpretationBody" aria-label="AI interpretation text" readonly></textarea>
+      </section>
+      <section id="notebook" class="notebook" hidden>
+        <header><h2><label for="reflection" data-i18n="reflection">My reflection</label></h2><span id="draft-status" role="status"></span></header>
+        <textarea id="reflection" rows="3" maxlength="1800" data-i18n-placeholder="reflectionExample" placeholder="What did you first notice about these three cards?"></textarea>
+        <figure id="illustration" hidden><img id="artwork" data-i18n-alt="illustrationAlt" alt="An illustration inspired by this spread"><figcaption data-i18n="illustrationCaption">Illustration for this spread</figcaption></figure>
+        <div class="tool-row">
+          <button type="button" id="to-chat" class="button" data-i18n="toChat" hidden>Bring to Chat</button>
+          <button type="button" id="speak" class="button" hidden>Read spread aloud</button>
+          <button type="button" id="export" class="button" data-i18n="exportMarkdown" hidden>Export Markdown</button>
+          <button type="button" id="illustrate" class="button" data-i18n="illustrate" hidden>Illustrate spread</button>
+        </div>
+      </section>
+      <section id="reading-detail" class="details-panel" hidden>
+        <header><span aria-hidden="true" class="detail-star">✧</span><h2 data-i18n="cardNotes">Card notes</h2></header>
+        <div id="meaning-list" class="meaning-list"></div>
+      </section>
+    </section>
+    <section id="journal-view" aria-labelledby="journal-title" hidden>
+      <header class="intro"><div><h1 id="journal-title"><span data-i18n="journal">My journal</span><span class="heading-star" aria-hidden="true">✧</span></h1><p data-i18n="journalIntro">Revisit saved questions, spreads, and interpretations.</p></div></header>
+      <div id="history" class="history"></div>
+    </section>
+  </main>
+</body>
+</html>
