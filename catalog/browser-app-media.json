@@ -1,6 +1,39 @@
 {
   "origin": "https://x9qnygm4wrhtkt5w.public.blob.vercel-storage.com",
   "apps": {
+    "personal/arcana-atlas": {
+      "screenshots": {
+        "1.1.0": [
+          {
+            "path": "/mini-apps/personal/arcana-atlas/1.1.0/three-card-spread-f3efe842d8e6.webp",
+            "width": 1380,
+            "height": 745,
+            "alt": "Three illustrated tarot cards on the Arcana Atlas table, next to a sample question",
+            "caption": "Draw three illustrated cards for your situation, insight, and next action.",
+            "sha256": "f3efe842d8e610fc1527d2f85b339c14b311fade67a31e91aed6d0f0ad26dedb",
+            "bytes": 60860
+          },
+          {
+            "path": "/mini-apps/personal/arcana-atlas/1.1.0/reflection-and-card-notes-650d5da08523.webp",
+            "width": 1380,
+            "height": 745,
+            "alt": "A sample personal reflection above the notes for the three selected cards",
+            "caption": "Write a reflection and revisit the meaning of each card.",
+            "sha256": "650d5da08523ad4f5139d7f935977eccaed27aa490db298b3c8199bcf07c17f6",
+            "bytes": 52758
+          },
+          {
+            "path": "/mini-apps/personal/arcana-atlas/1.1.0/saved-journal-8cee7f93c83a.webp",
+            "width": 1380,
+            "height": 745,
+            "alt": "Arcana Atlas journal listing three saved readings by date and question",
+            "caption": "Open the journal to revisit a saved question, spread, and reflection.",
+            "sha256": "8cee7f93c83a0bb0e4df8c034d869a46392bfe441f8d07e08ac11924eec7b478",
+            "bytes": 20892
+          }
+        ]
+      }
+    },
     "reading-room/furi-reader": {
       "cover": {
         "path": "/mini-apps/reading-room/furi-reader/1.2.0/cover-d9a8d42187ff.webp",
