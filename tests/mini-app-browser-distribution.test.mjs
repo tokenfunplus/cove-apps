@@ -62,6 +62,35 @@ test("Finder metadata does not block listing App source folders", async (t) => {
   assert.deepEqual(await browserDistribution({ root }), migrationBaseline.releases);
 });
 
+test("category changes regenerate the catalog without changing any release", async (t) => {
+  const root = await fixture(t);
+  const indexPath = join(root, "catalog/browser-app-index.json");
+  const source = join(root, "catalog/app-categories.json");
+  const classification = {
+    groups: [
+      { id: "education", label: "Education", topics: [{ id: "languages", label: "Languages" }] },
+      { id: "reference", label: "Reference", topics: [{ id: "dictionaries", label: "Dictionaries" }] },
+    ],
+    assignments: { "cove/japanese-review-book": ["languages", "dictionaries"] },
+  };
+  await writeFile(source, JSON.stringify(classification));
+  await assert.rejects(browserDistribution({ root }), /Catalog differs/);
+  const releases = await browserDistribution({ root, mode: "catalog" });
+  assert.deepEqual(releases, migrationBaseline.releases);
+  assert.deepEqual(JSON.parse(await readFile(indexPath, "utf8")), { ...migrationBaseline, classification });
+  await browserDistribution({ root });
+
+  for (const assignments of [
+    { "cove/japanese-review-book": ["education"] },
+    { "cove/japanese-review-book": ["languages", "languages"] },
+    { "examples/pocket-tarot": ["languages"] },
+  ]) {
+    await writeFile(source, JSON.stringify({ ...classification, assignments }));
+    await assert.rejects(browserDistribution({ root, mode: "catalog" }), /App category topic|unpublished App/);
+  }
+  assert.deepEqual(JSON.parse(await readFile(indexPath, "utf8")), { ...migrationBaseline, classification });
+});
+
 test("a published source, archive, or metadata change needs a new version", async (t) => {
   const root = await fixture(t);
   const source = join(root, "apps/cove/japanese-review-book/versions/2.1.0/package/index.html");

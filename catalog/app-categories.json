@@ -1,0 +1,172 @@
+{
+  "groups": [
+    {
+      "id": "education",
+      "label": "Education",
+      "topics": [
+        {
+          "id": "language-learning",
+          "label": "Language learning"
+        },
+        {
+          "id": "study-review",
+          "label": "Study & review"
+        },
+        {
+          "id": "courses-tutorials",
+          "label": "Courses & tutorials"
+        },
+        {
+          "id": "educational-games",
+          "label": "Educational games"
+        }
+      ]
+    },
+    {
+      "id": "reading-research",
+      "label": "Reading & research",
+      "topics": [
+        {
+          "id": "reading-companions",
+          "label": "Reading companions"
+        },
+        {
+          "id": "reading-lists",
+          "label": "Reading lists"
+        },
+        {
+          "id": "reference",
+          "label": "Reference & dictionaries"
+        },
+        {
+          "id": "research-tools",
+          "label": "Research tools"
+        }
+      ]
+    },
+    {
+      "id": "productivity",
+      "label": "Productivity",
+      "topics": [
+        {
+          "id": "tasks-planning",
+          "label": "Tasks & planning"
+        },
+        {
+          "id": "notes-journals",
+          "label": "Notes & journals"
+        },
+        {
+          "id": "personal-organization",
+          "label": "Personal organization"
+        },
+        {
+          "id": "focus-time",
+          "label": "Focus & time management"
+        }
+      ]
+    },
+    {
+      "id": "entertainment",
+      "label": "Entertainment",
+      "topics": [
+        {
+          "id": "casual-games",
+          "label": "Casual games"
+        },
+        {
+          "id": "puzzles-trivia",
+          "label": "Puzzles & trivia"
+        },
+        {
+          "id": "tarot-reflection",
+          "label": "Tarot & reflection"
+        },
+        {
+          "id": "media-fandom",
+          "label": "Media & fandom"
+        }
+      ]
+    },
+    {
+      "id": "creativity",
+      "label": "Creativity",
+      "topics": [
+        {
+          "id": "writing",
+          "label": "Writing"
+        },
+        {
+          "id": "design-illustration",
+          "label": "Design & illustration"
+        },
+        {
+          "id": "music-audio",
+          "label": "Music & audio"
+        },
+        {
+          "id": "photo-video",
+          "label": "Photo & video"
+        }
+      ]
+    },
+    {
+      "id": "lifestyle",
+      "label": "Lifestyle",
+      "topics": [
+        {
+          "id": "habits-wellbeing",
+          "label": "Habits & wellbeing"
+        },
+        {
+          "id": "cooking",
+          "label": "Cooking & recipes"
+        },
+        {
+          "id": "travel",
+          "label": "Travel & places"
+        },
+        {
+          "id": "personal-finance",
+          "label": "Personal finance"
+        }
+      ]
+    },
+    {
+      "id": "utilities",
+      "label": "Utilities",
+      "topics": [
+        {
+          "id": "files-conversion",
+          "label": "Files & conversion"
+        },
+        {
+          "id": "calculators",
+          "label": "Calculators"
+        },
+        {
+          "id": "developer-tools",
+          "label": "Developer tools"
+        },
+        {
+          "id": "accessibility",
+          "label": "Accessibility tools"
+        }
+      ]
+    }
+  ],
+  "assignments": {
+    "bookshelf/reading-inbox": [
+      "reading-lists",
+      "personal-organization"
+    ],
+    "cove/japanese-review-book": [
+      "study-review",
+      "language-learning"
+    ],
+    "reading-room/furi-reader": [
+      "language-learning",
+      "reading-companions"
+    ]
+  }
+}

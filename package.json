@@ -7,6 +7,7 @@
   },
   "scripts": {
     "apps:build": "node scripts/browser-app-distribution.mjs build",
+    "apps:catalog": "node scripts/browser-app-distribution.mjs catalog",
     "apps:check": "node scripts/browser-app-distribution.mjs check",
     "apps:baseline": "node scripts/check-published-baseline.mjs",
     "apps:validate": "node scripts/browser-app-distribution.mjs validate",

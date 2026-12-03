@@ -1,8 +1,8 @@
 # Cove Apps
 
 This is the source and release repository for Cove browser Apps. CoveWeb reads
-the checked-in catalog and copies the matching immutable `.coveapp` files into
-its public download paths. CoveWeb does not build or edit App releases.
+the checked-in catalog and serves the matching immutable `.coveapp` files at
+the catalog's download URLs.
 
 ## Layout
 
@@ -12,6 +12,7 @@ its public download paths. CoveWeb does not build or edit App releases.
 | `apps/<publisher>/<app>/versions/<version>/release.json` | Channel, supported host version, and collection details for a published version |
 | `apps/<publisher>/<app>/package.json` | pnpm workspace metadata, outside the App archive |
 | `catalog/browser-app-index.json` | Generated public catalog (`cove.browser-app/1`) consumed by CoveWeb |
+| `catalog/app-categories.json` | Category groups, topics and assignments by App identity |
 | `catalog/migration-baseline.json` | Fixed record of the four pre-migration releases |
 | `releases/<publisher>/<app>/<version>.coveapp` | Immutable downloadable archive |
 | `contracts/<host-version>/` | Immutable stable author-kit snapshot used for compatibility checks |
@@ -91,6 +92,21 @@ The acceptance uses a temporary Cove data directory and a labelled local model
 fixture. It downloads from the running CoveWeb site, installs and updates the
 Apps, and checks their main flows. It does not use personal data or a Provider
 Key.
+
+## Classify Apps
+
+Define broad groups and their topics in `catalog/app-categories.json`. Use
+unique lowercase IDs and keep them stable when changing display labels. Assign
+each published App one or more topic IDs using its `publisher/app` identity.
+Choose the most representative topic first for the collection card. An App can
+appear in several groups, and every version uses the same topic assignment.
+Apps without an assignment keep the category recorded in their release.
+
+Use `pnpm apps:catalog` for category-only changes. It verifies the existing
+releases and regenerates the index without a Cove CLI. Then sync the updated
+index with `pnpm apps:sync` in CoveWeb. CoveWeb lists groups and topics as Apps
+are assigned to them. For a new App, add its topics before running
+`pnpm apps:build` with the release.
 
 ## Add or publish a version
 

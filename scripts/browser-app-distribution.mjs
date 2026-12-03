@@ -16,6 +16,7 @@ import {
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual } from "node:util";
+import { validateAppClassification } from "./app-classification.mjs";
 import { archiveResources } from "./zip-manifest.mjs";
 
 const project = fileURLToPath(new URL("../", import.meta.url));
@@ -246,7 +247,8 @@ export async function browserDistribution({
   signingKeys,
   hostClis,
 } = {}) {
-  if (!["check", "validate", "build"].includes(mode)) throw new Error(`Unknown mode: ${mode}`);
+  if (!["check", "validate", "build", "catalog"].includes(mode)) throw new Error(`Unknown mode: ${mode}`);
+  const writeIndex = mode === "build" || mode === "catalog";
   if (!["all", "stable", "previous", "preview"].includes(channel)) throw new Error(`Unknown channel: ${channel}`);
   const configuredCli = cli ?? process.env.COVEAPP_CLI;
   if (mode === "validate" && channel === "all")
@@ -283,6 +285,11 @@ export async function browserDistribution({
   if (previous.size !== prior.releases.length) throw new Error("Duplicate indexed release.");
   const all = await appVersions(root);
   const published = all.filter((item) => item.metadata);
+  const classificationPath = join(root, "catalog", "app-categories.json");
+  const classification = await exists(classificationPath) ? await readJSON(classificationPath) : undefined;
+  if (classification === undefined && prior.classification !== undefined)
+    throw new Error("The published App classification source is missing.");
+  validateAppClassification(classification, new Set(published.map((item) => `${item.publisher}/${item.app}`)));
   for (const item of published) {
     checkMetadata(item);
     const { name, description, capabilities } = item.manifest;
@@ -305,7 +312,7 @@ export async function browserDistribution({
   let stageIndex = 0;
   let staging;
   try {
-    if (mode === "build") {
+    if (writeIndex) {
       await mkdir(join(root, ".artifacts"), { recursive: true });
       staging = await mkdtemp(join(root, ".artifacts", "browser-app-build-"));
     }
@@ -360,11 +367,12 @@ export async function browserDistribution({
       if (!expectedArchives.has(path))
         throw new Error(`Unindexed release archive: ${relative(root, path).split(sep).join("/")}`);
     const output = { format, releases };
+    if (classification !== undefined) output.classification = classification;
     const outputBytes = Buffer.from(JSON.stringify(output, null, 2) + "\n");
     if (outputBytes.length > maxIndexBytes)
       throw new Error("Browser App index exceeds the website's 8 MiB limit.");
-    if (mode !== "build" && JSON.stringify(prior) !== JSON.stringify(output))
-      throw new Error("Catalog differs from App source or release archive.");
+    if (!writeIndex && JSON.stringify(prior) !== JSON.stringify(output))
+      throw new Error("Catalog differs from App source, classification, or release archive.");
     if (mode === "validate" || mode === "build") {
       for (const item of all) {
         const selectedChannel = item.metadata?.channel ?? "preview";
@@ -379,7 +387,7 @@ export async function browserDistribution({
         }
       }
     }
-    if (mode === "build") {
+    if (writeIndex) {
       for (const entry of staged) {
         await mkdir(dirname(entry.target), { recursive: true });
         await link(entry.output, entry.target);
@@ -402,5 +410,5 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const mode = process.argv[2] ?? "check";
   const channel = process.argv[3] ?? "all";
   const releases = await browserDistribution({ mode, channel });
-  console.log(`${releases.length} browser App releases verified${mode === "build" ? "; catalog updated" : ""}.`);
+  console.log(`${releases.length} browser App releases verified${["build", "catalog"].includes(mode) ? "; catalog updated" : ""}.`);
 }
