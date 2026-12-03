@@ -41,6 +41,20 @@ follow that preference. Saved questions, readings, and reflections keep
 their original text. Use the same `personal/arcana-atlas` copy to keep its
 journal and draft when updating from 1.1.0.
 
+## Local workflow Apps
+
+Receipt Ledger, Product Image Studio, Interview Notes, and Recipe Prep each
+have a stable 0.1.0 package for Cove 0.1.0-beta.17. Receipt Ledger reads
+a PNG with a vision model or imports receipt text. Product Image Studio
+prepares listing copy from a PNG and product facts. Interview Notes works
+with pasted or imported transcripts. Recipe Prep scales servings, combines
+shopping lists, and reads individual steps aloud.
+
+Receipt Ledger, Product Image Studio, and Interview Notes also have 0.2.0
+preview packages for development hosts with SDK 1.5. They add local OCR for
+images and PDFs, foreground removal, and audio transcription respectively.
+Install the optional local model in Cove for these operations.
+
 ## Check the repository
 
 Use Node 22 or newer and pnpm 10.11.0:

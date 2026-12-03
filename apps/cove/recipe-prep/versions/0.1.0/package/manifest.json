@@ -1,0 +1,38 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "recipe-prep",
+  "name": "Recipe Prep",
+  "description": "Scale recipes, combine shopping lists, and hear the cooking step you select.",
+  "version": "0.1.0",
+  "min_host_version": "0.1.0-beta.17",
+  "entry": "index.html",
+  "capabilities": [
+    "ai.generate",
+    "chat.attach",
+    "files.save",
+    "files.open",
+    "speech.speak"
+  ],
+  "actions": [
+    {
+      "name": "entries.recent",
+      "description": "Choose recent recipe prep records",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "entries.recent",
+    "fields": [
+      {
+        "name": "content",
+        "description": "A bounded excerpt of a reviewed saved entry."
+      }
+    ]
+  }
+}

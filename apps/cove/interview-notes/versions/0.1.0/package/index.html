@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview Notes</title>
+<link rel="stylesheet" href="style.css">
+<script src="/cove-sdk.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body class="interview"><main>
+<header><h1>Interview Notes</h1><p>Review a local transcript, organize interview notes, and share exact excerpts with Cove Chat.</p></header>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<div class="grid">
+<div class="stack"><section class="panel"><h2>Interview transcript</h2>
+<label for="title">Interview title<input id="title" data-editor maxlength="120"  disabled></label><div class="toolbar"><button type="button" id="import-source" data-action disabled data-method="files.open">Import transcript</button></div><label for="transcript">Transcript<textarea id="transcript" data-editor maxlength="24000" rows="10"  disabled></textarea></label><div class="toolbar"><button type="button" id="pick-quote" data-action disabled>Use selected passage</button>
+<button type="button" id="summarize" data-action disabled data-method="ai.generate">Draft notes</button><button type="button" id="cancel-ai" hidden>Cancel AI</button></div></section>
+<section class="panel"><h2>Selected passage</h2>
+<label for="quote">Exact passage<textarea id="quote" data-editor maxlength="1400" rows="3" readonly disabled></textarea></label><div class="toolbar"><button type="button" id="send-quote" data-action disabled data-method="chat.addToDraft">Add passage to Chat</button></div></section></div>
+<div class="stack"><section class="panel"><h2>Review and save</h2>
+<label for="notes">Findings, open questions, and next steps<textarea id="notes" data-editor maxlength="7000" rows="9"  disabled></textarea></label><div class="toolbar"><button type="button" id="save" data-action disabled class="primary">Save</button>
+<button type="button" id="new" data-action disabled>New</button>
+<button type="button" id="send" data-action disabled data-method="chat.addToDraft">Add to Chat draft</button></div><div class="toolbar"><button type="button" id="export" data-action disabled data-method="files.save">Download interview Markdown</button></div></section>
+<section class="panel"><h2>Recent interviews</h2>
+<div id="saved" class="entries"></div></section></div>
+</div>
+</main></body>
+</html>

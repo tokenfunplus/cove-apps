@@ -239,6 +239,63 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "interview-notes",
+        "name": "Interview Notes",
+        "description": "Review a local transcript, organize interview notes, and share exact excerpts with Cove Chat.",
+        "version": "0.1.0",
+        "min_host_version": "0.1.0-beta.17",
+        "entry": "index.html",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "files.save",
+          "files.open"
+        ],
+        "actions": [
+          {
+            "name": "entries.recent",
+            "description": "Choose recent interview notes records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "entries.recent",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A bounded excerpt of a reviewed saved entry."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.17",
+      "category": "Productivity",
+      "artwork": "interview-notes",
+      "features": [
+        "Import a text transcript or paste it into the editor",
+        "Draft findings, follow-up questions and next steps, then review them against the transcript",
+        "Select a verbatim passage for Cove Chat or export the interview as Markdown"
+      ],
+      "sections": [
+        "Interview transcript",
+        "Selected passage",
+        "Review and save"
+      ],
+      "download_url": "/apps/cove/interview-notes/0.1.0.coveapp",
+      "digest": "9ceef777fbf1ef7acdf22dbfa30ddde844518dc0f45fbe1ab5dc51fd8e0937a5",
+      "source_digest": "e2812ba7d0a331383a14f45257989348d96977119b2adf89bb11c590065b0d26",
+      "bytes": 7639
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "japanese-review-book",
         "name": "Japanese Review Book",
         "description": "Turn study material into your own questions, review what is due, and keep your progress on this Mac.",
@@ -347,6 +404,63 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "product-image-studio",
+        "name": "Product Image Studio",
+        "description": "Turn product photos and verified details into listing copy and image alt text.",
+        "version": "0.1.0",
+        "min_host_version": "0.1.0-beta.17",
+        "entry": "index.html",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "files.save",
+          "images.recognize"
+        ],
+        "actions": [
+          {
+            "name": "entries.recent",
+            "description": "Choose recent product image studio records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "entries.recent",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A bounded excerpt of a reviewed saved entry."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.17",
+      "category": "Creativity",
+      "artwork": "product-image-studio",
+      "features": [
+        "Describe a PNG with a vision model and review the visible details",
+        "Draft a listing title, image alt text and description from verified product facts",
+        "Save listing copy locally, export Markdown or add it to a Cove Chat draft"
+      ],
+      "sections": [
+        "Product details",
+        "Listing copy",
+        "Recent listings"
+      ],
+      "download_url": "/apps/cove/product-image-studio/0.1.0.coveapp",
+      "digest": "2692b0e13ae890dbfd51f31acdda116c937cd0d1d41bf42fa8c5d41f38bf812b",
+      "source_digest": "b6763d5a851b805b6769b6612d687b0840ab3ebf6b8b40c957ca69fca62eb19b",
+      "bytes": 7297
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "bookshelf",
         "app": "reading-inbox",
         "name": "Reading Inbox",
@@ -444,6 +558,122 @@
       "digest": "9db0c7648b6eb112f5305663f43e6781b82efcb7020bee1ebae904246d2c9210",
       "source_digest": "18e476201b395700a0fef80bc0210ef7a461552d317139f6fb47e3afd85bea9f",
       "bytes": 10551
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "receipt-ledger",
+        "name": "Receipt Ledger",
+        "description": "Review receipt text, record exact amounts, and export a local expense ledger.",
+        "version": "0.1.0",
+        "min_host_version": "0.1.0-beta.17",
+        "entry": "index.html",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "files.save",
+          "files.open",
+          "images.recognize"
+        ],
+        "actions": [
+          {
+            "name": "entries.recent",
+            "description": "Choose recent receipt ledger records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "entries.recent",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A bounded excerpt of a reviewed saved entry."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.17",
+      "category": "Personal finance",
+      "artwork": "receipt-ledger",
+      "features": [
+        "Read receipt text from a PNG with a vision model, paste a receipt, or import a text file",
+        "Check the merchant, date, currency and exact amount before saving",
+        "Export saved receipts as CSV or add an entry to a Cove Chat draft"
+      ],
+      "sections": [
+        "Receipt source",
+        "Review the receipt",
+        "Recent receipts"
+      ],
+      "download_url": "/apps/cove/receipt-ledger/0.1.0.coveapp",
+      "digest": "36887d705e6a9db95eb2c0ee60636129d113c7ab38fcce79b6db8c42cbcc7a5c",
+      "source_digest": "52a363e66d2c74c2ad21259295a246433d03708022e563f3f477bfff2a41c1c2",
+      "bytes": 8411
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "recipe-prep",
+        "name": "Recipe Prep",
+        "description": "Scale recipes, combine shopping lists, and hear the cooking step you select.",
+        "version": "0.1.0",
+        "min_host_version": "0.1.0-beta.17",
+        "entry": "index.html",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "files.save",
+          "files.open",
+          "speech.speak"
+        ],
+        "actions": [
+          {
+            "name": "entries.recent",
+            "description": "Choose recent recipe prep records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "entries.recent",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A bounded excerpt of a reviewed saved entry."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.17",
+      "category": "Lifestyle",
+      "artwork": "recipe-prep",
+      "features": [
+        "Turn a pasted recipe into editable ingredients and cooking steps",
+        "Scale servings and combine compatible quantities across saved recipes",
+        "Export a shopping checklist or listen to the selected cooking step"
+      ],
+      "sections": [
+        "Recipe editor",
+        "Cooking steps",
+        "Shopping list"
+      ],
+      "download_url": "/apps/cove/recipe-prep/0.1.0.coveapp",
+      "digest": "5c0c242ebd81343e647488887b7be58cb1fe74707f5e362ba491c39619533438",
+      "source_digest": "dd01a94ae50ae7b214f5fc465a417eacf42227c34d12e6bb76100ed26710f5f8",
+      "bytes": 10396
     },
     {
       "manifest": {
@@ -592,6 +822,182 @@
       "digest": "9bba2e3d96a6a8f24170f04c423c04d575d0ff78270abf3b85e5453a9c185a7d",
       "source_digest": "04e78d81492b740b53c1b6795c832fd8782f9c93160bd577154d944e6ea094d6",
       "bytes": 7351
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "interview-notes",
+        "name": "Interview Notes",
+        "description": "Review a local transcript, organize interview notes, and share exact excerpts with Cove Chat.",
+        "version": "0.2.0",
+        "min_host_version": "0.1.0-beta.17",
+        "entry": "index.html",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "files.save",
+          "files.open",
+          "speech.transcribe"
+        ],
+        "actions": [
+          {
+            "name": "entries.recent",
+            "description": "Choose recent interview notes records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "entries.recent",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A bounded excerpt of a reviewed saved entry."
+            }
+          ]
+        }
+      },
+      "channel": "preview",
+      "host_version": null,
+      "category": "Productivity",
+      "artwork": "interview-notes",
+      "features": [
+        "Transcribe an audio file locally with Cove SDK 1.5",
+        "Import a text transcript or paste it into the editor",
+        "Draft findings, follow-up questions and next steps, then review them against the transcript",
+        "Select a verbatim passage for Cove Chat or export the interview as Markdown"
+      ],
+      "sections": [
+        "Interview transcript",
+        "Selected passage",
+        "Review and save"
+      ],
+      "download_url": "/apps/cove/interview-notes/0.2.0.coveapp",
+      "digest": "cf42f3beb4755c76e8328407814ec1c8d7a6ace313b44a798516fb3e6b872e11",
+      "source_digest": "62cf03f643a5a968be31654df1d31ff210695e794cbf9cfa6e4895a49ac19501",
+      "bytes": 7830
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "product-image-studio",
+        "name": "Product Image Studio",
+        "description": "Preview a cutout against multiple backgrounds and prepare reviewed listing copy.",
+        "version": "0.2.0",
+        "min_host_version": "0.1.0-beta.17",
+        "entry": "index.html",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "files.save",
+          "images.removeBackground",
+          "images.recognize"
+        ],
+        "actions": [
+          {
+            "name": "entries.recent",
+            "description": "Choose recent product image studio records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "entries.recent",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A bounded excerpt of a reviewed saved entry."
+            }
+          ]
+        }
+      },
+      "channel": "preview",
+      "host_version": null,
+      "category": "Creativity",
+      "artwork": "product-image-studio",
+      "features": [
+        "Preview a locally extracted foreground on checkerboard, light and dark backgrounds with Cove SDK 1.5",
+        "Describe a PNG with a vision model and review the visible details",
+        "Draft a listing title, image alt text and description from verified product facts",
+        "Save listing copy locally, export Markdown or add it to a Cove Chat draft"
+      ],
+      "sections": [
+        "Product details",
+        "Listing copy",
+        "Recent listings"
+      ],
+      "download_url": "/apps/cove/product-image-studio/0.2.0.coveapp",
+      "digest": "5d934c8b9a0b2c5000c0d1293d20ae9e31b996ea1680a8bd62d9a2d5c79a05eb",
+      "source_digest": "478793369b800ff87504402bfe9801d652e27d21944b2bc67bbce0bc3bef0c90",
+      "bytes": 7995
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "receipt-ledger",
+        "name": "Receipt Ledger",
+        "description": "Review receipt text, record exact amounts, and export a local expense ledger.",
+        "version": "0.2.0",
+        "min_host_version": "0.1.0-beta.17",
+        "entry": "index.html",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "files.save",
+          "files.open",
+          "images.extractText"
+        ],
+        "actions": [
+          {
+            "name": "entries.recent",
+            "description": "Choose recent receipt ledger records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "entries.recent",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A bounded excerpt of a reviewed saved entry."
+            }
+          ]
+        }
+      },
+      "channel": "preview",
+      "host_version": null,
+      "category": "Personal finance",
+      "artwork": "receipt-ledger",
+      "features": [
+        "Read image or PDF text locally with Cove SDK 1.5",
+        "Check the merchant, date, currency and exact amount before saving",
+        "Export saved receipts as CSV or add an entry to a Cove Chat draft"
+      ],
+      "sections": [
+        "Receipt source",
+        "Review the receipt",
+        "Recent receipts"
+      ],
+      "download_url": "/apps/cove/receipt-ledger/0.2.0.coveapp",
+      "digest": "bf09575e145d5707ab7b76d8c613e0bbf60b67dcc08dbfe831ffe92cbab6232f",
+      "source_digest": "a4602efa4be32e6efb04457c04dc40456c6ee7504862ddf3dfcc1e548fa8a193",
+      "bytes": 8337
     }
   ],
   "classification": {
@@ -756,9 +1162,26 @@
         "reading-lists",
         "personal-organization"
       ],
+      "cove/interview-notes": [
+        "notes-journals",
+        "research-tools",
+        "writing"
+      ],
       "cove/japanese-review-book": [
         "study-review",
         "language-learning"
+      ],
+      "cove/product-image-studio": [
+        "photo-video",
+        "writing"
+      ],
+      "cove/receipt-ledger": [
+        "personal-finance",
+        "personal-organization"
+      ],
+      "cove/recipe-prep": [
+        "cooking",
+        "tasks-planning"
       ],
       "personal/arcana-atlas": [
         "tarot-reflection",
