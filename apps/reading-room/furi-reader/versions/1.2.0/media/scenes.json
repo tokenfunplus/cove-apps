@@ -1,0 +1,58 @@
+{
+  "shots": [
+    {
+      "name": "reading-room",
+      "width": 1440,
+      "height": 765,
+      "ready": "#reader:not([hidden])",
+      "alt": "Furi Reader showing a Japanese passage and reading tools",
+      "caption": "Read a Japanese passage one sentence at a time."
+    },
+    {
+      "name": "sentence-guide",
+      "width": 1380,
+      "height": 910,
+      "ready": "#reader:not([hidden])",
+      "steps": [
+        { "click": "#editor-guide" },
+        { "waitFor": "#lesson .guide-origin" }
+      ],
+      "alt": "Furi Reader showing an editor's guide for a Japanese sentence",
+      "caption": "Open an editor's guide before asking a tutor."
+    },
+    {
+      "name": "notebook",
+      "width": 1380,
+      "height": 910,
+      "ready": "#reader:not([hidden])",
+      "steps": [
+        { "click": "#bookmark" },
+        { "waitText": { "selector": "#count", "text": "1" } },
+        { "click": "#lines .sentence:nth-child(2)" },
+        { "waitText": { "selector": "#position", "text": "Sentence 2" } },
+        { "click": "#bookmark" },
+        { "waitText": { "selector": "#count", "text": "2" } },
+        { "click": "#lines .sentence:nth-child(3)" },
+        { "waitText": { "selector": "#position", "text": "Sentence 3" } },
+        { "click": "#bookmark" },
+        { "waitText": { "selector": "#count", "text": "3" } },
+        { "click": "#book-tab" },
+        { "waitFor": "#saved > :nth-child(3)" }
+      ],
+      "alt": "Furi Reader notebook showing three saved Japanese sentences",
+      "caption": "Keep selected sentences in a local notebook."
+    },
+    {
+      "name": "compact-reader",
+      "width": 390,
+      "height": 844,
+      "ready": "#notebook:not([hidden])",
+      "steps": [
+        { "click": "#read-tab" },
+        { "waitFor": "#reader:not([hidden])" }
+      ],
+      "alt": "Furi Reader showing a Japanese passage in a narrow layout",
+      "caption": "Keep reading on a narrow screen."
+    }
+  ]
+}

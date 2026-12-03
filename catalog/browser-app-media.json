@@ -1,0 +1,45 @@
+{
+  "origin": "https://x9qnygm4wrhtkt5w.public.blob.vercel-storage.com",
+  "apps": {
+    "reading-room/furi-reader": {
+      "cover": {
+        "path": "/mini-apps/reading-room/furi-reader/1.2.0/cover-d9a8d42187ff.webp",
+        "width": 1050,
+        "height": 700,
+        "alt": "Illustration of a Japanese canal and footbridge after a rain shower"
+      },
+      "screenshots": {
+        "1.2.0": [
+          {
+            "path": "/mini-apps/reading-room/furi-reader/1.2.0/reading-room-1d4dd4cf630c.webp",
+            "width": 1440,
+            "height": 765,
+            "alt": "Furi Reader with a Japanese passage on the left and its study guide on the right",
+            "caption": "Choose a passage and study it one sentence at a time."
+          },
+          {
+            "path": "/mini-apps/reading-room/furi-reader/1.2.0/sentence-guide-40eaa76e2ea3.webp",
+            "width": 1380,
+            "height": 910,
+            "alt": "The editor’s guide with the English meaning and usage note for the selected Japanese sentence",
+            "caption": "Compare a sentence with its translation and usage notes."
+          },
+          {
+            "path": "/mini-apps/reading-room/furi-reader/1.2.0/notebook-be8745d294f4.webp",
+            "width": 1380,
+            "height": 910,
+            "alt": "Furi Reader notebook showing a saved sentence from After the Rain",
+            "caption": "Return to saved sentences in your notebook."
+          },
+          {
+            "path": "/mini-apps/reading-room/furi-reader/1.2.0/compact-reader-6854653e072f.webp",
+            "width": 390,
+            "height": 844,
+            "alt": "Furi Reader in a narrow window with a Japanese passage above the listening controls",
+            "caption": "Read and listen in a compact window."
+          }
+        ]
+      }
+    }
+  }
+}

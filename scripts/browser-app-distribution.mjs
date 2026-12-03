@@ -18,10 +18,12 @@ import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual } from "node:util";
 import { validateAppClassification } from "./app-classification.mjs";
 import { archiveResources } from "./zip-manifest.mjs";
+import { packageBlobPath } from "./blob-store.mjs";
+import { addedBlobReleaseKeys, readCatalogAtRef } from "./publication-baseline.mjs";
 
 const project = fileURLToPath(new URL("../", import.meta.url));
 const format = "cove.browser-app/1";
-const maxIndexBytes = 8 * 1024 * 1024;
+const maxIndexBytes = 32 * 1024 * 1024;
 const maxArchiveBytes = 32 * 1024 * 1024;
 const identityPart = /^[a-z][a-z0-9-]{0,63}$/;
 const versionPart = /^(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})$/;
@@ -109,11 +111,10 @@ async function appVersions(root) {
         if (manifest.format !== format || manifest.publisher !== publisher ||
             manifest.app !== app || manifest.version !== version)
           throw new Error(`Manifest identity differs from its source path: ${directory}`);
-        const resources = await sourceResources(source);
-        const digest = digestResources(resources);
+        const digest = digestResources(await sourceResources(source));
         const metadata = await exists(join(directory, "release.json"))
           ? await readJSON(join(directory, "release.json")) : null;
-        versions.push({ publisher, app, version, source, manifest, digest, resources, metadata });
+        versions.push({ publisher, app, version, source, manifest, digest, metadata });
       }
     }
   }
@@ -174,6 +175,45 @@ async function stageNewRelease(cli, item, output, signingKey, root) {
   }
   runCLI(cli, ["validate", output]);
   return readFile(output);
+}
+
+export async function buildPackageArchive({
+  root = project,
+  release,
+  cli,
+  hostClis = process.env.COVEAPP_HOST_CLIS ? JSON.parse(process.env.COVEAPP_HOST_CLIS) : {},
+  previewCli = process.env.COVEAPP_PREVIEW_CLI,
+  signingKey = process.env.COVEAPP_SIGNING_KEY,
+  signingKeys = process.env.COVEAPP_SIGNING_KEYS ? JSON.parse(process.env.COVEAPP_SIGNING_KEYS) : {},
+} = {}) {
+  const { publisher, app, version } = release.manifest;
+  const key = `${publisher}/${app}/${version}`;
+  if (!release.package_blob_path ||
+      release.package_blob_path !== packageBlobPath({ publisher, app, version }, release.digest))
+    throw new Error(`Invalid Blob package path: ${key}`);
+  const source = join(root, "apps", publisher, app, "versions", version, "package");
+  const metadata = await readJSON(join(root, "apps", publisher, app, "versions", version, "release.json"));
+  const selectedCLI = metadata.host_version ? hostClis[metadata.host_version] ?? cli : previewCli ?? cli;
+  if (!selectedCLI) throw new Error(`Set a compatible Cove CLI for ${key}.`);
+  const resources = await sourceResources(source);
+  if (digestResources(resources) !== release.source_digest)
+    throw new Error(`Source digest differs from published release: ${key}`);
+  await mkdir(join(root, ".artifacts"), { recursive: true });
+  const directory = await mkdtemp(join(root, ".artifacts", "browser-app-publish-"));
+  try {
+    const output = join(directory, `${version}.coveapp`);
+    const raw = await stageNewRelease(selectedCLI, { source, metadata, publisher, app, version }, output,
+      signingKeys[`${publisher}/${app}`] ?? signingKey, root);
+    if (raw.length !== release.bytes || sha(raw) !== release.digest)
+      throw new Error(`Built archive differs from published digest: ${key}`);
+    const signer = verifyArchiveResources({ publisher, app, version, manifest: release.manifest,
+      metadata, resources }, raw);
+    if ((release.signer ?? null) !== signer)
+      throw new Error(`Built archive signer differs from published release: ${key}`);
+    return raw;
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
 }
 
 function verifyArchiveResources(item, bytes) {
@@ -246,6 +286,7 @@ export async function browserDistribution({
   signingKey = process.env.COVEAPP_SIGNING_KEY,
   signingKeys,
   hostClis,
+  buildKeys,
 } = {}) {
   if (!["check", "validate", "build", "catalog"].includes(mode)) throw new Error(`Unknown mode: ${mode}`);
   const writeIndex = mode === "build" || mode === "catalog";
@@ -269,10 +310,11 @@ export async function browserDistribution({
   const cliFor = (item) => item.metadata?.host_version
     ? hostCliMap[item.metadata.host_version] ?? (mode === "validate" ? configuredCli : cli)
     : process.env.COVEAPP_PREVIEW_CLI ?? configuredCli;
+  const selectedBuildKeys = buildKeys === undefined ? null : new Set(buildKeys);
   const indexPath = join(root, "catalog", "browser-app-index.json");
   const priorBytes = await readFile(indexPath);
   if (priorBytes.length > maxIndexBytes)
-    throw new Error("Browser App index exceeds the website's 8 MiB limit.");
+    throw new Error("Browser App index exceeds the website's 32 MiB limit.");
   const prior = JSON.parse(priorBytes.toString("utf8"));
   if (prior.format !== format || !Array.isArray(prior.releases))
     throw new Error("Invalid browser App index.");
@@ -318,35 +360,53 @@ export async function browserDistribution({
       const target = join(root, "releases", item.publisher, item.app, `${item.version}.coveapp`);
       const saved = previous.get(key);
       const archived = await exists(target);
+      const shouldBuild = mode === "build" && (!saved || selectedBuildKeys?.has(key));
+      const selectedKey = keyMap[`${item.publisher}/${item.app}`] ?? signingKey;
+      const deferSignedBuild = shouldBuild && saved?.package_blob_path &&
+        item.metadata.signing === "ed25519" && !selectedKey &&
+        process.env.COVEAPP_SKIP_SIGNED_REBUILD === "1";
       let raw;
-      if (mode === "build" && !saved) {
+      if (shouldBuild && !deferSignedBuild) {
         const selectedCLI = cliFor(item);
         if (!selectedCLI) throw new Error(`Set a compatible Cove CLI for ${key}.`);
         const output = join(staging, `release-${stageIndex++}.coveapp`);
-        const selectedKey = keyMap[`${item.publisher}/${item.app}`] ?? signingKey;
         raw = await stageNewRelease(selectedCLI, item, output, selectedKey, root);
         if (archived) {
           if (!(await readFile(target)).equals(raw))
             throw new Error(`Preexisting archive differs from the reproducible build: ${key}`);
         } else staged.push({ output, target });
-      } else {
-        if (!archived) throw new Error(`Published archive is missing: ${key}`);
+      } else if (archived) {
         raw = await readFile(target);
+      } else if (!saved?.package_blob_path) {
+        throw new Error(`Published archive is missing: ${key}`);
       }
-      if (raw.subarray(0, 2).toString() !== "PK") throw new Error(`Release is not a ZIP archive: ${key}`);
-      if (raw.length > maxArchiveBytes)
+      if (raw && raw.subarray(0, 2).toString() !== "PK")
+        throw new Error(`Release is not a ZIP archive: ${key}`);
+      if (raw && raw.length > maxArchiveBytes)
         throw new Error(`Release exceeds the website's 32 MiB archive limit: ${key}`);
-      const signer = verifyArchiveResources(item, raw);
+      if (!raw && (!/^[a-f0-9]{64}$/.test(saved.digest) ||
+          !Number.isSafeInteger(saved.bytes) || saved.bytes < 2 || saved.bytes > maxArchiveBytes ||
+          saved.package_blob_path !== packageBlobPath(item, saved.digest)))
+        throw new Error(`Invalid Blob package metadata: ${key}`);
+      const resources = raw ? await sourceResources(item.source) : null;
+      const signer = raw ? verifyArchiveResources({ ...item, resources }, raw) : saved.signer ?? null;
+      if (item.metadata.signing === "ed25519" && !signer)
+        throw new Error(`Signed release lacks a signer: ${key}`);
+      if (item.metadata.signing !== "ed25519" && signer)
+        throw new Error(`Unsigned release has a signer: ${key}`);
       signatures.push({ publisher: item.publisher, app: item.app, version: item.version, signer });
       const { signing: _signing, ...publicMetadata } = item.metadata;
       const release = {
         manifest: item.manifest,
         ...publicMetadata,
         download_url: `/apps/${key}.coveapp`,
-        digest: sha(raw),
+        digest: raw ? sha(raw) : saved.digest,
         source_digest: item.digest,
-        bytes: raw.length,
+        bytes: raw ? raw.length : saved.bytes,
       };
+      if (saved?.package_blob_path || !saved)
+        release.package_blob_path = packageBlobPath(item, release.digest);
+      if (signer) release.signer = signer;
       if (saved && JSON.stringify(saved) !== JSON.stringify(release))
         throw new Error(`Published release is immutable; use a new version: ${key}`);
       releases.push(release);
@@ -367,7 +427,7 @@ export async function browserDistribution({
     if (classification !== undefined) output.classification = classification;
     const outputBytes = Buffer.from(JSON.stringify(output, null, 2) + "\n");
     if (outputBytes.length > maxIndexBytes)
-      throw new Error("Browser App index exceeds the website's 8 MiB limit.");
+      throw new Error("Browser App index exceeds the website's 32 MiB limit.");
     if (!writeIndex && JSON.stringify(prior) !== JSON.stringify(output))
       throw new Error("Catalog differs from App source, classification, or release archive.");
     if (mode === "validate" || mode === "build") {
@@ -380,7 +440,8 @@ export async function browserDistribution({
         if (item.metadata) {
           const target = join(root, "releases", item.publisher, item.app, `${item.version}.coveapp`);
           const stagedEntry = staged.find((entry) => entry.target === target);
-          runCLI(selectedCLI, ["validate", stagedEntry?.output ?? target]);
+          if (stagedEntry || await exists(target))
+            runCLI(selectedCLI, ["validate", stagedEntry?.output ?? target]);
         }
       }
     }
@@ -405,7 +466,11 @@ export async function browserDistribution({
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const mode = process.argv[2] ?? "check";
-  const channel = process.argv[3] ?? "all";
-  const releases = await browserDistribution({ mode, channel });
+  const channel = mode === "validate" ? process.argv[3] ?? "all" : "all";
+  const baselineRef = mode === "build" ? process.argv[3] : undefined;
+  const buildKeys = baselineRef
+    ? addedBlobReleaseKeys(await readJSON(join(project, "catalog", "browser-app-index.json")),
+      readCatalogAtRef(project, baselineRef)) : undefined;
+  const releases = await browserDistribution({ mode, channel, buildKeys });
   console.log(`${releases.length} browser App releases verified${["build", "catalog"].includes(mode) ? "; catalog updated" : ""}.`);
 }
