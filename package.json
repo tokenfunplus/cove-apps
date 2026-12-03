@@ -21,6 +21,8 @@
     "check": "pnpm apps:check && pnpm apps:media:check && pnpm test"
   },
   "dependencies": {
-    "@vercel/blob": "^2.9.0"
+    "@vercel/blob": "^2.9.0",
+    "proper-lockfile": "4.1.2",
+    "webp-wasm": "1.0.3"
   }
 }

@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { downloadPublishedArchive } from "../scripts/published-download.mjs";
 
 const website = "https://www.hicove.io";
-const blobPath = "mini-app-packages/example/reader/1.0.0/" + "a".repeat(64) + ".coveapp";
+const blobPath = "mini-app-packages/example/reader/1.0.0/" + "a".repeat(64) + "/1.0.0.coveapp";
 const release = {
   download_url: "/apps/example/reader/1.0.0.coveapp",
   package_blob_path: blobPath,

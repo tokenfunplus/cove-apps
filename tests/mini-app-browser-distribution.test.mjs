@@ -17,6 +17,7 @@ import {
   checkPublishedBaseline,
 } from "../scripts/check-published-baseline.mjs";
 import { archiveResources } from "../scripts/zip-manifest.mjs";
+import { publishBrowserApps } from "../scripts/publish-browser-apps.mjs";
 import {
   localDate,
   deferredDate,
@@ -310,7 +311,7 @@ test("the Cove CLI can add a new stable without changing old archives", {
   const added = result.find((release) => release.manifest.app === "reading-inbox" &&
     release.manifest.version === "2.2.0");
   assert.equal(added.package_blob_path,
-    `mini-app-packages/bookshelf/reading-inbox/2.2.0/${added.digest}.coveapp`);
+    `mini-app-packages/bookshelf/reading-inbox/2.2.0/${added.digest}/2.2.0.coveapp`);
   const rebuilt = await buildPackageArchive({ root, release: added, cli: process.env.COVEAPP_CLI });
   assert.equal(createHash("sha256").update(rebuilt).digest("hex"), added.digest);
   assert.equal(result.filter((release) => release.manifest.app === "reading-inbox" &&
@@ -347,6 +348,28 @@ test("signed releases use an external key and can resume from a matching archive
     release: first.find((release) => release.manifest.version === "2.2.0"),
     cli, signingKey: key,
   })).digest("hex"), first.find((release) => release.manifest.version === "2.2.0").digest);
+
+  const signedRelease = first.find((release) => release.manifest.version === "2.2.0");
+  const signedBytes = await readFile(firstArchive);
+  const stored = new Map([[signedRelease.package_blob_path, signedBytes]]);
+  const blobClient = {
+    list: async () => ({ blobs: [...stored].map(([pathname, bytes]) =>
+      ({ pathname, size: bytes.length })), hasMore: false }),
+    get: async (pathname) => {
+      const bytes = stored.get(pathname);
+      return bytes ? { statusCode: 200, stream: new Response(bytes).body } : null;
+    },
+    put: async () => { throw new Error("The signed package was already uploaded."); },
+  };
+  await rm(firstArchive);
+  const publish = { root, all: true, token: "test", blobClient,
+    buildArchive: async () => { throw new Error("CI must not need the signing key."); } };
+  assert.deepEqual(await publishBrowserApps(publish), ["bookshelf/reading-inbox/2.2.0"]);
+  const corrupt = Buffer.from(signedBytes);
+  corrupt[corrupt.length - 1] ^= 1;
+  stored.set(signedRelease.package_blob_path, corrupt);
+  await assert.rejects(publishBrowserApps(publish), /Stored archive differs/);
+  stored.set(signedRelease.package_blob_path, signedBytes);
 
   await cp(join(versions, "2.2.0"), join(versions, "2.3.0"), { recursive: true });
   const secondManifestPath = join(versions, "2.3.0/package/manifest.json");

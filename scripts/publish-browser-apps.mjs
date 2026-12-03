@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildPackageArchive } from "./browser-app-distribution.mjs";
+import { buildPackageArchive, verifyStoredPackageArchive } from "./browser-app-distribution.mjs";
 import { packageBlobPath } from "./blob-store.mjs";
 import { addedBlobReleaseKeys, readCatalogAtRef, releaseKey } from "./publication-baseline.mjs";
 
@@ -49,6 +49,7 @@ export async function publishBrowserApps({
   token = process.env.COVE_PACKAGE_BLOB_TOKEN,
   blobClient,
   buildArchive = buildPackageArchive,
+  verifyStoredArchive = verifyStoredPackageArchive,
 } = {}) {
   if (!all && !baselineRef) throw new Error("Pass --since <git-ref> or --all to publish browser Apps.");
   const catalog = JSON.parse(await readFile(join(root, "catalog/browser-app-index.json"), "utf8"));
@@ -74,6 +75,14 @@ export async function publishBrowserApps({
     if (storedSizes.has(pathname) && storedSizes.get(pathname) !== release.bytes)
       throw new Error(`Private Blob package size differs from catalog: ${key}`);
     if (!all && !newKeys.has(key) && storedSizes.has(pathname)) continue;
+    if (release.signer) {
+      const storedSigned = await readPrivateBlob(client, pathname, token);
+      if (storedSigned) {
+        await verifyStoredArchive({ root, release, bytes: storedSigned });
+        published.push(key);
+        continue;
+      }
+    }
     const bytes = await buildArchive({ root, release });
     if (bytes.length !== release.bytes || sha256(bytes) !== release.digest)
       throw new Error(`Built archive differs from published digest: ${key}`);

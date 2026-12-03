@@ -170,8 +170,10 @@ are assigned to them. For a new App, add its topics before running
    archives, and updates `catalog/browser-app-index.json` last. A new entry
    records a deterministic `package_blob_path` containing the full SHA-256.
    Locally built archives under `releases/` are ignored by Git; keep them for
-   review, but do not commit them. Failed builds roll back newly linked
-   archives; an interrupted build can reuse matching bytes on retry.
+   review, but do not commit them. Blob object paths keep the full SHA-256 in a
+   directory and the release version as the `.coveapp` filename. Failed builds
+   roll back newly linked archives; an interrupted build can reuse matching
+   bytes on retry.
 
    ```sh
    COVEAPP_HOST_CLIS='{"0.1.0-beta.15":"/path/to/beta15/coveapp","0.1.0-beta.16":"/path/to/beta16/coveapp","0.1.0-beta.17":"/path/to/beta17/coveapp"}' \
@@ -182,8 +184,9 @@ are assigned to them. For a new App, add its topics before running
    ```
 5. Capture real App screenshots with fixed scenes and isolated data, then
    review and upload the WebP images. An AI-generated cover can be added to
-   the descriptor before upload. The upload command verifies exact image
-   bytes, dimensions, and Blob read-back before updating the media catalog.
+   the descriptor before upload. The upload command decodes every static WebP,
+   verifies its dimensions and exact Blob read-back bytes, then updates the
+   media catalog under a file lock so parallel App uploads keep both entries.
 
    ```sh
    pnpm apps:media:capture reading-room/furi-reader@1.2.0 \
@@ -206,22 +209,30 @@ are assigned to them. For a new App, add its topics before running
    media, and digest changes together. CI reruns `pnpm apps:build origin/main`
    for added versions, checks that it reproduces the committed catalog, and
    fetches newly referenced public images to verify their bytes before merge.
-7. After the App PR enters `main`, the protected publish job runs
+7. For a new signed release, upload its package from a trusted key-holding
+   environment **before merging** the App PR. With the matching CLI, external
+   signing key and private Blob token configured, run
+   `pnpm apps:publish --since origin/main`. This verifies the locally rebuilt
+   package and reads back the uploaded bytes. Keep the signing key and token
+   outside Git and untrusted PR jobs.
+8. After the App PR enters `main`, the protected publish job runs
    `pnpm apps:publish --since <prior-main-sha>` with
    `COVE_PACKAGE_BLOB_TOKEN` and the pinned host CLIs. Once Blob-backed releases
    exist, every main push needs the private Blob token. The job pages through
    the package store and checks the size of every existing catalog package.
-   It rebuilds each new or missing archive, checks the digest, uploads missing
-   bytes without overwrite, and reads them back before triggering CoveWeb
-   synchronization.
+   It rebuilds unsigned new or missing archives, checks the digest, uploads
+   missing bytes without overwrite, and reads them back before triggering
+   CoveWeb synchronization. For a pre-uploaded signed archive, it checks the
+   exact Blob bytes, source resources, signer and cryptographic signature with
+   the pinned Cove CLI without needing the private signing key. A missing
+   signed archive fails publication before website synchronization.
    If two pushes upload the same package concurrently, the losing upload
    succeeds only after reading back and verifying the winner's exact bytes.
    `pnpm apps:publish --all` is an explicit repair and audit command.
-   A new signed release needs its existing per-App signing key provisioned as
-   `COVEAPP_SIGNING_KEY` or a `COVEAPP_SIGNING_KEYS` path map in the protected
-   publish environment. Publication fails before website sync if the key is
-   unavailable or the rebuilt bytes differ. Do not put keys or key material
-   in this repository or in PR workflows.
+   If a signed archive later needs repair, a trusted key holder can rerun
+   `pnpm apps:publish --all` with `COVEAPP_SIGNING_KEY` or a
+   `COVEAPP_SIGNING_KEYS` path map. Do not put keys or key material in this
+   repository or its CI workflows.
    The publish job also runs `pnpm apps:media:verify --since <prior-main-sha>`
    to fetch and check newly referenced public images. CoveWeb syncs catalog
    metadata into a reviewed website PR. New package and media bytes stay in

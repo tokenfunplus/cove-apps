@@ -8,5 +8,5 @@ export function packageBlobPath({ publisher, app, version }, digest) {
   if (!identityPart.test(publisher) || !identityPart.test(app) ||
       !versionPart.test(version) || !digestPart.test(digest))
     throw new Error("Invalid browser App Blob package identity or digest.");
-  return `mini-app-packages/${publisher}/${app}/${version}/${digest}.coveapp`;
+  return `mini-app-packages/${publisher}/${app}/${version}/${digest}/${version}.coveapp`;
 }

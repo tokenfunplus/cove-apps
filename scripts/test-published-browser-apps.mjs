@@ -24,6 +24,23 @@ const binary =
 const cli =
   process.env.COVEAPP_TEST_CLI ?? process.env.COVEAPP_CLI ?? join(repo, ".artifacts/coveapp");
 const website = process.env.COVEWEB_TEST_URL ?? "http://127.0.0.1:54977";
+function compareVersions(left, right) {
+  const a = left.split(".").map(Number);
+  const b = right.split(".").map(Number);
+  for (let index = 0; index < 3; index++) {
+    if (a[index] !== b[index]) return a[index] - b[index];
+  }
+  return 0;
+}
+const stableVersions = new Map();
+for (const release of index.releases) {
+  if (release.channel !== "stable") continue;
+  const { publisher, app, version } = release.manifest;
+  const key = `${publisher}/${app}`;
+  const previous = stableVersions.get(key);
+  if (!previous || compareVersions(version, previous) > 0)
+    stableVersions.set(key, version);
+}
 const work = await mkdtemp(join(tmpdir(), "cove-publication-"));
 const evidence = resolve(
   process.env.COVE_APP_EVIDENCE_DIR ??
@@ -375,17 +392,23 @@ try {
     mobile: false,
   });
   await navigate(website + "/apps");
-  const firstListedApp = index.releases.find((release) => release.channel === "stable")?.manifest.name;
-  if (!firstListedApp) throw new Error("The published App catalog has no stable App.");
+  const publishedApps = [...stableVersions.keys()].map((key) => `/apps/${key}`);
+  if (!publishedApps.length) throw new Error("The published App catalog has no stable App.");
   await until(
-    () =>
-      call((name) => document.body.textContent.includes(name), firstListedApp),
+    () => call((paths) => {
+      const status = document.querySelector("#app-results [role=status]")?.textContent.trim();
+      const expected = `${paths.length} ${paths.length === 1 ? "app" : "apps"}`;
+      return status === expected && [...document.querySelectorAll("#app-results a[href^='/apps/']")]
+        .some((link) => paths.includes(new URL(link.href).pathname));
+    }, publishedApps),
     "public collection",
   );
   await screenshot("01-coveweb-collection");
   for (const release of index.releases) {
     const p = release.manifest;
-    const page = `/apps/${p.publisher}/${p.app}` + (release.channel === "stable" ? "" : `?version=${p.version}`);
+    const isDefault = release.channel === "stable" &&
+      stableVersions.get(`${p.publisher}/${p.app}`) === p.version;
+    const page = `/apps/${p.publisher}/${p.app}` + (isDefault ? "" : `?version=${p.version}`);
     await navigate(website + page);
     await until(
       () => call(() => !!document.querySelector("a[download]") ||

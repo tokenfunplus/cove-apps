@@ -1,7 +1,8 @@
-import { createHash } from "node:crypto";
-import { lstat, readFile, rename, writeFile } from "node:fs/promises";
+import { createHash, randomUUID } from "node:crypto";
+import { lstat, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import lockfile from "proper-lockfile";
 import { publicBlobOrigin } from "./blob-store.mjs";
 import { validateMediaIndex } from "./browser-app-media.mjs";
 import { webpDimensions } from "./webp.mjs";
@@ -38,6 +39,9 @@ export async function uploadBrowserAppMedia({
     throw new Error("Invalid App media identity or version.");
   if (!descriptor.cover && (!Array.isArray(descriptor.shots) || !descriptor.shots.length))
     throw new Error("Media descriptor needs a cover or screenshots.");
+  if (descriptor.shots !== undefined &&
+      (!Array.isArray(descriptor.shots) || descriptor.shots.length > 12))
+    throw new Error("Media descriptor must contain at most 12 screenshots.");
   if (!token) throw new Error("Set COVE_MEDIA_BLOB_TOKEN for the public media store.");
   const client = blobClient ?? await import("@vercel/blob");
   const catalog = JSON.parse(await readFile(join(root, "catalog/browser-app-index.json"), "utf8"));
@@ -45,8 +49,9 @@ export async function uploadBrowserAppMedia({
       release.manifest.app === app && release.manifest.version === version))
     throw new Error(`Unknown browser App version: ${publisher}/${app}/${version}`);
   const indexPath = join(root, "catalog/browser-app-media.json");
-  const media = JSON.parse(await readFile(indexPath, "utf8"));
-  if (media.origin !== publicBlobOrigin) throw new Error("Unexpected public Blob media origin.");
+  const initialMedia = JSON.parse(await readFile(indexPath, "utf8"));
+  if (initialMedia.origin !== publicBlobOrigin)
+    throw new Error("Unexpected public Blob media origin.");
 
   async function uploadImage(entry, screenshot) {
     if (!entry || typeof entry !== "object" || !namePattern.test(entry.name) ||
@@ -59,7 +64,7 @@ export async function uploadBrowserAppMedia({
     const bytes = await readFile(file);
     if (!bytes.length || bytes.length > maxImageBytes)
       throw new Error(`Media image size is out of range: ${file}`);
-    const dimensions = webpDimensions(bytes);
+    const dimensions = await webpDimensions(bytes);
     const digest = sha256(bytes);
     if ((entry.sha256 && entry.sha256 !== digest) ||
         (entry.bytes !== undefined && entry.bytes !== bytes.length) ||
@@ -82,23 +87,35 @@ export async function uploadBrowserAppMedia({
     return image;
   }
 
-  const key = `${publisher}/${app}`;
-  const appMedia = structuredClone(media.apps[key] ?? { screenshots: {} });
-  if (descriptor.cover) appMedia.cover = await uploadImage(descriptor.cover, false);
-  if (descriptor.shots !== undefined &&
-      (!Array.isArray(descriptor.shots) || descriptor.shots.length > 12))
-    throw new Error("Media descriptor must contain at most 12 screenshots.");
-  if (descriptor.shots?.length) {
-    appMedia.screenshots[version] = [];
-    for (const entry of descriptor.shots)
-      appMedia.screenshots[version].push(await uploadImage(entry, true));
+  const cover = descriptor.cover ? await uploadImage(descriptor.cover, false) : undefined;
+  const screenshots = [];
+  for (const entry of descriptor.shots ?? [])
+    screenshots.push(await uploadImage(entry, true));
+
+  // Uploading can take minutes. Lock only the final read/merge/write so parallel
+  // App uploads retain each other's catalog entries.
+  const release = await lockfile.lock(indexPath, {
+    stale: 60_000,
+    update: 15_000,
+    retries: { retries: 600, factor: 1, minTimeout: 500, maxTimeout: 500 },
+  });
+  const temporary = `${indexPath}.tmp-${process.pid}-${randomUUID()}`;
+  try {
+    const media = JSON.parse(await readFile(indexPath, "utf8"));
+    if (media.origin !== publicBlobOrigin) throw new Error("Unexpected public Blob media origin.");
+    const key = `${publisher}/${app}`;
+    const appMedia = structuredClone(media.apps[key] ?? { screenshots: {} });
+    if (cover) appMedia.cover = cover;
+    if (screenshots.length) appMedia.screenshots[version] = screenshots;
+    media.apps[key] = appMedia;
+    validateMediaIndex(media, catalog);
+    await writeFile(temporary, JSON.stringify(media, null, 2) + "\n");
+    await rename(temporary, indexPath);
+    return appMedia;
+  } finally {
+    await rm(temporary, { force: true });
+    await release();
   }
-  media.apps[key] = appMedia;
-  validateMediaIndex(media, catalog);
-  const temporary = `${indexPath}.tmp-${process.pid}`;
-  await writeFile(temporary, JSON.stringify(media, null, 2) + "\n");
-  await rename(temporary, indexPath);
-  return appMedia;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

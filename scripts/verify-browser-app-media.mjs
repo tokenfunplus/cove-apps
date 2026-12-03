@@ -55,7 +55,7 @@ export async function verifyBrowserAppMedia({
       throw new Error(`Published media is unavailable as WebP: ${image.path}`);
     const bytes = Buffer.from(await response.arrayBuffer());
     const digest = sha256(bytes);
-    const dimensions = webpDimensions(bytes);
+    const dimensions = await webpDimensions(bytes);
     if ((image.sha256 && digest !== image.sha256) ||
         (image.bytes && bytes.length !== image.bytes) ||
         dimensions.width !== image.width || dimensions.height !== image.height ||

@@ -5,15 +5,35 @@ import { createHash } from "node:crypto";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import webp from "webp-wasm";
 import { packageBlobPath } from "../scripts/blob-store.mjs";
 import { addedBlobReleaseKeys } from "../scripts/publication-baseline.mjs";
 import { publishBrowserApps } from "../scripts/publish-browser-apps.mjs";
 import { uploadBrowserAppMedia } from "../scripts/publish-browser-app-media.mjs";
 import { validateMediaIndex } from "../scripts/browser-app-media.mjs";
 import { verifyBrowserAppMedia } from "../scripts/verify-browser-app-media.mjs";
+import { webpDimensions } from "../scripts/webp.mjs";
 
 const project = new URL("../", import.meta.url);
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
+function validWebp(width, height) {
+  const data = new Uint8ClampedArray(width * height * 4);
+  for (let index = 0; index < data.length; index += 4) {
+    data[index] = 10;
+    data[index + 1] = 20;
+    data[index + 2] = 30;
+    data[index + 3] = 255;
+  }
+  return webp.encode({ data, width, height }, {});
+}
+function incompleteWebp(width, height) {
+  const bytes = Buffer.alloc(30);
+  bytes.write("RIFF", 0); bytes.writeUInt32LE(22, 4); bytes.write("WEBP", 8);
+  bytes.write("VP8X", 12); bytes.writeUInt32LE(10, 16);
+  bytes.writeUIntLE(width - 1, 24, 3);
+  bytes.writeUIntLE(height - 1, 27, 3);
+  return bytes;
+}
 
 async function fixture(t) {
   const root = await mkdtemp(join(tmpdir(), "cove-blob-test-"));
@@ -30,7 +50,7 @@ test("new private package paths are deterministic and old releases stay unchange
   };
   release.package_blob_path = packageBlobPath(release.manifest, release.digest);
   assert.equal(release.package_blob_path,
-    `mini-app-packages/reading-room/furi-reader/1.3.0/${release.digest}.coveapp`);
+    `mini-app-packages/reading-room/furi-reader/1.3.0/${release.digest}/1.3.0.coveapp`);
   const old = { format: "cove.browser-app/1", releases: [] };
   assert.deepEqual(addedBlobReleaseKeys({ ...old, releases: [release] }, old),
     ["reading-room/furi-reader/1.3.0"]);
@@ -205,10 +225,7 @@ test("media upload records immutable WebP metadata after read-back", async (t) =
   const catalog = JSON.parse(await readFile(new URL("catalog/browser-app-index.json", project), "utf8"));
   await writeFile(join(root, "catalog/browser-app-media.json"), JSON.stringify(original));
   await writeFile(join(root, "catalog/browser-app-index.json"), JSON.stringify(catalog));
-  const bytes = Buffer.alloc(30);
-  bytes.write("RIFF", 0); bytes.writeUInt32LE(22, 4); bytes.write("WEBP", 8);
-  bytes.write("VP8X", 12); bytes.writeUInt32LE(10, 16);
-  bytes[24] = 1; bytes[27] = 2;
+  const bytes = await validWebp(2, 3);
   await writeFile(join(root, "screen.webp"), bytes);
   const descriptorPath = join(root, "captures.json");
   await writeFile(descriptorPath, JSON.stringify({
@@ -247,12 +264,82 @@ test("media upload records immutable WebP metadata after read-back", async (t) =
   assert.equal(coverOnly.apps["reading-room/furi-reader"].screenshots["1.2.0"].length, 1);
 });
 
+test("media upload rejects a WebP header without decodable pixels", async (t) => {
+  const root = await fixture(t);
+  const original = await readFile(new URL("catalog/browser-app-media.json", project));
+  await writeFile(join(root, "catalog/browser-app-media.json"), original);
+  await writeFile(join(root, "catalog/browser-app-index.json"),
+    await readFile(new URL("catalog/browser-app-index.json", project)));
+  const bytes = incompleteWebp(2, 3);
+  await writeFile(join(root, "screen.webp"), bytes);
+  const descriptorPath = join(root, "captures.json");
+  await writeFile(descriptorPath, JSON.stringify({
+    publisher: "reading-room", app: "furi-reader", version: "1.2.0",
+    shots: [{ name: "sample", path: "screen.webp", width: 2, height: 3,
+      sha256: digest(bytes), bytes: bytes.length, alt: "Reader view", caption: "Read a passage." }],
+  }));
+  let writes = 0;
+  await assert.rejects(uploadBrowserAppMedia({ root, descriptorPath, token: "test",
+    blobClient: { put: async () => { writes++; } },
+    fetcher: async () => new Response(null, { status: 404 }),
+  }), /WebP/);
+  assert.equal(writes, 0);
+  assert.deepEqual(await readFile(join(root, "catalog/browser-app-media.json")), original);
+});
+
+test("WebP validation rejects truncated payloads and animated assets", async () => {
+  const valid = await validWebp(8, 8);
+  const truncated = Buffer.from(valid.subarray(0, Math.floor(valid.length / 2)));
+  truncated.writeUInt32LE(truncated.length - 8, 4);
+  await assert.rejects(webpDimensions(truncated), /WebP/);
+  const animated = incompleteWebp(2, 3);
+  animated[20] |= 0x02;
+  await assert.rejects(webpDimensions(animated), /Animated WebP/);
+});
+
+test("parallel media uploads preserve both App catalog entries", async (t) => {
+  const root = await fixture(t);
+  const original = JSON.parse(await readFile(new URL("catalog/browser-app-media.json", project), "utf8"));
+  await writeFile(join(root, "catalog/browser-app-media.json"), JSON.stringify(original));
+  await writeFile(join(root, "catalog/browser-app-index.json"),
+    await readFile(new URL("catalog/browser-app-index.json", project)));
+  const bytes = await validWebp(2, 3);
+  await writeFile(join(root, "screen.webp"), bytes);
+  const descriptors = [
+    { publisher: "personal", app: "arcana-atlas", version: "1.1.0" },
+    { publisher: "cove", app: "japanese-review-book", version: "2.1.0" },
+  ];
+  let uploaded = 0;
+  let unblock;
+  const bothUploading = new Promise((resolve) => { unblock = resolve; });
+  const stored = new Map();
+  const blobClient = { put: async (pathname, value) => {
+    stored.set(`${original.origin}/${pathname}`, Buffer.from(value));
+    if (++uploaded === 2) unblock();
+    await bothUploading;
+    return { pathname };
+  } };
+  const fetcher = async (url) => stored.has(url)
+    ? new Response(stored.get(url), { headers: { "content-type": "image/webp" } })
+    : new Response(null, { status: 404 });
+  const uploads = await Promise.all(descriptors.map(async (identity, index) => {
+    const descriptorPath = join(root, `captures-${index}.json`);
+    await writeFile(descriptorPath, JSON.stringify({ ...identity,
+      shots: [{ name: "sample", path: "screen.webp", alt: "App screen", caption: "Open the app." }],
+    }));
+    return uploadBrowserAppMedia({ root, descriptorPath, token: "test", blobClient, fetcher });
+  }));
+  assert.equal(uploads.length, 2);
+  assert.equal(uploaded, 2);
+  const media = JSON.parse(await readFile(join(root, "catalog/browser-app-media.json"), "utf8"));
+  for (const { publisher, app, version } of descriptors)
+    assert.equal(media.apps[`${publisher}/${app}`].screenshots[version].length, 1);
+  assert.deepEqual(media.apps["reading-room/furi-reader"], original.apps["reading-room/furi-reader"]);
+});
+
 test("media verification checks changed Blob bytes before site publication", async (t) => {
   const root = await fixture(t);
-  const bytes = Buffer.alloc(30);
-  bytes.write("RIFF", 0); bytes.writeUInt32LE(22, 4); bytes.write("WEBP", 8);
-  bytes.write("VP8X", 12); bytes.writeUInt32LE(10, 16);
-  bytes[24] = 3; bytes[27] = 4;
+  const bytes = await validWebp(4, 5);
   const hash = digest(bytes);
   const path = `/mini-apps/example/reader/1.0.0/screen-${hash.slice(0, 12)}.webp`;
   const catalog = { format: "cove.browser-app/1", releases: [{
@@ -271,4 +358,14 @@ test("media verification checks changed Blob bytes before site publication", asy
   await assert.rejects(verifyBrowserAppMedia({ root, all: true,
     fetcher: async () => new Response(Buffer.from("not-webp"), { headers: { "content-type": "image/webp" } }),
   }), /differs|WebP/);
+  const broken = incompleteWebp(4, 5);
+  media.apps["example/reader"].screenshots["1.0.0"][0] = {
+    ...media.apps["example/reader"].screenshots["1.0.0"][0],
+    path: `/mini-apps/example/reader/1.0.0/screen-${digest(broken).slice(0, 12)}.webp`,
+    sha256: digest(broken), bytes: broken.length,
+  };
+  await writeFile(join(root, "catalog/browser-app-media.json"), JSON.stringify(media));
+  await assert.rejects(verifyBrowserAppMedia({ root, all: true,
+    fetcher: async () => new Response(broken, { headers: { "content-type": "image/webp" } }),
+  }), /WebP/);
 });

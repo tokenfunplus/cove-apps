@@ -216,6 +216,43 @@ export async function buildPackageArchive({
   }
 }
 
+// A signed package may be uploaded by its key holder before the protected main
+// workflow runs. Verify those exact Blob bytes without handing the key to CI.
+export async function verifyStoredPackageArchive({
+  root = project,
+  release,
+  bytes,
+  cli = process.env.COVEAPP_CLI,
+  hostClis = process.env.COVEAPP_HOST_CLIS ? JSON.parse(process.env.COVEAPP_HOST_CLIS) : {},
+  previewCli = process.env.COVEAPP_PREVIEW_CLI,
+} = {}) {
+  const { publisher, app, version } = release.manifest;
+  const key = `${publisher}/${app}/${version}`;
+  if (!Buffer.isBuffer(bytes) || bytes.length !== release.bytes || sha(bytes) !== release.digest ||
+      release.package_blob_path !== packageBlobPath({ publisher, app, version }, release.digest))
+    throw new Error(`Stored archive differs from published release: ${key}`);
+  const versionRoot = join(root, "apps", publisher, app, "versions", version);
+  const metadata = await readJSON(join(versionRoot, "release.json"));
+  const resources = await sourceResources(join(versionRoot, "package"));
+  if (digestResources(resources) !== release.source_digest)
+    throw new Error(`Source digest differs from published release: ${key}`);
+  const signer = verifyArchiveResources({ publisher, app, version, manifest: release.manifest,
+    metadata, resources }, bytes);
+  if (signer !== (release.signer ?? null))
+    throw new Error(`Stored archive signer differs from published release: ${key}`);
+  const selectedCLI = metadata.host_version ? hostClis[metadata.host_version] ?? cli : previewCli ?? cli;
+  if (!selectedCLI) throw new Error(`Set a compatible Cove CLI to verify ${key}.`);
+  await mkdir(join(root, ".artifacts"), { recursive: true });
+  const directory = await mkdtemp(join(root, ".artifacts", "browser-app-verify-"));
+  try {
+    const archive = join(directory, `${version}.coveapp`);
+    await writeFile(archive, bytes);
+    runCLI(selectedCLI, ["validate", archive]);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+}
+
 function verifyArchiveResources(item, bytes) {
   const archive = archiveResources(bytes);
   const expectedNames = [...item.resources.keys()];
