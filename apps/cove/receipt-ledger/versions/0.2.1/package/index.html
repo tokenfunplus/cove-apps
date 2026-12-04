@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receipt Ledger</title>
+<link rel="stylesheet" href="style.css">
+<script src="/cove-sdk.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body class="receipt"><main>
+<header><h1>Receipt Ledger</h1><p>Review receipt text, record exact amounts, and export a local expense ledger.</p></header>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<div class="grid">
+<div class="stack"><section class="panel"><h2>Receipt source</h2>
+<div class="toolbar"><button type="button" id="ocr" data-action disabled data-method="images.extractText">Read a photo or PDF</button>
+<button type="button" id="import-source" data-action disabled data-method="files.open">Import text</button></div><p class="hint" data-requires="images.extractText" hidden>Reading images and PDFs requires Cove SDK 1.5. Paste or import receipt text here.</p><label for="source">Recognized or pasted text<textarea id="source" data-editor maxlength="12000" rows="6"  disabled></textarea></label><div class="toolbar"><button type="button" id="extract" data-action disabled data-method="ai.generate">Fill fields from text</button><button type="button" id="cancel-ai" hidden>Cancel AI</button></div></section>
+<section class="panel"><h2>Review the receipt</h2>
+<div class="fields"><label for="merchant">Merchant<input id="merchant" data-editor maxlength="120"  disabled></label><label for="date">Receipt date<input id="date" data-editor maxlength="10" placeholder="YYYY-MM-DD" disabled></label><label for="currency">Currency code<input id="currency" data-editor maxlength="3" placeholder="USD" disabled></label><label for="amount">Total<input id="amount" data-editor maxlength="16" inputmode="decimal" placeholder="18.40" disabled></label></div><label for="category">Category<input id="category" data-editor maxlength="70"  disabled></label><label for="notes">Notes<textarea id="notes" data-editor maxlength="600" rows="2"  disabled></textarea></label><div class="toolbar"><button type="button" id="save" data-action disabled class="primary">Save</button>
+<button type="button" id="new" data-action disabled>New</button>
+<button type="button" id="send" data-action disabled data-method="chat.addToDraft">Add to Chat draft</button></div></section></div>
+<div class="stack"><section class="panel"><h2>Recent receipts</h2>
+<div id="saved" class="entries"></div></section>
+<section class="panel"><h2>CSV export</h2>
+<p class="hint">Export saved receipt fields with one row per receipt.</p><div class="toolbar"><button type="button" id="export" data-action disabled data-method="files.save">Download CSV</button></div></section></div>
+</div>
+</main></body>
+</html>

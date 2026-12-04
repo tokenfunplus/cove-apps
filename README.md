@@ -27,6 +27,11 @@ The `package/` folder is intentionally isolated from `package.json`,
 `apps/examples/pocket-tarot` is an unpublished development example: it has no
 `release.json`, catalog entry, or public archive.
 
+Chirp Deck and the icon updates for existing Apps are available as unpublished
+App folders. Import their `package/` folders directly into Cove. The icon updates
+use separate patch versions so the published packages and their versioned
+storefront media remain available under the original versions.
+
 The existing Japanese Review Book and Reading Inbox 2.0.0 previous (Cove
 0.1.0-beta.15) and 2.1.0 stable (Cove 0.1.0-beta.16) archives were copied
 byte-for-byte from CoveWeb. Their source folders

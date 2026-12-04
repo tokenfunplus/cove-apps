@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe Prep</title>
+<link rel="stylesheet" href="style.css">
+<script src="/cove-sdk.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body class="recipe"><main>
+<header><h1>Recipe Prep</h1><p>Scale recipes, combine shopping lists, and hear the cooking step you select.</p></header>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<div class="grid">
+<div class="stack"><section class="panel"><h2>Recipe editor</h2>
+<label for="title">Recipe name<input id="title" data-editor maxlength="120"  disabled></label><label for="source">Paste recipe text<textarea id="source" data-editor maxlength="13000" rows="3"  disabled></textarea></label><div class="toolbar"><button type="button" id="import-source" data-action disabled data-method="files.open">Import text</button>
+<button type="button" id="extract" data-action disabled data-method="ai.generate">Fill recipe from text</button><button type="button" id="cancel-ai" hidden>Cancel AI</button></div><div class="fields"><label for="servings">Original servings<input id="servings" data-editor maxlength="4" inputmode="numeric" value="2" disabled></label><label for="target-servings">Prepare for<input id="target-servings" data-editor maxlength="4" inputmode="numeric" value="2" disabled></label></div><label for="ingredients">Ingredients, one per line<textarea id="ingredients" data-editor maxlength="8500" rows="5"  disabled></textarea></label><p class="hint">Use ingredient | amount | unit, such as oats | 1/2 | cup. Leave an amount blank for “as needed”.</p><label for="steps">Cooking steps, one per line<textarea id="steps" data-editor maxlength="8500" rows="5"  disabled></textarea></label><div class="toolbar"><button type="button" id="preview" data-action disabled class="primary">Preview prep</button>
+<button type="button" id="save" data-action disabled>Save recipe</button>
+<button type="button" id="new" data-action disabled>New</button></div></section>
+<section class="panel"><h2>Cooking steps</h2>
+<h3>Scaled ingredients</h3><ul id="scaled" class="list"></ul><ol id="cooking-steps" class="step-list"></ol><div class="toolbar" role="group" aria-label="Reading language"><button type="button" id="voice-en-US" data-action disabled data-voice="en-US" aria-pressed="true">English</button><button type="button" id="voice-ja-JP" data-action disabled data-voice="ja-JP" aria-pressed="false">Japanese</button><button type="button" id="voice-zh-CN" data-action disabled data-voice="zh-CN" aria-pressed="false">Chinese</button></div><div class="toolbar"><button type="button" id="speak-step" data-action disabled data-method="speech.speak">Read selected step</button>
+<button type="button" id="send" data-action disabled data-method="chat.addToDraft">Add recipe to Chat</button>
+<button type="button" id="export" data-action disabled data-method="files.save">Download recipe</button></div></section></div>
+<div class="stack"><section class="panel"><h2>Recent recipes</h2>
+<div id="saved" class="entries"></div></section>
+<section class="panel"><h2>Shopping list</h2>
+<p id="basket-empty" class="hint">Add saved recipes at the serving size you need.</p><div id="selected-recipes" class="selection"></div><ul id="shopping" class="list"></ul><div class="toolbar"><button type="button" id="basket" data-action disabled>Add or update this recipe</button>
+<button type="button" id="export-shopping" data-action disabled data-method="files.save">Download shopping list</button></div></section></div>
+</div>
+</main></body>
+</html>
