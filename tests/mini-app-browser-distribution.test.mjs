@@ -16,6 +16,7 @@ import {
   assertPublishedBaseline,
   checkPublishedBaseline,
 } from "../scripts/check-published-baseline.mjs";
+import { packageBlobPath } from "../scripts/blob-store.mjs";
 import { archiveResources } from "../scripts/zip-manifest.mjs";
 import { publishBrowserApps } from "../scripts/publish-browser-apps.mjs";
 import {
@@ -51,10 +52,14 @@ test("the public catalog preserves migration releases and matches every browser 
   assertPublishedBaseline(migrationBaseline, { format: migrationBaseline.format, releases });
   for (const release of releases) {
     const { publisher, app, version } = release.manifest;
-    const archive = await readFile(new URL(`releases/${publisher}/${app}/${version}.coveapp`, project));
-    assert.equal(createHash("sha256").update(archive).digest("hex"), release.digest);
-    assert.equal(archive.length, release.bytes);
     assert.equal(release.download_url, `/apps/${publisher}/${app}/${version}.coveapp`);
+    if (release.package_blob_path) {
+      assert.equal(release.package_blob_path, packageBlobPath(release.manifest, release.digest));
+    } else {
+      const archive = await readFile(new URL(`releases/${publisher}/${app}/${version}.coveapp`, project));
+      assert.equal(createHash("sha256").update(archive).digest("hex"), release.digest);
+      assert.equal(archive.length, release.bytes);
+    }
   }
 });
 
