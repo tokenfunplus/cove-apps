@@ -8,6 +8,7 @@ const pinnedStableHosts = new Map([
   ["0.1.0-beta.15", "81624d0adbbcee8ba3b4e7567ae7e7ee892a8322"],
   ["0.1.0-beta.16", "23b3d9d17b74bfb0652804dfc2173627667fee26"],
   ["0.1.0-beta.17", "ee24edc53d36544826f92289f6a66e201acf3d58"],
+  ["0.1.0-beta.18", "c9f2f68c450955ba54c83dfd83f9efd297fed725"],
 ]);
 
 async function revision(directory, channel) {
@@ -32,6 +33,7 @@ if (index.releases.some((release) => release.channel !== "preview" &&
   throw new Error("Add a pinned CI validator before publishing a new stable host version.");
 const output = `previous_ref=${pinnedStableHosts.get("0.1.0-beta.15")}\n` +
   `stable_ref=${pinnedStableHosts.get("0.1.0-beta.16")}\n` +
-  `beta17_ref=${pinnedStableHosts.get("0.1.0-beta.17")}\npreview_ref=${preview}\n`;
+  `beta17_ref=${pinnedStableHosts.get("0.1.0-beta.17")}\n` +
+  `beta18_ref=${pinnedStableHosts.get("0.1.0-beta.18")}\npreview_ref=${preview}\n`;
 if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, output);
 else process.stdout.write(output);

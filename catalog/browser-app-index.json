@@ -334,6 +334,65 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "inkproof",
+        "version": "1.0.0",
+        "name": "Inkproof",
+        "description": "Proof and compare four-color palettes on a botanical poster, ticket and event card.",
+        "min_host_version": "0.1.0-beta.18",
+        "entry": "index.html",
+        "icon": "assets/icon.png",
+        "capabilities": [
+          "chat.attach",
+          "files.open",
+          "files.save",
+          "images.removeBackground"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        },
+        "actions": [
+          {
+            "name": "proofs.list",
+            "description": "Choose a working palette or a saved edition for color review",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "proofs.list"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Creativity",
+      "artwork": "inkproof",
+      "features": [
+        "Compare two four-ink palettes on a botanical poster, ticket and event card",
+        "Lift individual printing plates, lock inks and check headline contrast",
+        "Sample a reviewed photo cutout or import and export JSON color tokens",
+        "Attach selected editions to Chat for a read-only historical proof in English or Simplified Chinese"
+      ],
+      "sections": [
+        "Print studio",
+        "Ink and paper",
+        "Saved proofs"
+      ],
+      "download_url": "/apps/cove/inkproof/1.0.0.coveapp",
+      "digest": "ad4d53b4cc7ef5595fee5cab3693ed3de4c1c738381ab5a67c32fcac891bfa91",
+      "source_digest": "935bf1061efd22ea809d4b109312aa48e46927a056c4892c5e3aa9dcbd47f0a3",
+      "bytes": 450095,
+      "package_blob_path": "mini-app-packages/cove/inkproof/1.0.0/ad4d53b4cc7ef5595fee5cab3693ed3de4c1c738381ab5a67c32fcac891bfa91/1.0.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "interview-notes",
         "name": "Interview Notes",
         "description": "Review a local transcript, organize interview notes, and share exact excerpts with Cove Chat.",
@@ -1264,6 +1323,9 @@
       "cove/duskbell-keep": [
         "strategy-games",
         "casual-games"
+      ],
+      "cove/inkproof": [
+        "design-illustration"
       ],
       "cove/interview-notes": [
         "notes-journals",

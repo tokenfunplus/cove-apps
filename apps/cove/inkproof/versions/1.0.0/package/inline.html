@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Inkproof · Proof card</title>
+    <link rel="stylesheet" href="studio.css" />
+    <script src="/cove-sdk.js"></script>
+    <script defer src="proof.js"></script>
+    <script defer src="print.js"></script>
+    <script defer src="inline.js"></script>
+  </head>
+  <body class="card-body">
+    <main id="print-card">
+      <header class="card-head">
+        <div class="brand"><i class="mark" aria-hidden="true"></i>Inkproof</div>
+        <span id="frozen-label"></span>
+      </header>
+      <div class="card-grid">
+        <div class="card-art"><canvas id="card-art" role="img"></canvas></div>
+        <section class="card-copy">
+          <h1 id="card-name"></h1>
+          <div id="card-tabs" class="segments"></div>
+          <div id="card-swatches"></div>
+          <p id="card-ratio"></p>
+        </section>
+      </div>
+      <footer class="card-foot">
+        <div id="pages"></div>
+        <button id="open-panel" class="plain" hidden></button>
+      </footer>
+    </main>
+    <p id="empty-card" role="status" hidden></p>
+  </body>
+</html>
