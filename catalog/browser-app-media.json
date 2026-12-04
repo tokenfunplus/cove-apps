@@ -348,6 +348,47 @@
           "bytes": 361876
         }
       }
+    },
+    "personal-tools/chirp-deck": {
+      "screenshots": {
+        "1.0.1": [
+          {
+            "path": "/mini-apps/personal-tools/chirp-deck/1.0.1/voice-deck-e520be30521e.webp",
+            "width": 880,
+            "height": 690,
+            "alt": "Chirp Deck showing Moss, a captioned dialogue preview, three character choices, and a tempo slider",
+            "caption": "Choose Moss, Relay, or Ember, set the tempo, and hear your dialogue in a pixel character voice.",
+            "sha256": "e520be30521e2635a2ac8eb42c8e8d43d11447899afb5e1e3160a293dac5995f",
+            "bytes": 17834
+          },
+          {
+            "path": "/mini-apps/personal-tools/chirp-deck/1.0.1/saved-takes-a48db2c74e2e.webp",
+            "width": 880,
+            "height": 796,
+            "alt": "Chirp Deck in dark mode with an Ember line in the editor and two saved takes with Play buttons",
+            "caption": "Save lines with their voice and tempo. Replay a favorite take while keeping the current draft.",
+            "sha256": "a48db2c74e2e46705f575807ced8f582f03849d5ff3df63aa7eafbb817998d5e",
+            "bytes": 23072
+          },
+          {
+            "path": "/mini-apps/personal-tools/chirp-deck/1.0.1/compact-panel-e5be22c1a260.webp",
+            "width": 390,
+            "height": 920,
+            "alt": "Chirp Deck at a narrow panel width, with voice controls above saved dialogue takes",
+            "caption": "Open the deck in Cove’s side panel to audition lines and keep your conversation in view.",
+            "sha256": "e5be22c1a260c03cce937d91a8134e7183ae381163b03d453a768235e5eb5510",
+            "bytes": 20468
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/personal-tools/chirp-deck/1.0.1/cover-c74c838c2170.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "Pixel art of Relay, Moss, and Ember beside a golden sound wave on a dark green background",
+        "sha256": "c74c838c2170f68c02af2cf6b275df1cea2d7d922110cb5d72f6cb19cef3f07d",
+        "bytes": 49538
+      }
     }
   }
 }
