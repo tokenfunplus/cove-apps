@@ -1,0 +1,303 @@
+{
+  "origin": "https://x9qnygm4wrhtkt5w.public.blob.vercel-storage.com",
+  "apps": {
+    "personal/arcana-atlas": {
+      "cover": {
+        "path": "/mini-apps/personal/arcana-atlas/1.2.0/cover-73ec8eae889c.webp",
+        "width": 1200,
+        "height": 650,
+        "alt": "Arcana Atlas with The Moon, The Star, and The Sun cards on an aubergine field",
+        "sha256": "73ec8eae889c3685a3300f7374a89ebf6745e2a7d0a5cb637994c182a7c76458",
+        "bytes": 58184
+      },
+      "screenshots": {
+        "1.1.0": [
+          {
+            "path": "/mini-apps/personal/arcana-atlas/1.1.0/three-card-spread-f3efe842d8e6.webp",
+            "width": 1380,
+            "height": 745,
+            "alt": "Three illustrated tarot cards on the Arcana Atlas table, next to a sample question",
+            "caption": "Draw three illustrated cards for your situation, insight, and next action.",
+            "sha256": "f3efe842d8e610fc1527d2f85b339c14b311fade67a31e91aed6d0f0ad26dedb",
+            "bytes": 60860
+          },
+          {
+            "path": "/mini-apps/personal/arcana-atlas/1.1.0/reflection-and-card-notes-650d5da08523.webp",
+            "width": 1380,
+            "height": 745,
+            "alt": "A sample personal reflection above the notes for the three selected cards",
+            "caption": "Write a reflection and revisit the meaning of each card.",
+            "sha256": "650d5da08523ad4f5139d7f935977eccaed27aa490db298b3c8199bcf07c17f6",
+            "bytes": 52758
+          },
+          {
+            "path": "/mini-apps/personal/arcana-atlas/1.1.0/saved-journal-8cee7f93c83a.webp",
+            "width": 1380,
+            "height": 745,
+            "alt": "Arcana Atlas journal listing three saved readings by date and question",
+            "caption": "Open the journal to revisit a saved question, spread, and reflection.",
+            "sha256": "8cee7f93c83a0bb0e4df8c034d869a46392bfe441f8d07e08ac11924eec7b478",
+            "bytes": 20892
+          }
+        ],
+        "1.2.0": [
+          {
+            "path": "/mini-apps/personal/arcana-atlas/1.2.0/three-card-spread-3178cba9373c.webp",
+            "width": 1380,
+            "height": 745,
+            "alt": "Three illustrated tarot cards on the Arcana Atlas table, next to a sample question",
+            "caption": "Draw three illustrated cards for your situation, insight, and next action.",
+            "sha256": "3178cba9373c1b1ca34a54e35566a2e88f2893e8acfd21150e3426c81e01f2e8",
+            "bytes": 62294
+          },
+          {
+            "path": "/mini-apps/personal/arcana-atlas/1.2.0/reflection-and-card-notes-e705199e6927.webp",
+            "width": 1380,
+            "height": 745,
+            "alt": "A sample personal reflection above the notes for the three selected cards",
+            "caption": "Write a reflection and revisit the meaning of each card.",
+            "sha256": "e705199e692715726025acf03de448447a459981bded969ea0953db6049969f8",
+            "bytes": 58068
+          },
+          {
+            "path": "/mini-apps/personal/arcana-atlas/1.2.0/saved-journal-1087f9f9fb87.webp",
+            "width": 1380,
+            "height": 745,
+            "alt": "Arcana Atlas journal listing three saved readings by date and question",
+            "caption": "Open the journal to revisit a saved question, spread, and reflection.",
+            "sha256": "1087f9f9fb87d9cf7fdbebaddf33bd4db33b1f013f3757479c328f306ee17f4c",
+            "bytes": 26782
+          }
+        ]
+      }
+    },
+    "reading-room/furi-reader": {
+      "cover": {
+        "path": "/mini-apps/reading-room/furi-reader/1.2.0/cover-d9a8d42187ff.webp",
+        "width": 1050,
+        "height": 700,
+        "alt": "Illustration of a Japanese canal and footbridge after a rain shower"
+      },
+      "screenshots": {
+        "1.2.0": [
+          {
+            "path": "/mini-apps/reading-room/furi-reader/1.2.0/reading-room-1d4dd4cf630c.webp",
+            "width": 1440,
+            "height": 765,
+            "alt": "Furi Reader with a Japanese passage on the left and its study guide on the right",
+            "caption": "Choose a passage and study it one sentence at a time."
+          },
+          {
+            "path": "/mini-apps/reading-room/furi-reader/1.2.0/sentence-guide-40eaa76e2ea3.webp",
+            "width": 1380,
+            "height": 910,
+            "alt": "The editor’s guide with the English meaning and usage note for the selected Japanese sentence",
+            "caption": "Compare a sentence with its translation and usage notes."
+          },
+          {
+            "path": "/mini-apps/reading-room/furi-reader/1.2.0/notebook-be8745d294f4.webp",
+            "width": 1380,
+            "height": 910,
+            "alt": "Furi Reader notebook showing a saved sentence from After the Rain",
+            "caption": "Return to saved sentences in your notebook."
+          },
+          {
+            "path": "/mini-apps/reading-room/furi-reader/1.2.0/compact-reader-6854653e072f.webp",
+            "width": 390,
+            "height": 844,
+            "alt": "Furi Reader in a narrow window with a Japanese passage above the listening controls",
+            "caption": "Read and listen in a compact window."
+          }
+        ]
+      }
+    },
+    "cove/receipt-ledger": {
+      "cover": {
+        "path": "/mini-apps/cove/receipt-ledger/0.1.0/cover-8bcace626309.webp",
+        "width": 1200,
+        "height": 675,
+        "alt": "A paper receipt clipped to a green ledger",
+        "sha256": "8bcace626309f428103ffb62f35a18ac0cf5ddc6aa95edf79b786695282a263e",
+        "bytes": 45128
+      },
+      "screenshots": {
+        "0.1.0": [
+          {
+            "path": "/mini-apps/cove/receipt-ledger/0.1.0/receipt-ledger-26261741e7fa.webp",
+            "width": 1393,
+            "height": 986,
+            "alt": "Receipt Ledger showing a coffee receipt and two saved expenses",
+            "caption": "Review the receipt against its source and keep the exact amount and currency.",
+            "sha256": "26261741e7fa4f75301f17de7167e2bfb8a8db550ddeaae5b698b0bd22a55bf8",
+            "bytes": 45532
+          },
+          {
+            "path": "/mini-apps/cove/receipt-ledger/0.1.0/review-fields-f390c45f4885.webp",
+            "width": 530,
+            "height": 441,
+            "alt": "Reviewed merchant, date, currency, total and category for a sample receipt",
+            "caption": "Check the recorded fields before saving or adding a receipt to Chat.",
+            "sha256": "f390c45f488594c951b7aa1bfc299f7a6ee1fc8e2427a2b416b9a25f4296d8a6",
+            "bytes": 13384
+          }
+        ],
+        "0.2.0": [
+          {
+            "path": "/mini-apps/cove/receipt-ledger/0.2.0/receipt-ledger-cd696020500f.webp",
+            "width": 1393,
+            "height": 986,
+            "alt": "Receipt Ledger showing a coffee receipt and two saved expenses",
+            "caption": "Review the receipt against its source and keep the exact amount and currency.",
+            "sha256": "cd696020500f27075ae57cdd98945d7d9dc820d9ac98c7e9f297e6352fdfc132",
+            "bytes": 45554
+          },
+          {
+            "path": "/mini-apps/cove/receipt-ledger/0.2.0/review-fields-ece0693c0169.webp",
+            "width": 530,
+            "height": 441,
+            "alt": "Reviewed merchant, date, currency, total and category for a sample receipt",
+            "caption": "Check the recorded fields before saving or adding a receipt to Chat.",
+            "sha256": "ece0693c0169dc23a7742745c6f0e9858b181ac98decacf803e5e60122ac3f61",
+            "bytes": 13402
+          }
+        ]
+      }
+    },
+    "cove/product-image-studio": {
+      "cover": {
+        "path": "/mini-apps/cove/product-image-studio/0.1.0/cover-bcf7b0c23a0e.webp",
+        "width": 1200,
+        "height": 675,
+        "alt": "A cobalt mug on a terracotta photography backdrop",
+        "sha256": "bcf7b0c23a0eb0ef534664e795bdb2cbace5c9a8e9eeda63c897bce7b9606a8c",
+        "bytes": 37814
+      },
+      "screenshots": {
+        "0.1.0": [
+          {
+            "path": "/mini-apps/cove/product-image-studio/0.1.0/listing-workspace-1b32360bc911.webp",
+            "width": 1393,
+            "height": 986,
+            "alt": "Product Image Studio with editable listing copy for a cobalt mug",
+            "caption": "Review image notes, product facts and the listing draft in one workspace.",
+            "sha256": "1b32360bc91162981f486484c1402e4f0179e5b1a580badc72384711068cb00d",
+            "bytes": 49702
+          },
+          {
+            "path": "/mini-apps/cove/product-image-studio/0.1.0/listing-copy-4a87efd74a2e.webp",
+            "width": 366,
+            "height": 520,
+            "alt": "Editable title, alt text and description for a cobalt stoneware mug",
+            "caption": "Edit the title, alt text and description before exporting the listing.",
+            "sha256": "4a87efd74a2e17b1dc44bdc40b7b302d7de1b5d96a420b722ac943fcf4e1a25f",
+            "bytes": 17468
+          }
+        ],
+        "0.2.0": [
+          {
+            "path": "/mini-apps/cove/product-image-studio/0.2.0/listing-workspace-7c896b7a4a34.webp",
+            "width": 1393,
+            "height": 986,
+            "alt": "Product Image Studio with editable listing copy for a cobalt mug",
+            "caption": "Review image notes, product facts and the listing draft in one workspace.",
+            "sha256": "7c896b7a4a347a9f38436ed6e9e51ef15ef4787bdbf0218a588e278f436790c3",
+            "bytes": 63816
+          },
+          {
+            "path": "/mini-apps/cove/product-image-studio/0.2.0/listing-copy-7ba3bef6bf83.webp",
+            "width": 366,
+            "height": 520,
+            "alt": "Editable title, alt text and description for a cobalt stoneware mug",
+            "caption": "Edit the title, alt text and description before exporting the listing.",
+            "sha256": "7ba3bef6bf830df20fd2aa4bc1906b5990a7590fbfd8c931b1d3f8614e678b73",
+            "bytes": 17456
+          }
+        ]
+      }
+    },
+    "cove/interview-notes": {
+      "cover": {
+        "path": "/mini-apps/cove/interview-notes/0.1.0/cover-8c0da0135688.webp",
+        "width": 1200,
+        "height": 675,
+        "alt": "A field recorder, headphones and notebook on a blue desk",
+        "sha256": "8c0da0135688a4ea5bd69afc0481e1ddc9ee0a2f928d868c2b62462843df0816",
+        "bytes": 88520
+      },
+      "screenshots": {
+        "0.1.0": [
+          {
+            "path": "/mini-apps/cove/interview-notes/0.1.0/interview-workspace-43faa44ece86.webp",
+            "width": 1393,
+            "height": 986,
+            "alt": "Interview transcript with reviewed findings and a follow-up action",
+            "caption": "Keep interview findings beside the transcript that supports them.",
+            "sha256": "43faa44ece860e5f1056d54dd4920e170b0d4b7c220e62c7017fca48e0d93f10",
+            "bytes": 62114
+          },
+          {
+            "path": "/mini-apps/cove/interview-notes/0.1.0/selected-passage-c313713e2773.webp",
+            "width": 530,
+            "height": 228,
+            "alt": "An exact interview excerpt selected for a Cove Chat draft",
+            "caption": "Select the participant’s own words to bring a passage into Chat.",
+            "sha256": "c313713e27736f8f28013923c5a8fb45124f9cd1e8072a08b7fa32041c478307",
+            "bytes": 6916
+          }
+        ],
+        "0.2.0": [
+          {
+            "path": "/mini-apps/cove/interview-notes/0.2.0/interview-workspace-ac04bca12ffc.webp",
+            "width": 1393,
+            "height": 986,
+            "alt": "Interview transcript with reviewed findings and a follow-up action",
+            "caption": "Keep interview findings beside the transcript that supports them.",
+            "sha256": "ac04bca12ffc959f46813f1fcd5272fd103a5bed6bf31e475c4f7438cc3e7e5e",
+            "bytes": 63010
+          },
+          {
+            "path": "/mini-apps/cove/interview-notes/0.2.0/selected-passage-c313713e2773.webp",
+            "width": 530,
+            "height": 228,
+            "alt": "An exact interview excerpt selected for a Cove Chat draft",
+            "caption": "Select the participant’s own words to bring a passage into Chat.",
+            "sha256": "c313713e27736f8f28013923c5a8fb45124f9cd1e8072a08b7fa32041c478307",
+            "bytes": 6916
+          }
+        ]
+      }
+    },
+    "cove/recipe-prep": {
+      "cover": {
+        "path": "/mini-apps/cove/recipe-prep/0.1.0/cover-42bbf959014f.webp",
+        "width": 1200,
+        "height": 675,
+        "alt": "Lemons, dill, orzo and peas laid out for cooking",
+        "sha256": "42bbf959014fddc95df21e5d80cba1e0aa275323d55e7ca9d966b2041854bc79",
+        "bytes": 105526
+      },
+      "screenshots": {
+        "0.1.0": [
+          {
+            "path": "/mini-apps/cove/recipe-prep/0.1.0/recipe-workspace-a0da9fb2e494.webp",
+            "width": 1393,
+            "height": 986,
+            "alt": "Lemon and pea orzo scaled to four servings with two recipes in the shopping list",
+            "caption": "Set the serving size and combine ingredients from multiple recipes.",
+            "sha256": "a0da9fb2e49474f27205c6022564994298a74f948933ae3ee1f652dc837f806d",
+            "bytes": 57412
+          },
+          {
+            "path": "/mini-apps/cove/recipe-prep/0.1.0/cooking-steps-e4dad4fa50fb.webp",
+            "width": 530,
+            "height": 473,
+            "alt": "Scaled ingredients and selectable cooking steps for lemon and pea orzo",
+            "caption": "Check the scaled ingredients and select a cooking step to hear it aloud.",
+            "sha256": "e4dad4fa50fb9a4f9878b2431fe52960e2b128ed0bdb0f2d39bc7d9cca4e81aa",
+            "bytes": 20454
+          }
+        ]
+      }
+    }
+  }
+}

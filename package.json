@@ -9,10 +9,20 @@
     "apps:build": "node scripts/browser-app-distribution.mjs build",
     "apps:catalog": "node scripts/browser-app-distribution.mjs catalog",
     "apps:check": "node scripts/browser-app-distribution.mjs check",
+    "apps:media:check": "node scripts/browser-app-media.mjs",
+    "apps:media:capture": "node scripts/capture-app-media.mjs",
+    "apps:media:upload": "node scripts/publish-browser-app-media.mjs",
+    "apps:media:verify": "node scripts/verify-browser-app-media.mjs",
+    "apps:publish": "node scripts/publish-browser-apps.mjs",
     "apps:baseline": "node scripts/check-published-baseline.mjs",
     "apps:validate": "node scripts/browser-app-distribution.mjs validate",
     "test": "node --test tests/*.test.mjs",
     "test:published": "node scripts/test-published-browser-apps.mjs",
-    "check": "pnpm apps:check && pnpm test"
+    "check": "pnpm apps:check && pnpm apps:media:check && pnpm test"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0",
+    "proper-lockfile": "4.1.2",
+    "webp-wasm": "1.0.3"
   }
 }

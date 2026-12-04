@@ -63,7 +63,7 @@ export async function checkPublishedBaseline({ root = project, ref = "origin/mai
   }
   const current = JSON.parse(await readFile(resolve(root, catalogPath), "utf8"));
   assertPublishedBaseline(JSON.parse(migrationBytes), current);
-  if (/^0{40}$/.test(ref)) return false;
+  if (/^0{40}(?:0{24})?$/.test(ref)) return false;
   const revision = git(["rev-parse", "--verify", ref], root);
   if (revision.status !== 0) throw new Error(`Git baseline ref is unavailable: ${ref}`);
   const existence = git(["cat-file", "-e", `${ref}:${catalogPath}`], root);

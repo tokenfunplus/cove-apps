@@ -27,6 +27,9 @@ jobs:
       - name: Check pull request publication history
         if: github.event_name == 'pull_request'
         run: pnpm apps:baseline origin/main
+      - name: Verify pull request media in public Blob
+        if: github.event_name == 'pull_request'
+        run: pnpm apps:media:verify --since origin/main
       - name: Check push publication history
         if: github.event_name == 'push'
         env:
@@ -86,6 +89,15 @@ jobs:
       - name: Build preview Cove App validator
         working-directory: .cove-cli/preview/services/local-service
         run: go build -o "$GITHUB_WORKSPACE/.artifacts/coveapp-preview" ./cmd/coveapp
+      - name: Rebuild newly published package bytes
+        env:
+          COVEAPP_HOST_CLIS: '{"0.1.0-beta.15":"${{ github.workspace }}/.artifacts/coveapp-previous","0.1.0-beta.16":"${{ github.workspace }}/.artifacts/coveapp-stable","0.1.0-beta.17":"${{ github.workspace }}/.artifacts/coveapp-beta17"}'
+          COVEAPP_PREVIEW_CLI: ${{ github.workspace }}/.artifacts/coveapp-preview
+          COVEAPP_SKIP_SIGNED_REBUILD: '1'
+          COVE_BASELINE_REF: ${{ github.event_name == 'pull_request' && 'origin/main' || github.event.before }}
+        run: |
+          pnpm apps:build "$COVE_BASELINE_REF"
+          git diff --exit-code -- catalog/browser-app-index.json
       - name: Validate stable App sources and archives
         env:
           COVEAPP_HOST_CLIS: >-
@@ -104,3 +116,60 @@ jobs:
         env:
           COVEAPP_CLI: ${{ github.workspace }}/.artifacts/coveapp-preview
         run: pnpm test
+      - name: Retain pinned Cove App validators for publication
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coveapp-pinned-tools
+          path: .artifacts/coveapp-*
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: check
+    if: github.repository == 'tokenfunplus/cove-apps' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 10.11.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: coveapp-pinned-tools
+          path: .artifacts
+      - run: chmod +x .artifacts/coveapp-*
+      - name: Publish verified packages to private Blob
+        env:
+          COVEAPP_HOST_CLIS: '{"0.1.0-beta.15":"${{ github.workspace }}/.artifacts/coveapp-previous","0.1.0-beta.16":"${{ github.workspace }}/.artifacts/coveapp-stable","0.1.0-beta.17":"${{ github.workspace }}/.artifacts/coveapp-beta17"}'
+          COVEAPP_PREVIEW_CLI: ${{ github.workspace }}/.artifacts/coveapp-preview
+          COVE_PACKAGE_BLOB_TOKEN: ${{ secrets.COVE_PACKAGE_BLOB_TOKEN }}
+          COVE_BASELINE_REF: ${{ github.event.before }}
+        run: pnpm apps:publish --since "$COVE_BASELINE_REF"
+      - name: Verify new public media before website sync
+        env:
+          COVE_BASELINE_REF: ${{ github.event.before }}
+        run: pnpm apps:media:verify --since "$COVE_BASELINE_REF"
+      - name: Create website dispatch token
+        id: web_bot
+        uses: actions/create-github-app-token@v3.3.0
+        with:
+          client-id: ${{ vars.COVE_RELEASE_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.COVE_RELEASE_BOT_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: coveweb
+          permission-contents: write
+      - name: Request CoveWeb catalog sync
+        env:
+          GH_TOKEN: ${{ steps.web_bot.outputs.token }}
+        run: |
+          jq -n --arg sha "$GITHUB_SHA" \
+            '{event_type: "cove_apps_published", client_payload: {source_sha: $sha}}' |
+            gh api -X POST repos/tokenfunplus/coveweb/dispatches --input -

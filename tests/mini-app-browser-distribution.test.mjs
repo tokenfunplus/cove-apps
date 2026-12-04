@@ -8,6 +8,7 @@ import { join } from "node:path";
 import {
   assertStableReleases,
   assertSignerContinuity,
+  buildPackageArchive,
   browserDistribution,
 } from "../scripts/browser-app-distribution.mjs";
 import {
@@ -16,6 +17,7 @@ import {
   checkPublishedBaseline,
 } from "../scripts/check-published-baseline.mjs";
 import { archiveResources } from "../scripts/zip-manifest.mjs";
+import { publishBrowserApps } from "../scripts/publish-browser-apps.mjs";
 import {
   localDate,
   deferredDate,
@@ -149,8 +151,8 @@ test("website archive and catalog size limits are enforced before publication", 
 
   const index = join(root, "catalog/browser-app-index.json");
   const originalIndex = await readFile(index);
-  await writeFile(index, Buffer.concat([originalIndex, Buffer.alloc(8 * 1024 * 1024, 0x20)]));
-  await assert.rejects(browserDistribution({ root }), /8 MiB limit/);
+  await writeFile(index, Buffer.concat([originalIndex, Buffer.alloc(32 * 1024 * 1024, 0x20)]));
+  await assert.rejects(browserDistribution({ root }), /32 MiB limit/);
 });
 
 test("a generated catalog over the website limit is rejected before publishing", {
@@ -165,9 +167,9 @@ test("a generated catalog over the website limit is rejected before publishing",
   await writeFile(manifestPath, JSON.stringify(manifest));
   const metadataPath = join(versions, "2.2.0/release.json");
   const metadata = JSON.parse(await readFile(metadataPath));
-  metadata.features = ["x".repeat(8 * 1024 * 1024)];
+  metadata.features = ["x".repeat(32 * 1024 * 1024)];
   await writeFile(metadataPath, JSON.stringify(metadata));
-  await assert.rejects(browserDistribution({ root, mode: "build", cli: process.env.COVEAPP_CLI }), /8 MiB limit/);
+  await assert.rejects(browserDistribution({ root, mode: "build", cli: process.env.COVEAPP_CLI }), /32 MiB limit/);
   await assert.rejects(stat(join(root, "releases/bookshelf/reading-inbox/2.2.0.coveapp")), { code: "ENOENT" });
 });
 
@@ -210,6 +212,7 @@ test("first migration and an all-zero push base still enforce the fixed release 
   assert.equal(git("commit", "-qm", "Initial commit").status, 0);
   assert.equal(await checkPublishedBaseline({ root, ref: "HEAD" }), false);
   assert.equal(await checkPublishedBaseline({ root, ref: "0".repeat(40) }), false);
+  assert.equal(await checkPublishedBaseline({ root, ref: "0".repeat(64) }), false);
   const indexPath = join(root, "catalog/browser-app-index.json");
   const original = await readFile(indexPath);
   const changed = JSON.parse(original);
@@ -305,9 +308,17 @@ test("the Cove CLI can add a new stable without changing old archives", {
   });
   assert.equal(result.length, 5);
   assert.deepEqual(result.filter((release) => release.manifest.version !== "2.2.0"), old);
+  const added = result.find((release) => release.manifest.app === "reading-inbox" &&
+    release.manifest.version === "2.2.0");
+  assert.equal(added.package_blob_path,
+    `mini-app-packages/bookshelf/reading-inbox/2.2.0/${added.digest}/2.2.0.coveapp`);
+  const rebuilt = await buildPackageArchive({ root, release: added, cli: process.env.COVEAPP_CLI });
+  assert.equal(createHash("sha256").update(rebuilt).digest("hex"), added.digest);
   assert.equal(result.filter((release) => release.manifest.app === "reading-inbox" &&
     release.channel === "stable").length, 2);
+  await rm(join(root, "releases/bookshelf/reading-inbox/2.2.0.coveapp"));
   assert.equal((await browserDistribution({ root })).length, 5);
+  assert.equal((await browserDistribution({ root, mode: "catalog" })).length, 5);
 });
 
 test("signed releases use an external key and can resume from a matching archive", {
@@ -333,6 +344,32 @@ test("signed releases use an external key and can resume from a matching archive
   const first = await browserDistribution({ root, mode: "build", cli, signingKey: key });
   assert.equal(first.length, 5);
   assert.ok(archiveResources(await readFile(firstArchive)).has("signature.json"));
+  assert.equal(createHash("sha256").update(await buildPackageArchive({ root,
+    release: first.find((release) => release.manifest.version === "2.2.0"),
+    cli, signingKey: key,
+  })).digest("hex"), first.find((release) => release.manifest.version === "2.2.0").digest);
+
+  const signedRelease = first.find((release) => release.manifest.version === "2.2.0");
+  const signedBytes = await readFile(firstArchive);
+  const stored = new Map([[signedRelease.package_blob_path, signedBytes]]);
+  const blobClient = {
+    list: async () => ({ blobs: [...stored].map(([pathname, bytes]) =>
+      ({ pathname, size: bytes.length })), hasMore: false }),
+    get: async (pathname) => {
+      const bytes = stored.get(pathname);
+      return bytes ? { statusCode: 200, stream: new Response(bytes).body } : null;
+    },
+    put: async () => { throw new Error("The signed package was already uploaded."); },
+  };
+  await rm(firstArchive);
+  const publish = { root, all: true, token: "test", blobClient,
+    buildArchive: async () => { throw new Error("CI must not need the signing key."); } };
+  assert.deepEqual(await publishBrowserApps(publish), ["bookshelf/reading-inbox/2.2.0"]);
+  const corrupt = Buffer.from(signedBytes);
+  corrupt[corrupt.length - 1] ^= 1;
+  stored.set(signedRelease.package_blob_path, corrupt);
+  await assert.rejects(publishBrowserApps(publish), /Stored archive differs/);
+  stored.set(signedRelease.package_blob_path, signedBytes);
 
   await cp(join(versions, "2.2.0"), join(versions, "2.3.0"), { recursive: true });
   const secondManifestPath = join(versions, "2.3.0/package/manifest.json");

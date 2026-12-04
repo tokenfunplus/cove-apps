@@ -11,6 +11,7 @@ import { tmpdir } from "node:os";
 import { resolve, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import index from "../catalog/browser-app-index.json" with { type: "json" };
+import { downloadPublishedArchive } from "./published-download.mjs";
 const repo = resolve(process.env.COVE_REPO_DIR ?? "../cove");
 const { debugPort, debuggerSocket, boundedCDP, callBrowserFunction } =
   await import(pathToFileURL(join(repo, "scripts/browser-test-transport.mjs")));
@@ -23,6 +24,23 @@ const binary =
 const cli =
   process.env.COVEAPP_TEST_CLI ?? process.env.COVEAPP_CLI ?? join(repo, ".artifacts/coveapp");
 const website = process.env.COVEWEB_TEST_URL ?? "http://127.0.0.1:54977";
+function compareVersions(left, right) {
+  const a = left.split(".").map(Number);
+  const b = right.split(".").map(Number);
+  for (let index = 0; index < 3; index++) {
+    if (a[index] !== b[index]) return a[index] - b[index];
+  }
+  return 0;
+}
+const stableVersions = new Map();
+for (const release of index.releases) {
+  if (release.channel !== "stable") continue;
+  const { publisher, app, version } = release.manifest;
+  const key = `${publisher}/${app}`;
+  const previous = stableVersions.get(key);
+  if (!previous || compareVersions(version, previous) > 0)
+    stableVersions.set(key, version);
+}
 const work = await mkdtemp(join(tmpdir(), "cove-publication-"));
 const evidence = resolve(
   process.env.COVE_APP_EVIDENCE_DIR ??
@@ -357,6 +375,16 @@ try {
   });
   await cdp("Runtime.enable");
   await cdp("Page.enable");
+  const websiteCookie = process.env.COVEWEB_TEST_COOKIE;
+  if (websiteCookie) {
+    const cookies = websiteCookie.split(";").filter((part) => part.trim()).map((part) => {
+      const separator = part.indexOf("=");
+      if (separator < 1) throw new Error("COVEWEB_TEST_COOKIE must be a Cookie header value.");
+      return { name: part.slice(0, separator).trim(), value: part.slice(separator + 1).trim(), url: website };
+    });
+    await cdp("Network.enable");
+    await cdp("Network.setCookies", { cookies });
+  }
   await cdp("Emulation.setDeviceMetricsOverride", {
     width: 1440,
     height: 1100,
@@ -364,20 +392,31 @@ try {
     mobile: false,
   });
   await navigate(website + "/apps");
+  const publishedApps = [...stableVersions.keys()].map((key) => `/apps/${key}`);
+  if (!publishedApps.length) throw new Error("The published App catalog has no stable App.");
   await until(
-    () =>
-      call(() => document.body.textContent.includes("2 apps to make your own")),
+    () => call((paths) => {
+      const status = document.querySelector("#app-results [role=status]")?.textContent.trim();
+      const expected = `${paths.length} ${paths.length === 1 ? "app" : "apps"}`;
+      return status === expected && [...document.querySelectorAll("#app-results a[href^='/apps/']")]
+        .some((link) => paths.includes(new URL(link.href).pathname));
+    }, publishedApps),
     "public collection",
   );
   await screenshot("01-coveweb-collection");
   for (const release of index.releases) {
     const p = release.manifest;
-    const page = `/apps/${p.publisher}/${p.app}` + (release.channel === "stable" ? "" : `?version=${p.version}`);
+    const isDefault = release.channel === "stable" &&
+      stableVersions.get(`${p.publisher}/${p.app}`) === p.version;
+    const page = `/apps/${p.publisher}/${p.app}` + (isDefault ? "" : `?version=${p.version}`);
     await navigate(website + page);
     await until(
-      () => call(() => !!document.querySelector("a[download]")),
-      "download control",
+      () => call(() => !!document.querySelector("a[download]") ||
+        document.body.textContent.includes("Sign in to download")),
+      "download control or sign-in prompt",
     );
+    if (!(await call(() => !!document.querySelector("a[download]"))))
+      throw new Error("The website requires sign-in for App downloads; set COVEWEB_TEST_COOKIE to an authenticated session Cookie header.");
     const href = await call(() =>
       document.querySelector("a[download]").getAttribute("href"),
     );
@@ -396,9 +435,7 @@ try {
       404,
       "Legacy releases must not be offered by the browser catalog",
     );
-    const response = await fetch(new URL(href, website));
-    assert.equal(response.status, 200);
-    const bytes = Buffer.from(await response.arrayBuffer());
+    const bytes = await downloadPublishedArchive({ website, release, cookie: websiteCookie });
     assert.equal(
       createHash("sha256").update(bytes).digest("hex"),
       release.digest,
@@ -407,7 +444,7 @@ try {
     await screenshot("02-" + p.app + "-" + p.version + "-download");
   }
   check(
-    "Production collection, both detail pages and exact downloadable archives",
+    "Production collection, published detail pages and exact downloadable archives",
   );
   const japanese = index.releases.find(
       (r) => r.manifest.app === "japanese-review-book",

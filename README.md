@@ -1,8 +1,10 @@
 # Cove Apps
 
-This is the source and release repository for Cove browser Apps. CoveWeb reads
-the checked-in catalog and serves the matching immutable `.coveapp` files at
-the catalog's download URLs.
+This is the source and release repository for Cove browser Apps. New package
+bytes are published to a private Vercel Blob store after review; cover and
+screenshot bytes are published to a separate public store. CoveWeb imports the
+checked-in catalogs and serves authenticated downloads at the catalog's stable
+`/apps/` URLs. Existing Git-tracked archives remain as historical releases.
 
 ## Layout
 
@@ -12,9 +14,10 @@ the catalog's download URLs.
 | `apps/<publisher>/<app>/versions/<version>/release.json` | Channel, supported host version, and collection details for a published version |
 | `apps/<publisher>/<app>/package.json` | pnpm workspace metadata, outside the App archive |
 | `catalog/browser-app-index.json` | Generated public catalog (`cove.browser-app/1`) consumed by CoveWeb |
+| `catalog/browser-app-media.json` | Cover and versioned screenshot references consumed by CoveWeb |
 | `catalog/app-categories.json` | Category groups, topics and assignments by App identity |
 | `catalog/migration-baseline.json` | Fixed record of the four pre-migration releases |
-| `releases/<publisher>/<app>/<version>.coveapp` | Immutable downloadable archive |
+| `releases/<publisher>/<app>/<version>.coveapp` | Historical archives and ignored local outputs for new releases |
 | `contracts/<host-version>/` | Immutable stable author-kit snapshot used for compatibility checks |
 | `contracts/preview/` | Current preview author-kit snapshot and CI CLI source revision |
 | `tests/fixtures/` | Historical browser App package used by update acceptance |
@@ -64,17 +67,19 @@ pnpm install --frozen-lockfile
 pnpm check
 ```
 
-`pnpm check` compares every ZIP resource byte with its package source (except
-the generated `signature.json` on signed releases), verifies archive SHA-256
-and size, the catalog, stable author-kit snapshots, and App behavior tests.
+`pnpm check` compares historical ZIP resources with their package source,
+verifies local archive hashes and sizes, validates new Blob-backed release
+metadata and source digests, checks media references, stable author-kit
+snapshots, and App behavior tests. CI rebuilds newly added Blob-backed packages
+with pinned Cove CLIs to verify their catalog digests before publication.
 The publication gate uses CoveWeb's limits: each complete `.coveapp` archive
-must be at most 32 MiB and the generated catalog at most 8 MiB. Public
+must be at most 32 MiB and the generated catalog at most 32 MiB. Public
 manifests need a nonblank name, a description string, and a capabilities array.
 CI builds four Cove CLIs from the exact source revisions recorded in the
-beta.15, beta.16, beta.17, and preview author-kit snapshots. It uses each CLI to validate
-the matching previous, stable, or preview channel's
-source folders and archives, then reruns the full test suite with the pinned
-preview CLI to exercise building, signing, and failed-build recovery. If the
+beta.15, beta.16, beta.17, and preview author-kit snapshots. It uses each CLI
+to validate the matching previous, stable, or preview channel's source folders
+and archives. It reruns the full test suite with the pinned preview CLI to
+exercise building, signing, and failed-build recovery. If the
 Cove repository is private, configure a
 `COVE_SOURCE_READ_TOKEN` secret with read-only access to `tokenfunplus/cove`;
 without access, CI fails instead of skipping validation.
@@ -83,8 +88,8 @@ CI also runs `pnpm apps:baseline` against `origin/main` for pull requests and
 the prior commit for pushes to `main`. It keeps previously published release
 entries and stable author-kit snapshot files immutable. The fixed migration
 baseline is checked even while `main` has no catalog, including on a first
-push with an all-zero prior commit. The published beta.15 and beta.16 stable
-author-kit contracts and schemas are pinned to their published bytes as well.
+push with an all-zero prior commit. The published beta.15, beta.16, and beta.17
+stable author-kit contracts and schemas are pinned to their published bytes.
 
 For local package-parser validation, use the CLIs built from the source
 revisions in `contracts/0.1.0-beta.15/contract.json`,
@@ -100,14 +105,18 @@ The preview command includes unpublished Pocket Tarot. Run all three before
 publishing a new release. The previous host, Cove 0.1.0-beta.15, does not
 support signed App updates. The preview CLI supports `coveapp sign`;
 `coveapp --version` alone does not identify preview capability. A compatible
-Cove binary and browser are also required for the optional end-to-end
-acceptance:
+Cove binary, browser, and a CoveWeb session are also required for the optional
+end-to-end acceptance:
 
 ```sh
 COVE_REPO_DIR=../cove COVE_SERVICE_BIN=../cove/.artifacts/cove-local-service \
   COVEAPP_CLI=/path/to/beta16/coveapp COVEWEB_TEST_URL=http://127.0.0.1:54977 \
   pnpm test:published
 ```
+
+Set `COVEWEB_TEST_COOKIE` to an authenticated CoveWeb session Cookie header
+when testing the sign-in-gated download route. Keep this value outside Git and
+diagnostics. The test fails with a clear sign-in message if it cannot download.
 
 The acceptance uses a temporary Cove data directory and a labelled local model
 fixture. It downloads from the running CoveWeb site, installs and updates the
@@ -158,9 +167,13 @@ are assigned to them. For a new App, add its topics before running
    release, also set `COVEAPP_SIGNING_KEY` or `COVEAPP_SIGNING_KEYS` to external
    private-key paths.
    The script validates source, packs or signs only new versions, validates
-   archives, and updates `catalog/browser-app-index.json` last. It never
-   overwrites an indexed archive. Failed builds roll back newly linked
-   archives; an interrupted build can reuse a matching archive on retry.
+   archives, and updates `catalog/browser-app-index.json` last. A new entry
+   records a deterministic `package_blob_path` containing the full SHA-256.
+   Locally built archives under `releases/` are ignored by Git; keep them for
+   review, but do not commit them. Blob object paths keep the full SHA-256 in a
+   directory and the release version as the `.coveapp` filename. Failed builds
+   roll back newly linked archives; an interrupted build can reuse matching
+   bytes on retry.
 
    ```sh
    COVEAPP_HOST_CLIS='{"0.1.0-beta.15":"/path/to/beta15/coveapp","0.1.0-beta.16":"/path/to/beta16/coveapp","0.1.0-beta.17":"/path/to/beta17/coveapp"}' \
@@ -169,13 +182,63 @@ are assigned to them. For a new App, add its topics before running
    # For one signed preview release, also set COVEAPP_SIGNING_KEY=/path/to/private-key.
    # For several signed Apps, set COVEAPP_SIGNING_KEYS='{"publisher/app":"/path/to/key"}'.
    ```
-5. Run `pnpm check`, `pnpm apps:baseline`, and all three channel-specific
+5. Capture real App screenshots with fixed scenes and isolated data, then
+   review and upload the WebP images. An AI-generated cover can be added to
+   the descriptor before upload. The upload command decodes every static WebP,
+   verifies its dimensions and exact Blob read-back bytes, then updates the
+   media catalog under a file lock so parallel App uploads keep both entries.
+
+   ```sh
+   pnpm apps:media:capture reading-room/furi-reader@1.2.0 \
+     apps/reading-room/furi-reader/versions/1.2.0/media/scenes.json
+   # Edit .artifacts/app-media/reading-room/furi-reader/1.2.0/captures.json
+   # to add or revise alt text, captions, and an optional WebP cover.
+   COVE_MEDIA_BLOB_TOKEN=... pnpm apps:media:upload \
+     .artifacts/app-media/reading-room/furi-reader/1.2.0/captures.json
+   ```
+
+   Images stay outside Git. For newly uploaded images, keep the complete
+   `sha256`, byte size, dimensions, alt text, and captions in
+   `catalog/browser-app-media.json`. The media store
+   token belongs only in a trusted local or CI environment. A capture scene
+   may generate a cover from the real App UI; a reviewed AI or designer-made
+   WebP cover can also be added to `captures.json` before upload. Existing
+   Furi Reader artwork remains unchanged.
+6. Run `pnpm check`, `pnpm apps:baseline`, and all three channel-specific
    `pnpm apps:validate` commands above. Review the catalog, source, archive,
-   and digest changes together. Run `pnpm test:published` with the intended
-   Cove host and site before deploying.
-6. After review, run `pnpm apps:sync` in CoveWeb against the selected Cove Apps
-   checkout, then commit the verified catalog and archive snapshot in CoveWeb.
-   CoveWeb serves each archive at the catalog's `download_url`.
+   media, and digest changes together. CI reruns `pnpm apps:build origin/main`
+   for added versions, checks that it reproduces the committed catalog, and
+   fetches newly referenced public images to verify their bytes before merge.
+7. For a new signed release, upload its package from a trusted key-holding
+   environment **before merging** the App PR. With the matching CLI, external
+   signing key and private Blob token configured, run
+   `pnpm apps:publish --since origin/main`. This verifies the locally rebuilt
+   package and reads back the uploaded bytes. Keep the signing key and token
+   outside Git and untrusted PR jobs.
+8. After the App PR enters `main`, the protected publish job runs
+   `pnpm apps:publish --since <prior-main-sha>` with
+   `COVE_PACKAGE_BLOB_TOKEN` and the pinned host CLIs. Once Blob-backed releases
+   exist, every main push needs the private Blob token. The job pages through
+   the package store and checks the size of every existing catalog package.
+   It rebuilds unsigned new or missing archives, checks the digest, uploads
+   missing bytes without overwrite, and reads them back before triggering
+   CoveWeb synchronization. For a pre-uploaded signed archive, it checks the
+   exact Blob bytes, source resources, signer and cryptographic signature with
+   the pinned Cove CLI without needing the private signing key. A missing
+   signed archive fails publication before website synchronization.
+   If two pushes upload the same package concurrently, the losing upload
+   succeeds only after reading back and verifying the winner's exact bytes.
+   `pnpm apps:publish --all` is an explicit repair and audit command.
+   If a signed archive later needs repair, a trusted key holder can rerun
+   `pnpm apps:publish --all` with `COVEAPP_SIGNING_KEY` or a
+   `COVEAPP_SIGNING_KEYS` path map. Do not put keys or key material in this
+   repository or its CI workflows.
+   The publish job also runs `pnpm apps:media:verify --since <prior-main-sha>`
+   to fetch and check newly referenced public images. CoveWeb syncs catalog
+   metadata into a reviewed website PR. New package and media bytes stay in
+   Blob; historical local archives remain available for old releases. Run
+   `pnpm test:published` with an authenticated CoveWeb session before the
+   website release.
 
 Retain all published versions. Multiple stable versions can coexist; CoveWeb
 chooses the highest numeric stable version as the current default. The 2.1.0
