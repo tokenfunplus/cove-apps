@@ -122,6 +122,7 @@ jobs:
         with:
           name: coveapp-pinned-tools
           path: .artifacts/coveapp-*
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 1
 
