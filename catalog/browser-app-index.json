@@ -265,6 +265,66 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "foldwalk",
+        "name": "Foldwalk",
+        "description": "A pocket walking folio for half-day routes, timed reservations and rain alternatives. Includes English and Chinese.",
+        "version": "1.0.0",
+        "min_host_version": "0.1.0-beta.18",
+        "entry": "index.html",
+        "icon": "assets/icon.png",
+        "capabilities": [
+          "chat.attach",
+          "images.extractText"
+        ],
+        "actions": [
+          {
+            "name": "walks.list",
+            "description": "Choose individual stops from the open walk for Chat",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "walks.list",
+          "fields": [
+            {
+              "name": "route",
+              "description": "Selected stops, planned times, bookings, notes and rain alternatives."
+            }
+          ]
+        },
+        "views": {
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Lifestyle",
+      "artwork": "foldwalk",
+      "features": [
+        "Plan a half-day walk around fixed reservations and see late arrivals immediately",
+        "Review times from a booking screenshot or PDF with local OCR",
+        "Keep an immutable pocket itinerary in a Chat answer, including rain alternatives"
+      ],
+      "sections": [
+        "Fold-out itinerary",
+        "Reservation review",
+        "Pocket route card"
+      ],
+      "download_url": "/apps/cove/foldwalk/1.0.0.coveapp",
+      "digest": "b7e98ccc6e10fd1c1f61f579f9f87a45de05a686a292e3f5ca93d310d95992ef",
+      "source_digest": "023221887efbde8aac906f8e88502c0d6d71fcaf42508b29c07622ba8ab8d78e",
+      "bytes": 653459,
+      "package_blob_path": "mini-app-packages/cove/foldwalk/1.0.0/b7e98ccc6e10fd1c1f61f579f9f87a45de05a686a292e3f5ca93d310d95992ef/1.0.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "reading-room",
         "app": "furi-reader",
         "name": "Furi Reader",
@@ -1264,6 +1324,10 @@
       "cove/duskbell-keep": [
         "strategy-games",
         "casual-games"
+      ],
+      "cove/foldwalk": [
+        "travel",
+        "tasks-planning"
       ],
       "cove/interview-notes": [
         "notes-journals",

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Foldwalk</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="/cove-sdk.js"></script>
+  </head>
+  <body>
+    <main id="folio" class="folio">
+      <header class="mast">
+        <div class="brand">
+          <img src="assets/icon.png" alt="" /><span data-copy="折页漫游"
+            >Foldwalk</span
+          >
+        </div>
+        <nav data-label="手册" aria-label="手册">
+          <button id="language" type="button" aria-label="Switch to Chinese">
+            中文</button
+          ><button id="library" type="button" data-copy="我的手册">
+            我的手册</button
+          ><button
+            id="new"
+            type="button"
+            class="round"
+            data-label="新建手册"
+            aria-label="新建手册"
+          >
+            ＋
+          </button>
+        </nav>
+      </header>
+      <div id="status" role="status" class="notice" hidden></div>
+      <section id="workspace" hidden>
+        <div class="print-cover" id="cover">
+          <div class="cover-heading">
+            <div class="eyeline">
+              <span id="city"></span><span class="rule"></span
+              ><span data-copy="城市步行折页">City walking folio</span>
+            </div>
+            <h1 id="title"></h1>
+            <button type="button" id="cover-action" class="primary"></button>
+          </div>
+          <div
+            id="markers"
+            class="markers"
+            role="group"
+            data-label="图上的站点"
+            aria-label="图上的站点"
+          ></div>
+          <div class="cover-caption" id="caption"></div>
+        </div>
+        <div
+          class="index-strip"
+          id="strip"
+          data-label="沿途站点"
+          aria-label="沿途站点"
+        ></div>
+        <div class="spread">
+          <section class="itinerary">
+            <div class="section-head">
+              <h2 data-copy="沿途停靠">沿途停靠</h2>
+              <span id="count"></span>
+            </div>
+            <ol id="stops"></ol>
+            <div class="actions">
+              <button type="button" id="add" data-copy="＋ 添加一站">
+                ＋ 添加一站</button
+              ><button type="button" id="ocr" data-copy="识别预约">
+                识别预约
+              </button>
+            </div>
+          </section>
+          <aside class="field-notes">
+            <div class="section-head">
+              <h2 data-copy="行程速览">行程速览</h2>
+              <span class="compass" aria-hidden="true">✦</span>
+            </div>
+            <div class="legend">
+              <div>
+                <small data-copy="出发">出发</small><strong id="start"></strong>
+              </div>
+              <div>
+                <small data-copy="预计结束">预计结束</small
+                ><strong id="finish"></strong>
+              </div>
+              <div>
+                <small data-copy="步行合计">步行合计</small
+                ><strong id="walking"></strong>
+              </div>
+            </div>
+            <div id="reservation-note" class="reservation-note"></div>
+          </aside>
+        </div>
+      </section>
+      <div id="layer" hidden>
+        <section
+          class="sheet"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="sheet-title"
+          tabindex="-1"
+        >
+          <header>
+            <h2 id="sheet-title"></h2>
+            <button
+              type="button"
+              id="close"
+              data-label="关闭"
+              aria-label="关闭"
+            >
+              ×
+            </button>
+          </header>
+          <div id="sheet-body"></div>
+          <p id="sheet-message" role="status" hidden></p>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
