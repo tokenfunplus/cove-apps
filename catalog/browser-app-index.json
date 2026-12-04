@@ -170,6 +170,64 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "personal-tools",
+        "app": "chirp-deck",
+        "name": "Chirp Deck",
+        "description": "Play dialogue in pixel character voices and keep favorite takes on this Mac.",
+        "version": "1.0.1",
+        "min_host_version": "0.1.0-beta.16",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach"
+        ],
+        "actions": [
+          {
+            "name": "takes.list",
+            "description": "Choose saved character lines",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "takes.list",
+          "fields": [
+            {
+              "name": "line",
+              "description": "Dialogue text with its character voice and tempo."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.16",
+      "category": "Music & audio",
+      "artwork": "chirp-deck",
+      "features": [
+        "Play dialogue in three synthesized pixel character voices with adjustable tempo",
+        "Follow the line with captions timed to playback",
+        "Save favorite takes on this Mac and replay them while keeping the current draft",
+        "Send a selected line to a Cove chat draft or request a rewrite to review"
+      ],
+      "sections": [
+        "Dialogue preview",
+        "Character and tempo",
+        "Saved takes"
+      ],
+      "download_url": "/apps/personal-tools/chirp-deck/1.0.1.coveapp",
+      "digest": "2ad3f0a615595c622bba6f45c6c5b0f2434f081bc4842dcbe11076602bb67a50",
+      "source_digest": "fa75ce88e745192456b9f7d2232a7f25cafdffe2064063dc35605c4b645643b6",
+      "bytes": 41964,
+      "package_blob_path": "mini-app-packages/personal-tools/chirp-deck/1.0.1/2ad3f0a615595c622bba6f45c6c5b0f2434f081bc4842dcbe11076602bb67a50/1.0.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "cove",
         "app": "duskbell-keep",
         "name": "Duskbell Keep",
@@ -1231,6 +1289,10 @@
       "personal/arcana-atlas": [
         "tarot-reflection",
         "notes-journals"
+      ],
+      "personal-tools/chirp-deck": [
+        "music-audio",
+        "writing"
       ],
       "reading-room/furi-reader": [
         "language-learning",
