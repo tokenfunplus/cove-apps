@@ -183,7 +183,7 @@ are assigned to them. For a new App, add its topics before running
    # For several signed Apps, set COVEAPP_SIGNING_KEYS='{"publisher/app":"/path/to/key"}'.
    ```
 5. Capture real App screenshots with fixed scenes and isolated data, then
-   review and upload the WebP images. An AI-generated cover can be added to
+   review and upload the WebP images. A version may include an MP4 gameplay preview in the descriptor’s `video` field, with a file path, name, alt text and caption. The storefront plays it before the screenshots. An AI-generated cover can be added to
    the descriptor before upload. The upload command decodes every static WebP,
    verifies its dimensions and exact Blob read-back bytes, then updates the
    media catalog under a file lock so parallel App uploads keep both entries.

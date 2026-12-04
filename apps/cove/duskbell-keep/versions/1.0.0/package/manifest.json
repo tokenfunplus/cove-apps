@@ -1,0 +1,11 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "duskbell-keep",
+  "name": "Duskbell Keep",
+  "description": "Draw your bow, cast frost and defend a medieval watchtower through six waves of pixel monsters.",
+  "version": "1.0.0",
+  "min_host_version": "0.1.0-beta.17",
+  "entry": "index.html",
+  "capabilities": ["ai.generate"]
+}

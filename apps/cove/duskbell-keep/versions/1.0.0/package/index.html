@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duskbell Keep</title><link rel="stylesheet" href="style.css">
+<script src="/cove-sdk.js"></script><script type="module" src="game.js"></script>
+</head>
+<body>
+<main>
+  <header class="mast">
+    <div class="identity"><span class="pennant" aria-hidden="true"><canvas id="crest" width="20" height="23"></canvas></span>
+      <div><h1>Duskbell Keep</h1><p data-text="tagline">Hold the western crossing until first light.</p></div>
+    </div>
+    <div class="best"><span data-text="best">High score</span><strong id="best">—</strong></div>
+  </header>
+  <div class="settings">
+    <button id="sound" type="button" aria-pressed="true"><span aria-hidden="true" class="sound-icon">♪</span> <span id="sound-text">Sound on</span></button>
+    <div class="picker"><button id="language" type="button" aria-expanded="false" aria-controls="languages"><span aria-hidden="true">文</span> <span id="language-text">English</span> ▾</button>
+      <div id="languages" role="group" data-label="language" hidden></div>
+    </div>
+  </div>
+  <section class="arena" data-label="arena" aria-label="Tower defense">
+    <div class="hud">
+      <div><span data-text="wave">Wave</span><b id="wave">0 / 6</b></div>
+      <div><span data-text="keep">Keep</span><b id="health">60 / 60</b><span class="health-track"><i id="bar"></i></span></div>
+      <div><span data-text="score">Score</span><b id="score">0</b></div>
+      <div class="gold"><span data-text="embers">Embers</span><b id="coins">0</b></div>
+    </div>
+    <canvas id="field" data-label="field" data-text="keyboard" width="480" height="208" tabindex="0" aria-label="Western crossing battlefield" aria-describedby="instructions">Aim with the arrow keys. Hold and release Space to shoot.</canvas>
+    <div class="orders">
+      <div class="objective"><span id="phase">Before the siege</span><h2 id="title">The western watch</h2></div>
+      <div class="commands"><button class="primary" id="advance">Stand watch</button><button id="pause" data-text="pause" hidden>Pause</button><button class="spell" id="frost" hidden>Cast frost</button></div>
+    </div>
+  </section>
+  <p id="instructions" data-text="instructions">Point to aim. Hold to draw, release to shoot. Press F for frost at your aim point.</p>
+  <section class="armory" aria-labelledby="armory-title">
+    <div class="section-head"><h2 id="armory-title" data-text="armory">The armory</h2><span data-text="shopHint">Spend embers between waves</span></div>
+    <div class="upgrades" id="upgrades"></div>
+  </section>
+  <aside class="chronicle"><div><h2 data-text="chronicle">Watch chronicle</h2><p id="report" aria-live="polite">Complete a wave to request a report from your Cove model.</p></div><button id="scribe" data-text="scribe" disabled>Ask the scribe</button></aside>
+  <p id="notice" role="status"></p>
+  <footer data-text="keyboard">Keyboard: arrows to aim · A to target a monster · Space to draw and release · F to cast · P to pause</footer>
+</main>
+</body></html>

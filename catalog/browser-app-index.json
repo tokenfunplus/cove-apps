@@ -170,6 +170,43 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "duskbell-keep",
+        "name": "Duskbell Keep",
+        "description": "Draw your bow, cast frost and defend a medieval watchtower through six waves of pixel monsters.",
+        "version": "1.0.0",
+        "min_host_version": "0.1.0-beta.17",
+        "entry": "index.html",
+        "capabilities": [
+          "ai.generate"
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.17",
+      "category": "Entertainment",
+      "artwork": "duskbell-keep",
+      "features": [
+        "Aim, hold and release arrows by mouse, touch or keyboard",
+        "Defend the keep through six waves of mosslings, lantern moths, stonebacks and the Hollow King",
+        "Earn points and spend embers on the bow, tower or area frost spell",
+        "Keep a local high score and optionally ask a Cove model for a watch chronicle",
+        "Play in English, Japanese, Simplified Chinese, Spanish, Korean or Russian",
+        "Pixel animation and synthesized sound react to each shot, spell and siege bell"
+      ],
+      "sections": [
+        "The western watch",
+        "The armory",
+        "Watch chronicle"
+      ],
+      "download_url": "/apps/cove/duskbell-keep/1.0.0.coveapp",
+      "digest": "9e36c5dffc5472aef68a3aa1c61732516b9058fb533b837df3ae5033bc8a667e",
+      "source_digest": "7954a82e472f30e341f812d538c3f0b66f4b3a13e08353350184f0bf504b78ff",
+      "bytes": 24890,
+      "package_blob_path": "mini-app-packages/cove/duskbell-keep/1.0.0/9e36c5dffc5472aef68a3aa1c61732516b9058fb533b837df3ae5033bc8a667e/1.0.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "reading-room",
         "app": "furi-reader",
         "name": "Furi Reader",
@@ -1087,6 +1124,10 @@
           {
             "id": "media-fandom",
             "label": "Media & fandom"
+          },
+          {
+            "id": "strategy-games",
+            "label": "Strategy games"
           }
         ]
       },
@@ -1161,6 +1202,10 @@
       "bookshelf/reading-inbox": [
         "reading-lists",
         "personal-organization"
+      ],
+      "cove/duskbell-keep": [
+        "strategy-games",
+        "casual-games"
       ],
       "cove/interview-notes": [
         "notes-journals",

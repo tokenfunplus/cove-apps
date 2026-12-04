@@ -298,6 +298,56 @@
           }
         ]
       }
+    },
+    "cove/duskbell-keep": {
+      "screenshots": {
+        "1.0.0": [
+          {
+            "path": "/mini-apps/cove/duskbell-keep/1.0.0/western-crossing-8d0e895e9ce8.webp",
+            "width": 1316,
+            "height": 916,
+            "alt": "Duskbell Keep in battle with wave progress, an archer on the tower and a score of 100.",
+            "caption": "Hold to draw the bow and release to defend the western crossing.",
+            "sha256": "8d0e895e9ce8d41dd9a2be82de90e2dbf7aa3a96f77d405e862b27be2ae4e0da",
+            "bytes": 102698
+          },
+          {
+            "path": "/mini-apps/cove/duskbell-keep/1.0.0/frost-sigil-96071fe9a3ab.webp",
+            "width": 960,
+            "height": 416,
+            "alt": "A frost sigil spreads across the road as the mosslings reach the archer’s aim point.",
+            "caption": "Cast frost at a cluster of monsters to stop them together.",
+            "sha256": "96071fe9a3ab2efdd822fd4f0bee1044cf59404d5acc80125b2e4b8962206d85",
+            "bytes": 133346
+          },
+          {
+            "path": "/mini-apps/cove/duskbell-keep/1.0.0/armory-032a20cf47bb.webp",
+            "width": 1316,
+            "height": 916,
+            "alt": "The armory after wave one, with an upgraded yew bow and a watch chronicle.",
+            "caption": "Spend embers between waves on the bow, tower or frost sigil.",
+            "sha256": "032a20cf47bba4890a9aa910c2fa8c89b35bacfe76f9be6213ab2d8b195384a6",
+            "bytes": 47816
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/duskbell-keep/1.0.0/cover-0c45a205448a.webp",
+        "width": 1200,
+        "height": 675,
+        "alt": "A hooded archer guards a medieval keep against mosslings at sunset.",
+        "sha256": "0c45a205448afe43bd0f7f44d942b8f1819180658589d9ea698ec1a4bef2bdbd",
+        "bytes": 149318
+      },
+      "videos": {
+        "1.0.0": {
+          "path": "/mini-apps/cove/duskbell-keep/1.0.0/gameplay-a158be15db1d.mp4",
+          "alt": "Duskbell Keep gameplay with original sound",
+          "caption": "Watch the archer fire at the approaching mosslings and cast frost across the road.",
+          "sha256": "a158be15db1d447299d1fcef15d1c60334c773a7b9b30cd4449ba2f8e7cbfff0",
+          "bytes": 361876
+        }
+      }
     }
   }
 }

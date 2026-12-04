@@ -85,6 +85,10 @@
         {
           "id": "media-fandom",
           "label": "Media & fandom"
+        },
+        {
+          "id": "strategy-games",
+          "label": "Strategy games"
         }
       ]
     },
@@ -159,6 +163,10 @@
     "bookshelf/reading-inbox": [
       "reading-lists",
       "personal-organization"
+    ],
+    "cove/duskbell-keep": [
+      "strategy-games",
+      "casual-games"
     ],
     "cove/interview-notes": [
       "notes-journals",

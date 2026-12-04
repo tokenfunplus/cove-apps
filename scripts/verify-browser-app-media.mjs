@@ -42,19 +42,25 @@ export async function verifyBrowserAppMedia({
   ]);
   const entries = validateMediaIndex(media, catalog);
   const prior = all ? { apps: {} } : mediaAtRef(root, baselineRef);
-  const oldByPath = new Map(mediaEntries(prior).map(({ image }) => [image.path, image]));
-  const changed = entries.filter(({ image }) => all ||
+  const oldByPath = new Map(mediaEntries(prior).map(({ asset: image }) => [image.path, image]));
+  const changed = entries.filter(({ asset: image }) => all ||
     JSON.stringify(oldByPath.get(image.path)) !== JSON.stringify(image));
-  for (const { image } of changed) {
+  for (const { asset: image } of changed) {
     if (!legacyPaths.has(image.path) && (!image.sha256 || !image.bytes))
       throw new Error(`New media needs a full digest and byte size: ${image.path}`);
     const response = await fetcher(media.origin + image.path, {
       cache: "no-store", signal: AbortSignal.timeout(60000),
     });
-    if (!response.ok || !response.headers.get("content-type")?.startsWith("image/webp"))
-      throw new Error(`Published media is unavailable as WebP: ${image.path}`);
+    const video = image.path.endsWith(".mp4");
+    if (!response.ok || response.headers.get("content-type")?.split(";")[0] !== (video ? "video/mp4" : "image/webp"))
+      throw new Error(`Published media is unavailable with the expected content type: ${image.path}`);
     const bytes = Buffer.from(await response.arrayBuffer());
     const digest = sha256(bytes);
+    if (video) {
+      if (bytes.toString("ascii", 4, 8) !== "ftyp" || bytes.length !== image.bytes || digest !== image.sha256)
+        throw new Error(`Published MP4 differs from the catalog: ${image.path}`);
+      continue;
+    }
     const dimensions = await webpDimensions(bytes);
     if ((image.sha256 && digest !== image.sha256) ||
         (image.bytes && bytes.length !== image.bytes) ||

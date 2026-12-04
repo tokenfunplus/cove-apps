@@ -27,12 +27,25 @@ function validateImage(image, prefix, screenshot) {
     throw new Error(`Invalid browser App media digest: ${image.path}`);
 }
 
+function validateVideo(video, prefix) {
+  const name = typeof video?.path === "string" ? video.path.slice(prefix.length) : "";
+  if (typeof video?.path !== "string" || !video.path.startsWith(prefix) ||
+      !/^[a-z][a-z0-9-]*-[a-f0-9]{12}\.mp4$/.test(name) ||
+      !/^[a-f0-9]{64}$/.test(video.sha256) || !name.endsWith(`-${video.sha256.slice(0, 12)}.mp4`) ||
+      !Number.isSafeInteger(video.bytes) || video.bytes < 12 || video.bytes > 20 * 1024 * 1024 ||
+      ![video.alt, video.caption].every((text) => typeof text === "string" && text.trim() && text.length <= 300))
+    throw new Error(`Invalid browser App video: ${prefix}`);
+}
+
+
 export function mediaEntries(media) {
   const entries = [];
   for (const [key, app] of Object.entries(media.apps)) {
-    if (app.cover) entries.push({ key, image: app.cover });
+    if (app.cover) entries.push({ key, asset: app.cover });
+    for (const [version, asset] of Object.entries(app.videos ?? {}))
+      entries.push({ key, version, asset });
     for (const [releaseVersion, screenshots] of Object.entries(app.screenshots ?? {}))
-      for (const image of screenshots) entries.push({ key, version: releaseVersion, image });
+      for (const image of screenshots) entries.push({ key, version: releaseVersion, asset: image });
   }
   return entries;
 }
@@ -67,7 +80,15 @@ export function validateMediaIndex(media, catalog) {
       for (const image of screenshots)
         validateImage(image, `/mini-apps/${key}/${releaseVersion}/`, true);
     }
-    for (const { image } of mediaEntries({ apps: { [key]: app } })) {
+    if (app.videos !== undefined) {
+      if (!app.videos || typeof app.videos !== "object" || Array.isArray(app.videos))
+        throw new Error(`Invalid browser App videos: ${key}`);
+      for (const [releaseVersion, video] of Object.entries(app.videos)) {
+        if (!known.get(key).has(releaseVersion)) throw new Error(`Unknown video version: ${key}@${releaseVersion}`);
+        validateVideo(video, `/mini-apps/${key}/${releaseVersion}/`);
+      }
+    }
+    for (const { asset: image } of mediaEntries({ apps: { [key]: app } })) {
       if (paths.has(image.path)) throw new Error(`Duplicate browser App media path: ${image.path}`);
       paths.add(image.path);
     }

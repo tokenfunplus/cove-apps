@@ -369,3 +369,25 @@ test("media verification checks changed Blob bytes before site publication", asy
     fetcher: async () => new Response(broken, { headers: { "content-type": "image/webp" } }),
   }), /WebP/);
 });
+
+test("publication validates a versioned MP4 and rejects a mismatched content type or digest", async (t) => {
+  const root = await fixture(t);
+  const body = Buffer.from("000000186674797069736f6d0000020069736f6d69736f32", "hex");
+  const hash = digest(body);
+  const video = { path: `/mini-apps/example/reader/1.0.0/demo-${hash.slice(0, 12)}.mp4`,
+    alt: "Reader in use", caption: "Open a page.", sha256: hash, bytes: body.length };
+  const media = { origin: "https://x9qnygm4wrhtkt5w.public.blob.vercel-storage.com",
+    apps: { "example/reader": { screenshots: {}, videos: { "1.0.0": video } } } };
+  const catalog = { format: "cove.browser-app/1", releases: [
+    { manifest: { publisher: "example", app: "reader", version: "1.0.0" } },
+  ] };
+  await writeFile(join(root,"catalog/browser-app-index.json"),JSON.stringify(catalog));
+  await writeFile(join(root,"catalog/browser-app-media.json"),JSON.stringify(media));
+  const check = (data, mime) => verifyBrowserAppMedia({ root, all: true,
+    fetcher: async () => new Response(data, { headers: { "content-type": mime } }) });
+  assert.equal(await check(body,"video/mp4"),1);
+  await assert.rejects(check(body,"image/webp"),/content type/);
+  await assert.rejects(check(Buffer.concat([body,body]),"video/mp4"),/differs/);
+  video.path = video.path.replace("/1.0.0/","/1.0.1/");
+  assert.throws(() => validateMediaIndex(media,catalog),/video/i);
+});
