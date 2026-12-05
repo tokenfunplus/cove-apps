@@ -1,0 +1,44 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "guilie",
+  "name": "Rowmark · 归列",
+  "description": "Turn signup screenshots into a roster, trace each field to its source, and share verified rows in Cove Chat.",
+  "version": "1.0.2",
+  "min_host_version": "0.1.0-beta.18",
+  "entry": "index.html",
+  "icon": "assets/icon.png",
+  "capabilities": [
+    "images.extractText",
+    "files.open",
+    "ai.generate",
+    "files.save",
+    "chat.attach"
+  ],
+  "actions": [
+    {
+      "name": "rows.selected",
+      "description": "Choose verified signups with their source quotes",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "rows.selected",
+    "fields": [
+      {
+        "name": "content",
+        "description": "Reviewed name, party size, session and original quote."
+      }
+    ]
+  },
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html"
+  }
+}
