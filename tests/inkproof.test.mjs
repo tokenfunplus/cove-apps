@@ -286,3 +286,96 @@ test("photo palette B samples the crop, keeps locked inks and gives monochrome s
   sample.fill(0);
   assert.throws(() => artwork.paletteFromCrop(image, artwork.defaultCrop, project), /pixels|pixels in|opaque|color|visible/i);
 });
+
+function draftKit(globals = {}) {
+  const scripts = ["locale.js", "artwork.js", "proof.js", "drafts.js"];
+  return runInNewContext(
+    scripts.map((file) => source("1.6.0", file)).join("\n") + "\n({ ink: Ink, drafts: Drafts });",
+    { atob, crypto, ...globals },
+  );
+}
+
+test("token export is an allowlist even for photo projects, and legacy project exports still import", () => {
+  const { ink } = draftKit();
+  const p = ink.fresh();
+  const bytes = Buffer.alloc(40);
+  Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]).copy(bytes);
+  bytes.write("IHDR", 12);
+  bytes.writeUInt32BE(64, 16);
+  bytes.writeUInt32BE(48, 20);
+  const image = "data:image/png;base64," + bytes.toString("base64");
+  p.artwork = { preview: image, crop: { x: 36, y: 80, zoom: 220 } };
+  p.imageSource = image;
+  p.active = "B";
+  const tokens = ink.fileFor(p);
+  assert.deepEqual(Object.keys(tokens), ["background", "accent", "text", "paper"]);
+  for (const [i, token] of Object.values(tokens).entries()) {
+    assert.deepEqual({ ...token }, { $type: "color", $value: p.proofs.B[i] });
+  }
+  assert.deepEqual(ink.readFile(p, ink.fresh()), ink.record(p));
+  assert.deepEqual(
+    ink.readFile({ ...tokens, $extensions: { "io.hicove.inkproof": p } }, ink.fresh()),
+    ink.record(p),
+  );
+});
+
+test("concurrent proof edits merge by ink while a lock protects the pair", () => {
+  const { drafts, ink } = draftKit();
+  const base = ink.fresh(), mine = ink.record(base), other = ink.record(base);
+  mine.proofs.A[1] = "#FFFFFF";
+  other.proofs.B[1] = "#AAAAAA";
+  other.layout = "ticket";
+  const both = drafts.merge(base, mine, other);
+  assert.equal(both.conflict, false);
+  assert.equal(both.value.proofs.A[1], "#FFFFFF");
+  assert.equal(both.value.proofs.B[1], "#AAAAAA");
+  assert.equal(both.value.layout, "ticket");
+  mine.locks[1] = true;
+  mine.proofs.B[1] = mine.proofs.A[1];
+  const locked = drafts.merge(base, mine, other);
+  assert.equal(locked.conflict, true);
+  assert.equal(locked.value.proofs.B[1], locked.value.proofs.A[1]);
+});
+
+test("switching and conflicting saves archive the displaced draft atomically, even with a stale editor", async () => {
+  const { DatabaseSync } = await import("node:sqlite");
+  const db = new DatabaseSync(":memory:");
+  const sql = {
+    query: async (text, params = []) => db.prepare(text).all(...params),
+    execute: async (text, params) => db.prepare(text).run(...params),
+    transaction: async (batch) => {
+      db.exec("BEGIN");
+      try {
+        for (const { sql, params } of batch) db.prepare(sql).run(...params);
+        db.exec("COMMIT");
+      } catch (error) {
+        db.exec("ROLLBACK");
+        throw error;
+      }
+    },
+  };
+  try {
+    db.exec("CREATE TABLE studio(id INTEGER PRIMARY KEY, payload TEXT NOT NULL, revision INTEGER, draft_id TEXT, image_source TEXT);" +
+      "CREATE TABLE editions(id TEXT PRIMARY KEY, name TEXT, payload TEXT, updated INTEGER, image_source TEXT, reason TEXT)");
+    const { drafts, ink } = draftKit({ cove: { sql } });
+    db.prepare("INSERT INTO studio VALUES(1,?,0,'original',NULL)").run(JSON.stringify(ink.fresh()));
+    const start = await drafts.read();
+    await Promise.all([
+      drafts.save(start, { ...start.value, title: "Panel title" }),
+      drafts.save(start, { ...start.value, layout: "card" }),
+    ]);
+    assert.equal((await drafts.read()).value.layout, "card");
+    await drafts.save(start, { ...start.value, title: "Page title" });
+    await drafts.replace(ink.fresh());
+    await drafts.save(start, { ...start.value, title: "Late edit" });
+    assert.equal((await drafts.read()).value.title, ink.fresh().title);
+    const archive = db.prepare("SELECT payload,reason FROM editions ORDER BY rowid").all();
+    assert.deepEqual(archive.map((r) => [JSON.parse(r.payload).title, r.reason]), [
+      ["Panel title", "otherView"], ["Page title", "previousDraft"], ["Late edit", "otherView"],
+    ]);
+    const before = await drafts.read();
+    db.exec("CREATE TRIGGER refuse_backup BEFORE INSERT ON editions BEGIN SELECT RAISE(ABORT,'quota'); END");
+    await assert.rejects(drafts.replace({ ...before.value, title: "new" }), /quota/);
+    assert.deepEqual(await drafts.read(), before);
+  } finally { db.close(); }
+});
