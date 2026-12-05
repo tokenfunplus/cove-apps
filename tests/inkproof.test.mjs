@@ -379,3 +379,20 @@ test("switching and conflicting saves archive the displaced draft atomically, ev
     assert.deepEqual(await drafts.read(), before);
   } finally { db.close(); }
 });
+
+test("Retina saved prints reopen inline without expanding photo import limits", () => {
+  const artwork = runInNewContext(source("1.7.0", "artwork.js") + "\nArtwork", { atob });
+  function pngURL(width, length) {
+    const bytes = Buffer.alloc(length);
+    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]).copy(bytes);
+    bytes.write("IHDR", 12);
+    bytes.writeUInt32BE(width, 16);
+    bytes.writeUInt32BE(1173, 20);
+    return "data:image/png;base64," + bytes.toString("base64");
+  }
+  const retina = pngURL(2560, 160 * 1024);
+  assert.equal(artwork.isSavedPrint(retina), true);
+  assert.equal(artwork.isSource(retina), false);
+  assert.equal(artwork.isSavedPrint(pngURL(2561, 64)), false);
+  assert.equal(artwork.isSavedPrint(pngURL(2560, 160 * 1024 + 3)), false);
+});

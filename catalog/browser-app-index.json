@@ -950,6 +950,66 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "inkproof",
+        "version": "1.7.0",
+        "name": "Inkproof",
+        "description": "Proof and compare four-color palettes on posters, tickets and event cards with your own artwork.",
+        "min_host_version": "0.1.0-beta.18",
+        "entry": "index.html",
+        "icon": "assets/icon.png",
+        "capabilities": [
+          "chat.attach",
+          "files.open",
+          "files.save",
+          "images.removeBackground"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        },
+        "actions": [
+          {
+            "name": "proofs.list",
+            "description": "Choose a working palette or a saved edition for color review",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "proofs.list"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Creativity",
+      "artwork": "inkproof",
+      "features": [
+        "Compare two four-ink palettes on a poster, ticket and event card with your own photo",
+        "Choose and crop a local image above the canvas. Optional background removal explains its first-use model download.",
+        "Recover previous and conflicting drafts in My palettes. Export just four color tokens or explicitly save the editable project.",
+        "Build proof B from the current photo crop with local color sampling, locked inks and undo",
+        "Compare both complete, frozen print proofs in Chat on hosts with visual previews"
+      ],
+      "sections": [
+        "Print studio",
+        "Ink and paper",
+        "Saved proofs"
+      ],
+      "download_url": "/apps/cove/inkproof/1.7.0.coveapp",
+      "digest": "32a185c05351d2f2907e6f378ef14a7feb3dcec3c0969c4b6c3f79b1c38388d4",
+      "source_digest": "f6e3a74d2aa259fc1f708faa372a7d06370bc320084e5709584150fa1eb31544",
+      "bytes": 475789,
+      "package_blob_path": "mini-app-packages/cove/inkproof/1.7.0/32a185c05351d2f2907e6f378ef14a7feb3dcec3c0969c4b6c3f79b1c38388d4/1.7.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "interview-notes",
         "name": "Interview Notes",
         "description": "Review a local transcript, organize interview notes, and share exact excerpts with Cove Chat.",
