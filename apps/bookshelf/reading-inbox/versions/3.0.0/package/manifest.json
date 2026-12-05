@@ -1,0 +1,87 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "bookshelf",
+  "app": "reading-inbox",
+  "name": "Reading Inbox",
+  "description": "Collect passages, write in the margins, and bring a saved reading slip into conversation.",
+  "version": "3.0.0",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "chat.attach",
+    "web.readPage"
+  ],
+  "actions": [
+    {
+      "name": "inbox.queue",
+      "description": "Choose reading that is ready today",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "inbox.add",
+      "description": "Save something to read",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 3000
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "inbox.queue",
+    "fields": [
+      {
+        "name": "title",
+        "description": "Reading item title."
+      },
+      {
+        "name": "note",
+        "description": "User notes about the reading item."
+      },
+      {
+        "name": "source",
+        "description": "Optional source URL reviewed by the user."
+      },
+      {
+        "name": "status",
+        "description": "queued or archived."
+      },
+      {
+        "name": "revisit",
+        "description": "Local YYYY-MM-DD date when the item is next available."
+      },
+      {
+        "name": "deferrals",
+        "description": "Number of times this item has been deferred."
+      },
+      {
+        "name": "passage",
+        "description": "A passage selected and saved by the reader."
+      }
+    ]
+  },
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html"
+  },
+  "min_host_version": "0.1.0-beta.18"
+}

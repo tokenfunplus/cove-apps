@@ -618,6 +618,106 @@
           }
         ]
       }
+    },
+    "bookshelf/reading-inbox": {
+      "cover": {
+        "path": "/mini-apps/bookshelf/reading-inbox/3.0.0/cover-b3af57f315d9.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "Reading Inbox book jacket with an owl on a stack of books.",
+        "sha256": "b3af57f315d97834ea905b63da2bb5339faed077133e156da57b0ad8a95033a5",
+        "bytes": 762656
+      },
+      "screenshots": {
+        "3.0.0": [
+          {
+            "path": "/mini-apps/bookshelf/reading-inbox/3.0.0/standalone-d9e6078baa4c.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "An owl woodcut beside The night shelf, with three saved clippings underneath.",
+            "caption": "Clip an original passage, then find it on your reading shelf.",
+            "sha256": "d9e6078baa4c8f6235e2557e8641745c511d477ec0b085c3ae8dac6c3d992dbe",
+            "bytes": 244632
+          },
+          {
+            "path": "/mini-apps/bookshelf/reading-inbox/3.0.0/chat-panel-99e415f004d7.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A 320-pixel Reading Inbox panel displays a saved passage and its margin note next to the conversation.",
+            "caption": "Revisit a passage while discussing it in Chat.",
+            "sha256": "99e415f004d7e4881059f50b19ee37f3e4705a1e0e933ef204951c7accbb9d3d",
+            "bytes": 244848
+          },
+          {
+            "path": "/mini-apps/bookshelf/reading-inbox/3.0.0/saved-card-f2353e6086a0.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A saved answer card recalls the original night-shelf passage and its margin note in dark mode.",
+            "caption": "An earlier conversation keeps the exact note you shared.",
+            "sha256": "f2353e6086a0c569ad72e793323022711891c7f0d7db5e5c98d8c78f06b7cae1",
+            "bytes": 230460
+          },
+          {
+            "path": "/mini-apps/bookshelf/reading-inbox/3.0.0/chinese-dark-4e69ee8671f0.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "The Chinese reading desk shows the illustrated passage A slower map in dark mode.",
+            "caption": "Browse the desk in Simplified Chinese and dark appearance.",
+            "sha256": "4e69ee8671f0b890ee76d10cec21d47d33da57ae8dd7843902eb80b0ce328f48",
+            "bytes": 245442
+          }
+        ]
+      }
+    },
+    "cove/japanese-review-book": {
+      "cover": {
+        "path": "/mini-apps/cove/japanese-review-book/3.0.0/cover-783dfcc287f8.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "Japanese Review Book jacket with a vermilion train beside the sea.",
+        "sha256": "783dfcc287f88cfb8af4a441c014b111852d97d9b2bfeb7deff21809d779a81d",
+        "bytes": 794504
+      },
+      "screenshots": {
+        "3.0.0": [
+          {
+            "path": "/mini-apps/cove/japanese-review-book/3.0.0/standalone-9a6fedd55ec7.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A coastal railway woodcut next to a Japanese window-seat phrase and its revealed reading and translation.",
+            "caption": "Recall the phrase, reveal its meaning, and grade your answer.",
+            "sha256": "9a6fedd55ec7dbbdfb9ecd5dab8f76b40ef1ba1986c4328393c219de374b670c",
+            "bytes": 245530
+          },
+          {
+            "path": "/mini-apps/cove/japanese-review-book/3.0.0/chat-panel-07a3d16d2f5b.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A 320-pixel study card editor opens beside a conversation about asking for the next station.",
+            "caption": "Edit a study card without leaving the conversation.",
+            "sha256": "07a3d16d2f5b714f36ed1a31efa1dafbf5970d223839e19c1edfd81dd4916774",
+            "bytes": 219018
+          },
+          {
+            "path": "/mini-apps/cove/japanese-review-book/3.0.0/saved-card-f2bc6e28979b.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "The saved Japanese question and answer appear on a train-illustrated card in a dark conversation.",
+            "caption": "Turn an earlier study card to revisit the answer you shared.",
+            "sha256": "f2bc6e28979b28f98dbcefe74e52710a8d772eaf6f4cd744df94b5f88d278970",
+            "bytes": 218314
+          },
+          {
+            "path": "/mini-apps/cove/japanese-review-book/3.0.0/chinese-dark-d3a5ca122224.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "The Chinese review interface displays a Japanese phrase, kana, and its Chinese meaning against dark indigo.",
+            "caption": "Practice with Chinese explanations and the same review schedule.",
+            "sha256": "d3a5ca122224439e2b90c656ef141ed07438c40fdaf4ba4f7e7772f40f1c545d",
+            "bytes": 245310
+          }
+        ]
+      }
     }
   }
 }
