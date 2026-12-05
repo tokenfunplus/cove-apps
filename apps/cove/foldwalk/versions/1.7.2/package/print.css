@@ -183,6 +183,25 @@
 .scene-entry:focus-visible .target-ring {
   scale: 1.16;
 }
+.plate-notes {
+  display: grid;
+}
+.plate-notes > * {
+  grid-area: 1 / 1;
+}
+.plate-notes > [inert],
+.scene-glass[inert] {
+  visibility: hidden;
+}
+.scene-desk.map-caption {
+  display: grid;
+  align-content: center;
+  grid-template-columns: 1fr;
+  gap: 3px;
+}
+.map-caption strong {
+  font: 600 clamp(17px, 2vw, 27px) / 1.08 var(--serif);
+}
 .scene-desk {
   position: relative;
   margin: 0 5%;

@@ -83,14 +83,21 @@
                 </div>
                 <div id="scene-glass" class="scene-glass" hidden></div>
               </div>
-              <div class="scene-desk" id="scene-desk" hidden></div>
+              <div class="plate-notes">
+                <div class="scene-desk" id="scene-desk" hidden></div>
+                <div class="scene-desk map-caption" id="map-caption" hidden>
+                  <small class="scene-imprint" id="map-stop-number"></small>
+                  <strong id="map-stop-name"></strong>
+                </div>
+              </div>
               <div class="map-credit" id="map-credit" hidden>
                 OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors ·
                 openstreetmap.org/copyright
               </div>
               <div class="plate-key">
                 <span id="coordinates"></span
-                ><button type="button" id="flip"></button
+                ><button type="button" id="flip">
+                  <span id="turn-map"></span><span id="turn-print"></span></button
                 ><span id="drag-key"></span>
               </div>
             </div>

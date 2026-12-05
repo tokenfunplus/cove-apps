@@ -336,22 +336,35 @@ function refreshPaper(r) {
         "拉开这张版画 →",
       );
   }
+  // Both faces share one footprint, including the notes beneath a featured print.
   printStudy.sync(
     printed ? edition : null,
     printed ? marksFor(edition.id) : null,
-    Boolean(printed && opened && !reversed),
+    Boolean(printed && opened),
   );
+  $("scene-glass").inert = reversed;
+  $("scene-desk").inert = reversed;
+  $("map-caption").hidden = !printed || !opened;
+  $("map-caption").inert = !reversed;
+  if (printed && opened) {
+    $("map-stop-number").textContent =
+      tr("MAP STOP", "地图站点") + "  /  " + String(station + 1).padStart(2, "0");
+    $("map-stop-name").textContent = active?.name ?? "";
+  }
   $("map-back").hidden = false;
   $("map-back").inert = !reversed;
   $("map-back").setAttribute("aria-hidden", String(!reversed));
   $("flip").setAttribute("aria-pressed", String(reversed));
-  $("flip").textContent = reversed
-    ? tr("↶ View illustration", "↶ 看版画")
-    : tr("↶ Turn over", "↶ 翻到背面");
+  $("turn-print").textContent = tr("↶ View illustration", "↶ 看版画");
+  $("turn-map").textContent = tr("↶ Turn over", "↶ 翻到背面");
   drawBack(r, edition);
-  $("map-credit").hidden = reversed
-    ? !$("map-back").classList.contains("street-map")
-    : !edition?.points || edition.illustration === true;
+  const mapNeedsCredit = $("map-back").classList.contains("street-map");
+  const printNeedsCredit = Boolean(edition?.points && !edition.illustration);
+  $("map-credit").hidden = !mapNeedsCredit && !printNeedsCredit;
+  $("map-credit").classList.toggle(
+    "uncredited-face",
+    !(reversed ? mapNeedsCredit : printNeedsCredit),
+  );
   $("drag-key").textContent = opened
     ? tr("← DRAG TO FOLD", "← 向左拖收起")
     : tr("PULL TO UNFOLD →", "向右拖展开 →");
