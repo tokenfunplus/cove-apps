@@ -25,6 +25,7 @@ import { t, tr, locale, useLanguage, localize, languageLabel } from "./i18n.js";
 import {
   schedule,
   checked,
+  changeStopOrder,
   limit,
   clock,
   emptyStop,
@@ -619,6 +620,66 @@ function editTrip(fresh = false, seed = null) {
     );
   });
 }
+function saveOrder(original, from, destination, back) {
+  if (destination !== null) {
+    try {
+      checked(original);
+    } catch (error) {
+      issue(error.message);
+      return;
+    }
+  }
+  const change = changeStopOrder(original, from, destination);
+  if (!change.missing.length) return save(change.route);
+  showSheet(tr("Walking time for new legs", "补充新路段的步行时间"), (body) => {
+    body.append(
+      node(
+        "p",
+        "compare-intro",
+        tr(
+          "These stops are now next to each other. How many minutes will you allow between them?",
+          "这几段路是第一次相连。你想为每段步行预留几分钟？",
+        ),
+      ),
+    );
+    const fields = change.missing.map((i) =>
+      field(
+        body,
+        change.route.stops[i - 1].name +
+          " → " +
+          change.route.stops[i].name +
+          tr(" (min)", "（分钟）"),
+        "",
+        { type: "number", min: 0, max: 180 },
+      ),
+    );
+    actions(body).append(
+      btn(tr("Back", "返回"), back),
+      btn(
+        tr("Save itinerary", "保存行程"),
+        () => {
+          for (const [n, input] of fields.entries()) {
+            const value = input.valueAsNumber;
+            if (!Number.isInteger(value) || value < 0 || value > 180) {
+              issue(
+                tr(
+                  "Enter 0–180 whole minutes for each new leg.",
+                  "请为每段新路填写 0 至 180 的整数分钟。",
+                ),
+              );
+              input.focus();
+              return;
+            }
+            change.route.stops[change.missing[n]].walk = value;
+          }
+          return save(change.route);
+        },
+        "primary",
+      ),
+    );
+  });
+}
+
 function editStop(index, draft = null, recognized = "") {
   const route = copy(current.route),
     exists = index < route.stops.length;
@@ -651,6 +712,7 @@ function editStop(index, draft = null, recognized = "") {
     });
     function values() {
       return {
+        ...stop,
         name: name.value.trim(),
         stay: stay.valueAsNumber,
         walk: index ? walk.valueAsNumber : 0,
@@ -701,11 +763,9 @@ function editStop(index, draft = null, recognized = "") {
       function move(delta) {
         const next = copy(route);
         next.stops[index] = values();
-        [next.stops[index], next.stops[index + delta]] = [
-          next.stops[index + delta],
-          next.stops[index],
-        ];
-        return save(next);
+        return saveOrder(next, index, index + delta, () =>
+          editStop(index, next.stops[index]),
+        );
       }
       if (index > 0) row.append(btn("上移", () => move(-1)));
       if (index + 1 < route.stops.length)
@@ -723,8 +783,9 @@ function editStop(index, draft = null, recognized = "") {
                 btn(
                   "确认移除",
                   () => {
-                    route.stops.splice(index, 1);
-                    return save(route);
+                    return saveOrder(route, index, null, () =>
+                      editStop(index, edited),
+                    );
                   },
                   "danger",
                 ),

@@ -19,8 +19,8 @@ export const streetEditions = [
       {
         name: ["Tianzifang", "田子坊"],
         note: [
-          "Find the shops tucked into the longtang lanes.",
-          "寻找弄堂深处的小铺。",
+          "Follow one brick lane off the main passage; look up for laundry rails above the shop signs.",
+          "从主弄拐进一条砖墙支弄，抬头找招牌上方从住家窗口伸出的晾衣架。",
         ],
         walk: 0,
         stay: 12,
@@ -28,8 +28,8 @@ export const streetEditions = [
       {
         name: ["Shanghai Liuli Art Museum", "琉璃艺术博物馆"],
         note: [
-          "Watch the daylight catch the glasswork.",
-          "观察光线如何穿过琉璃。",
+          "Follow the outline of the flower on the glass façade, then look for your reflection between petals.",
+          "沿玻璃外墙上巨大的花朵看一圈，再在花瓣间找街景的倒影。",
         ],
         walk: 3,
         stay: 20,
@@ -37,8 +37,8 @@ export const streetEditions = [
       {
         name: ["Sinan Books", "思南书局"],
         note: [
-          "Read the spines in the Sinan bookshop.",
-          "在思南书局读一排书脊。",
+          "Look from the street at the bookshop windows; the shelves sit inside an old residential block.",
+          "先从街上看书店的窗格，再看窗后的书架，想象这排旧住宅变成书店的过程。",
         ],
         walk: 16,
         stay: 12,
@@ -46,8 +46,8 @@ export const streetEditions = [
       {
         name: ["Fuxing Park", "复兴公园"],
         note: [
-          "Follow the broad paths under the plane trees.",
-          "沿悬铃木下的宽阔园路走一段。",
+          "Follow a straight avenue of plane trees to the clipped beds; notice where paths meet in symmetry.",
+          "沿笔直的梧桐树道走向修剪整齐的花坛，在小径交汇处看左右对称的布局。",
         ],
         walk: 3,
         stay: 20,
@@ -72,8 +72,8 @@ export const streetEditions = [
       {
         name: ["City God Temple of Shanghai", "上海城隍庙"],
         note: [
-          "Look up at the temple roof above the bazaar.",
-          "在市集上方找城隍庙的屋脊。",
+          "Look above the market signs for the temple’s upturned eaves and the little figures along the ridge.",
+          "越过市集招牌往上看，找城隍庙翘起的檐角和沿着屋脊排列的小像。",
         ],
         walk: 0,
         stay: 12,
@@ -81,8 +81,8 @@ export const streetEditions = [
       {
         name: ["Yu Yuan Garden", "豫园"],
         note: [
-          "Find a garden view framed by a rock opening.",
-          "从园林石洞里取一景。",
+          "Frame the pond through a rock opening; a few steps sideways change which pavilion fills the gap.",
+          "从假山的洞口看池水，向旁边挪几步，观察洞口框住的亭子怎样变化。",
         ],
         walk: 2,
         stay: 20,
@@ -90,8 +90,8 @@ export const streetEditions = [
       {
         name: ["Gucheng Park", "古城公园"],
         note: [
-          "Compare the park paths with the lanes of the old city.",
-          "比较古城公园的园径与城厢巷道。",
+          "Follow the park edge where the tight lanes of the old town give way to open paths and trees.",
+          "沿古城公园边缘走，留意老城厢密集的巷口怎样过渡到开阔的树下步道。",
         ],
         walk: 4,
         stay: 20,
@@ -99,8 +99,8 @@ export const streetEditions = [
       {
         name: ["Shiliupu", "十六铺"],
         note: [
-          "Walk out to the wharf and face the Huangpu.",
-          "走到码头，面向黄浦江。",
+          "From the wharf, follow the bend of the Huangpu; compare low landing stages with Pudong across it.",
+          "站在码头顺着黄浦江的转弯看，比较脚下低矮的泊船平台与对岸浦东的高楼。",
         ],
         walk: 12,
         stay: 12,
@@ -178,8 +178,8 @@ export const streetEditions = [
       {
         name: ["National Art Museum of China", "中国美术馆"],
         note: [
-          "Find the art museum under its traditional roof.",
-          "在传统式屋檐下找到美术馆。",
+          "Stand back from the front steps until you can see the golden roof above the museum’s long façade.",
+          "从美术馆正门台阶往后退，直到金色大屋顶和横向展开的立面同时进入视野。",
         ],
         walk: 0,
         stay: 20,
@@ -187,8 +187,8 @@ export const streetEditions = [
       {
         name: ["Imperial City Wall Park", "皇城根遗址公园"],
         note: [
-          "Follow the line of the vanished imperial wall.",
-          "循着皇城墙旧址延伸的方向走。",
+          "Follow the long strip of green along the former wall line; look for stonework beside the path.",
+          "沿旧皇城墙走向形成的狭长绿地散步，留心小径旁露出的石作。",
         ],
         walk: 10,
         stay: 20,
@@ -196,8 +196,8 @@ export const streetEditions = [
       {
         name: ["Jingshan Park", "景山公园"],
         note: [
-          "Climb the garden hill and find the palace axis.",
-          "登上景山，找到宫城中轴线。",
+          "From the hilltop, line up the Forbidden City roofs with the straight central axis to the south.",
+          "登上景山后向南看，让故宫层层金瓦和笔直的中轴线在脚下排成一列。",
         ],
         walk: 17,
         stay: 20,
@@ -205,8 +205,8 @@ export const streetEditions = [
       {
         name: ["Shouhuang Palace", "寿皇殿"],
         note: [
-          "Face the ceremonial hall at the foot of the hill.",
-          "在山脚正对寿皇殿。",
+          "Look along the approach to the palace halls; the gates frame one roof after another on the axis.",
+          "沿寿皇殿的轴线望过去，看看前一道门怎样框住后一道殿顶。",
         ],
         walk: 4,
         stay: 20,
@@ -230,15 +230,15 @@ export const streetEditions = [
     stops: [
       {
         name: ["Imperial College", "国子监"],
-        note: ["Step up to the old imperial college.", "走到国子监门前。"],
+        note: ["Look up at the glazed archway, then follow the axis to the square hall surrounded by water.", "抬头看琉璃牌坊，再顺中轴线看四面环水的辟雍大殿。"],
         walk: 0,
         stay: 12,
       },
       {
         name: ["Beijing Temple of Confucius", "北京孔庙"],
         note: [
-          "Find Confucius among the courtyard trees.",
-          "在庭院古树间寻访孔庙。",
+          "Look down the rows of stone steles: closely cut names turn each slab into a page of exam history.",
+          "沿石碑列阵缓步，看密密刻下的姓名如何把每块石碑变成一页科举名录。",
         ],
         walk: 3,
         stay: 12,
@@ -246,8 +246,8 @@ export const streetEditions = [
       {
         name: ["Lama Temple", "雍和宫"],
         note: [
-          "Pick out the rooflines of the lama temple.",
-          "辨认雍和宫层叠的屋檐。",
+          "Follow the succession of rooflines through the courtyards; notice the yellow glazed tiles.",
+          "顺着重重院落向里望，留意一层又一层殿顶上泛光的黄色琉璃瓦。",
         ],
         walk: 4,
         stay: 12,
@@ -255,8 +255,8 @@ export const streetEditions = [
       {
         name: ["Bailin Temple", "柏林寺"],
         note: [
-          "Look for a quieter temple on the eastern lanes.",
-          "到东侧小巷寻找柏林寺。",
+          "From the hutong, trace the long temple wall to its gate and look for the roofs just above it.",
+          "沿胡同的寺墙慢慢走到山门，抬头找墙头上方露出的殿宇屋脊。",
         ],
         walk: 5,
         stay: 12,
@@ -282,8 +282,8 @@ export const streetEditions = [
       {
         name: ["Yongjin Bridge", "涌金桥"],
         note: [
-          "Frame the water from the bridge named for bubbling gold.",
-          "在涌金桥上框取一幅湖景。",
+          "Pause on the arched bridge and look from the bridge rail towards the open water of West Lake.",
+          "停在涌金桥拱起的桥面，从桥栏间望向西湖，看近岸水道如何敞开。",
         ],
         walk: 0,
         stay: 12,
@@ -291,8 +291,8 @@ export const streetEditions = [
       {
         name: ["West Lake Museum", "西湖博物馆"],
         note: [
-          "Find the museum devoted to the lake itself.",
-          "找到以西湖为主题的博物馆。",
+          "Look for the lake’s outline on a map or model, then match the long causeways to the water outside.",
+          "在馆内地图或模型上找西湖轮廓，再到湖边对照跨过湖面的长堤。",
         ],
         walk: 9,
         stay: 20,
@@ -300,8 +300,8 @@ export const streetEditions = [
       {
         name: ["Temple of the Qian Kings", "钱王祠"],
         note: [
-          "Look for the shrine to the Qian kings.",
-          "寻访纪念钱氏诸王的祠堂。",
+          "Follow the temple axis through its gateways; look for the name of the Qian rulers on the plaques.",
+          "沿钱王祠的院落中轴线走过门洞，留心匾额上与吴越钱氏有关的题字。",
         ],
         walk: 2,
         stay: 12,
@@ -309,8 +309,8 @@ export const streetEditions = [
       {
         name: ["Orioles Singing in the Willows", "柳浪闻莺"],
         note: [
-          "Let the willow branches frame the lakeshore.",
-          "用岸边柳枝围出一幅湖景。",
+          "Step under the lakeside willows and look out through hanging branches towards the far hills.",
+          "站到湖边柳树下，从垂向水面的柳枝间看远山和岸线。",
         ],
         walk: 8,
         stay: 12,
@@ -335,8 +335,8 @@ export const streetEditions = [
       {
         name: ["Zhu Bingren Bronze Art Museum", "朱炳仁铜雕艺术馆"],
         note: [
-          "Look for worked copper in the craft collection.",
-          "在馆中寻找锻铜工艺。",
+          "Find a patch of hammered bronze; move your head and watch its many dimples catch the light.",
+          "找一处有锤纹的铜面，轻轻换个角度，看一枚枚凹痕怎样接住不同的光。",
         ],
         walk: 0,
         stay: 20,
@@ -344,8 +344,8 @@ export const streetEditions = [
       {
         name: ["Drum Tower", "鼓楼"],
         note: [
-          "Use the drum tower to orient yourself on the old street.",
-          "以鼓楼为参照辨认老街走向。",
+          "Stand level with the passage through the tower: it frames the old street beneath the upper roof.",
+          "站到鼓楼通道的轴线上，让下层门洞框出老街，再抬头看上层屋檐。",
         ],
         walk: 9,
         stay: 12,
@@ -353,8 +353,8 @@ export const streetEditions = [
       {
         name: ["Hu Xueyan Residence", "胡雪岩故居"],
         note: [
-          "Step up to the merchant's former residence.",
-          "走到胡雪岩旧居门前。",
+          "In the house garden, compare the dark timber corridors against the pale rockery and its reflections.",
+          "在宅园里比较深色木廊与浅色假山，再看水里的倒影如何把两者连起来。",
         ],
         walk: 3,
         stay: 12,
@@ -362,8 +362,8 @@ export const streetEditions = [
       {
         name: ["Deshou Palace Museum", "德寿宫遗址博物馆"],
         note: [
-          "Trace the outline of the Southern Song palace site.",
-          "找出南宋宫苑遗址的轮廓。",
+          "Look from excavated foundations to the reconstruction to see how a palace footprint becomes a hall.",
+          "先看发掘出的基址，再看复原展示，试着用柱位想象一座殿堂的宽度。",
         ],
         walk: 4,
         stay: 20,
@@ -388,8 +388,8 @@ export const streetEditions = [
       {
         name: ["Qinglin Cave", "青林洞"],
         note: [
-          "Look for the opening in the limestone hillside.",
-          "在石灰岩山体上找青林洞口。",
+          "Let your eyes adjust to the rock shade, then look for the figures carved into the limestone.",
+          "让眼睛适应洞口的阴影，再沿石灰岩表面寻找从山体中凿出的造像。",
         ],
         walk: 0,
         stay: 12,
@@ -397,8 +397,8 @@ export const streetEditions = [
       {
         name: ["Hall of the Heavenly Kings", "天王殿"],
         note: [
-          "Find the hall named for the heavenly guardians.",
-          "寻找以四大天王得名的殿堂。",
+          "Look into the side bays from the doorway; notice the different objects held by the guardians.",
+          "从门口看向两侧，留心天王手中各不相同的器物。",
         ],
         walk: 6,
         stay: 12,
@@ -406,15 +406,15 @@ export const streetEditions = [
       {
         name: ["Lingyin Temple", "灵隐寺"],
         note: [
-          "Pause at the main temple in the wooded valley.",
-          "在山林古刹前停一停。",
+          "From the courtyard, follow the tall hall's roof tier by tier before looking into the dim interior.",
+          "在庭院里沿着大殿高高的屋顶逐层向上看，再把视线移回幽暗的殿内。",
         ],
         walk: 2,
         stay: 12,
       },
       {
         name: ["Yongfu Temple", "永福寺"],
-        note: ["Follow the wooded approach to Yongfu.", "循林间山径寻永福寺。"],
+        note: ["Follow the uphill turns between trees; at each landing a different temple roof comes into view.", "沿林间山路转过弯，在每一段平台回望，看不同殿顶从树木间露出来。"],
         walk: 10,
         stay: 12,
       },
@@ -439,8 +439,8 @@ export const streetEditions = [
       {
         name: ["Xi'an Drum Tower Museum", "西安鼓楼"],
         note: [
-          "Find the tower once used to mark time with a drum.",
-          "找出曾以鼓声报时的城楼。",
+          "Look at the deep red columns and the stacked eaves above the stone base of the Drum Tower.",
+          "从石砌高台向上看，找鼓楼深红的柱列和一层层伸出的屋檐。",
         ],
         walk: 0,
         stay: 20,
@@ -448,8 +448,8 @@ export const streetEditions = [
       {
         name: ["Beiyuanmen Pedestrian Street", "北院门"],
         note: [
-          "Follow the shopfronts along Beiyuanmen.",
-          "沿北院门的铺面走一段。",
+          "Look along the shopfronts for bread ovens and hand-worked dough; listen for the rhythm of chopping.",
+          "沿北院门的铺面看烤炉、面团和案板，再听听此起彼伏的切剁声。",
         ],
         walk: 5,
         stay: 12,
@@ -457,8 +457,8 @@ export const streetEditions = [
       {
         name: ["Gao Family Courtyard", "高家大院"],
         note: [
-          "Look through the entrance of the Gao family courtyard.",
-          "透过高家大院的门洞看进去。",
+          "Look through successive doorways for the next courtyard, then pick out a carved wooden window panel.",
+          "从一道道门框向里看接续的院落，再挑一扇木花窗仔细辨认纹样。",
         ],
         walk: 2,
         stay: 12,
@@ -466,8 +466,8 @@ export const streetEditions = [
       {
         name: ["The Great Mosque of Xi'an", "西安清真大寺"],
         note: [
-          "Look for the mosque set back from the market lanes.",
-          "在闹市小巷深处寻访清真寺。",
+          "Follow the Chinese-style courtyard axis towards the prayer hall and look for Arabic calligraphy.",
+          "顺着中式庭院的轴线向礼拜殿望去，在建筑题刻中寻找阿拉伯文书法。",
         ],
         walk: 5,
         stay: 12,
@@ -492,8 +492,8 @@ export const streetEditions = [
       {
         name: ["Dayan Pagoda North Plaza", "大雁塔北广场"],
         note: [
-          "Face the pagoda from its northern square.",
-          "在北广场朝向雁塔。",
+          "Use the long north plaza as a sightline; the brick pagoda stands beyond the fountain terraces.",
+          "沿北广场的长轴线向南看，大雁塔的砖色轮廓立在喷泉平台尽头。",
         ],
         walk: 0,
         stay: 20,
@@ -501,8 +501,8 @@ export const streetEditions = [
       {
         name: ["Big Wild Goose Pagoda", "大雁塔"],
         note: [
-          "Count the tiers in the great brick pagoda.",
-          "数一数砖塔的层数。",
+          "Count the square tiers and compare their narrowing width with the arched openings on each face.",
+          "从塔底向上数方形塔层，看层层收窄的塔身与每面开出的拱券洞口。",
         ],
         walk: 6,
         stay: 12,
@@ -510,8 +510,8 @@ export const streetEditions = [
       {
         name: ["Dayan Pagoda South Plaza", "大雁塔南广场"],
         note: [
-          "Turn back for the view from the southern plaza.",
-          "在南广场回头望塔。",
+          "Look past the statue of Xuanzang to the pagoda behind him; try framing the two silhouettes together.",
+          "从玄奘像前望向背后的大雁塔，试着把人像与塔身的轮廓框在一起。",
         ],
         walk: 5,
         stay: 20,
@@ -519,8 +519,8 @@ export const streetEditions = [
       {
         name: ["Tang Da Ci'en Temple Heritage Park", "唐大慈恩寺遗址公园"],
         note: [
-          "Follow the paths across the Tang temple site.",
-          "循着唐代寺院遗址公园的园路走。",
+          "Follow the garden paths until a gap in the planting gives you a side view of the pagoda.",
+          "沿遗址公园的小径找一处树间空隙，从侧面看大雁塔怎样高出树冠。",
         ],
         walk: 6,
         stay: 12,
@@ -545,8 +545,8 @@ export const streetEditions = [
       {
         name: ["Yongning Gate", "永宁门"],
         note: [
-          "Walk up to the southern gate in the city wall.",
-          "走到西安城墙南门。",
+          "Look along the gate passage; the depth of its walls is easier to read from inside the arch.",
+          "从城门拱洞里向外看，比较近处与远处洞口的大小，体会城墙的厚度。",
         ],
         walk: 0,
         stay: 12,
@@ -554,8 +554,8 @@ export const streetEditions = [
       {
         name: ["Shuyuanmen", "书院门"],
         note: [
-          "Look for calligraphy supplies along the academy lane.",
-          "在书院门街上寻找笔墨铺。",
+          "Look for brushes hanging tip-down outside the calligraphy shops beneath the street archway.",
+          "走过书院门牌楼，在书画店门口找笔尖朝下悬着的一排排毛笔。",
         ],
         walk: 5,
         stay: 12,
@@ -563,8 +563,8 @@ export const streetEditions = [
       {
         name: ["Xi'an Stele Forest Museum", "西安碑林博物馆"],
         note: [
-          "Compare the different hands carved into stone stelae.",
-          "比较石碑上几种不同的书体。",
+          "Compare a black-and-white rubbing with a cut stone inscription to see how carved lines print.",
+          "对照黑白拓片与石上的刻痕，看刀刻出的凹线如何在纸上变成白字。",
         ],
         walk: 6,
         stay: 20,
@@ -572,8 +572,8 @@ export const streetEditions = [
       {
         name: ["Wolong Temple", "卧龙寺"],
         note: [
-          "End at the Buddhist temple east of the stone collection.",
-          "到碑林以东的佛寺收尾。",
+          "From the lane, look from the gate up to the tiled ridges tucked into this busy city block.",
+          "在巷中从寺门向上看，找藏在热闹街区里的层层瓦脊。",
         ],
         walk: 5,
         stay: 12,
@@ -599,8 +599,8 @@ export const streetEditions = [
       {
         name: ["Fukuda Art Museum", "福田美术馆"],
         note: [
-          "Look for river light at the art museum.",
-          "在美术馆旁观察河面的光。",
+          "Follow the lattice-like lines on the glass façade against the river and hills reflected in it.",
+          "顺着玻璃外墙上格纹般的线条看，留意河流与山影怎样映在纹样之间。",
         ],
         walk: 0,
         stay: 20,
@@ -608,8 +608,8 @@ export const streetEditions = [
       {
         name: ["Arashiyama Park", "岚山公园"],
         note: [
-          "Follow the park paths along the river.",
-          "沿河岸公园步道散步。",
+          "Follow the riverbank until Togetsukyo Bridge comes into view against Arashiyama’s wooded slope.",
+          "沿河岸走到能看见渡月桥的位置，让桥面和岚山覆着树林的山坡重叠。",
         ],
         walk: 13,
         stay: 20,
@@ -617,8 +617,8 @@ export const streetEditions = [
       {
         name: ["Sōgenchi Garden", "曹源池庭园"],
         note: [
-          "Compare the shapes of the rocks in the pond garden.",
-          "在池泉庭园观察石组的形状。",
+          "From the pond edge, see where garden stones end and the distant hillside completes the composition.",
+          "从池边寻找园石与远山相接之处，看庭园怎样把后方山坡也收入景中。",
         ],
         walk: 8,
         stay: 20,
@@ -626,8 +626,8 @@ export const streetEditions = [
       {
         name: ["Arashiyama Bamboo Forest", "岚山竹林"],
         note: [
-          "Look up through the tall bamboo stalks.",
-          "在竹林里顺着竹竿向上看。",
+          "Look up between two rows of bamboo; wind moves the crowns while the stems stay almost still.",
+          "在两排竹子之间抬头，留意风怎样摇动竹梢，而近处竹竿几乎不动。",
         ],
         walk: 8,
         stay: 12,
@@ -652,8 +652,8 @@ export const streetEditions = [
       {
         name: ["Hosomi Museum", "细见美术馆"],
         note: [
-          "Start with the private collection of Japanese art.",
-          "从日本艺术私人藏品开始。",
+          "Follow the descent to the museum courtyard; daylight reaches the galleries from the open centre.",
+          "沿入口向庭院下行，看看自然光怎样从敞开的中庭照入下层。",
         ],
         walk: 0,
         stay: 20,
@@ -661,8 +661,8 @@ export const streetEditions = [
       {
         name: ["Kyoto Museum of Traditional Crafts", "京都传统产业博物馆"],
         note: [
-          "Look for the tools behind Kyoto's traditional crafts.",
-          "寻找京都传统工艺背后的工具。",
+          "Pick one Kyoto craft display and match the finished pattern to the tools used to produce it.",
+          "选一组京都传统工艺展示，在成品纹样和制作工具之间找出对应关系。",
         ],
         walk: 3,
         stay: 20,
@@ -670,8 +670,8 @@ export const streetEditions = [
       {
         name: ["Kyoto City KYOCERA Museum of Art", "京都市京瓷美术馆"],
         note: [
-          "Study the symmetry of the city's art museum.",
-          "观察市美术馆的对称立面。",
+          "Approach the low glass entrance and look up at the older brick frontage rising above it.",
+          "走向低低的玻璃入口，再抬头看上方旧馆的砖色立面，两者就在同一条轴线上。",
         ],
         walk: 4,
         stay: 20,
@@ -679,8 +679,8 @@ export const streetEditions = [
       {
         name: ["Okazaki Park", "冈崎公园"],
         note: [
-          "Walk out into the open space of Okazaki Park.",
-          "走到冈崎公园开阔处。",
+          "From the open park, frame the great red torii between the trees along the approach to Heian Shrine.",
+          "从公园开阔处向平安神宫参道望去，在两侧树木之间找那座朱红大鸟居。",
         ],
         walk: 3,
         stay: 20,
@@ -758,8 +758,8 @@ export const streetEditions = [
       {
         name: ["Tokyo Bunka Kaikan", "东京文化会馆"],
         note: [
-          "Face the concert hall at the park entrance.",
-          "在公园入口面向音乐厅。",
+          "Trace the great concrete roof as it projects beyond the glass entrance of the concert hall.",
+          "沿音乐厅入口的玻璃墙向上看，找厚重混凝土屋顶伸出门厅的部分。",
         ],
         walk: 0,
         stay: 20,
@@ -767,8 +767,8 @@ export const streetEditions = [
       {
         name: ["The National Museum of Western Art", "国立西洋美术馆"],
         note: [
-          "Look for the modernist museum of Western art.",
-          "寻找现代主义的西洋美术馆。",
+          "Look beneath the raised museum block; the concrete columns leave an open passage under the gallery.",
+          "从美术馆架起的展厅往下看，辨认底层混凝土立柱之间留出的通道。",
         ],
         walk: 3,
         stay: 20,
@@ -776,8 +776,8 @@ export const streetEditions = [
       {
         name: ["Tokyo Metropolitan Art Museum", "东京都美术馆"],
         note: [
-          "Follow the approach to the metropolitan galleries.",
-          "沿步道走向都美术馆。",
+          "Walk down towards the entrance and see how the red-brick galleries sit below the park paths.",
+          "沿入口坡道往下走，回头看红砖展厅如何嵌在公园步道以下。",
         ],
         walk: 6,
         stay: 20,
@@ -785,8 +785,8 @@ export const streetEditions = [
       {
         name: ["Tokyo National Museum", "东京国立博物馆"],
         note: [
-          "Finish at the national collection on the museum hill.",
-          "在博物馆之丘的国立收藏馆收尾。",
+          "Face the Honkan and compare its Japanese-style tiled roof with the formal stone entrance below.",
+          "面向本馆，把日式瓦顶与下方对称、厚重的入口放在一起看。",
         ],
         walk: 6,
         stay: 20,
@@ -811,8 +811,8 @@ export const streetEditions = [
       {
         name: ["Kanze Noh Theater", "观世能乐堂"],
         note: [
-          "Find the stage built for classical Noh theatre.",
-          "寻找演出传统能剧的舞台。",
+          "Look at the square Noh stage and its narrow bridgeway, the path performers use to enter the scene.",
+          "看看方形的能舞台和一侧狭长的桥挂，演员正是沿这条通道进入场景。",
         ],
         walk: 0,
         stay: 20,
@@ -820,8 +820,8 @@ export const streetEditions = [
       {
         name: ["Seiko Museum", "精工博物馆"],
         note: [
-          "Look for a collection devoted to measuring time.",
-          "寻找记录计时工艺的收藏。",
+          "Look for the tall clock outside, then compare a watch dial with the gearwork that drives it.",
+          "先在馆外找高高的钟，再比较表盘上的刻度与驱动它的齿轮。",
         ],
         walk: 7,
         stay: 20,
@@ -829,8 +829,8 @@ export const streetEditions = [
       {
         name: ["Akio Nagasawa Gallery", "长泽章生画廊"],
         note: [
-          "Find the gallery named for photographer Akio Nagasawa.",
-          "寻找以长泽章生为名的画廊。",
+          "Choose one photograph and look at its edges; notice where the photographer cuts off the scene.",
+          "在长泽章生画廊选一张照片，从四条边缘看摄影师在哪里截断了现场。",
         ],
         walk: 6,
         stay: 20,
@@ -838,8 +838,8 @@ export const streetEditions = [
       {
         name: ["Chibata Etsuko Gallery", "千叶田悦子画廊"],
         note: [
-          "End at the small gallery bearing Chibata's name.",
-          "在千叶田画廊结束。",
+          "At the gallery entrance, read the exhibition card and see which detail of the work it singles out.",
+          "在千叶田悦子画廊入口读展签，再回看作品，找展签特别指出的那个细节。",
         ],
         walk: 9,
         stay: 20,
@@ -865,8 +865,8 @@ export const streetEditions = [
       {
         name: ["Hozenji Temple", "法善寺"],
         note: [
-          "Find the temple tucked behind the neon streets.",
-          "在霓虹街道背后找一座古寺。",
+          "Look for the moss-covered figure of Fudo Myoo; water offered by visitors keeps the surface green.",
+          "找一找浑身苔绿的不动明王像，留心参拜者浇下的水怎样沿苔面流淌。",
         ],
         walk: 0,
         stay: 12,
@@ -874,8 +874,8 @@ export const streetEditions = [
       {
         name: ["Kamigata Ukiyo-e Museum", "上方浮世绘馆"],
         note: [
-          "Look for prints of Osaka's actors.",
-          "寻找描绘大阪演员的浮世绘。",
+          "Look closely at a kabuki actor print: a brow or a mouth can identify a role before the costume does.",
+          "仔细看一张歌舞伎演员版画，留意眉形与嘴角怎样在戏服之外表现角色。",
         ],
         walk: 2,
         stay: 20,
@@ -883,8 +883,8 @@ export const streetEditions = [
       {
         name: ["Osaka Shochikuza Theatre", "大阪松竹座"],
         note: [
-          "Study the front of the Shochiku playhouse.",
-          "端详松竹座的剧场立面。",
+          "Step back to fit the great arched entrance into view above the theatre’s busy street frontage.",
+          "在街对面后退几步，看松竹座标志性的拱形正面怎样高出道顿堀的店招。",
         ],
         walk: 2,
         stay: 20,
@@ -892,8 +892,8 @@ export const streetEditions = [
       {
         name: ["Ebisu Bridge", "戎桥"],
         note: [
-          "Step onto the bridge facing the canal signs.",
-          "走上戎桥，面向运河两岸的招牌。",
+          "From the bridge, look along the canal at the billboards and their broken reflections on the water.",
+          "从戎桥沿运河望去，比较两岸巨幅广告和水面上被波纹打碎的倒影。",
         ],
         walk: 2,
         stay: 12,
@@ -919,8 +919,8 @@ export const streetEditions = [
       {
         name: ["Nishinomaru Garden", "西之丸庭园"],
         note: [
-          "Start in the garden west of the castle keep.",
-          "从天守阁西侧的庭园开始。",
+          "Find an opening in the trees where the castle keep appears above the lawn and moat walls.",
+          "在树间找一道空隙，让天守阁从草坪与护城河的石垣上方露出来。",
         ],
         walk: 0,
         stay: 20,
@@ -928,21 +928,21 @@ export const streetEditions = [
       {
         name: ["Sakuramon Masugata no Kyoseki", "樱门巨石"],
         note: [
-          "Compare the giant stone with the wall around it.",
-          "比较樱门巨石与四周的城墙石。",
+          "Stand back from the huge stone face and find the small joints that mark its actual edges.",
+          "从樱门巨石前后退几步，找细细的接缝，看看这一整块石头的边缘到底在哪里。",
         ],
         walk: 6,
         stay: 12,
       },
       {
         name: ["Osaka Castle", "大阪城天守阁"],
-        note: ["Lift your gaze to the castle keep.", "抬头看大阪城天守阁。"],
+        note: ["Look for the golden ornaments against the green roofs, then compare them with the rough stone base.", "找绿色屋顶上的金色装饰，再和下方粗粝、厚重的石台基对照。"],
         walk: 4,
         stay: 20,
       },
       {
         name: ["Plum Grove", "梅林"],
-        note: ["Follow the rows of plum trees.", "沿着成行的梅树走。"],
+        note: ["Look between the low plum branches for a framed glimpse of the keep beyond the grove.", "从梅树低垂的枝条之间望出去，找被枝干框住的远处天守阁。"],
         walk: 5,
         stay: 20,
       },
@@ -966,8 +966,8 @@ export const streetEditions = [
       {
         name: ["Asahi Theater", "朝日剧场"],
         note: [
-          "Find the theatre with the rising-sun name.",
-          "找到名字带着朝阳的剧场。",
+          "Check the theatre posters for the troupe and compare the stage costumes with the street outside.",
+          "看看朝日剧场门前的剧团海报，比较舞台服饰和门外新世界街头的色彩。",
         ],
         walk: 0,
         stay: 20,
@@ -975,8 +975,8 @@ export const streetEditions = [
       {
         name: ["Billiken shrine", "比利肯神社"],
         note: [
-          "Look for Shinsekai's smiling Billiken figure.",
-          "在新世界寻找笑眯眯的比利肯。",
+          "Find Billiken’s upturned feet and compare their polished soles with the rest of the seated figure.",
+          "找比利肯向上翘起的双脚，比较被摸亮的脚底与坐像其他部位的光泽。",
         ],
         walk: 3,
         stay: 12,
@@ -984,8 +984,8 @@ export const streetEditions = [
       {
         name: ["Tsūtenkaku", "通天阁"],
         note: [
-          "Find the tower rising over the entertainment district.",
-          "寻找娱乐街区上方的通天阁。",
+          "Sight along the Shinsekai street signs until the steel tower rises clear above them.",
+          "顺着新世界街头层层叠叠的招牌往上望，看通天阁的钢塔在哪里露出完整轮廓。",
         ],
         walk: 3,
         stay: 12,
@@ -993,8 +993,8 @@ export const streetEditions = [
       {
         name: ["Tennoji Park", "天王寺公园"],
         note: [
-          "Finish among the paths of Tennoji Park.",
-          "走入天王寺公园的步道。",
+          "From the park lawn, turn towards the city and see the high-rises above the tree line.",
+          "从天王寺公园草坪转身望向市区，看高楼怎样从一片树冠后升起。",
         ],
         walk: 7,
         stay: 20,
@@ -1019,15 +1019,15 @@ export const streetEditions = [
     stops: [
       {
         name: ["Isuien Garden", "依水园"],
-        note: ["Trace the edge of the garden pond.", "沿着依水园的池畔取景。"],
+        note: ["At the water’s edge, see how the garden’s rocks and distant wooded hills share one horizon.", "站在依水园池边，看近处园石与远处林木覆盖的山丘如何构成同一片景色。"],
         walk: 0,
         stay: 20,
       },
       {
         name: ["Nandaimon Gate", "东大寺南大门"],
         note: [
-          "Look for the great timber gateway on the temple approach.",
-          "寻找参道上巨大的木构南门。",
+          "Look to either side of the immense wooden gate for the muscular guardian figures in its bays.",
+          "走近南大门，从巨大木柱间望向两侧，观察金刚力士像扭转的肩膀和手势。",
         ],
         walk: 5,
         stay: 12,
@@ -1035,8 +1035,8 @@ export const streetEditions = [
       {
         name: ["Tōdai-ji museum", "东大寺博物馆"],
         note: [
-          "Find the museum displaying the temple's treasures.",
-          "寻找收藏东大寺宝物的博物馆。",
+          "Compare the folds in a Buddhist figure’s robe with its face; the carving changes depth at each.",
+          "挑一尊佛像，比较衣褶与面部的雕刻深浅，留意光影怎样落在不同部位。",
         ],
         walk: 6,
         stay: 20,
@@ -1044,8 +1044,8 @@ export const streetEditions = [
       {
         name: ["Great Buddha Hall", "东大寺大佛殿"],
         note: [
-          "Face the broad front of the Great Buddha Hall.",
-          "正对大佛殿宽阔的正面。",
+          "Stand back to see the hall’s full breadth, then compare the doorway with the seated Buddha within.",
+          "先退后看大佛殿整个正面的宽度，再从门口向里比较门扉与坐佛的尺度。",
         ],
         walk: 6,
         stay: 12,
@@ -1070,8 +1070,8 @@ export const streetEditions = [
       {
         name: ["Uneme Shrine", "采女神社"],
         note: [
-          "Look for the small shrine beside Sarusawa Pond.",
-          "在猿泽池边寻找小神社。",
+          "From Sarusawa Pond, look back at the shrine on the bank and its unusual orientation to the water.",
+          "从猿泽池边回望采女神社，留意神社与池水之间不同寻常的朝向。",
         ],
         walk: 0,
         stay: 12,
@@ -1079,8 +1079,8 @@ export const streetEditions = [
       {
         name: ["Five-storied Pagoda", "兴福寺五重塔"],
         note: [
-          "Pick out the five-storey pagoda at Kofuku-ji.",
-          "在兴福寺辨认五重塔。",
+          "Read the restoration display for the pagoda’s five roof tiers while the tower is under repair.",
+          "五重塔修缮期间可看现场说明图，沿图数出五道屋檐，比较各层的出挑宽度。",
         ],
         walk: 4,
         stay: 12,
@@ -1088,8 +1088,8 @@ export const streetEditions = [
       {
         name: ["Nara National Museum", "奈良国立博物馆"],
         note: [
-          "Find the national collection of Buddhist art.",
-          "寻找佛教艺术的国立收藏馆。",
+          "Compare the Western-style museum building with the wooden temple roofs around the park.",
+          "在公园里比较奈良国立博物馆西式馆舍的立面与周围寺院的木构屋顶。",
         ],
         walk: 11,
         stay: 12,
@@ -1097,8 +1097,8 @@ export const streetEditions = [
       {
         name: ["Kasugano Lawn", "春日野园地"],
         note: [
-          "End where the park opens onto grass.",
-          "在公园开阔的草地结束。",
+          "Look over the open grass towards the rising wooded slopes; deer often graze along this edge.",
+          "从开阔草地向林木覆盖的山坡望去，留心草地与树林交界处觅食的鹿。",
         ],
         walk: 10,
         stay: 12,
@@ -1123,8 +1123,8 @@ export const streetEditions = [
       {
         name: ["Gangō-ji Temple", "元兴寺"],
         note: [
-          "Find the old temple in the merchant quarter.",
-          "寻找商人街区里的元兴寺。",
+          "Look closely at the roof tiles: bands of older tiles break the regular pattern of the temple roof.",
+          "仔细看元兴寺的瓦顶，找颜色、形状不同的老瓦怎样打破整齐的瓦行。",
         ],
         walk: 0,
         stay: 20,
@@ -1132,8 +1132,8 @@ export const streetEditions = [
       {
         name: ["Naramachi Nigiwai-no-Ie", "奈良町热闹之家"],
         note: [
-          "Explore the proportions of a traditional townhouse.",
-          "观察町家狭长的格局。",
+          "Look from the street through the narrow frontage into the long, deep rooms of this merchant house.",
+          "从街上透过窄窄的门面往里看，奈良町商家的房间一间接一间向纵深延伸。",
         ],
         walk: 3,
         stay: 20,
@@ -1141,8 +1141,8 @@ export const streetEditions = [
       {
         name: ["Naramachi Museum", "奈良町资料馆"],
         note: [
-          "Find the neighbourhood's collection of everyday objects.",
-          "寻找收藏街坊日用器物的资料馆。",
+          "Look for the little red monkey charms hanging at the entrance, a distinctive sight in Naramachi.",
+          "在资料馆入口找红色小猴护符，这也是奈良町许多住宅门前特有的景象。",
         ],
         walk: 2,
         stay: 20,
@@ -1150,8 +1150,8 @@ export const streetEditions = [
       {
         name: ["Naramachi Mechanical Toy Museum", "奈良町机械玩具馆"],
         note: [
-          "Look for toys that move on wooden mechanisms.",
-          "寻找由木制机关带动的玩具。",
+          "Watch a wooden toy move and trace the link between the part you turn and the figure that responds.",
+          "看一件木制机关玩具动起来，沿着传动部件找出手转动之处与小人动作的联系。",
         ],
         walk: 4,
         stay: 20,

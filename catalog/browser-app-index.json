@@ -269,7 +269,7 @@
         "app": "foldwalk",
         "name": "Foldwalk",
         "description": "Explore 344 offline walks in 68 cities. Open landmark photo postcards in Kyoto and Shanghai, play on city prints and share selected stops in Chat.",
-        "version": "1.6.0",
+        "version": "1.7.1",
         "min_host_version": "0.1.0-beta.18",
         "entry": "index.html",
         "icon": "assets/icon.png",
@@ -308,9 +308,9 @@
       "artwork": "foldwalk",
       "features": [
         "Preview four stops on the Kyoto and Shanghai flagship walks with 12 credited offline photo postcards and bilingual field notes",
-        "Explore 344 offline walks in 68 cities, including 100 in China and 100 in Japan. Search by landmark and compare total and walking time",
+        "Discover 344 offline walks, with bilingual field notes for every stop on the first three walks in each Chinese and Japanese city",
         "Unfold Kyoto, Shanghai and La Boca to play directly on the artwork and collect a print study",
-        "Save personal itineraries, review scanned bookings and share selected stops as a pocket Chat card"
+        "Reorder a personal itinerary, set walking time for new legs and share reviewed stops in Chat"
       ],
       "sections": [
         "Country and city atlas",
@@ -318,11 +318,11 @@
         "Postcard collection",
         "Pocket route card"
       ],
-      "download_url": "/apps/cove/foldwalk/1.6.0.coveapp",
-      "digest": "c248fae03a08506252ac5988c0836c46b441fe50160388332496430dbf7c69ac",
-      "source_digest": "5c07a92bd9f3988357a56ec89ee3f796d700e3220dd34e4cc47f28c25b6c90cb",
-      "bytes": 22846750,
-      "package_blob_path": "mini-app-packages/cove/foldwalk/1.6.0/c248fae03a08506252ac5988c0836c46b441fe50160388332496430dbf7c69ac/1.6.0.coveapp"
+      "download_url": "/apps/cove/foldwalk/1.7.1.coveapp",
+      "digest": "0254fdd8b920070f8913833038a3ecff8b19d9512a7a7bb9bf848a1c0f06cde1",
+      "source_digest": "e5f5626d4be817607a41a6fc16ece009224789e72557d73513c0415b1eb836e1",
+      "bytes": 22863568,
+      "package_blob_path": "mini-app-packages/cove/foldwalk/1.7.1/0254fdd8b920070f8913833038a3ecff8b19d9512a7a7bb9bf848a1c0f06cde1/1.7.1.coveapp"
     },
     {
       "manifest": {

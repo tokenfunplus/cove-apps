@@ -23,8 +23,8 @@ export const classicEditions = [
       {
         name: ["Garden Bridge", "外白渡桥"],
         note: [
-          "Look northwest of Monument to the People's Heroes, about 160 m away on the map.",
-          "在折页上找一找，位于人民英雄纪念塔的西北侧，图上直线距离约160米。",
+          "Stand under the portal on the footway and count the steel triangles receding over the creek.",
+          "从人行道的钢架入口往前看，数数一层层跨过苏州河的三角桁架。",
         ],
         walk: 0,
         stay: 12,
@@ -32,8 +32,8 @@ export const classicEditions = [
       {
         name: ["Monument to the People's Heroes", "人民英雄纪念塔"],
         note: [
-          "Find the pin southeast of Garden Bridge, about 160 m away on the map.",
-          "在折页上找一找，位于外白渡桥的东南侧，图上直线距离约160米。",
+          "Walk around the base and watch the three tall stone forms separate and overlap against the sky.",
+          "绕纪念塔基座走一小段，看三道高高的石柱如何在天际线上分开、重叠。",
         ],
         walk: 3,
         stay: 12,
@@ -41,8 +41,8 @@ export const classicEditions = [
       {
         name: ["Customs House", "江海关大楼"],
         note: [
-          "Look south of Monument to the People's Heroes, about 640 m away on the map.",
-          "在折页上找一找，位于人民英雄纪念塔的南侧，图上直线距离约640米。",
+          "From the river side, look above the columns to the square clock; step back to see both at once.",
+          "在江边一侧先找柱廊，再向上找到方形钟楼；后退几步，把钟面和石柱一起收入眼底。",
         ],
         walk: 13,
         stay: 12,
@@ -50,8 +50,8 @@ export const classicEditions = [
       {
         name: ["Bund Bull", "外滩牛"],
         note: [
-          "Find the pin southeast of Customs House, about 140 m away on the map.",
-          "在折页上找一找，位于江海关大楼的东南侧，图上直线距离约140米。",
+          "Circle the bronze bull from horns to tail; watch the river light run along its arched back.",
+          "从牛角一侧绕到牛尾，看江面反光怎样沿着外滩牛拱起的铜背移动。",
         ],
         walk: 3,
         stay: 12,
@@ -1589,8 +1589,8 @@ export const classicEditions = [
       {
         name: ["Jinli Old Street", "锦里"],
         note: [
-          "Follow the lanterns down the old market lane outside the shrine.",
-          "穿过祠外市街，循着屋檐下的灯笼向前。",
+          "Look up from Jinli’s food stalls to its projecting wooden balconies and lanterns under the eaves.",
+          "把目光从锦里的小吃摊移到头顶，找伸出街面的木阳台和檐下的灯笼。",
         ],
         walk: 0,
         stay: 12,
@@ -1598,8 +1598,8 @@ export const classicEditions = [
       {
         name: ["Wuhou Shrine", "武侯祠"],
         note: [
-          "Look for paired red walls leading into the memorial courtyards.",
-          "留意夹道的红墙，沿墙走进纪念祠院。",
+          "Follow the red wall beside the bamboo; at the turn, look back at how the green arches over the path.",
+          "沿竹林边的红墙走到转弯处再回头，看竹梢怎样在小路上方合拢。",
         ],
         walk: 4,
         stay: 18,
@@ -1607,8 +1607,8 @@ export const classicEditions = [
       {
         name: ["Wuhou Shrine Art Gallery", "武侯祠美术馆（荐馨殿）"],
         note: [
-          "Paintings share a roof with a hall once known as Jianxin Hall.",
-          "在荐馨殿的屋檐下，寻找陈列的画作。",
+          "At Jianxin Hall, compare the rhythm of the timber bays with the art displayed between them.",
+          "在荐馨殿看木构开间的节奏，再看展出的作品如何安排在柱与柱之间。",
         ],
         walk: 5,
         stay: 18,
@@ -1616,8 +1616,8 @@ export const classicEditions = [
       {
         name: ["Kongming Garden", "孔明苑"],
         note: [
-          "The name of this garden recalls Zhuge Liang's courtesy name.",
-          "这处庭园以诸葛亮的字命名。",
+          "Look across the garden from a doorway and use its edges to frame the planting and paths beyond.",
+          "在孔明苑选一个园门，把门框当取景框，看看园中的树和小径怎样分层。",
         ],
         walk: 4,
         stay: 12,
@@ -1648,8 +1648,8 @@ export const classicEditions = [
       {
         name: ["Wide and Narrow Alleys", "宽窄巷子"],
         note: [
-          "Look northeast of Horse Tethering Stone, about 20 m away on the map.",
-          "在折页上找一找，位于拴马石的东北侧，图上直线距离约20米。",
+          "Compare a broad stone threshold on Wide Alley and a tight turn on Narrow Alley.",
+          "在宽巷子和窄巷子各选一处院门，比一比宽石门槛与紧窄转角给人的不同感觉。",
         ],
         walk: 0,
         stay: 12,
@@ -1657,8 +1657,8 @@ export const classicEditions = [
       {
         name: ["Horse Tethering Stone", "拴马石"],
         note: [
-          "Find the pin southwest of Wide and Narrow Alleys, about 20 m away on the map.",
-          "在折页上找一找，位于宽窄巷子的西南侧，图上直线距离约20米。",
+          "Look for the small opening in the stone where a lead rope would pass through the wall.",
+          "凑近拴马石，找到穿过石头的绳孔，想想牵马绳是怎样系在墙边的。",
         ],
         walk: 2,
         stay: 12,
@@ -1666,8 +1666,8 @@ export const classicEditions = [
       {
         name: ["Hongtai Art Museum", "红台美术馆"],
         note: [
-          "Look southwest of Horse Tethering Stone, about 680 m away on the map.",
-          "在折页上找一找，位于拴马石的西南侧，图上直线距离约680米。",
+          "Look at a gallery window from the lane: reflections of the old street mingle with the art inside.",
+          "从街巷看红台美术馆的展窗，留意玻璃中老街的倒影怎样叠在作品上。",
         ],
         walk: 13,
         stay: 18,
@@ -1675,8 +1675,8 @@ export const classicEditions = [
       {
         name: ["Shufengyayun Opera House", "蜀风雅韵"],
         note: [
-          "Find the pin west of Hongtai Art Museum, about 130 m away on the map.",
-          "在折页上找一找，位于红台美术馆的西侧，图上直线距离约130米。",
+          "Look for the painted opera faces on the programme; compare the shapes around the eyes and brows.",
+          "看演出海报或节目单上的川剧脸谱，比较眼窝和眉形怎样用线条区分人物。",
         ],
         walk: 3,
         stay: 12,
@@ -1706,8 +1706,8 @@ export const classicEditions = [
       {
         name: ["Huanhuaxi Park", "浣花溪公园"],
         note: [
-          "Look southeast of Du Fu Thatched Cottage, about 320 m away on the map.",
-          "在折页上找一找，位于杜甫草堂的东南侧，图上直线距离约320米。",
+          "Follow the water’s edge until a bridge and its reflection form a single shape between the trees.",
+          "沿浣花溪水边慢走，找一个树间视角，让小桥和倒影拼成完整的轮廓。",
         ],
         walk: 0,
         stay: 18,
@@ -1715,8 +1715,8 @@ export const classicEditions = [
       {
         name: ["Du Fu Thatched Cottage", "杜甫草堂"],
         note: [
-          "Find the pin northwest of Huanhuaxi Park, about 320 m away on the map.",
-          "在折页上找一找，位于浣花溪公园的西北侧，图上直线距离约320米。",
+          "From beneath the bamboo, compare the low thatched eaves with the taller trees shading the cottage.",
+          "从竹林间回望草堂，比较低垂的茅檐和为它遮阴的高树。",
         ],
         walk: 6,
         stay: 18,
@@ -1724,8 +1724,8 @@ export const classicEditions = [
       {
         name: ["Tang Dynasty Ruins", "唐代遗址"],
         note: [
-          "Look north of Du Fu Thatched Cottage, about 140 m away on the map.",
-          "在折页上找一找，位于杜甫草堂的北侧，图上直线距离约140米。",
+          "Look along the exposed foundations and trace one wall line across the excavation floor.",
+          "沿发掘区地面寻找清晰的墙基线，试着顺着它描出一间屋子的边界。",
         ],
         walk: 3,
         stay: 12,
@@ -1733,8 +1733,8 @@ export const classicEditions = [
       {
         name: ["Thatched Cottage Bookroom", "草堂书屋"],
         note: [
-          "Find the pin south of Tang Dynasty Ruins, about 180 m away on the map.",
-          "在折页上找一找，位于唐代遗址的南侧，图上直线距离约180米。",
+          "Find a volume of Du Fu’s verse and compare the line breaks on the page with a poem carved outside.",
+          "在书屋找一本杜诗，观察纸上的诗行怎样分布，再和园中的诗刻对照。",
         ],
         walk: 3,
         stay: 12,
@@ -2170,8 +2170,8 @@ export const classicEditions = [
       {
         name: ["Guotai Arts Center", "重庆国泰艺术中心"],
         note: [
-          "Look up at the red and black beams that project over the pavement.",
-          "抬头看看伸到人行道上方的红黑构件。",
+          "Look up into the red and black projecting beams; shift sideways and watch the gaps change shape.",
+          "站在外沿仰看伸出的红黑色方梁，向旁边移动几步，看梁间空隙如何变化。",
         ],
         walk: 0,
         stay: 12,
@@ -2179,8 +2179,8 @@ export const classicEditions = [
       {
         name: ["Luohan Temple", "罗汉寺"],
         note: [
-          "Leave the street noise and watch for the old Buddhist temple entrance.",
-          "离开喧闹街口，寻找老寺院的入口。",
+          "From the lane, follow the temple rooflines against the towers rising immediately behind them.",
+          "从巷口沿着罗汉寺屋脊望去，把低矮的殿顶和紧贴其后的高楼放在同一画面。",
         ],
         walk: 10,
         stay: 18,
@@ -2188,8 +2188,8 @@ export const classicEditions = [
       {
         name: ["Hongya Cave", "洪崖洞"],
         note: [
-          "Count the lit storeys stacked against the cliff above the river.",
-          "面向江边数一数，屋檐沿崖壁叠了多少层。",
+          "Look from the riverside up through the stacked balconies and count the changes in level.",
+          "从江边往上看层叠的吊脚楼阳台，沿着一列栏杆数数有几层高差。",
         ],
         walk: 8,
         stay: 12,
@@ -2197,8 +2197,8 @@ export const classicEditions = [
       {
         name: ["Jialing River Lookout", "嘉陵江观景点"],
         note: [
-          "Turn toward the water for the broadest view of the Jialing.",
-          "转身面对江水，在这里望见开阔的嘉陵江。",
+          "Trace the Jialing waterfront from the lookout and follow one boat past the piers below.",
+          "从观景点沿嘉陵江岸线望去，跟着一艘船看它如何经过脚下的码头。",
         ],
         walk: 2,
         stay: 12,
@@ -2229,8 +2229,8 @@ export const classicEditions = [
       {
         name: ["Huguang Guild Hall", "湖广会馆"],
         note: [
-          "Look south of Dongshuimen Bridge Walk, about 240 m away on the map.",
-          "在折页上找一找，位于东水门大桥景观步道公园的南侧，图上直线距离约240米。",
+          "Look at the carved decoration around the guild hall stages, then turn to face the courtyard.",
+          "看会馆戏台边缘的雕饰，再转身面向庭院，想象观众从哪里看戏。",
         ],
         walk: 0,
         stay: 30,
@@ -2238,8 +2238,8 @@ export const classicEditions = [
       {
         name: ["Dongshuimen Bridge Walk", "东水门大桥景观步道公园"],
         note: [
-          "Find the pin north of Huguang Guild Hall, about 240 m away on the map.",
-          "在折页上找一找，位于湖广会馆的北侧，图上直线距离约240米。",
+          "Follow the bridge cables with your eye from the deck towards the tops of the towers.",
+          "从步道望向东水门大桥，沿斜拉索从桥面一路看到塔顶。",
         ],
         walk: 5,
         stay: 18,
@@ -2247,8 +2247,8 @@ export const classicEditions = [
       {
         name: ["Mountain City Garden", "山城花园"],
         note: [
-          "Look north of Dongshuimen Bridge Walk, about 570 m away on the map.",
-          "在折页上找一找，位于东水门大桥景观步道公园的北侧，图上直线距离约570米。",
+          "Pause on a garden landing; the next stretch of path may lie a whole storey above or below you.",
+          "在山城花园的步道平台停一下，看看下一段路与脚下相差几层台阶。",
         ],
         walk: 13,
         stay: 18,
@@ -2256,8 +2256,8 @@ export const classicEditions = [
       {
         name: ["Chaotianmen Wharf", "朝天门码头"],
         note: [
-          "Find the pin southeast of Mountain City Garden, about 350 m away on the map.",
-          "在折页上找一找，位于山城花园的东南侧，图上直线距离约350米。",
+          "Look for the seam where the Jialing joins the Yangtze; the current can be clearer than the colour.",
+          "从朝天门看两江汇合，留意两股水流的纹路；即使颜色接近，也能看出流向。",
         ],
         walk: 8,
         stay: 12,
@@ -2287,8 +2287,8 @@ export const classicEditions = [
       {
         name: ["Chongqing Book City", "重庆书城"],
         note: [
-          "Look west of Liberation Monument, about 80 m away on the map.",
-          "在折页上找一找，位于抗战胜利纪功碑暨人民解放纪念碑的西侧，图上直线距离约80米。",
+          "Browse a shelf of Chongqing titles and compare its cover skylines with the streets outside.",
+          "在重庆书城找一本写本地的书，把封面上的山城轮廓与门外的街景对照。",
         ],
         walk: 0,
         stay: 12,
@@ -2296,8 +2296,8 @@ export const classicEditions = [
       {
         name: ["Liberation Monument", "抗战胜利纪功碑暨人民解放纪念碑"],
         note: [
-          "Find the pin east of Chongqing Book City, about 80 m away on the map.",
-          "在折页上找一找，位于重庆书城的东侧，图上直线距离约80米。",
+          "Step back until the clock face on the monument appears between the surrounding glass towers.",
+          "从解放碑后退几步，让碑上的钟面出现在周围玻璃高楼的夹缝里。",
         ],
         walk: 2,
         stay: 12,
@@ -2305,8 +2305,8 @@ export const classicEditions = [
       {
         name: ["Haochi Street", "好吃街"],
         note: [
-          "Look southeast of Liberation Monument, about 150 m away on the map.",
-          "在折页上找一找，位于抗战胜利纪功碑暨人民解放纪念碑的东南侧，图上直线距离约150米。",
+          "Look over the snack counters for the contrasting textures of red chilli oil and pale noodles.",
+          "从好吃街的摊台看过去，留意红亮辣油与浅色面条的色泽和质感。",
         ],
         walk: 3,
         stay: 12,
@@ -2314,8 +2314,8 @@ export const classicEditions = [
       {
         name: ["Nengren Temple", "能仁寺"],
         note: [
-          "Find the pin west of Haochi Street, about 100 m away on the map.",
-          "在折页上找一找，位于好吃街的西侧，图上直线距离约100米。",
+          "Stand on the street and follow the temple eaves where they interrupt the surrounding shop signs.",
+          "站在街上沿能仁寺的屋檐看，留意连续的店招在哪里被寺院门面打断。",
         ],
         walk: 2,
         stay: 18,
@@ -2751,8 +2751,8 @@ export const classicEditions = [
       {
         name: ["Zhuangyuan Bridge", "状元桥（金陵闸）"],
         note: [
-          "Pause on the stone crossing named for a top examination scholar.",
-          "在以科举头名命名的石桥上停步。",
+          "From the bridge rail, look along the Qinhuai to see tiled roofs lining both banks.",
+          "从桥栏沿秦淮河望去，看两岸屋顶如何顺着水岸接成两排。",
         ],
         walk: 0,
         stay: 12,
@@ -2760,8 +2760,8 @@ export const classicEditions = [
       {
         name: ["Confucius Temple", "夫子庙"],
         note: [
-          "Look for the temple where the riverside school honoured Confucius.",
-          "临河辨认祭祀孔子的庙学门庭。",
+          "Stand across the river to frame the roofline and the long screen wall with their reflections.",
+          "站到河对岸，把屋脊、长长的照壁和水里的倒影放在同一个画面。",
         ],
         walk: 12,
         stay: 18,
@@ -2769,8 +2769,8 @@ export const classicEditions = [
       {
         name: ["Jiangnan Examination Hall", "江南贡院"],
         note: [
-          "Imagine the rows of tiny examination cells behind the entrance.",
-          "走到门前，想象成排的科举号舍。",
+          "Look at the narrow exam cells; picture a candidate fitting both a desk and a bed into that width.",
+          "看贡院里狭窄的号舍，想象考生怎样在这么窄的空间里设案和铺床。",
         ],
         walk: 8,
         stay: 30,
@@ -2778,8 +2778,8 @@ export const classicEditions = [
       {
         name: ["Peach Leaf Ferry", "桃叶渡"],
         note: [
-          "Find the old ferry place named after a peach leaf.",
-          "寻找以桃叶命名的古渡口。",
+          "At the old ferry site, face the bend in the Qinhuai and look for the landing at water level.",
+          "在桃叶渡旧址面向秦淮河的转弯处，找靠近水面的渡口位置。",
         ],
         walk: 8,
         stay: 12,
@@ -2810,8 +2810,8 @@ export const classicEditions = [
       {
         name: ["Laomendong Arch", "老门东牌坊"],
         note: [
-          "Look northwest of Mustard Seed Garden Gallery, about 160 m away on the map.",
-          "在折页上找一找，位于芥子园文化展馆的西北侧，图上直线距离约160米。",
+          "Walk under the Laomendong arch and look straight down the lane between white walls and dark tiles.",
+          "穿过老门东牌坊，沿街巷望过去，看白墙和黛瓦怎样一路引向深处。",
         ],
         walk: 0,
         stay: 12,
@@ -2819,8 +2819,8 @@ export const classicEditions = [
       {
         name: ["Mustard Seed Garden Gallery", "芥子园文化展馆"],
         note: [
-          "Find the pin southeast of Laomendong Arch, about 160 m away on the map.",
-          "在折页上找一找，位于老门东牌坊的东南侧，图上直线距离约160米。",
+          "Look for a framed view of a water-worn rock; notice how empty space sets off its outline.",
+          "找一处框住园石的窗洞，看石头周围留出的空白怎样衬出轮廓。",
         ],
         walk: 3,
         stay: 30,
@@ -2828,8 +2828,8 @@ export const classicEditions = [
       {
         name: ["Jinling Art Museum", "金陵美术馆"],
         note: [
-          "Look northwest of Mustard Seed Garden Gallery, about 250 m away on the map.",
-          "在折页上找一找，位于芥子园文化展馆的西北侧，图上直线距离约250米。",
+          "Choose a painted landscape and follow its unpainted spaces from foreground to distant hills.",
+          "选一幅山水画，顺着画中的留白，从近景慢慢看到远山。",
         ],
         walk: 5,
         stay: 18,
@@ -2837,8 +2837,8 @@ export const classicEditions = [
       {
         name: ["Nanjing City Wall Museum", "南京城墙博物馆"],
         note: [
-          "Find the pin west of Jinling Art Museum, about 370 m away on the map.",
-          "在折页上找一找，位于金陵美术馆的西侧，图上直线距离约370米。",
+          "View the city wall through the museum glazing and compare the brick courses with the displays.",
+          "隔着馆内玻璃看城墙，再回头比较展陈中墙砖的大小和砌筑纹理。",
         ],
         walk: 7,
         stay: 30,
@@ -2868,8 +2868,8 @@ export const classicEditions = [
       {
         name: ["Jiangning Weaving Museum", "江宁织造博物馆"],
         note: [
-          "Look northwest of Nanjing Library, about 150 m away on the map.",
-          "在折页上找一找，位于南京图书馆的西北侧，图上直线距离约150米。",
+          "Look for a model loom or weaving diagram; follow one thread across the pattern of the brocade.",
+          "在江宁织造博物馆找织机模型或织造图，沿一根线看云锦纹样怎样织成。",
         ],
         walk: 0,
         stay: 30,
@@ -2877,8 +2877,8 @@ export const classicEditions = [
       {
         name: ["Nanjing Library", "南京图书馆"],
         note: [
-          "Find the pin southeast of Jiangning Weaving Museum, about 150 m away on the map.",
-          "在折页上找一找，位于江宁织造博物馆的东南侧，图上直线距离约150米。",
+          "Compare the library’s broad glass frontage with the layers of ancient Nanjing beneath this district.",
+          "看图书馆宽阔的玻璃立面，再对照这里关于地下六朝遗迹的展示。",
         ],
         walk: 3,
         stay: 12,
@@ -2886,8 +2886,8 @@ export const classicEditions = [
       {
         name: ["Presidential Palace", "总统府"],
         note: [
-          "Look northeast of Nanjing Library, about 280 m away on the map.",
-          "在折页上找一找，位于南京图书馆的东北侧，图上直线距离约280米。",
+          "Follow the central axis through the gates, then turn aside into the winding garden paths.",
+          "先沿总统府中轴线看一道道门，再转入旁边花园，感受曲折小径的变化。",
         ],
         walk: 5,
         stay: 30,
@@ -2895,8 +2895,8 @@ export const classicEditions = [
       {
         name: ["Meiyuan Xincun Memorial", "中国共产党代表团梅园新村纪念馆"],
         note: [
-          "Find the pin east of Presidential Palace, about 410 m away on the map.",
-          "在折页上找一找，位于总统府的东侧，图上直线距离约410米。",
+          "Look at the house numbers in Meiyuan Xincun and compare the modest houses along this quiet lane.",
+          "沿梅园新村留意一座座住宅的门牌，比较这条安静巷子里几栋小楼的尺度。",
         ],
         walk: 8,
         stay: 12,
@@ -3332,8 +3332,8 @@ export const classicEditions = [
       {
         name: ["Suzhou Museum", "苏州博物馆"],
         note: [
-          "Compare white walls and dark rooflines around a contemporary museum courtyard.",
-          "留意当代博物馆庭院里白墙和深色屋顶的交接。",
+          "At the pond, trace the jagged stone silhouettes in front of the white wall like an ink landscape.",
+          "在水池边沿白墙前高低错落的片石看过去，看看它们怎样组成水墨式的山影。",
         ],
         walk: 0,
         stay: 30,
@@ -3341,8 +3341,8 @@ export const classicEditions = [
       {
         name: ["Loyal Prince's Mansion", "太平天国忠王府"],
         note: [
-          "Look for the princely residence beside the museum.",
-          "在博物馆旁辨认旧日忠王的府第。",
+          "Look for painted details above the timber beams as you pass from one courtyard to the next.",
+          "穿过忠王府的一个个院落时，抬头在木梁上方找彩绘的细节。",
         ],
         walk: 2,
         stay: 18,
@@ -3350,8 +3350,8 @@ export const classicEditions = [
       {
         name: ["Suzhou Garden Museum", "苏州园林博物馆"],
         note: [
-          "Here the exhibits explain the making of a Suzhou garden.",
-          "这里的陈列讲述苏州园林是如何造出来的。",
+          "On a garden plan, trace how a visitor circles a pond, then try the same route in the next garden.",
+          "找一张园林平面图，沿池边描出游园动线，到下一站再对照实景。",
         ],
         walk: 2,
         stay: 30,
@@ -3359,8 +3359,8 @@ export const classicEditions = [
       {
         name: ["Humble Administrator's Garden", "拙政园"],
         note: [
-          "Follow the water to find a fresh view through each opening in the wall.",
-          "沿池岸走走，看每扇漏窗怎样框住不同景色。",
+          "Walk beside the pond until a pavilion shifts behind a rockery; the view changes with a few steps.",
+          "沿拙政园的水池走几步，直到一座亭子移到假山后面，体会移步换景。",
         ],
         walk: 3,
         stay: 18,
@@ -3391,8 +3391,8 @@ export const classicEditions = [
       {
         name: ["Kunqu Opera Museum", "中国昆曲博物馆"],
         note: [
-          "Look northeast of Pingtan Museum, about 100 m away on the map.",
-          "在折页上找一找，位于评弹博物馆的东北侧，图上直线距离约100米。",
+          "Face the old opera stage; look up into its decorated roof to see the space above the performers.",
+          "站在昆曲戏台前，抬头看台顶的装饰和演员上方的空间。",
         ],
         walk: 0,
         stay: 30,
@@ -3400,8 +3400,8 @@ export const classicEditions = [
       {
         name: ["Pingtan Museum", "评弹博物馆"],
         note: [
-          "Find the pin southwest of Kunqu Opera Museum, about 100 m away on the map.",
-          "在折页上找一找，位于中国昆曲博物馆的西南侧，图上直线距离约100米。",
+          "Look for the three-stringed sanxian and the pear-shaped pipa that accompany Suzhou storytelling.",
+          "在评弹展陈中找三弦和梨形琵琶，比较两种伴奏乐器的轮廓。",
         ],
         walk: 2,
         stay: 30,
@@ -3409,8 +3409,8 @@ export const classicEditions = [
       {
         name: ["Wang Xiaohui Art Museum", "王小慧艺术馆"],
         note: [
-          "Look west of Pingtan Museum, about 110 m away on the map.",
-          "在折页上找一找，位于评弹博物馆的西侧，图上直线距离约110米。",
+          "Look for a close-cropped photograph; note what the frame leaves out as well as what it includes.",
+          "选一张近距离取景的摄影作品，先看画框里留下了什么，再想想哪些部分被裁掉。",
         ],
         walk: 2,
         stay: 30,
@@ -3418,8 +3418,8 @@ export const classicEditions = [
       {
         name: ["Number One Scholars Museum", "苏州状元博物馆"],
         note: [
-          "Find the pin southwest of Wang Xiaohui Art Museum, about 380 m away on the map.",
-          "在折页上找一找，位于王小慧艺术馆的西南侧，图上直线距离约380米。",
+          "Look for an exam paper or facsimile and compare its neat characters with modern handwriting.",
+          "找一份科举试卷或复制件，比较端正密排的字迹与日常手写字的差别。",
         ],
         walk: 8,
         stay: 30,
@@ -3449,8 +3449,8 @@ export const classicEditions = [
       {
         name: ["Guangji Park", "广济公园"],
         note: [
-          "Look southwest of Shantang Street, about 380 m away on the map.",
-          "在折页上找一找，位于山塘街的西南侧，图上直线距离约380米。",
+          "Find a canal-side view of a bridge arch and watch its stone curve meet its reflection.",
+          "沿广济公园水边找一座拱桥，看石拱的弧线与倒影在哪里相接。",
         ],
         walk: 0,
         stay: 18,
@@ -3458,8 +3458,8 @@ export const classicEditions = [
       {
         name: ["Shantang Street", "山塘街"],
         note: [
-          "Find the pin northeast of Guangji Park, about 380 m away on the map.",
-          "在折页上找一找，位于广济公园的东北侧，图上直线距离约380米。",
+          "Look along Shantang’s canal for stone landing steps descending from the houses into the water.",
+          "沿山塘河看两边人家，找从住宅门前一级级伸进水里的石阶。",
         ],
         walk: 7,
         stay: 12,
@@ -3467,8 +3467,8 @@ export const classicEditions = [
       {
         name: ["Catfish Stone Pier", "鲶鱼墩"],
         note: [
-          "Look southeast of Shantang Street, about 460 m away on the map.",
-          "在折页上找一找，位于山塘街的东南侧，图上直线距离约460米。",
+          "Look at the stone by the waterside and pick out the head and tapering outline that give it its name.",
+          "在岸边仔细打量鲶鱼墩，找出让人联想到鱼头和鱼身的轮廓。",
         ],
         walk: 9,
         stay: 18,
@@ -3476,8 +3476,8 @@ export const classicEditions = [
       {
         name: ["Xinmin Bridge Market", "新民桥菜市场"],
         note: [
-          "Find the pin north of Catfish Stone Pier, about 590 m away on the map.",
-          "在折页上找一找，位于鲶鱼墩的北侧，图上直线距离约590米。",
+          "At the market entrance, compare the baskets of seasonal greens with the water traffic outside.",
+          "在新民桥菜市场门口看一看时蔬，再转身观察桥边与水岸的来往人流。",
         ],
         walk: 12,
         stay: 12,
@@ -3913,8 +3913,8 @@ export const classicEditions = [
       {
         name: ["Guangdong Foreign Affairs Museum", "广东外事博物馆"],
         note: [
-          "Look for a museum devoted to Guangdong's encounters with the wider world.",
-          "这座馆讲述广东与外界往来的故事。",
+          "Look up at the Shamian building’s window surrounds and compare the repeating bays along its side.",
+          "在沙面这栋旧建筑前抬头看窗套，再沿侧面找重复排列的开间。",
         ],
         walk: 0,
         stay: 30,
@@ -3922,8 +3922,8 @@ export const classicEditions = [
       {
         name: ["Our Lady of Lourdes Chapel", "露德圣母堂"],
         note: [
-          "Find the Catholic chapel's pointed arches among the shade trees.",
-          "在林荫间找出天主教堂的尖拱。",
+          "Step back from the chapel until the pointed arches and little tower fit in the same view.",
+          "从露德圣母堂前退几步，让尖拱和上方的小塔同时进入视野。",
         ],
         walk: 3,
         stay: 12,
@@ -3931,8 +3931,8 @@ export const classicEditions = [
       {
         name: ["Shamian Park", "沙面公园"],
         note: [
-          "Follow open lawns to the island's river edge.",
-          "沿开阔草坪走向岛边的珠江。",
+          "Follow the shade to the river rail and look back at the tree canopy over Shamian’s paths.",
+          "沿树荫走到江边栏杆，再回望沙面公园小径上方连成一片的树冠。",
         ],
         walk: 4,
         stay: 18,
@@ -3940,8 +3940,8 @@ export const classicEditions = [
       {
         name: ["Christ Church Shamian", "沙面堂"],
         note: [
-          "On the western half of the island, look for the little Anglican church.",
-          "在沙面西段，寻找那座小巧的圣公会教堂。",
+          "Walk along the side of the church and compare the repeated pointed windows with the front entrance.",
+          "沿沙面堂侧面慢走，把连续的尖拱窗与正面的入口放在一起比较。",
         ],
         walk: 9,
         stay: 12,
@@ -3972,8 +3972,8 @@ export const classicEditions = [
       {
         name: ["Silk Guild Hall", "锦纶会馆"],
         note: [
-          "Look northeast of Ping An Grand Theatre, about 470 m away on the map.",
-          "在折页上找一找，位于平安大戏院的东北侧，图上直线距离约470米。",
+          "Look around the entrance of the silk guild hall for the carved ornament above the doors.",
+          "在锦纶会馆门前抬头，仔细看门楣上方密集的装饰与雕工。",
         ],
         walk: 0,
         stay: 30,
@@ -3981,8 +3981,8 @@ export const classicEditions = [
       {
         name: ["Ping An Grand Theatre", "平安大戏院"],
         note: [
-          "Find the pin southwest of Silk Guild Hall, about 470 m away on the map.",
-          "在折页上找一找，位于锦纶会馆的西南侧，图上直线距离约470米。",
+          "Look at the theatre name above the entrance, then check the posters for Cantonese opera costumes.",
+          "先看平安大戏院入口上方的院名，再从戏讯海报里找粤剧服饰的样子。",
         ],
         walk: 9,
         stay: 12,
@@ -3990,8 +3990,8 @@ export const classicEditions = [
       {
         name: ["Cantonese Opera Art Museum", "粤剧艺术博物馆"],
         note: [
-          "Look west of Ping An Grand Theatre, about 670 m away on the map.",
-          "在折页上找一找，位于平安大戏院的西侧，图上直线距离约670米。",
+          "View the waterside pavilions together, then look closer at an opera costume or headdress on display.",
+          "先看水边亭台的整体布局，再走近展示的戏服或头饰，观察细密的针脚。",
         ],
         walk: 13,
         stay: 30,
@@ -3999,8 +3999,8 @@ export const classicEditions = [
       {
         name: ["Yongqing Fang", "永庆坊"],
         note: [
-          "Find the pin southwest of Cantonese Opera Art Museum, about 360 m away on the map.",
-          "在折页上找一找，位于粤剧艺术博物馆的西南侧，图上直线距离约360米。",
+          "Turn off the main lane into a narrow side passage and look back at the Xiguan brick façades.",
+          "从永庆坊主巷拐进一条窄支巷，回头细看西关砖墙门面的纹理。",
         ],
         walk: 7,
         stay: 12,
@@ -4030,8 +4030,8 @@ export const classicEditions = [
       {
         name: ["Xihua Market", "西华肉菜市场"],
         note: [
-          "Look east of Chen Clan Ancestral Hall, about 580 m away on the map.",
-          "在折页上找一找，位于陈家祠的东侧，图上直线距离约580米。",
+          "Compare the trays of fresh rice noodles, leafy greens and dried goods along the market aisles.",
+          "沿西华市场的通道走，比较鲜河粉、叶菜和干货在摊台上的不同质感。",
         ],
         walk: 0,
         stay: 12,
@@ -4039,8 +4039,8 @@ export const classicEditions = [
       {
         name: ["Chen Clan Ancestral Hall", "陈家祠"],
         note: [
-          "Find the pin west of Xihua Market, about 580 m away on the map.",
-          "在折页上找一找，位于西华肉菜市场的西侧，图上直线距离约580米。",
+          "Start with the roof ridge: tiny ceramic people and animals crowd the skyline above the courtyard.",
+          "先看陈家祠屋脊，找密集的陶塑人物和走兽怎样挤满庭院上方的天际线。",
         ],
         walk: 12,
         stay: 30,
@@ -4048,8 +4048,8 @@ export const classicEditions = [
       {
         name: ["Guangxiao Church", "基督教光孝堂"],
         note: [
-          "Look east of Chen Clan Ancestral Hall, about 1,050 m away on the map.",
-          "在折页上找一找，位于陈家祠的东侧，图上直线距离约1050米。",
+          "Look at the cross and the shape of the church entrance before turning towards the Buddhist temple.",
+          "在光孝堂门前看十字架和入口轮廓，再转向附近佛寺，比较两种宗教建筑。",
         ],
         walk: 21,
         stay: 18,
@@ -4057,8 +4057,8 @@ export const classicEditions = [
       {
         name: ["Guangxiao Temple", "光孝寺"],
         note: [
-          "Find the pin northwest of Guangxiao Church, about 170 m away on the map.",
-          "在折页上找一找，位于基督教光孝堂的西北侧，图上直线距离约170米。",
+          "In the temple courtyard, look up through the spreading tree canopy towards the tiled hall roofs.",
+          "在光孝寺院中，从铺开的树冠间看向殿堂瓦顶，留意叶影怎样落到檐下。",
         ],
         walk: 3,
         stay: 12,
@@ -4494,8 +4494,8 @@ export const classicEditions = [
       {
         name: ["Hong Kong Cultural Centre", "香港文化中心"],
         note: [
-          "Look for a broad sloping roof near the ferry end of the waterfront.",
-          "在靠近渡轮码头的一端找一道宽阔的斜屋顶。",
+          "From the harbour side, follow the Cultural Centre’s sweeping roof above the pink-tiled walls.",
+          "从海港一侧看文化中心，沿粉色砖墙上方的屋顶弧线一直望过去。",
         ],
         walk: 0,
         stay: 12,
@@ -4503,8 +4503,8 @@ export const classicEditions = [
       {
         name: ["Hong Kong Space Museum", "香港太空馆"],
         note: [
-          "A smooth pale dome rises above the pavement at this stop.",
-          "这一站，光滑的浅色圆顶从街边升起。",
+          "Walk around the egg-shaped dome and watch the neighbouring straight towers shift behind its curve.",
+          "绕过太空馆的蛋形穹顶，看后方笔直的大楼怎样随着脚步从弧线后露出。",
         ],
         walk: 4,
         stay: 30,
@@ -4512,8 +4512,8 @@ export const classicEditions = [
       {
         name: ["Hong Kong Museum of Art", "香港艺术馆"],
         note: [
-          "Face the gallery windows and see where harbour light meets the display halls.",
-          "面向展馆的玻璃窗，看港湾的光怎样映入展厅。",
+          "From the waterside, follow the rippling pattern across the museum’s pale façade.",
+          "从海滨一侧望向艺术馆，沿浅色外墙找出像波纹一样起伏的表面。",
         ],
         walk: 2,
         stay: 30,
@@ -4521,8 +4521,8 @@ export const classicEditions = [
       {
         name: ["Tsim Sha Tsui Promenade", "尖沙咀海滨花园"],
         note: [
-          "Leave the museum doors behind and follow the railings beside Victoria Harbour.",
-          "走出展馆区，沿维港岸边的栏杆向前。",
+          "At the rail, watch a Star Ferry cross the skyline; compare its two decks with the towers behind it.",
+          "靠栏杆等一艘天星小轮驶过，把它的双层船身与背后的港岛高楼作比较。",
         ],
         walk: 5,
         stay: 18,
@@ -4553,8 +4553,8 @@ export const classicEditions = [
       {
         name: ["Fringe Club", "艺穗会"],
         note: [
-          "Look southeast of Tai Kwun, about 200 m away on the map.",
-          "在折页上找一找，位于大馆的东南侧，图上直线距离约200米。",
+          "Follow the red-and-white masonry bands around the curved corner of the former cold-storage building.",
+          "沿艺穗会旧冷藏库的弧形街角看过去，找红白相间的砖带怎样转过墙角。",
         ],
         walk: 0,
         stay: 12,
@@ -4562,8 +4562,8 @@ export const classicEditions = [
       {
         name: ["Tai Kwun", "大馆"],
         note: [
-          "Find the pin northwest of Fringe Club, about 200 m away on the map.",
-          "在折页上找一找，位于艺穗会的西北侧，图上直线距离约200米。",
+          "Stand in the parade ground and compare the old barrack façades with the metal-clad gallery above.",
+          "站在检阅广场，把旧营房的立面与高处金属外墙的现代展馆放在一起看。",
         ],
         walk: 5,
         stay: 12,
@@ -4571,8 +4571,8 @@ export const classicEditions = [
       {
         name: ["Graham Street Market", "嘉咸市集"],
         note: [
-          "Look north of Tai Kwun, about 240 m away on the map.",
-          "在折页上找一找，位于大馆的北侧，图上直线距离约240米。",
+          "Walk up the sloping market street and notice how stallholders level fruit trays on the incline.",
+          "沿嘉咸街上坡，留心摊贩怎样在斜坡上把一盘盘水果摆平。",
         ],
         walk: 6,
         stay: 12,
@@ -4580,8 +4580,8 @@ export const classicEditions = [
       {
         name: ["Pak Tsz Lane Park", "百子里公园"],
         note: [
-          "Find the pin west of Graham Street Market, about 60 m away on the map.",
-          "在折页上找一找，位于嘉咸市集的西侧，图上直线距离约60米。",
+          "Look for outlines and openings in the park walls that evoke the buildings of the former lanes.",
+          "在百子里公园的墙面上寻找轮廓和开口，想象原先巷里住宅的尺度。",
         ],
         walk: 2,
         stay: 12,
@@ -4611,8 +4611,8 @@ export const classicEditions = [
       {
         name: ["Sheung Wan Market", "上环街市"],
         note: [
-          "Look west of Chop Street, about 270 m away on the map.",
-          "在折页上找一找，位于图章街的西侧，图上直线距离约270米。",
+          "Compare the market’s stacked floors with the small pavement stalls around its entrances.",
+          "把上环街市叠起的楼层与入口附近挨着人行道的小摊放在一起看。",
         ],
         walk: 0,
         stay: 12,
@@ -4620,8 +4620,8 @@ export const classicEditions = [
       {
         name: ["Chop Street", "图章街"],
         note: [
-          "Find the pin east of Sheung Wan Market, about 270 m away on the map.",
-          "在折页上找一找，位于上环街市的东侧，图上直线距离约270米。",
+          "Watch for seal stones in the stalls; compare a carved face with the red impression it leaves.",
+          "在图章街摊位找一枚印石，把刻出的反面字与盖在纸上的红印对照。",
         ],
         walk: 6,
         stay: 12,
@@ -4629,8 +4629,8 @@ export const classicEditions = [
       {
         name: ["Hong Kong News-Expo", "香港新闻博览馆"],
         note: [
-          "Look southwest of Chop Street, about 350 m away on the map.",
-          "在折页上找一找，位于图章街的西南侧，图上直线距离约350米。",
+          "Look for the curved corner of the old news building and compare historic front pages inside.",
+          "先看旧市场建筑转角的曲线，再到新闻展里比较不同时期报纸的头版。",
         ],
         walk: 8,
         stay: 30,
@@ -4638,8 +4638,8 @@ export const classicEditions = [
       {
         name: ["Man Mo Temple", "文武庙"],
         note: [
-          "Find the pin northwest of Hong Kong News-Expo, about 100 m away on the map.",
-          "在折页上找一找，位于香港新闻博览馆的西北侧，图上直线距离约100米。",
+          "Pause at the threshold and look up: coils of incense hang in tiers beneath the temple roof.",
+          "在文武庙门口停一停，抬头找殿顶下方一层层悬起的盘香。",
         ],
         walk: 2,
         stay: 12,
@@ -6641,8 +6641,8 @@ export const classicEditions = [
       {
         name: ["Atomic Bomb Dome", "原爆圆顶馆"],
         note: [
-          "Look across the river at the exposed ribs of the surviving dome.",
-          "隔河静看圆顶留下的金属骨架。",
+          "Look from across the river at the exposed metal dome and the broken outline of the brick walls.",
+          "在河对岸看裸露的金属穹顶与断裂的砖墙轮廓，留出安静观看的时间。",
         ],
         walk: 0,
         stay: 12,
@@ -6650,8 +6650,8 @@ export const classicEditions = [
       {
         name: ["Children's Peace Monument", "原爆之子像"],
         note: [
-          "Look for folded paper cranes near the memorial to the children.",
-          "在纪念孩子们的雕像旁，留意一串串折纸鹤。",
+          "Look up at the figure holding a crane, then notice the many folded paper cranes in the cases nearby.",
+          "抬头看举起纸鹤的孩子，再看看旁边展柜里来自各地的一串串折纸鹤。",
         ],
         walk: 3,
         stay: 12,
@@ -6659,8 +6659,8 @@ export const classicEditions = [
       {
         name: ["Memorial Cenotaph", "原爆死难者纪念碑"],
         note: [
-          "Stand before the curved shelter that frames a view along the memorial axis.",
-          "在拱形纪念碑前驻足，沿轴线望向远处。",
+          "Stand on the central axis; the arch frames the flame and the dome beyond it across the water.",
+          "站在中轴线上，从拱形碑身望过去，看和平之火与远处河对岸的圆顶如何排在一线。",
         ],
         walk: 3,
         stay: 12,
@@ -6668,8 +6668,8 @@ export const classicEditions = [
       {
         name: ["Peace Memorial Museum", "广岛和平纪念资料馆"],
         note: [
-          "Set aside time to read the testimonies inside the museum.",
-          "留出时间，走进资料馆读亲历者的讲述。",
+          "Choose one personal object and read its owner’s story before moving to the next display.",
+          "在资料馆选一件个人遗物，先读完主人的故事，再走向下一件展品。",
         ],
         walk: 3,
         stay: 12,
@@ -6700,8 +6700,8 @@ export const classicEditions = [
       {
         name: ["Hiroshima Museum of Art", "广岛美术馆"],
         note: [
-          "Look south of Sannomaru, about 190 m away on the map.",
-          "在折页上找一找，位于三之丸的南侧，图上直线距离约190米。",
+          "Compare one landscape painting with the museum garden outside its central gallery building.",
+          "看完一幅风景画后走到中央展馆旁，再用同样的目光看庭园里的远近层次。",
         ],
         walk: 0,
         stay: 30,
@@ -6709,8 +6709,8 @@ export const classicEditions = [
       {
         name: ["Sannomaru", "三之丸"],
         note: [
-          "Find the pin north of Hiroshima Museum of Art, about 190 m away on the map.",
-          "在折页上找一找，位于广岛美术馆的北侧，图上直线距离约190米。",
+          "Follow the moat edge and notice how the gates and walls turn a straight approach into a bend.",
+          "沿三之丸护城河边走，观察城门和城墙怎样让原本直行的进路拐一个弯。",
         ],
         walk: 4,
         stay: 30,
@@ -6718,8 +6718,8 @@ export const classicEditions = [
       {
         name: ["Hiroshima Gokoku Shrine", "广岛护国神社"],
         note: [
-          "Look northeast of Sannomaru, about 130 m away on the map.",
-          "在折页上找一找，位于三之丸的东北侧，图上直线距离约130米。",
+          "Look for the carp statues by the shrine, then compare their arched bodies and carved scales.",
+          "在护国神社找鲤鱼像，比较昂起的鱼身与一片片鱼鳞的刻纹。",
         ],
         walk: 3,
         stay: 18,
@@ -6727,8 +6727,8 @@ export const classicEditions = [
       {
         name: ["Hiroshima Castle", "广岛城"],
         note: [
-          "Find the pin northeast of Hiroshima Gokoku Shrine, about 130 m away on the map.",
-          "在折页上找一找，位于广岛护国神社的东北侧，图上直线距离约130米。",
+          "View the keep from the moat: pale wall panels, dark timber and the reflection make three layers.",
+          "从护城河边看天守阁，把浅色墙面、深色木板和水里的倒影分成三层来看。",
         ],
         walk: 3,
         stay: 30,
@@ -6758,8 +6758,8 @@ export const classicEditions = [
       {
         name: ["Hiroshima Prefectural Art Museum", "广岛县立美术馆"],
         note: [
-          "Look west of Shukkei-en, about 130 m away on the map.",
-          "在折页上找一找，位于缩景园的西侧，图上直线距离约130米。",
+          "Look from the museum windows into the grounds of Shukkei-en and match the view outside your frame.",
+          "从美术馆窗边望入缩景园，再到园中找一找刚才被窗框截取的那部分景色。",
         ],
         walk: 0,
         stay: 30,
@@ -6767,8 +6767,8 @@ export const classicEditions = [
       {
         name: ["Shukkei-en", "缩景园"],
         note: [
-          "Find the pin east of Hiroshima Prefectural Art Museum, about 130 m away on the map.",
-          "在折页上找一找，位于广岛县立美术馆的东侧，图上直线距离约130米。",
+          "Follow the path around the pond and watch small islands drift behind one another as you walk.",
+          "绕池慢走，看水上的小岛怎样随着脚步互相遮挡、再慢慢分开。",
         ],
         walk: 3,
         stay: 18,
@@ -6776,8 +6776,8 @@ export const classicEditions = [
       {
         name: ["Koko-kyo Bridge", "跨虹桥"],
         note: [
-          "Look south of Shukkei-en, about 70 m away on the map.",
-          "在折页上找一找，位于缩景园的南侧，图上直线距离约70米。",
+          "Find a spot beside the pond where the high stone arch of Koko-kyo meets its own reflection.",
+          "沿池找一个角度，让跨虹桥高高的石拱和水中倒影在一起闭合。",
         ],
         walk: 2,
         stay: 12,
@@ -6785,8 +6785,8 @@ export const classicEditions = [
       {
         name: ["Bamboo Grove", "竹林"],
         note: [
-          "Find the pin east of Koko-kyo Bridge, about 80 m away on the map.",
-          "在折页上找一找，位于跨虹桥的东侧，图上直线距离约80米。",
+          "Look up through the bamboo canopy and compare its thin upright stems with the garden’s pines.",
+          "从竹林中向上看，再比较细直的竹竿与园内松树曲折的枝条。",
         ],
         walk: 2,
         stay: 18,
@@ -7222,8 +7222,8 @@ export const classicEditions = [
       {
         name: ["Kenroku-en", "兼六园"],
         note: [
-          "Let the water and wooded banks guide the first part of the garden walk.",
-          "沿水岸与树影开始这段庭园漫步。",
+          "Follow the pond edge until an island, a pine and the far bank overlap like layers of a print.",
+          "沿兼六园池边慢走，找一处岛、松树和对岸彼此重叠的位置，像看版画分层。",
         ],
         walk: 0,
         stay: 18,
@@ -7231,8 +7231,8 @@ export const classicEditions = [
       {
         name: ["Kotojitoro Lantern", "徽轸灯笼"],
         note: [
-          "Find the lantern with two legs of different lengths beside the pond.",
-          "在池畔找一盏两脚长短不同的石灯笼。",
+          "Look where the lantern’s two unequal legs land: one reaches into the pond, the other rests on stone.",
+          "看看徽轸灯笼两条长短不同的脚，一条伸入水中，另一条落在石上。",
         ],
         walk: 2,
         stay: 12,
@@ -7240,8 +7240,8 @@ export const classicEditions = [
       {
         name: ["Panoramic Lookout", "眺望台"],
         note: [
-          "Pause where the trees open up to a view over Kanazawa.",
-          "在树木之间视野豁然打开的地方俯瞰金泽。",
+          "Find a gap in the trees and trace the city rooftops towards the distant hills beyond Kanazawa.",
+          "从树间空隙俯瞰金泽的屋顶，再顺着屋顶一路望向城外远山。",
         ],
         walk: 2,
         stay: 12,
@@ -7249,8 +7249,8 @@ export const classicEditions = [
       {
         name: ["Seisonkaku Villa", "成巽阁"],
         note: [
-          "Leave the pond for the painted rooms of a former Maeda villa.",
-          "离开池畔，走向前田家别邸的彩饰房间。",
+          "From the veranda, compare the uninterrupted garden view with the painted details inside the villa.",
+          "从成巽阁走廊看没有柱列遮挡的庭园，再回望室内彩绘的细节。",
         ],
         walk: 5,
         stay: 30,
@@ -7281,8 +7281,8 @@ export const classicEditions = [
       {
         name: ["Gyokusen-inmaru Garden", "玉泉院丸庭园"],
         note: [
-          "Look northwest of Inui Turret Site, about 150 m away on the map.",
-          "在折页上找一找，位于乾橹遗址的西北侧，图上直线距离约150米。",
+          "Across the pond, find the staggered courses of decorative stone in the garden’s high walls.",
+          "隔着池水，在玉泉院丸庭园的高石垣上寻找错落排列、形状不同的装饰石。",
         ],
         walk: 0,
         stay: 18,
@@ -7290,8 +7290,8 @@ export const classicEditions = [
       {
         name: ["Inui Turret Site", "乾橹遗址"],
         note: [
-          "Find the pin southeast of Gyokusen-inmaru Garden, about 150 m away on the map.",
-          "在折页上找一找，位于玉泉院丸庭园的东南侧，图上直线距离约150米。",
+          "Look down from the former turret site to read the corners and height of the defensive stonework.",
+          "从乾橹遗址向下看，辨认石垣的转角与落差，想象角楼原先俯视的范围。",
         ],
         walk: 3,
         stay: 12,
@@ -7299,8 +7299,8 @@ export const classicEditions = [
       {
         name: ["Kanazawa Castle", "金泽城"],
         note: [
-          "Look northeast of Inui Turret Site, about 110 m away on the map.",
-          "在折页上找一找，位于乾橹遗址的东北侧，图上直线距离约110米。",
+          "Compare the patterns in the castle’s white walls with its varied stone foundations.",
+          "把金泽城洁白的墙面纹理与下方砌法多样的石垣放在一起比较。",
         ],
         walk: 2,
         stay: 30,
@@ -7308,8 +7308,8 @@ export const classicEditions = [
       {
         name: ["Sanjikken Nagaya Storehouse", "三十间长屋"],
         note: [
-          "Find the pin southwest of Kanazawa Castle, about 140 m away on the map.",
-          "在折页上找一找，位于金泽城的西南侧，图上直线距离约140米。",
+          "Follow the long white storehouse wall; look for the raised grid pattern near its base.",
+          "沿三十间长屋的白墙走一段，在墙脚附近寻找凸起的格纹。",
         ],
         walk: 3,
         stay: 12,
@@ -7339,8 +7339,8 @@ export const classicEditions = [
       {
         name: ["Tokuda Shusei Museum", "德田秋声纪念馆"],
         note: [
-          "Look southeast of Higashiyama River Green, about 180 m away on the map.",
-          "在折页上找一找，位于东山河岸绿地的东南侧，图上直线距离约180米。",
+          "Look for the writer’s manuscripts and compare their handwritten corrections with printed pages.",
+          "找一页德田秋声的手稿，把手写修改的痕迹与排印出来的文字对照。",
         ],
         walk: 0,
         stay: 30,
@@ -7348,8 +7348,8 @@ export const classicEditions = [
       {
         name: ["Higashiyama River Green", "东山河岸绿地"],
         note: [
-          "Find the pin northwest of Tokuda Shusei Museum, about 180 m away on the map.",
-          "在折页上找一找，位于德田秋声纪念馆的西北侧，图上直线距离约180米。",
+          "Stand by the Asano River and look along the low wooden façades towards the curve of the bridge.",
+          "站在浅野川岸边，沿低矮的木屋立面望向桥身的弧线。",
         ],
         walk: 4,
         stay: 18,
@@ -7357,8 +7357,8 @@ export const classicEditions = [
       {
         name: ["Shima Teahouse", "志摩茶屋"],
         note: [
-          "Look northeast of Higashiyama River Green, about 110 m away on the map.",
-          "在折页上找一找，位于东山河岸绿地的东北侧，图上直线距离约110米。",
+          "Look through Shima’s fine wooden lattice, then see how the upstairs rooms were arranged for music.",
+          "先看志摩临街细密的木格子，再留意楼上房间如何为演奏与听曲安排空间。",
         ],
         walk: 2,
         stay: 12,
@@ -7366,8 +7366,8 @@ export const classicEditions = [
       {
         name: ["Kanazawa Yasue Gold Leaf Museum", "安江金箔工艺馆"],
         note: [
-          "Find the pin north of Shima Teahouse, about 150 m away on the map.",
-          "在折页上找一找，位于志摩茶屋的北侧，图上直线距离约150米。",
+          "Compare a sheet of gold leaf with the tools used to beat it; watch the colour shift with the light.",
+          "把一片金箔与锤打它的工具放在一起看，轻移视线观察金色如何随光线改变。",
         ],
         walk: 3,
         stay: 30,
@@ -7803,8 +7803,8 @@ export const classicEditions = [
       {
         name: ["Black Slide Mantra", "黑色滑梯雕塑"],
         note: [
-          "Look for a single black stone shaped into a curling slide.",
-          "寻找一整块黑石雕成的弯曲滑梯。",
+          "Circle the black stone spiral and follow its sliding surface from the top down to the park lawn.",
+          "绕黑色石雕走一圈，从高处沿螺旋滑面看向大通公园的草地。",
         ],
         walk: 0,
         stay: 12,
@@ -7812,8 +7812,8 @@ export const classicEditions = [
       {
         name: ["Ōdōri Park", "大通公园"],
         note: [
-          "Pause on the long strip of parkland that divides the city into north and south.",
-          "在横贯市中心、划分南北的长条绿地停步。",
+          "Look down the long green axis of Odori and use the red TV tower to find its eastern end.",
+          "沿大通公园长长的绿轴望过去，用红色电视塔认出公园的东端。",
         ],
         walk: 3,
         stay: 18,
@@ -7821,8 +7821,8 @@ export const classicEditions = [
       {
         name: ["Bunkyodo Bookshop", "文教堂书店"],
         note: [
-          "Look for the bookseller near the park's eastern blocks.",
-          "在公园东段的街区寻找文教堂书店。",
+          "Browse the Hokkaido shelf and compare a book-cover view of Sapporo with the street outside.",
+          "在文教堂找北海道相关图书，用一本书封上的札幌风景对照门外的街景。",
         ],
         walk: 7,
         stay: 12,
@@ -7830,8 +7830,8 @@ export const classicEditions = [
       {
         name: ["Sapporo TV Tower", "札幌电视塔"],
         note: [
-          "Lift your gaze above the tree line to Sapporo's red television tower.",
-          "视线越过树梢，寻找红色的电视塔。",
+          "From the base, look up through the red steel legs towards the digital clock and observation deck.",
+          "站到塔脚向上看，沿红色钢架找到数字时钟和上方的展望台。",
         ],
         walk: 8,
         stay: 12,
@@ -7862,8 +7862,8 @@ export const classicEditions = [
       {
         name: ["Sapporo Clock Tower", "札幌钟台"],
         note: [
-          "Look northwest of Sapporo City Hall, about 80 m away on the map.",
-          "在折页上找一找，位于札幌市役所的西北侧，图上直线距离约80米。",
+          "Step away from the street corner until the clock face clears the roof of the white wooden hall.",
+          "从街角后退几步，让钟面完整露在白色木造会馆的屋顶上方。",
         ],
         walk: 0,
         stay: 30,
@@ -7871,8 +7871,8 @@ export const classicEditions = [
       {
         name: ["Sapporo City Hall", "札幌市役所"],
         note: [
-          "Find the pin southeast of Sapporo Clock Tower, about 80 m away on the map.",
-          "在折页上找一找，位于札幌钟台的东南侧，图上直线距离约80米。",
+          "Step back from City Hall and compare its tall rectangular grid with the little clock tower nearby.",
+          "从市役所前退后，把高大方整的窗格与附近矮小的钟台放在同一段街景里。",
         ],
         walk: 2,
         stay: 12,
@@ -7880,8 +7880,8 @@ export const classicEditions = [
       {
         name: ["Hokkaido Government Office Garden", "北海道厅庭园"],
         note: [
-          "Look northwest of Sapporo City Hall, about 500 m away on the map.",
-          "在折页上找一找，位于札幌市役所的西北侧，图上直线距离约500米。",
+          "Look across the pond for a reflection of the red-brick office between the trees.",
+          "沿道厅庭园的水池找一个树间空隙，看红砖楼怎样映在水面上。",
         ],
         walk: 10,
         stay: 18,
@@ -7889,8 +7889,8 @@ export const classicEditions = [
       {
         name: ["Former Hokkaido Government Office", "北海道厅旧本厅舍"],
         note: [
-          "Find the pin west of Hokkaido Government Office Garden, about 50 m away on the map.",
-          "在折页上找一找，位于北海道厅庭园的西侧，图上直线距离约50米。",
+          "Stand on the central approach and trace the red-brick façade up to the octagonal dome.",
+          "站在正面中轴线上，沿红砖立面一直向上找到八角形圆顶。",
         ],
         walk: 2,
         stay: 12,
@@ -7920,8 +7920,8 @@ export const classicEditions = [
       {
         name: ["Hokkaido University Archives", "北海道大学文书馆"],
         note: [
-          "Look south of Hokkaido University General Museum, about 360 m away on the map.",
-          "在折页上找一找，位于北海道大学综合博物馆的南侧，图上直线距离约360米。",
+          "At the archives, look for early photographs of the agricultural college and compare today’s campus.",
+          "留意档案展里的农学院旧照片，再对照今天的校园道路与建筑。",
         ],
         walk: 0,
         stay: 30,
@@ -7929,8 +7929,8 @@ export const classicEditions = [
       {
         name: ["Hokkaido University General Museum", "北海道大学综合博物馆"],
         note: [
-          "Find the pin north of Hokkaido University Archives, about 360 m away on the map.",
-          "在折页上找一找，位于北海道大学文书馆的北侧，图上直线距离约360米。",
+          "Look up at the stonework around the entrance before stepping inside the former science building.",
+          "在旧理学部建筑前，先看入口周围的石作细节，再走进综合博物馆。",
         ],
         walk: 7,
         stay: 30,
@@ -7938,8 +7938,8 @@ export const classicEditions = [
       {
         name: ["Statue of Inazo Nitobe", "新渡户稻造像"],
         note: [
-          "Look west of Hokkaido University General Museum, about 280 m away on the map.",
-          "在折页上找一找，位于北海道大学综合博物馆的西侧，图上直线距离约280米。",
+          "Read the name at the bust and look at how the sculptor modelled Nitobe’s glasses and moustache.",
+          "读一读胸像基座上的姓名，再看雕刻家如何塑造新渡户稻造的眼镜和胡须。",
         ],
         walk: 5,
         stay: 12,
@@ -7947,8 +7947,8 @@ export const classicEditions = [
       {
         name: ["Poplar Allée", "白杨林荫道"],
         note: [
-          "Find the pin southwest of Statue of Inazo Nitobe, about 10 m away on the map.",
-          "在折页上找一找，位于新渡户稻造像的西南侧，图上直线距离约10米。",
+          "From the end of the allée, look down the double row of poplars as their trunks converge.",
+          "从林荫道一端沿两排白杨望去，看笔直的树干如何在远处越收越紧。",
         ],
         walk: 2,
         stay: 12,
@@ -8384,8 +8384,8 @@ export const classicEditions = [
       {
         name: ["Kawabata Shopping Arcade", "川端商店街"],
         note: [
-          "Enter the covered arcade that runs through the old merchant district.",
-          "走进贯穿老商人街区的有顶商店街。",
+          "Look down the covered arcade and see how festival banners and shop curtains alternate overhead.",
+          "沿有顶棚的川端商店街望去，看祭典旗帜与店铺暖帘怎样沿街交替出现。",
         ],
         walk: 0,
         stay: 12,
@@ -8393,8 +8393,8 @@ export const classicEditions = [
       {
         name: ["Kushida Shrine", "栉田神社"],
         note: [
-          "Find the shrine that anchors Hakata's summer festival.",
-          "在老街中找出博多夏日祭典的神社。",
+          "Look up beneath the shrine gate for the circular zodiac dial and its painted animal signs.",
+          "在神社门楼下抬头，找天花板上的圆形干支盘和绘在盘上的动物。",
         ],
         walk: 2,
         stay: 12,
@@ -8402,8 +8402,8 @@ export const classicEditions = [
       {
         name: ["Kazari Yamakasa", "装饰山笠"],
         note: [
-          "Look up: the decorated float towers over its shelter.",
-          "抬头看看，华丽的山笠高过身边的屋檐。",
+          "Walk around the tall decorated float; scenes and figures face out from more than one side.",
+          "绕装饰山笠走一圈，看层层人物和故事场景怎样朝向不同的观看方向。",
         ],
         walk: 2,
         stay: 12,
@@ -8411,8 +8411,8 @@ export const classicEditions = [
       {
         name: ["Hakata Machiya Folk Museum", "博多町家民俗馆"],
         note: [
-          "Read the craft district through the rooms of a traditional town house.",
-          "走进老町家，从一间间屋子了解博多的手艺。",
+          "Look for the narrow wooden frontage of the machiya and the long work-and-living space behind it.",
+          "先看町家窄窄的木造门面，再观察门面后方纵深展开的劳作与生活空间。",
         ],
         walk: 2,
         stay: 30,
@@ -8443,8 +8443,8 @@ export const classicEditions = [
       {
         name: ["Tocho-ji Temple", "东长寺"],
         note: [
-          "Look west of Fukuoka Great Buddha, about 50 m away on the map.",
-          "在折页上找一找，位于福冈大佛的西侧，图上直线距离约50米。",
+          "Look for the pagoda above the low temple roofs, then follow the approach towards the main hall.",
+          "先找低矮寺顶上方醒目的塔身，再沿参道向东长寺本堂望去。",
         ],
         walk: 0,
         stay: 18,
@@ -8452,8 +8452,8 @@ export const classicEditions = [
       {
         name: ["Fukuoka Great Buddha", "福冈大佛"],
         note: [
-          "Find the pin east of Tocho-ji Temple, about 50 m away on the map.",
-          "在折页上找一找，位于东长寺的东侧，图上直线距离约50米。",
+          "From the viewing space, compare the great wooden Buddha’s calm face with the many curls on its head.",
+          "在参观区仰看木雕大佛，比较面部平缓的线条与头顶密密的螺发。",
         ],
         walk: 2,
         stay: 12,
@@ -8461,8 +8461,8 @@ export const classicEditions = [
       {
         name: ["Shōfuku-ji Temple", "圣福寺"],
         note: [
-          "Look north of Fukuoka Great Buddha, about 180 m away on the map.",
-          "在折页上找一找，位于福冈大佛的北侧，图上直线距离约180米。",
+          "From the gate, look along the straight approach under the trees towards the Zen temple buildings.",
+          "从圣福寺山门向里望，顺着树荫下笔直的参道看禅寺建筑的排列。",
         ],
         walk: 4,
         stay: 18,
@@ -8470,8 +8470,8 @@ export const classicEditions = [
       {
         name: ["Myorakuji Temple", "妙乐寺"],
         note: [
-          "Find the pin southeast of Shōfuku-ji Temple, about 180 m away on the map.",
-          "在折页上找一找，位于圣福寺的东南侧，图上直线距离约180米。",
+          "View the roof and gate from the quiet lane; notice how the temple wall encloses this urban block.",
+          "从安静巷子里看妙乐寺的山门和屋顶，留意寺墙怎样把院落与市街分开。",
         ],
         walk: 4,
         stay: 18,
@@ -8501,8 +8501,8 @@ export const classicEditions = [
       {
         name: ["Ohori Noh Theatre", "大濠能乐堂"],
         note: [
-          "Look northwest of Ōhori Park, about 410 m away on the map.",
-          "在折页上找一找，位于大濠公园的西北侧，图上直线距离约410米。",
+          "Look for the Noh theatre’s roofed stage in its displays; the bridgeway leads in from the side.",
+          "在能乐堂的介绍里找有顶的舞台，再看一侧桥挂怎样把演员引到台上。",
         ],
         walk: 0,
         stay: 12,
@@ -8510,8 +8510,8 @@ export const classicEditions = [
       {
         name: ["Ōhori Park", "大濠公园"],
         note: [
-          "Find the pin southeast of Ohori Noh Theatre, about 410 m away on the map.",
-          "在折页上找一找，位于大濠能乐堂的东南侧，图上直线距离约410米。",
+          "Follow the line of islands across the lake and see how each footbridge links two pieces of shore.",
+          "沿湖望向一串小岛，看步行桥如何把彼此分开的岸段连接起来。",
         ],
         walk: 8,
         stay: 18,
@@ -8519,8 +8519,8 @@ export const classicEditions = [
       {
         name: ["Ohori Japanese Garden", "大濠日本庭园"],
         note: [
-          "Look southeast of Ōhori Park, about 430 m away on the map.",
-          "在折页上找一找，位于大濠公园的东南侧，图上直线距离约430米。",
+          "From the pond path, look for the waterfall and trace its stream over the stones to the water below.",
+          "从池边小路找园里的瀑布，沿水流看它如何越过石头汇入池中。",
         ],
         walk: 9,
         stay: 18,
@@ -8528,8 +8528,8 @@ export const classicEditions = [
       {
         name: ["Fukuoka City Art Museum", "福冈市美术馆"],
         note: [
-          "Find the pin northeast of Ohori Japanese Garden, about 160 m away on the map.",
-          "在折页上找一找，位于大濠日本庭园的东北侧，图上直线距离约160米。",
+          "On the terrace, look for the large yellow pumpkin with black dots against the lake horizon.",
+          "在露台上找布满黑点的黄色大南瓜，让远处的湖面成为它的背景。",
         ],
         walk: 3,
         stay: 30,
@@ -8965,8 +8965,8 @@ export const classicEditions = [
       {
         name: ["Shinko Central Park", "新港中央广场"],
         note: [
-          "Begin on the open green between the port buildings.",
-          "从港区建筑之间的一片开阔绿地起步。",
+          "From the lawn, look at the red warehouses and compare their straight rooflines with the trees.",
+          "从新港中央广场草坪望向红砖仓库，看笔直的屋脊怎样从树冠上方露出。",
         ],
         walk: 0,
         stay: 18,
@@ -8974,8 +8974,8 @@ export const classicEditions = [
       {
         name: ["Yokohama Red Brick Warehouse", "横滨红砖仓库"],
         note: [
-          "Watch how the brick piers and arched windows repeat along the old warehouse.",
-          "沿仓库外墙看看，砖柱与拱窗怎样反复出现。",
+          "Walk along the brick wall and look for the loading doors and iron balconies of the old port store.",
+          "沿红砖墙慢走，找当年装卸货物的门洞与外侧铁阳台。",
         ],
         walk: 4,
         stay: 12,
@@ -8983,8 +8983,8 @@ export const classicEditions = [
       {
         name: ["Old Customs House Remains", "旧税关事务所遗构"],
         note: [
-          "Find the outline of the vanished customs building at ground level.",
-          "在地面辨认旧税关办公楼留下的轮廓。",
+          "Trace the low brick foundations on the ground and see where the old customs building once stood.",
+          "沿地面低矮的红砖基址描出轮廓，想象旧税关事务所原先占据的空间。",
         ],
         walk: 2,
         stay: 12,
@@ -8992,8 +8992,8 @@ export const classicEditions = [
       {
         name: ["Zou-no-hana Park", "象鼻公园"],
         note: [
-          "Follow the old pier that curves like an elephant's trunk.",
-          "沿着形似象鼻的旧防波堤漫步。",
+          "Look along the curving breakwater from the park; its elephant-trunk outline gives the park its name.",
+          "从公园朝弯曲的防波堤望去，那道像象鼻一样伸进海港的轮廓正是名字的由来。",
         ],
         walk: 9,
         stay: 18,
@@ -9024,8 +9024,8 @@ export const classicEditions = [
       {
         name: ["Yokohama Museum of Art", "横滨美术馆"],
         note: [
-          "Look northwest of Dockyard Garden, about 280 m away on the map.",
-          "在折页上找一找，位于船坞花园的西北侧，图上直线距离约280米。",
+          "Stand on the plaza and see how the symmetrical stone wings lead towards the glass entrance hall.",
+          "站在广场上，看对称的石质侧翼怎样把视线引向中央的玻璃大厅。",
         ],
         walk: 0,
         stay: 30,
@@ -9033,8 +9033,8 @@ export const classicEditions = [
       {
         name: ["Dockyard Garden", "船坞花园"],
         note: [
-          "Find the pin southeast of Yokohama Museum of Art, about 280 m away on the map.",
-          "在折页上找一找，位于横滨美术馆的东南侧，图上直线距离约280米。",
+          "Look down into the dry dock and follow the stepped stone sides towards its rounded end.",
+          "从上方向下看干船坞，沿层层退台的石壁找到尽头弯曲的轮廓。",
         ],
         walk: 6,
         stay: 12,
@@ -9042,8 +9042,8 @@ export const classicEditions = [
       {
         name: ["Sky Garden", "空中花园展望台"],
         note: [
-          "Look west of Dockyard Garden, about 90 m away on the map.",
-          "在折页上找一找，位于船坞花园的西侧，图上直线距离约90米。",
+          "From outside Landmark Tower, trace its stepped corners up to the closed observation deck.",
+          "从地标塔外仰望，沿层层收进的塔角找到顶部展望台的位置；此站在楼外观看。",
         ],
         walk: 2,
         stay: 12,
@@ -9051,8 +9051,8 @@ export const classicEditions = [
       {
         name: ["Yokohama Port Museum", "横滨港博物馆"],
         note: [
-          "Find the pin southeast of Sky Garden, about 260 m away on the map.",
-          "在折页上找一找，位于空中花园展望台的东南侧，图上直线距离约260米。",
+          "Look for the preserved sailing ship beside the museum and count the masts above the roofs.",
+          "找港口博物馆旁保存的帆船，沿着高出屋顶的桅杆一根根数过去。",
         ],
         walk: 5,
         stay: 30,
@@ -9082,8 +9082,8 @@ export const classicEditions = [
       {
         name: ["Silk Museum", "丝绸博物馆"],
         note: [
-          "Look west of Yamashita Park, about 460 m away on the map.",
-          "在折页上找一找，位于山下公园的西侧，图上直线距离约460米。",
+          "Compare the cocoon, the drawn silk thread and the cloth to see how one material changes form.",
+          "把蚕茧、抽出的丝线和织成的布放在一起看，观察同一种材料如何改变形态。",
         ],
         walk: 0,
         stay: 30,
@@ -9091,8 +9091,8 @@ export const classicEditions = [
       {
         name: ["Yamashita Park", "山下公园"],
         note: [
-          "Find the pin east of Silk Museum, about 460 m away on the map.",
-          "在折页上找一找，位于丝绸博物馆的东侧，图上直线距离约460米。",
+          "Follow the promenade’s railing and look for the long black hull of Hikawa Maru by the pier.",
+          "沿山下公园海滨栏杆走，找码头边冰川丸细长的黑色船身。",
         ],
         walk: 9,
         stay: 18,
@@ -9100,8 +9100,8 @@ export const classicEditions = [
       {
         name: ["Guardian of Water", "水之守护神像"],
         note: [
-          "Look northwest of Yamashita Park, about 20 m away on the map.",
-          "在折页上找一找，位于山下公园的西北侧，图上直线距离约20米。",
+          "Watch the fountain water rise around the bronze figure and fall back into the basin.",
+          "站在水之守护神喷泉边，看水柱怎样围绕铜像升起，再落回池中。",
         ],
         walk: 2,
         stay: 12,
@@ -9109,8 +9109,8 @@ export const classicEditions = [
       {
         name: ["Hikawa Maru", "冰川丸"],
         note: [
-          "Find the pin east of Guardian of Water, about 90 m away on the map.",
-          "在折页上找一找，位于水之守护神像的东侧，图上直线距离约90米。",
+          "From the pier, compare the black hull, white decks and striped funnel of the moored liner.",
+          "站在码头上，比较冰川丸黑色的船身、白色甲板和带条纹的烟囱。",
         ],
         walk: 2,
         stay: 12,
@@ -9546,8 +9546,8 @@ export const classicEditions = [
       {
         name: ["Inori no Oka Art Book Museum", "祈祷之丘绘本美术馆"],
         note: [
-          "Look for picture books near the foot of the steep approach.",
-          "在坡道下段，找一找收藏绘本的小馆。",
+          "Look up at the red-brick museum and its pointed roof before browsing the picture books inside.",
+          "先抬头看红砖绘本馆和尖尖的屋顶，再走近馆内绘本的插画。",
         ],
         walk: 0,
         stay: 30,
@@ -9555,8 +9555,8 @@ export const classicEditions = [
       {
         name: ["Glover Garden", "哥拉巴园"],
         note: [
-          "Walk uphill between Western-style houses and garden terraces.",
-          "从洋馆之间沿台地上坡，留意庭园的高差。",
+          "Pause at a terrace and look past the garden’s Western-style houses towards the working harbour.",
+          "在哥拉巴园的台地停下，从园中的洋房之间望向仍有船舶来往的港口。",
         ],
         walk: 5,
         stay: 18,
@@ -9564,8 +9564,8 @@ export const classicEditions = [
       {
         name: ["Former Glover House", "旧哥拉巴住宅"],
         note: [
-          "Look for the low veranda of the Scottish merchant's former house.",
-          "寻找苏格兰商人旧宅低矮的外廊。",
+          "Walk around the veranda and see how its shelter follows the house around the hillside.",
+          "沿旧哥拉巴住宅的外廊走，观察廊檐怎样顺着宅邸环绕山坡。",
         ],
         walk: 2,
         stay: 12,
@@ -9573,8 +9573,8 @@ export const classicEditions = [
       {
         name: ["Harbour Lookout", "港口观景台"],
         note: [
-          "Turn away from the hillside houses and look down over the working harbour.",
-          "背向山坡上的洋馆，俯瞰下方的港湾。",
+          "From the lookout, trace the harbour from the waterfront houses to the large docks across the water.",
+          "在观景台沿着海港望去，从近处水边的房屋一直看到对岸的大船坞。",
         ],
         walk: 3,
         stay: 12,
@@ -9605,8 +9605,8 @@ export const classicEditions = [
       {
         name: ["Nagasaki Confucius Shrine", "长崎孔子庙"],
         note: [
-          "Look northwest of Higashiyamate Western Houses, about 70 m away on the map.",
-          "在折页上找一找，位于东山手洋馆群的西北侧，图上直线距离约70米。",
+          "Compare the rows of stone disciples in the courtyard; look for differences in their faces and poses.",
+          "在孔庙庭院看成排的石雕弟子像，找出脸部神情和站姿的差别。",
         ],
         walk: 0,
         stay: 18,
@@ -9614,8 +9614,8 @@ export const classicEditions = [
       {
         name: ["Higashiyamate Western Houses", "东山手洋馆群"],
         note: [
-          "Find the pin southeast of Nagasaki Confucius Shrine, about 70 m away on the map.",
-          "在折页上找一找，位于长崎孔子庙的东南侧，图上直线距离约70米。",
+          "Along the slope, compare the painted timber siding and verandas of the Western-style houses.",
+          "沿东山手山坡走，比较几座洋馆上过漆的木板外墙与外廊。",
         ],
         walk: 2,
         stay: 12,
@@ -9623,8 +9623,8 @@ export const classicEditions = [
       {
         name: ["Champon Museum", "什锦面博物馆"],
         note: [
-          "Look west of Higashiyamate Western Houses, about 340 m away on the map.",
-          "在折页上找一找，位于东山手洋馆群的西侧，图上直线距离约340米。",
+          "Look for the red Chinese-style roof of Shikairou, the restaurant that houses the champon displays.",
+          "先找四海楼红色的中式屋顶，这栋餐馆建筑里也设有介绍长崎什锦面的展示。",
         ],
         walk: 8,
         stay: 30,
@@ -9632,8 +9632,8 @@ export const classicEditions = [
       {
         name: ["Oura Cathedral", "大浦天主堂"],
         note: [
-          "Find the pin southeast of Champon Museum, about 220 m away on the map.",
-          "在折页上找一找，位于什锦面博物馆的东南侧，图上直线距离约220米。",
+          "From the foot of the steps, line up the white Gothic façade and its pointed windows above the lane.",
+          "站在石阶下，把大浦天主堂白色的哥特式正面与巷口上方的尖拱窗排成一线。",
         ],
         walk: 5,
         stay: 12,
@@ -9663,8 +9663,8 @@ export const classicEditions = [
       {
         name: ["Dejima Front Gate Bridge Park", "出岛表门桥公园"],
         note: [
-          "Look north of Dejima Dutch Trading Post, about 70 m away on the map.",
-          "在折页上找一找，位于出岛荷兰商馆的北侧，图上直线距离约70米。",
+          "Walk towards the bridge on the old entrance axis; look down at the water separating the banks.",
+          "沿出岛旧正门的轴线走向桥头，低头看看把两岸分隔开来的水面。",
         ],
         walk: 0,
         stay: 18,
@@ -9672,8 +9672,8 @@ export const classicEditions = [
       {
         name: ["Dejima Dutch Trading Post", "出岛荷兰商馆"],
         note: [
-          "Find the pin south of Dejima Front Gate Bridge Park, about 70 m away on the map.",
-          "在折页上找一找，位于出岛表门桥公园的南侧，图上直线距离约70米。",
+          "Look along the reconstructed street for the trading post’s shuttered windows and long warehouses.",
+          "沿复原街道看荷兰商馆带窗板的窗户，以及一排排狭长的仓库。",
         ],
         walk: 2,
         stay: 12,
@@ -9681,8 +9681,8 @@ export const classicEditions = [
       {
         name: ["Dejima Museum", "出岛资料馆"],
         note: [
-          "Look west of Dejima Dutch Trading Post, about 40 m away on the map.",
-          "在折页上找一找，位于出岛荷兰商馆的西侧，图上直线距离约40米。",
+          "Find a plan or model of fan-shaped Dejima and match the gate you crossed to the old shoreline.",
+          "找扇形出岛的平面图或模型，对照刚才经过的正门与当年的岸线。",
         ],
         walk: 2,
         stay: 30,
@@ -9690,8 +9690,8 @@ export const classicEditions = [
       {
         name: ["Nagasaki Prefectural Art Museum", "长崎县美术馆"],
         note: [
-          "Find the pin southwest of Dejima Museum, about 280 m away on the map.",
-          "在折页上找一找，位于出岛资料馆的西南侧，图上直线距离约280米。",
+          "Stand beside the canal and find the glass bridge joining the two halves of the art museum.",
+          "站在运河边，找跨过水面的玻璃连桥，看它如何连接美术馆的两个部分。",
         ],
         walk: 6,
         stay: 30,

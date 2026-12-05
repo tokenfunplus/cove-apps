@@ -31,6 +31,34 @@ export function schedule(route) {
     };
   });
 }
+// Walking minutes belong to a pair of stops, even when the walk is reversed.
+// Old folios acquire local stop keys the first time their order changes.
+export function changeStopOrder(route, index, destination) {
+  let nextKey = Math.max(0, ...route.stops.map((s) => s.key ?? 0)) + 1;
+  const stops = route.stops.map((stop) => ({
+    ...stop,
+    key: stop.key ?? nextKey++,
+  }));
+  const pair = (a, b) =>
+    [Math.min(a.key, b.key), Math.max(a.key, b.key)].join("-");
+  const legs = { ...route.legs };
+  for (let i = 1; i < stops.length; i++)
+    legs[pair(stops[i - 1], stops[i])] = stops[i].walk;
+  const [moved] = stops.splice(index, 1);
+  if (destination !== null) stops.splice(destination, 0, moved);
+  const keys = new Set(stops.map((s) => s.key));
+  for (const key of Object.keys(legs))
+    if (!key.split("-").every((n) => keys.has(Number(n)))) delete legs[key];
+  const missing = [];
+  stops.forEach((stop, i) => {
+    const value = i ? legs[pair(stops[i - 1], stop)] : 0;
+    stop.walk =
+      Number.isInteger(value) && value >= 0 && value <= 180 ? value : null;
+    if (stop.walk === null) missing.push(i);
+  });
+  return { route: { ...route, stops, legs }, missing };
+}
+
 export function routeDuration(route) {
   const rows = schedule(route);
   return {
