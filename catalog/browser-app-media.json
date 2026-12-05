@@ -490,6 +490,65 @@
         ]
       }
     },
+    "cove/foldwalk": {
+      "cover": {
+        "path": "/mini-apps/cove/foldwalk/1.7.4/cover-27cbe4dbd71d.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "Foldwalk in navy lettering above a folded ivory map of Kyoto, with Yasaka Pagoda and a vermilion walking route.",
+        "sha256": "27cbe4dbd71d18da64716e9c4020fd7fbd3db2317d201189b45d64595e9ed85c",
+        "bytes": 2662032
+      },
+      "screenshots": {
+        "1.7.4": [
+          {
+            "path": "/mini-apps/cove/foldwalk/1.7.4/kyoto-first-fold-30bd2f3c7506.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Kyoto’s illustrated folio folded around the Higashiyama streets, with a red tab to pull it open.",
+            "caption": "Pull the illustrated city print open to start your walk.",
+            "sha256": "30bd2f3c7506dd34e7bb83b1cfbc74f6e141feafdc47826bc1b063b5f595e108",
+            "bytes": 1211896
+          },
+          {
+            "path": "/mini-apps/cove/foldwalk/1.7.4/four-stops-3c920cb31981.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Four photo previews of the Higashiyama route, with the total visit and walking times above them.",
+            "caption": "Compare walks by time and choose a stop from its photograph.",
+            "sha256": "3c920cb31981bc7d4fe1ed65ab08198b3ea6c192118c1d03aa21088fcfdab263",
+            "bytes": 1260556
+          },
+          {
+            "path": "/mini-apps/cove/foldwalk/1.7.4/pagoda-postcard-d4dd66e50563.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Yasaka Pagoda between wooden shopfronts, with its field note in the dark standalone window.",
+            "caption": "Open the pagoda postcard, examine its five rooflines and turn it over for the photo credit.",
+            "sha256": "d4dd66e505639c2ecd5d5958de4cb488710a8014be8fec2bfa4a5124eb346db1",
+            "bytes": 908148
+          },
+          {
+            "path": "/mini-apps/cove/foldwalk/1.7.4/shanghai-chat-map-776d0aa6fe81.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "The Shanghai route and its selected Garden Bridge pin in the chat panel alongside the saved postal museum postcard.",
+            "caption": "Follow the route on the live map while keeping the saved walk beside it.",
+            "sha256": "776d0aa6fe812afd51baeb0540a51ea57fedcd39d171bfebd455d62cac27b695",
+            "bytes": 1081500
+          },
+          {
+            "path": "/mini-apps/cove/foldwalk/1.7.4/saved-chat-card-1dd492457b35.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A saved three-stop Shanghai walk in Cove Chat, with the postal museum photo, field note and rain-plan tab.",
+            "caption": "Return to the three stops saved in this conversation, even after the live walk changes.",
+            "sha256": "1dd492457b35cf1c81a9fd662fce9c2a023a1ff5c98c81b9bb0520fd183dfbf4",
+            "bytes": 802040
+          }
+        ]
+      }
+    },
     "cove/inkproof": {
       "cover": {
         "path": "/mini-apps/cove/inkproof/1.7.0/cover-179cb4e3a366.webp",

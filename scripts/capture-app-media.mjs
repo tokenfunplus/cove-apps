@@ -297,7 +297,10 @@ async function main() {
       }
       await browserCall(child, async () => {
         await document.fonts.ready;
-        await Promise.all([...document.images].map((image) => image.decode().catch(() => {})));
+        const images = [...document.images];
+        // Offscreen lazy images can wait indefinitely when the preview viewport is fixed.
+        for (const image of images) image.loading = "eager";
+        await Promise.all(images.map((image) => image.decode().catch(() => {})));
         await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
       });
       const clip = await browserCall(parent, () => {
