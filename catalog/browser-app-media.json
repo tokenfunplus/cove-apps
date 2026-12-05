@@ -956,6 +956,56 @@
           }
         ]
       }
+    },
+    "cove/spire-of-tides": {
+      "cover": {
+        "path": "/mini-apps/cove/spire-of-tides/1.0.2/cover-38b592753b29.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "Spire of Tides. A brass bell hangs in a lighthouse above a ferry crossing a moonlit sea.",
+        "sha256": "38b592753b29f9063283a051f4d9d7f95afa9e76808b02970e9626e7df60bc03",
+        "bytes": 871046
+      },
+      "screenshots": {
+        "1.0.2": [
+          {
+            "path": "/mini-apps/cove/spire-of-tides/1.0.2/tidegate-be12ea6ac1eb.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The Tidegate map on floor one with the Traveler, copper key, local characters and first pickup action in the light standalone view.",
+            "caption": "Enter Tidegate, pick up the first copper key and follow the bells to bring the last ferry home.",
+            "sha256": "be12ea6ac1ebd3ce1732a013baab8e84f1d07ef607da7dc4eb38605a627765fa",
+            "bytes": 507412
+          },
+          {
+            "path": "/mini-apps/cove/spire-of-tides/1.0.2/crystal-owl-a440a03fc404.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The Crystal Owl’s floor map and the live Cove sidebar comparing the equipped Star-Tooth Saber and the Mirrorleaf Rapier.",
+            "caption": "The Crystal Owl costs 96 HP with the saber or 48 HP with the rapier. Compare both weapons before committing.",
+            "sha256": "a440a03fc40433838d1d08c60613c61bfc70d7989fa242ffa8ec7b97a6fb756b",
+            "bytes": 696100
+          },
+          {
+            "path": "/mini-apps/cove/spire-of-tides/1.0.2/last-tide-bell-093918c81b7a.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The Traveler lands a golden critical strike on the giant Pale Tide Bellkeeper in the final bell chamber.",
+            "caption": "The fifth bellkeeper changes attacks as its bronze bell cracks. Watch the third strike and the enemy’s remaining HP.",
+            "sha256": "093918c81b7a3360ab321a44df5ae9b2eb61dd0b63a46384a7d4e67eb3add209",
+            "bytes": 322512
+          },
+          {
+            "path": "/mini-apps/cove/spire-of-tides/1.0.2/crystal-owl-field-note-46dcbc82016d.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The saved Crystal Owl card with its captured map and original HP forecast above the Traveler’s currently equipped Mirrorleaf Rapier.",
+            "caption": "Keep a saved encounter in Chat. Open the sidebar to change equipment and return later to the same original field note.",
+            "sha256": "46dcbc82016d69522f42dbb9f1518b4254da61dd97ad3cd02aa5ac94a1fc14f3",
+            "bytes": 366712
+          }
+        ]
+      }
     }
   }
 }
