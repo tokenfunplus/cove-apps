@@ -448,6 +448,47 @@
           }
         ]
       }
+    },
+    "cove/inkproof": {
+      "cover": {
+        "path": "/mini-apps/cove/inkproof/1.6.0/cover-92f6329b6ab0.webp",
+        "width": 1200,
+        "height": 650,
+        "alt": "Two Midnight Signal ticket proofs on cream paper. Proof A uses yellow and pink on plum. Proof B uses pale blue on navy.",
+        "sha256": "92f6329b6ab088b9af39c994b15dd0ccb9d43d311483eb5c863c768a8c4c34b0",
+        "bytes": 172304
+      },
+      "screenshots": {
+        "1.6.0": [
+          {
+            "path": "/mini-apps/cove/inkproof/1.6.0/print-studio-5bad60cc65e0.webp",
+            "width": 1680,
+            "height": 1174,
+            "alt": "Inkproof’s standalone workspace showing the Midnight Signal ticket, four editable ink colors and a headline contrast reading.",
+            "caption": "Try four inks on a full-size proof, or build a second palette from your photo.",
+            "sha256": "5bad60cc65e0ae179f3a0af3e120af36ac9936f322a1a0e463be7503ee901331",
+            "bytes": 101278
+          },
+          {
+            "path": "/mini-apps/cove/inkproof/1.6.0/chat-sidebar-1787702b52b4.webp",
+            "width": 1590,
+            "height": 749,
+            "alt": "A saved Midnight Signal ticket in Cove Chat beside the open Inkproof sidebar, with the ticket preview and palette controls visible.",
+            "caption": "Keep the conversation in view while you adjust the same draft in the sidebar.",
+            "sha256": "1787702b52b44d6193c42df91d35e89835772fc7ff86ca0ebb7a16595df24cd3",
+            "bytes": 69214
+          },
+          {
+            "path": "/mini-apps/cove/inkproof/1.6.0/saved-chat-proof-1e1baf97dac6.webp",
+            "width": 1142,
+            "height": 686,
+            "alt": "A saved ticket in Chat with yellow lettering on plum. Proof A is selected, and the Proof B button is beside it.",
+            "caption": "Switch between the two proofs right on the saved chat card.",
+            "sha256": "1e1baf97dac63a1f53ec8e2e7316f212a1848731c1b5509926ba32a3aa0f9228",
+            "bytes": 36294
+          }
+        ]
+      }
     }
   }
 }
