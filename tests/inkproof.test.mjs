@@ -12,11 +12,11 @@ function source(version, file) {
   );
 }
 const { ink, locales, art } = runInNewContext(
-  source("1.2.0", "locale.js") +
+  source("1.3.0", "locale.js") +
     "\n" +
-    source("1.2.0", "artwork.js") +
+    source("1.3.0", "artwork.js") +
     "\n" +
-    source("1.2.0", "proof.js") +
+    source("1.3.0", "proof.js") +
     "\n({ ink: Ink, locales: InkLocale, art: Artwork });",
   { atob },
 );
@@ -96,14 +96,14 @@ test("all nine interface languages cover every message and round-trip proof sele
   const keys = new Set(
     [
       ...(
-        source("1.2.0", "studio.js") +
-        source("1.2.0", "inline.js") +
-        source("1.2.0", "art-editor.js") +
-        source("1.2.0", "print.js")
+        source("1.3.0", "studio.js") +
+        source("1.3.0", "inline.js") +
+        source("1.3.0", "art-editor.js") +
+        source("1.3.0", "print.js")
       ).matchAll(/(?:\bt\(|InkLocale.text\(p.language, )"([a-zA-Z]+)"/g),
     ].map((match) => match[1]),
   );
-  for (const match of source("1.2.0", "index.html").matchAll(
+  for (const match of source("1.3.0", "index.html").matchAll(
     /data-(?:t|title)="(\w+)"/g,
   ))
     keys.add(match[1]);
