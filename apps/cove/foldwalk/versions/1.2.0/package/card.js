@@ -1,4 +1,4 @@
-import { cities, artwork } from "./cities.js";
+import { snapshotEdition, artwork } from "./cities.js";
 import { t, tr, locale, useLanguage, localize, languageLabel } from "./i18n.js";
 const $ = (id) => document.getElementById(id);
 const make = (tag, text) => {
@@ -12,7 +12,7 @@ let item = null,
   compact = false;
 function render() {
   const plate = document.querySelector(".card-print");
-  const city = cities.find((c) => c.name.includes(item?.city));
+  const city = snapshotEdition(item?.city, item?.label);
   plate.hidden = !item;
   plate.replaceChildren(
     ...Array.from({ length: 4 }, (_, i) => {

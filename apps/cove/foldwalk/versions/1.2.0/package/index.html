@@ -6,6 +6,7 @@
     <title>Foldwalk</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="atlas.css" />
+    <link rel="stylesheet" href="games.css" />
     <script src="/cove-sdk.js"></script>
   </head>
   <body>
@@ -57,6 +58,13 @@
                 ></button
                 ><button type="button" id="cover-action"></button>
               </div>
+              <button type="button" id="play" class="play-ticket" hidden>
+                <span class="ticket-emblem" aria-hidden="true">✥</span
+                ><span
+                  ><strong id="play-title"></strong
+                  ><small id="play-sub"></small></span
+                ><i aria-hidden="true">↗</i>
+              </button>
             </div>
             <div class="print-bed">
               <div class="paper-stage" id="paper-stage" tabindex="0">

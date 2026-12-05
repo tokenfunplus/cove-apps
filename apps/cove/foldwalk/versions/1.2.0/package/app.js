@@ -1,7 +1,21 @@
+import { fieldGames, earned } from "./games.js";
 import { trailPoints } from "./trail.js";
-import { cities, editionFor, routeFor, phrase, artwork } from "./cities.js";
+import {
+  editions,
+  countryOf,
+  editionFor,
+  routeFor,
+  phrase,
+  artwork,
+} from "./cities.js";
 import { foldedPaper } from "./paper.js";
-import { shelf, showIndex, passportView, stampSeal } from "./atlas.js";
+import {
+  shelf,
+  countryView,
+  showIndex,
+  passportView,
+  stampSeal,
+} from "./atlas.js";
 import { t, tr, locale, useLanguage, localize, languageLabel } from "./i18n.js";
 import {
   schedule,
@@ -29,7 +43,7 @@ let current = null,
   writing = false,
   modalFrom = null,
   dialogSequence = 0;
-let selectedCity = cities[0],
+let selectedCity = editions[0],
   opened = false,
   reversed = false,
   station = 0,
@@ -48,6 +62,11 @@ const paper = foldedPaper(
   },
 );
 let flashTimer;
+const progress = new Map();
+function marksFor(id) {
+  if (!progress.has(id)) progress.set(id, new Set());
+  return progress.get(id);
+}
 function remember(value) {
   return cove.sql
     .execute("INSERT OR REPLACE INTO preferences(key,value) VALUES(?,?)", [
@@ -74,13 +93,64 @@ function chooseCity(city) {
 }
 function atlas() {
   showSheet(tr("World atlas", "世界图集"), (body) =>
-    showIndex(body, editionFor(routeNow().edition), chooseCity),
+    showIndex(body, editionFor(routeNow().edition), compare),
   );
   $("layer").querySelector(".sheet").classList.add("wide-sheet");
 }
-function passport() {
+function compare(country) {
+  showSheet(phrase(country.name), (body) =>
+    countryView(body, country, chooseCity, atlas),
+  );
+  $("layer").querySelector(".sheet").classList.add("wide-sheet");
+}
+async function reloadProgress() {
+  const rows = await cove.sql.query("SELECT edition,mark FROM field_marks");
+  for (const row of rows) marksFor(row.edition).add(row.mark);
+}
+async function games(edition, mode) {
+  if (!edition) return;
+  const opening = dialogSequence;
+  try {
+    await reloadProgress();
+  } catch {
+    notice(tr("Could not load field games.", "无法载入沿途游戏。"), true);
+    return;
+  }
+  if (opening !== dialogSequence) return;
+  showSheet(tr("Field games", "沿途游戏"), (body) =>
+    fieldGames(
+      body,
+      edition,
+      marksFor(edition.id),
+      async (mark) => {
+        await cove.sql.execute(
+          "INSERT OR IGNORE INTO field_marks(edition,mark) VALUES(?,?)",
+          [edition.id, mark],
+        );
+      },
+      mode,
+    ),
+  );
+}
+$("play").onclick = () => games(editionFor(routeNow().edition));
+async function passport() {
+  const opening = dialogSequence;
+  try {
+    await reloadProgress();
+    stamps = await cove.sql.query("SELECT city,station FROM stamps");
+  } catch {
+    notice(tr("Could not open the passport.", "无法打开护照。"), true);
+    return;
+  }
+  if (opening !== dialogSequence) return;
   showSheet(tr("My passport", "我的护照"), (body) =>
-    passportView(body, stamps, chooseCity),
+    passportView(
+      body,
+      stamps,
+      chooseCity,
+      editions.filter((e) => earned(e, marksFor(e.id))),
+      (e) => games(e, "post"),
+    ),
   );
   $("layer").querySelector(".sheet").classList.add("wide-sheet");
 }
@@ -609,10 +679,10 @@ function render() {
     "折页漫游   /   城市图集",
   );
   const number = edition
-    ? String(cities.indexOf(edition) + 1).padStart(2, "0")
+    ? String(editions.indexOf(edition) + 1).padStart(2, "0")
     : "—";
   $("edition-code").textContent = edition
-    ? tr("PLATE ", "图版 ") + number + "  /  12"
+    ? tr("PLATE ", "图版 ") + number + "  /  " + editions.length
     : tr("PERSONAL EDITION", "个人手册");
   $("city").textContent = r.city;
   $("title").textContent = r.title;
@@ -645,7 +715,13 @@ function render() {
     edition?.code ?? "FW",
     r.stops.slice(0, 4).map((s) => s.name),
   );
-  shelf($("shelf"), edition, chooseCity, atlas);
+  $("play").hidden = !edition || Boolean(current);
+  $("play-title").textContent = tr("Play this walk", "玩这条路线");
+  $("play-sub").textContent = tr(
+    "Map hunt · Route shuffle · Postcard",
+    "地图寻踪 · 路线重排 · 明信片",
+  );
+  shelf($("shelf"), edition, chooseCity, atlas, compare);
   refreshPaper(r);
   $("start").textContent = r.start;
   $("finish").textContent = rows.length ? clock(rows.at(-1).end) : "—";
@@ -829,7 +905,13 @@ async function boot() {
         sql: "CREATE TABLE stamps (city TEXT NOT NULL, station INTEGER NOT NULL, PRIMARY KEY(city,station))",
       },
     ],
+    [
+      {
+        sql: "CREATE TABLE field_marks (edition TEXT NOT NULL, mark TEXT NOT NULL, PRIMARY KEY(edition,mark))",
+      },
+    ],
   ]);
+  await reloadProgress();
   const [pref] = await cove.sql.query(
     "SELECT value FROM preferences WHERE key='language'",
   );
@@ -842,7 +924,7 @@ async function boot() {
     "SELECT value FROM preferences WHERE key='last'",
   );
   if (last?.value?.startsWith("city:"))
-    selectedCity = editionFor(last.value.slice(5)) ?? cities[0];
+    selectedCity = editionFor(last.value.slice(5)) ?? editions[0];
   else {
     const savedId = last?.value?.startsWith("walk:")
       ? Number(last.value.slice(5))

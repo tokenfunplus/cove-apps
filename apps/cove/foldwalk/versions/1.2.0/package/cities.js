@@ -1,3 +1,4 @@
+import { journeys } from "./journeys.js";
 // Bilingual field notes for the offline atlas. Walking and dwell times are suggested minutes.
 import { tr } from "./i18n.js";
 
@@ -18,7 +19,7 @@ export const regions = {
   oceania: ["Oceania", "大洋洲"],
 };
 
-export const cities = [
+export const editions = [
   {
     id: "shanghai",
     code: "SHA",
@@ -611,11 +612,12 @@ export const cities = [
       ),
     ],
   },
+  ...journeys,
 ];
 
 export const phrase = (pair) => tr(...pair);
 export const editionFor = (id) =>
-  cities.find((c) => c.id === (id === "suzhou" ? "shanghai" : id));
+  editions.find((c) => c.id === (id === "suzhou" ? "shanghai" : id));
 export function routeFor(city) {
   return {
     city: phrase(city.name),
@@ -634,3 +636,23 @@ export function routeFor(city) {
 }
 export const artwork = (city) =>
   city ? "assets/cities/" + city.id + ".jpg" : "assets/atlas.svg";
+
+export const countries = [...new Set(editions.map((e) => e.country[0]))].map(
+  (name) => {
+    const routes = editions.filter((e) => e.country[0] === name);
+    return { name: routes[0].country, region: routes[0].region, routes };
+  },
+);
+export const countryOf = (edition) =>
+  countries.find((c) => c.routes.includes(edition));
+export const placeCount = editions.reduce(
+  (sum, edition) => sum + edition.stops.length,
+  0,
+);
+export function snapshotEdition(city, title) {
+  const matches = editions.filter((e) => e.name.includes(city));
+  return (
+    matches.find((e) => e.title.includes(title)) ??
+    (matches.length === 1 ? matches[0] : undefined)
+  );
+}
