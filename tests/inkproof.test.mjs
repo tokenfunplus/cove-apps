@@ -254,3 +254,35 @@ test("1.4 freezes a full-size native or compact legacy crop without embedding th
   bytes.writeUInt32BE(768, 20);
   assert.equal(art.isCardPreview("data:image/png;base64," + bytes.toString("base64")), false);
 });
+
+test("photo palette B samples the crop, keeps locked inks and gives monochrome subjects readable type", () => {
+  let sample = new Uint8ClampedArray(120 * 90 * 4);
+  let cropDraw;
+  const ctx = {
+    getImageData: () => ({ data: sample }),
+    drawImage: (...args) => { cropDraw = args; },
+  };
+  const { artwork, ink } = runInNewContext(
+    ["locale.js", "artwork.js", "proof.js"].map(file => source("1.5.0", file)).join("\n") +
+      "\n({ artwork: Artwork, ink: Ink });",
+    { document: { createElement: () => ({ getContext: () => ctx }) } },
+  );
+  const image = { naturalWidth: 400, naturalHeight: 200 };
+  const project = ink.fresh();
+  project.locks[1] = true;
+  const original = JSON.stringify(project);
+  for (let i = 0; i < sample.length; i += 4) {
+    sample.set(i % 8 === 0 ? [95, 95, 95, 255] : [255, 0, 0, 0], i);
+  }
+  const colors = artwork.paletteFromCrop(image, { zoom: 200, x: 100, y: 0 }, project);
+  assert.equal(JSON.stringify(project), original);
+  assert.equal(colors[1], project.proofs.B[1]);
+  assert(ink.contrast(colors[2], colors[0]) >= 4.5);
+  assert(ink.contrast(colors[3], colors[0]) >= 4.5);
+  assert.deepEqual(cropDraw.slice(4), [100, 0, 0, 120, 90]);
+  assert(Math.abs(cropDraw[1] - (400 - 400 / 3)) < 1e-6);
+  // Hidden red pixels cannot tint the sampled gray headline or paper.
+  for (const i of [0, 2, 3]) assert.match(colors[i], /^#([0-9A-F]{2})\1\1$/);
+  sample.fill(0);
+  assert.throws(() => artwork.paletteFromCrop(image, artwork.defaultCrop, project), /pixels|pixels in|opaque|color|visible/i);
+});
