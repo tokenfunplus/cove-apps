@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Inkproof</title>
+    <link rel="stylesheet" href="studio.css" />
+    <script src="/cove-sdk.js"></script>
+    <script defer src="proof.js"></script>
+    <script defer src="print.js"></script>
+    <script defer src="studio.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="brand"><i class="mark" aria-hidden="true"></i>Inkproof</div>
+      <nav inert>
+        <button
+          type="button"
+          id="library"
+          class="plain"
+          data-t="library"
+        ></button
+        ><button type="button" id="language" class="plain language"></button>
+      </nav>
+    </header>
+    <main id="desk" hidden>
+      <div class="proofing">
+        <div class="bar">
+          <div class="segments" id="layouts" aria-label="Print format"></div>
+          <button
+            type="button"
+            class="small-icon"
+            id="copy-edit"
+            data-title="editCopy"
+          >
+            ✎
+          </button>
+        </div>
+        <div class="viewport"><canvas id="art" role="img"></canvas></div>
+        <div class="imprint">
+          <span id="print-caption"></span>
+          <div class="registration" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+      </div>
+      <section class="workbench">
+        <div class="eyeline">
+          <span class="rule"></span><span data-t="working"></span>
+        </div>
+        <div class="name-row">
+          <h1 id="set-name"></h1>
+          <button
+            type="button"
+            class="small-icon"
+            id="name-edit"
+            data-title="editCopy"
+          >
+            ✎
+          </button>
+        </div>
+        <div class="proof-select">
+          <div id="variants" class="segments"></div>
+          <button
+            type="button"
+            class="plain remix"
+            id="remix"
+            data-t="remix"
+          ></button>
+        </div>
+        <div id="inks"></div>
+        <p class="hint" data-t="hint"></p>
+        <div class="contrast">
+          <b id="aa">Aa</b>
+          <div>
+            <strong data-t="contrast"></strong
+            ><small id="contrast-note"></small>
+          </div>
+          <output id="ratio"></output>
+        </div>
+        <div class="actions">
+          <button type="button" id="save" class="primary" data-t="save"></button
+          ><button
+            type="button"
+            id="tools"
+            class="secondary"
+            data-t="tools"
+          ></button>
+        </div>
+      </section>
+    </main>
+    <div id="system" role="status" aria-live="polite">Opening the studio…</div>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <div class="dialog-head">
+        <h2 id="dialog-title"></h2>
+        <button type="button" class="small-icon" id="close" data-title="close">
+          ×
+        </button>
+      </div>
+      <div id="dialog-body"></div>
+    </dialog>
+  </body>
+</html>
