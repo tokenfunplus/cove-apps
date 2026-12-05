@@ -103,7 +103,7 @@ export function ticketDraft(text) {
     name: venue?.replace(/^[^:：]+[:：]\s*/, "").slice(0, 36) || "",
   };
 }
-export function stopItems(route) {
+export function stopItems(route, printedTitle) {
   return schedule(route).map((s, i) => ({
     label: String(i + 1).padStart(2, "0") + " · " + s.name,
     detail: route.title,
@@ -117,6 +117,9 @@ export function stopItems(route) {
           : ""),
       s.note && tr("Note: ", "笔记：") + s.note,
       s.rain && tr("Rain: ", "雨备：") + s.rain,
+      printedTitle &&
+        printedTitle !== route.title &&
+        tr("Atlas edition: ", "图集原版：") + printedTitle,
     ]
       .filter(Boolean)
       .join("\n"),

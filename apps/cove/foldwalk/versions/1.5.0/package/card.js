@@ -13,7 +13,11 @@ let item = null,
   compact = false;
 function render() {
   const plate = document.querySelector(".card-print");
-  const city = snapshotEdition(item?.city, item?.label, item?.stops);
+  const city = snapshotEdition(
+    item?.city,
+    item?.printedTitle ?? item?.label,
+    item?.stops,
+  );
   $("street-credit").hidden = !city?.points || city.illustration === true;
   const scene = scenes[city?.id],
     detail = $("saved-print");
@@ -149,6 +153,11 @@ function update(ctx) {
   if (selected.length) {
     const city = selected[0].content.split("\n")[0];
     item = {
+      printedTitle: selected[0].content
+        .split("\n")
+        .slice(3)
+        .find((line) => /^(Atlas edition: |图集原版：)/.test(line))
+        ?.replace(/^(Atlas edition: |图集原版：)/, ""),
       label: selected[0].detail ?? t("口袋路线"),
       city,
       count: selected.length,

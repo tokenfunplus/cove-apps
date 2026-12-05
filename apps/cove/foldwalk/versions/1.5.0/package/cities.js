@@ -1,3 +1,4 @@
+import { classicEditions } from "./classic-editions.js";
 import { streetEditions } from "./street-editions.js";
 import { journeys } from "./journeys.js";
 // Bilingual field notes for the offline atlas. Walking and dwell times are suggested minutes.
@@ -615,6 +616,7 @@ export const editions = [
   },
   ...journeys,
   ...streetEditions,
+  ...classicEditions,
 ];
 
 export const phrase = (pair) => tr(...pair);
@@ -636,13 +638,16 @@ export function routeFor(city) {
     })),
   };
 }
-export const artwork = (city) =>
-  city
-    ? "assets/cities/" + city.id + (city.points ? ".webp" : ".jpg")
-    : "assets/atlas.svg";
-
-export const streetMap = (edition) =>
-  "assets/maps/" + edition.id + (edition.points ? ".webp" : ".svg");
+export function artwork(edition) {
+  if (!edition) return "assets/atlas.svg";
+  if (edition.plate && !edition.illustration)
+    return edition.plate + "#" + edition.id + "-front";
+  return "assets/cities/" + edition.id + (edition.points ? ".webp" : ".jpg");
+}
+export function streetMap(edition) {
+  if (edition.plate) return edition.plate + "#" + edition.id + "-back";
+  return "assets/maps/" + edition.id + (edition.points ? ".webp" : ".svg");
+}
 
 export const countries = [...new Set(editions.map((e) => e.country[0]))].map(
   (name) => {

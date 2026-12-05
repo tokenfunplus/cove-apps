@@ -7,7 +7,7 @@ import {
   schedule,
   stopItems,
   ticketDraft,
-} from "../apps/cove/foldwalk/versions/1.4.0/package/route.js";
+} from "../apps/cove/foldwalk/versions/1.5.0/package/route.js";
 import {
   editions as cities,
   countries,
@@ -19,17 +19,17 @@ import {
   artwork,
   streetMap,
   cityOf,
-} from "../apps/cove/foldwalk/versions/1.4.0/package/cities.js";
-import { trailPoints } from "../apps/cove/foldwalk/versions/1.4.0/package/trail.js";
-import { useLanguage } from "../apps/cove/foldwalk/versions/1.4.0/package/i18n.js";
-import { existsSync } from "node:fs";
+} from "../apps/cove/foldwalk/versions/1.5.0/package/cities.js";
+import { trailPoints } from "../apps/cove/foldwalk/versions/1.5.0/package/trail.js";
+import { useLanguage } from "../apps/cove/foldwalk/versions/1.5.0/package/i18n.js";
+import { existsSync, readFileSync } from "node:fs";
 test("each city has a printable plate and four bilingual, plottable stops", () => {
-  assert.equal(cities.length, 170);
+  assert.equal(cities.length, 344);
   assert.equal(
     new Set(cities.map((c) => c.region)).size,
     Object.keys(regions).length,
   );
-  assert.equal(new Set(cities.map((c) => c.id)).size, 170);
+  assert.equal(new Set(cities.map((c) => c.id)).size, 344);
   for (const language of ["en", "zh"]) {
     useLanguage(language);
     for (const city of cities) {
@@ -37,7 +37,7 @@ test("each city has a printable plate and four bilingual, plottable stops", () =
       assert.ok(
         existsSync(
           new URL(
-            "../apps/cove/foldwalk/versions/1.4.0/package/" + artwork(city),
+            "../apps/cove/foldwalk/versions/1.5.0/package/" + artwork(city),
             import.meta.url,
           ),
         ),
@@ -109,18 +109,19 @@ import {
   correctPrefix,
   earned,
   foundMark,
-} from "../apps/cove/foldwalk/versions/1.4.0/package/games.js";
+} from "../apps/cove/foldwalk/versions/1.5.0/package/games.js";
 test("country editions have distinct stops, matching snapshot artwork and offline street plates", () => {
   assert.equal(countries.length, 18);
-  assert.equal(placeCount, 680);
+  assert.equal(placeCount, 1376);
   assert.equal(
     countries.reduce((n, c) => n + c.cities.length, 0),
-    56,
+    68,
   );
   for (const country of countries) {
-    assert.ok(country.cities.length >= 3 && country.cities.length <= 10);
+    const expanded = ["China", "Japan"].includes(country.name[0]);
+    assert.equal(country.cities.length, expanded ? 10 : 3);
     for (const city of country.cities) {
-      assert.ok(city.routes.length >= 3 && city.routes.length <= 5);
+      assert.equal(city.routes.length, expanded ? 10 : 3);
       assert.equal(
         new Set(city.routes.map((r) => r.title[0])).size,
         city.routes.length,
@@ -138,6 +139,18 @@ test("country editions have distinct stops, matching snapshot artwork and offlin
       );
       for (const route of city.routes) {
         assert.equal(cityOf(route), city);
+        if (route.plate) {
+          const sprite = readFileSync(
+            new URL(
+              "../apps/cove/foldwalk/versions/1.5.0/package/" + route.plate,
+              import.meta.url,
+            ),
+            "utf8",
+          );
+          assert.ok(sprite.includes('<view id="' + route.id + '-front"'));
+          assert.ok(sprite.includes('<view id="' + route.id + '-back"'));
+          assert.equal(route.blurb.length, 2);
+        }
         assert.equal(new Set(route.stops.map((s) => s.name[0])).size, 4);
         assert.ok(
           route.stops.every(
@@ -156,7 +169,7 @@ test("country editions have distinct stops, matching snapshot artwork and offlin
       assert.ok(
         existsSync(
           new URL(
-            "../apps/cove/foldwalk/versions/1.4.0/package/" +
+            "../apps/cove/foldwalk/versions/1.5.0/package/" +
               streetMap(edition),
             import.meta.url,
           ),
@@ -195,13 +208,13 @@ test("route shuffle cannot deal a solved hand; both games are needed for a postc
 import {
   routeDuration,
   durationLabel,
-} from "../apps/cove/foldwalk/versions/1.4.0/package/route.js";
+} from "../apps/cove/foldwalk/versions/1.5.0/package/route.js";
 import {
   scenes,
   sceneProgress,
   sceneMark,
   inFrame,
-} from "../apps/cove/foldwalk/versions/1.4.0/package/scenes.js";
+} from "../apps/cove/foldwalk/versions/1.5.0/package/scenes.js";
 test("total tour duration includes dwell and waiting time; walking excludes the first leg", () => {
   const route = routeFor(cities.find((c) => c.id === "kyoto"));
   assert.deepEqual(routeDuration(route), { total: 100, walk: 15 });

@@ -12,6 +12,13 @@ import {
   phrase,
   artwork,
 } from "./cities.js";
+const searchKey = (s) =>
+  s
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[’'‘-]/g, "")
+    .toLowerCase();
+
 export function el(tag, cls, value) {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -140,19 +147,60 @@ export function countryView(body, country, open, back) {
 }
 export function cityView(body, country, city, choose, back) {
   const routes = el("div", "compare-routes");
-  routes.append(...city.routes.map((e) => routeTile(e, choose)));
-  body.append(
-    control("← " + phrase(country.name), back, "return-link"),
-    el(
-      "p",
-      "compare-intro",
-      tr(
-        "Compare " + city.routes.length + " walks · Total time includes stops",
-        "比较 " + city.routes.length + " 条路线 · 预计全程含停留时间",
+  body.append(control("← " + phrase(country.name), back, "return-link"));
+  const intro = el("p", "compare-intro");
+  intro.setAttribute("aria-live", "polite");
+  body.append(intro);
+  const search = el("input", "atlas-search");
+  search.type = "search";
+  search.placeholder = tr("Find a walk or landmark", "搜索路线或地标");
+  search.setAttribute("aria-label", search.placeholder);
+  const sort = el("select", "walk-sort");
+  sort.setAttribute("aria-label", tr("Sort walks", "路线排序"));
+  for (const [value, label] of [
+    ["printed", tr("Book order", "折页原序")],
+    ["total", tr("Shortest visit", "全程最短")],
+    ["walk", tr("Least walking", "步行最短")],
+  ]) {
+    const option = el("option", "", label);
+    option.value = value;
+    sort.append(option);
+  }
+  function list() {
+    const query = searchKey(search.value.trim());
+    const matches = city.routes.filter((e) =>
+      [...e.title, ...e.stops.flatMap((s) => s.name)].some((v) =>
+        searchKey(v).includes(query),
       ),
-    ),
-    routes,
-  );
+    );
+    if (sort.value !== "printed") {
+      const times = new Map(
+        matches.map((e) => [e, routeDuration(routeFor(e))[sort.value]]),
+      );
+      matches.sort((a, b) => times.get(a) - times.get(b));
+    }
+    const count = query
+      ? matches.length + " / " + city.routes.length
+      : city.routes.length;
+    intro.textContent = tr(
+      "Compare " + count + " walks · Total time includes stops",
+      "比较 " + count + " 条路线 · 预计全程含停留时间",
+    );
+    routes.replaceChildren(...matches.map((e) => routeTile(e, choose)));
+    if (!matches.length)
+      routes.append(
+        el("p", "empty", tr("No matching walk.", "没有找到匹配的路线。")),
+      );
+  }
+  if (city.routes.length > 5) {
+    const tools = el("div", "walk-tools");
+    tools.append(search, sort);
+    body.append(tools);
+    search.oninput = list;
+    sort.onchange = list;
+  }
+  body.append(routes);
+  list();
 }
 export function showIndex(body, selected, compare, openCity, choose) {
   const studies = el("div", "study-index");
@@ -180,18 +228,12 @@ export function showIndex(body, selected, compare, openCity, choose) {
   const filters = el("div", "region-tabs"),
     results = el("div", "city-grid");
   let region = "all";
-  const key = (s) =>
-    s
-      .normalize("NFD")
-      .replace(/\p{M}/gu, "")
-      .replace(/[’'‘-]/g, "")
-      .toLowerCase();
   function list() {
-    const query = key(search.value.trim());
+    const query = searchKey(search.value.trim());
     studies.hidden = Boolean(search.value.trim()) || region !== "all";
     const visible = [];
     results.replaceChildren();
-    const match = (words) => words.some((v) => key(v).includes(query));
+    const match = (words) => words.some((v) => searchKey(v).includes(query));
     for (const c of countries) {
       if (region !== "all" && c.region !== region) continue;
       const before = results.childElementCount;

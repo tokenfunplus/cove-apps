@@ -1116,3 +1116,24 @@ button.fold-primary:hover {
   color: var(--muted);
   font: 600 12px/1.5 var(--mono);
 }
+
+.walk-tools {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 15px;
+}
+.walk-tools .atlas-search {
+  flex: 1 1 220px;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+}
+.walk-sort {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: inherit;
+  padding: 7px 10px;
+  font: inherit;
+}

@@ -498,7 +498,9 @@ document.addEventListener("keydown", (event) => {
   }
   if (event.key !== "Tab") return;
   const controls = [
-    ...$("layer").querySelectorAll("button:not(:disabled),input,summary"),
+    ...$("layer").querySelectorAll(
+      "button:not(:disabled),input,select,summary",
+    ),
   ];
   if (event.shiftKey && controls[0] === document.activeElement) {
     event.preventDefault();
@@ -1048,7 +1050,10 @@ async function boot() {
     const [saved] = await cove.sql.query("SELECT body FROM walks WHERE id=?", [
       current.id,
     ]);
-    return { items: saved ? stopItems(JSON.parse(saved.body)) : [] };
+    if (!saved) return { items: [] };
+    const route = JSON.parse(saved.body);
+    const source = editionFor(route.edition);
+    return { items: stopItems(route, source && phrase(source.title)) };
   });
   const surface = (ctx) => {
     document.documentElement.dataset.coveSurface = ctx.surface;
