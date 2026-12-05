@@ -1,0 +1,52 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "dosefolio",
+  "name": "Dosefolio",
+  "description": "A family medicine cabinet with cat profiles, illustrated labels, expiry and restock lists, and personal dose plans for Chat.",
+  "version": "1.1.1",
+  "min_host_version": "0.1.0-beta.18",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": ["chat.attach"],
+  "actions": [
+    {
+      "name": "cabinet.review",
+      "description": "Review the active local family member’s scheduled doses and shared cabinet inventory.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cabinet.find",
+      "description": "Search the shared cabinet by name, purpose or storage location.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": ["query"],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "cabinet.review",
+    "fields": [
+      {
+        "name": "record",
+        "description": "A dated, user-entered dose plan or an inventory record, with its recorded status at sharing time."
+      }
+    ]
+  },
+  "views": {
+    "inline": "inline.html"
+  }
+}

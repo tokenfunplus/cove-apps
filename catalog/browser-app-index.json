@@ -386,6 +386,85 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "dosefolio",
+        "name": "Dosefolio",
+        "description": "A family medicine cabinet with cat profiles, illustrated labels, expiry and restock lists, and personal dose plans for Chat.",
+        "version": "1.1.1",
+        "min_host_version": "0.1.0-beta.18",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach"
+        ],
+        "actions": [
+          {
+            "name": "cabinet.review",
+            "description": "Review the active local family member’s scheduled doses and shared cabinet inventory.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "cabinet.find",
+            "description": "Search the shared cabinet by name, purpose or storage location.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "cabinet.review",
+          "fields": [
+            {
+              "name": "record",
+              "description": "A dated, user-entered dose plan or an inventory record, with its recorded status at sharing time."
+            }
+          ]
+        },
+        "views": {
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Lifestyle",
+      "artwork": "dosefolio",
+      "features": [
+        "Choose from eight MedBox medicine illustrations and twenty cat portraits for local family profiles",
+        "Track custom units, low-stock thresholds, expiry dates, storage locations and a shared shopping list",
+        "Keep separate dose plans and check marks for each family member and share dated selections in Chat"
+      ],
+      "sections": [
+        "Family dose plans",
+        "Medicine cabinet",
+        "Expiry and restock",
+        "Household and locations",
+        "Saved plan cards"
+      ],
+      "download_url": "/apps/cove/dosefolio/1.1.1.coveapp",
+      "digest": "88b36c7637f194759311fa729c601c42a2836907e6f6297f4c604283e2fa32bc",
+      "source_digest": "01894560cf8e0af58b87adb7d236b6f14a59d4c3e496e500300cdc67b8365eb0",
+      "bytes": 655220,
+      "package_blob_path": "mini-app-packages/cove/dosefolio/1.1.1/88b36c7637f194759311fa729c601c42a2836907e6f6297f4c604283e2fa32bc/1.1.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "duskbell-keep",
         "name": "Duskbell Keep",
         "description": "Draw your bow, cast frost and defend a medieval watchtower through six waves of pixel monsters.",

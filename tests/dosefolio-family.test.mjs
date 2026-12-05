@@ -2,16 +2,16 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import * as previous from "../apps/cove/dosefolio/versions/1.0.1/package/store.js";
-import * as store from "../apps/cove/dosefolio/versions/1.1.0/package/store.js";
+import * as store from "../apps/cove/dosefolio/versions/1.1.1/package/store.js";
 import {
   localDate,
   stockFlags,
-} from "../apps/cove/dosefolio/versions/1.1.0/package/model.js";
-import { reviewItems } from "../apps/cove/dosefolio/versions/1.1.0/package/review.js";
+} from "../apps/cove/dosefolio/versions/1.1.1/package/model.js";
+import { reviewItems } from "../apps/cove/dosefolio/versions/1.1.1/package/review.js";
 import {
   icons,
   avatars,
-} from "../apps/cove/dosefolio/versions/1.1.0/package/art.js";
+} from "../apps/cove/dosefolio/versions/1.1.1/package/art.js";
 import { readFile } from "node:fs/promises";
 
 test("every selectable MedBox illustration has a bundled WebP", async () => {
@@ -20,7 +20,7 @@ test("every selectable MedBox illustration has a bundled WebP", async () => {
   for (const key of [...icons, ...avatars]) {
     const bytes = await readFile(
       new URL(
-        "../apps/cove/dosefolio/versions/1.1.0/package/art/" + key + ".webp",
+        "../apps/cove/dosefolio/versions/1.1.1/package/art/" + key + ".webp",
         import.meta.url,
       ),
     );
