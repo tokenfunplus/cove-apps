@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sejian · Chinese Color Atlas</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="studio.css" />
+    <script src="/cove-sdk.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main id="app" data-surface="page">
+      <header class="mast">
+        <div class="brand">
+          <span class="seal" aria-hidden="true">色<br />笺</span><strong>Sejian</strong><i></i
+          ><span data-msg="atlas">Chinese Color Atlas</span>
+        </div>
+        <nav>
+          <button data-act="library" data-msg="browse">Find</button
+          ><button data-act="saved" data-msg="saved">Saved</button
+          ><button id="compare-nav" data-act="studio">
+            <span data-msg="board">Palette</span><b id="board-count">0</b>
+          </button>
+          <select id="language" data-label="language" aria-label="Language"></select>
+        </nav>
+      </header>
+      <section id="folio" aria-label="Chinese Color Atlas" data-label="atlas">
+        <div id="hero">
+          <canvas id="wash" aria-hidden="true" hidden></canvas>
+          <div class="folio-rule">
+            <span id="leaf"></span><span data-msg="heritage">Chinese colors · sRGB</span>
+          </div>
+          <div class="hero-scene">
+            <div class="hero-record">
+              <div class="calligraphy">
+                <h1 id="color-name"></h1>
+                <span id="pinyin" lang="zh-Latn-pinyin"></span>
+              </div>
+              <p id="gloss" lang="en"></p>
+              <div class="measures">
+                <span>HEX</span
+                ><button data-act="copy" id="hex" aria-label="Copy" data-label="copy"></button
+                ><span>RGB</span><output id="rgb"></output>
+              </div>
+            </div>
+            <figure>
+              <div id="art"></div>
+              <figcaption id="art-name"></figcaption>
+            </figure>
+          </div>
+          <div class="hero-actions">
+            <button data-act="near" data-msg="near">Similar colors</button>
+            <div>
+              <button data-act="favorite" id="favorite" data-msg="save">＋ Save</button
+              ><button data-act="pin" id="pin" data-msg="pin">＋ Compare</button>
+            </div>
+          </div>
+        </div>
+        <section class="samples">
+          <div class="sample-nav">
+            <div
+              class="family-tabs"
+              id="families"
+              aria-label="Color families"
+              data-label="families"
+            ></div>
+            <div class="pagination">
+              <button data-act="prev" aria-label="Previous swatches" data-label="prev">‹</button
+              ><span id="pagination"></span
+              ><button data-act="next" aria-label="Next swatches" data-label="next">›</button>
+            </div>
+          </div>
+          <div id="swatches" aria-label="Brush swatches" data-label="strokes"></div>
+        </section>
+      </section>
+      <section id="studio" hidden>
+        <header id="palette-cover" class="palette-cover">
+          <div class="cover-type">
+            <p id="palette-count" class="palette-count"></p>
+            <h1 data-msg="board">Palette</h1>
+            <button class="cover-add" data-act="library" data-msg="pick">＋ Add colors</button>
+          </div>
+          <img id="cover-art" alt="" hidden />
+          <div id="board-bands" aria-hidden="true"></div>
+        </header>
+        <div id="board-rows"></div>
+        <div class="board-bar">
+          <button data-act="draft" class="primary" data-msg="draft">Add to chat draft ↗</button>
+          <button data-act="return" class="plain" data-msg="back">Browse atlas</button>
+        </div>
+        <div id="studio-note" role="status" aria-live="polite"></div>
+        <section class="brief">
+          <div class="brief-heading">
+            <label for="brief" data-msg="brief">Design brief</label>
+            <button type="button" class="example" data-act="example" data-msg="example">
+              Try spring tea
+            </button>
+          </div>
+          <div class="brief-input">
+            <textarea id="brief" maxlength="500" rows="2" data-hint="tea"></textarea>
+            <div class="brief-actions">
+              <button class="primary" data-act="match" data-msg="match">Find matches</button>
+              <button class="plain" data-act="ai" data-msg="ai">AI picks</button>
+              <button class="plain" data-act="cancel-ai" hidden data-msg="cancel">Cancel</button>
+            </div>
+          </div>
+          <div id="suggestions" aria-live="polite"></div>
+        </section>
+      </section>
+      <div id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+        <div class="dialog-inner">
+          <div class="head-row">
+            <h2 id="drawer-title" data-msg="browse">Find</h2>
+            <button data-act="close" class="plain" data-msg="close">Close</button>
+          </div>
+          <input
+            type="search"
+            id="search"
+            autocomplete="off"
+            aria-label="Name, pinyin, HEX or object"
+            placeholder="Name, pinyin, HEX or object"
+            data-label="searchHint"
+            data-hint="searchHint"
+          />
+          <p id="result-count" class="subtle"></p>
+          <div id="results"></div>
+        </div>
+      </div>
+      <p id="notice" role="status" aria-live="polite" data-msg="loading">Opening the atlas…</p>
+      <div id="copybox" hidden>
+        <label
+          ><span data-msg="manualCopy">Select and copy the value</span
+          ><input readonly id="copyvalue" /></label
+        ><button data-act="close-copy" data-msg="done">Done</button>
+      </div>
+    </main>
+  </body>
+</html>

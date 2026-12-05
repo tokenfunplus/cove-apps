@@ -1,0 +1,59 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "sejian",
+  "name": "Sejian",
+  "description": "Explore traditional Chinese colors, compare swatches and bring a palette into your design conversation.",
+  "version": "1.2.2",
+  "min_host_version": "0.1.0-beta.18",
+  "entry": "index.html",
+  "icon": "assets/icon.png",
+  "capabilities": [
+    "chat.attach",
+    "ai.generate"
+  ],
+  "actions": [
+    {
+      "name": "palette.review",
+      "description": "Review your palette and optional color families",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "palette.recommend",
+      "description": "Find up to three traditional Chinese colors for a design brief",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "brief": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "brief"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "palette.review",
+    "fields": [
+      {
+        "name": "content",
+        "description": "Approved Chinese color names, exact sRGB HEX values and design notes."
+      }
+    ]
+  },
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html"
+  }
+}

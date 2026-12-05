@@ -1034,6 +1034,87 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "sejian",
+        "name": "Sejian",
+        "description": "Explore traditional Chinese colors, compare swatches and bring a palette into your design conversation.",
+        "version": "1.2.2",
+        "min_host_version": "0.1.0-beta.18",
+        "entry": "index.html",
+        "icon": "assets/icon.png",
+        "capabilities": [
+          "chat.attach",
+          "ai.generate"
+        ],
+        "actions": [
+          {
+            "name": "palette.review",
+            "description": "Review your palette and optional color families",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "palette.recommend",
+            "description": "Find up to three traditional Chinese colors for a design brief",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "brief": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "brief"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "palette.review",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Approved Chinese color names, exact sRGB HEX values and design notes."
+            }
+          ]
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Creativity",
+      "artwork": "sejian",
+      "features": [
+        "Explore 161 traditional Chinese colors with original names, pinyin, English glosses and exact HEX values",
+        "Compare the six nearest colors and save favorites",
+        "Turn a design brief into a palette and share interactive swatches in chat",
+        "Browse in English, Simplified Chinese, Traditional Chinese, Japanese or French"
+      ],
+      "sections": [
+        "Color atlas",
+        "Palette studio",
+        "Conversation swatches"
+      ],
+      "download_url": "/apps/cove/sejian/1.2.2.coveapp",
+      "digest": "1689967c88759c4777fc5752e5aad20415c4db593fbda8cade2660a3a2e995a4",
+      "source_digest": "9a8f7b7f3f675c8e45543d09558468fcc3f40add80a77c84195af2e53e31dcd2",
+      "bytes": 797136,
+      "package_blob_path": "mini-app-packages/cove/sejian/1.2.2/1689967c88759c4777fc5752e5aad20415c4db593fbda8cade2660a3a2e995a4/1.2.2.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "japanese-review-book",
         "name": "Japanese Review Book",
         "description": "Turn study material into your own questions, review what is due, and keep your progress on this Mac.",
@@ -1552,6 +1633,10 @@
       "cove/recipe-prep": [
         "cooking",
         "tasks-planning"
+      ],
+      "cove/sejian": [
+        "design-illustration",
+        "reference"
       ],
       "personal/arcana-atlas": [
         "tarot-reflection",
