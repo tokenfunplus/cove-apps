@@ -7,7 +7,7 @@ import {
   schedule,
   stopItems,
   ticketDraft,
-} from "../apps/cove/foldwalk/versions/1.3.0/package/route.js";
+} from "../apps/cove/foldwalk/versions/1.4.0/package/route.js";
 import {
   editions as cities,
   countries,
@@ -17,17 +17,19 @@ import {
   routeFor,
   regions,
   artwork,
-} from "../apps/cove/foldwalk/versions/1.3.0/package/cities.js";
-import { trailPoints } from "../apps/cove/foldwalk/versions/1.3.0/package/trail.js";
-import { useLanguage } from "../apps/cove/foldwalk/versions/1.3.0/package/i18n.js";
+  streetMap,
+  cityOf,
+} from "../apps/cove/foldwalk/versions/1.4.0/package/cities.js";
+import { trailPoints } from "../apps/cove/foldwalk/versions/1.4.0/package/trail.js";
+import { useLanguage } from "../apps/cove/foldwalk/versions/1.4.0/package/i18n.js";
 import { existsSync } from "node:fs";
 test("each city has a printable plate and four bilingual, plottable stops", () => {
-  assert.equal(cities.length, 36);
+  assert.equal(cities.length, 170);
   assert.equal(
     new Set(cities.map((c) => c.region)).size,
     Object.keys(regions).length,
   );
-  assert.equal(new Set(cities.map((c) => c.id)).size, 36);
+  assert.equal(new Set(cities.map((c) => c.id)).size, 170);
   for (const language of ["en", "zh"]) {
     useLanguage(language);
     for (const city of cities) {
@@ -35,7 +37,7 @@ test("each city has a printable plate and four bilingual, plottable stops", () =
       assert.ok(
         existsSync(
           new URL(
-            "../apps/cove/foldwalk/versions/1.3.0/package/" + artwork(city),
+            "../apps/cove/foldwalk/versions/1.4.0/package/" + artwork(city),
             import.meta.url,
           ),
         ),
@@ -107,18 +109,43 @@ import {
   correctPrefix,
   earned,
   foundMark,
-} from "../apps/cove/foldwalk/versions/1.3.0/package/games.js";
+} from "../apps/cove/foldwalk/versions/1.4.0/package/games.js";
 test("country editions have distinct stops, matching snapshot artwork and offline street plates", () => {
   assert.equal(countries.length, 18);
-  assert.equal(placeCount, 144);
+  assert.equal(placeCount, 680);
+  assert.equal(
+    countries.reduce((n, c) => n + c.cities.length, 0),
+    56,
+  );
   for (const country of countries) {
-    assert.equal(country.routes.length, 2);
-    const [a, b] = country.routes;
-    assert.notEqual(a.title[0], b.title[0]);
-    assert.notDeepEqual(
-      a.stops.map((s) => s.name[0]),
-      b.stops.map((s) => s.name[0]),
-    );
+    assert.ok(country.cities.length >= 3 && country.cities.length <= 10);
+    for (const city of country.cities) {
+      assert.ok(city.routes.length >= 3 && city.routes.length <= 5);
+      assert.equal(
+        new Set(city.routes.map((r) => r.title[0])).size,
+        city.routes.length,
+      );
+      assert.equal(
+        new Set(
+          city.routes.map((r) =>
+            r.stops
+              .map((s) => s.name[0])
+              .sort()
+              .join("|"),
+          ),
+        ).size,
+        city.routes.length,
+      );
+      for (const route of city.routes) {
+        assert.equal(cityOf(route), city);
+        assert.equal(new Set(route.stops.map((s) => s.name[0])).size, 4);
+        assert.ok(
+          route.stops.every(
+            (s) => s.note.length === 2 && s.note.every(Boolean),
+          ),
+        );
+      }
+    }
     for (const edition of country.routes) {
       assert.equal(countryOf(edition), country);
       for (const lang of [0, 1])
@@ -129,15 +156,26 @@ test("country editions have distinct stops, matching snapshot artwork and offlin
       assert.ok(
         existsSync(
           new URL(
-            "../apps/cove/foldwalk/versions/1.3.0/package/assets/maps/" +
-              edition.id +
-              ".svg",
+            "../apps/cove/foldwalk/versions/1.4.0/package/" +
+              streetMap(edition),
             import.meta.url,
           ),
         ),
       );
     }
   }
+});
+test("renamed pocket cards keep identifiable street editions and original city covers", () => {
+  const venice = cities.find((e) => e.id === "venice-w1");
+  assert.equal(
+    snapshotEdition("Venice", "My morning", [venice.stops[0].name[0]]),
+    venice,
+  );
+  assert.equal(snapshotEdition("京都", "我的手册", ["私房小店"])?.id, "kyoto");
+  assert.equal(
+    snapshotEdition("Venice", "My café only", ["My own stop"]),
+    undefined,
+  );
 });
 test("route shuffle cannot deal a solved hand; both games are needed for a postcard", () => {
   for (const roll of [0, 0.25, 0.5, 0.9999]) {
@@ -157,13 +195,13 @@ test("route shuffle cannot deal a solved hand; both games are needed for a postc
 import {
   routeDuration,
   durationLabel,
-} from "../apps/cove/foldwalk/versions/1.3.0/package/route.js";
+} from "../apps/cove/foldwalk/versions/1.4.0/package/route.js";
 import {
   scenes,
   sceneProgress,
   sceneMark,
   inFrame,
-} from "../apps/cove/foldwalk/versions/1.3.0/package/scenes.js";
+} from "../apps/cove/foldwalk/versions/1.4.0/package/scenes.js";
 test("total tour duration includes dwell and waiting time; walking excludes the first leg", () => {
   const route = routeFor(cities.find((c) => c.id === "kyoto"));
   assert.deepEqual(routeDuration(route), { total: 100, walk: 15 });
