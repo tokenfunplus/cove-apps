@@ -33,10 +33,13 @@ function compareVersions(left, right) {
   return 0;
 }
 const stableVersions = new Map();
+const publishedVersions = new Map();
 for (const release of index.releases) {
-  if (release.channel !== "stable") continue;
   const { publisher, app, version } = release.manifest;
   const key = `${publisher}/${app}`;
+  if (!publishedVersions.has(key)) publishedVersions.set(key, new Set());
+  publishedVersions.get(key).add(version);
+  if (release.channel !== "stable") continue;
   const previous = stableVersions.get(key);
   if (!previous || compareVersions(version, previous) > 0)
     stableVersions.set(key, version);
@@ -404,6 +407,17 @@ try {
     "public collection",
   );
   await screenshot("01-coveweb-collection");
+  for (const [key, versions] of publishedVersions) {
+    const detail = `${website}/apps/${key}?version=`;
+    if (versions.has("1.0.0")) {
+      assert.equal((await fetch(detail + "1.0.0")).status, 200, `Published ${key}@1.0.0 must be available`);
+    }
+    let patch = 0;
+    while (versions.has(`1.0.${patch}`)) patch++;
+    const missing = `1.0.${patch}`;
+    assert.equal((await fetch(detail + missing)).status, 404, `Unpublished ${key}@${missing} must return 404`);
+  }
+  check("Published and unknown version links match the catalog");
   for (const release of index.releases) {
     const p = release.manifest;
     const isDefault = release.channel === "stable" &&
@@ -428,12 +442,6 @@ try {
       ),
       true,
       "Displayed download digest must match the archive",
-    );
-    assert.equal(
-      (await fetch(website + `/apps/${p.publisher}/${p.app}?version=1.0.0`))
-        .status,
-      404,
-      "Legacy releases must not be offered by the browser catalog",
     );
     const bytes = await downloadPublishedArchive({ website, release, cookie: websiteCookie });
     assert.equal(

@@ -956,6 +956,74 @@
           }
         ]
       }
+    },
+    "cove/spire-of-tides": {
+      "cover": {
+        "path": "/mini-apps/cove/spire-of-tides/1.0.6/cover-38b592753b29.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "Spire of Tides. A brass bell hangs in a lighthouse above a ferry crossing a moonlit sea.",
+        "sha256": "38b592753b29f9063283a051f4d9d7f95afa9e76808b02970e9626e7df60bc03",
+        "bytes": 871046
+      },
+      "screenshots": {
+        "1.0.6": [
+          {
+            "path": "/mini-apps/cove/spire-of-tides/1.0.6/tidegate-bee62edad1d6.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The Tidegate map on floor one with the Traveler, copper key, local characters and first pickup action in the light standalone view.",
+            "caption": "Enter Tidegate, pick up the first copper key and follow the bells to bring the last ferry home.",
+            "sha256": "bee62edad1d613caac4ea7b5a90990e45259ee9e51132fcb7ff19b06f1be8c34",
+            "bytes": 481336
+          },
+          {
+            "path": "/mini-apps/cove/spire-of-tides/1.0.6/red-buoy-c406079e5958.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The first bell scene shows the ferry lantern beside a red buoy in the fog, above the actual floor-ten battle rewards.",
+            "caption": "Ring the first bell and hear the ferry answer. The log lets you revisit each stretch of its return voyage.",
+            "sha256": "c406079e595831a3fbc6493a05de18a342b8e2a83caea0639986c6739b3237eb",
+            "bytes": 1731692
+          },
+          {
+            "path": "/mini-apps/cove/spire-of-tides/1.0.6/crystal-owl-0a3ce4030a7a.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The Crystal Owl’s floor map and the live Cove sidebar comparing the equipped Star-Tooth Saber and the Mirrorleaf Rapier.",
+            "caption": "The Crystal Owl costs 96 HP with the saber or 48 HP with the rapier. Compare both weapons before committing.",
+            "sha256": "0a3ce4030a7a57d80e5cc6457b314f25f027e3f565d1d072b6d34a3be46c5eed",
+            "bytes": 699738
+          },
+          {
+            "path": "/mini-apps/cove/spire-of-tides/1.0.6/last-tide-bell-e32030c627c5.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The Traveler lands a golden critical strike on the giant Pale Tide Bellkeeper in the final bell chamber.",
+            "caption": "The fifth bellkeeper changes attacks as its bronze bell cracks. Watch the third strike and the enemy’s remaining HP.",
+            "sha256": "e32030c627c5608c96ebeca0ad44d5d6a41f553b5ec0f0945100da79b02135fe",
+            "bytes": 321438
+          },
+          {
+            "path": "/mini-apps/cove/spire-of-tides/1.0.6/crystal-owl-field-note-46dcbc82016d.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The saved Crystal Owl card with its captured map and original HP forecast above the Traveler’s currently equipped Mirrorleaf Rapier.",
+            "caption": "Keep a saved encounter in Chat. Open the sidebar to change equipment and return later to the same original field note.",
+            "sha256": "46dcbc82016d69522f42dbb9f1518b4254da61dd97ad3cd02aa5ac94a1fc14f3",
+            "bytes": 366712
+          }
+        ]
+      },
+      "videos": {
+        "1.0.6": {
+          "path": "/mini-apps/cove/spire-of-tides/1.0.6/first-bell-45d859c5e851.mp4",
+          "alt": "The first Bellkeeper falls, and the traveler hears the ferry answer as the red harbor buoy appears.",
+          "caption": "Defeat the first Bellkeeper and listen for the ferry’s three short whistles and one long reply.",
+          "sha256": "45d859c5e851c4537990bc567363ef694bed829a55ffc8b84dcfc5791f3d5ae4",
+          "bytes": 2563178
+        }
+      }
     }
   }
 }

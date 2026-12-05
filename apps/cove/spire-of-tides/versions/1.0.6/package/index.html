@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" data-localizing>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Spire of Tides</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="tower.css">
+  <link rel="stylesheet" href="music.css">
+  <script src="/cove-sdk.js"></script>
+  <script type="module" src="game.js"></script>
+</head>
+<body class="game">
+<main class="game-shell">
+  <header class="mast">
+    <div class="location">
+      <small>潮痕之塔</small>
+      <h1 id="floor-name">引潮门</h1>
+    </div>
+    <p id="region">盐风门庭 · 第 1 层</p>
+    <canvas id="sky" width="360" height="92" aria-hidden="true"></canvas>
+    <div class="hud-life" aria-label="生命">
+      <span class="heart-glyph" aria-hidden="true"></span>
+      <span class="life-label">生命</span><b id="hp">—</b>
+    </div>
+    <select id="language" class="language-select" data-language-control aria-label="Language / 语言" disabled>
+      <option value="en" lang="en">English</option>
+      <option value="zh" lang="zh-CN">中文</option>
+    </select>
+  </header>
+
+  <section id="voyage-screen" aria-labelledby="voyage-heading" hidden>
+    <div id="prologue" hidden>
+      <div class="story-art" aria-hidden="true">
+        <img data-file="reef" width="960" height="540" alt="" fetchpriority="high">
+        <img data-file="keeper" width="960" height="540" alt="" hidden>
+        <img data-file="threshold" width="960" height="540" alt="" hidden>
+        <span class="sea-mist"></span><span class="lamp-glow"></span><span class="bell-rope"></span>
+      </div>
+      <button id="story-skip" type="button">跳过序章</button>
+      <div class="story-page">
+        <div class="story-position"><small id="story-place"></small><span id="story-count"></span></div>
+        <div id="opening-story">
+          <article>
+            <h2 tabindex="-1">又是那块礁石</h2>
+            <p>「娘，那块石头，我们刚才见过。」孩子指着船头。雾里看不见岸，渡船已经在港外绕了七夜。</p>
+          </article>
+          <article aria-hidden="true">
+            <h2 tabindex="-1">船上的人认得钟声</h2>
+            <p>守闸人阿汀指向塔顶。「塔里有五口钟。舵手听见钟声，就知道该往哪儿转。你替我去敲钟，好吗？我得守在这儿。第五口一响，我就开闸接他们回家。」</p>
+          </article>
+          <article aria-hidden="true">
+            <h2 tabindex="-1">第一口钟在十层</h2>
+            <p>你推开塔门。身后，雾里传来一声船笛。只要打败十层的守钟者，敲响第一口钟，渡船就能绕过外礁，找到回港的航道。</p>
+          </article>
+        </div>
+        <div class="story-actions">
+          <button id="story-back" type="button" disabled>上一幕</button>
+          <button id="voyage-enter" class="primary" type="button">望向西闸</button>
+        </div>
+      </div>
+    </div>
+    <div class="voyage-sheet">
+      <canvas id="voyage-harbor" width="360" height="92" aria-hidden="true"></canvas>
+      <div class="voyage-copy">
+        <small id="voyage-meta"></small>
+        <h2 id="voyage-heading" tabindex="-1"></h2>
+        <p id="voyage-summary"></p>
+        <div class="voyage-actions">
+          <button id="voyage-continue" class="primary" type="button" hidden>继续冒险</button>
+          <button id="voyage-save" type="button" hidden>存档退出</button>
+          <button id="voyage-restart" type="button" hidden>重新开始</button>
+          <button id="voyage-cancel" type="button" hidden>保留当前航程</button>
+          <button id="voyage-confirm" type="button" hidden>确认重新开始</button>
+        </div>
+      </div>
+    </div>
+    <p id="voyage-error" role="status"></p>
+  </section>
+  <section class="playfield" aria-label="楼层地图">
+    <div class="board-space">
+      <div class="board-frame">
+        <canvas id="map" role="application" width="312" height="264" tabindex="0" aria-label="楼层地图。可用方向键逐格移动，也可点选人物、宝物、守卫或楼梯。" aria-describedby="map-position map-key"></canvas>
+      </div>
+    </div>
+    <section id="homecoming" aria-labelledby="homecoming-title" hidden>
+      <canvas id="homecoming-boat" class="ferry-art" width="112" height="34" aria-hidden="true"></canvas>
+      <small class="homecoming-label">五十层航程完成</small>
+      <h2 id="homecoming-title" tabindex="-1">第八天的早班船</h2>
+      <p>票亭外又挂出了早班船的木牌。青穗把热乎的早饭塞进灯儿手里。码头那头，已经有人排起了队。</p>
+      <p id="homecoming-story"></p>
+      <small id="voyage-result"></small>
+      <button id="homecoming-return" type="button">回到钟室</button>
+    </section>
+    <div class="board-log">
+      <div class="key-belt"><span class="key-glyph" aria-hidden="true"></span><p id="keys" aria-label="钥匙"></p></div>
+      <p id="status" role="status">正在读取存档…</p>
+      <button id="first-key" type="button" hidden>拾取第一把铜钥</button>
+      <button id="undo" type="button" hidden>撤销开门</button>
+    </div>
+    <section id="inspection" aria-label="地图详情" aria-live="polite" hidden></section>
+    <p id="map-position" class="sr-only" role="status" aria-atomic="true" data-verbatim></p>
+    <p id="map-key" class="sr-only">用方向键走向守卫查看战损，走向门查看钥匙。按 Enter 交战或开门。交战中按 Enter 可跳过动画，结算后按 Enter 返回地图。</p>
+  </section>
+
+  <footer class="game-controls">
+    <nav class="game-dock" aria-label="游戏菜单">
+      <button type="button" data-menu="floor" aria-haspopup="dialog" aria-controls="game-menu"><i class="dock-glyph glyph-floor" aria-hidden="true"></i>关卡</button>
+      <button type="button" data-menu="hero" aria-haspopup="dialog" aria-controls="game-menu"><i class="dock-glyph glyph-hero" aria-hidden="true"></i>角色</button>
+      <button type="button" data-menu="people" aria-haspopup="dialog" aria-controls="game-menu"><i class="dock-glyph glyph-people" aria-hidden="true"></i>人物</button>
+      <button type="button" id="guide" aria-haspopup="dialog" aria-controls="encounter"><i class="dock-glyph glyph-guide" aria-hidden="true"></i>图鉴</button>
+      <button type="button" id="voyage-open" aria-controls="voyage-screen"><i class="dock-glyph glyph-voyage" aria-hidden="true"></i>菜单</button>
+    </nav>
+  </footer>
+</main>
+
+<dialog id="game-menu" aria-labelledby="menu-title">
+  <header class="menu-head"><h2 id="menu-title">关卡</h2><button id="menu-close" type="button" aria-label="关闭菜单">×</button></header>
+  <div id="menu-body">
+    <section data-menu-page="floor" hidden>
+      <div class="floor-metrics"><div><small>楼层</small><b id="floor-count">01 / 50</b></div><div><b id="guard-count"></b><small id="seal-count"></small></div></div>
+      <div id="floor-summary"></div>
+      <div id="music-controls" data-language-control></div>
+      <h3>楼层簿</h3><div id="floor-book"></div>
+    </section>
+    <section data-menu-page="hero" hidden>
+      <div class="level-strip"><b id="hero-level">旅人等级</b><progress id="xp-bar" aria-label="本级经验" max="12" value="0"></progress><span id="hero-xp"></span></div>
+      <div class="vitals" aria-label="旅人属性"><div>生命<b id="hero-hp">—</b></div><div>攻击<b id="atk">—</b></div><div>防御<b id="def">—</b></div><div>旧金币<b id="gold">—</b></div></div>
+      <h3>随身装备</h3><div id="gear"></div>
+      <div id="hero-extra"></div><button id="lamp" type="button" hidden></button>
+    </section>
+    <section data-menu-page="people" hidden>
+      <nav class="people-tabs" aria-label="人物手记"><button type="button" data-tab="local" aria-pressed="true">本层人物</button><button type="button" data-tab="journal" aria-pressed="false">人物志</button></nav>
+      <div id="side"></div>
+    </section>
+  </div>
+</dialog>
+<dialog id="encounter" aria-labelledby="dialog-title">
+  <div class="dialog-close"><button id="close" type="button" aria-label="关闭">×</button></div>
+  <div class="portrait-wrap"><canvas id="portrait" width="256" height="100" aria-hidden="true"></canvas></div><div id="contents"></div>
+  <section id="combat-result" aria-labelledby="result-title" hidden>
+    <header class="result-banner">
+      <img class="result-beacon" src="assets/icon.png" width="192" height="192" alt="">
+      <canvas id="result-keeper" width="98" height="62" aria-hidden="true" hidden></canvas>
+      <p id="result-enemy"></p>
+      <h2 id="result-title" tabindex="-1"></h2>
+    </header>
+    <div class="result-body">
+      <p id="result-summary"></p>
+      <dl id="result-details"></dl>
+      <p id="result-extra"></p>
+      <button id="result-continue" type="button" class="primary">返回地图</button>
+    </div>
+  </section>
+</dialog>
+<dialog id="bell-passage" aria-labelledby="passage-place" aria-describedby="passage-report">
+  <div class="passage-scroll">
+    <div class="passage-art" aria-hidden="true"></div>
+    <div class="passage-page">
+      <div class="passage-meta"><span id="passage-bell"></span><span id="passage-floor"></span></div>
+      <h2 id="passage-place" tabindex="-1"></h2>
+      <p id="passage-report"></p>
+      <div class="passage-track" aria-hidden="true">
+        <span class="passage-wake"></span>
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+        <b class="passage-boat"></b>
+      </div>
+      <dl id="passage-rewards" hidden></dl>
+    </div>
+  </div>
+  <footer class="passage-actions"><button id="passage-skip" type="button" hidden></button><button id="passage-next" type="button" class="primary"></button></footer>
+</dialog>
+</body>
+</html>
