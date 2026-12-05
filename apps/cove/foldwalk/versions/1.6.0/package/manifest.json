@@ -1,0 +1,39 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "foldwalk",
+  "name": "Foldwalk",
+  "description": "Explore 344 offline walks in 68 cities. Open landmark photo postcards in Kyoto and Shanghai, play on city prints and share selected stops in Chat.",
+  "version": "1.6.0",
+  "min_host_version": "0.1.0-beta.18",
+  "entry": "index.html",
+  "icon": "assets/icon.png",
+  "capabilities": [
+    "chat.attach",
+    "images.extractText"
+  ],
+  "actions": [
+    {
+      "name": "walks.list",
+      "description": "Choose individual stops from the open walk for Chat",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "walks.list",
+    "fields": [
+      {
+        "name": "route",
+        "description": "Selected stops, planned times, bookings, notes and rain alternatives."
+      }
+    ]
+  },
+  "views": {
+    "inline": "inline.html"
+  }
+}

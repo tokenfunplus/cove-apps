@@ -268,8 +268,8 @@
         "publisher": "cove",
         "app": "foldwalk",
         "name": "Foldwalk",
-        "description": "Unfold 344 walks across 68 cities in 18 countries. Explore street maps, play on three city prints and share a pocket itinerary in Chat.",
-        "version": "1.5.0",
+        "description": "Explore 344 offline walks in 68 cities. Open landmark photo postcards in Kyoto and Shanghai, play on city prints and share selected stops in Chat.",
+        "version": "1.6.0",
         "min_host_version": "0.1.0-beta.18",
         "entry": "index.html",
         "icon": "assets/icon.png",
@@ -307,6 +307,7 @@
       "category": "Lifestyle",
       "artwork": "foldwalk",
       "features": [
+        "Preview four stops on the Kyoto and Shanghai flagship walks with 12 credited offline photo postcards and bilingual field notes",
         "Explore 344 offline walks in 68 cities, including 100 in China and 100 in Japan. Search by landmark and compare total and walking time",
         "Unfold Kyoto, Shanghai and La Boca to play directly on the artwork and collect a print study",
         "Save personal itineraries, review scanned bookings and share selected stops as a pocket Chat card"
@@ -317,11 +318,11 @@
         "Postcard collection",
         "Pocket route card"
       ],
-      "download_url": "/apps/cove/foldwalk/1.5.0.coveapp",
-      "digest": "50979b346e2f6dfa5bacad948445b05560eae112ee98bc4f8d0c6d0b11736425",
-      "source_digest": "d8edccec2595c25b746414616b0504ad3f2eea6b4b36ebfb369ea876502b5070",
-      "bytes": 29666338,
-      "package_blob_path": "mini-app-packages/cove/foldwalk/1.5.0/50979b346e2f6dfa5bacad948445b05560eae112ee98bc4f8d0c6d0b11736425/1.5.0.coveapp"
+      "download_url": "/apps/cove/foldwalk/1.6.0.coveapp",
+      "digest": "c248fae03a08506252ac5988c0836c46b441fe50160388332496430dbf7c69ac",
+      "source_digest": "5c07a92bd9f3988357a56ec89ee3f796d700e3220dd34e4cc47f28c25b6c90cb",
+      "bytes": 22846750,
+      "package_blob_path": "mini-app-packages/cove/foldwalk/1.6.0/c248fae03a08506252ac5988c0836c46b441fe50160388332496430dbf7c69ac/1.6.0.coveapp"
     },
     {
       "manifest": {

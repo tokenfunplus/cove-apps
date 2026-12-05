@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pocket folio</title>
+    <script src="/cove-sdk.js"></script>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="atlas.css" />
+    <link rel="stylesheet" href="print.css" />
+    <link rel="stylesheet" href="landmarks.css" />
+  </head>
+  <body class="card-body">
+    <article class="pocket">
+      <header>
+        <span class="brand"
+          ><img src="assets/icon.png" alt="" /><span data-copy="折页漫游"
+            >Foldwalk</span
+          ></span
+        >
+        <div class="card-tools">
+          <span data-copy="已存折页">Saved folio</span
+          ><button id="language" type="button">中文</button>
+        </div>
+      </header>
+      <main>
+        <div class="card-top">
+          <div class="card-print" aria-hidden="true"></div>
+          <div>
+            <p id="detail"></p>
+            <h1 id="card-title" data-copy="口袋路线">口袋路线</h1>
+          </div>
+          <span class="stamp" aria-hidden="true">F<br />W</span>
+        </div>
+        <small id="street-credit" class="map-credit" hidden
+          >© OpenStreetMap contributors · openstreetmap.org/copyright</small
+        >
+        <figure id="saved-print" class="saved-print" hidden></figure>
+        <div class="tabs" data-label="折页内容" aria-label="折页内容">
+          <button type="button" id="front" aria-pressed="true" data-copy="行程">
+            行程</button
+          ><button
+            type="button"
+            id="back"
+            aria-pressed="false"
+            data-copy="雨天备选"
+          >
+            雨天备选
+          </button>
+        </div>
+        <div id="card-data" aria-live="polite"></div>
+      </main>
+      <footer>
+        <button
+          id="pocket-fold"
+          type="button"
+          aria-controls="card-data"
+        ></button>
+        <button id="open" type="button" hidden data-copy="打开侧栏 ↗">
+          打开侧栏 ↗
+        </button>
+      </footer>
+    </article>
+    <script type="module" src="card.js"></script>
+  </body>
+</html>

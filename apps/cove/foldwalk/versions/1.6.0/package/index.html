@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Foldwalk</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="atlas.css" />
+    <link rel="stylesheet" href="games.css" />
+    <link rel="stylesheet" href="print.css" />
+    <link rel="stylesheet" href="landmarks.css" />
+    <script src="/cove-sdk.js"></script>
+  </head>
+  <body>
+    <main id="folio" class="folio">
+      <header class="mast">
+        <div class="brand">
+          <img src="assets/icon.png" alt="" /><span data-copy="折页漫游"
+            >Foldwalk</span
+          >
+        </div>
+        <nav data-label="手册" aria-label="手册">
+          <button id="atlas" type="button"></button
+          ><button id="passport" type="button"></button
+          ><button id="language" type="button" aria-label="Switch to Chinese">
+            中文</button
+          ><button id="library" type="button" data-copy="我的手册">
+            我的手册</button
+          ><button
+            id="new"
+            type="button"
+            class="round"
+            data-label="新建手册"
+            aria-label="新建手册"
+          >
+            ＋
+          </button>
+        </nav>
+      </header>
+      <div id="status" role="status" class="notice" hidden></div>
+      <section id="workspace" hidden>
+        <section class="studio" aria-labelledby="city">
+          <header class="imprint">
+            <span id="collection"></span><span id="edition-code"></span>
+          </header>
+          <div class="press">
+            <div class="jacket">
+              <div class="origin">
+                <span class="origin-star" aria-hidden="true">✳</span>
+                <span id="country"></span>
+              </div>
+              <h1 id="city"></h1>
+              <h2 id="title"></h2>
+              <p id="blurb"></p>
+              <div class="jacket-actions">
+                <button
+                  type="button"
+                  id="fold-toggle"
+                  class="fold-primary"
+                ></button
+                ><button type="button" id="cover-action"></button>
+              </div>
+              <button type="button" id="play" class="play-ticket" hidden>
+                <span class="ticket-emblem" aria-hidden="true">✥</span
+                ><span
+                  ><strong id="play-title"></strong
+                  ><small id="play-sub"></small></span
+                ><i aria-hidden="true">↗</i>
+              </button>
+            </div>
+            <div class="print-bed">
+              <div class="paper-stage" id="paper-stage" tabindex="0">
+                <div class="paper-shadow" aria-hidden="true"></div>
+                <div class="flip-rig">
+                  <div class="paper-space">
+                    <div
+                      id="paper"
+                      class="paper-object"
+                      aria-hidden="true"
+                    ></div>
+                  </div>
+                  <div id="map-back" class="map-back" hidden></div>
+                </div>
+                <div id="scene-glass" class="scene-glass" hidden></div>
+              </div>
+              <div class="scene-desk" id="scene-desk" hidden></div>
+              <div class="map-credit" id="map-credit" hidden>
+                OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors ·
+                openstreetmap.org/copyright
+              </div>
+              <div class="plate-key">
+                <span id="coordinates"></span
+                ><button type="button" id="flip"></button
+                ><span id="drag-key"></span>
+              </div>
+            </div>
+          </div>
+          <nav class="shelf" id="shelf" aria-label="City editions"></nav>
+        </section>
+        <section class="reader" id="reader" hidden>
+          <nav class="reader-index" id="strip" aria-label="Stops"></nav>
+          <div class="reading" id="reading" aria-live="polite"></div>
+        </section>
+        <button
+          type="button"
+          id="panel-list"
+          aria-controls="full-itinerary"
+          aria-expanded="false"
+        ></button>
+        <div class="spread" id="full-itinerary">
+          <section class="itinerary">
+            <div class="section-head">
+              <h2 data-copy="沿途停靠">沿途停靠</h2>
+              <span id="count"></span>
+            </div>
+            <ol id="stops"></ol>
+            <div class="actions">
+              <button type="button" id="add" data-copy="＋ 添加一站">
+                ＋ 添加一站</button
+              ><button type="button" id="ocr" data-copy="识别预约">
+                识别预约
+              </button>
+            </div>
+          </section>
+          <aside class="field-notes">
+            <div class="section-head">
+              <h2 data-copy="行程速览">行程速览</h2>
+              <span class="compass" aria-hidden="true">✦</span>
+            </div>
+            <div class="legend">
+              <div>
+                <small data-copy="出发">出发</small><strong id="start"></strong>
+              </div>
+              <div>
+                <small data-copy="预计结束">预计结束</small
+                ><strong id="finish"></strong>
+              </div>
+              <div>
+                <small data-copy="步行合计">步行合计</small
+                ><strong id="walking"></strong>
+              </div>
+            </div>
+            <div id="reservation-note" class="reservation-note"></div>
+          </aside>
+        </div>
+      </section>
+      <div id="layer" hidden>
+        <section
+          class="sheet"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="sheet-title"
+          tabindex="-1"
+        >
+          <header>
+            <h2 id="sheet-title"></h2>
+            <button
+              type="button"
+              id="close"
+              data-label="关闭"
+              aria-label="关闭"
+            >
+              ×
+            </button>
+          </header>
+          <div id="sheet-body"></div>
+          <p id="sheet-message" role="status" hidden></p>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
