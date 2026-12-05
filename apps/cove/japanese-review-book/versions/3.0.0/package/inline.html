@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Japanese Review Book</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="/cove-sdk.js"></script>
+    <script type="module" src="inline.js"></script>
+  </head>
+  <body class="inline" data-kind="review">
+    <main>
+      <header class="mast">
+        <div class="brand">
+          <span aria-hidden="true" class="mark">文</span>Japanese Review Book
+        </div>
+        <button type="button" class="language" id="language">简中</button>
+      </header>
+      <div class="cardnav">
+        <button type="button" id="previous" class="" data-zh="←">←</button
+        ><span id="position"></span
+        ><button type="button" id="next" class="" data-zh="→">→</button
+        ><button type="button" id="turn" class="" data-zh="揭晓答案">
+          Reveal answer</button
+        ><button type="button" id="open" class="" data-zh="在侧栏打开">
+          Open beside chat
+        </button>
+      </div>
+      <section class="snapshot">
+        <img src="coast.webp" alt="" />
+        <div class="saved-body" tabindex="0">
+          <small id="kind" class="kicker"></small>
+          <h2 id="name"></h2>
+          <p id="body"></p>
+          <p class="companion" id="companion"></p>
+          <small class="muted" id="source"></small>
+        </div>
+      </section>
+    </main>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+  </body>
+</html>
