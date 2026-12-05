@@ -80,8 +80,8 @@ with pinned Cove CLIs to verify their catalog digests before publication.
 The publication gate uses CoveWeb's limits: each complete `.coveapp` archive
 must be at most 32 MiB and the generated catalog at most 32 MiB. Public
 manifests need a nonblank name, a description string, and a capabilities array.
-CI builds four Cove CLIs from the exact source revisions recorded in the
-beta.15, beta.16, beta.17, and preview author-kit snapshots. It uses each CLI
+CI builds five Cove CLIs from the exact source revisions recorded in the
+beta.15, beta.16, beta.17, beta.18, and preview author-kit snapshots. It uses each CLI
 to validate the matching previous, stable, or preview channel's source folders
 and archives. It reruns the full test suite with the pinned preview CLI to
 exercise building, signing, and failed-build recovery. If the
@@ -93,16 +93,16 @@ CI also runs `pnpm apps:baseline` against `origin/main` for pull requests and
 the prior commit for pushes to `main`. It keeps previously published release
 entries and stable author-kit snapshot files immutable. The fixed migration
 baseline is checked even while `main` has no catalog, including on a first
-push with an all-zero prior commit. The published beta.15, beta.16, and beta.17
+push with an all-zero prior commit. The published beta.15, beta.16, beta.17, and beta.18
 stable author-kit contracts and schemas are pinned to their published bytes.
 
 For local package-parser validation, use the CLIs built from the source
 revisions in `contracts/0.1.0-beta.15/contract.json`,
-`contracts/0.1.0-beta.16/contract.json`, `contracts/0.1.0-beta.17/contract.json`, and `contracts/preview/contract.json`:
+`contracts/0.1.0-beta.16/contract.json`, `contracts/0.1.0-beta.17/contract.json`, `contracts/0.1.0-beta.18/contract.json`, and `contracts/preview/contract.json`:
 
 ```sh
 COVEAPP_CLI=/path/to/beta15/coveapp pnpm apps:validate previous
-COVEAPP_HOST_CLIS='{"0.1.0-beta.16":"/path/to/beta16/coveapp","0.1.0-beta.17":"/path/to/beta17/coveapp"}' pnpm apps:validate stable
+COVEAPP_HOST_CLIS='{"0.1.0-beta.16":"/path/to/beta16/coveapp","0.1.0-beta.17":"/path/to/beta17/coveapp","0.1.0-beta.18":"/path/to/beta18/coveapp"}' pnpm apps:validate stable
 COVEAPP_CLI=/path/to/preview/coveapp pnpm apps:validate preview
 ```
 
@@ -181,7 +181,7 @@ are assigned to them. For a new App, add its topics before running
    bytes on retry.
 
    ```sh
-   COVEAPP_HOST_CLIS='{"0.1.0-beta.15":"/path/to/beta15/coveapp","0.1.0-beta.16":"/path/to/beta16/coveapp","0.1.0-beta.17":"/path/to/beta17/coveapp"}' \
+   COVEAPP_HOST_CLIS='{"0.1.0-beta.15":"/path/to/beta15/coveapp","0.1.0-beta.16":"/path/to/beta16/coveapp","0.1.0-beta.17":"/path/to/beta17/coveapp","0.1.0-beta.18":"/path/to/beta18/coveapp"}' \
      COVEAPP_PREVIEW_CLI=/path/to/preview/coveapp \
      pnpm apps:build
    # For one signed preview release, also set COVEAPP_SIGNING_KEY=/path/to/private-key.

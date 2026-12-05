@@ -1,0 +1,17 @@
+{
+  "channel": "stable",
+  "host_version": "0.1.0-beta.18",
+  "category": "Utilities",
+  "artwork": "guilie",
+  "features": [
+    "Extract signup text from a screenshot or PDF through reviewed local OCR",
+    "Trace names, party sizes and sessions back to the original wording",
+    "Review a row beside Chat and attach a frozen, expandable roster",
+    "Export verified signups as CSV and choose English, Simplified Chinese, Spanish, French or Japanese"
+  ],
+  "sections": [
+    "Source scanner",
+    "Review queue",
+    "Roster snapshot"
+  ]
+}
