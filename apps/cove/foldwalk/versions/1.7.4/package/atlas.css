@@ -99,11 +99,30 @@
   text-wrap: balance;
 }
 .jacket p {
+  display: grid;
   font-size: clamp(12px, 1.04vw, 15px);
   line-height: 1.6;
   margin: 15px 0 0;
   color: #4f574c;
   max-width: 34ch;
+}
+.jacket p > span,
+.toggle-labels > span {
+  grid-area: 1 / 1;
+}
+.jacket p.show-hint #route-blurb,
+.jacket p:not(.show-hint) #cover-hint,
+.toggle-labels[aria-expanded="true"] > :first-child,
+.toggle-labels[aria-expanded="false"] > :last-child {
+  visibility: hidden;
+}
+.toggle-labels {
+  display: inline-grid;
+  place-items: center;
+}
+.toggle-labels:active,
+.station-controls button:active {
+  transform: none;
 }
 .jacket-actions {
   display: flex;
@@ -327,6 +346,10 @@ button.fold-primary:hover {
   background: var(--card);
   border: 1px solid var(--line);
 }
+.folio:has(.reading-stop) {
+  min-height: calc(100dvh + var(--reader-scroll, 0px));
+  overflow-anchor: none;
+}
 .reader-index {
   display: flex;
   align-items: stretch;
@@ -411,6 +434,16 @@ button.fold-primary:hover {
 }
 .reader-arrow {
   min-width: 34px;
+}
+.station-controls {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 5px;
+  align-items: center;
+  padding: 10px clamp(11px, 2vw, 28px) 0;
+}
+.station-controls button {
+  font-size: 12px;
 }
 .stamp-button {
   color: var(--accent);
@@ -989,7 +1022,7 @@ button.fold-primary:hover {
     0 100%
   );
 }
-.pocket footer #pocket-fold {
+.pocket header #pocket-fold {
   font-size: 11px;
   background: transparent;
 }

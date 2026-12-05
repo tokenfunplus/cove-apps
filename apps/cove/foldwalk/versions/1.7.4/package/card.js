@@ -78,9 +78,8 @@ function render() {
   plate.classList.add("turn");
   $("card-data").replaceChildren();
   $("card-data").hidden = compact;
-  $("pocket-fold").textContent = compact
-    ? tr("Unfold stops →", "展开站点 →")
-    : tr("Fold away stops", "收起站点");
+  $("expand-stops").textContent = tr("Unfold stops →", "展开站点 →");
+  $("collapse-stops").textContent = tr("Fold away stops", "收起站点");
   $("pocket-fold").setAttribute("aria-expanded", String(!compact));
   $("pocket-fold").hidden = !item;
   document.querySelector(".pocket").classList.toggle("compact", compact);

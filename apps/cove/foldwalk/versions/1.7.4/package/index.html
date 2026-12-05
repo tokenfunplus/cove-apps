@@ -51,13 +51,13 @@
               </div>
               <h1 id="city"></h1>
               <h2 id="title"></h2>
-              <p id="blurb"></p>
+              <p id="blurb"><span id="route-blurb"></span><span id="cover-hint"></span></p>
               <div class="jacket-actions">
                 <button
                   type="button"
                   id="fold-toggle"
-                  class="fold-primary"
-                ></button
+                  class="fold-primary toggle-labels"
+                ><span id="unfold-label"></span><span id="refold-label"></span></button
                 ><button type="button" id="cover-action"></button>
               </div>
               <button type="button" id="play" class="play-ticket" hidden>
@@ -106,6 +106,11 @@
         </section>
         <section class="reader" id="reader" hidden>
           <nav class="reader-index" id="strip" aria-label="Stops"></nav>
+          <div class="station-controls" id="station-controls">
+            <small class="folio-label" id="field-label"></small>
+            <button type="button" class="reader-arrow" id="previous-stop">←</button>
+            <button type="button" class="reader-arrow" id="next-stop">→</button>
+          </div>
           <div class="reading" id="reading" aria-live="polite"></div>
         </section>
         <button

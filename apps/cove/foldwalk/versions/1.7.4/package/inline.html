@@ -19,7 +19,8 @@
           ></span
         >
         <div class="card-tools">
-          <span data-copy="已存折页">Saved folio</span
+          <button id="pocket-fold" class="toggle-labels" type="button" aria-controls="card-data"
+            ><span id="expand-stops"></span><span id="collapse-stops"></span></button
           ><button id="language" type="button">中文</button>
         </div>
       </header>
@@ -51,11 +52,6 @@
         <div id="card-data" aria-live="polite"></div>
       </main>
       <footer>
-        <button
-          id="pocket-fold"
-          type="button"
-          aria-controls="card-data"
-        ></button>
         <button id="open" type="button" hidden data-copy="打开侧栏 ↗">
           打开侧栏 ↗
         </button>

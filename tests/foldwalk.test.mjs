@@ -7,7 +7,7 @@ import {
   schedule,
   stopItems,
   ticketDraft,
-} from "../apps/cove/foldwalk/versions/1.7.2/package/route.js";
+} from "../apps/cove/foldwalk/versions/1.7.4/package/route.js";
 import {
   editions as cities,
   countries,
@@ -19,9 +19,9 @@ import {
   artwork,
   streetMap,
   cityOf,
-} from "../apps/cove/foldwalk/versions/1.7.2/package/cities.js";
-import { trailPoints } from "../apps/cove/foldwalk/versions/1.7.2/package/trail.js";
-import { useLanguage } from "../apps/cove/foldwalk/versions/1.7.2/package/i18n.js";
+} from "../apps/cove/foldwalk/versions/1.7.4/package/cities.js";
+import { trailPoints } from "../apps/cove/foldwalk/versions/1.7.4/package/trail.js";
+import { useLanguage } from "../apps/cove/foldwalk/versions/1.7.4/package/i18n.js";
 import { existsSync, readFileSync } from "node:fs";
 test("each city has a printable plate and four bilingual, plottable stops", () => {
   assert.equal(cities.length, 344);
@@ -37,7 +37,7 @@ test("each city has a printable plate and four bilingual, plottable stops", () =
       assert.ok(
         existsSync(
           new URL(
-            "../apps/cove/foldwalk/versions/1.7.2/package/" + artwork(city),
+            "../apps/cove/foldwalk/versions/1.7.4/package/" + artwork(city),
             import.meta.url,
           ),
         ),
@@ -109,7 +109,7 @@ import {
   correctPrefix,
   earned,
   foundMark,
-} from "../apps/cove/foldwalk/versions/1.7.2/package/games.js";
+} from "../apps/cove/foldwalk/versions/1.7.4/package/games.js";
 test("country editions have distinct stops, matching snapshot artwork and offline street plates", () => {
   assert.equal(countries.length, 18);
   assert.equal(placeCount, 1376);
@@ -142,7 +142,7 @@ test("country editions have distinct stops, matching snapshot artwork and offlin
         if (route.plate) {
           const sprite = readFileSync(
             new URL(
-              "../apps/cove/foldwalk/versions/1.7.2/package/" + route.plate,
+              "../apps/cove/foldwalk/versions/1.7.4/package/" + route.plate,
               import.meta.url,
             ),
             "utf8",
@@ -169,7 +169,7 @@ test("country editions have distinct stops, matching snapshot artwork and offlin
       assert.ok(
         existsSync(
           new URL(
-            "../apps/cove/foldwalk/versions/1.7.2/package/" +
+            "../apps/cove/foldwalk/versions/1.7.4/package/" +
               streetMap(edition),
             import.meta.url,
           ),
@@ -208,13 +208,13 @@ test("route shuffle cannot deal a solved hand; both games are needed for a postc
 import {
   routeDuration,
   durationLabel,
-} from "../apps/cove/foldwalk/versions/1.7.2/package/route.js";
+} from "../apps/cove/foldwalk/versions/1.7.4/package/route.js";
 import {
   scenes,
   sceneProgress,
   sceneMark,
   inFrame,
-} from "../apps/cove/foldwalk/versions/1.7.2/package/scenes.js";
+} from "../apps/cove/foldwalk/versions/1.7.4/package/scenes.js";
 test("total tour duration includes dwell and waiting time; walking excludes the first leg", () => {
   const route = routeFor(cities.find((c) => c.id === "kyoto"));
   assert.deepEqual(routeDuration(route), { total: 100, walk: 15 });
@@ -249,8 +249,8 @@ import {
   landmarkSeries,
   photosForStop,
   photoURL,
-} from "../apps/cove/foldwalk/versions/1.7.2/package/landmarks.js";
-import { credits } from "../apps/cove/foldwalk/versions/1.7.2/package/photo-credits.js";
+} from "../apps/cove/foldwalk/versions/1.7.4/package/landmarks.js";
+import { credits } from "../apps/cove/foldwalk/versions/1.7.4/package/photo-credits.js";
 
 test("landmark postcards resolve by reviewed stop name in either language and keep their photo credits", () => {
   const ids = new Set();
@@ -275,7 +275,7 @@ test("landmark postcards resolve by reviewed stop name in either language and ke
         assert.ok(
           existsSync(
             new URL(
-              "../apps/cove/foldwalk/versions/1.7.2/package/" + photoURL(photo),
+              "../apps/cove/foldwalk/versions/1.7.4/package/" + photoURL(photo),
               import.meta.url,
             ),
           ),
@@ -297,7 +297,7 @@ test("landmark postcards resolve by reviewed stop name in either language and ke
 
 test("edited legacy folios retain reverse walking legs and request times for new neighbours", async () => {
   const { changeStopOrder } = await import(
-    "../apps/cove/foldwalk/versions/1.7.2/package/route.js"
+    "../apps/cove/foldwalk/versions/1.7.4/package/route.js"
   );
   const original = routeFor(cities.find((e) => e.id === "kyoto"));
   const swapped = changeStopOrder(original, 0, 1);

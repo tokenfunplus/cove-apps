@@ -106,6 +106,7 @@ function panelOutline(show) {
 $("panel-list").onclick = () =>
   panelOutline($("workspace").dataset.allStops !== "true");
 function resetPaper() {
+  $("folio").style.removeProperty("--reader-scroll");
   panelOutline(false);
   opened = false;
   reversed = false;
@@ -253,21 +254,54 @@ function drawBack(r, city) {
     pin.style.left = x + "%";
     pin.style.top = y + "%";
     pin.setAttribute("aria-label", r.stops[i].name);
-    pin.setAttribute("aria-pressed", String(i === station));
     pin.title = r.stops[i].name;
     map.append(pin);
   });
-  map.append(
-    node(
-      "small",
-      "back-footer",
-      r.city + "   /   " + (r.stops[station]?.name ?? ""),
-    ),
-  );
+  map.append(node("small", "back-footer"));
 }
+$("previous-stop").onclick = (event) => stepStation(-1, event);
+$("next-stop").onclick = (event) => stepStation(1, event);
+function stepStation(step, event) {
+  readStation(station + step);
+  if (event.detail === 0) focusStationTab();
+}
+function focusStationTab() {
+  const strip = $("strip");
+  const tab = strip.children[station];
+  tab.focus({ preventScroll: true });
+  const bounds = strip.getBoundingClientRect();
+  const target = tab.getBoundingClientRect();
+  if (target.left < bounds.left) strip.scrollLeft += target.left - bounds.left;
+  else if (target.right > bounds.right)
+    strip.scrollLeft += target.right - bounds.right;
+}
+function stationKeys(event) {
+  const key = event.key;
+  if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(key)) return;
+  const button = event.target.closest(".station-tab, .trail-pin");
+  if (!button) return;
+  const pins = button.classList.contains("trail-pin");
+  const buttons = event.currentTarget.querySelectorAll(
+    pins ? ".trail-pin" : ".station-tab",
+  );
+  const from = Array.from(buttons).indexOf(button);
+  const last = buttons.length - 1;
+  let to = key === "Home" ? 0 : last;
+  if (key === "ArrowLeft") to = Math.max(0, from - 1);
+  if (key === "ArrowRight") to = Math.min(last, from + 1);
+  event.preventDefault();
+  readStation(to);
+  if (pins) buttons[to].focus({ preventScroll: true });
+  else focusStationTab();
+}
+$("strip").addEventListener("keydown", stationKeys);
+$("map-back").addEventListener("keydown", stationKeys);
 $("fold-toggle").onclick = () => setOpen(!opened);
 function setOpen(value) {
-  if (!value) reversed = false;
+  if (!value) {
+    reversed = false;
+    $("folio").style.removeProperty("--reader-scroll");
+  }
   opened = value;
   refreshPaper(routeNow());
   paper.fold(value);
@@ -276,6 +310,9 @@ function readStation(index, move = false) {
   const r = routeNow();
   if (index < 0 || index >= r.stops.length) return;
   const wasOpen = opened;
+  // A shorter field note must leave room for the viewport at its current offset.
+  if (wasOpen && !move)
+    $("folio").style.setProperty("--reader-scroll", window.scrollY + "px");
   station = index;
   opened = true;
   refreshPaper(r);
@@ -312,9 +349,6 @@ function refreshPaper(r) {
   const edition = editionFor(r.edition);
   station = Math.min(station, Math.max(0, r.stops.length - 1));
   const active = r.stops[station];
-  $("fold-toggle").textContent = opened
-    ? tr("Fold it back  ↤", "收起折页  ↤")
-    : tr("Unfold the map  →", "展开折页  →");
   $("fold-toggle").setAttribute("aria-expanded", String(opened));
   $("paper-stage").setAttribute(
     "aria-label",
@@ -328,27 +362,20 @@ function refreshPaper(r) {
   $("paper-stage").classList.toggle("is-open", opened);
   $("paper-stage").classList.toggle("reverse", reversed);
   const printed = !current && scenes[edition?.id];
-  if (printed) {
-    $("blurb").textContent = phrase(opened ? edition.blurb : printed.hint);
-    if (!opened)
-      $("fold-toggle").textContent = tr(
-        "Pull open the print →",
-        "拉开这张版画 →",
-      );
-  }
+  $("blurb").classList.toggle("show-hint", Boolean(printed && !opened));
   // Both faces share one footprint, including the notes beneath a featured print.
   printStudy.sync(
     printed ? edition : null,
     printed ? marksFor(edition.id) : null,
-    Boolean(printed && opened),
+    Boolean(printed),
   );
-  $("scene-glass").inert = reversed;
-  $("scene-desk").inert = reversed;
-  $("map-caption").hidden = !printed || !opened;
-  $("map-caption").inert = !reversed;
-  if (printed && opened) {
+  $("scene-glass").inert = !opened || reversed;
+  $("scene-desk").inert = !opened || reversed;
+  $("map-caption").hidden = !printed;
+  $("map-caption").inert = opened && !reversed;
+  if (printed) {
     $("map-stop-number").textContent =
-      tr("MAP STOP", "地图站点") + "  /  " + String(station + 1).padStart(2, "0");
+      tr("STOP", "站点") + "  /  " + String(station + 1).padStart(2, "0");
     $("map-stop-name").textContent = active?.name ?? "";
   }
   $("map-back").hidden = false;
@@ -357,7 +384,10 @@ function refreshPaper(r) {
   $("flip").setAttribute("aria-pressed", String(reversed));
   $("turn-print").textContent = tr("↶ View illustration", "↶ 看版画");
   $("turn-map").textContent = tr("↶ Turn over", "↶ 翻到背面");
-  drawBack(r, edition);
+  $("map-back").querySelector(".back-footer").textContent =
+    r.city + "   /   " + (active?.name ?? "");
+  for (const [i, pin] of $("map-back").querySelectorAll(".trail-pin").entries())
+    pin.setAttribute("aria-pressed", String(i === station));
   const mapNeedsCredit = $("map-back").classList.contains("street-map");
   const printNeedsCredit = Boolean(edition?.points && !edition.illustration);
   $("map-credit").hidden = !mapNeedsCredit && !printNeedsCredit;
@@ -372,35 +402,22 @@ function refreshPaper(r) {
   $("workspace").classList.toggle("reading-stop", opened);
   panelOutline(opened && $("workspace").dataset.allStops === "true");
   paper.focus(opened ? station : -1);
-  const strip = $("strip"),
-    reading = $("reading");
-  strip.replaceChildren();
+  const reading = $("reading");
+  for (const [i, tab] of Array.from($("strip").children).entries())
+    tab.setAttribute("aria-pressed", String(i === station));
+  $("station-controls").hidden = !active;
+  $("field-label").textContent =
+    tr("FIELD NOTE", "沿途手记") + "  /  " + String(station + 1).padStart(2, "0");
+  $("previous-stop").disabled = station === 0;
+  $("next-stop").disabled = station >= r.stops.length - 1;
   reading.replaceChildren();
   if (!opened) return;
   if (!active) {
     reading.append(node("p", "empty", t("尚未安排站点")));
     return;
   }
-  r.stops.forEach((stop, i) => {
-    const b = btn("", () => readStation(i), "station-tab");
-    b.setAttribute("aria-pressed", String(i === station));
-    b.append(
-      node("i", null, String(i + 1).padStart(2, "0")),
-      node("span", null, stop.name),
-    );
-    strip.append(b);
-  });
   const entry = node("div", "entry");
-  entry.append(
-    node(
-      "small",
-      "folio-label",
-      tr("FIELD NOTE", "沿途手记") +
-        "  /  " +
-        String(station + 1).padStart(2, "0"),
-    ),
-    node("h2", null, active.name),
-  );
+  entry.append(node("h2", null, active.name));
   entry.append(
     node(
       "p",
@@ -450,13 +467,6 @@ function refreshPaper(r) {
   }
   if (current)
     nav.append(btn(tr("Edit stop", "编辑站点"), () => editStop(station)));
-  const prev = btn("←", () => readStation(station - 1), "reader-arrow"),
-    next = btn("→", () => readStation(station + 1), "reader-arrow");
-  prev.setAttribute("aria-label", tr("Previous stop", "上一站"));
-  next.setAttribute("aria-label", tr("Next stop", "下一站"));
-  prev.disabled = station === 0;
-  next.disabled = station === r.stops.length - 1;
-  nav.append(prev, next);
   reading.append(entry, nav);
 }
 
@@ -867,9 +877,15 @@ function render() {
   $("country").textContent = edition
     ? phrase(edition.country)
     : tr("Personal collection", "我的收藏");
-  $("blurb").textContent = edition
+  const printed = !current && scenes[edition?.id];
+  $("cover-hint").textContent = printed ? phrase(printed.hint) : "";
+  $("unfold-label").textContent = printed
+    ? tr("Pull open the print →", "拉开这张版画 →")
+    : tr("Unfold the map  →", "展开折页  →");
+  $("refold-label").textContent = tr("Fold it back  ↤", "收起折页  ↤");
+  $("route-blurb").textContent = edition
     ? edition.blurb
-      ? phrase((!current && scenes[edition.id]?.hint) || edition.blurb)
+      ? phrase(edition.blurb)
       : tr(
           "From " +
             edition.stops[0].name[0] +
@@ -920,6 +936,19 @@ function render() {
     "地图寻踪 · 路线重排 · 明信片",
   );
   shelf($("shelf"), edition, chooseCity, atlas, compareCity);
+  drawBack(r, edition);
+  $("strip").replaceChildren(
+    ...r.stops.map((stop, i) => {
+      const tab = btn("", () => readStation(i), "station-tab");
+      tab.append(
+        node("i", null, String(i + 1).padStart(2, "0")),
+        node("span", null, stop.name),
+      );
+      return tab;
+    }),
+  );
+  $("previous-stop").setAttribute("aria-label", tr("Previous stop", "上一站"));
+  $("next-stop").setAttribute("aria-label", tr("Next stop", "下一站"));
   refreshPaper(r);
   $("start").textContent = r.start;
   $("finish").textContent = rows.length ? clock(rows.at(-1).end) : "—";
