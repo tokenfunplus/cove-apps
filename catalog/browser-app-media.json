@@ -402,49 +402,40 @@
       "screenshots": {
         "1.0.3": [
           {
-            "path": "/mini-apps/cove/guilie/1.0.3/signup-scanner-0e97e23e9066.webp",
-            "width": 1440,
-            "height": 810,
+            "path": "/mini-apps/cove/guilie/1.0.3/signup-scanner-6444510b58d4.webp",
+            "width": 2880,
+            "height": 1620,
             "alt": "The Rowmark source scanner highlights Saturday morning in a sample signup and matches it to the Session field.",
             "caption": "Choose a field in the scanner to see the words that supplied it.",
-            "sha256": "0e97e23e906636bd38c1aa2a96eda636dfa4fc1be615e77ed334e52e1b97f3a6",
-            "bytes": 63330
+            "sha256": "6444510b58d4045ec7478a1aa27f19a00c6c74c57c2d6b2790128bbd5ad5aaf3",
+            "bytes": 751320
           },
           {
-            "path": "/mini-apps/cove/guilie/1.0.3/screenshot-to-rows-84d9f4d438cc.webp",
-            "width": 1440,
-            "height": 810,
-            "alt": "Cove’s OCR review and the Rowmark import preview show the same signups from Maya Chen and Leo Ortiz.",
-            "caption": "Review the recognized text before adding candidate rows to the roster.",
-            "sha256": "84d9f4d438cc595a84be718e5dfe4f8c995c21a6c6284381084140da243f8c14",
-            "bytes": 62422
+            "path": "/mini-apps/cove/guilie/1.0.3/screenshot-to-rows-3826bb5bddbd.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "The Rowmark import dialog displays the recognized messages from Maya Chen and Leo Ortiz above a preview of their two roster rows.",
+            "caption": "Check the names, party sizes and sessions against the recognized text before adding both rows.",
+            "sha256": "3826bb5bddbd12022b5d183f3839f72bdb704af22fca8c8b9deb02aba9bd9ef5",
+            "bytes": 462728
           },
           {
-            "path": "/mini-apps/cove/guilie/1.0.3/verify-against-source-80c7dd7c33eb.webp",
-            "width": 1440,
-            "height": 810,
+            "path": "/mini-apps/cove/guilie/1.0.3/verify-against-source-e9c3bc948663.webp",
+            "width": 2880,
+            "height": 1620,
             "alt": "A six-row workshop roster beside Nora Park’s source message, with “Two of us” highlighted and her session left open.",
             "caption": "Select a cell to trace its value to the original message and resolve missing details.",
-            "sha256": "80c7dd7c33eb6adf0f868fd4098861148c42b1a0c7214a35faa43ff9ed674147",
-            "bytes": 72774
+            "sha256": "e9c3bc9486632096a18dad8b2bb83637155569306fd1b003fc46139d79b00c81",
+            "bytes": 614850
           },
           {
-            "path": "/mini-apps/cove/guilie/1.0.3/review-beside-chat-2ba596636cae.webp",
-            "width": 1440,
-            "height": 810,
-            "alt": "Rowmark’s review queue is open beside a Cove conversation, with Nora Park’s editable signup and highlighted source.",
-            "caption": "Keep the conversation in view while you check and edit one signup at a time.",
-            "sha256": "2ba596636cae11d0080e8925a25a78a5f750a0774d17a44262898bf086c31b3e",
-            "bytes": 76444
-          },
-          {
-            "path": "/mini-apps/cove/guilie/1.0.3/share-a-snapshot-cdbf7df8e3a7.webp",
-            "width": 1440,
-            "height": 810,
+            "path": "/mini-apps/cove/guilie/1.0.3/share-a-snapshot-8a2cef3020b9.webp",
+            "width": 2880,
+            "height": 1620,
             "alt": "The Cove reply shows two selected signups. Nora Park’s expanded row includes her original workshop message.",
             "caption": "Expand a shared row in Chat to read the exact quote saved with that reply.",
-            "sha256": "cdbf7df8e3a77da15cbf010265ef3426723168a6018a6560d499b3e378e9dfec",
-            "bytes": 38914
+            "sha256": "8a2cef3020b963949566a7cd4315bfce1b863339901a0639dadb83a5b6fb9735",
+            "bytes": 403298
           }
         ]
       }
