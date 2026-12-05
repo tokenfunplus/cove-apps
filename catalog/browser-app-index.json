@@ -400,6 +400,72 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "guilie",
+        "name": "Rowmark · 归列",
+        "description": "Turn signup screenshots into a roster, trace each field to its source, and share verified rows in Cove Chat.",
+        "version": "1.0.2",
+        "min_host_version": "0.1.0-beta.18",
+        "entry": "index.html",
+        "icon": "assets/icon.png",
+        "capabilities": [
+          "images.extractText",
+          "files.open",
+          "ai.generate",
+          "files.save",
+          "chat.attach"
+        ],
+        "actions": [
+          {
+            "name": "rows.selected",
+            "description": "Choose verified signups with their source quotes",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "rows.selected",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Reviewed name, party size, session and original quote."
+            }
+          ]
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Utilities",
+      "artwork": "guilie",
+      "features": [
+        "Extract signup text from a screenshot or PDF through reviewed local OCR",
+        "Trace names, party sizes and sessions back to the original wording",
+        "Review a row beside Chat and attach a frozen, expandable roster",
+        "Export verified signups as CSV and choose English, Simplified Chinese, Spanish, French or Japanese"
+      ],
+      "sections": [
+        "Source scanner",
+        "Review queue",
+        "Roster snapshot"
+      ],
+      "download_url": "/apps/cove/guilie/1.0.2.coveapp",
+      "digest": "25ca612bf88bb09e78c0945666d3b9282599acb9f53f6c083cdf603fea6879b1",
+      "source_digest": "ec12f61d140f57a29e4bf486d592af82622bfd7e02de038d2e72c9945a37853c",
+      "bytes": 50520,
+      "package_blob_path": "mini-app-packages/cove/guilie/1.0.2/25ca612bf88bb09e78c0945666d3b9282599acb9f53f6c083cdf603fea6879b1/1.0.2.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "interview-notes",
         "name": "Interview Notes",
         "description": "Review a local transcript, organize interview notes, and share exact excerpts with Cove Chat.",
