@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
-function script(file, version = "1.0.2") {
+function script(file, version = "1.0.3") {
   return readFileSync(
     new URL(
       "../apps/cove/guilie/versions/" + version + "/package/" + file,
