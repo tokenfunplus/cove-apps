@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {actOnTile, canQuickFight, encounter, newRun, quickFight, tiles} from '../apps/cove/spire-of-tides/versions/1.0.6/package/adventure.js';
-import {activeFormation} from '../apps/cove/spire-of-tides/versions/1.0.6/package/tactics.js';
+import {actOnTile, canQuickFight, encounter, newRun, quickFight, tiles} from '../apps/cove/spire-of-tides/versions/1.0.0/package/adventure.js';
+import {activeFormation} from '../apps/cove/spire-of-tides/versions/1.0.0/package/tactics.js';
 
 function beside(floor, target) {
   const state = Object.assign(newRun(), {floor, highest:floor, atk:180, def:180});

@@ -19,7 +19,7 @@ import { isDeepStrictEqual } from "node:util";
 import { validateAppClassification } from "./app-classification.mjs";
 import { archiveResources } from "./zip-manifest.mjs";
 import { packageBlobPath } from "./blob-store.mjs";
-import { addedBlobReleaseKeys, readCatalogAtRef } from "./publication-baseline.mjs";
+import { addedBlobReleaseKeys, readCatalogAtRef, releaseKey } from "./publication-baseline.mjs";
 
 const project = fileURLToPath(new URL("../", import.meta.url));
 const format = "cove.browser-app/1";
@@ -361,6 +361,14 @@ export async function browserDistribution({
   if (previous.size !== prior.releases.length) throw new Error("Duplicate indexed release.");
   const all = await appVersions(root);
   const published = all.filter((item) => item.metadata);
+  const unlistedPath = join(root, "catalog", "unlisted-releases.json");
+  const unlisted = await exists(unlistedPath) ? await readJSON(unlistedPath) : [];
+  if (!Array.isArray(unlisted) || new Set(unlisted).size !== unlisted.length)
+    throw new Error("Expected a list of unique unlisted release identities.");
+  const publishedKeys = new Set(published.map(releaseKey));
+  for (const key of unlisted) {
+    if (!publishedKeys.has(key)) throw new Error(`Unknown unlisted release: ${key}`);
+  }
   const classificationPath = join(root, "catalog", "app-categories.json");
   const classification = await exists(classificationPath) ? await readJSON(classificationPath) : undefined;
   if (classification === undefined && prior.classification !== undefined)
@@ -462,11 +470,12 @@ export async function browserDistribution({
         throw new Error(`Unindexed release archive: ${relative(root, path).split(sep).join("/")}`);
     const output = { format, releases };
     if (classification !== undefined) output.classification = classification;
+    if (unlisted.length) output.unlisted_releases = unlisted;
     const outputBytes = Buffer.from(JSON.stringify(output, null, 2) + "\n");
     if (outputBytes.length > maxIndexBytes)
       throw new Error("Browser App index exceeds the website's 32 MiB limit.");
     if (!writeIndex && JSON.stringify(prior) !== JSON.stringify(output))
-      throw new Error("Catalog differs from App source, classification, or release archive.");
+      throw new Error("Catalog differs from App source, storefront settings, or release archive.");
     if (mode === "validate" || mode === "build") {
       for (const item of all) {
         const selectedChannel = item.metadata?.channel ?? "preview";

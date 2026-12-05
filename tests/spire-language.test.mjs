@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {newRun,describe} from '../apps/cove/spire-of-tides/versions/1.0.6/package/adventure.js';
+import {newRun,describe} from '../apps/cove/spire-of-tides/versions/1.0.0/package/adventure.js';
 import {playCampaign} from '../apps/cove/spire-of-tides/tools/play-campaign.mjs';
-import {formatRecord} from '../apps/cove/spire-of-tides/versions/1.0.6/package/record-format.js';
-import {translate} from '../apps/cove/spire-of-tides/versions/1.0.6/package/translate.js';
-import {floorName} from '../apps/cove/spire-of-tides/versions/1.0.6/package/world.js';
+import {formatRecord} from '../apps/cove/spire-of-tides/versions/1.0.0/package/record-format.js';
+import {translate} from '../apps/cove/spire-of-tides/versions/1.0.0/package/translate.js';
+import {floorName} from '../apps/cove/spire-of-tides/versions/1.0.0/package/world.js';
 
 test('English UI preserves every attack breakpoint and keeps a saved message available in Chinese', () => {
   const message='攻击 +1（至 124）可少打 1 轮，预计损血降至 152。';

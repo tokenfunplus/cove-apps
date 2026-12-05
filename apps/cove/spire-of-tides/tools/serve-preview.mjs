@@ -3,8 +3,8 @@ import {readFile} from 'node:fs/promises';
 import {extname} from 'node:path';
 import './build-first-floor.mjs';
 import {playCampaign} from './play-campaign.mjs';
-import {tiles,safePath,actOnTile} from '../versions/1.0.6/package/adventure.js';
-const game=new URL('../versions/1.0.6/package/',import.meta.url);
+import {tiles,safePath,actOnTile} from '../versions/1.0.0/package/adventure.js';
+const game=new URL('../versions/1.0.0/package/',import.meta.url);
 const artifact=new URL('../../../../.artifacts/spire-of-tides/floor-01.html',import.meta.url);
 const contentTypes={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.json':'application/json'};
 const server=createServer(async(req,res)=>{

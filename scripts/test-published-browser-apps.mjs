@@ -12,6 +12,7 @@ import { resolve, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import index from "../catalog/browser-app-index.json" with { type: "json" };
 import { downloadPublishedArchive } from "./published-download.mjs";
+import { releaseKey } from "./publication-baseline.mjs";
 const repo = resolve(process.env.COVE_REPO_DIR ?? "../cove");
 const { debugPort, debuggerSocket, boundedCDP, callBrowserFunction } =
   await import(pathToFileURL(join(repo, "scripts/browser-test-transport.mjs")));
@@ -34,7 +35,9 @@ function compareVersions(left, right) {
 }
 const stableVersions = new Map();
 const publishedVersions = new Map();
-for (const release of index.releases) {
+const unlisted = new Set(index.unlisted_releases ?? []);
+const visibleReleases = index.releases.filter((release) => !unlisted.has(releaseKey(release)));
+for (const release of visibleReleases) {
   const { publisher, app, version } = release.manifest;
   const key = `${publisher}/${app}`;
   if (!publishedVersions.has(key)) publishedVersions.set(key, new Set());
@@ -407,6 +410,17 @@ try {
     "public collection",
   );
   await screenshot("01-coveweb-collection");
+  for (const key of unlisted) {
+    const [publisher, app, version] = key.split("/");
+    const detail = `${website}/apps/${publisher}/${app}?version=${version}`;
+    const download = `${website}/apps/${key}.coveapp`;
+    const headers = websiteCookie ? { Cookie: websiteCookie } : {};
+    for (const [url, method] of [[detail, "GET"], [download, "HEAD"], [download, "GET"]]) {
+      const response = await fetch(url, { method, headers, redirect: "manual" });
+      await response.body?.cancel();
+      assert.equal(response.status, 404, `Unlisted ${key} must return 404 for ${method} ${url}`);
+    }
+  }
   for (const [key, versions] of publishedVersions) {
     const detail = `${website}/apps/${key}?version=`;
     if (versions.has("1.0.0")) {
@@ -418,7 +432,7 @@ try {
     assert.equal((await fetch(detail + missing)).status, 404, `Unpublished ${key}@${missing} must return 404`);
   }
   check("Published and unknown version links match the catalog");
-  for (const release of index.releases) {
+  for (const release of visibleReleases) {
     const p = release.manifest;
     const isDefault = release.channel === "stable" &&
       stableVersions.get(`${p.publisher}/${p.app}`) === p.version;
@@ -454,10 +468,10 @@ try {
   check(
     "Production collection, published detail pages and exact downloadable archives",
   );
-  const japanese = index.releases.find(
+  const japanese = visibleReleases.find(
       (r) => r.manifest.app === "japanese-review-book",
     ),
-    reading = index.releases.find((r) => r.manifest.app === "reading-inbox");
+    reading = visibleReleases.find((r) => r.manifest.app === "reading-inbox");
   // Immutable pre-publication browser v1 code fixture, without any user data.
   let book = await install(
     await readFile("tests/fixtures/japanese-review-book-browser-v1.coveapp"),

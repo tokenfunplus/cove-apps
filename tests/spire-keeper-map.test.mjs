@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {newRun} from '../apps/cove/spire-of-tides/versions/1.0.6/package/adventure.js';
-import {campaignFloor} from '../apps/cove/spire-of-tides/versions/1.0.6/package/campaign.js';
-import {keeperHit} from '../apps/cove/spire-of-tides/versions/1.0.6/package/map-art.js';
-import {drawRegionalKeeper,regionalSize} from '../apps/cove/spire-of-tides/versions/1.0.6/package/regional-keepers.js';
-import {residentSpots} from '../apps/cove/spire-of-tides/versions/1.0.6/package/people.js';
+import {newRun} from '../apps/cove/spire-of-tides/versions/1.0.0/package/adventure.js';
+import {campaignFloor} from '../apps/cove/spire-of-tides/versions/1.0.0/package/campaign.js';
+import {keeperHit} from '../apps/cove/spire-of-tides/versions/1.0.0/package/map-art.js';
+import {drawRegionalKeeper,regionalSize} from '../apps/cove/spire-of-tides/versions/1.0.0/package/regional-keepers.js';
+import {residentSpots} from '../apps/cove/spire-of-tides/versions/1.0.0/package/people.js';
 
 test('regional keepers can be inspected on their visible silhouettes and leave the map after the fight',()=>{
   const state=newRun();

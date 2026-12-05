@@ -1,13 +1,13 @@
 // Traverse the campaign using the same movement, spending and combat rules as the UI.
 import {pathToFileURL} from 'node:url';
-import {newRun,tiles,tileAt,safePath,visit,purchase,actOnTile,revisit,residentsHere,canBindSeal,bindSeal} from '../versions/1.0.6/package/adventure.js';
-import {doors,chapter,foe} from '../versions/1.0.6/package/world.js';
-import {activeFormation,opponentAt} from '../versions/1.0.6/package/tactics.js';
-import {resolveMelee} from '../versions/1.0.6/package/combat.js';
-import {shipParts,canRestore} from '../versions/1.0.6/package/salvage.js';
-import {wares} from '../versions/1.0.6/package/market.js';
-import {levelProgress} from '../versions/1.0.6/package/growth.js';
-import {landmarkDone} from '../versions/1.0.6/package/campaign.js';
+import {newRun,tiles,tileAt,safePath,visit,purchase,actOnTile,revisit,residentsHere,canBindSeal,bindSeal} from '../versions/1.0.0/package/adventure.js';
+import {doors,chapter,foe} from '../versions/1.0.0/package/world.js';
+import {activeFormation,opponentAt} from '../versions/1.0.0/package/tactics.js';
+import {resolveMelee} from '../versions/1.0.0/package/combat.js';
+import {shipParts,canRestore} from '../versions/1.0.0/package/salvage.js';
+import {wares} from '../versions/1.0.0/package/market.js';
+import {levelProgress} from '../versions/1.0.0/package/growth.js';
+import {landmarkDone} from '../versions/1.0.0/package/campaign.js';
 
 export function playCampaign({mode='collect',trade=false,stopAt=51,onStep,healBelow=160,archiveRoute='either',waitForMirror=false}={}){
   const s=newRun(),fights=[],sales=[],restorations=[],bosses=[],stages=[];

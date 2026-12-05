@@ -1,8 +1,8 @@
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
-import {levels} from '../versions/1.0.6/package/levels.js';
-import {foe} from '../versions/1.0.6/package/world.js';
+import {levels} from '../versions/1.0.0/package/levels.js';
+import {foe} from '../versions/1.0.0/package/world.js';
 const source=new URL('./first-floor/',import.meta.url);
-const game=new URL('../versions/1.0.6/package/',import.meta.url);
+const game=new URL('../versions/1.0.0/package/',import.meta.url);
 const output=new URL('../../../../.artifacts/spire-of-tides/',import.meta.url);
 const read=(base,name)=>readFile(new URL(name,base),'utf8');
 const [template,css,art,controls,equipment,combat,duelArt]=await Promise.all([

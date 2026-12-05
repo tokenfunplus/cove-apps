@@ -143,6 +143,14 @@ index with `pnpm apps:sync` in CoveWeb. CoveWeb lists groups and topics as Apps
 are assigned to them. For a new App, add its topics before running
 `pnpm apps:build` with the release.
 
+## Unlist a storefront release
+
+List an exact `publisher/app/version` identity in `catalog/unlisted-releases.json`
+to hide that release from CoveWeb's collection, detail and download routes.
+Run `pnpm apps:catalog` to update the index. The archived release keeps its
+original metadata, package digest and validation checks. Removing an identity
+from the list makes it eligible for the storefront again.
+
 ## Add or publish a version
 
 1. Add `apps/<publisher>/<app>/versions/<new-version>/package/` with a

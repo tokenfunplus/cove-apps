@@ -69,6 +69,28 @@ test("Finder metadata does not block listing App source folders", async (t) => {
   assert.deepEqual(await browserDistribution({ root }), migrationBaseline.releases);
 });
 
+test("unlisting and relisting keep immutable releases in the catalog", async (t) => {
+  const root = await fixture(t);
+  const indexPath = join(root, "catalog/browser-app-index.json");
+  const source = join(root, "catalog/unlisted-releases.json");
+  const key = "cove/japanese-review-book/2.1.0";
+  const unlisted = { ...migrationBaseline, unlisted_releases: [key] };
+  await writeFile(source, JSON.stringify([key]));
+  await assert.rejects(browserDistribution({ root }), /Catalog differs/);
+  await browserDistribution({ root, mode: "catalog" });
+  assert.deepEqual(JSON.parse(await readFile(indexPath, "utf8")), unlisted);
+  assert.deepEqual(await browserDistribution({ root }), migrationBaseline.releases);
+
+  for (const invalid of [{}, [key, key], [null], ["cove/japanese-review-book/9.9.9"]]) {
+    await writeFile(source, JSON.stringify(invalid));
+    await assert.rejects(browserDistribution({ root, mode: "catalog" }), /unlisted release/);
+    assert.deepEqual(JSON.parse(await readFile(indexPath, "utf8")), unlisted);
+  }
+  await writeFile(source, "[]");
+  await browserDistribution({ root, mode: "catalog" });
+  assert.deepEqual(JSON.parse(await readFile(indexPath, "utf8")), migrationBaseline);
+});
+
 test("category changes regenerate the catalog without changing any release", async (t) => {
   const root = await fixture(t);
   const indexPath = join(root, "catalog/browser-app-index.json");

@@ -94,5 +94,5 @@ const levels=scores.map(([seed,corner,loops],i)=>{
  for(let j=0;j<1000;j++){const rows=design(i+1,seed+j,corner,loops);if(rows)return rows;}
  throw Error('No layout for floor '+(i+1));
 });
-writeFileSync(new URL('../versions/1.0.6/package/levels.js',import.meta.url),
+writeFileSync(new URL('../versions/1.0.0/package/levels.js',import.meta.url),
  '// Fixed campaign floor plans, in ascent order.\nexport const levels = [\n'+levels.map((r,i)=>'  // '+(i+1)+'\n  [\n'+r.map(s=>'    '+JSON.stringify(s)).join(',\n')+'\n  ]').join(',\n')+'\n];\n');

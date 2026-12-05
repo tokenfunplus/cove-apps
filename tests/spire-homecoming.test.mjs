@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {playCampaign} from '../apps/cove/spire-of-tides/tools/play-campaign.mjs';
-import {commissionLights, describe, residentsHere, revisit, safePath, visit} from '../apps/cove/spire-of-tides/versions/1.0.6/package/adventure.js';
-import {drawFerry, runningLights} from '../apps/cove/spire-of-tides/versions/1.0.6/package/salvage.js';
-import {formatRecord} from '../apps/cove/spire-of-tides/versions/1.0.6/package/record-format.js';
-import {translate} from '../apps/cove/spire-of-tides/versions/1.0.6/package/translate.js';
-import {harborSignals, homeportArrival, homeportEpilogue} from '../apps/cove/spire-of-tides/versions/1.0.6/package/world.js';
-import {bellsRung, ferryStop, passageLog, savedVoyageScreen} from '../apps/cove/spire-of-tides/versions/1.0.6/package/ferry-log.js';
+import {commissionLights, describe, residentsHere, revisit, safePath, visit} from '../apps/cove/spire-of-tides/versions/1.0.0/package/adventure.js';
+import {drawFerry, runningLights} from '../apps/cove/spire-of-tides/versions/1.0.0/package/salvage.js';
+import {formatRecord} from '../apps/cove/spire-of-tides/versions/1.0.0/package/record-format.js';
+import {translate} from '../apps/cove/spire-of-tides/versions/1.0.0/package/translate.js';
+import {harborSignals, homeportArrival, homeportEpilogue} from '../apps/cove/spire-of-tides/versions/1.0.0/package/world.js';
+import {bellsRung, ferryStop, passageLog, savedVoyageScreen} from '../apps/cove/spire-of-tides/versions/1.0.0/package/ferry-log.js';
 
 test('the ferry log advances once per bell and holds outside the gate until the player rings the last bell', () => {
   const stops = ['Open water', 'Red buoy at the reef', 'Inside the sandbar', 'Pilot channel', 'Outside the west gate', 'West Harbor pier'];
