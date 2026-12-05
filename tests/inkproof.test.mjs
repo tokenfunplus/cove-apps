@@ -229,3 +229,28 @@ test("PNG fallback previews preserve transparency and use the same frozen record
     preview,
   );
 });
+
+test("1.4 freezes a full-size native or compact legacy crop without embedding the original", () => {
+  const { ink, art } = runInNewContext(
+    ["locale.js", "artwork.js", "proof.js"].map(file => source("1.4.0", file)).join("\n") +
+      "\n({ ink: Ink, art: Artwork });", { atob },
+  );
+  const bytes = Buffer.alloc(1024);
+  Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]).copy(bytes);
+  bytes.write("IHDR", 12);
+  bytes.writeUInt32BE(520, 16);
+  bytes.writeUInt32BE(390, 20);
+  const preview = "data:image/png;base64," + bytes.toString("base64");
+  assert.equal(art.isPreview(preview), false);
+  assert.equal(art.isCardPreview(preview), true);
+  const p = ink.fresh();
+  const item = { label: p.name, content: ink.attachment(p, null), thumbnail: preview };
+  assert.equal(ink.fromAttachment(item).artwork.preview, preview);
+  assert.equal(ink.fromAttachment(item).imageSource, undefined);
+  assert.ok(!item.content.includes("Image preview"));
+  assert.equal(ink.fromAttachment({ label: p.name, content: ink.attachment(p, preview) }).artwork.preview, preview);
+  assert.equal(ink.fromAttachment({ ...item, thumbnail: "https://example.test/photo.png" }), null);
+  bytes.writeUInt32BE(1024, 16);
+  bytes.writeUInt32BE(768, 20);
+  assert.equal(art.isCardPreview("data:image/png;base64," + bytes.toString("base64")), false);
+});
