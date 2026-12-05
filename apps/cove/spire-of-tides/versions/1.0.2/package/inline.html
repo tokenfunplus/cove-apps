@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="tower.css">
+  <title>Spire of Tides · Field Notes</title>
+  <script src="/cove-sdk.js"></script>
+  <script type="module" src="inline.js"></script>
+</head>
+<body>
+  <article class="inline-card">
+    <div class="row">
+      <small id="card-label">Spire of Tides · Field Notes</small>
+      <select id="language" aria-label="Language / 语言" data-language-control>
+        <option value="en">English</option>
+        <option value="zh">中文</option>
+      </select>
+    </div>
+    <h2 id="title">Floor snapshot</h2>
+    <div class="card-spread">
+      <canvas id="card-map" hidden width="312" height="264" aria-label="Floor map at the time of capture"></canvas>
+      <div>
+        <p id="summary">Opening field notes…</p>
+        <p id="kit" class="hint"></p>
+        <canvas id="card-boat" class="ferry-art" width="112" height="34" aria-hidden="true" hidden></canvas>
+      </div>
+    </div>
+    <button id="open">Continue in sidebar</button>
+    <p id="error" role="status"></p>
+    <details id="record" hidden>
+      <summary id="expand">Full field notes</summary>
+      <pre id="snapshot"></pre>
+    </details>
+  </article>
+</body>
+</html>

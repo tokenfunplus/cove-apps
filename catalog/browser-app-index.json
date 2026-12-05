@@ -2317,6 +2317,70 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "spire-of-tides",
+        "name": "Spire of Tides",
+        "description": "Climb fifty floors of tidal ruins. Plan each fight and ring the five bells to guide the last ferry home.",
+        "version": "1.0.2",
+        "min_host_version": "0.1.0-beta.18",
+        "entry": "index.html",
+        "icon": "assets/icon.png",
+        "capabilities": [
+          "chat.attach"
+        ],
+        "actions": [
+          {
+            "name": "tower.position",
+            "description": "Share the current floor and discuss a route in chat.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "tower.position",
+          "fields": [
+            {
+              "name": "position",
+              "description": "The selected map, traveler stats and visible guards on this floor."
+            }
+          ]
+        },
+        "views": {
+          "inline": "inline.html",
+          "page": "index.html",
+          "panel": "index.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Entertainment",
+      "artwork": "spire-of-tides",
+      "features": [
+        "Explore fifty fixed maze floors, collect five seals and ring the bells to guide the last ferry home",
+        "Compare the exact HP cost of a fight with different weapons before you take a step",
+        "Face five distinct Bellkeepers with pixel-art battles and an original chiptune score",
+        "Share a frozen map and guard forecast in Chat, then continue your live voyage in the panel",
+        "Play in English or Simplified Chinese with keyboard controls and light or dark themes"
+      ],
+      "sections": [
+        "Climbing the tower",
+        "Weapons and guard forecasts",
+        "Bellkeepers",
+        "Voyage field notes"
+      ],
+      "download_url": "/apps/cove/spire-of-tides/1.0.2.coveapp",
+      "digest": "7b1f50cd09e85be5b24501482ba90c32faa6042af85fb8abb298434e82e11ca0",
+      "source_digest": "23cd56a5cb4c9dab103beb24820dc364b2d043b1fe483c034d249243069d59b7",
+      "bytes": 158066,
+      "package_blob_path": "mini-app-packages/cove/spire-of-tides/1.0.2/7b1f50cd09e85be5b24501482ba90c32faa6042af85fb8abb298434e82e11ca0/1.0.2.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "japanese-review-book",
         "name": "Japanese Review Book",
         "description": "Turn study material into your own questions, review what is due, and keep your progress on this Mac.",
@@ -2846,6 +2910,9 @@
       "cove/sejian": [
         "design-illustration",
         "reference"
+      ],
+      "cove/spire-of-tides": [
+        "strategy-games"
       ],
       "personal/arcana-atlas": [
         "tarot-reflection",
