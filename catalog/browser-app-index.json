@@ -2320,7 +2320,7 @@
         "app": "spire-of-tides",
         "name": "Spire of Tides",
         "description": "Climb fifty floors of tidal ruins. Plan each fight and ring the five bells to guide the last ferry home.",
-        "version": "1.0.2",
+        "version": "1.0.6",
         "min_host_version": "0.1.0-beta.18",
         "entry": "index.html",
         "icon": "assets/icon.png",
@@ -2359,23 +2359,23 @@
       "category": "Entertainment",
       "artwork": "spire-of-tides",
       "features": [
-        "Explore fifty fixed maze floors, collect five seals and ring the bells to guide the last ferry home",
-        "Compare the exact HP cost of a fight with different weapons before you take a step",
-        "Face five distinct Bellkeepers with pixel-art battles and an original chiptune score",
-        "Share a frozen map and guard forecast in Chat, then continue your live voyage in the panel",
-        "Play in English or Simplified Chinese with keyboard controls and light or dark themes"
+        "Climb fifty maze floors to guide a ferry through the fog, from the first reef to West Harbor pier",
+        "Compare the exact HP cost of a fight with different weapons before committing to battle",
+        "Face five Bellkeepers in pixel-art battles and follow the ferry’s passage after each bell",
+        "Share a frozen map and guard forecast in Chat, then continue the live voyage in the sidebar",
+        "Play in English or Simplified Chinese with keyboard controls, light and dark themes and an original chiptune score"
       ],
       "sections": [
-        "Climbing the tower",
-        "Weapons and guard forecasts",
-        "Bellkeepers",
+        "The voyage to West Harbor",
+        "Floor maps and combat forecasts",
+        "Bellkeepers and the ferry log",
         "Voyage field notes"
       ],
-      "download_url": "/apps/cove/spire-of-tides/1.0.2.coveapp",
-      "digest": "7b1f50cd09e85be5b24501482ba90c32faa6042af85fb8abb298434e82e11ca0",
-      "source_digest": "23cd56a5cb4c9dab103beb24820dc364b2d043b1fe483c034d249243069d59b7",
-      "bytes": 158066,
-      "package_blob_path": "mini-app-packages/cove/spire-of-tides/1.0.2/7b1f50cd09e85be5b24501482ba90c32faa6042af85fb8abb298434e82e11ca0/1.0.2.coveapp"
+      "download_url": "/apps/cove/spire-of-tides/1.0.6.coveapp",
+      "digest": "6f9b4f10b7496e4fe1c6c5732ad23c1588c242ff477188a7ba9fef977ac09e20",
+      "source_digest": "56fbf96091d904aa755854296ce019ff5fb3ddab3101079a5d2489e0f1591c61",
+      "bytes": 1713375,
+      "package_blob_path": "mini-app-packages/cove/spire-of-tides/1.0.6/6f9b4f10b7496e4fe1c6c5732ad23c1588c242ff477188a7ba9fef977ac09e20/1.0.6.coveapp"
     },
     {
       "manifest": {

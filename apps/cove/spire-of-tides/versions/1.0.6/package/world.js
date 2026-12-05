@@ -2,16 +2,7 @@ import {experienceReward} from './growth.js';
 import {roster} from './bestiary.js';
 export const WIDTH = 13;
 export const HEIGHT = 11;
-// The latest signal from the ferry stays in the floor log even after a return trip.
-export const harborSignals = [
-  '末班船困在港外七夜了。阿汀给你 8 枚路费，请你集齐五印，敲响 50 层的终潮钟，领船进西闸。',
-  '第一声钟过后，雾里回了三短一长的船笛。甲板上还有人。再往上，窑庭的钟是用那艘船的锚铸的。',
-  '第二声钟落下，船头终于转向西闸。船尾却还拖着昨天的浪迹。去书库看看，这一程究竟走过几回。',
-  '第三声钟响过，航海簿上头一次出现了第八页。泠秋在星台看见船尾有人举灯，正等岸上回信。',
-  '第四声钟拨开了港雾。灯儿就在船头，隔着最后一道闸。带上白潮印，去塔冠敲响终潮钟。',
-  '那只压住钟舌的巨手终于松开。越过守钟者，走到终潮钟下，让第五声传到西闸。'
-];
-export const homeportArrival = '五枚印在钟壁上响成一个音。阿汀扳开西闸，末班船驶出那片兜了七夜的雾。';
+export {harborSignals, homeportArrival} from './ferry-log.js';
 export const homeportEpilogue = '天亮时，青穗把最后一份早饭递给了灯儿。票亭外，又挂出了早班船的木牌。';
 export const regions = [
   {name:'盐风门庭',tag:'SALTWARD',color:'#63cbb9',stone:'#385458',base:'#172d32',mist:'#305f64',seal:'海盐印',boss:'搁浅的铜鲸',enemies:['盐壳螺','滩涂巡灯','堤岸石卫','珊瑚寄居蟹'],lore:'海从镇上退去，留下了一座倒映在沙里的塔。铜鲸看守着第一口沉钟。'},

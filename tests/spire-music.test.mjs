@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {scoreFor, scoreTitle, renderScore} from '../apps/cove/spire-of-tides/versions/1.0.2/package/scores.js';
+import {scoreFor, scoreTitle, renderScore} from '../apps/cove/spire-of-tides/versions/1.0.6/package/scores.js';
 
 const bellFloors = [10,20,30,40,50];
 const areas = bellFloors.map(floor => scoreFor(floor, 'explore'));

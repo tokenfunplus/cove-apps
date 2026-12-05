@@ -3,15 +3,16 @@ import {readFile} from 'node:fs/promises';
 import {extname} from 'node:path';
 import './build-first-floor.mjs';
 import {playCampaign} from './play-campaign.mjs';
-import {tiles,safePath,actOnTile} from '../versions/1.0.2/package/adventure.js';
-const game=new URL('../versions/1.0.2/package/',import.meta.url);
+import {tiles,safePath,actOnTile} from '../versions/1.0.6/package/adventure.js';
+const game=new URL('../versions/1.0.6/package/',import.meta.url);
 const artifact=new URL('../../../../.artifacts/spire-of-tides/floor-01.html',import.meta.url);
-const contentTypes={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.json':'application/json'};
+const contentTypes={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.json':'application/json'};
 const server=createServer(async(req,res)=>{
  try{
   const {pathname,searchParams}=new URL(req.url,'http://localhost');
   let body,extension;
-  if(['/','/floor-01.html','/floor-layout.html'].includes(pathname)){body=await readFile(artifact);extension='.html';}
+  if(pathname==='/'||pathname==='/game'){res.writeHead(302,{Location:'/game/'}).end();return;}
+  if(['/floor-01.html','/floor-layout.html'].includes(pathname)){body=await readFile(artifact);extension='.html';}
   else if(/^\/trial\/([1-9]|[1-4]\d|50)\.json$/.test(pathname)){
    const floor=Number(pathname.slice(7,-5));
    const mode=searchParams.get('route')??'explore';
@@ -34,8 +35,7 @@ const server=createServer(async(req,res)=>{
    body=JSON.stringify(s);extension='.json';
   }
   else if(pathname==='/preview-save.js'){body=await readFile(new URL('./preview-save.js',import.meta.url));extension='.js';}
-  else if(pathname==='/game'){res.writeHead(302,{Location:'/game/'}).end();return;}
-  else if(/^\/game\/(?:[a-z-]+\.(?:html|js|css)|assets\/icon.png)?$/.test(pathname)){
+  else if(/^\/game\/(?:[a-z-]+\.(?:html|js|css)|assets\/[a-z-]+\.(?:png|jpg|webp))?$/.test(pathname)){
    const file=pathname.slice(6)||'index.html';extension=extname(file);body=await readFile(new URL(file,game));
    if(file==='index.html')body=body.toString().replace('src="/cove-sdk.js"','src="/preview-save.js"');
   }else{res.writeHead(404).end();return;}

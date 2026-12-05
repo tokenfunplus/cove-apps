@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {newRun} from '../apps/cove/spire-of-tides/versions/1.0.2/package/adventure.js';
-import {campaignFloor} from '../apps/cove/spire-of-tides/versions/1.0.2/package/campaign.js';
-import {resolveMelee} from '../apps/cove/spire-of-tides/versions/1.0.2/package/combat.js';
-import {blades,weaponAffixText} from '../apps/cove/spire-of-tides/versions/1.0.2/package/equipment.js';
-import {buy,equipWeapon,forecast,offerEffect,ownedWeapons,wares} from '../apps/cove/spire-of-tides/versions/1.0.2/package/market.js';
-import {opponentAt} from '../apps/cove/spire-of-tides/versions/1.0.2/package/tactics.js';
-import {translate} from '../apps/cove/spire-of-tides/versions/1.0.2/package/translate.js';
-import {foe} from '../apps/cove/spire-of-tides/versions/1.0.2/package/world.js';
+import {newRun} from '../apps/cove/spire-of-tides/versions/1.0.6/package/adventure.js';
+import {campaignFloor} from '../apps/cove/spire-of-tides/versions/1.0.6/package/campaign.js';
+import {resolveMelee} from '../apps/cove/spire-of-tides/versions/1.0.6/package/combat.js';
+import {blades,weaponAffixText} from '../apps/cove/spire-of-tides/versions/1.0.6/package/equipment.js';
+import {buy,equipWeapon,forecast,offerEffect,ownedWeapons,wares} from '../apps/cove/spire-of-tides/versions/1.0.6/package/market.js';
+import {opponentAt} from '../apps/cove/spire-of-tides/versions/1.0.6/package/tactics.js';
+import {translate} from '../apps/cove/spire-of-tides/versions/1.0.6/package/translate.js';
+import {foe} from '../apps/cove/spire-of-tides/versions/1.0.6/package/world.js';
 
 test('an older voyage keeps each purchased weapon and switches without spending gold or changing base ATK',()=>{
   const s=newRun();

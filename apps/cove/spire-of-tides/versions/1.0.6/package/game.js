@@ -1,13 +1,16 @@
 import {initLanguage, language, localizeTree, setText} from './language-ui.js';
 import {translate} from './translate.js';
+import {passageLog} from './ferry-log.js';
+import {mountVoyageMenu, renderFerryLog} from './voyage-menu.js';
+import {mountBellPassage} from './bell-passage.js';
 import {formatRecord} from './record-format.js';
 import {activeFormation,formationHint,elitePositions} from './tactics.js';
 import {levelProgress,experienceForLevel} from './growth.js';
 import {drawItem} from './equipment-art.js';
 import {openSave,readMusic,writeMusic} from './save.js';
 import {mountMusic} from './music.js';
-import {tiles,tileAt,residentsHere,safePath,visit,claim,purchase,commissionLights,actOnTile,revisit,describe,lightLamp,encounter,canQuickFight,quickFight,undoDoor,canBindSeal,bindSeal,outpostResult} from './adventure.js';
-import {floorName,floorHint,chapter,regions,foe,enemyTiles,doors,treasure,keeperLevelRanges,harborSignals,homeportEpilogue} from './world.js';
+import {newRun,tiles,tileAt,residentsHere,safePath,visit,claim,purchase,commissionLights,actOnTile,revisit,describe,lightLamp,encounter,canQuickFight,quickFight,undoDoor,canBindSeal,bindSeal,outpostResult} from './adventure.js';
+import {floorName,floorHint,chapter,regions,foe,enemyTiles,doors,treasure,keeperLevelRanges,harborSignals} from './world.js';
 import {people,personById} from './people.js';
 import {blades,shields,wares,offerEffect,forecast,stallName,ownedWeapons,equipWeapon,spareWeaponForecasts} from './market.js';
 import {mapReading} from './map-reading.js';
@@ -23,14 +26,17 @@ import {drawKeeper} from './keeper-art.js';
 import {drawColossus} from './bell-colossus.js';
 import {drawRegionalKeeper,regionalSize} from './regional-keepers.js';
 import {showGuide} from './guide.js';
-import {shipParts,branchReward,canRestore,paymentLabel,availableParts,restoredParts,voyageLine,drawFerry,runningLights} from './salvage.js';
+import {shipParts,branchReward,canRestore,paymentLabel,availableParts,restoredParts,drawFerry,runningLights} from './salvage.js';
 
 const $=id=>document.getElementById(id), modal=$('encounter'), contents=$('contents');
 const menu=$('game-menu'),menuButtons=[...document.querySelectorAll('[data-menu]')];
 const menuTitles={floor:'关卡',hero:'角色',people:'人物'};
 let store,state,revision,busy=false,menuPage=null,peopleTab='local',activePerson=null,animation=0;
 let selected=null,finishFight=null;
+let nextBell=null, victoryTimer;
 let music;
+const passage=mountBellPassage($('bell-passage'),bell=>music?.ringBell(bell));
+const voyage=mountVoyageMenu({change,render,paused:value=>music?.setPaused(value),blocked:()=>busy||menu.open||modal.open});
 function mapMusic(){
  if(state)music?.scene(state.floor,$('homecoming').hidden?'explore':'victory');
 }
@@ -39,6 +45,7 @@ const node=(tag,value,cls)=>{const n=document.createElement(tag);if(cls)n.classN
 function button(label,fn,cls){const b=node('button',label,cls);b.type='button';b.onclick=fn;return b;}
 function feedback(msg){
  text('status',msg);
+ if(voyage.active){text('voyage-error',msg);return;}
  const container=modal.open?contents:menu.open?$('menu-body'):null;
  if(!container)return;
  const id=modal.open?'notice':'menu-notice';
@@ -47,6 +54,7 @@ function feedback(msg){
  setText(notice,msg);
 }
 function resetEncounter(){
+ clearTimeout(victoryTimer);nextBell=null;
  mapMusic();
  finishFight=null;activePerson=null;animation++;
  $('combat-result').hidden=true;modal.setAttribute('aria-labelledby','dialog-title');
@@ -58,6 +66,7 @@ function close(){
 }
 function dismissEncounter(){
  if(finishFight){finishFight();return;}
+ if(nextBell){nextBell();return;}
  if(!$('combat-result').hidden){close();$('map').focus({preventScroll:true});return;}
  close();
 }
@@ -98,7 +107,8 @@ async function travel(floor){
 function renderFloorMenu(){
  const f=state.floor,z=chapter(f),summary=$('floor-summary'),book=$('floor-book');
  summary.replaceChildren(node('h3',floorName(f)+' · '+regions[z].name),node('p',regions[z].lore,'muted'));
- summary.append(node('h3','渡船的消息'),node('p',state.finished?homeportEpilogue:harborSignals[state.bosses.length]));
+ summary.append(node('h3','渡船的消息'),node('p',state.finished?passageLog(5):harborSignals[state.bosses.length]));
+ renderFerryLog(summary,state,(bell,trigger)=>passage.show(bell,'返回航迹',trigger));
  const approach=approachNote(state,f),quest=sealLead(state),formation=activeFormation(state);
  const hints=[approach,formation&&formationHint(formation)];
  if(f!==5)hints.push(quest);
@@ -199,15 +209,21 @@ function render(){
  text('seal-count','区域印章 '+state.seals.length+' / '+regions.length);
  $('undo').hidden=!state.lastDoor;
  const firstKey=tiles(state).join('').indexOf('y');
- $('first-key').hidden=state.highest!==1||state.message!==harborSignals[0]||firstKey<0||tileAt(state,firstKey)!=='y';
+ $('first-key').hidden=state.highest!==1||state.pos!==tiles(state).join('').indexOf('<')||firstKey<0||tileAt(state,firstKey)!=='y';
  const atHomecoming=state.finished&&state.floor===50&&tileAt(state,state.pos)==='*';
  const enteringHomecoming=atHomecoming&&$('homecoming').hidden;
  $('homecoming').hidden=!atHomecoming;
  if(atHomecoming){
   const parts=restoredParts(state);
-  drawFerry($('homecoming-boat'),parts,state.ferryLights);
-  text('homecoming-story',voyageLine(parts));
-  text('homecoming-epilogue',(state.ferryLights?runningLights.ending+' ':'')+homeportEpilogue);
+  drawFerry($('homecoming-boat'),parts,state.ferryLights,true);
+  const fittings=parts.map(part=>part.name);
+  if(state.ferryLights)fittings.push('双舷灯');
+  const equipment=$('homecoming-story');equipment.replaceChildren();equipment.hidden=!fittings.length;
+  if(fittings.length){
+   equipment.append(node('strong','今早随船出发'),document.createTextNode(' · '));
+   fittings.forEach((name,i)=>{if(i)equipment.append(' / ');equipment.append(node('span',name));});
+   localizeTree(equipment);
+  }
   const total=availableParts(state).length;
   text('voyage-result','五口沉钟已响 · 结识 '+state.met.length+' 位塔里人'+(total?' · 船具 '+parts.length+' / '+total:''));
   if(enteringHomecoming&&!menu.open&&!modal.open){
@@ -220,11 +236,12 @@ function render(){
  if(!modal.open||!contents.querySelector('.stock'))mapMusic();
  text('status',state.message);
  if(menu.open)renderMenu();
+ voyage.update(state,revision);
 }
-async function change(fn,{deferRender=false}={}){
+async function change(fn,{deferRender=false,fresh=false}={}){
  if(busy||!store)return false;busy=true;
  try{
-  const next=structuredClone(state);fn(next);await store.write(next,revision);
+  const next=fresh?newRun():structuredClone(state);fn(next);await store.write(next,revision);
   state=next;revision++;clearInspection();
   if(!deferRender)render();
   return true;
@@ -500,14 +517,22 @@ function showFightResult(enemy,result,token,before){
    if(level>previousLevel)notes.push('升至 '+level+' 级，攻击和防御各 +'+(level-previousLevel)+'。');
    if(token==='Q'){
      if(before.floor<50)notes.push('通往下一层的阶梯已解锁。');
-     notes.push(harborSignals[before.floor/10]);
+     if(before.floor===50)notes.push(harborSignals[5]);
    }
  }else notes.push(survivalHint(before,enemy));
+ const leadsToBell=won&&keeper&&!finalKeeper&&!before.bosses.includes(before.floor)&&state.bosses.includes(before.floor);
  text('result-extra',notes.join(' '));
- text('result-continue',won?'继续探索':'返回地图整备');
+ text('result-continue',leadsToBell?'听钟':won?'继续探索':'返回地图整备');
  contents.replaceChildren();panel.dataset.outcome=won?'win':'loss';panel.hidden=false;
  localizeTree(panel);modal.setAttribute('aria-labelledby','result-title');modal.scrollTop=0;
  $('result-title').focus({preventScroll:true});
+ if(leadsToBell){
+   nextBell=()=>{
+     close();
+     passage.show(before.floor/10,'继续探索',$('map'),facts);
+   };
+   victoryTimer=setTimeout(()=>nextBell?.(),1800);
+ }
 }
 function playFight(enemy,result,token,z,{before,returnToGuide=null}){
  music?.scene(returnToGuide?(z+1)*10:before.floor,token==='Q'?'keeper':'fight');
@@ -587,8 +612,8 @@ function playFight(enemy,result,token,z,{before,returnToGuide=null}){
  }
  requestAnimationFrame(frame);
 }
-function pick(pos){
- if(busy||!state||modal.open||menu.open)return;
+async function pick(pos){
+ if(busy||!state||modal.open||menu.open||passage.active)return;
  const link=activeFormation(state);
  if(link?.kind==='rail'&&link.cells.includes(pos)){inspect(pos);return;}
  const person=residentsHere(state).find(p=>p.pos===pos);if(person){meet(person.id);return;}
@@ -596,7 +621,10 @@ function pick(pos){
  if(!t||t==='#')return;
  if(enemyTiles.includes(t)||doors[t]||t==='v'||t==='u'||t==='K'||t==='C'){inspect(pos);return;}
  if(!safePath(state,pos)){feedback('道路受阻，先处理沿途的门或守卫。'+(link?.kind==='rail'?formationHint(link):''));return;}
- change(s=>actOnTile(s,pos));
+ const ringingLastBell=t==='*'&&!state.finished;
+ if(await change(s=>actOnTile(s,pos)) && ringingLastBell && state.finished){
+   passage.show(5,'看看第二天',$('homecoming-title'));
+ }
 }
 $('undo').onclick=()=>change(undoDoor);
 $('first-key').onclick=async()=>{
@@ -621,7 +649,8 @@ $('map').onclick=e=>{
  }
 };
 document.addEventListener('keydown',e=>{
- if(!state||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||menu.open)return;
+ if(!state||e.defaultPrevented||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||menu.open||passage.active)return;
+ if(voyage.active){if(e.key==='Escape'){e.preventDefault();voyage.escape();}return;}
  if(modal.open){
   if(e.key==='Enter'&&(finishFight||!$('combat-result').hidden)){
    e.preventDefault();if(!e.repeat)dismissEncounter();
@@ -671,9 +700,10 @@ $('menu-close').onclick=()=>closeMenu();
 menu.addEventListener('cancel',e=>{e.preventDefault();closeMenu();});
 $('guide').onclick=()=>{if(state){$('guide').focus({preventScroll:true});openDialog();openGuide(state.floor);}};
 async function refresh(){
- if(!store||busy)return;const latest=await store.read();if(!busy&&latest.revision>revision){close();clearInspection();state=latest.state;revision=latest.revision;render();}
+ if(!store||busy)return;const latest=await store.read();if(!busy&&latest.revision>revision){passage.close();close();clearInspection();state=latest.state;revision=latest.revision;render();}
 }
 async function routePreview(){
+ if(voyage.active||passage.active)return;
  if(!location.hash.startsWith('#atlas')&&location.hash!=='#market')return;
  close();
  if(location.hash==='#market'&&residentsHere(state).some(p=>p.id==='aman'))await meet('aman',true);

@@ -1,11 +1,40 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {playCampaign} from '../apps/cove/spire-of-tides/tools/play-campaign.mjs';
-import {commissionLights, describe, residentsHere, revisit, safePath, visit} from '../apps/cove/spire-of-tides/versions/1.0.2/package/adventure.js';
-import {drawFerry, runningLights} from '../apps/cove/spire-of-tides/versions/1.0.2/package/salvage.js';
-import {formatRecord} from '../apps/cove/spire-of-tides/versions/1.0.2/package/record-format.js';
-import {translate} from '../apps/cove/spire-of-tides/versions/1.0.2/package/translate.js';
-import {harborSignals, homeportArrival, homeportEpilogue} from '../apps/cove/spire-of-tides/versions/1.0.2/package/world.js';
+import {commissionLights, describe, residentsHere, revisit, safePath, visit} from '../apps/cove/spire-of-tides/versions/1.0.6/package/adventure.js';
+import {drawFerry, runningLights} from '../apps/cove/spire-of-tides/versions/1.0.6/package/salvage.js';
+import {formatRecord} from '../apps/cove/spire-of-tides/versions/1.0.6/package/record-format.js';
+import {translate} from '../apps/cove/spire-of-tides/versions/1.0.6/package/translate.js';
+import {harborSignals, homeportArrival, homeportEpilogue} from '../apps/cove/spire-of-tides/versions/1.0.6/package/world.js';
+import {bellsRung, ferryStop, passageLog, savedVoyageScreen} from '../apps/cove/spire-of-tides/versions/1.0.6/package/ferry-log.js';
+
+test('the ferry log advances once per bell and holds outside the gate until the player rings the last bell', () => {
+  const stops = ['Open water', 'Red buoy at the reef', 'Inside the sandbar', 'Pilot channel', 'Outside the west gate', 'West Harbor pier'];
+  const state = {bosses: [], finished: false};
+  for (const [count, stop] of stops.entries()) {
+    if (count > 0) state.bosses.push(count * 10);
+    if (count === 5) {
+      assert.equal(bellsRung(state), 4);
+      state.finished = true;
+    }
+    assert.equal(bellsRung(state), count);
+    assert.equal(translate(ferryStop(count)), stop);
+    const log = passageLog(count);
+    assert.match(log, /\p{Script=Han}/u);
+    assert.doesNotMatch(translate(log), /\p{Script=Han}/u);
+  }
+});
+
+test('a fresh voyage opens the prologue and an existing save resumes its chosen screen', () => {
+  const fresh = {highest: 1, finished: false};
+  assert.equal(savedVoyageScreen(fresh, 0), 'intro');
+  assert.equal(savedVoyageScreen(fresh, 4), '');
+  assert.equal(savedVoyageScreen({highest: 20, finished: false}, 35), '');
+  assert.equal(savedVoyageScreen({highest: 50, finished: true}, 140), '');
+  for (const saved of ['title', 'intro']) {
+    assert.equal(savedVoyageScreen({...fresh, voyageScreen: saved}, 5), saved);
+  }
+});
 
 test('the rescue is promised at Tidegate and completed by ringing the bell after the final keeper', () => {
   let sawCrown = false, freedBell = false;

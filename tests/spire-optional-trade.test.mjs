@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {actOnTile,describe,newRun,tileAt} from '../apps/cove/spire-of-tides/versions/1.0.2/package/adventure.js';
-import {campaignFloor,upgradeRun} from '../apps/cove/spire-of-tides/versions/1.0.2/package/campaign.js';
-import {availableParts,branchReward,drawFerry,restoredParts,shipParts,voyageLine} from '../apps/cove/spire-of-tides/versions/1.0.2/package/salvage.js';
+import {actOnTile,describe,newRun,tileAt} from '../apps/cove/spire-of-tides/versions/1.0.6/package/adventure.js';
+import {campaignFloor,upgradeRun} from '../apps/cove/spire-of-tides/versions/1.0.6/package/campaign.js';
+import {availableParts,branchReward,drawFerry,restoredParts,shipParts,voyageLine} from '../apps/cove/spire-of-tides/versions/1.0.6/package/salvage.js';
 import {playCampaign} from '../apps/cove/spire-of-tides/tools/play-campaign.mjs';
 
 function atChest(part){

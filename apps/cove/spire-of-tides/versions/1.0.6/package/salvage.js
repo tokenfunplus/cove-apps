@@ -35,12 +35,24 @@ export function voyageLine(parts){
 }
 
 // Paint the actual restored fittings on the homeward ferry, including partial collections.
-export function drawFerry(canvas,parts,lights=false){
+export function drawFerry(canvas,parts,lights=false,dawn=false){
   canvas.width=112;canvas.height=34;
   const c=canvas.getContext('2d');
   const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h);};
-  rect(0,0,112,34,'#203838');
-  rect(0,23,112,11,'#345253');rect(86,4,6,6,'#eac990');
+  rect(0,0,112,34,dawn?'#c8bba2':'#203838');
+  rect(0,23,112,11,dawn?'#658887':'#345253');rect(86,4,6,6,dawn?'#fff0bd':'#eac990');
+  if(dawn){
+    rect(0,13,112,10,'#a9b8a3');rect(0,18,112,5,'#859e91');
+    for(const [x,y] of [[0,13],[7,11],[15,15],[72,16],[79,15],[103,12]]){
+      rect(x,y,6,20-y,'#849b8d');rect(x+1,y-1,4,1,'#849b8d');
+    }
+    rect(83,22,29,2,'#775f4b');rect(90,24,2,5,'#68594a');rect(108,24,2,5,'#68594a');
+    rect(101,10,10,12,'#ac7753');rect(99,9,13,2,'#684e43');rect(103,13,6,4,'#48504a');
+    rect(99,13,2,4,'#e8c68d');
+    for(const [x,coat] of [[86,'#5c7771'],[91,'#9c6552'],[96,'#77766b']]){
+      rect(x,16,2,2,'#d5a27b');rect(x-1,18,3,3,coat);rect(x,21,2,1,'#504942');
+    }
+  }
   for(const [x,y,w] of [[5,26,10],[20,29,8],[80,27,11],[98,30,7],[37,31,27]])rect(x,y,w,1,'#789088');
   rect(14,20,73,3,'#d9b477');rect(17,23,66,2,'#855744');rect(20,25,60,2,'#624638');rect(24,27,51,1,'#233b3a');
   rect(24,15,22,5,'#968262');rect(23,13,24,2,'#c7a779');

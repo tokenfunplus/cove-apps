@@ -1,20 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {levels} from '../apps/cove/spire-of-tides/versions/1.0.2/package/levels.js';
-import {people,personById,residentSpots} from '../apps/cove/spire-of-tides/versions/1.0.2/package/people.js';
-import {newRun,tiles,tileAt,safePath,claim,visit,purchase,lightLamp,actOnTile,revisit,undoDoor,encounter,describe,canBindSeal,bindSeal,outpostResult} from '../apps/cove/spire-of-tides/versions/1.0.2/package/adventure.js';
-import {buy,forecast,wares} from '../apps/cove/spire-of-tides/versions/1.0.2/package/market.js';
-import {foe,keeperLevelRanges} from '../apps/cove/spire-of-tides/versions/1.0.2/package/world.js';
-import {campaignFloor,floorGuards,landmarkDone,upgradeRun} from '../apps/cove/spire-of-tides/versions/1.0.2/package/campaign.js';
-import {levelProgress,experienceReward,experienceForLevel} from '../apps/cove/spire-of-tides/versions/1.0.2/package/growth.js';
-import {activeFormation,formationRecord,readFormationRecord,elitePositions,readElitePositions} from '../apps/cove/spire-of-tides/versions/1.0.2/package/tactics.js';
+import {levels} from '../apps/cove/spire-of-tides/versions/1.0.6/package/levels.js';
+import {people,personById,residentSpots} from '../apps/cove/spire-of-tides/versions/1.0.6/package/people.js';
+import {newRun,tiles,tileAt,safePath,claim,visit,purchase,lightLamp,actOnTile,revisit,undoDoor,encounter,describe,canBindSeal,bindSeal,outpostResult} from '../apps/cove/spire-of-tides/versions/1.0.6/package/adventure.js';
+import {buy,forecast,wares} from '../apps/cove/spire-of-tides/versions/1.0.6/package/market.js';
+import {foe,keeperLevelRanges} from '../apps/cove/spire-of-tides/versions/1.0.6/package/world.js';
+import {campaignFloor,floorGuards,landmarkDone,upgradeRun} from '../apps/cove/spire-of-tides/versions/1.0.6/package/campaign.js';
+import {levelProgress,experienceReward,experienceForLevel} from '../apps/cove/spire-of-tides/versions/1.0.6/package/growth.js';
+import {activeFormation,formationRecord,readFormationRecord,elitePositions,readElitePositions} from '../apps/cove/spire-of-tides/versions/1.0.6/package/tactics.js';
 import {reviewRoute,stairFights} from '../apps/cove/spire-of-tides/tools/review-floors.mjs';
 import {playCampaign} from '../apps/cove/spire-of-tides/tools/play-campaign.mjs';
-import {resolveMelee,survivalHint} from '../apps/cove/spire-of-tides/versions/1.0.2/package/combat.js';
-import {heroCombatStyle,drawFieldClash,drawHeroTechnique} from '../apps/cove/spire-of-tides/versions/1.0.2/package/combat-art.js';
-import {summitHit} from '../apps/cove/spire-of-tides/versions/1.0.2/package/map-art.js';
-import {beastGlyph,roster} from '../apps/cove/spire-of-tides/versions/1.0.2/package/bestiary.js';
-import {openSave} from '../apps/cove/spire-of-tides/versions/1.0.2/package/save.js';
+import {resolveMelee,survivalHint} from '../apps/cove/spire-of-tides/versions/1.0.6/package/combat.js';
+import {heroCombatStyle,drawFieldClash,drawHeroTechnique} from '../apps/cove/spire-of-tides/versions/1.0.6/package/combat-art.js';
+import {summitHit} from '../apps/cove/spire-of-tides/versions/1.0.6/package/map-art.js';
+import {beastGlyph,roster} from '../apps/cove/spire-of-tides/versions/1.0.6/package/bestiary.js';
+import {openSave} from '../apps/cove/spire-of-tides/versions/1.0.6/package/save.js';
 
 test('Cove save contention preserves a single action and detects competing revisions',async t=>{
   const busy=()=>Error('database is locked (5) (SQLITE_BUSY)');

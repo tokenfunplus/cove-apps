@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {playCampaign} from '../apps/cove/spire-of-tides/tools/play-campaign.mjs';
-import {actOnTile,describe,tiles} from '../apps/cove/spire-of-tides/versions/1.0.2/package/adventure.js';
-import {landmarkDone,sealLead,upgradeRun} from '../apps/cove/spire-of-tides/versions/1.0.2/package/campaign.js';
-import {activeFormation,formationHint} from '../apps/cove/spire-of-tides/versions/1.0.2/package/tactics.js';
+import {actOnTile,describe,tiles} from '../apps/cove/spire-of-tides/versions/1.0.6/package/adventure.js';
+import {landmarkDone,sealLead,upgradeRun} from '../apps/cove/spire-of-tides/versions/1.0.6/package/campaign.js';
+import {activeFormation,formationHint} from '../apps/cove/spire-of-tides/versions/1.0.6/package/tactics.js';
 
 test('the star-rail hint and chat record keep the bearing undiscovered until the ruler is read',()=>{
   const {s}=playCampaign({mode:'explore',trade:true,stopAt:32});

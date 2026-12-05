@@ -1,8 +1,9 @@
 import {uiEnglish, uiPatterns} from './ui-en.js';
+import {storyEnglish} from './ferry-log.js';
 import {worldEnglish, worldPatterns} from './world-en.js';
 import {recordsEnglish, recordsPatterns} from './records-en.js';
 
-const english = new Map(Object.entries({...worldEnglish, ...recordsEnglish, ...uiEnglish}));
+const english = new Map(Object.entries({...worldEnglish, ...recordsEnglish, ...uiEnglish, ...storyEnglish}));
 const patterns = [...recordsPatterns, ...uiPatterns, ...worldPatterns];
 const joins = [
   [/\n+/, '\n'],

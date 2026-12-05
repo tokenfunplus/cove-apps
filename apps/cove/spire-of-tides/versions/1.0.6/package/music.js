@@ -34,7 +34,7 @@ export function mountMusic(element, {language, read, write}) {
   element.append(toggle,title,label,notice);
 
   let prefs = settings(), id = 'salt', scene = 'explore';
-  let context, master, playing, active = false, loaded = false, unavailable = false, saveError = false;
+  let context, master, scoreBus, playing, stopSignal, active = false, loaded = false, unavailable = false, saveError = false;
   let edits = 0, pending = Promise.resolve(), hydration = 0;
   const recent = new Map();
   const playheads = new Map();
@@ -97,7 +97,7 @@ export function mountMusic(element, {language, read, write}) {
         const source = context.createBufferSource(), gain = context.createGain();
         source.buffer = buffer; source.loop = true;
         gain.gain.value = 0;
-        source.connect(gain); gain.connect(master);
+        source.connect(gain); gain.connect(scoreBus);
         source.onended = () => { source.disconnect(); gain.disconnect(); };
         source.start(start,offset);
         return {source,gain};
@@ -120,6 +120,8 @@ export function mountMusic(element, {language, read, write}) {
     try {
       context = new Context();
       master = context.createGain();
+      scoreBus = context.createGain();
+      scoreBus.connect(master);
       master.gain.value = 0;
       master.connect(context.destination);
     } catch {
@@ -131,9 +133,10 @@ export function mountMusic(element, {language, read, write}) {
   // Foreground gestures take ownership across tabs of the preview. In opaque
   // embedded frames Web Locks can be unavailable; normal blur/hidden still
   // silence the old surface without sharing any data across origins.
-  let owner = 0, unlock;
+  let owner = 0, unlock, paused = false;
   function release() {
     if (!active) return;
+    stopSignal?.();
     active = false;
     owner++;
     unlock?.();
@@ -151,7 +154,7 @@ export function mountMusic(element, {language, read, write}) {
     } catch { /* The active frame still owns its local audio context. */ }
   }
   function activate(event) {
-    if (!event.isTrusted || !loaded || document.hidden || unavailable || prefs.muted || !prefs.volume) return;
+    if (paused || !event.isTrusted || !loaded || document.hidden || unavailable || prefs.muted || !prefs.volume) return;
     const gainingFocus = !active;
     if (gainingFocus) {
       active = true;
@@ -210,7 +213,54 @@ export function mountMusic(element, {language, read, write}) {
   localize();
   return {
     ready: reload(),
+    setPaused(value) { paused = value; if (paused) release(); },
     localize,
+    ringBell(number) {
+      if (!active || paused || !loaded || prefs.muted || !prefs.volume || context?.state !== 'running') return;
+      stopSignal?.();
+      const root = [261.63, 329.63, 392, 440, 523.25][number - 1];
+      const now = context.currentTime;
+      const voices = new Set();
+      const cue = context.createGain();
+      cue.connect(master);
+      const finish = () => {
+        if (stopSignal !== finish) return;
+        stopSignal = null;
+        fade(scoreBus.gain,1,context.currentTime,.35);
+        if (voices.size) {
+          fade(cue.gain,0,context.currentTime,.025);
+          for (const voice of voices) voice.stop(context.currentTime+.03);
+        }
+      };
+      stopSignal = finish;
+      fade(scoreBus.gain,number === 1 ? .22 : .5,now,.12);
+      function voice(type,hz,start,length,amplitude,attack,whistle=false) {
+        const note=context.createOscillator(), envelope=context.createGain();
+        note.type=type;
+        note.frequency.setValueAtTime(whistle ? hz*.97 : hz,start);
+        if(whistle)note.frequency.linearRampToValueAtTime(hz,start+attack);
+        envelope.gain.setValueAtTime(.0001,start);
+        envelope.gain.exponentialRampToValueAtTime(amplitude,start+attack);
+        if(whistle)envelope.gain.setValueAtTime(amplitude*.86,start+length-.055);
+        envelope.gain.exponentialRampToValueAtTime(.0001,start+length);
+        note.connect(envelope); envelope.connect(cue); voices.add(note);
+        note.onended=()=>{
+          note.disconnect();envelope.disconnect();voices.delete(note);
+          if(!voices.size){ cue.disconnect();finish(); }
+        };
+        note.start(start);note.stop(start+length);
+      }
+      for (const [multiple, amplitude, decay] of [[1,.22,1.8],[2.4,.085,.8],[3,.04,.45]]) {
+        voice('sine',root*multiple,now,decay,amplitude,.012);
+      }
+      if(number===1){
+        for(const [offset,length] of [[1.36,.17],[1.68,.17],[2,.17],[2.36,.66]]){
+          voice('triangle',392,now+offset,length,.19,.032,true);
+          voice('sine',588,now+offset,length,.055,.038,true);
+        }
+      }
+      return finish;
+    },
     scene(floor, kind = 'explore') {
       const next = scoreFor(floor, kind);
       if (next === id && kind === scene) return;
