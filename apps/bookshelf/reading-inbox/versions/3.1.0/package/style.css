@@ -1,0 +1,344 @@
+:root {
+  --bg: #f5f1e6;
+  --paper: #fffbef;
+  --ink: #222d23;
+  --muted: #64685a;
+  --line: #c9c8b5;
+  --accent: #835629;
+  --cta: #25462f;
+  --oncta: #fff6de;
+  --focus: #b76617;
+  --danger: #a43e32;
+}
+html[data-cove-theme="dark"] {
+  --bg: #1b211c;
+  --paper: #252e26;
+  --ink: #f1ecda;
+  --muted: #b6bcaa;
+  --line: #455144;
+  --accent: #e3b979;
+  --cta: #c2d6ad;
+  --oncta: #1d3121;
+  --focus: #f4c073;
+  --danger: #e28e7d;
+}
+.feature {
+  border: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  background: var(--paper);
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow:
+    0 4px 0 -2px var(--bg),
+    0 5px 0 -2px var(--line);
+}
+.plate {
+  min-height: 312px;
+  position: relative;
+}
+.plate img,
+.scene img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+}
+.passage {
+  padding: clamp(20px, 3.4vw, 50px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+.passage .strip {
+  margin: 0 0 16px;
+}
+.passage h1 {
+  font-size: clamp(2.2rem, 4vw, 4.2rem);
+  line-height: 0.99;
+  letter-spacing: -0.055em;
+}
+.passage blockquote {
+  margin: 15px 0 20px;
+  font:
+    italic clamp(16px, 1.55vw, 21px) / 1.5 Georgia,
+    "Songti SC",
+    serif;
+  color: var(--muted);
+  min-height: 4.5em;
+}
+.feature-foot,
+.browse {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+.browse button {
+  border-radius: 50%;
+  padding: 5px;
+  width: 31px;
+  height: 31px;
+}
+.search {
+  font-size: 0.8rem;
+  color: var(--muted);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.search input {
+  height: 32px;
+}
+.record-quote {
+  font:
+    italic 1.28rem/1.5 Georgia,
+    serif;
+  border-left: 3px solid var(--accent);
+  padding-left: 14px;
+}
+.record-quote:empty {
+  display: none;
+}
+#record-title {
+  font:
+    500 2.1rem/1.04 Georgia,
+    serif;
+}
+#web-text {
+  max-height: 9em;
+  overflow: auto;
+  margin: 0 0 6px;
+}
+.inline .saved-body {
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+}
+.inline .saved-body p {
+  font:
+    1rem/1.45 Georgia,
+    serif;
+}
+@media (max-width: 650px) {
+  .feature {
+    grid-template-columns: 1fr;
+  }
+  .plate {
+    height: clamp(104px, 28vw, 165px);
+    min-height: 0;
+  }
+  .plate img {
+    object-position: 50% 33%;
+  }
+  .passage {
+    padding: 16px;
+  }
+  .passage .strip {
+    margin: 0 0 8px;
+  }
+  .passage h1 {
+    font-size: 2.1rem;
+  }
+  .passage blockquote {
+    font-size: 1rem;
+    margin: 10px 0;
+    min-height: 4.5em;
+  }
+  .search {
+    flex: 1 1 135px;
+  }
+  .search input {
+    flex: 1;
+    width: 0;
+  }
+  .tabs {
+    gap: 0;
+  }
+  .tabs button {
+    padding: 6px 8px;
+  }
+}
+.snapshot {
+  display: grid;
+  grid-template-columns: clamp(55px, 16%, 115px) minmax(0, 1fr);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.snapshot > img {
+  width: 100%;
+  height: 100%;
+  min-height: 100px;
+  object-fit: cover;
+}
+.inline .saved-body {
+  border: 0;
+  padding: 10px;
+  min-height: 112px;
+}
+.inline .saved-body h2 {
+  line-height: 1.2;
+}
+.inline .cardnav {
+  min-height: 32px;
+}
+
+@media (max-width: 650px) {
+  .passage blockquote {
+    height: 6em;
+    overflow: auto;
+  }
+}
+html[data-cove-surface="panel"] .plate {
+  height: 96px;
+  min-height: 0;
+}
+html[data-cove-surface="panel"] .passage {
+  padding: 13px;
+}
+html[data-cove-surface="panel"] .passage h1 {
+  font-size: 1.85rem;
+}
+
+.inline main {
+  max-width: 880px;
+  padding: 15px;
+}
+.inline .cardnav {
+  margin: 10px 0;
+}
+.inline .snapshot {
+  grid-template-columns: clamp(100px, 29%, 240px) minmax(0, 1fr);
+  border-radius: 6px;
+}
+.inline .snapshot > img {
+  height: 211px;
+  min-height: 0;
+}
+.inline .saved-body {
+  height: 211px;
+  max-height: none;
+  padding: clamp(14px, 3vw, 27px);
+  align-content: center;
+}
+.inline .saved-body h2 {
+  font-size: clamp(21px, 4.8vw, 36px);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+.inline .saved-body #body {
+  font-size: clamp(15px, 2.5vw, 19px);
+}
+.inline .saved-body .companion {
+  font:
+    italic 0.93rem/1.4 Georgia,
+    "Songti SC",
+    serif;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.inline .companion:empty {
+  display: none;
+}
+.inline .saved-body .muted {
+  display: block;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 420px) {
+  .inline main {
+    padding: 10px;
+  }
+  .inline .snapshot {
+    grid-template-columns: clamp(55px, 20%, 90px) minmax(0, 1fr);
+  }
+  .inline .saved-body {
+    padding: 11px;
+  }
+  .inline .brand {
+    font-size: 13px;
+  }
+}
+.search > span {
+  flex: none;
+  white-space: nowrap;
+}
+.passage h1,
+.passage blockquote {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.passage h1 {
+  -webkit-line-clamp: 2;
+  min-height: 1.98em;
+  align-content: end;
+}
+.passage blockquote {
+  -webkit-line-clamp: 3;
+  height: 4.5em;
+}
+.source-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+.source-rail p {
+  flex: 1 1 170px;
+  min-width: 0;
+}
+.source-rail:has(p:empty) {
+  display: none;
+}
+.share-help {
+  margin: 0 0 14px;
+}
+.share-field {
+  display: grid;
+  gap: 5px;
+}
+.share-fields .field-switch {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  width: fit-content;
+}
+.field-switch input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--cta);
+}
+.share-field textarea:disabled {
+  opacity: 0.55;
+}
+.share-foot {
+  position: sticky;
+  bottom: -1px;
+  margin-top: 12px;
+  padding: 10px 0 2px;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+.share-foot .actions {
+  justify-content: space-between;
+}
+#share-bytes {
+  text-transform: none;
+  letter-spacing: 0;
+}
+#share-warning {
+  color: var(--danger);
+  margin-bottom: 6px;
+}
+@media (max-width: 650px) {
+  .passage blockquote {
+    -webkit-line-clamp: 4;
+    height: 6em;
+  }
+}

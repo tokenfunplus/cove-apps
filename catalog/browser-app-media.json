@@ -666,6 +666,44 @@
             "sha256": "4e69ee8671f0b890ee76d10cec21d47d33da57ae8dd7843902eb80b0ce328f48",
             "bytes": 245442
           }
+        ],
+        "3.1.0": [
+          {
+            "path": "/mini-apps/bookshelf/reading-inbox/3.1.0/standalone-99f00aabb387.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A returning reading desk features the saved clipping A room of quiet beside its owl print.",
+            "caption": "Return to a clipping from your own reading shelf.",
+            "sha256": "99f00aabb3871c7bd56cdc4757aeb84d1e2eaf841be598226d0354d7f4d18100",
+            "bytes": 258064
+          },
+          {
+            "path": "/mini-apps/bookshelf/reading-inbox/3.1.0/chat-panel-f6fac16045fd.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "The English 320-pixel Reading Inbox panel displays the selected passage and its margin note alongside the conversation.",
+            "caption": "Open a clipping beside the conversation.",
+            "sha256": "f6fac16045fd8a695bd459ad863a838107b48eaa699c70941c75bf99a05fa046",
+            "bytes": 262748
+          },
+          {
+            "path": "/mini-apps/bookshelf/reading-inbox/3.1.0/saved-card-0617486dcb44.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A saved reading slip shows the original margin note and passage in the dark chat.",
+            "caption": "Revisit the margin note exactly as you shared it.",
+            "sha256": "0617486dcb446748ceedbd21a77b646896baffd3a63ae0892165e0f529fcc124",
+            "bytes": 228676
+          },
+          {
+            "path": "/mini-apps/bookshelf/reading-inbox/3.1.0/chinese-dark-d7d5a40dcd5e.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A reader’s Chinese clipping and margin note appear in the dark reading desk.",
+            "caption": "Find your own saved writing in the Chinese reading desk.",
+            "sha256": "d7d5a40dcd5ec220bace4846bd5cc535543eb4b1f5c68538e1b751e53095f124",
+            "bytes": 270464
+          }
         ]
       }
     },
@@ -715,6 +753,44 @@
             "caption": "Practice with Chinese explanations and the same review schedule.",
             "sha256": "d3a5ca122224439e2b90c656ef141ed07438c40fdaf4ba4f7e7772f40f1c545d",
             "bytes": 245310
+          }
+        ],
+        "3.1.0": [
+          {
+            "path": "/mini-apps/cove/japanese-review-book/3.1.0/standalone-4fba9f563b70.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A coastal train print accompanies a revealed next-station phrase on its second pass.",
+            "caption": "Try a missed card again before finishing the session.",
+            "sha256": "4fba9f563b7033fa37be1d3a7bdcd363430054f610e745f32cc533ae515e9557",
+            "bytes": 239262
+          },
+          {
+            "path": "/mini-apps/cove/japanese-review-book/3.1.0/chat-panel-b70eb23a637f.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A 320-pixel study-card editor sits next to a real bilingual conversation about asking for the next station.",
+            "caption": "Check the phrase and edit your own card beside Chat.",
+            "sha256": "b70eb23a637f642ae9a52316aed81eb0419604b52f0be4a9df706d8f927b103d",
+            "bytes": 219500
+          },
+          {
+            "path": "/mini-apps/cove/japanese-review-book/3.1.0/saved-card-d8b1dda9612e.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A saved answer card reveals the next-station question, kana and English meaning in the dark conversation.",
+            "caption": "Reopen the exact question and answer you shared.",
+            "sha256": "d8b1dda9612ec4f82716dd9add5f1dbc1d1a117e0ca03d2ae7ddde64ca4ef955",
+            "bytes": 225878
+          },
+          {
+            "path": "/mini-apps/cove/japanese-review-book/3.1.0/chinese-dark-3de5d1a14826.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "The Chinese review interface reveals the reading and meaning of a Japanese ticket-buying question in dark mode.",
+            "caption": "Practice your own Japanese questions with a Chinese interface.",
+            "sha256": "3de5d1a1482625aa4929da585ca6c738e304201d8fa7bba84fd8f490fd3b9f5b",
+            "bytes": 230644
           }
         ]
       }

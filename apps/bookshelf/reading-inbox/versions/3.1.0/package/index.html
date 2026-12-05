@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Reading Inbox</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="/cove-sdk.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="mast">
+        <div class="brand">
+          <span aria-hidden="true" class="mark">❧</span>Reading Inbox
+        </div>
+        <button type="button" class="language" id="language">简中</button>
+      </header>
+      <section class="feature">
+        <div class="plate"><img src="owl.webp" alt="" /></div>
+        <div class="passage">
+          <div class="strip">
+            <span class="kicker" id="desk-label">The marginalia desk</span>
+            <span class="index" id="folio"></span>
+          </div>
+          <h1 id="feature-title"></h1>
+          <blockquote id="excerpt"></blockquote>
+          <div class="feature-foot">
+            <button
+              type="button"
+              id="clip"
+              class="primary"
+              data-zh="收藏这段摘录"
+            >
+              Clip this passage
+            </button>
+            <div class="browse">
+              <button type="button" id="back" class="" data-zh="←">←</button
+              ><button type="button" id="forward" class="" data-zh="→">
+                →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="titleline">
+        <h2 data-zh="我的书架">Your reading shelf</h2>
+        <button type="button" id="new" class="" data-zh="＋ 新建摘录">
+          + New clipping
+        </button>
+      </div>
+      <div class="strip">
+        <div class="tabs" id="filters">
+          <button data-value="ready" type="button" data-zh="待阅读">
+            Ready</button
+          ><button data-value="upcoming" type="button" data-zh="稍后">
+            Later</button
+          ><button data-value="archived" type="button" data-zh="归档">
+            Archive</button
+          ><button data-value="all" type="button" data-zh="全部">All</button>
+        </div>
+        <label class="search"
+          ><span data-zh="搜索">Find</span
+          ><input id="search" type="search" maxlength="180"
+        /></label>
+      </div>
+      <div class="list" id="items"></div>
+      <div id="pager" class="pager">
+        <button
+          type="button"
+          id="prev"
+          aria-label="Previous page / 上一页"
+          class=""
+          data-zh="←"
+        >
+          ←</button
+        ><span id="page"></span
+        ><button
+          type="button"
+          id="next"
+          aria-label="Next page / 下一页"
+          class=""
+          data-zh="→"
+        >
+          →
+        </button>
+      </div>
+    </main>
+    <dialog id="editor" aria-labelledby="editor-heading">
+      <div class="dialoghead">
+        <h2 id="editor-heading" data-zh="摘录">Clipping</h2>
+        <button
+          type="button"
+          class="close"
+          data-close
+          aria-label="Close / 关闭"
+        >
+          ×
+        </button>
+      </div>
+      <div class="stack">
+        <label
+          ><span data-zh="标题">Title</span
+          ><input id="title" maxlength="180" /></label
+        ><label
+          ><span data-zh="来源网址（可选）">Source URL (optional)</span
+          ><input id="url" maxlength="1000" /></label
+        ><button type="button" id="read" class="" data-zh="预览网页">
+          Preview webpage
+        </button>
+        <div id="web-preview" hidden>
+          <p id="web-text" class="wrap"></p>
+          <button type="button" id="use-web" class="" data-zh="使用开头摘录">
+            Use opening passage
+          </button>
+        </div>
+        <label
+          ><span data-zh="摘录原文">Passage</span
+          ><textarea id="quote" rows="3" maxlength="2400"></textarea></label
+        ><label
+          ><span data-zh="旁注">Margin note</span
+          ><textarea id="note" rows="2" maxlength="3000"></textarea>
+        </label>
+        <div class="sheet-actions actions">
+          <button type="button" id="save" class="primary" data-zh="保存摘录">
+            Save clipping</button
+          ><button type="button" id="discard" class="" data-zh="取消">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="detail" aria-labelledby="detail-heading">
+      <div class="dialoghead">
+        <h2 id="detail-heading" data-zh="阅读笺">Reading slip</h2>
+        <button
+          type="button"
+          class="close"
+          data-close
+          aria-label="Close / 关闭"
+        >
+          ×
+        </button>
+      </div>
+      <div class="stack">
+        <p id="record-date" class="kicker"></p>
+        <h3 id="record-title"></h3>
+        <p id="record-quote" class="record-quote wrap"></p>
+        <p id="record-note" class="wrap"></p>
+        <div class="source-rail">
+          <p id="record-source" class="sheet-note wrap"></p>
+          <button type="button" id="source-preview" data-zh="阅读来源" hidden>Read source</button>
+        </div>
+        <div class="actions">
+          <button type="button" id="edit" class="" data-zh="编辑">Edit</button
+          ><button type="button" id="later" class="" data-zh="稍后再读">
+            Read later</button
+          ><button type="button" id="archive" class="" data-zh="归档">
+            Archive</button
+          ><button type="button" id="share" class="" data-zh="分享摘录">
+            Share clipping</button
+          ><button type="button" id="delete" class="danger" data-zh="删除">
+            Delete
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="source-dialog" aria-labelledby="source-heading">
+      <div class="dialoghead">
+        <p class="kicker" data-zh="网页来源">Source preview</p>
+        <button type="button" id="source-close" class="close" data-close aria-label="Close / 关闭">×</button>
+      </div>
+      <div class="stack">
+        <h2 id="source-heading"></h2>
+        <p class="sheet-note wrap" id="source-address"></p>
+        <p class="wrap" id="source-text"></p>
+      </div>
+    </dialog>
+    <dialog id="share-dialog" aria-labelledby="share-heading">
+      <div class="dialoghead">
+        <h2 id="share-heading" tabindex="-1" data-zh="分享摘录">Share clipping</h2>
+        <button type="button" class="close" data-close aria-label="Close / 关闭">×</button>
+      </div>
+      <p class="share-help sheet-note" data-zh="勾选并编辑要带入聊天的内容。修改仅用于本次草稿。">Choose and edit the text for this chat draft. Your saved clipping stays on the shelf.</p>
+      <div class="stack share-fields">
+        <label><span data-zh="标题">Title</span><input id="share-title" /></label>
+        <div class="share-field">
+          <label class="field-switch"><input type="checkbox" id="include-passage"/><span data-zh="摘录原文">Passage</span></label>
+          <textarea id="share-passage" rows="3" aria-label="Passage / 摘录原文"></textarea>
+        </div>
+        <div class="share-field">
+          <label class="field-switch"><input type="checkbox" id="include-note"/><span data-zh="旁注">Margin note</span></label>
+          <textarea id="share-note" rows="2" aria-label="Margin note / 旁注"></textarea>
+        </div>
+        <div class="share-field">
+          <label class="field-switch"><input type="checkbox" id="include-source"/><span data-zh="来源网址">Source URL</span></label>
+          <textarea id="share-source" rows="1" aria-label="Source URL / 来源网址"></textarea>
+        </div>
+      </div>
+      <div class="share-foot">
+        <p id="share-warning" class="sheet-note" data-zh="请缩短文字或取消勾选一部分，直到草稿不超过 16 KiB。" hidden>Shorten the text or turn off a section to fit the 16 KiB draft.</p>
+        <div class="actions">
+          <output id="share-bytes" class="index"></output>
+          <button type="button" class="primary" id="share-send" data-zh="加入草稿">Add to draft</button>
+        </div>
+      </div>
+    </dialog>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+  </body>
+</html>
