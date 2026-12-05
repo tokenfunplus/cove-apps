@@ -229,6 +229,84 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "dosefolio",
+        "name": "Dosefolio",
+        "description": "A home medicine cabinet with a daily dose log, stock and expiry checks, and selected records you can bring into Chat.",
+        "version": "1.0.1",
+        "min_host_version": "0.1.0-beta.18",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach"
+        ],
+        "actions": [
+          {
+            "name": "cabinet.review",
+            "description": "Review today's scheduled doses, followed by cabinet inventory.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "cabinet.find",
+            "description": "Find cabinet records by medicine name or storage location.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "cabinet.review",
+          "fields": [
+            {
+              "name": "record",
+              "description": "A dated, user-entered dose plan or an inventory record, with its recorded status at sharing time."
+            }
+          ]
+        },
+        "views": {
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Lifestyle",
+      "artwork": "dosefolio",
+      "features": [
+        "Keep medicine names, storage locations, counts and expiry dates together",
+        "Copy a personal schedule from the label or an existing plan, with multiple times and selected weekdays",
+        "Log or undo a dose beside Chat and attach selected, dated records to a conversation"
+      ],
+      "sections": [
+        "Today’s plan",
+        "Medicine cabinet",
+        "Stock and expiry",
+        "Saved plan cards"
+      ],
+      "download_url": "/apps/cove/dosefolio/1.0.1.coveapp",
+      "digest": "6c8e344a8e9cc070b41c8527a533e02b5815c46414751b8670ceee4df6247158",
+      "source_digest": "e1c349f563e255d8462f7c605e909964acb36d8d71e4fc46b1edd1c186cb3a1f",
+      "bytes": 88576,
+      "package_blob_path": "mini-app-packages/cove/dosefolio/1.0.1/6c8e344a8e9cc070b41c8527a533e02b5815c46414751b8670ceee4df6247158/1.0.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "duskbell-keep",
         "name": "Duskbell Keep",
         "description": "Draw your bow, cast frost and defend a medieval watchtower through six waves of pixel monsters.",
@@ -2078,6 +2156,10 @@
     "assignments": {
       "bookshelf/reading-inbox": [
         "reading-lists",
+        "personal-organization"
+      ],
+      "cove/dosefolio": [
+        "habits-wellbeing",
         "personal-organization"
       ],
       "cove/duskbell-keep": [

@@ -1,0 +1,56 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "dosefolio",
+  "name": "Dosefolio",
+  "description": "A home medicine cabinet with a daily dose log, stock and expiry checks, and selected records you can bring into Chat.",
+  "version": "1.0.1",
+  "min_host_version": "0.1.0-beta.18",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "chat.attach"
+  ],
+  "actions": [
+    {
+      "name": "cabinet.review",
+      "description": "Review today's scheduled doses, followed by cabinet inventory.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cabinet.find",
+      "description": "Find cabinet records by medicine name or storage location.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "cabinet.review",
+    "fields": [
+      {
+        "name": "record",
+        "description": "A dated, user-entered dose plan or an inventory record, with its recorded status at sharing time."
+      }
+    ]
+  },
+  "views": {
+    "inline": "inline.html"
+  }
+}
