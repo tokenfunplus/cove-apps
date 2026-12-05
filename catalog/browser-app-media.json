@@ -439,6 +439,56 @@
           }
         ]
       }
+    },
+    "cove/sejian": {
+      "cover": {
+        "path": "/mini-apps/cove/sejian/1.2.2/cover-e5a277d21758.webp",
+        "width": 1440,
+        "height": 810,
+        "alt": "Sejian in ivory type on a rouge ground beside a peony carved into a red lacquer box and five red brush swatches.",
+        "sha256": "e5a277d217583495f8f3c707d2424516b2849eaa5909c33a5df1d197aa1b9e9b",
+        "bytes": 414304
+      },
+      "screenshots": {
+        "1.2.2": [
+          {
+            "path": "/mini-apps/cove/sejian/1.2.2/color-atlas-278c50089e8f.webp",
+            "width": 1440,
+            "height": 810,
+            "alt": "The English atlas shows Ultramarine, its Chinese name 群青, a blue-and-white porcelain vase and a row of brush swatches.",
+            "caption": "Explore 161 traditional Chinese colors and copy the exact HEX for a design.",
+            "sha256": "278c50089e8f23dcab57445e901bacd5665d7af323252a40cc09d3144cea76d7",
+            "bytes": 102962
+          },
+          {
+            "path": "/mini-apps/cove/sejian/1.2.2/compare-shades-fca6bccce004.webp",
+            "width": 1440,
+            "height": 810,
+            "alt": "A Bamboo green specimen and a bamboo cup sit beside the English comparison drawer, which pairs 竹青 with six neighboring colors.",
+            "caption": "Compare Bamboo green with its six closest shades, side by side.",
+            "sha256": "fca6bccce004c45098686a0b170c32b05f72f38c0fecf8d9741730fb2513e836",
+            "bytes": 129716
+          },
+          {
+            "path": "/mini-apps/cove/sejian/1.2.2/spring-tea-palette-47a837e702a8.webp",
+            "width": 1440,
+            "height": 810,
+            "alt": "The spring tea packaging brief and the Sejian sidebar show Pale jade, Mugwort and Crab-shell green with a design role for each.",
+            "caption": "Turn a packaging brief into a three-color palette and bring it into a chat draft.",
+            "sha256": "47a837e702a88b7b63559ded2e8a69dd73b8d8448d41c135ecd434944e48002d",
+            "bytes": 164150
+          },
+          {
+            "path": "/mini-apps/cove/sejian/1.2.2/conversation-swatches-c55f0e58f096.webp",
+            "width": 1440,
+            "height": 810,
+            "alt": "A saved Cove chat card shows three spring tea swatches, with Pale jade selected and its HEX and background note visible.",
+            "caption": "Select a shared swatch to read its saved note and copy its HEX.",
+            "sha256": "c55f0e58f096279a01f9b7e5f5bedf62a825a6f6bf05ddab0f0749585410d9dc",
+            "bytes": 79326
+          }
+        ]
+      }
     }
   }
 }
