@@ -265,6 +265,68 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "foldwalk",
+        "name": "Foldwalk",
+        "description": "Explore 344 offline walks in 68 cities. Open landmark photo postcards in Kyoto and Shanghai, play on city prints and share selected stops in Chat.",
+        "version": "1.7.4",
+        "min_host_version": "0.1.0-beta.18",
+        "entry": "index.html",
+        "icon": "assets/icon.png",
+        "capabilities": [
+          "chat.attach",
+          "images.extractText"
+        ],
+        "actions": [
+          {
+            "name": "walks.list",
+            "description": "Choose individual stops from the open walk for Chat",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "walks.list",
+          "fields": [
+            {
+              "name": "route",
+              "description": "Selected stops, planned times, bookings, notes and rain alternatives."
+            }
+          ]
+        },
+        "views": {
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Lifestyle",
+      "artwork": "foldwalk",
+      "features": [
+        "Preview four stops on the Kyoto and Shanghai flagship walks with 12 credited offline photo postcards and bilingual field notes",
+        "Discover 344 offline walks, with bilingual field notes for every stop on the first three walks in each Chinese and Japanese city",
+        "Unfold Kyoto, Shanghai and La Boca to play directly on the artwork and collect a print study",
+        "Reorder a personal itinerary, set walking time for new legs and share reviewed stops in Chat"
+      ],
+      "sections": [
+        "Country and city atlas",
+        "Field games",
+        "Postcard collection",
+        "Pocket route card"
+      ],
+      "download_url": "/apps/cove/foldwalk/1.7.4.coveapp",
+      "digest": "77af8475c0a20690ad0be9875709a10798c33c814acd00f1b0a9c49c8a0cbcca",
+      "source_digest": "69006fee7b5743dec5aff723fe5176af57ffdd54d7fc1b7691bba9be119ce696",
+      "bytes": 22864839,
+      "package_blob_path": "mini-app-packages/cove/foldwalk/1.7.4/77af8475c0a20690ad0be9875709a10798c33c814acd00f1b0a9c49c8a0cbcca/1.7.4.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "reading-room",
         "app": "furi-reader",
         "name": "Furi Reader",
@@ -1543,6 +1605,10 @@
       "cove/duskbell-keep": [
         "strategy-games",
         "casual-games"
+      ],
+      "cove/foldwalk": [
+        "travel",
+        "tasks-planning"
       ],
       "cove/guilie": [
         "files-conversion"

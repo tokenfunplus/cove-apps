@@ -1,0 +1,28 @@
+{
+  "cover": {
+    "name": "kyoto-first-fold",
+    "width": 1200,
+    "height": 650,
+    "ready": "#workspace:not([hidden]) .paper-leaf",
+    "alt": "Foldwalk’s hinged Kyoto print and red pull tab beside the Higashiyama walking route"
+  },
+  "shots": [
+    {
+      "name": "pagoda-postcard",
+      "width": 1240,
+      "height": 880,
+      "theme": "dark",
+      "ready": "#workspace:not([hidden])",
+      "steps": [
+        {
+          "click": "#stops li:nth-child(4) button"
+        },
+        {
+          "waitFor": ".landmark-postcard[data-photo=\"yasaka\"] img"
+        }
+      ],
+      "alt": "The Yasaka Pagoda photo postcard with its bilingual field guide available in the Kyoto folio",
+      "caption": "Look for five bands of shadow under the pagoda’s eaves, then turn over the postcard for its field note and photo credit."
+    }
+  ]
+}
