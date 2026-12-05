@@ -1,0 +1,100 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "japanese-review-book",
+  "name": "Japanese Review Book",
+  "description": "Practice Japanese on illustrated recall cards, make your own deck, and revisit the cards you shared in chat.",
+  "version": "3.1.0",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "ai.generate",
+    "chat.attach"
+  ],
+  "actions": [
+    {
+      "name": "review.listDue",
+      "description": "List questions due for review",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "Optional local date, YYYY-MM-DD"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "review.addQuestion",
+      "description": "Save a question and answer",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "answer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "question",
+          "answer"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "review.selectCards",
+      "description": "Select active study cards, including cards scheduled for later",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "review.selectCards",
+    "fields": [
+      {
+        "name": "question",
+        "description": "The saved study prompt."
+      },
+      {
+        "name": "answer",
+        "description": "The saved answer; user-authored or reviewed AI output."
+      },
+      {
+        "name": "due",
+        "description": "Local YYYY-MM-DD date when the question is next due."
+      },
+      {
+        "name": "reviews",
+        "description": "Consecutive successful reviews, reset after an incorrect answer."
+      },
+      {
+        "name": "archived",
+        "description": "Whether the question is excluded from due review."
+      }
+    ]
+  },
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html"
+  },
+  "min_host_version": "0.1.0-beta.18"
+}

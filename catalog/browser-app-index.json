@@ -1395,6 +1395,253 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "japanese-review-book",
+        "name": "Japanese Review Book",
+        "description": "Practice Japanese on illustrated recall cards, make your own deck, and revisit the cards you shared in chat.",
+        "version": "3.0.0",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach"
+        ],
+        "actions": [
+          {
+            "name": "review.listDue",
+            "description": "List questions due for review",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "description": "Optional local date, YYYY-MM-DD"
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "review.addQuestion",
+            "description": "Save a question and answer",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "question": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "answer": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              },
+              "required": [
+                "question",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "review.selectCards",
+            "description": "Select active study cards, including cards scheduled for later",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "review.selectCards",
+          "fields": [
+            {
+              "name": "question",
+              "description": "The saved study prompt."
+            },
+            {
+              "name": "answer",
+              "description": "The saved answer; user-authored or reviewed AI output."
+            },
+            {
+              "name": "due",
+              "description": "Local YYYY-MM-DD date when the question is next due."
+            },
+            {
+              "name": "reviews",
+              "description": "Consecutive successful reviews, reset after an incorrect answer."
+            },
+            {
+              "name": "archived",
+              "description": "Whether the question is excluded from due review."
+            }
+          ]
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        },
+        "min_host_version": "0.1.0-beta.18"
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Learning",
+      "artwork": "book",
+      "features": [
+        "Reveal and grade a coastal travel phrase on first open",
+        "Schedule recall at one, three, seven or fourteen days",
+        "Create your own cards or review editable drafts from study material",
+        "Flip a saved card in a conversation in English or Simplified Chinese"
+      ],
+      "sections": [
+        "Coastal line",
+        "Scheduled review",
+        "Card cabinet",
+        "Saved study card"
+      ],
+      "download_url": "/apps/cove/japanese-review-book/3.0.0.coveapp",
+      "digest": "1c12c0b32a1e0b625d5f5ec278f2a264e7160fb0984d34ece0974486e81e3a97",
+      "source_digest": "82ff89aafa28d91869166e91fd9ea0c846f01eb5af9cbac49db7c6cb129e67ae",
+      "bytes": 337017,
+      "package_blob_path": "mini-app-packages/cove/japanese-review-book/3.0.0/1c12c0b32a1e0b625d5f5ec278f2a264e7160fb0984d34ece0974486e81e3a97/3.0.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "japanese-review-book",
+        "name": "Japanese Review Book",
+        "description": "Practice Japanese on illustrated recall cards, make your own deck, and revisit the cards you shared in chat.",
+        "version": "3.1.0",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach"
+        ],
+        "actions": [
+          {
+            "name": "review.listDue",
+            "description": "List questions due for review",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "description": "Optional local date, YYYY-MM-DD"
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "review.addQuestion",
+            "description": "Save a question and answer",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "question": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "answer": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              },
+              "required": [
+                "question",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "review.selectCards",
+            "description": "Select active study cards, including cards scheduled for later",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "review.selectCards",
+          "fields": [
+            {
+              "name": "question",
+              "description": "The saved study prompt."
+            },
+            {
+              "name": "answer",
+              "description": "The saved answer; user-authored or reviewed AI output."
+            },
+            {
+              "name": "due",
+              "description": "Local YYYY-MM-DD date when the question is next due."
+            },
+            {
+              "name": "reviews",
+              "description": "Consecutive successful reviews, reset after an incorrect answer."
+            },
+            {
+              "name": "archived",
+              "description": "Whether the question is excluded from due review."
+            }
+          ]
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        },
+        "min_host_version": "0.1.0-beta.18"
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Learning",
+      "artwork": "book",
+      "features": [
+        "Recall your own cards and retry missed questions in the same session",
+        "See when the next review is due",
+        "Review editable question drafts from one Japanese passage at a time",
+        "Share your latest answer or a chosen excerpt with Chat"
+      ],
+      "sections": [
+        "Coastal line",
+        "Review and retry",
+        "Card cabinet",
+        "Study material",
+        "Share a card"
+      ],
+      "download_url": "/apps/cove/japanese-review-book/3.1.0.coveapp",
+      "digest": "18f70de79df814f32f6a4f61436c6d3efa156bf11927d1f45452e3d7ab67f6f0",
+      "source_digest": "48299c1a87c25962a4d9eec474e7d553305f6bd5dfaa095b7bd1ea5fa541abed",
+      "bytes": 340635,
+      "package_blob_path": "mini-app-packages/cove/japanese-review-book/3.1.0/18f70de79df814f32f6a4f61436c6d3efa156bf11927d1f45452e3d7ab67f6f0/3.1.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "product-image-studio",
         "name": "Product Image Studio",
         "description": "Turn product photos and verified details into listing copy and image alt text.",
@@ -1548,6 +1795,247 @@
       "digest": "9db0c7648b6eb112f5305663f43e6781b82efcb7020bee1ebae904246d2c9210",
       "source_digest": "18e476201b395700a0fef80bc0210ef7a461552d317139f6fb47e3afd85bea9f",
       "bytes": 10551
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "bookshelf",
+        "app": "reading-inbox",
+        "name": "Reading Inbox",
+        "description": "Collect passages, write in the margins, and bring a saved reading slip into conversation.",
+        "version": "3.0.0",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach",
+          "web.readPage"
+        ],
+        "actions": [
+          {
+            "name": "inbox.queue",
+            "description": "Choose reading that is ready today",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "inbox.add",
+            "description": "Save something to read",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                },
+                "note": {
+                  "type": "string",
+                  "maxLength": 3000
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "inbox.queue",
+          "fields": [
+            {
+              "name": "title",
+              "description": "Reading item title."
+            },
+            {
+              "name": "note",
+              "description": "User notes about the reading item."
+            },
+            {
+              "name": "source",
+              "description": "Optional source URL reviewed by the user."
+            },
+            {
+              "name": "status",
+              "description": "queued or archived."
+            },
+            {
+              "name": "revisit",
+              "description": "Local YYYY-MM-DD date when the item is next available."
+            },
+            {
+              "name": "deferrals",
+              "description": "Number of times this item has been deferred."
+            },
+            {
+              "name": "passage",
+              "description": "A passage selected and saved by the reader."
+            }
+          ]
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        },
+        "min_host_version": "0.1.0-beta.18"
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Everyday tools",
+      "artwork": "inbox",
+      "features": [
+        "Collect an original passage or clip a public webpage after review",
+        "Add a margin note and schedule a return visit",
+        "Reopen the exact slip shared with a conversation",
+        "Switch between English and Simplified Chinese"
+      ],
+      "sections": [
+        "Marginalia desk",
+        "Reading shelf",
+        "Saved slip"
+      ],
+      "download_url": "/apps/bookshelf/reading-inbox/3.0.0.coveapp",
+      "digest": "e493bf3bbc7c2df04f1cb71b25326b9b566123d0197e5d2781c636f7d3e91ddc",
+      "source_digest": "2e546b04b234d3682208055eb0fb4bae5895605b4110985e3c40b7c7f7f106c7",
+      "bytes": 269642,
+      "package_blob_path": "mini-app-packages/bookshelf/reading-inbox/3.0.0/e493bf3bbc7c2df04f1cb71b25326b9b566123d0197e5d2781c636f7d3e91ddc/3.0.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "bookshelf",
+        "app": "reading-inbox",
+        "name": "Reading Inbox",
+        "description": "Collect passages, write in the margins, and bring a saved reading slip into conversation.",
+        "version": "3.1.0",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach",
+          "web.readPage"
+        ],
+        "actions": [
+          {
+            "name": "inbox.queue",
+            "description": "Choose reading that is ready today",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "inbox.add",
+            "description": "Save something to read",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                },
+                "note": {
+                  "type": "string",
+                  "maxLength": 3000
+                },
+                "url": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "passage": {
+                  "type": "string",
+                  "maxLength": 2400
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "inbox.shelf",
+            "description": "Find saved clippings across the shelf. A blank search uses the current Find text.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "search": {
+                  "type": "string",
+                  "maxLength": 180
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "inbox.shelf",
+          "fields": [
+            {
+              "name": "title",
+              "description": "Reading item title."
+            },
+            {
+              "name": "note",
+              "description": "User notes about the reading item."
+            },
+            {
+              "name": "source",
+              "description": "Optional source URL reviewed by the user."
+            },
+            {
+              "name": "status",
+              "description": "queued or archived."
+            },
+            {
+              "name": "revisit",
+              "description": "Local YYYY-MM-DD date when the item is next available."
+            },
+            {
+              "name": "deferrals",
+              "description": "Number of times this item has been deferred."
+            },
+            {
+              "name": "passage",
+              "description": "A passage selected and saved by the reader."
+            }
+          ]
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        },
+        "min_host_version": "0.1.0-beta.18"
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Everyday tools",
+      "artwork": "inbox",
+      "features": [
+        "Revisit a personal clipping from the opening desk",
+        "Read a saved source with a reviewed webpage preview",
+        "Choose the passage, margin note or excerpt to bring to Chat",
+        "Reopen shared reading slips in English or Simplified Chinese"
+      ],
+      "sections": [
+        "Marginalia desk",
+        "Reading shelf",
+        "Source preview",
+        "Share a clipping"
+      ],
+      "download_url": "/apps/bookshelf/reading-inbox/3.1.0.coveapp",
+      "digest": "a411503e6464604ad4bd94820419ebaa3d58ccc9e16bf40f14cad4d2ba105506",
+      "source_digest": "d2b0c42ba67333becb9d182223e022360689b66dcd296de8b2f19424f18443db",
+      "bytes": 273465,
+      "package_blob_path": "mini-app-packages/bookshelf/reading-inbox/3.1.0/a411503e6464604ad4bd94820419ebaa3d58ccc9e16bf40f14cad4d2ba105506/3.1.0.coveapp"
     },
     {
       "manifest": {

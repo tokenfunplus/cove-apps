@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Japanese Review Book</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="/cove-sdk.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="mast">
+        <div class="brand">
+          <span aria-hidden="true" class="mark">文</span>Japanese Review Book
+        </div>
+        <button type="button" class="language" id="language">简中</button>
+      </header>
+      <section class="ticket">
+        <div class="scene">
+          <img src="coast.webp" alt="" />
+          <div class="scene-title">
+            <span>海岸線</span>
+            <p data-zh="海岸线">Coastal line</p>
+          </div>
+        </div>
+        <div class="practice">
+          <div class="strip">
+            <p class="kicker" id="set"></p>
+            <span class="index" id="number"></span>
+          </div>
+          <div id="face" tabindex="-1">
+            <p id="cue" class="guide"></p>
+            <h1 id="prompt"></h1>
+            <p class="wrap" id="answer-face"></p>
+          </div>
+          <div class="rail" id="rail">
+            <button type="button" id="flip" class="primary" data-zh="揭晓答案">
+              Reveal answer</button
+            ><button type="button" id="again" class="" data-zh="再练一次">
+              Again</button
+            ><button type="button" id="known" class="primary" data-zh="记住了">
+              Remembered
+            </button>
+          </div>
+        </div>
+      </section>
+      <div class="titleline">
+        <h2 data-zh="卡片匣">Card cabinet</h2>
+        <div class="actions">
+          <button type="button" id="compose" class="" data-zh="＋ 写卡片">
+            + Write card</button
+          ><button type="button" id="make" class="" data-zh="从文章出题">
+            From passage
+          </button>
+        </div>
+      </div>
+      <div class="strip">
+        <div class="tabs" id="filters">
+          <button data-value="live" type="button" data-zh="在学">Active</button
+          ><button data-value="archive" type="button" data-zh="已归档">
+            Archived
+          </button>
+        </div>
+        <label class="search"
+          ><span data-zh="搜索">Find</span
+          ><input id="search" type="search" maxlength="180"
+        /></label>
+      </div>
+      <div id="items" class="list"></div>
+      <div id="pager" class="pager">
+        <button
+          type="button"
+          id="prev"
+          aria-label="Previous page / 上一页"
+          class=""
+          data-zh="←"
+        >
+          ←</button
+        ><span id="page"></span
+        ><button
+          type="button"
+          id="next"
+          aria-label="Next page / 下一页"
+          class=""
+          data-zh="→"
+        >
+          →
+        </button>
+      </div>
+    </main>
+    <dialog id="editor" aria-labelledby="editor-heading">
+      <div class="dialoghead">
+        <h2 id="editor-heading" data-zh="学习卡片">Study card</h2>
+        <button
+          type="button"
+          class="close"
+          data-close
+          aria-label="Close / 关闭"
+        >
+          ×
+        </button>
+      </div>
+      <div class="stack">
+        <label
+          ><span data-zh="问题">Question</span
+          ><textarea id="question" rows="2" maxlength="4096"></textarea></label
+        ><label
+          ><span data-zh="答案">Answer</span
+          ><textarea id="answer" rows="3" maxlength="4096"></textarea>
+        </label>
+        <div class="actions">
+          <button type="button" id="save" class="primary" data-zh="保存卡片">
+            Save card</button
+          ><button type="button" id="archive" class="" data-zh="归档">
+            Archive</button
+          ><button type="button" id="share" class="" data-zh="加入草稿">
+            Add to draft</button
+          ><button type="button" id="delete" class="danger" data-zh="删除">
+            Delete
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="generator" aria-labelledby="generator-heading">
+      <div class="dialoghead">
+        <h2 id="generator-heading" data-zh="从文章出题">From passage</h2>
+        <button
+          type="button"
+          class="close"
+          data-close
+          aria-label="Close / 关闭"
+        >
+          ×
+        </button>
+      </div>
+      <div class="stack">
+        <label
+          ><span data-zh="日语学习材料">Japanese study material</span
+          ><textarea id="material" rows="5" maxlength="20000"></textarea>
+        </label>
+        <div class="actions">
+          <button
+            type="button"
+            id="generate"
+            class="primary"
+            data-zh="起草 3 张卡片"
+          >
+            Draft 3 cards</button
+          ><button type="button" id="count" class="" data-zh="3 / 5">
+            3 / 5</button
+          ><button type="button" id="cancel" class="" data-zh="取消生成">
+            Cancel generation
+          </button>
+        </div>
+        <p class="sheet-note" id="ai-status"></p>
+        <details id="raw-draft" hidden>
+          <summary data-zh="查看模型草稿">View model draft</summary>
+          <p id="raw-text" class="wrap"></p>
+        </details>
+        <div id="candidates" class="stack"></div>
+      </div>
+    </dialog>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+  </body>
+</html>
