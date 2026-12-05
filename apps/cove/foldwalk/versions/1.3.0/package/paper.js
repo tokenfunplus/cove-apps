@@ -12,6 +12,29 @@ export function foldedPaper(stage, paper, onToggle, onGesture, onLeaf) {
     paper.append(leaf);
     return leaf;
   });
+  const ns = "http://www.w3.org/2000/svg",
+    ink = [];
+  for (const [i, leaf] of leaves.entries()) {
+    const svg = document.createElementNS(ns, "svg"),
+      line = document.createElementNS(ns, "path");
+    svg.classList.add("paper-trail");
+    svg.setAttribute("viewBox", String(i * 25) + " 0 25 100");
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("aria-hidden", "true");
+    line.setAttribute("pathLength", "1");
+    svg.append(line);
+    leaf.append(svg);
+    ink.push(line);
+  }
+  const tab = document.createElement("span");
+  tab.className = "paper-grip";
+  tab.setAttribute("aria-hidden", "true");
+  const gripLabel = document.createElement("b");
+  const arrow = document.createElement("i");
+  arrow.textContent = "→";
+  tab.append(gripLabel, arrow);
+  leaves[3].append(tab);
+  let featured = false;
   let amount = 0.22,
     target = amount,
     animation = 0,
@@ -21,22 +44,37 @@ export function foldedPaper(stage, paper, onToggle, onGesture, onLeaf) {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   function paint(value) {
     amount = Math.min(1, Math.max(0, value));
-    const radians = ((1 - amount) * 63 * Math.PI) / 180,
-      face = width / 4;
-    const step = face * Math.cos(radians),
-      depth = face * Math.sin(radians);
+    const face = width / 4;
+    const angles = leaves.map((_, i) => {
+      const lag = featured ? (i < 2 ? 0.02 : 0.17) : 0;
+      const local = Math.max(0, Math.min(1, (amount - lag) / (1 - lag)));
+      return ((1 - local) * (featured ? 67 : 63) * Math.PI) / 180;
+    });
+    const steps = angles.map((a) => face * Math.cos(a));
+    const footprint = steps.reduce((a, b) => a + b, 0);
+    let hinge = 0,
+      z = 0;
+    const depth = face * Math.sin(angles[0]);
+    stage.style.setProperty(
+      "--ink-offset",
+      String(1 - Math.max(0, (amount - 0.22) / 0.78)),
+    );
+    stage.style.setProperty("--tab-angle", -angles[3] + "rad");
+    stage.classList.toggle("flat", amount === 1);
     paper.style.transform =
-      "translate3d(" + (width - step * 4) / 2 + "px,0," + -depth / 2 + "px)";
+      "translate3d(" + (width - footprint) / 2 + "px,0," + -depth / 2 + "px)";
     leaves.forEach((leaf, i) => {
       const sign = i % 2 ? 1 : -1;
       leaf.style.transform =
         "translate3d(" +
-        i * step +
+        hinge +
         "px,0," +
-        (i % 2) * depth +
+        z +
         "px) rotateY(" +
-        sign * radians +
+        sign * angles[i] +
         "rad)";
+      hinge += steps[i];
+      z -= sign * face * Math.sin(angles[i]);
       leaf.style.setProperty(
         "--shadow",
         String((1 - amount) * (i % 2 ? 0.39 : 0.075) + 0.035),
@@ -48,7 +86,7 @@ export function foldedPaper(stage, paper, onToggle, onGesture, onLeaf) {
     });
     stage.style.setProperty(
       "--footprint",
-      String(0.48 + 0.48 * Math.cos(radians)),
+      String(0.48 + (0.48 * footprint) / Math.max(1, width)),
     );
   }
   function resize() {
@@ -95,7 +133,19 @@ export function foldedPaper(stage, paper, onToggle, onGesture, onLeaf) {
       drag.active = true;
     if (drag.active) {
       stage.classList.add("dragging");
-      paint(drag.start + dx / Math.max(65, width * 0.35));
+      // A narrow host may stop delivering pointer events past its iframe edge.
+      const runway =
+        dx > 0 ? document.documentElement.clientWidth - drag.x : drag.x;
+      const distance = Math.max(26, Math.min(width * 0.35, runway * 0.78));
+      paint(drag.start + dx / distance);
+      if ((amount === 1 && dx > 0) || (amount === 0 && dx < 0)) {
+        const open = amount === 1;
+        drag = null;
+        stage.classList.remove("dragging");
+        if (stage.hasPointerCapture(e.pointerId))
+          stage.releasePointerCapture(e.pointerId);
+        onGesture(open);
+      }
     }
   });
   function finish(e, cancelled) {
@@ -134,13 +184,18 @@ export function foldedPaper(stage, paper, onToggle, onGesture, onLeaf) {
     }
   });
   return {
-    print(url, code, labels) {
+    print(url, code, labels, trail, pull) {
+      featured = Boolean(trail);
+      tab.hidden = !featured;
+      gripLabel.textContent = pull;
+      ink.forEach((path) => path.setAttribute("d", trail || ""));
       leaves.forEach((leaf, i) => {
         leaf.style.backgroundImage = 'url("' + url + '")';
         leaf.firstChild.textContent =
           code + "  /  " + String(i + 1).padStart(2, "0");
-        leaf.lastChild.textContent = labels[i] ?? "";
+        leaf.querySelector(".leaf-title").textContent = labels[i] ?? "";
       });
+      paint(amount);
     },
     fold(open) {
       travel(open ? 1 : 0.22);

@@ -1,3 +1,5 @@
+import { printPlay } from "./print-play.js";
+import { scenes, sceneProgress } from "./scenes.js";
 import { fieldGames, earned } from "./games.js";
 import { trailPoints } from "./trail.js";
 import {
@@ -43,12 +45,25 @@ let current = null,
   writing = false,
   modalFrom = null,
   dialogSequence = 0;
-let selectedCity = editions[0],
+let selectedCity = editionFor("kyoto"),
   opened = false,
   reversed = false,
   station = 0,
   stamps = [],
   stampBusy = false;
+const printStudy = printPlay(
+  $("scene-glass"),
+  $("scene-desk"),
+  (id, mark) =>
+    cove.sql.execute(
+      "INSERT OR IGNORE INTO field_marks(edition,mark) VALUES(?,?)",
+      [id, mark],
+    ),
+  (index) => {
+    station = index;
+    refreshPaper(routeNow());
+  },
+);
 const example = () => routeFor(selectedCity);
 const routeNow = () => current?.route ?? example();
 const paper = foldedPaper(
@@ -77,7 +92,17 @@ function remember(value) {
       notice(tr("Could not remember this page.", "未能记住当前页面。"), true),
     );
 }
+function panelOutline(show) {
+  $("workspace").dataset.allStops = String(show);
+  $("panel-list").textContent = show
+    ? tr("Hide full itinerary", "收起完整行程")
+    : tr("See full itinerary", "查看完整行程");
+  $("panel-list").setAttribute("aria-expanded", String(show));
+}
+$("panel-list").onclick = () =>
+  panelOutline($("workspace").dataset.allStops !== "true");
 function resetPaper() {
+  panelOutline(false);
   opened = false;
   reversed = false;
   station = 0;
@@ -93,7 +118,7 @@ function chooseCity(city) {
 }
 function atlas() {
   showSheet(tr("World atlas", "世界图集"), (body) =>
-    showIndex(body, editionFor(routeNow().edition), compare),
+    showIndex(body, editionFor(routeNow().edition), compare, chooseCity),
   );
   $("layer").querySelector(".sheet").classList.add("wide-sheet");
 }
@@ -150,6 +175,17 @@ async function passport() {
       chooseCity,
       editions.filter((e) => earned(e, marksFor(e.id))),
       (e) => games(e, "post"),
+      editions.filter(
+        (e) =>
+          scenes[e.id] &&
+          sceneProgress(scenes[e.id], marksFor(e.id)) ===
+            scenes[e.id].rounds.length,
+      ),
+      (e) => {
+        chooseCity(e);
+        setOpen(true);
+        printStudy.open();
+      },
     ),
   );
   $("layer").querySelector(".sheet").classList.add("wide-sheet");
@@ -270,6 +306,20 @@ function refreshPaper(r) {
   $("paper-stage").setAttribute("aria-expanded", String(opened));
   $("paper-stage").classList.toggle("is-open", opened);
   $("paper-stage").classList.toggle("reverse", reversed);
+  const printed = !current && scenes[edition?.id];
+  if (printed) {
+    $("blurb").textContent = phrase(opened ? edition.blurb : printed.hint);
+    if (!opened)
+      $("fold-toggle").textContent = tr(
+        "Pull open the print →",
+        "拉开这张版画 →",
+      );
+  }
+  printStudy.sync(
+    printed ? edition : null,
+    printed ? marksFor(edition.id) : null,
+    Boolean(printed && opened && !reversed),
+  );
   $("map-back").hidden = false;
   $("map-back").inert = !reversed;
   $("map-back").setAttribute("aria-hidden", String(!reversed));
@@ -284,6 +334,8 @@ function refreshPaper(r) {
     ? tr("← DRAG TO FOLD", "← 向左拖收起")
     : tr("PULL TO UNFOLD →", "向右拖展开 →");
   $("reader").hidden = !opened;
+  $("workspace").classList.toggle("reading-stop", opened);
+  panelOutline(opened && $("workspace").dataset.allStops === "true");
   paper.focus(opened ? station : -1);
   const strip = $("strip"),
     reading = $("reading");
@@ -690,7 +742,7 @@ function render() {
     ? phrase(edition.country)
     : tr("Personal collection", "我的收藏");
   $("blurb").textContent = edition
-    ? phrase(edition.blurb)
+    ? phrase((!current && scenes[edition.id]?.hint) || edition.blurb)
     : r.stops
         .slice(0, 3)
         .map((s) => s.name)
@@ -710,13 +762,20 @@ function render() {
   $("cover-action").textContent = t(
     current ? "编辑手册 ↗" : "用这条路线改一版 ↗",
   );
+  $("workspace").dataset.feature =
+    !current && scenes[edition?.id] ? edition.id : "";
   paper.print(
     artwork(edition),
     edition?.code ?? "FW",
     r.stops.slice(0, 4).map((s) => s.name),
+    !current && scenes[edition?.id]?.trail,
+    tr("PULL", "拉开"),
   );
   $("play").hidden = !edition || Boolean(current);
-  $("play-title").textContent = tr("Play this walk", "玩这条路线");
+  $("play-title").textContent =
+    !current && scenes[edition?.id]
+      ? tr("More field games", "其他沿途游戏")
+      : tr("Play this walk", "玩这条路线");
   $("play-sub").textContent = tr(
     "Map hunt · Route shuffle · Postcard",
     "地图寻踪 · 路线重排 · 明信片",

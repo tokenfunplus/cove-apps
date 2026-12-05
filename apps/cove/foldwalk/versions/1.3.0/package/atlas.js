@@ -1,6 +1,9 @@
+import { durationLabel, routeDuration } from "./route.js";
+import { scenes } from "./scenes.js";
 import { tr } from "./i18n.js";
 import {
   editions,
+  routeFor,
   countries,
   countryOf,
   placeCount,
@@ -40,7 +43,7 @@ function routeTile(city, choose, small = false) {
     el("strong", "", phrase(city.title)),
   );
   if (!small) {
-    const walk = city.stops.reduce((sum, s) => sum + s.walk, 0);
+    const { total, walk } = routeDuration(routeFor(city));
     text.append(
       el(
         "span",
@@ -50,7 +53,9 @@ function routeTile(city, choose, small = false) {
       el(
         "span",
         "travel-meta",
-        tr(walk + " min walking  ↗", "步行 " + walk + " 分钟  ↗"),
+        tr(durationLabel(total) + " total", "全程 " + durationLabel(total)) +
+          "  ·  " +
+          tr(durationLabel(walk) + " walking", "步行 " + durationLabel(walk)),
       ),
     );
   }
@@ -93,7 +98,21 @@ export function countryView(body, country, choose, back) {
   routes.append(...country.routes.map((e) => routeTile(e, choose)));
   body.append(nav, summary, routes);
 }
-export function showIndex(body, selected, compare) {
+export function showIndex(body, selected, compare, choose) {
+  const studies = el("div", "study-index");
+  studies.setAttribute("aria-label", tr("Play on the print", "版画里的游戏"));
+  for (const id of Object.keys(scenes)) {
+    const e = editions.find((item) => item.id === id);
+    const b = control("", () => choose(e), "print-preview");
+    const label = el("span", "");
+    label.append(
+      el("small", "", id === "laboca" ? tr("La Boca", "博卡") : phrase(e.name)),
+      el("b", "", phrase(scenes[id].start)),
+    );
+    b.append(plate(e), label);
+    b.dataset.study = id;
+    studies.append(b);
+  }
   const globe = el("div", "world-map"),
     search = el("input", "atlas-search");
   search.type = "search";
@@ -108,6 +127,7 @@ export function showIndex(body, selected, compare) {
   const key = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
   function list() {
     const query = key(search.value.trim());
+    studies.hidden = Boolean(search.value.trim()) || region !== "all";
     const visible = countries.filter(
       (c) =>
         (region === "all" || c.region === region) &&
@@ -173,7 +193,7 @@ export function showIndex(body, selected, compare) {
     filters.append(b);
   }
   search.oninput = list;
-  body.append(globe, search, filters, results);
+  body.append(studies, globe, search, filters, results);
   list();
 }
 export function stampSeal(city, count, total) {
@@ -185,7 +205,38 @@ export function stampSeal(city, count, total) {
   );
   return seal;
 }
-export function passportView(body, stamps, choose, cards, openCard) {
+export function passportView(
+  body,
+  stamps,
+  choose,
+  cards,
+  openCard,
+  prints,
+  openPrint,
+) {
+  if (prints.length) {
+    const book = el("section", "souvenirs print-collection");
+    book.append(
+      el(
+        "h3",
+        "",
+        tr("Print studies", "版画印样") +
+          " · " +
+          prints.length +
+          " / " +
+          Object.keys(scenes).length,
+      ),
+    );
+    for (const edition of prints)
+      book.append(
+        control(
+          phrase(scenes[edition.id].reward) + " ↗",
+          () => openPrint(edition),
+          "print-link",
+        ),
+      );
+    body.append(book);
+  }
   const postcards = el("section", "souvenirs");
   postcards.append(
     el(

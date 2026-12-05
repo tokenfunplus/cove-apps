@@ -1,3 +1,4 @@
+import { scenes, cropStyle } from "./scenes.js";
 import { snapshotEdition, artwork } from "./cities.js";
 import { t, tr, locale, useLanguage, localize, languageLabel } from "./i18n.js";
 const $ = (id) => document.getElementById(id);
@@ -13,6 +14,40 @@ let item = null,
 function render() {
   const plate = document.querySelector(".card-print");
   const city = snapshotEdition(item?.city, item?.label);
+  const scene = scenes[city?.id],
+    detail = $("saved-print");
+  detail.hidden = true;
+  detail.replaceChildren();
+  if (
+    scene &&
+    !compact &&
+    !rain &&
+    item?.content
+      .split("\n")
+      .some((line) => scene.subject.some((name) => line.endsWith(" · " + name)))
+  ) {
+    const sample = make("span", "");
+    sample.className = "saved-cut";
+    sample.setAttribute("aria-hidden", "true");
+    const [x, y] = scene.point;
+    Object.assign(
+      sample.style,
+      cropStyle(artwork(city), [
+        Math.min(x - 14, 69),
+        Math.min(y - 17, 62),
+        30,
+        37,
+      ]),
+    );
+    detail.append(
+      sample,
+      make(
+        "figcaption",
+        tr("Print detail · ", "版画局部 · ") + tr(...scene.subject),
+      ),
+    );
+    detail.hidden = false;
+  }
   plate.hidden = !item;
   plate.replaceChildren(
     ...Array.from({ length: 4 }, (_, i) => {

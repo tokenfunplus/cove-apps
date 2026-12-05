@@ -268,8 +268,8 @@
         "publisher": "cove",
         "app": "foldwalk",
         "name": "Foldwalk",
-        "description": "Explore 36 illustrated walks in 18 countries. Solve map clues, rebuild routes, collect postcards and plan your own walks in English or Chinese.",
-        "version": "1.2.0",
+        "description": "Unfold 36 illustrated walks. Frame a Kyoto pagoda, trace a Shanghai bridge or match the painted houses of La Boca directly on the print.",
+        "version": "1.3.0",
         "min_host_version": "0.1.0-beta.18",
         "entry": "index.html",
         "icon": "assets/icon.png",
@@ -307,8 +307,8 @@
       "category": "Lifestyle",
       "artwork": "foldwalk",
       "features": [
-        "Choose between 36 illustrated walking routes in 18 countries across six continents",
-        "Identify landmarks on offline street maps and rebuild a route to unlock its illustrated postcard",
+        "Compare total and walking time on 36 illustrated routes in 18 countries",
+        "Unfold Kyoto, Shanghai and La Boca to play directly on the artwork and collect a print study",
         "Save personal itineraries, review scanned bookings and share selected stops as a pocket Chat card"
       ],
       "sections": [
@@ -317,11 +317,11 @@
         "Postcard collection",
         "Pocket route card"
       ],
-      "download_url": "/apps/cove/foldwalk/1.2.0.coveapp",
-      "digest": "a5d0bc65f5071879be1957180da4a174913e78f5023a0832581151ef1a54db7c",
-      "source_digest": "137167a1e67148adbd6566bddb1bb4c4f5c0f5ae606f2f45121c176f715f702f",
-      "bytes": 8604392,
-      "package_blob_path": "mini-app-packages/cove/foldwalk/1.2.0/a5d0bc65f5071879be1957180da4a174913e78f5023a0832581151ef1a54db7c/1.2.0.coveapp"
+      "download_url": "/apps/cove/foldwalk/1.3.0.coveapp",
+      "digest": "2840f57e7ea34e2bd6748b33856d952aa1c4da3f93879e7286af29328354c3d1",
+      "source_digest": "94cef9e0809e56f0be1b6e533aeec743697df1a3a59d1befd07814a0e9da7e80",
+      "bytes": 8617184,
+      "package_blob_path": "mini-app-packages/cove/foldwalk/1.3.0/2840f57e7ea34e2bd6748b33856d952aa1c4da3f93879e7286af29328354c3d1/1.3.0.coveapp"
     },
     {
       "manifest": {

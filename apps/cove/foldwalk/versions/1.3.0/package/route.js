@@ -31,6 +31,22 @@ export function schedule(route) {
     };
   });
 }
+export function routeDuration(route) {
+  const rows = schedule(route);
+  return {
+    total: rows.length ? rows.at(-1).end - minutes(route.start) : 0,
+    walk: rows.slice(1).reduce((sum, r) => sum + r.walk, 0),
+  };
+}
+export function durationLabel(minutes) {
+  if (minutes < 60) return tr(minutes + " min", minutes + " 分钟");
+  const h = Math.floor(minutes / 60),
+    m = minutes % 60;
+  return tr(
+    h + " h" + (m ? " " + m + " min" : ""),
+    h + " 小时" + (m ? " " + m + " 分钟" : ""),
+  );
+}
 export function emptyStop() {
   return { name: "", stay: 30, walk: 10, at: "", note: "", rain: "" };
 }

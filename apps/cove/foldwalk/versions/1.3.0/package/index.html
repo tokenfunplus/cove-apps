@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="atlas.css" />
     <link rel="stylesheet" href="games.css" />
+    <link rel="stylesheet" href="print.css" />
     <script src="/cove-sdk.js"></script>
   </head>
   <body>
@@ -79,7 +80,9 @@
                   </div>
                   <div id="map-back" class="map-back" hidden></div>
                 </div>
+                <div id="scene-glass" class="scene-glass" hidden></div>
               </div>
+              <div class="scene-desk" id="scene-desk" hidden></div>
               <div class="map-credit" id="map-credit" hidden>
                 OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors ·
                 openstreetmap.org/copyright
@@ -97,7 +100,13 @@
           <nav class="reader-index" id="strip" aria-label="Stops"></nav>
           <div class="reading" id="reading" aria-live="polite"></div>
         </section>
-        <div class="spread">
+        <button
+          type="button"
+          id="panel-list"
+          aria-controls="full-itinerary"
+          aria-expanded="false"
+        ></button>
+        <div class="spread" id="full-itinerary">
           <section class="itinerary">
             <div class="section-head">
               <h2 data-copy="沿途停靠">沿途停靠</h2>
