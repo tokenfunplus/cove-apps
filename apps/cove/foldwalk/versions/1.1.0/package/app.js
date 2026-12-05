@@ -1,10 +1,13 @@
+import { trailPoints } from "./trail.js";
+import { cities, editionFor, routeFor, phrase, artwork } from "./cities.js";
+import { foldedPaper } from "./paper.js";
+import { shelf, showIndex, passportView, stampSeal } from "./atlas.js";
 import { t, tr, locale, useLanguage, localize, languageLabel } from "./i18n.js";
 import {
   schedule,
   checked,
   limit,
   clock,
-  localExample as example,
   emptyStop,
   ticketDraft,
   stopItems,
@@ -26,7 +29,273 @@ let current = null,
   writing = false,
   modalFrom = null,
   dialogSequence = 0;
+let selectedCity = cities[0],
+  opened = false,
+  reversed = false,
+  station = 0,
+  stamps = [],
+  stampBusy = false;
+const example = () => routeFor(selectedCity);
+const routeNow = () => current?.route ?? example();
+const paper = foldedPaper(
+  $("paper-stage"),
+  $("paper"),
+  () => setOpen(!opened),
+  setOpen,
+  (i) => {
+    if (i < routeNow().stops.length) readStation(i);
+    else setOpen(false);
+  },
+);
 let flashTimer;
+function remember(value) {
+  return cove.sql
+    .execute("INSERT OR REPLACE INTO preferences(key,value) VALUES(?,?)", [
+      "last",
+      value,
+    ])
+    .catch(() =>
+      notice(tr("Could not remember this page.", "未能记住当前页面。"), true),
+    );
+}
+function resetPaper() {
+  opened = false;
+  reversed = false;
+  station = 0;
+  paper.arrive();
+}
+function chooseCity(city) {
+  selectedCity = city;
+  current = null;
+  if (!$("layer").hidden) closeSheet();
+  resetPaper();
+  render();
+  void remember("city:" + city.id);
+}
+function atlas() {
+  showSheet(tr("World atlas", "世界图集"), (body) =>
+    showIndex(body, editionFor(routeNow().edition), chooseCity),
+  );
+  $("layer").querySelector(".sheet").classList.add("wide-sheet");
+}
+function passport() {
+  showSheet(tr("My passport", "我的护照"), (body) =>
+    passportView(body, stamps, chooseCity),
+  );
+  $("layer").querySelector(".sheet").classList.add("wide-sheet");
+}
+$("atlas").onclick = atlas;
+$("passport").onclick = passport;
+$("flip").onclick = () => {
+  reversed = !reversed;
+  opened = true;
+  paper.fold(true);
+  refreshPaper(routeNow());
+};
+function drawBack(r, city) {
+  const map = $("map-back"),
+    geometry = trailPoints(city, r.stops);
+  map.replaceChildren();
+  map.classList.toggle("street-map", geometry.geographic);
+  map.style.backgroundImage = geometry.geographic
+    ? 'url("assets/maps/' + city.id + '.svg")'
+    : "";
+  map.append(
+    node(
+      "span",
+      "back-label",
+      geometry.geographic
+        ? tr("ROUTE PLATE · N ↑", "路线图版 · 北 ↑")
+        : tr("STOP SEQUENCE", "站序示意"),
+    ),
+  );
+  const ns = "http://www.w3.org/2000/svg",
+    svg = document.createElementNS(ns, "svg"),
+    line = document.createElementNS(ns, "polyline");
+  svg.setAttribute("viewBox", "0 0 100 100");
+  svg.setAttribute("preserveAspectRatio", "none");
+  svg.setAttribute("aria-hidden", "true");
+  line.setAttribute(
+    "points",
+    geometry.points.map((p) => p.join(",")).join(" "),
+  );
+  svg.append(line);
+  map.append(svg);
+  geometry.points.forEach(([x, y], i) => {
+    const pin = btn(String(i + 1), () => readStation(i), "trail-pin");
+    pin.style.left = x + "%";
+    pin.style.top = y + "%";
+    pin.setAttribute("aria-label", r.stops[i].name);
+    pin.setAttribute("aria-pressed", String(i === station));
+    pin.title = r.stops[i].name;
+    map.append(pin);
+  });
+  map.append(
+    node(
+      "small",
+      "back-footer",
+      r.city + "   /   " + (r.stops[station]?.name ?? ""),
+    ),
+  );
+}
+$("fold-toggle").onclick = () => setOpen(!opened);
+function setOpen(value) {
+  if (!value) reversed = false;
+  opened = value;
+  refreshPaper(routeNow());
+  paper.fold(value);
+}
+function readStation(index, move = false) {
+  const r = routeNow();
+  if (index < 0 || index >= r.stops.length) return;
+  const wasOpen = opened;
+  station = index;
+  opened = true;
+  refreshPaper(r);
+  if (wasOpen && !reversed) paper.turn();
+  else paper.fold(true);
+  if (move)
+    $("reader").scrollIntoView({ block: "nearest", behavior: "instant" });
+}
+function stampIndex(city, stop) {
+  return city?.stops.findIndex((s) => s.name.includes(stop.name)) ?? -1;
+}
+async function stamp(city, idx) {
+  if (stampBusy) return;
+  stampBusy = true;
+  try {
+    await cove.sql.execute(
+      "INSERT OR IGNORE INTO stamps(city,station) VALUES(?,?)",
+      [city.id, idx],
+    );
+    stamps = await cove.sql.query("SELECT city,station FROM stamps");
+    refreshPaper(routeNow());
+    $("reading").querySelector(".stamp-seal")?.classList.add("fresh-stamp");
+    $("passport").textContent = tr("Passport", "护照") + " · " + stamps.length;
+  } catch {
+    notice(
+      tr("Could not save this stamp. Try again.", "印章保存失败，请重试。"),
+      true,
+    );
+  } finally {
+    stampBusy = false;
+  }
+}
+function refreshPaper(r) {
+  const edition = editionFor(r.edition);
+  station = Math.min(station, Math.max(0, r.stops.length - 1));
+  const active = r.stops[station];
+  $("fold-toggle").textContent = opened
+    ? tr("Fold it back  ↤", "收起折页  ↤")
+    : tr("Unfold the map  →", "展开折页  →");
+  $("fold-toggle").setAttribute("aria-expanded", String(opened));
+  $("paper-stage").setAttribute(
+    "aria-label",
+    tr(
+      "Fold-out map. Drag right to unfold, left to fold, or press Enter.",
+      "折页地图。向右拖展开，向左拖收起，或按回车。",
+    ),
+  );
+  $("paper-stage").setAttribute("role", "group");
+  $("paper-stage").setAttribute("aria-expanded", String(opened));
+  $("paper-stage").classList.toggle("is-open", opened);
+  $("paper-stage").classList.toggle("reverse", reversed);
+  $("map-back").hidden = false;
+  $("map-back").inert = !reversed;
+  $("map-back").setAttribute("aria-hidden", String(!reversed));
+  $("flip").setAttribute("aria-pressed", String(reversed));
+  $("flip").textContent = reversed
+    ? tr("↶ View illustration", "↶ 看版画")
+    : tr("↶ Turn over", "↶ 翻到背面");
+  drawBack(r, edition);
+  $("map-credit").hidden =
+    !reversed || !$("map-back").classList.contains("street-map");
+  $("drag-key").textContent = opened
+    ? tr("← DRAG TO FOLD", "← 向左拖收起")
+    : tr("PULL TO UNFOLD →", "向右拖展开 →");
+  $("reader").hidden = !opened;
+  paper.focus(opened ? station : -1);
+  const strip = $("strip"),
+    reading = $("reading");
+  strip.replaceChildren();
+  reading.replaceChildren();
+  if (!opened) return;
+  if (!active) {
+    reading.append(node("p", "empty", t("尚未安排站点")));
+    return;
+  }
+  r.stops.forEach((stop, i) => {
+    const b = btn("", () => readStation(i), "station-tab");
+    b.setAttribute("aria-pressed", String(i === station));
+    b.append(
+      node("i", null, String(i + 1).padStart(2, "0")),
+      node("span", null, stop.name),
+    );
+    strip.append(b);
+  });
+  const entry = node("div", "entry");
+  entry.append(
+    node(
+      "small",
+      "folio-label",
+      tr("FIELD NOTE", "沿途手记") +
+        "  /  " +
+        String(station + 1).padStart(2, "0"),
+    ),
+    node("h2", null, active.name),
+  );
+  entry.append(
+    node(
+      "p",
+      "station-note",
+      active.note ||
+        tr("Add a note to remember this stop.", "为这一站记下自己的观察。"),
+    ),
+  );
+  if (active.rain)
+    entry.append(
+      node(
+        "p",
+        "weather-note",
+        tr("Rain shelter · ", "雨天备选 · ") + active.rain,
+      ),
+    );
+  const nav = node("div", "reading-actions");
+  const idx = stampIndex(edition, active),
+    hasStamp =
+      idx >= 0 &&
+      stamps.some((s) => s.city === edition.id && s.station === idx);
+  if (idx >= 0) {
+    const b = btn(
+      hasStamp
+        ? tr("✓ Stamped", "✓ 已盖章")
+        : tr("Stamp this stop", "盖地点章"),
+      () => stamp(edition, idx),
+      "stamp-button",
+    );
+    b.disabled = hasStamp;
+    nav.append(b);
+    if (hasStamp)
+      entry.append(
+        stampSeal(
+          edition,
+          stamps.filter((s) => s.city === edition.id).length,
+          edition.stops.length,
+        ),
+      );
+  }
+  if (current)
+    nav.append(btn(tr("Edit stop", "编辑站点"), () => editStop(station)));
+  const prev = btn("←", () => readStation(station - 1), "reader-arrow"),
+    next = btn("→", () => readStation(station + 1), "reader-arrow");
+  prev.setAttribute("aria-label", tr("Previous stop", "上一站"));
+  next.setAttribute("aria-label", tr("Next stop", "下一站"));
+  prev.disabled = station === 0;
+  next.disabled = station === r.stops.length - 1;
+  nav.append(prev, next);
+  reading.append(entry, nav);
+}
+
 const copy = (value) => JSON.parse(JSON.stringify(value));
 function notice(message, temporary = false) {
   clearTimeout(flashTimer);
@@ -41,6 +310,7 @@ function issue(message) {
 function showSheet(title, render) {
   if ($("layer").hidden) modalFrom = document.activeElement;
   dialogSequence++;
+  $("layer").querySelector(".sheet").classList.remove("wide-sheet");
   $("sheet-title").textContent = t(title);
   $("sheet-body").replaceChildren();
   $("sheet-message").hidden = true;
@@ -49,7 +319,9 @@ function showSheet(title, render) {
   $("folio").querySelector(".mast").inert = true;
   render($("sheet-body"));
   $("layer").querySelector(".sheet").scrollTop = 0;
-  const first = $("sheet-body").querySelector("input,button");
+  const first =
+    $("sheet-body").querySelector("input") ??
+    $("sheet-body").querySelector("button");
   (first ?? $("close")).focus({ preventScroll: true });
 }
 function closeSheet() {
@@ -131,6 +403,7 @@ async function save(route, record = current) {
       id = result.lastInsertId;
     }
     current = { id, rev, route };
+    await remember("walk:" + id);
     writing = false;
     closeSheet();
     render();
@@ -320,88 +593,60 @@ async function importTicket() {
   }
 }
 function openStation(index) {
-  if (current) {
-    editStop(index);
-    return;
-  }
-  const r = example(),
-    s = r.stops[index];
-  showSheet(s.name, (body) => {
-    body.append(node("p", "station-note", s.note));
-    if (s.rain)
-      body.append(node("p", "rain-line", t("雨天备选") + " · " + s.rain));
-    actions(body).append(
-      btn("用这条路线改一版", () => editTrip(true, r), "primary"),
-    );
-  });
-}
-function drawRoute(route) {
-  const strip = $("strip"),
-    markers = $("markers");
-  strip.replaceChildren();
-  markers.replaceChildren();
-  const ns = "http://www.w3.org/2000/svg";
-  const pins = route.stops.map((s, i) => {
-    const landmarks = {
-      上海邮政博物馆: [15, 86],
-      "Shanghai Postal Museum": [15, 86],
-      乍浦路桥: [45, 78],
-      "Zhapu Road Bridge": [45, 78],
-      外白渡桥: [84, 53],
-      "Garden Bridge": [84, 53],
-      外滩建筑展: [94, 71],
-      "Bund Architecture Exhibit": [94, 71],
-    };
-    return (
-      (route.edition === "suzhou" &&
-        Object.hasOwn(landmarks, s.name) &&
-        landmarks[s.name]) || [
-        14 + (76 * i) / Math.max(1, route.stops.length - 1),
-        75 - Math.sin(i * 0.78) * 17 - (i % 2) * 4,
-      ]
-    );
-  });
-  const line = document.createElementNS(ns, "svg");
-  line.setAttribute("viewBox", "0 0 100 100");
-  line.setAttribute("preserveAspectRatio", "none");
-  line.setAttribute("aria-hidden", "true");
-  const path = document.createElementNS(ns, "polyline");
-  path.setAttribute("points", pins.map((p) => p.join(",")).join(" "));
-  line.append(path);
-  markers.append(line);
-  route.stops.forEach((stop, i) => {
-    const marker = btn(String(i + 1), () => openStation(i), "pin");
-    marker.setAttribute(
-      "aria-label",
-      tr("Stop " + (i + 1) + ": ", "第 " + (i + 1) + " 站：") + stop.name,
-    );
-    // Percent coordinates stay on the illustration as the fold-out resizes.
-    marker.style.left = pins[i][0] + "%";
-    marker.style.top = pins[i][1] + "%";
-    markers.append(marker);
-    const tab = btn("", () => openStation(i), "index-stop");
-    tab.append(
-      node("i", null, String(i + 1).padStart(2, "0")),
-      node("span", null, stop.name),
-    );
-    strip.append(tab);
-  });
+  if (current) editStop(index);
+  else readStation(index, true);
 }
 function render() {
   $("workspace").hidden = false;
-  const r = current?.route ?? example(),
-    rows = schedule(r);
-  $("cover").classList.toggle("suzhou", r.edition === "suzhou");
-  $("cover").classList.toggle("custom", r.edition !== "suzhou");
+  const r = routeNow(),
+    rows = schedule(r),
+    edition = editionFor(r.edition);
+  $("atlas").textContent = tr("World atlas", "世界图集");
+  $("passport").textContent =
+    tr("Passport", "护照") + (stamps.length ? " · " + stamps.length : "");
+  $("collection").textContent = tr(
+    "FOLDWALK   /   CITY EDITIONS",
+    "折页漫游   /   城市图集",
+  );
+  const number = edition
+    ? String(cities.indexOf(edition) + 1).padStart(2, "0")
+    : "—";
+  $("edition-code").textContent = edition
+    ? tr("PLATE ", "图版 ") + number + "  /  12"
+    : tr("PERSONAL EDITION", "个人手册");
+  $("city").textContent = r.city;
+  $("title").textContent = r.title;
+  $("country").textContent = edition
+    ? phrase(edition.country)
+    : tr("Personal collection", "我的收藏");
+  $("blurb").textContent = edition
+    ? phrase(edition.blurb)
+    : r.stops
+        .slice(0, 3)
+        .map((s) => s.name)
+        .join("  ·  ");
+  $("coordinates").textContent = edition
+    ? edition.coord
+        .slice()
+        .reverse()
+        .map(
+          (n, i) =>
+            Math.abs(n).toFixed(2) +
+            "°" +
+            (i ? (n < 0 ? "W" : "E") : n < 0 ? "S" : "N"),
+        )
+        .join("  /  ")
+    : tr("WALKING FOLIO", "步行折页");
   $("cover-action").textContent = t(
     current ? "编辑手册 ↗" : "用这条路线改一版 ↗",
   );
-  $("caption").textContent =
-    r.edition === "suzhou"
-      ? tr("Illustrated route · Suzhou Creek", "上海 · 苏州河沿岸  /  示意插画")
-      : tr("Schematic · stop order", "自制路线  /  站点顺序示意");
-  $("city").textContent = r.city;
-  $("title").textContent = r.title;
+  paper.print(
+    artwork(edition),
+    edition?.code ?? "FW",
+    r.stops.slice(0, 4).map((s) => s.name),
+  );
+  shelf($("shelf"), edition, chooseCity, atlas);
+  refreshPaper(r);
   $("start").textContent = r.start;
   $("finish").textContent = rows.length ? clock(rows.at(-1).end) : "—";
   $("walking").replaceChildren(
@@ -409,7 +654,7 @@ function render() {
     node("em", null, tr("min", "分钟")),
   );
   $("count").textContent = rows.length + tr(" stops", " 站");
-  drawRoute(r);
+
   $("stops").replaceChildren();
   rows.forEach((s, i) => {
     const li = node("li"),
@@ -493,7 +738,14 @@ async function library(offset = 0) {
     body.replaceChildren();
     if (!rows.length)
       body.append(
-        node("p", null, t("还没有手册。新建一本，或从上海示例开始。")),
+        node(
+          "p",
+          null,
+          tr(
+            "Your shelf is empty. Keep a walk from the atlas or create your own.",
+            "手册架还是空的。从图集收藏一条路线，或新建自己的路线。",
+          ),
+        ),
       );
     for (const row of rows.slice(0, 10)) {
       body.append(
@@ -507,6 +759,8 @@ async function library(offset = 0) {
               );
               if (seq !== dialogSequence) return;
               current = unpack(item);
+              resetPaper();
+              void remember("walk:" + current.id);
               closeSheet();
               render();
             } catch {
@@ -570,6 +824,11 @@ async function boot() {
         sql: "CREATE TABLE preferences (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
       },
     ],
+    [
+      {
+        sql: "CREATE TABLE stamps (city TEXT NOT NULL, station INTEGER NOT NULL, PRIMARY KEY(city,station))",
+      },
+    ],
   ]);
   const [pref] = await cove.sql.query(
     "SELECT value FROM preferences WHERE key='language'",
@@ -578,12 +837,27 @@ async function boot() {
   useLanguage(pref?.value);
   localize();
   languageLabel($("language"));
-  const [first] = await cove.sql.query(
-    "SELECT id,rev,body FROM walks ORDER BY changed DESC,id DESC LIMIT 1",
+  stamps = await cove.sql.query("SELECT city,station FROM stamps");
+  const [last] = await cove.sql.query(
+    "SELECT value FROM preferences WHERE key='last'",
   );
-  if (first) current = unpack(first);
+  if (last?.value?.startsWith("city:"))
+    selectedCity = editionFor(last.value.slice(5)) ?? cities[0];
+  else {
+    const savedId = last?.value?.startsWith("walk:")
+      ? Number(last.value.slice(5))
+      : null;
+    const [first] = savedId
+      ? await cove.sql.query("SELECT id,rev,body FROM walks WHERE id=?", [
+          savedId,
+        ])
+      : await cove.sql.query(
+          "SELECT id,rev,body FROM walks ORDER BY changed DESC,id DESC LIMIT 1",
+        );
+    if (first) current = unpack(first);
+  }
   cove.actions.register("walks.list", async () => {
-    if (!current) return { items: [] };
+    if (!current) return { items: stopItems(example()) };
     const [saved] = await cove.sql.query("SELECT body FROM walks WHERE id=?", [
       current.id,
     ]);
@@ -595,5 +869,6 @@ async function boot() {
   surface(cove.ui.getContext());
   cove.ui.onContextChange(surface);
   render();
+  paper.arrive();
 }
 boot().catch(() => notice("无法打开手册。请关闭并重新打开应用。"));

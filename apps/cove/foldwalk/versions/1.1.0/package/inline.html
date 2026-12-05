@@ -6,6 +6,7 @@
     <title>Pocket folio</title>
     <script src="/cove-sdk.js"></script>
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="atlas.css" />
   </head>
   <body class="card-body">
     <article class="pocket">
@@ -22,6 +23,7 @@
       </header>
       <main>
         <div class="card-top">
+          <div class="card-print" aria-hidden="true"></div>
           <div>
             <p id="detail"></p>
             <h1 id="card-title" data-copy="口袋路线">口袋路线</h1>
@@ -43,7 +45,11 @@
         <div id="card-data" aria-live="polite"></div>
       </main>
       <footer>
-        <div id="pages"></div>
+        <button
+          id="pocket-fold"
+          type="button"
+          aria-controls="card-data"
+        ></button>
         <button id="open" type="button" hidden data-copy="打开侧栏 ↗">
           打开侧栏 ↗
         </button>

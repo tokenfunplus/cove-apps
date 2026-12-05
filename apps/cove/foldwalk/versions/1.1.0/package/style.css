@@ -629,198 +629,7 @@ details pre {
   border: 0;
   color: var(--muted);
 }
-.print-cover {
-  width: 100%;
-  min-width: 0;
-  isolation: isolate;
-  position: relative;
-  border: 1px solid #978e78;
-  border-top: 0;
-  background: #e8dfc5 url(assets/atlas.svg) center/cover no-repeat;
-  color: #18324d;
-  min-height: 320px;
-  aspect-ratio: 2.98;
-  overflow: hidden;
-}
-.print-cover.suzhou {
-  background-image: url(assets/suzhou.jpg);
-  background-size: 100% 100%;
-}
-.print-cover:before,
-.print-cover:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-}
-.print-cover:before {
-  background: linear-gradient(
-    94deg,
-    #f6e9cfda 0%,
-    #faecd184 23%,
-    transparent 48%
-  );
-}
-.print-cover:after {
-  background: linear-gradient(
-    90deg,
-    transparent 24.65%,
-    #47381b27 24.96%,
-    #fff8e568 25.05%,
-    transparent 25.45%,
-    transparent 49.65%,
-    #48381d24 49.96%,
-    #fff6dd75 50.08%,
-    transparent 50.5%,
-    transparent 74.65%,
-    #48381d20 74.96%,
-    #fff6dd65 75.08%,
-    transparent 75.5%
-  );
-}
-.cover-heading {
-  position: absolute;
-  top: clamp(15px, 2.25vw, 35px);
-  left: clamp(15px, 3vw, 46px);
-  z-index: 2;
-  max-width: 45%;
-  pointer-events: none;
-}
-.cover-heading .eyeline {
-  color: #233d53;
-  font-size: clamp(10px, 1.05vw, 14px);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-}
-.cover-heading h1 {
-  font:
-    600 clamp(38px, 5.8vw, 86px) / 0.95 Georgia,
-    var(--serif);
-  letter-spacing: -0.068em;
-  max-width: 6.4em;
-  margin: 12px 0 17px;
-  text-wrap: balance;
-}
-.cover-heading button {
-  pointer-events: auto;
-  background: #a83f25;
-  color: #fff7de;
-  border: 1px solid #893921;
-  border-radius: 4px;
-  padding: 8px 13px;
-  font-size: 14px;
-  box-shadow: 0 2px 0 #80352044;
-}
-.cover-heading button:hover {
-  background: #8c331f;
-}
-.cover-caption {
-  position: absolute;
-  bottom: 7px;
-  right: 8px;
-  color: #253c4a;
-  background: #f4ead0db;
-  padding: 2px 6px;
-  font:
-    10px/1.5 Georgia,
-    var(--serif);
-  pointer-events: none;
-}
-:lang(zh-CN) .cover-heading h1 {
-  font-family: var(--serif);
-  font-weight: 800;
-  max-width: 4.3em;
-  line-height: 1.05;
-  letter-spacing: -0.07em;
-}
-.markers,
-.markers svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.markers svg {
-  pointer-events: none;
-  overflow: visible;
-}
-.markers polyline {
-  fill: none;
-  stroke: #ac4228;
-  stroke-width: 3.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 1px 1px #fff3cf);
-}
-.pin {
-  transform: translate(-50%, -50%);
-  position: absolute;
-  width: 27px;
-  height: 27px;
-  background: #a93922;
-  border: 2px solid #f8ecd0;
-  color: white;
-  border-radius: 50%;
-  padding: 0;
-  font:
-    bold 13px/1 Georgia,
-    serif;
-  box-shadow: 0 1px 4px #172c43a0;
-}
-.pin:before {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-}
-.pin:hover,
-.pin:focus-visible {
-  background: #792f24;
-  transform: translate(-50%, -50%) scale(1.18);
-}
-.pin:active {
-  transform: translate(-50%, -50%);
-}
-.index-strip {
-  display: flex;
-  overflow-x: auto;
-  border: 1px solid var(--line);
-  border-top: 0;
-  background: var(--card);
-  scrollbar-width: thin;
-}
-.index-stop {
-  flex: 1 0 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  text-align: left;
-  line-height: 1.2;
-  white-space: normal;
-  border: 0;
-  border-radius: 0;
-  min-width: 122px;
-  background: transparent;
-  padding: 12px 9px;
-}
-.index-stop + .index-stop {
-  border-left: 1px solid var(--line);
-}
-.index-stop i {
-  font:
-    italic 25px/1 Georgia,
-    serif;
-  color: var(--accent);
-}
-.index-stop span {
-  font:
-    600 15px/1.15 Georgia,
-    var(--serif);
-  overflow-wrap: anywhere;
-}
+
 .spread {
   margin-top: 22px;
   grid-template-columns: minmax(0, 1.52fr) minmax(265px, 1fr);
@@ -929,11 +738,7 @@ details pre {
     linear-gradient(90deg, #f3e7d0 0%, #f3e7d0 25%, #f3e7d0c9 62%, #f3e7d030),
     url(assets/atlas.svg) center 50% / cover;
 }
-.pocket.suzhou .card-top:before {
-  background-image:
-    linear-gradient(90deg, #f3e7d0 0%, #f3e7d0 24%, #f3e7d0a8 65%, transparent),
-    url(assets/suzhou.jpg);
-}
+
 .card-top p {
   color: #415361;
 }
@@ -954,36 +759,13 @@ details pre {
   padding: 2px 5px;
 }
 @media (max-width: 700px) {
-  .print-cover {
-    min-height: 245px;
-    aspect-ratio: 2;
-  }
-  .cover-heading {
-    max-width: 57%;
-  }
-  .cover-heading h1 {
-    font-size: clamp(32px, 7.3vw, 49px);
-  }
   .spread {
     grid-template-columns: 1fr;
   }
   .field-notes {
     order: 2;
   }
-  .index-stop {
-    min-width: 96px;
-    padding: 8px 5px;
-    gap: 4px;
-  }
-  .index-stop i {
-    font-size: 18px;
-  }
-  .index-stop span {
-    font-size: 12px;
-  }
-  .cover-heading button {
-    font-size: 12px;
-  }
+
   .mast nav {
     gap: 3px;
   }
@@ -999,79 +781,17 @@ details pre {
     font-size: 11px;
     padding: 5px 6px;
   }
-  .cover-heading {
-    left: 11px;
-    top: 12px;
-  }
-  .cover-heading h1 {
-    margin: 6px 0 9px;
-  }
-  .cover-heading .eyeline {
-    font-size: 9px;
-    gap: 4px;
-  }
-  .index-stop {
-    min-width: 91px;
-  }
-  .print-cover {
-    min-height: 220px;
-  }
-  .index-strip {
-    scroll-snap-type: x proximity;
-  }
-  .index-stop {
-    scroll-snap-align: start;
-  }
 }
-:root[data-cove-surface="panel"] .print-cover {
-  min-height: 170px;
-  aspect-ratio: 2.45;
-}
-:root[data-cove-surface="panel"] .cover-heading {
-  top: 12px;
-  left: 14px;
-  max-width: 58%;
-}
-:root[data-cove-surface="panel"] .cover-heading h1 {
-  font-size: clamp(27px, 7.5vw, 42px);
-  margin: 5px 0 9px;
-}
-:root[data-cove-surface="panel"] .cover-heading button {
-  font-size: 11px;
-  padding: 4px 7px;
-}
-:root[data-cove-surface="panel"] .index-strip {
-  display: none;
-}
+
 :root[data-cove-surface="panel"] .spread {
   margin-top: 14px;
 }
 :root[data-cove-surface="panel"] .field-notes {
   width: 100%;
 }
-:root[data-cove-surface="panel"] .pin {
-  width: 21px;
-  height: 21px;
-  font-size: 10px;
-}
-:root[data-cove-surface="panel"] .cover-caption {
-  font-size: 8px;
-}
+
 :root[data-cove-surface="panel"] .stop .note {
   display: block;
-}
-@keyframes trace {
-  from {
-    stroke-dasharray: 0 150;
-  }
-  to {
-    stroke-dasharray: 150 0;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .markers polyline {
-    animation: trace 0.7s ease-out both;
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

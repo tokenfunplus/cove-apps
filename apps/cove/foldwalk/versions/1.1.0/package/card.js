@@ -1,3 +1,4 @@
+import { cities, artwork } from "./cities.js";
 import { t, tr, locale, useLanguage, localize, languageLabel } from "./i18n.js";
 const $ = (id) => document.getElementById(id);
 const make = (tag, text) => {
@@ -7,10 +8,30 @@ const make = (tag, text) => {
 };
 let item = null,
   rain = false,
-  signature;
+  signature,
+  compact = false;
 function render() {
+  const plate = document.querySelector(".card-print");
+  const city = cities.find((c) => c.name.includes(item?.city));
+  plate.hidden = !item;
+  plate.replaceChildren(
+    ...Array.from({ length: 4 }, (_, i) => {
+      const face = document.createElement("i");
+      face.style.backgroundImage = 'url("' + artwork(city) + '")';
+      face.style.backgroundPosition = (i * 100) / 3 + "% center";
+      return face;
+    }),
+  );
+  plate.classList.add("turn");
   $("card-data").replaceChildren();
-  $("pages").replaceChildren();
+  $("card-data").hidden = compact;
+  $("pocket-fold").textContent = compact
+    ? tr("Unfold stops →", "展开站点 →")
+    : tr("Fold away stops", "收起站点");
+  $("pocket-fold").setAttribute("aria-expanded", String(!compact));
+  $("pocket-fold").hidden = !item;
+  document.querySelector(".pocket").classList.toggle("compact", compact);
+  document.querySelector(".tabs").hidden = compact;
   $("front").setAttribute("aria-pressed", String(!rain));
   $("back").setAttribute("aria-pressed", String(rain));
   if (!item) {
@@ -41,24 +62,31 @@ function render() {
     if (rain && !backup) continue;
     const row = make("div", "");
     row.className = "card-row";
-    const body = make("div", heading.slice(split + 3));
-    body.append(
+    const field = notes.find((n) => /^(Note: |笔记：)/.test(n));
+    const body = make(field && !rain ? "details" : "div", "");
+    const title = make(
+      field && !rain ? "summary" : "b",
+      heading.slice(split + 3),
+    );
+    title.append(
       make(
         "small",
         rain ? backup.replace(/^(雨备：|Rain: )/, "") : (meta ?? ""),
       ),
     );
-    if (!rain) {
-      const field = notes.find((n) => /^(Note: |笔记：)/.test(n));
-      if (field)
-        body.append(make("small", field.replace(/^(Note: |笔记：)/, "")));
-    }
+    body.append(title);
+    if (field && !rain)
+      body.append(make("p", field.replace(/^(Note: |笔记：)/, "")));
     row.append(make("time", heading.slice(0, split)), body);
     $("card-data").append(row);
   }
   if (!$("card-data").children.length)
     $("card-data").append(make("p", t("这版折页没有雨天备选。")));
 }
+$("pocket-fold").onclick = () => {
+  compact = !compact;
+  render();
+};
 $("front").onclick = () => {
   rain = false;
   render();
@@ -92,17 +120,6 @@ function update(ctx) {
         .map((stop) => stop.content.split("\n").slice(1).join("\n"))
         .join("\n\n"),
     };
-    document
-      .querySelector(".pocket")
-      .classList.toggle(
-        "suzhou",
-        ["Shanghai", "上海"].includes(city) &&
-          selected.some((s) =>
-            /Shanghai Postal Museum|Zhapu Road Bridge|Garden Bridge|邮政博物馆|乍浦路桥|外白渡桥/.test(
-              s.label,
-            ),
-          ),
-      );
   } else
     item = data?.text ? { label: t("口袋路线"), content: data.text } : null;
   rain = false;

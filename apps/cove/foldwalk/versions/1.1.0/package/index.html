@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Foldwalk</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="atlas.css" />
     <script src="/cove-sdk.js"></script>
   </head>
   <body>
@@ -16,7 +17,9 @@
           >
         </div>
         <nav data-label="手册" aria-label="手册">
-          <button id="language" type="button" aria-label="Switch to Chinese">
+          <button id="atlas" type="button"></button
+          ><button id="passport" type="button"></button
+          ><button id="language" type="button" aria-label="Switch to Chinese">
             中文</button
           ><button id="library" type="button" data-copy="我的手册">
             我的手册</button
@@ -33,30 +36,59 @@
       </header>
       <div id="status" role="status" class="notice" hidden></div>
       <section id="workspace" hidden>
-        <div class="print-cover" id="cover">
-          <div class="cover-heading">
-            <div class="eyeline">
-              <span id="city"></span><span class="rule"></span
-              ><span data-copy="城市步行折页">City walking folio</span>
+        <section class="studio" aria-labelledby="city">
+          <header class="imprint">
+            <span id="collection"></span><span id="edition-code"></span>
+          </header>
+          <div class="press">
+            <div class="jacket">
+              <div class="origin">
+                <span class="origin-star" aria-hidden="true">✳</span>
+                <span id="country"></span>
+              </div>
+              <h1 id="city"></h1>
+              <h2 id="title"></h2>
+              <p id="blurb"></p>
+              <div class="jacket-actions">
+                <button
+                  type="button"
+                  id="fold-toggle"
+                  class="fold-primary"
+                ></button
+                ><button type="button" id="cover-action"></button>
+              </div>
             </div>
-            <h1 id="title"></h1>
-            <button type="button" id="cover-action" class="primary"></button>
+            <div class="print-bed">
+              <div class="paper-stage" id="paper-stage" tabindex="0">
+                <div class="paper-shadow" aria-hidden="true"></div>
+                <div class="flip-rig">
+                  <div class="paper-space">
+                    <div
+                      id="paper"
+                      class="paper-object"
+                      aria-hidden="true"
+                    ></div>
+                  </div>
+                  <div id="map-back" class="map-back" hidden></div>
+                </div>
+              </div>
+              <div class="map-credit" id="map-credit" hidden>
+                OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors ·
+                openstreetmap.org/copyright
+              </div>
+              <div class="plate-key">
+                <span id="coordinates"></span
+                ><button type="button" id="flip"></button
+                ><span id="drag-key"></span>
+              </div>
+            </div>
           </div>
-          <div
-            id="markers"
-            class="markers"
-            role="group"
-            data-label="图上的站点"
-            aria-label="图上的站点"
-          ></div>
-          <div class="cover-caption" id="caption"></div>
-        </div>
-        <div
-          class="index-strip"
-          id="strip"
-          data-label="沿途站点"
-          aria-label="沿途站点"
-        ></div>
+          <nav class="shelf" id="shelf" aria-label="City editions"></nav>
+        </section>
+        <section class="reader" id="reader" hidden>
+          <nav class="reader-index" id="strip" aria-label="Stops"></nav>
+          <div class="reading" id="reading" aria-live="polite"></div>
+        </section>
         <div class="spread">
           <section class="itinerary">
             <div class="section-head">

@@ -2,7 +2,8 @@ let language = "en";
 export const locale = () => language;
 export function useLanguage(value) {
   language = value === "zh" ? "zh" : "en";
-  document.documentElement.lang = language === "en" ? "en" : "zh-CN";
+  if (typeof document !== "undefined")
+    document.documentElement.lang = language === "en" ? "en" : "zh-CN";
 }
 export const tr = (en, zh) => (language === "en" ? en : zh);
 const copy = {
