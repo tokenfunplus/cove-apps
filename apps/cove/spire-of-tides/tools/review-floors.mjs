@@ -3,9 +3,9 @@
 import {pathToFileURL} from 'node:url';
 import {parseArgs} from 'node:util';
 import {playCampaign} from './play-campaign.mjs';
-import {campaignFloor,floorGuards} from '../versions/1.0.6/package/campaign.js';
-import {levelProgress} from '../versions/1.0.6/package/growth.js';
-import {floorName,enemyTiles} from '../versions/1.0.6/package/world.js';
+import {campaignFloor,floorGuards} from '../versions/1.0.7/package/campaign.js';
+import {levelProgress} from '../versions/1.0.7/package/growth.js';
+import {floorName,enemyTiles} from '../versions/1.0.7/package/world.js';
 
 export function stairFights(board){
   const entrance=board.indexOf('<'),exit=board.search(/[>*]/);

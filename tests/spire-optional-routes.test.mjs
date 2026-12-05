@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {actOnTile, encounter, newRun, revisit, safePath, tileAt} from '../apps/cove/spire-of-tides/versions/1.0.6/package/adventure.js';
-import {approachNote, campaignFloor, upgradeRun} from '../apps/cove/spire-of-tides/versions/1.0.6/package/campaign.js';
-import {salvageAttackHint} from '../apps/cove/spire-of-tides/versions/1.0.6/package/combat.js';
-import {opponentAt} from '../apps/cove/spire-of-tides/versions/1.0.6/package/tactics.js';
+import {actOnTile, encounter, newRun, revisit, safePath, tileAt} from '../apps/cove/spire-of-tides/versions/1.0.7/package/adventure.js';
+import {approachNote, campaignFloor, upgradeRun} from '../apps/cove/spire-of-tides/versions/1.0.7/package/campaign.js';
+import {salvageAttackHint} from '../apps/cove/spire-of-tides/versions/1.0.7/package/combat.js';
+import {opponentAt} from '../apps/cove/spire-of-tides/versions/1.0.7/package/tactics.js';
 import {playCampaign} from '../apps/cove/spire-of-tides/tools/play-campaign.mjs';
 
 // Attack and defense are the collector's first-visit stats. The next breakpoint
@@ -96,7 +96,7 @@ test('a traveller can leave the nameplate, replace their blade, return to the sa
 test('an upgraded save keeps the old guards and old loot on every floor already visited', () => {
   const old = Object.assign(newRun(), {version:4, highest:35, floor:35, gold:201, cleared:{24:[128], 28:[14]}});
   const s = upgradeRun(structuredClone(old));
-  assert.equal(s.version, 5);
+  assert.equal(s.version, 6);
   assert.deepEqual(s.cleared, old.cleared);
   assert.equal(s.gold, old.gold);
   const fresh = newRun();
