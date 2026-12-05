@@ -1,0 +1,37 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "inkproof",
+  "version": "1.2.0",
+  "name": "Inkproof",
+  "description": "Proof and compare four-color palettes on posters, tickets and event cards with your own artwork.",
+  "min_host_version": "0.1.0-beta.18",
+  "entry": "index.html",
+  "icon": "assets/icon.png",
+  "capabilities": [
+    "chat.attach",
+    "files.open",
+    "files.save",
+    "images.removeBackground"
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html"
+  },
+  "actions": [
+    {
+      "name": "proofs.list",
+      "description": "Choose a working palette or a saved edition for color review",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "proofs.list"
+  }
+}

@@ -11,11 +11,14 @@ function source(version, file) {
     "utf8",
   );
 }
-const { ink, locales } = runInNewContext(
-  source("1.1.0", "locale.js") +
+const { ink, locales, art } = runInNewContext(
+  source("1.2.0", "locale.js") +
     "\n" +
-    source("1.1.0", "proof.js") +
-    "\n({ ink: Ink, locales: InkLocale });",
+    source("1.2.0", "artwork.js") +
+    "\n" +
+    source("1.2.0", "proof.js") +
+    "\n({ ink: Ink, locales: InkLocale, art: Artwork });",
+  { atob },
 );
 test("a reviewed human-readable selection reproduces its original two proofs", () => {
   const project = ink.fresh();
@@ -93,13 +96,14 @@ test("all nine interface languages cover every message and round-trip proof sele
   const keys = new Set(
     [
       ...(
-        source("1.1.0", "studio.js") +
-        source("1.1.0", "inline.js") +
-        source("1.1.0", "print.js")
+        source("1.2.0", "studio.js") +
+        source("1.2.0", "inline.js") +
+        source("1.2.0", "art-editor.js") +
+        source("1.2.0", "print.js")
       ).matchAll(/(?:\bt\(|InkLocale.text\(p.language, )"([a-zA-Z]+)"/g),
     ].map((match) => match[1]),
   );
-  for (const match of source("1.1.0", "index.html").matchAll(
+  for (const match of source("1.2.0", "index.html").matchAll(
     /data-(?:t|title)="(\w+)"/g,
   ))
     keys.add(match[1]);
@@ -113,6 +117,9 @@ test("all nine interface languages cover every message and round-trip proof sele
     "importReview",
     "photoReview",
     "noSelection",
+    "zoomArt",
+    "positionX",
+    "positionY",
     ...ink.layouts,
   ])
     keys.add(key);
@@ -166,4 +173,59 @@ test("1.0 historical selections open in their original language after upgrade", 
       JSON.parse(JSON.stringify(p)),
     );
   }
+});
+
+test("image editions share only their bounded color study and retain edits in portable tokens", () => {
+  const prefix = "data:image/webp;base64,";
+  const raw = Buffer.alloc(40);
+  raw.write("RIFF", 0);
+  raw.write("WEBPVP8X", 8);
+  raw[24] = 47;
+  raw[27] = 35;
+  const source = prefix + raw.toString("base64");
+  const preview = source;
+  const p = ink.record({
+    ...ink.fresh(),
+    imageSource: source,
+    artwork: { preview, crop: { x: 10, y: 96, zoom: 150 } },
+  });
+  assert.ok(p);
+  const item = { label: p.name, content: ink.attachment(p) };
+  assert.ok(!item.content.includes("data:image"));
+  assert.ok(item.content.includes("Image preview/1 (WebP)"));
+  const frozen = ink.fromAttachment(item);
+  assert.equal(frozen.artwork.preview, preview);
+  assert.equal(frozen.imageSource, undefined);
+  assert.deepEqual(ink.readFile(ink.fileFor(p), ink.fresh()), p);
+  p.artwork.crop.zoom = 220;
+  assert.equal(frozen.artwork.preview, preview);
+  assert.equal(
+    ink.fromAttachment({ ...item, content: item.content + "?" }),
+    null,
+  );
+  assert.equal(
+    ink.record({ ...p, imageSource: "https://example.com/file.webp" }),
+    null,
+  );
+  const invalid = ink.fileFor({
+    ...p,
+    imageSource: "data:image/webp;base64,YWJj",
+  });
+  assert.equal(ink.readFile(invalid, p), null);
+  raw[26] = 1;
+  assert.equal(art.isSource(prefix + raw.toString("base64")), false);
+});
+
+test("PNG fallback previews preserve transparency and use the same frozen record format", () => {
+  const data = Buffer.alloc(40);
+  Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]).copy(data);
+  data.write("IHDR", 12);
+  data.writeUInt32BE(64, 16);
+  data.writeUInt32BE(48, 20);
+  const preview = "data:image/png;base64," + data.toString("base64");
+  assert.ok(art.isPreview(preview));
+  assert.equal(
+    art.readPreview(art.encodePreview(preview).split("\n")),
+    preview,
+  );
 });
