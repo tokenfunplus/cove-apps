@@ -794,6 +794,168 @@
           }
         ]
       }
+    },
+    "cove/dosefolio": {
+      "cover": {
+        "path": "/mini-apps/cove/dosefolio/1.1.0/cover-66294e07bb6d.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "The Dosefolio title in cream on forest green beside two illustrated family cats and an apricot medicine box with a mint seal.",
+        "sha256": "66294e07bb6d8f03ce6884f0b264ed7de2f65847c1653a60295748e023c69b39",
+        "bytes": 397096
+      },
+      "screenshots": {
+        "1.0.1": [
+          {
+            "path": "/mini-apps/cove/dosefolio/1.0.1/daily-plan-4d5049da2441.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The full Dosefolio workspace shows three scheduled times, one recorded dose and two cabinet alerts.",
+            "caption": "Follow today’s recorded directions and check off a dose.",
+            "sha256": "4d5049da2441e64d1e5e72ed48e9431e7d11636a105b65da720ae108673c190c",
+            "bytes": 209146
+          },
+          {
+            "path": "/mini-apps/cove/dosefolio/1.0.1/cabinet-dark-zh-0c02ecfde1c0.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The cabinet in Simplified Chinese and dark appearance shows four searchable medicine labels, locations, stock and expiry flags.",
+            "caption": "Find a medicine and check its storage location, supply and expiry.",
+            "sha256": "0c02ecfde1c00dd855a072655e1a534d1735a4049502247af5109a16260fddc3",
+            "bytes": 213558
+          },
+          {
+            "path": "/mini-apps/cove/dosefolio/1.0.1/chat-panel-2eac5be36196.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "Cove Chat has three reviewed records attached while the narrow Dosefolio side panel shows two doses marked as taken.",
+            "caption": "Check off a dose alongside the conversation.",
+            "sha256": "2eac5be3619679b576c3d441b14a467ed7cb5b5d52179d37ae52efacda4cfbe0",
+            "bytes": 320088
+          },
+          {
+            "path": "/mini-apps/cove/dosefolio/1.0.1/chat-card-1e1a060cb6a3.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A dated answer card displays the three selected times, medicine names, directions and the status saved when they were shared.",
+            "caption": "Revisit the plan exactly as it was shared.",
+            "sha256": "1e1a060cb6a3f8e6bfe5eb562d6d8cc020e26b8eda3ed2fd89c0518740dfed9b",
+            "bytes": 210878
+          }
+        ],
+        "1.1.0": [
+          {
+            "path": "/mini-apps/cove/dosefolio/1.1.0/family-7cf586ea09d3.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "Dosefolio displays three named local family profiles with MedBox cat portraits and five shared storage locations.",
+            "caption": "Choose a family member to see their own saved dose plan.",
+            "sha256": "7cf586ea09d3e31f8f84fc8996704b02d3ed7e7b55d12ed6c661ed3ad9ea824b",
+            "bytes": 254984
+          },
+          {
+            "path": "/mini-apps/cove/dosefolio/1.1.0/daily-plan-6e5cfd4a78c8.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The full Dosefolio workspace shows three scheduled times, one recorded dose and three cabinet alerts.",
+            "caption": "Follow today’s recorded directions and check off a dose.",
+            "sha256": "6e5cfd4a78c827e31963ae7aa1b4bfb0c6baed0867172af07a484ca2e7704b54",
+            "bytes": 247008
+          },
+          {
+            "path": "/mini-apps/cove/dosefolio/1.1.0/label-art-67503a78906c.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The medicine editor shows eight selectable MedBox illustrations and the recorded label details.",
+            "caption": "Recognize a medicine by its illustrated label.",
+            "sha256": "67503a78906c748e80d53f160f5f696d035afc9dac12df4e17a99217a7e668fa",
+            "bytes": 189610
+          },
+          {
+            "path": "/mini-apps/cove/dosefolio/1.1.0/cabinet-dark-zh-ef957a6bd4e7.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The cabinet in Simplified Chinese and dark appearance shows entries on the shopping list, locations, stock and expiry flags.",
+            "caption": "Find a medicine and check its storage location, supply and expiry.",
+            "sha256": "ef957a6bd4e7355e8f6365812559ec1e7574bf46139e17d25f5f2aa3424f4326",
+            "bytes": 173904
+          },
+          {
+            "path": "/mini-apps/cove/dosefolio/1.1.0/chat-panel-709bdc689adc.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "Cove Chat has three reviewed records attached while the narrow Dosefolio side panel shows two doses marked as taken.",
+            "caption": "Check off a dose alongside the conversation.",
+            "sha256": "709bdc689adce5a705e2432ab83c2933042d37afe087b77ac60939f8d11f81b0",
+            "bytes": 320340
+          },
+          {
+            "path": "/mini-apps/cove/dosefolio/1.1.0/chat-card-e0c339cfbd0d.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A dated answer card displays the three selected times, medicine names, directions and the status saved when they were shared.",
+            "caption": "Revisit the plan exactly as it was shared.",
+            "sha256": "e0c339cfbd0dcbc287bdbc28ccce247bf2d5486c7d751496c19446d2d6c6bad9",
+            "bytes": 212902
+          }
+        ],
+        "1.1.1": [
+          {
+            "path": "/mini-apps/cove/dosefolio/1.1.1/daily-plan-a8626708a982.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The full Dosefolio workspace shows three scheduled times, one recorded dose and three cabinet alerts.",
+            "caption": "Follow today’s recorded directions and check off a dose.",
+            "sha256": "a8626708a982650d510436812175c83d064fa328bb59d38520bd8f3f161cc74b",
+            "bytes": 330840
+          },
+          {
+            "path": "/mini-apps/cove/dosefolio/1.1.1/family-7e0743cf9399.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "Dosefolio displays three named local family profiles with MedBox cat portraits and five shared storage locations.",
+            "caption": "Choose a family member to see their own saved dose plan.",
+            "sha256": "7e0743cf9399a2af021bbe7627bd218886581cc407d3798f6bb429a01599ce46",
+            "bytes": 254930
+          },
+          {
+            "path": "/mini-apps/cove/dosefolio/1.1.1/label-art-b91bb3aedaa8.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The medicine editor shows eight selectable MedBox illustrations and the recorded label details.",
+            "caption": "Recognize a medicine by its illustrated label.",
+            "sha256": "b91bb3aedaa8de9a8a7ae72d01cbd1d29e6f658b157e6893a87b92f64714475f",
+            "bytes": 223432
+          },
+          {
+            "path": "/mini-apps/cove/dosefolio/1.1.1/cabinet-dark-zh-1bb647c835dc.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The cabinet in Simplified Chinese and dark appearance shows entries on the shopping list, locations, stock and expiry flags.",
+            "caption": "Find a medicine and check its storage location, supply and expiry.",
+            "sha256": "1bb647c835dc262ac79c94b1d534b445dda323ef387a874828658640b8a3f3b0",
+            "bytes": 274952
+          },
+          {
+            "path": "/mini-apps/cove/dosefolio/1.1.1/chat-panel-a6516509de7d.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "Cove Chat has three reviewed records attached while the narrow Dosefolio side panel shows two doses marked as taken.",
+            "caption": "Check off a dose alongside the conversation.",
+            "sha256": "a6516509de7df22b7daa9400335e47ce4ce7ca5b9008b11a6c91e40d2c55ea6c",
+            "bytes": 316256
+          },
+          {
+            "path": "/mini-apps/cove/dosefolio/1.1.1/chat-card-e0c339cfbd0d.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A dated answer card displays the three selected times, medicine names, directions and the status saved when they were shared.",
+            "caption": "Revisit the plan exactly as it was shared.",
+            "sha256": "e0c339cfbd0dcbc287bdbc28ccce247bf2d5486c7d751496c19446d2d6c6bad9",
+            "bytes": 212902
+          }
+        ]
+      }
     }
   }
 }

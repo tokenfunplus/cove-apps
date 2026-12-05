@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dosefolio</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="/cove-sdk.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <div class="workspace">
+      <header class="mast">
+        <a class="brand" href="#top"><img src="icon.png" alt="" />Dosefolio</a>
+        <nav id="tabs" aria-label="Workspace"></nav>
+        <button type="button" id="language" class="language">简体中文</button>
+      </header>
+      <main id="top" tabindex="-1">
+        <section id="hero"></section>
+        <div id="content" aria-busy="true">Opening your cabinet…</div>
+      </main>
+    </div>
+    <dialog id="editor" aria-labelledby="editor-title">
+      <div id="editor-body"></div>
+    </dialog>
+    <div class="toast" id="notice" role="status" aria-live="polite"></div>
+  </body>
+</html>
