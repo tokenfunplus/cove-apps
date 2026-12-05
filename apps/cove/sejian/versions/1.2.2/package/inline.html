@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sejian · Conversation swatches</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="studio.css" />
+    <script src="/cove-sdk.js"></script>
+    <script type="module" src="inline.js"></script>
+  </head>
+  <body class="inline-body">
+    <article id="card">
+      <header class="sheet-head">
+        <span class="seal" aria-hidden="true">色<br />笺</span>
+        <h1 data-msg="sheet">Swatch sheet</h1>
+        <span id="count"></span>
+        <select id="language" data-label="language" aria-label="Language"></select>
+      </header>
+      <div id="card-rows" role="tablist" data-label="sheet" aria-label="Swatch sheet"></div>
+      <div id="sample-detail" role="tabpanel" tabindex="0" hidden></div>
+      <div id="card-pages" class="card-pages"></div>
+      <footer class="sheet-foot">
+        <span id="card-note" role="status"></span>
+        <button id="open-panel" hidden data-msg="openPanel">Open palette panel ↗</button>
+      </footer>
+    </article>
+  </body>
+</html>
