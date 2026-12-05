@@ -2,11 +2,21 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
-const source = new URL(
-  "../apps/cove/inkproof/versions/1.0.0/package/proof.js",
-  import.meta.url,
+function source(version, file) {
+  return readFileSync(
+    new URL(
+      `../apps/cove/inkproof/versions/${version}/package/${file}`,
+      import.meta.url,
+    ),
+    "utf8",
+  );
+}
+const { ink, locales } = runInNewContext(
+  source("1.1.0", "locale.js") +
+    "\n" +
+    source("1.1.0", "proof.js") +
+    "\n({ ink: Ink, locales: InkLocale });",
 );
-const ink = runInNewContext(readFileSync(source, "utf8") + "\nInk;");
 test("a reviewed human-readable selection reproduces its original two proofs", () => {
   const project = ink.fresh();
   Object.assign(project, {
@@ -62,4 +72,98 @@ test("contrast uses the ordered sRGB luminances regardless of ink order", () => 
   assert.equal(ink.contrast("#CCCCCC", "#CCCCCC"), 1);
   const p = ink.fresh();
   assert.equal(ink.contrast(p.proofs.A[0], p.proofs.A[2]).toFixed(2), "14.24");
+});
+
+test("all nine interface languages cover every message and round-trip proof selections and files", () => {
+  const ids = Object.keys(locales.languages);
+  assert.deepEqual(ids, [
+    "en",
+    "zh",
+    "zh-TW",
+    "ja",
+    "ko",
+    "es",
+    "fr",
+    "de",
+    "pt-BR",
+  ]);
+  assert.equal(ink.fresh().language, "en");
+  const en = locales.text("en", "roles");
+  assert.equal(en.length, 4);
+  const keys = new Set(
+    [
+      ...(
+        source("1.1.0", "studio.js") +
+        source("1.1.0", "inline.js") +
+        source("1.1.0", "print.js")
+      ).matchAll(/(?:\bt\(|InkLocale.text\(p.language, )"([a-zA-Z]+)"/g),
+    ].map((match) => match[1]),
+  );
+  for (const match of source("1.1.0", "index.html").matchAll(
+    /data-(?:t|title)="(\w+)"/g,
+  ))
+    keys.add(match[1]);
+  for (const key of [
+    "lock",
+    "unlock",
+    "noMatches",
+    "empty",
+    "savedLabel",
+    "current",
+    "importReview",
+    "photoReview",
+    "noSelection",
+    ...ink.layouts,
+  ])
+    keys.add(key);
+  for (const id of ids) {
+    for (const key of keys) {
+      const value = locales.text(id, key);
+      if (Array.isArray(locales.text("en", key))) {
+        assert.equal(value.length, locales.text("en", key).length);
+        assert.ok(value.every((v) => typeof v === "string" && v.length));
+      } else
+        assert.ok(typeof value === "string" && value.length, id + " · " + key);
+    }
+    const project = ink.fresh();
+    Object.assign(project, {
+      language: id,
+      title: "Été · 夏",
+      layout: "ticket",
+      active: "B",
+      locks: [true, false, true, false],
+    });
+    const result = ink.fromAttachment({
+      label: project.name,
+      content: ink.attachment(project),
+    });
+    assert.deepEqual(
+      JSON.parse(JSON.stringify(result)),
+      JSON.parse(JSON.stringify(project)),
+    );
+    assert.equal(ink.readFile(ink.fileFor(project), project).language, id);
+  }
+  assert.equal(locales.resolve("zh-CN"), "zh");
+  assert.equal(locales.resolve("constructor"), "en");
+  assert.equal(locales.ratio("fr", 1.5), "1,50:1");
+});
+test("1.0 historical selections open in their original language after upgrade", () => {
+  const legacy = runInNewContext(source("1.0.0", "proof.js") + "\nInk;");
+  for (const language of ["en", "zh"]) {
+    const p = legacy.fresh();
+    Object.assign(p, {
+      language,
+      layout: "card",
+      active: "B",
+      locks: [false, true, false, true],
+    });
+    const parsed = ink.fromAttachment({
+      label: p.name,
+      content: legacy.attachment(p),
+    });
+    assert.deepEqual(
+      JSON.parse(JSON.stringify(parsed)),
+      JSON.parse(JSON.stringify(p)),
+    );
+  }
 });
