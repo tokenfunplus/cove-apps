@@ -1,0 +1,40 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "spire-of-tides",
+  "name": "Spire of Tides",
+  "description": "Climb fifty floors of tidal ruins. Plan each fight and ring the five bells to guide the last ferry home.",
+  "version": "1.0.7",
+  "min_host_version": "0.1.0-beta.18",
+  "entry": "index.html",
+  "icon": "assets/icon.png",
+  "capabilities": [
+    "chat.attach"
+  ],
+  "actions": [
+    {
+      "name": "tower.position",
+      "description": "Share the current floor and discuss a route in chat.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "tower.position",
+    "fields": [
+      {
+        "name": "position",
+        "description": "The selected map, traveler stats and visible guards on this floor."
+      }
+    ]
+  },
+  "views": {
+    "inline": "inline.html",
+    "page": "index.html",
+    "panel": "index.html"
+  }
+}

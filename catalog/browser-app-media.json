@@ -1013,6 +1013,62 @@
             "sha256": "46dcbc82016d69522f42dbb9f1518b4254da61dd97ad3cd02aa5ac94a1fc14f3",
             "bytes": 366712
           }
+        ],
+        "1.0.7": [
+          {
+            "path": "/mini-apps/cove/spire-of-tides/1.0.7/tidegate-d9bf9e61dc7a.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The Tidegate map on floor one with the Traveler, copper key, local characters and first pickup action in the light standalone view.",
+            "caption": "Enter Tidegate, pick up the first copper key and follow the bells to bring the last ferry home.",
+            "sha256": "d9bf9e61dc7afa7d31a774115d0cdd4d729bf935981df1baca36222a51c029e9",
+            "bytes": 463284
+          },
+          {
+            "path": "/mini-apps/cove/spire-of-tides/1.0.7/sluice-guard-9b85bb2617b3.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The floor-nine stone guard stands beneath a blade crystal. The selected encounter shows a route and an exact HP forecast.",
+            "caption": "The north alcove offers a permanent +2 attack. Compare its cost with the direct route to the stairs.",
+            "sha256": "9b85bb2617b3a67e5ce3a9cf0f981c0b15042f700387c24ba1665dd6eef146ce",
+            "bytes": 588378
+          },
+          {
+            "path": "/mini-apps/cove/spire-of-tides/1.0.7/red-buoy-dcf257128cab.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The first bell scene shows the ferry lantern beside a red buoy in the fog, above the actual floor-ten battle rewards.",
+            "caption": "Ring the first bell and hear the ferry answer. The log lets you revisit each stretch of its return voyage.",
+            "sha256": "dcf257128cab7cc10250079c6bdc7db30f132ee1cd020021730b99394c527c40",
+            "bytes": 1732170
+          },
+          {
+            "path": "/mini-apps/cove/spire-of-tides/1.0.7/crystal-owl-4526efa80f63.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The Crystal Owl’s floor map and the live Cove sidebar comparing the equipped Star-Tooth Saber and the Mirrorleaf Rapier.",
+            "caption": "The Crystal Owl costs 96 HP with the saber or 48 HP with the rapier. Compare both weapons before committing.",
+            "sha256": "4526efa80f6377e0ec16df6383c4580d26e76dbe44bb9ef660a370e47fd06cdf",
+            "bytes": 728654
+          },
+          {
+            "path": "/mini-apps/cove/spire-of-tides/1.0.7/last-tide-bell-c9a8b841ca49.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The Traveler lands a golden critical strike on the giant Pale Tide Bellkeeper in the final bell chamber.",
+            "caption": "The fifth bellkeeper changes attacks as its bronze bell cracks. Watch the third strike and the enemy’s remaining HP.",
+            "sha256": "c9a8b841ca4992293a33501be70613871dad244012a2d0ba12c21ee292d00add",
+            "bytes": 306476
+          },
+          {
+            "path": "/mini-apps/cove/spire-of-tides/1.0.7/crystal-owl-field-note-46dcbc82016d.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The saved Crystal Owl card with its captured map and original HP forecast above the Traveler’s currently equipped Mirrorleaf Rapier.",
+            "caption": "Keep a saved encounter in Chat. Open the sidebar to change equipment and return later to the same original field note.",
+            "sha256": "46dcbc82016d69522f42dbb9f1518b4254da61dd97ad3cd02aa5ac94a1fc14f3",
+            "bytes": 366712
+          }
         ]
       },
       "videos": {
@@ -1022,6 +1078,13 @@
           "caption": "Defeat the first Bellkeeper and listen for the ferry’s three short whistles and one long reply.",
           "sha256": "45d859c5e851c4537990bc567363ef694bed829a55ffc8b84dcfc5791f3d5ae4",
           "bytes": 2563178
+        },
+        "1.0.7": {
+          "path": "/mini-apps/cove/spire-of-tides/1.0.7/first-bell-5321f332f5ac.mp4",
+          "alt": "The first Bellkeeper falls and the ferry answers as the red harbor buoy appears.",
+          "caption": "Ring the first bell and listen for three short whistles and one long reply.",
+          "sha256": "5321f332f5aced0c07e9d2a23b4425c179909496d0ca588d8f8e608e9b22f178",
+          "bytes": 2294899
         }
       }
     }

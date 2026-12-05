@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {describe, encounter, newRun, tiles} from '../apps/cove/spire-of-tides/versions/1.0.6/package/adventure.js';
-import {formatRecord} from '../apps/cove/spire-of-tides/versions/1.0.6/package/record-format.js';
+import {describe, encounter, newRun, tiles} from '../apps/cove/spire-of-tides/versions/1.0.7/package/adventure.js';
+import {formatRecord} from '../apps/cove/spire-of-tides/versions/1.0.7/package/record-format.js';
 import {playCampaign} from '../apps/cove/spire-of-tides/tools/play-campaign.mjs';
 
 test('English and Chinese field notes preserve the captured map, elite guards, formations and ferry', () => {

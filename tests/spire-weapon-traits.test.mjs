@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {resolveMelee, survivalHint} from '../apps/cove/spire-of-tides/versions/1.0.6/package/combat.js';
-import {blades} from '../apps/cove/spire-of-tides/versions/1.0.6/package/equipment.js';
+import {resolveMelee, survivalHint} from '../apps/cove/spire-of-tides/versions/1.0.7/package/combat.js';
+import {blades} from '../apps/cove/spire-of-tides/versions/1.0.7/package/equipment.js';
 
 const traveler = {hp:100, atk:16, def:7};
 const guard = {hp:72, atk:10, def:8};

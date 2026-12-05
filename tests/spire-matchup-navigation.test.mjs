@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {actOnTile,encounter,newRun} from '../apps/cove/spire-of-tides/versions/1.0.6/package/adventure.js';
-import {mapReading} from '../apps/cove/spire-of-tides/versions/1.0.6/package/map-reading.js';
-import {equipWeapon,spareWeaponForecasts} from '../apps/cove/spire-of-tides/versions/1.0.6/package/market.js';
+import {actOnTile,encounter,newRun} from '../apps/cove/spire-of-tides/versions/1.0.7/package/adventure.js';
+import {mapReading} from '../apps/cove/spire-of-tides/versions/1.0.7/package/map-reading.js';
+import {equipWeapon,spareWeaponForecasts} from '../apps/cove/spire-of-tides/versions/1.0.7/package/market.js';
 import {playCampaign} from '../apps/cove/spire-of-tides/tools/play-campaign.mjs';
 
 test('the weapon offered at the 32F owl reproduces the exact next battle without spending supplies',()=>{
