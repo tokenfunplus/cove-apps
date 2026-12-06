@@ -2527,6 +2527,78 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "quiet-practice",
+        "app": "tide",
+        "name": "Tide",
+        "description": "Timed breathing with multilingual narration, an offline music visualization and a local practice log.",
+        "version": "1.4.1",
+        "min_host_version": "0.1.0-beta.21",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach",
+          "ai.generate",
+          "speech.speak",
+          "files.save"
+        ],
+        "actions": [
+          {
+            "name": "practice.recent",
+            "description": "Select recent completed breathing sessions",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "practice.recent",
+          "fields": [
+            {
+              "name": "pattern",
+              "description": "Breathing pattern with phase durations in seconds."
+            },
+            {
+              "name": "minutes",
+              "description": "Completed session duration in minutes."
+            },
+            {
+              "name": "date",
+              "description": "Local calendar date of completion."
+            }
+          ]
+        },
+        "views": {
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.21",
+      "category": "Lifestyle",
+      "artwork": "tide",
+      "features": [
+        "Follow timed breathing in a full-window visualization that reacts to music and narration.",
+        "Generate and read guidance in Simplified Chinese, Japanese, or English with one language setting.",
+        "Choose a model and voice from Cove speech roles. Speaking rate defaults to 0.8× and can be adjusted.",
+        "Shuffle five bundled tracks offline. Music softens while narration plays.",
+        "Keep a local practice log and share selected sessions with a Cove chat."
+      ],
+      "sections": [
+        "Breathing practice",
+        "Language and voice settings",
+        "Practice log"
+      ],
+      "download_url": "/apps/quiet-practice/tide/1.4.1.coveapp",
+      "digest": "41ef5bc3cf9b30f4e195bce766c76a6dc315b662db6ee5715084689cd013826f",
+      "source_digest": "7faf4afc21d21e1710b5e4fb2f5650b69d4eac454bdc6c15a9f51b214e7a235f",
+      "bytes": 10010478,
+      "package_blob_path": "mini-app-packages/quiet-practice/tide/1.4.1/41ef5bc3cf9b30f4e195bce766c76a6dc315b662db6ee5715084689cd013826f/1.4.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "cove",
         "app": "japanese-review-book",
         "name": "Japanese Review Book",
@@ -3073,6 +3145,9 @@
       "personal/arcana-atlas": [
         "tarot-reflection",
         "notes-journals"
+      ],
+      "quiet-practice/tide": [
+        "habits-wellbeing"
       ],
       "reading-room/furi-reader": [
         "language-learning",
