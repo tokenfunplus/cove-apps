@@ -1,26 +1,42 @@
-async function readTideQueue(lines, {language, role, rate, autoplay, signal, onPassage}) {
+function tideSpeechGap(synthesisTime = 0) {
+  return Math.max(4000, 4000 + Math.random() * 2000 - synthesisTime);
+}
+
+function waitForTideSpeech(until, signal) {
+  const delay = until - performance.now();
+  if (signal.aborted || delay <= 0) return Promise.resolve();
+  return new Promise(resolve => {
+    const finish = () => {
+      clearTimeout(timer);
+      signal.removeEventListener("abort", finish);
+      resolve();
+    };
+    const timer = setTimeout(finish, delay);
+    signal.addEventListener("abort", finish, {once:true});
+  });
+}
+
+async function readTideSentence(text, {language, role, rate, autoplay, signal, onStart}) {
   if (signal.aborted) return false;
-  let settle, subscribed = false, preparing = false, index = 0, receipt;
+  let settle, preparing = false, playing = false;
   const completed = new Promise(resolve => { settle = resolve; });
   const cancel = () => settle({finished:false});
   const unsubscribe = cove.ui.onContextChange(context => {
-    if (!subscribed || signal.aborted) return;
+    if (signal.aborted) return;
     if (context.speechPlayback === "preparing") preparing = true;
     if (!preparing) return;
-    if (context.speechPlayback === "playing" && (!index || (context.speechVoice && context.speechVoice !== receipt))) {
-      receipt = context.speechVoice;
-      if (index < lines.length) onPassage(index++);
+    if (context.speechPlayback === "playing" && !playing) {
+      playing = true;
+      onStart();
     } else if (context.speechPlayback === "failed") {
       settle({error: context.speechError || "Managed narration failed."});
     } else if (context.speechPlayback === "idle") {
-      settle({finished: index > 0});
+      settle({finished: playing});
     }
   });
-  subscribed = true;
   signal.addEventListener("abort", cancel, {once:true});
   try {
-    const [text, ...continuation] = lines;
-    const result = await cove.speech.read({text, continuation, language, rate, tone:"calm", controls:"app",
+    const result = await cove.speech.read({text, language, rate, tone:"calm", controls:"app",
       ...(role && {role}), ...(autoplay && {autoplay:true}),
       ...(cove.ui.getContext().speechOutputLevelAvailable && {visualize:true}),
     });

@@ -196,27 +196,44 @@ function showGuide(line) {
   $("guide").hidden = false;
 }
 
-function requestGuide(session) {
-  if (!supports("ai.generate") || session.guideLanguage === language) return;
-  cancelGuide();
-  session.guideLanguage = language;
-  session.guide = [];
+function requestGuide(session, refill = false) {
+  if (refill) {
+    if (guideTask || session.guideRefillUnavailable || !supports("ai.generateLocal")) return;
+  } else {
+    if (!supports("ai.generate") || session.guideLanguage === language) return;
+    cancelGuide();
+    session.guideLanguage = language;
+    session.guide = [];
+  }
+  const elapsed = session.elapsed + (session.started == null ? 0 : performance.now() - session.started);
+  const remaining = session.minutes * 60000 - elapsed;
+  if (refill && remaining < 12000) return;
+  const count = Math.min(refill ? 24 : 128, Math.ceil(remaining / 5000) + 4);
+  const prompt = tideGuidePrompt(language, count, session.guide.slice(-12), refill);
   const task = {language, started:false};
   guideTask = task;
   void guideCancellation.then(async () => {
     if (guideTask !== task) return;
     task.started = true;
     try {
-      const output = await cove.ai.generate(tideGuidePrompt(task.language));
+      const output = await (refill ? cove.ai.generateLocal(prompt) : cove.ai.generate(prompt));
       if (guideTask === task && practice === session && language === task.language) {
-        session.guide = tideGuideLines(output, task.language);
-        if (session.guide.length) requestNarration(session);
-        else status(copy("guideUnavailable"));
+        const lines = tideGuideLines(output, task.language, count, session.seenGuides);
+        session.guide.push(...lines);
+        if (lines.length && !refill && !speechAvailable && session.started != null) showGuide(lines[0]);
+        if (!lines.length && refill) session.guideRefillUnavailable = true;
+        if (!lines.length && !refill) status(copy("guideUnavailable"));
       }
     } catch {
-      if (guideTask === task && practice === session) status(copy("guideUnavailable"));
+      if (guideTask === task && practice === session) {
+        if (refill) session.guideRefillUnavailable = true;
+        else status(copy("guideUnavailable"));
+      }
     } finally {
-      if (guideTask === task) guideTask = undefined;
+      if (guideTask === task) {
+        guideTask = undefined;
+        requestNarration(session);
+      }
     }
   });
 }
@@ -225,12 +242,13 @@ function stopNarration() {
   const previous = speechTask;
   speechTask = undefined;
   previous?.controller.abort();
+  if (practice && previous?.speaking) practice.nextSpeechAt = performance.now() + tideSpeechGap();
   if (previous?.requested) speechStop = speechStop.then(() => cove.speech.stop()).catch(() => {});
   music.setNarration(false);
 }
 
 function requestNarration(session) {
-  if (speechTask || practice !== session || session.started == null || !session.guide?.length ||
+  if (speechTask || practice !== session || session.started == null || !session.guide?.[session.guideCursor] ||
       session.guideLanguage !== language || !speechAvailable) return;
   const role = selectedRole();
   if (role && !compatibleRoles().some(item => item.id === role)) {
@@ -255,27 +273,39 @@ function requestNarration(session) {
       }
     }
     while (!signal.aborted) {
-      const first = session.guideCursor ?? 0;
+      const index = session.guideCursor;
+      if (session.guide.length - index <= 3) requestGuide(session, true);
+      const sentence = session.guide[index];
+      if (!sentence) return;
+      await waitForTideSpeech(session.nextSpeechAt, signal);
+      if (signal.aborted) return;
+      const requestedAt = performance.now();
+      let synthesisTime = 0;
       task.requested = true;
-      const finished = await readTideQueue(session.guide.slice(first), {
+      const finished = await readTideSentence(sentence, {
         language:selectedLanguage, role, rate, autoplay, signal,
-        onPassage: index => {
+        onStart: () => {
           task.speaking = true;
-          session.guideCursor = first + index;
-          showGuide(session.guide[session.guideCursor]);
+          synthesisTime = performance.now() - requestedAt;
+          session.guideCursor = index + 1;
+          showGuide(sentence);
           music.setNarration(true);
         },
       });
-      if (!finished || signal.aborted || !autoplay) return;
-      session.guideCursor = 0;
+      task.requested = false;
+      if (signal.aborted) return;
       task.speaking = false;
+      hideGuide();
       music.setNarration(false);
+      if (!finished || !autoplay) return;
+      session.nextSpeechAt = performance.now() + tideSpeechGap(synthesisTime);
     }
   }).catch(() => {
     if (speechTask === task && !signal.aborted) status(copy("ttsError"));
   }).finally(() => {
     if (speechTask !== task) return;
     speechTask = undefined;
+    hideGuide();
     music.setNarration(false);
   });
 }
@@ -288,12 +318,14 @@ function playPractice() {
   catch { status(copy("musicError")); }
   requestGuide(practice);
   requestNarration(practice);
+  if (!speechAvailable && practice.guide?.length) showGuide(practice.guide[0]);
   render();
 }
 
 function togglePractice() {
   if (!practice) {
-    practice = {id: recordId(), ...preferences(), elapsed: 0, started: null};
+    practice = {id: recordId(), ...preferences(), elapsed: 0, started: null,
+      seenGuides: new Set(), guideCursor: 0, nextSpeechAt: 0};
     playPractice();
   } else if (practice.started == null) {
     playPractice();
@@ -350,8 +382,6 @@ function render() {
   const {label, fraction} = phaseAt(elapsed, practice.pattern);
   if (phase !== label) setPhase(label);
   const scale = label === "inhale" ? .74 + .25 * fraction : label === "exhale" ? .99 - .25 * fraction : .99;
-  const guide = practice.guide ?? [];
-  if (guide.length && !speechTask?.speaking) showGuide(guide[Math.floor(elapsed / 15000) % guide.length]);
   const speechLevel = speechTask?.speaking ? (cove.ui.getContext().speechOutputLevel ?? 0) : 0;
   visual.breath(scale, true, Math.max(music.level(), speechLevel));
   frame = requestAnimationFrame(render);
@@ -449,6 +479,7 @@ boot(async () => {
       practice.guideLanguage = undefined;
       practice.guide = [];
       practice.guideCursor = 0;
+      practice.guideRefillUnavailable = false;
     }
     applyLanguage();
     status("");
