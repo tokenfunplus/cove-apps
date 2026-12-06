@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pet Cove</title>
+  <link rel="stylesheet" href="pet.css">
+  <script defer src="/cove-sdk.js"></script>
+  <script defer src="pet.js"></script>
+</head>
+<body>
+  <main class="cove">
+    <header>
+      <h1>Pet Cove</h1>
+      <div class="species" role="group" aria-label="Choose a pet">
+        <button type="button" data-species="cat" aria-pressed="true">Cat</button>
+        <button type="button" data-species="dog" aria-pressed="false">Dog</button>
+      </div>
+    </header>
+    <section class="habitat" aria-label="Pet habitat">
+      <div class="sun" aria-hidden="true"></div>
+      <div class="floor" aria-hidden="true"></div>
+      <div class="scene" data-species="cat" data-action="idle" aria-hidden="true">
+        <div class="shadow"></div>
+        <div class="pet"></div>
+      </div>
+      <div class="reaction" aria-hidden="true"></div>
+      <p class="caption" role="status">Your cat is keeping you company.</p>
+    </section>
+    <div class="care" role="group" aria-label="Care for your pet">
+      <button type="button" data-event="food">Offer food</button>
+      <button type="button" data-event="play">Play</button>
+      <button type="button" data-event="pet">Pet</button>
+      <button type="button" data-event="rest">Settle</button>
+    </div>
+    <footer>
+      <label class="brain"><input id="model" type="checkbox" disabled> Let PetInst choose actions</label>
+      <p id="model-status" role="status">Checking Cove support…</p>
+    </footer>
+  </main>
+</body>
+</html>

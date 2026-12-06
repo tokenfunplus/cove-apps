@@ -1,0 +1,11 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "pet-cove",
+  "name": "Pet Cove",
+  "version": "0.1.0",
+  "description": "A small animated cat or dog to keep you company, with optional on-device PetInst behavior.",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": ["ai.generate"]
+}
