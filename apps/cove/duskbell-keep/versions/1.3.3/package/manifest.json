@@ -1,0 +1,14 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "duskbell-keep",
+  "name": "Duskbell Keep",
+  "description": "Defend the keep through sixteen waves with enchanted arrows, upgradable troops, and two-phase bosses. Rest at a candlelit pixel-art tavern between battles.",
+  "version": "1.3.3",
+  "min_host_version": "0.1.0-beta.17",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "ai.generate"
+  ]
+}

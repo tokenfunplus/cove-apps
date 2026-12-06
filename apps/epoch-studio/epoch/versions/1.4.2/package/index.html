@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Epoch</title>
+  <link rel="stylesheet" href="epoch.css">
+  <script src="/cove-sdk.js"></script>
+  <script type="module" src="epoch.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="header">
+      <div class="brand">
+        <span id="logo" aria-hidden="true"></span>
+        <div><p class="wordmark">EPOCH<span>.</span></p><p class="brand-line" data-copy="brandLine">THE HISTORY PARLOR</p></div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="expand" hidden></button>
+        <div id="languages" class="languages" role="group" aria-label="Language">
+          <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+          <button type="button" data-language="zh" lang="zh-Hans" aria-pressed="false">&#x4e2d;&#x6587;</button>
+          <button type="button" data-language="ja" lang="ja" aria-pressed="false">&#x65e5;&#x672c;&#x8a9e;</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="archive" aria-labelledby="archive-title">
+        <div class="archive-head">
+          <h2 id="archive-title" data-copy="archive">Guest archive</h2>
+          <span class="archive-count" data-copy="guests">16 guests</span>
+        </div>
+        <button class="archive-toggle" type="button" id="archive-toggle" aria-expanded="false" aria-controls="guest-list">
+          <span id="current-guest"></span><span class="archive-toggle-label" data-copy="changeGuest">Change guest</span>
+        </button>
+        <div class="guest-list" id="guest-list"></div>
+        <button class="add-guest" type="button" id="add-guest"><span data-icon="plus"></span><span data-copy="addGuest">Add a guest</span></button>
+      </aside>
+
+      <div class="desk">
+        <section class="stage" id="stage" aria-labelledby="guest-name">
+          <div class="stage-scene" id="scene" aria-hidden="true"></div>
+          <div class="stage-portrait" id="stage-portrait" aria-hidden="true"></div>
+          <div class="stage-text">
+            <p class="stage-kicker"><span class="signal" aria-hidden="true"></span><span data-copy="fiction">AI historical roleplay</span></p>
+            <h1 id="guest-name">Ada Lovelace</h1>
+            <p class="stage-role" id="guest-role"></p>
+            <p class="stage-dates" id="guest-dates"></p>
+          </div>
+          <button class="portrait-btn" type="button" id="make-portrait"><span data-icon="spark"></span><span data-copy="portrait">Pixel portrait</span></button>
+        </section>
+
+        <details class="profile" id="profile">
+          <summary><span data-copy="bioTitle">Biography</span><span class="profile-fold" aria-hidden="true"></span></summary>
+          <div class="profile-body"><p id="guest-bio"></p><p class="profile-source" id="guest-source" hidden></p></div>
+        </details>
+
+        <section class="conversation" aria-labelledby="conversation-title">
+          <div class="conversation-head">
+            <h2 id="conversation-title" data-copy="dialogue">Conversation</h2>
+            <div class="conversation-tools">
+              <button type="button" class="tool-btn" id="auto-voice" aria-pressed="false"><span data-icon="voice"></span><span id="audio-label"></span></button>
+              <button type="button" class="tool-btn" id="stop-voice" hidden><span data-icon="stop"></span><span data-copy="stopVoice">Stop audio</span></button>
+              <details class="menu">
+                <summary class="icon-btn" id="menu-summary" aria-label="Conversation options"><span data-icon="more"></span></summary>
+                <div class="menu-items">
+                  <button type="button" id="share" data-copy="share">Add latest exchange to Cove Chat</button>
+                  <button type="button" id="export" data-copy="export">Export recent exchanges</button>
+                  <button type="button" id="reset-portrait" data-copy="resetPortrait">Restore original portrait</button>
+                </div>
+              </details>
+            </div>
+          </div>
+          <div class="log" id="log" tabindex="0">
+            <button type="button" class="older" id="older" data-copy="older" hidden>Show older exchanges</button>
+            <div id="messages"></div>
+          </div>
+          <div class="compose" id="compose">
+            <div class="call-bar" id="call-bar">
+              <div class="call-symbol" aria-hidden="true"><span data-icon="phone"></span></div>
+              <div class="call-copy">
+                <p class="call-title" id="call-title">Live call</p>
+                <p class="call-status" id="call-status" role="status"></p>
+              </div>
+              <span class="mic-meter" id="call-meter" aria-hidden="true" hidden><i></i><i></i><i></i><i></i><i></i></span>
+              <div class="call-actions">
+                <button type="button" class="tool-btn" id="call-finish-turn" data-copy="callFinishTurn" hidden>Send now</button>
+                <button type="button" class="call-button" id="call-start" data-copy="callStart" disabled>Start call</button>
+                <button type="button" class="call-button call-end" id="call-end" data-copy="callEnd" hidden>End call</button>
+              </div>
+            </div>
+            <div class="topics" id="topics" role="group" aria-label="Conversation starters"></div>
+            <div class="entry">
+              <button type="button" class="mic-btn" id="mic"><span data-icon="mic"></span><span id="mic-label" aria-live="polite">Record</span><span class="mic-meter" id="mic-meter" aria-hidden="true" hidden><i></i><i></i><i></i><i></i><i></i></span></button>
+              <label class="sr-only" for="draft" data-copy="ask">Ask a question</label>
+              <textarea id="draft" rows="1" maxlength="1200"></textarea>
+              <button type="button" class="send-btn" id="send"><span data-copy="send">Send</span><span data-icon="send"></span></button>
+              <button type="button" class="send-btn cancel-btn" id="cancel" data-copy="cancel" hidden>Cancel reply</button>
+            </div>
+            <div class="status-line">
+              <div id="status" role="status" aria-live="polite">Opening the parlor…</div>
+              <button type="button" class="text-btn" id="retry" hidden></button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="footer"><span>✦</span> <span id="host-label">Voice &amp; portraits use Cove</span></footer>
+  </div>
+  <dialog id="guest-dialog" class="guest-dialog" aria-labelledby="guest-dialog-title">
+    <form id="guest-form">
+      <header class="guest-dialog-head">
+        <h2 id="guest-dialog-title" data-copy="addGuest">Add a guest</h2>
+        <button type="button" class="icon-btn" id="guest-close"><span data-icon="close"></span></button>
+      </header>
+      <p data-copy="guestImportHint">Paste a Wikipedia, Baidu Baike, or Britannica biography. Cove reads it and uses your chat model to draft a guest.</p>
+      <label for="guest-url" data-copy="guestUrl">Encyclopedia link</label>
+      <input id="guest-url" type="url" inputmode="url" required maxlength="1600" placeholder="https://en.wikipedia.org/wiki/…" autocomplete="off">
+      <div id="guest-paste-fields" class="guest-review" hidden>
+        <label for="guest-article" data-copy="guestArticle">Article text</label>
+        <textarea id="guest-article" rows="4" minlength="90" maxlength="6500"></textarea>
+      </div>
+      <div id="guest-review" class="guest-review" hidden>
+        <label for="profile-name" data-copy="guestName">Name</label>
+        <input id="profile-name" type="text" maxlength="100">
+        <label for="profile-role" data-copy="guestRole">Known for</label>
+        <input id="profile-role" type="text" maxlength="120">
+        <label for="profile-dates" data-copy="guestDates">Life dates</label>
+        <input id="profile-dates" type="text" maxlength="48">
+        <label for="profile-bio" data-copy="bioTitle">Biography</label>
+        <textarea id="profile-bio" rows="4" maxlength="680"></textarea>
+      </div>
+      <p id="guest-import-status" role="status"></p>
+      <div class="guest-dialog-actions">
+        <button type="button" class="tool-btn" id="guest-paste" aria-pressed="false" data-copy="guestPaste">Paste article text</button>
+        <button type="button" class="tool-btn" id="guest-back" data-copy="guestBack" hidden>Use another link</button>
+        <button type="button" class="call-button" id="guest-read" data-copy="guestRead">Read &amp; draft</button>
+        <button type="button" class="call-button" id="guest-save" data-copy="guestSave" hidden>Save guest</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
