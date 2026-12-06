@@ -329,6 +329,44 @@
             "sha256": "032a20cf47bba4890a9aa910c2fa8c89b35bacfe76f9be6213ab2d8b195384a6",
             "bytes": 47816
           }
+        ],
+        "1.3.3": [
+          {
+            "path": "/mini-apps/cove/duskbell-keep/1.3.3/boss-warning-15f167d5564c.webp",
+            "width": 720,
+            "height": 312,
+            "alt": "A boss and highlighted impact zones on a wide dusk battlefield.",
+            "caption": "Read the boss warning and react before its attack reaches the keep.",
+            "sha256": "15f167d5564cf36166713b575108b219861e1d4f4f79405c0e3b6f76a6672064",
+            "bytes": 5794
+          },
+          {
+            "path": "/mini-apps/cove/duskbell-keep/1.3.3/garrison-armory-2d8e2633e19c.webp",
+            "width": 1038,
+            "height": 690,
+            "alt": "The armory shows wall archers, infantry, cavalry, a mage, a priest, a catapult, and a barricade.",
+            "caption": "Recruit the garrison and preview the next rank’s appearance before upgrading.",
+            "sha256": "2d8e2633e19cfce03a8b2c2aa35ad5de721cb840e31cd9567e9db1961d12cf20",
+            "bytes": 120514
+          },
+          {
+            "path": "/mini-apps/cove/duskbell-keep/1.3.3/arrow-enchantments-685a21e2fcc7.webp",
+            "width": 1038,
+            "height": 690,
+            "alt": "The armory lists plain arrows and fire, frost, and lightning enchantments.",
+            "caption": "Equip an enchantment and fire a matching volley from the walls.",
+            "sha256": "685a21e2fcc7c4c76b37b4ad9788ab0d8e47e2aa493432ea1829bcc79a0338de",
+            "bytes": 101994
+          },
+          {
+            "path": "/mini-apps/cove/duskbell-keep/1.3.3/candlelit-tavern-a6511a7ac5d8.webp",
+            "width": 1038,
+            "height": 778,
+            "alt": "Five companions sit beside a stone fireplace while the infantry soldier speaks.",
+            "caption": "Rest in the candlelit tavern between waves. Ongoing conversation requires on-device Mini App text generation in Cove.",
+            "sha256": "a6511a7ac5d83ddea0c9825fde9b77118fa2f222d4784c0cf2cec0b1578b7952",
+            "bytes": 378338
+          }
         ]
       },
       "cover": {
@@ -1086,6 +1124,47 @@
           "sha256": "5321f332f5aced0c07e9d2a23b4425c179909496d0ca588d8f8e608e9b22f178",
           "bytes": 2294899
         }
+      }
+    },
+    "epoch-studio/epoch": {
+      "screenshots": {
+        "1.4.2": [
+          {
+            "path": "/mini-apps/epoch-studio/epoch/1.4.2/guest-archive-f6945b61f986.webp",
+            "width": 1239,
+            "height": 878,
+            "alt": "Epoch’s archive of sixteen historical guests with Ada Lovelace selected.",
+            "caption": "Browse sixteen guests across eras and meet them in English, Chinese, or Japanese.",
+            "sha256": "f6945b61f986ca9e5623502f5b4426639bfd65859e3d2df01901d14c46b15955",
+            "bytes": 158126
+          },
+          {
+            "path": "/mini-apps/epoch-studio/epoch/1.4.2/ada-lovelace-profile-8772e0e5827e.webp",
+            "width": 1239,
+            "height": 878,
+            "alt": "Ada Lovelace’s portrait and biography above the opening of a conversation.",
+            "caption": "Read a guest’s biography, then ask a question about their work or their era.",
+            "sha256": "8772e0e5827ea8e3ce625aca47b9c5e250bdedb0d6f46e19e521d5f09cc0ffc6",
+            "bytes": 166520
+          },
+          {
+            "path": "/mini-apps/epoch-studio/epoch/1.4.2/voice-call-21c61479b32e.webp",
+            "width": 1239,
+            "height": 878,
+            "alt": "A voice call with Ada Lovelace shows the microphone level and controls.",
+            "caption": "Take turns speaking in a voice call with compatible Cove speech tools.",
+            "sha256": "21c61479b32e426b8c105c327c8b1d67bfb229630fc6be2797cf420a0ea0994c",
+            "bytes": 140914
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/epoch-studio/epoch/1.4.2/cover-30e26573ec6f.webp",
+        "width": 1239,
+        "height": 743,
+        "alt": "Epoch’s pixel-art guest archive and Ada Lovelace in the history parlor.",
+        "sha256": "30e26573ec6fddc5cfed80f4019e913ab233b7c4fd3d0419d970f3bf7a82e3f5",
+        "bytes": 152212
       }
     }
   }
