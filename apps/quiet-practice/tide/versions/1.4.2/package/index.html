@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tide</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="/cove-sdk.js"></script>
+<script defer src="common.js"></script>
+<script defer src="visual.js"></script>
+<script defer src="surface.js"></script>
+<script defer src="locale.js"></script>
+<script defer src="music.js"></script>
+<script defer src="guide.js"></script>
+<script defer src="speech.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<canvas id="tide-canvas" aria-hidden="true"></canvas>
+<main>
+  <p id="loading" role="status" data-copy="loading">Opening Tide…</p>
+  <div id="app" hidden>
+    <div class="split">
+      <section id="practice" class="practice" aria-label="Breathing practice" data-label="practice">
+        <div class="scene" aria-hidden="true">
+          <div class="fallback-ring"></div>
+        </div>
+        <div class="practice-copy">
+          <p id="phase" aria-live="polite">Ready</p>
+          <p id="guide" hidden></p>
+          <p id="time" role="timer" aria-label="Session time remaining" data-label="remaining">3:00</p>
+          <button id="start" type="button" class="primary">Start</button>
+          <p id="end-hint" hidden data-copy="endHint">Hold to end · Esc</p>
+          <progress id="progress" max="1" value="0" aria-label="Session progress" data-label="progress"></progress>
+        </div>
+      </section>
+      <aside id="sidebar" class="stack" aria-label="Practice settings" data-label="settings">
+        <section class="panel stack">
+          <h2 data-copy="settings">Practice settings</h2>
+          <label for="language"><span data-copy="language">Language</span>
+            <select id="language">
+              <option value="zh" lang="zh">中文</option>
+              <option value="ja" lang="ja">日本語</option>
+              <option value="en" lang="en">English</option>
+            </select>
+          </label>
+          <label for="tts-model"><span data-copy="ttsModel">TTS model</span>
+            <select id="tts-model" aria-describedby="tts-help">
+              <option value="">Cove speech settings</option>
+            </select>
+          </label>
+          <label for="tts-voice"><span data-copy="ttsVoice">Voice</span>
+            <select id="tts-voice" aria-describedby="tts-help">
+              <option value="">Default voice</option>
+            </select>
+          </label>
+          <div class="rate-control">
+            <label for="voice-rate"><span data-copy="ttsRate">Speaking rate</span></label>
+            <output id="rate-value" for="voice-rate" aria-hidden="true">0.8×</output>
+            <input id="voice-rate" type="range" min="0.5" max="1.5" step="0.05" value="0.8">
+          </div>
+          <p id="tts-help" class="muted small"></p>
+          <label for="pattern"><span data-copy="pattern">Pattern</span>
+            <select id="pattern" aria-describedby="pattern-help">
+              <option value="ease">Long exhale</option>
+              <option value="even">Even breathing</option>
+              <option value="pause">Gentle pause</option>
+            </select>
+          </label>
+          <p id="pattern-help" class="muted small"></p>
+          <label for="duration"><span data-copy="duration">Duration</span>
+            <select id="duration">
+              <option value="1">1 minute</option>
+              <option value="3" selected>3 minutes</option>
+              <option value="5">5 minutes</option>
+              <option value="10">10 minutes</option>
+            </select>
+          </label>
+          <button id="expand" type="button" class="quiet" data-copy="expand" data-expand hidden>Expand panel</button>
+          <p class="small muted" data-copy="credits">Music by Kevin MacLeod · Free Music Archive · CC BY 3.0</p>
+        </section>
+        <section class="panel stack">
+          <h2 data-copy="log">Practice log</h2>
+          <p id="log-empty" class="small muted" data-copy="empty">Completed sessions will appear here.</p>
+          <ul id="log" class="list"></ul>
+          <button id="export" class="quiet" type="button" data-copy="export" hidden>Export recent sessions</button>
+          <button id="retry" class="quiet" type="button" data-copy="retry" hidden>Retry saving</button>
+        </section>
+      </aside>
+    </div>
+    <p id="status" class="status" role="status"></p>
+  </div>
+</main>
+</body>
+</html>

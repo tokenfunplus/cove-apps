@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tide snapshot</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="/cove-sdk.js"></script>
+<script defer src="common.js"></script>
+<script defer src="visual.js"></script>
+<script defer src="surface.js"></script>
+<script defer src="inline.js"></script>
+</head>
+<body>
+<canvas id="tide-canvas" aria-hidden="true"></canvas>
+<main class="inline-card">
+  <p id="loading" role="status">Opening the saved snapshot…</p>
+  <section id="app" class="panel stack" hidden>
+    <h2>Tide snapshot</h2>
+    <div id="snapshot"></div>
+    <div class="toolbar"><button id="open-panel" type="button" data-method="ui.openPanel">Open Tide</button></div>
+    <p id="status" class="status" role="status"></p>
+  </section>
+</main>
+</body>
+</html>
