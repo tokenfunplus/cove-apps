@@ -502,6 +502,89 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "duskbell-keep",
+        "name": "Duskbell Keep",
+        "description": "Defend the keep through sixteen waves with enchanted arrows, upgradable troops, and two-phase bosses. Rest at a candlelit pixel-art tavern between battles.",
+        "version": "1.3.3",
+        "min_host_version": "0.1.0-beta.17",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate"
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.20",
+      "category": "Entertainment",
+      "artwork": "duskbell-keep",
+      "features": [
+        "Defend the keep across sixteen waves and changing landscapes. Two-phase bosses telegraph their signature attacks.",
+        "Fire alongside up to three wall archers and enchant your arrows with flame, frost, or lightning.",
+        "Recruit infantry, cavalry, mages, and priests in the armory. Upgrade units, catapults, and barricades as the siege escalates.",
+        "Cast frost, hurricane, and thunderstorm spells across the battlefield.",
+        "Visit five animated companions in a candlelit pixel-art tavern. Ongoing tavern conversations require a Cove build with on-device Mini App text generation and a local model.",
+        "Play with mouse, touch, or keyboard in English, Japanese, Simplified Chinese, Spanish, Korean, or Russian."
+      ],
+      "sections": [
+        "Battlefield",
+        "Armory",
+        "Tavern",
+        "Watch chronicle"
+      ],
+      "download_url": "/apps/cove/duskbell-keep/1.3.3.coveapp",
+      "digest": "710d27436ad6de73e79c76f12c22df22382ac00708f3cf38319f714ed893e60c",
+      "source_digest": "bb5c38feb0b21cc6c04e181e977b7b2bb11dd06eab8a7c9cb085c01c7fc9f519",
+      "bytes": 254707,
+      "package_blob_path": "mini-app-packages/cove/duskbell-keep/1.3.3/710d27436ad6de73e79c76f12c22df22382ac00708f3cf38319f714ed893e60c/1.3.3.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "epoch-studio",
+        "app": "epoch",
+        "name": "Epoch",
+        "description": "A pixel-art history parlor. Meet sixteen historical guests and talk with them in English, Chinese, or Japanese.",
+        "version": "1.4.2",
+        "min_host_version": "0.1.0-beta.20",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "speech.record",
+          "speech.speak",
+          "images.generate",
+          "web.readPage",
+          "chat.attach",
+          "files.save"
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.20",
+      "category": "Education",
+      "artwork": "epoch",
+      "features": [
+        "Meet sixteen historical guests and explore different eras through conversations in English, Chinese, or Japanese.",
+        "Read illustrated profiles and get AI role-play replies from your chosen guest.",
+        "Use text, voice dictation, or turn-based voice calls with compatible Cove speech tools.",
+        "Create custom guests from Wikipedia and generate optional pixel portraits with Cove image tools."
+      ],
+      "sections": [
+        "Guest gallery",
+        "Guest profiles",
+        "Conversations",
+        "Voice calls",
+        "Custom guests"
+      ],
+      "download_url": "/apps/epoch-studio/epoch/1.4.2.coveapp",
+      "digest": "da61e573cbf6cf8a3754019e6699fdd2019a83755b1676e54ff6e31bb7c5d323",
+      "source_digest": "1ddb9ef480de8da9cd60f54e6cd58dcd099f96d2f79d857aa1899712a0dfbd5f",
+      "bytes": 51314,
+      "package_blob_path": "mini-app-packages/epoch-studio/epoch/1.4.2/da61e573cbf6cf8a3754019e6699fdd2019a83755b1676e54ff6e31bb7c5d323/1.4.2.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "foldwalk",
         "name": "Foldwalk",
         "description": "Explore 344 offline walks in 68 cities. Open landmark photo postcards in Kyoto and Shanghai, play on city prints and share selected stops in Chat.",
@@ -2978,13 +3061,18 @@
       "cove/spire-of-tides": [
         "strategy-games"
       ],
-      "personal/arcana-atlas": [
-        "tarot-reflection",
-        "notes-journals"
+      "epoch-studio/epoch": [
+        "study-review",
+        "educational-games",
+        "language-learning"
       ],
       "personal-tools/chirp-deck": [
         "music-audio",
         "writing"
+      ],
+      "personal/arcana-atlas": [
+        "tarot-reflection",
+        "notes-journals"
       ],
       "reading-room/furi-reader": [
         "language-learning",

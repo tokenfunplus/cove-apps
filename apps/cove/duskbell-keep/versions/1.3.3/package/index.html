@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duskbell Keep</title><link rel="stylesheet" href="style.css">
+<script src="/cove-sdk.js"></script><script type="module" src="game.js"></script>
+</head>
+<body>
+<main>
+  <div id="watch-page">
+  <header class="mast">
+    <div class="identity"><span class="pennant" aria-hidden="true"><canvas id="crest" width="20" height="23"></canvas></span>
+      <div><h1>Duskbell Keep</h1><p data-text="tagline">Hold the western crossing until first light.</p></div>
+    </div>
+    <div class="best"><span data-text="best">High score</span><strong id="best">—</strong></div>
+  </header>
+  <div class="settings">
+    <keep-control id="sound" aria-pressed="true"><span aria-hidden="true" class="sound-icon">♪</span> <span id="sound-text">Sound on</span></keep-control>
+    <keep-control id="music" aria-pressed="true"><span aria-hidden="true" class="sound-icon">♫</span> <span id="music-text">Music on</span></keep-control>
+    <div class="picker"><keep-control id="language" aria-expanded="false" aria-controls="languages"><span aria-hidden="true">文</span> <span id="language-text">English</span> ▾</keep-control>
+      <div id="languages" role="group" data-label="language" hidden></div>
+    </div>
+  </div>
+  <section class="arena" data-label="arena" aria-label="Tower defense">
+    <div class="hud">
+      <div><span data-text="wave">Wave</span><b id="wave">0 / 16</b></div>
+      <div><span data-text="keep">Keep</span><b id="health">60 / 60</b><span class="health-track"><i id="bar"></i></span></div>
+      <div><span data-text="score">Score</span><b id="score">0</b></div>
+      <div class="gold"><span data-text="embers">Embers</span><b id="coins">0</b></div>
+    </div>
+    <div id="boss" class="boss" hidden><div class="boss-title"><strong id="boss-name"></strong><span id="boss-phase"></span></div><span id="boss-health" role="progressbar" aria-valuemin="0"><i id="boss-fill"></i></span><span id="boss-cue" class="boss-cue" aria-live="polite"></span></div>
+    <canvas id="field" data-label="field" data-text="keyboard" width="720" height="312" tabindex="0" aria-label="Western crossing battlefield" aria-describedby="instructions">Aim with the arrow keys. Hold and release Space to shoot.</canvas>
+    <div class="orders">
+      <div class="objective"><span id="phase">Before the siege</span><h2 id="title">The western watch</h2><p id="briefing" hidden></p><span id="active-enchantment" hidden></span></div>
+      <div class="commands"><keep-control id="open-armory" data-text="armory" aria-controls="armory-page">The armory</keep-control><keep-control id="open-tavern" data-text="tavern" aria-controls="tavern-page" hidden>The tavern</keep-control><keep-control class="primary" id="advance">Stand watch</keep-control><keep-control id="pause" data-text="pause" hidden>Pause</keep-control><keep-control class="spell" id="frost" hidden>Cast frost</keep-control><keep-control class="spell wind" id="hurricane" hidden>Hurricane</keep-control><keep-control class="spell thunder" id="storm" hidden>Thunderstorm</keep-control></div>
+    </div>
+  </section>
+  <p id="instructions" data-text="instructions">Point to aim. Hold to draw, release to shoot. Press F for frost at your aim point.</p>
+  <aside class="chronicle"><div><h2 data-text="chronicle">Watch chronicle</h2><p id="report" aria-live="polite">Complete a wave to request a report from your Cove model.</p></div><keep-control id="scribe" data-text="scribe" aria-disabled="true">Ask the scribe</keep-control></aside>
+  <p id="notice" role="status"></p>
+  <footer data-text="keyboard">Keyboard: arrows to aim · A to target a monster · Space to draw and release · F to cast · P to pause</footer>
+  </div>
+  <section id="armory-page" class="armory-page" aria-labelledby="armory-title" hidden>
+    <div class="armory-top">
+      <keep-control id="close-armory" class="return">
+        <span aria-hidden="true">←</span><span data-text="returnWatch">Back to the keep</span>
+      </keep-control>
+      <div class="armory-wallet"><span data-text="embers">Embers</span><strong id="armory-coins">0</strong></div>
+    </div>
+    <div class="armory-heading">
+      <h2 id="armory-title" data-text="armory">The armory</h2>
+      <p data-text="shopHint">Spend embers between waves</p>
+    </div>
+    <nav class="armory-tabs" data-label="armory" aria-label="The armory">
+      <keep-control class="armory-tab" data-shop-tab="garrison" aria-pressed="true" aria-controls="shop-garrison" data-text="defenses">Defenses</keep-control>
+      <keep-control class="armory-tab" data-shop-tab="enchant" aria-pressed="false" aria-controls="shop-enchant" data-text="enchantments">Enchantments</keep-control>
+      <keep-control class="armory-tab" data-shop-tab="gear" aria-pressed="false" aria-controls="shop-gear" data-text="gear">Equipment</keep-control>
+    </nav>
+    <div id="shop-garrison" class="shop-grid"></div>
+    <div id="shop-enchant" class="shop-grid" hidden></div>
+    <div id="shop-gear" class="shop-grid" hidden></div>
+    <p id="shop-status" class="shop-feedback" role="status"></p>
+  </section>
+  <section id="tavern-page" class="tavern-page" aria-labelledby="tavern-title" hidden>
+    <header class="tavern-heading">
+      <div><h2 id="tavern-title" data-text="tavern">The tavern</h2><p id="tavern-topic"></p></div>
+      <keep-control id="close-tavern" class="return"><span aria-hidden="true">←</span><span data-text="tavernLeave">Back to the keep</span></keep-control>
+    </header>
+    <div class="tavern-controls">
+      <keep-control id="tavern-more" class="primary" data-text="tavernListen">Listen</keep-control>
+      <keep-control id="tavern-stop" class="primary" data-text="tavernStop" hidden>Stop conversation</keep-control>
+      <keep-control id="tavern-voice" aria-pressed="true"><span aria-hidden="true" class="sound-icon">♪</span><span id="tavern-voice-text">Character voices on</span></keep-control>
+      <span id="tavern-status" role="status"></span>
+    </div>
+    <div class="tavern-room">
+      <canvas id="tavern-canvas" width="640" height="360" aria-hidden="true"></canvas>
+      <div id="tavern-bubble" class="tavern-bubble" hidden><strong id="tavern-speaker"></strong><span id="tavern-line"></span></div>
+    </div>
+    <ol id="tavern-transcript" class="tavern-transcript" data-label="tavernTranscript" aria-label="Conversation" aria-live="polite"></ol>
+  </section>
+</main>
+</body></html>

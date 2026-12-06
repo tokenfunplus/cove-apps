@@ -69,6 +69,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: tokenfunplus/cove
+          ref: ${{ steps.host_tools.outputs.beta20_ref }}
+          path: .cove-cli/beta20
+          token: ${{ secrets.COVE_SOURCE_READ_TOKEN || github.token }}
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: tokenfunplus/cove
           ref: ${{ steps.host_tools.outputs.preview_ref }}
           path: .cove-cli/preview
           token: ${{ secrets.COVE_SOURCE_READ_TOKEN || github.token }}
@@ -82,6 +89,7 @@ jobs:
             .cove-cli/stable/services/local-service/go.sum
             .cove-cli/beta17/services/local-service/go.sum
             .cove-cli/beta18/services/local-service/go.sum
+            .cove-cli/beta20/services/local-service/go.sum
             .cove-cli/preview/services/local-service/go.sum
       - name: Build previous Cove App validator
         working-directory: .cove-cli/previous/services/local-service
@@ -97,12 +105,15 @@ jobs:
       - name: Build beta.18 Cove App validator
         working-directory: .cove-cli/beta18/services/local-service
         run: go build -o "$GITHUB_WORKSPACE/.artifacts/coveapp-beta18" ./cmd/coveapp
+      - name: Build beta.20 Cove App validator
+        working-directory: .cove-cli/beta20/services/local-service
+        run: go build -o "$GITHUB_WORKSPACE/.artifacts/coveapp-beta20" ./cmd/coveapp
       - name: Build preview Cove App validator
         working-directory: .cove-cli/preview/services/local-service
         run: go build -o "$GITHUB_WORKSPACE/.artifacts/coveapp-preview" ./cmd/coveapp
       - name: Rebuild newly published package bytes
         env:
-          COVEAPP_HOST_CLIS: '{"0.1.0-beta.15":"${{ github.workspace }}/.artifacts/coveapp-previous","0.1.0-beta.16":"${{ github.workspace }}/.artifacts/coveapp-stable","0.1.0-beta.17":"${{ github.workspace }}/.artifacts/coveapp-beta17","0.1.0-beta.18":"${{ github.workspace }}/.artifacts/coveapp-beta18"}'
+          COVEAPP_HOST_CLIS: '{"0.1.0-beta.15":"${{ github.workspace }}/.artifacts/coveapp-previous","0.1.0-beta.16":"${{ github.workspace }}/.artifacts/coveapp-stable","0.1.0-beta.17":"${{ github.workspace }}/.artifacts/coveapp-beta17","0.1.0-beta.18":"${{ github.workspace }}/.artifacts/coveapp-beta18","0.1.0-beta.20":"${{ github.workspace }}/.artifacts/coveapp-beta20"}'
           COVEAPP_PREVIEW_CLI: ${{ github.workspace }}/.artifacts/coveapp-preview
           COVEAPP_SKIP_SIGNED_REBUILD: '1'
           COVE_BASELINE_REF: ${{ github.event_name == 'pull_request' && 'origin/main' || github.event.before }}
@@ -113,7 +124,9 @@ jobs:
         env:
           COVEAPP_HOST_CLIS: >-
             {"0.1.0-beta.16":"${{ github.workspace }}/.artifacts/coveapp-stable",
-             "0.1.0-beta.17":"${{ github.workspace }}/.artifacts/coveapp-beta17","0.1.0-beta.18":"${{ github.workspace }}/.artifacts/coveapp-beta18"}
+             "0.1.0-beta.17":"${{ github.workspace }}/.artifacts/coveapp-beta17",
+             "0.1.0-beta.18":"${{ github.workspace }}/.artifacts/coveapp-beta18",
+             "0.1.0-beta.20":"${{ github.workspace }}/.artifacts/coveapp-beta20"}
         run: pnpm apps:validate stable
       - name: Validate previous App sources and archives
         env:
@@ -160,7 +173,7 @@ jobs:
       - run: chmod +x .artifacts/coveapp-*
       - name: Publish verified packages to private Blob
         env:
-          COVEAPP_HOST_CLIS: '{"0.1.0-beta.15":"${{ github.workspace }}/.artifacts/coveapp-previous","0.1.0-beta.16":"${{ github.workspace }}/.artifacts/coveapp-stable","0.1.0-beta.17":"${{ github.workspace }}/.artifacts/coveapp-beta17","0.1.0-beta.18":"${{ github.workspace }}/.artifacts/coveapp-beta18"}'
+          COVEAPP_HOST_CLIS: '{"0.1.0-beta.15":"${{ github.workspace }}/.artifacts/coveapp-previous","0.1.0-beta.16":"${{ github.workspace }}/.artifacts/coveapp-stable","0.1.0-beta.17":"${{ github.workspace }}/.artifacts/coveapp-beta17","0.1.0-beta.18":"${{ github.workspace }}/.artifacts/coveapp-beta18","0.1.0-beta.20":"${{ github.workspace }}/.artifacts/coveapp-beta20"}'
           COVEAPP_PREVIEW_CLI: ${{ github.workspace }}/.artifacts/coveapp-preview
           COVE_PACKAGE_BLOB_TOKEN: ${{ secrets.COVE_PACKAGE_BLOB_TOKEN }}
           COVE_BASELINE_REF: ${{ github.event.before }}
