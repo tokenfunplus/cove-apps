@@ -1166,6 +1166,56 @@
         "sha256": "30e26573ec6fddc5cfed80f4019e913ab233b7c4fd3d0419d970f3bf7a82e3f5",
         "bytes": 152212
       }
+    },
+    "quiet-practice/tide": {
+      "cover": {
+        "path": "/mini-apps/quiet-practice/tide/1.4.2/cover-00c8696c8ce5.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": "Blue and violet waves ripple around the glowing breathing ring in Tide.",
+        "sha256": "00c8696c8ce5a5b53e3549c09bca602f946b0f8cdb4e67d93d547b05f9b962b5",
+        "bytes": 71300
+      },
+      "screenshots": {
+        "1.4.2": [
+          {
+            "path": "/mini-apps/quiet-practice/tide/1.4.2/full-screen-breathing-6f91d8c33f53.webp",
+            "width": 1432,
+            "height": 948,
+            "alt": "Tide shows glowing waves, a Japanese breathing cue, and a single pause button.",
+            "caption": "The visual fills the practice area while Tide plays a Japanese meditation.",
+            "sha256": "6f91d8c33f538ac271f47610dc740a0cd1c2dd81c22be84ff066e4135fd71d9f",
+            "bytes": 56744
+          },
+          {
+            "path": "/mini-apps/quiet-practice/tide/1.4.2/japanese-voice-settings-eb0d57c4f418.webp",
+            "width": 1432,
+            "height": 948,
+            "alt": "Japanese practice settings show Supertonic 3, voice F1, and a speaking rate of 0.8×.",
+            "caption": "Choose your language, voice, speaking rate, and breathing pattern.",
+            "sha256": "eb0d57c4f418f5d1003a63d3b829091ba7355036914dfa0f71b3f93875ec0372",
+            "bytes": 41868
+          },
+          {
+            "path": "/mini-apps/quiet-practice/tide/1.4.2/paused-session-266a139b20ac.webp",
+            "width": 1432,
+            "height": 948,
+            "alt": "The Japanese Tide session is paused and the settings panel is visible again.",
+            "caption": "Pause the session to return to your practice settings.",
+            "sha256": "266a139b20accb469fee7859a005d221d1dc1bd04ed2e4da4d74319db319e631",
+            "bytes": 42786
+          }
+        ]
+      },
+      "videos": {
+        "1.4.2": {
+          "path": "/mini-apps/quiet-practice/tide/1.4.2/japanese-meditation-2bacd6e30ce1.mp4",
+          "alt": "Tide’s full-screen breathing ring and waves respond to two softly spoken Japanese cues.",
+          "caption": "Follow a short Japanese breathing practice at 0.8× with Cove’s Supertonic 3 voice. Music is “Calmant” by Kevin MacLeod via Free Music Archive (CC BY 3.0).",
+          "sha256": "2bacd6e30ce1b0be91f94e3f76cb41f9f3e54321b3e7a31fbde44a9ca9108dfb",
+          "bytes": 2130918
+        }
+      }
     }
   }
 }
