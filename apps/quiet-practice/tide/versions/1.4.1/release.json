@@ -1,0 +1,18 @@
+{
+  "channel": "stable",
+  "host_version": "0.1.0-beta.21",
+  "category": "Lifestyle",
+  "artwork": "tide",
+  "features": [
+    "Follow timed breathing in a full-window visualization that reacts to music and narration.",
+    "Generate and read guidance in Simplified Chinese, Japanese, or English with one language setting.",
+    "Choose a model and voice from Cove speech roles. Speaking rate defaults to 0.8× and can be adjusted.",
+    "Shuffle five bundled tracks offline. Music softens while narration plays.",
+    "Keep a local practice log and share selected sessions with a Cove chat."
+  ],
+  "sections": [
+    "Breathing practice",
+    "Language and voice settings",
+    "Practice log"
+  ]
+}

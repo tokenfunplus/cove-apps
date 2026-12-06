@@ -1,0 +1,49 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "quiet-practice",
+  "app": "tide",
+  "name": "Tide",
+  "description": "Timed breathing with multilingual narration, an offline music visualization and a local practice log.",
+  "version": "1.4.1",
+  "min_host_version": "0.1.0-beta.21",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "chat.attach",
+    "ai.generate",
+    "speech.speak",
+    "files.save"
+  ],
+  "actions": [
+    {
+      "name": "practice.recent",
+      "description": "Select recent completed breathing sessions",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "practice.recent",
+    "fields": [
+      {
+        "name": "pattern",
+        "description": "Breathing pattern with phase durations in seconds."
+      },
+      {
+        "name": "minutes",
+        "description": "Completed session duration in minutes."
+      },
+      {
+        "name": "date",
+        "description": "Local calendar date of completion."
+      }
+    ]
+  },
+  "views": {
+    "inline": "inline.html"
+  }
+}
