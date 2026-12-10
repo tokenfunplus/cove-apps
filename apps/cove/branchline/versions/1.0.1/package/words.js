@@ -1,0 +1,114 @@
+const dictionary = {
+  cancelAI: ["Cancel grouping", "取消归类"],
+  conflict: [
+    "This map changed in another window. Save again to keep a separate copy.",
+    "另一窗口已更改此导图。再次保存可保留独立副本。",
+  ],
+  library: ["Library", "地图库"],
+  new: ["Paste a passage", "粘贴选段"],
+  keep: ["Save map", "保存导图"],
+  saved: ["Saved", "已保存"],
+  sample: ["Example map", "示例导图"],
+  preview: ["Map preview", "导图预览"],
+  stored: ["Saved map", "已存导图"],
+  board: ["Route map", "线路图"],
+  routes: ["routes", "条线路"],
+  stops: ["stops", "个站点"],
+  legend: ["Select a station to trace its source", "选择站点，查看原文"],
+  route: ["Route", "线路"],
+  quote: ["Source passage", "原文摘录"],
+  draft: ["Add quote to draft", "将引文加入草稿"],
+  source: ["Edit source", "编辑原文"],
+  prev: ["Previous route", "上一条线路"],
+  next: ["Next route", "下一条线路"],
+  from: ["Pasted selection", "粘贴选段"],
+  newTitle: ["Map a passage", "把选段画成导图"],
+  editTitle: ["Edit this passage", "编辑这段原文"],
+  titleLabel: ["Map title (optional)", "导图标题（选填）"],
+  passage: ["Selected passage", "网页选段"],
+  placeholder: [
+    "Paste the part of the page you want to map…",
+    "粘贴你想整理的网页选段…",
+  ],
+  url: ["Read a webpage", "读取网页"],
+  urlLabel: ["Public page address", "公开网页地址"],
+  read: ["Read page", "读取"],
+  build: ["Map passage", "生成导图"],
+  ai: ["Group with Cove AI", "用 Cove AI 归类"],
+  close: ["Close", "关闭"],
+  empty: ["Your saved maps will appear here.", "保存的导图将显示在这里。"],
+  older: ["Older", "更早"],
+  newer: ["Newer", "更新"],
+  saveOk: ["Map saved to your library.", "导图已保存到地图库。"],
+  draftOk: ["Quote added to your Cove draft.", "引文已加入 Cove 草稿。"],
+  error: [
+    "Cove could not complete this action. Check access and try again.",
+    "Cove 未能完成操作。请检查权限后重试。",
+  ],
+  startup: [
+    "Could not open Branchline. Reopen the app to retry.",
+    "无法打开 Branchline。请重新打开应用。",
+  ],
+  invalid: [
+    "Enter a passage of 1–12,000 characters.",
+    "请输入 1 至 12,000 个字符的选段。",
+  ],
+  invalidUrl: [
+    "Enter a public HTTP or HTTPS address.",
+    "请输入公开的 HTTP 或 HTTPS 地址。",
+  ],
+  reading: ["Waiting for Cove’s page review…", "正在等待 Cove 确认读取网页…"],
+  readDone: [
+    "Page loaded. Select the part you want to keep.",
+    "网页已载入，可编辑要保留的部分。",
+  ],
+  readLong: [
+    "Page loaded. Shorten the selection to 12,000 characters to map it.",
+    "网页已载入。请将选段缩短至 12,000 个字符。",
+  ],
+  cancelled: ["Request canceled.", "请求已取消。"],
+  aiBusy: ["Waiting for Cove to group your ideas…", "正在等待 Cove 归类要点…"],
+  aiError: [
+    "Cove could not group this passage. Check the selected model and its access, or choose Map passage.",
+    "Cove 未能归类此选段。请检查所选模型和权限，或选择“生成导图”。",
+  ],
+  aiFormat: [
+    "Cove returned no usable source references. This preview follows the passage structure.",
+    "模型未返回可用的原文编号，当前预览按原文结构生成。",
+  ],
+  review: [
+    "Map ready. Review its branches, then save.",
+    "导图已生成。核对分支后即可保存。",
+  ],
+  discard: ["Discard unsaved changes?", "放弃未保存的更改？"],
+  discardBody: ["Your current preview will be replaced.", "当前预览将被替换。"],
+  frozen: ["Shared map excerpt", "已分享的导图选段"],
+  missing: ["No saved branch in this reference.", "此引用中没有已保存的分支。"],
+  selected: ["Selected station", "当前站点"],
+  start: ["Origin", "起点"],
+  working: ["Working…", "处理中…"],
+  sourceEdit: ["Edit source & rebuild", "编辑原文并重新生成"],
+  sampleBy: ["Field notes on urban sound", "城市声音田野笔记"],
+  pending: [
+    "Save your map after reviewing the source.",
+    "核对原文后即可保存导图。",
+  ],
+};
+export const words = (lang, key) =>
+  dictionary[key]?.[lang === "zh" ? 1 : 0] ?? key;
+export const langLabel = (lang) => (lang === "zh" ? "English" : "简体中文");
+export const $ = (id) => document.getElementById(id);
+export function button(label, handler, cls = "") {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = cls;
+  btn.textContent = label;
+  btn.onclick = handler;
+  return btn;
+}
+export function element(tag, cls, text) {
+  const node = document.createElement(tag);
+  node.className = cls;
+  node.textContent = text;
+  return node;
+}

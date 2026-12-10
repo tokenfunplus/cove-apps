@@ -170,6 +170,74 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "branchline",
+        "name": "Branchline",
+        "description": "Turn a passage into an explorable mind map. Trace each idea to its source and bring a branch into Chat.",
+        "version": "1.0.1",
+        "min_host_version": "0.1.0-beta.18",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "web.readPage"
+        ],
+        "actions": [
+          {
+            "name": "map.branches",
+            "description": "Choose branches of the open map, with their original quotations.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "map.branches",
+          "fields": [
+            {
+              "name": "route",
+              "description": "Topic of a branch in the selected map."
+            },
+            {
+              "name": "stops",
+              "description": "Ideas on the branch, each paired with a verbatim source excerpt."
+            }
+          ]
+        },
+        "views": {
+          "panel": "index.html",
+          "page": "index.html",
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Reading & research",
+      "artwork": "branchline",
+      "features": [
+        "Map a pasted selection or read a public webpage with Cove's reviewed reader.",
+        "Follow each route to an idea and its verbatim source passage.",
+        "Build a map offline or use the selected Cove model to group ideas.",
+        "Save maps in the installed copy, send a quotation to a draft, or attach frozen branches to a conversation."
+      ],
+      "sections": [
+        "Passage mapping",
+        "Source inspection",
+        "Saved branches"
+      ],
+      "download_url": "/apps/cove/branchline/1.0.1.coveapp",
+      "digest": "fc9a85c3d091903e6082aca047b924242703625c5d643aece789064fe3fca83a",
+      "source_digest": "5c9c533876392629d25d1cd7bd16ee7274bd0c662be8fee7c5ddb686ded6989e",
+      "bytes": 66325,
+      "package_blob_path": "mini-app-packages/cove/branchline/1.0.1/fc9a85c3d091903e6082aca047b924242703625c5d643aece789064fe3fca83a/1.0.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "personal-tools",
         "app": "chirp-deck",
         "name": "Chirp Deck",
@@ -3087,6 +3155,10 @@
       "bookshelf/reading-inbox": [
         "reading-lists",
         "personal-organization"
+      ],
+      "cove/branchline": [
+        "research-tools",
+        "reading-companions"
       ],
       "cove/dosefolio": [
         "habits-wellbeing",
