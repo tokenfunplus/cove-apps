@@ -1,5 +1,5 @@
 import { readRecord } from "./maps.js";
-import { $, words, button, element, langLabel } from "./words.js";
+import { $, words, button, element, langLabel, stationCode } from "./words.js";
 let records = [],
   index = 0,
   lang = "en",
@@ -22,9 +22,10 @@ function paint() {
     }),
   );
   $("cardStops").replaceChildren(
-    ...(r?.stops || []).map((s) => {
+    ...(r?.stops || []).map((s, j) => {
       const item = element("div", "cardstop", "");
       item.append(
+        element("span", "address-chip", stationCode(r.line - 1, j)),
         element("strong", "", s.label),
         element("p", "", "“" + s.quote + "”"),
       );

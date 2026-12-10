@@ -1,0 +1,83 @@
+import { button, element, routeCode, stationCode } from "./words.js";
+
+const namespace = "http://www.w3.org/2000/svg";
+
+function layer(name, height) {
+  const svg = document.createElementNS(namespace, "svg");
+  svg.setAttribute("class", "tracks " + name);
+  svg.setAttribute("viewBox", "0 0 1000 " + height);
+  svg.setAttribute("preserveAspectRatio", "none");
+  svg.setAttribute("aria-hidden", "true");
+  return svg;
+}
+
+function wire(layer, path, route, stop) {
+  const line = document.createElementNS(namespace, "path");
+  line.setAttribute("d", path);
+  line.dataset.track = route;
+  if (stop !== undefined) line.dataset.terminal = stop;
+  layer.append(line);
+}
+
+function position(node, x, y, height) {
+  node.style.left = x / 10 + "%";
+  node.style.top = (100 * y) / height + "%";
+  return node;
+}
+
+export function drawNetwork(host, map, lang, pick) {
+  const diagram = element("div", "diagram", "");
+  const bands = map.routes.map((r) => Math.max(76, 37 * r.stops.length + 10));
+  const height = 22 + bands.reduce((sum, size) => sum + size, 0);
+  const compactHeight = 16 + 32 * bands.length;
+  diagram.style.setProperty("--diagram-height", height + "px");
+  diagram.style.setProperty("--compact-height", compactHeight + "px");
+  const wide = layer("wide", height);
+  const compact = layer("compact", compactHeight);
+  diagram.append(wide, compact);
+  const center = height / 2;
+  let top = 11;
+  map.routes.forEach((branch, i) => {
+    const y = top + bands[i] / 2;
+    const cy = 24 + i * 32;
+    wire(wide, `M54 ${center} H112 L230 ${y} H495`, i);
+    wire(compact, `M54 ${compactHeight / 2} H103 L247 ${cy} H320`, i);
+    const toggle = button(
+      branch.name,
+      () => pick(i, 0, "route"),
+      "route-station",
+    );
+    toggle.replaceChildren(
+      element("small", "route-id", routeCode(i)),
+      element("span", "branch-name", branch.name),
+    );
+    toggle.title = branch.name;
+    toggle.dataset.route = i;
+    diagram.append(position(toggle, 236, y, height));
+    branch.stops.forEach((s, j) => {
+      const sy = y + (j - (branch.stops.length - 1) / 2) * 37;
+      wire(wide, `M490 ${y} H525 L577 ${sy} H605`, i, j);
+      const point = button(s.label, () => pick(i, j, "station"), "station");
+      point.replaceChildren(
+        element("small", "terminal-id", stationCode(i, j)),
+        element("span", "point-name", s.label),
+      );
+      point.dataset.point = i + "-" + j;
+      point.title = s.label;
+      diagram.append(position(point, 605, sy, height));
+    });
+    const mini = button(branch.name, () => pick(i, 0, "mini"), "mini-route");
+    mini.replaceChildren(
+      element("small", "route-id", routeCode(i)),
+      element("span", "branch-name", branch.name),
+    );
+    mini.dataset.mini = i;
+    mini.title = branch.name;
+    diagram.append(position(mini, 320, cy, compactHeight));
+    top += bands[i];
+  });
+  const root = element("span", "root-stop", "");
+  root.dataset.label = lang === "zh" ? "起点" : "Origin";
+  diagram.append(position(root, 54, center, height));
+  host.replaceChildren(diagram);
+}

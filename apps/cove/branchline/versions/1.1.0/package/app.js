@@ -8,7 +8,7 @@ import {
   MAX_TEXT,
 } from "./maps.js";
 import { drawNetwork } from "./network.js";
-import { $, words, button, element, langLabel } from "./words.js";
+import { $, words, button, element, langLabel, stationCode } from "./words.js";
 let lang = "en",
   map = sample(lang),
   kind = "sample",
@@ -82,20 +82,31 @@ function showPoint() {
     " / " +
     String(map.routes.length).padStart(2, "0");
   $("routeName").textContent = current.name;
+  $("sourceCode").textContent = stationCode(route, stop);
   $("quote").textContent = active.quote;
   $("quote").scrollTop = 0;
   $("stoplist").replaceChildren(
     ...current.stops.map((s, j) => {
       const b = button(s.label, () => pick(route, j, "stop"), "stop");
-      b.replaceChildren(element("span", "", s.label));
+      b.replaceChildren(
+        element("span", "station-code", stationCode(route, j)),
+        element("span", "stop-name", s.label),
+      );
       b.dataset.stop = j;
       b.title = s.label;
       b.setAttribute("aria-pressed", String(j === stop));
       return b;
     }),
   );
-  for (const p of document.querySelectorAll("[data-track]"))
-    p.classList.toggle("active", Number(p.dataset.track) === route);
+  for (const p of document.querySelectorAll("[data-track]")) {
+    const active = p.classList.toggle(
+      "active",
+      Number(p.dataset.track) === route &&
+        (p.dataset.terminal === undefined ||
+          Number(p.dataset.terminal) === stop),
+    );
+    if (active) p.parentNode.append(p);
+  }
   for (const b of document.querySelectorAll("[data-route]"))
     b.classList.toggle("current", Number(b.dataset.route) === route);
   for (const b of document.querySelectorAll("[data-point]"))

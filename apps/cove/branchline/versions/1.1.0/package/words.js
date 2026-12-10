@@ -112,3 +112,7 @@ export function element(tag, cls, text) {
   node.textContent = text;
   return node;
 }
+
+export const routeCode = (index) => String(index + 1).padStart(2, "0");
+export const stationCode = (route, stop) =>
+  routeCode(route) + String.fromCharCode(65 + stop);

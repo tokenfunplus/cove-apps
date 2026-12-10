@@ -1,6 +1,6 @@
 # Branchline
 
-Paste a webpage selection, group it into a mind map, and trace a station to its original passage. The page opens on an interactive example. The Chat panel can add one quotation to the current draft. Reviewing Branchline context lets the user attach complete branches whose titles and quotations survive subsequent edits.
+Paste a webpage selection, group it into a mind map, and trace a station to its original passage. The page opens on an interactive example. The highlighted trace leads to one station. Its identifier, such as 02A, appears beside the matching quotation in the workspace and in shared cards. The Chat panel can add one quotation to the current draft. Reviewing Branchline context lets the user attach complete branches whose titles and quotations survive subsequent edits.
 
 **Map passage** extracts a bounded overview from headings, paragraphs, and sentences on the device. **Group with Cove AI** uses the model configured in Cove. The model supplies topic labels and source indices. Branchline resolves every quotation against the original selection and asks the user to review the map before saving. **Read a webpage** uses the host's reviewed public page reader. Saved maps and language preferences live in the installed copy's SQLite database.
 

@@ -17,8 +17,9 @@
           ><button class="language" id="language"></button>
         </nav>
       </header>
-      <section class="intro">
-        <div>
+      <section class="intro" aria-labelledby="title">
+        <div class="skyline" aria-hidden="true"></div>
+        <div class="intro-text">
           <div id="mapKind" class="kicker"></div>
           <h1 id="title">Branchline</h1>
           <p id="origin"></p>
@@ -45,13 +46,18 @@
               <button id="prev">←</button><button id="next">→</button>
             </div>
           </header>
-          <h2 id="routeName"></h2>
-          <div id="stoplist"></div>
-          <div class="evidence">
-            <span class="kicker" id="quoteLabel"></span>
-            <blockquote id="quote"></blockquote>
+          <div class="route-info">
+            <h2 id="routeName"></h2>
+            <div id="stoplist"></div>
           </div>
-          <button id="draft"></button>
+          <div class="evidence">
+            <div class="evidence-label">
+              <span class="kicker" id="quoteLabel"></span
+              ><span id="sourceCode" class="address-chip"></span>
+            </div>
+            <blockquote id="quote"></blockquote>
+            <button id="draft"></button>
+          </div>
         </section>
       </div>
       <footer class="bottom">
