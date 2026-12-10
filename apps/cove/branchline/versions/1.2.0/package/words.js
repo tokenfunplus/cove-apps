@@ -88,7 +88,6 @@ const dictionary = {
   start: ["Origin", "起点"],
   working: ["Working…", "处理中…"],
   sourceEdit: ["Edit source & rebuild", "编辑原文并重新生成"],
-  sampleBy: ["Field notes on urban sound", "城市声音田野笔记"],
   pending: [
     "Save your map after reviewing the source.",
     "核对原文后即可保存导图。",

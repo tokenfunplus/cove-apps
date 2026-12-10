@@ -40,8 +40,12 @@ export function drawNetwork(host, map, lang, pick) {
   map.routes.forEach((branch, i) => {
     const y = top + bands[i] / 2;
     const cy = 24 + i * 32;
-    wire(wide, `M54 ${center} H112 L230 ${y} H495`, i);
-    wire(compact, `M54 ${compactHeight / 2} H103 L247 ${cy} H320`, i);
+    wire(wide, `M54 ${center} H100 C160 ${center} 162 ${y} 236 ${y} H495`, i);
+    wire(
+      compact,
+      `M54 ${compactHeight / 2} H97 C175 ${compactHeight / 2} 177 ${cy} 263 ${cy} H320`,
+      i,
+    );
     const toggle = button(
       branch.name,
       () => pick(i, 0, "route"),
@@ -56,7 +60,7 @@ export function drawNetwork(host, map, lang, pick) {
     diagram.append(position(toggle, 236, y, height));
     branch.stops.forEach((s, j) => {
       const sy = y + (j - (branch.stops.length - 1) / 2) * 37;
-      wire(wide, `M490 ${y} H525 L577 ${sy} H605`, i, j);
+      wire(wide, `M490 ${y} H512 C550 ${y} 550 ${sy} 590 ${sy} H605`, i, j);
       const point = button(s.label, () => pick(i, j, "station"), "station");
       point.replaceChildren(
         element("small", "terminal-id", stationCode(i, j)),

@@ -1,59 +1,62 @@
 export const MAX_TEXT = 12000;
 const examples = {
   en: [
-    "The listening city",
-    "Field notes on urban sound",
+    "Sunset on Paloma Bay",
+    "Field notes from the waterfront",
     [
       [
-        "Street rhythms",
-        ["Signals", "Crosswalk signals punctuate the street like a metronome."],
+        "Ocean Drive",
         [
-          "Footsteps",
-          "Footsteps change pitch as paving stones give way to wooden decking.",
+          "Palm shadows",
+          "Palm shadows stretch across the boulevard as the last buses leave the beach.",
+        ],
+        [
+          "Motel signs",
+          "The motel signs come on one by one before the sky turns violet.",
         ],
       ],
       [
-        "Quiet pockets",
+        "Across the bay",
         [
-          "Courtyards",
-          "A courtyard behind the market softens traffic into a low murmur.",
+          "The causeway",
+          "From the causeway, the last strip of sunlight runs straight across the bay.",
         ],
         [
-          "Tree cover",
-          "A canopy of leaves scatters the sharpest sounds above the benches.",
+          "Tide line",
+          "At low tide, a ribbon of pale sand links the two mangrove islands.",
         ],
       ],
       [
-        "Listening walks",
+        "After dark",
         [
-          "First light",
-          "At first light the sweepers and delivery carts reveal a different city.",
+          "Dock lights",
+          "Dock lights pull silvery schools of baitfish toward the surface.",
         ],
         [
-          "Sound journals",
-          "A sound journal records the time and place of each unexpected note.",
+          "Last ferry",
+          "The last ferry crosses the inlet just as the music on the pier winds down.",
         ],
       ],
     ],
   ],
   zh: [
-    "听见城市",
-    "城市声音田野笔记",
+    "帕洛玛湾的日落",
+    "海滨漫步的沿途笔记",
     [
       [
-        "街道节奏",
-        ["信号声", "人行横道的提示音像节拍器一样点出街道的韵律。"],
-        ["脚步声", "从石板路走上木栈道，脚步声的音调也随之改变。"],
+        "滨海大道",
+        ["棕榈树影", "末班公交驶离海滩时，棕榈树的影子已经横过了整条大道。"],
+        ["旅馆招牌", "在天色转紫之前，旅馆的招牌一盏接一盏地亮了起来。"],
       ],
       [
-        "安静角落",
-        ["庭院", "市场后面的庭院把车流声化成了低低的呢喃。"],
-        ["树荫", "长椅上方的树冠将最尖锐的声音散开。"],
+        "横穿海湾",
+        ["跨海堤道", "站在跨海堤道上，可以看见最后一线夕阳横贯整个海湾。"],
+        ["潮线", "退潮时，一条浅色沙带把两座红树林小岛连了起来。"],
       ],
       [
-        "听觉漫步",
-        ["晨光", "天刚亮时，清扫声和送货车声勾勒出另一座城市。"],
-        ["声音日记", "在声音日记里记下每个意外音符出现的时间和地点。"],
+        "入夜以后",
+        ["码头灯火", "码头的灯光把一群群银色的小鱼引向水面。"],
+        ["末班渡轮", "栈桥上的音乐渐渐散去时，末班渡轮正好驶过湾口。"],
       ],
     ],
   ],

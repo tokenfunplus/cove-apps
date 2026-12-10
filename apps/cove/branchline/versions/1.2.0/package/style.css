@@ -3,41 +3,55 @@
 }
 html {
   color-scheme: light;
-  --page: #e9eaf0;
-  --panel: #fcfcfe;
-  --inset: #e8eaf2;
-  --ink: #1b1b30;
-  --muted: #50566b;
-  --border: #c0c5d1;
-  --accent: #84334a;
-  --button: #242840;
-  --on-button: #ffffff;
-  --focus: #98435b;
-  --night: #101323;
-  --night-mid: #1a2036;
-  --scope-text: #f2f3f8;
-  --scope-muted: #a1b5cb;
-  --trace: #6091a5;
-  --live: #ffe13c;
+  --page: #faefe5;
+  --panel: #fffaf2;
+  --inset: #fae3d8;
+  --ink: #352037;
+  --muted: #705965;
+  --border: #d7bdb5;
+  --accent: #942854;
+  --button: #772044;
+  --on-button: #fff7e6;
+  --focus: #7d2356;
+  --night: #fff1db;
+  --night-mid: #f4dcca;
+  --scope-text: #372037;
+  --scope-muted: #6f5764;
+  --trace: #958097;
+  --live: #a52c59;
+  --map-line: #dbbeba;
+  --map-dot: #7553771c;
+  --contour: #9e687b15;
+  --map-hover: #f4dfcd;
+  --land: #f6dfcb;
+  --cta: #ffc08b;
   --display: "Avenir Next", -apple-system, BlinkMacSystemFont, sans-serif;
-  --heading:
-    "DIN Condensed", "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  --heading: Georgia, "Times New Roman", serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 html[data-cove-theme="dark"] {
   color-scheme: dark;
-  --page: #11121e;
-  --panel: #1b1c2d;
-  --inset: #292b43;
-  --ink: #f5f2f7;
-  --muted: #b6b5c9;
-  --border: #414158;
-  --accent: #ffe13c;
-  --button: #ffe13c;
-  --on-button: #1b1930;
-  --focus: #ffe13c;
-  --night: #0d1120;
-  --night-mid: #171c32;
+  --page: #241a2b;
+  --panel: #302234;
+  --inset: #483144;
+  --ink: #fff1df;
+  --muted: #d1b7bd;
+  --border: #674a5c;
+  --accent: #ffaba7;
+  --button: #ffafa7;
+  --on-button: #3b1b35;
+  --focus: #ffd2a4;
+  --night: #2c2439;
+  --night-mid: #392b42;
+  --scope-text: #fff0df;
+  --scope-muted: #d0b8cd;
+  --trace: #957e9e;
+  --live: #ffb486;
+  --map-line: #5d455c;
+  --map-dot: #edc5c81e;
+  --contour: #e8b2ce0c;
+  --map-hover: #463246;
+  --land: #392c42;
 }
 body {
   margin: 0;
@@ -62,7 +76,7 @@ button {
   cursor: pointer;
   min-height: 36px;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 9px;
   padding: 6px 12px;
   background: var(--panel);
   font-weight: 600;
@@ -95,12 +109,12 @@ button.primary:hover:not(:disabled) {
 }
 .shell {
   display: grid;
-  grid-template-columns: minmax(0, 2.65fr) minmax(260px, 0.95fr);
-  grid-template-areas: "mast mast" "intro evidence" "plot evidence" "bottom bottom";
-  gap: 0 16px;
-  max-width: 1640px;
+  grid-template-columns: minmax(0, 1.85fr) minmax(285px, 0.88fr);
+  grid-template-areas: "mast mast" "intro intro" "plot evidence" "bottom bottom";
+  gap: 12px 16px;
+  max-width: 1590px;
   margin: auto;
-  padding: 0 clamp(16px, 3vw, 50px) 22px;
+  padding: 0 clamp(16px, 3vw, 44px) 15px;
 }
 .mast,
 .brand,
@@ -124,17 +138,17 @@ button.primary:hover:not(:disabled) {
 .mast {
   grid-area: mast;
   justify-content: space-between;
-  min-height: 67px;
+  min-height: 48px;
+  padding-top: 6px;
 }
 .brand {
   gap: 9px;
-  text-transform: uppercase;
-  letter-spacing: 0.025em;
-  font: 700 27px/1 var(--heading);
+  letter-spacing: -0.065em;
+  font: italic 700 29px/1 var(--heading);
 }
 .brand img {
-  width: 28px;
-  height: 28px;
+  width: 31px;
+  height: 31px;
 }
 .mast nav {
   gap: 7px;
@@ -174,26 +188,35 @@ button.primary:hover:not(:disabled) {
   position: relative;
   isolation: isolate;
   min-width: 0;
-  min-height: clamp(216px, 17vw, 280px);
+  min-height: clamp(205px, 16.4vw, 258px);
   overflow: hidden;
-  background: #121426;
-  color: #f8f7fb;
+  background: #442039;
+  color: #fff4da;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  border-radius: 3px 3px 0 0;
+  justify-content: center;
+  border-radius: 13px;
+  box-shadow: 0 2px 0 #56244327;
 }
-.skyline {
+.coast {
   position: absolute;
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, #0a0c1bef 1%, #0b0e20b8 31%, #0b0d2014 70%),
-    url("night-transit.jpg") 63% 56% / cover no-repeat;
+    linear-gradient(
+      104deg,
+      #341c35 4%,
+      #51233e 35%,
+      #5d2943 43%,
+      #7837524a 59%,
+      transparent 71%
+    ),
+    url("paloma-bay.webp") right 61% / 58% auto no-repeat,
+    #442039;
 }
 .intro-text {
   min-width: 0;
-  padding: 20px clamp(20px, 2.4vw, 38px) 0;
+  padding: 19px clamp(21px, 3vw, 48px) 0;
 }
 .intro .kicker,
 .cardinner > .kicker {
@@ -205,39 +228,41 @@ button.primary:hover:not(:disabled) {
 .intro .kicker:before,
 .cardinner > .kicker:before {
   content: "";
-  width: 6px;
-  height: 6px;
+  width: 14px;
+  height: 7px;
+  border-radius: 9px 9px 1px 1px;
   background: currentColor;
 }
 .intro h1 {
-  font: 700 clamp(44px, 4.3vw, 75px) / 0.99 var(--heading);
-  letter-spacing: -0.025em;
+  font: italic 700 clamp(36px, 4.2vw, 65px) / 1.04 var(--heading);
+  letter-spacing: -0.063em;
   overflow-wrap: anywhere;
-  margin: 10px 0 5px;
-  max-width: 78%;
+  margin: 7px 0 8px;
+  max-width: min(48%, 16ch);
   text-wrap: balance;
+  text-shadow: 0 2px 0 #491b38;
 }
 .intro p {
-  color: #d6d9e1;
+  color: #ffdccf;
   overflow-wrap: anywhere;
   font-size: 13px;
-  max-width: 76%;
+  max-width: 51%;
 }
 .actions {
   flex-wrap: wrap;
-  gap: 8px;
-  padding: 13px clamp(20px, 2.4vw, 38px) 21px;
+  gap: 9px;
+  padding: 14px clamp(21px, 3vw, 48px) 19px;
 }
 .actions button {
-  min-height: 39px;
-  padding: 8px 12px;
+  min-height: 35px;
+  padding: 6px 15px;
 }
 .actions .primary {
-  background: var(--live);
-  color: #181622;
+  background: var(--cta);
+  color: #402039;
 }
 .actions .primary:hover:not(:disabled) {
-  background: #ffed79;
+  background: #ffdfb2;
 }
 #new:before {
   content: "+";
@@ -246,12 +271,12 @@ button.primary:hover:not(:disabled) {
   vertical-align: -1px;
 }
 #keep {
-  color: #f5f5fc;
-  background: #111425b8;
-  border-color: #7b7d8c;
+  color: #fff0db;
+  background: #491f39c9;
+  border-color: #b17e86;
 }
 #keep:hover:not(:disabled) {
-  background: #292d42;
+  background: #642d4c;
 }
 .intro :focus-visible,
 .board :focus-visible,
@@ -266,9 +291,8 @@ button.primary:hover:not(:disabled) {
   min-width: 0;
   color: var(--scope-text);
   position: relative;
-  border: 1px solid #363a51;
-  border-top: 0;
-  border-radius: 0 0 3px 3px;
+  border: 1px solid var(--map-line);
+  border-radius: 12px;
   overflow: hidden;
   background: var(--night);
 }
@@ -281,8 +305,8 @@ button.primary:hover:not(:disabled) {
 }
 .boardhead {
   min-height: 39px;
-  border-bottom: 1px solid #30364a;
-  background: linear-gradient(100deg, #202139, #181b2e 75%);
+  border-bottom: 1px solid var(--map-line);
+  background: var(--night);
 }
 .boardhead .kicker {
   display: flex;
@@ -293,11 +317,11 @@ button.primary:hover:not(:disabled) {
 }
 .boardhead .kicker:before {
   content: "";
-  width: 14px;
-  height: 3px;
-  transform: skewX(-36deg);
-  background: #fb6765;
-  box-shadow: -4px 4px 0 -0.3px #fb6765;
+  width: 15px;
+  height: 9px;
+  border: 2px solid var(--live);
+  border-block-end: 0;
+  border-radius: 16px 16px 0 0;
 }
 .boardhead #count {
   color: var(--scope-muted);
@@ -306,19 +330,21 @@ button.primary:hover:not(:disabled) {
   text-align: right;
 }
 #network {
-  padding: 13px clamp(15px, 2vw, 30px);
+  padding: 8px clamp(15px, 2vw, 30px);
   background-color: var(--night);
   background-image:
-    linear-gradient(90deg, #7796c112 1px, transparent 1px),
-    linear-gradient(#7796c112 1px, transparent 1px),
-    radial-gradient(circle, #86a2ca30 0.8px, transparent 1px),
-    radial-gradient(ellipse at 17% 44%, var(--night-mid), transparent 76%);
+    repeating-radial-gradient(
+      ellipse at 104% 195%,
+      transparent 0 24px,
+      var(--contour) 25px 26px,
+      transparent 27px 40px
+    ),
+    radial-gradient(circle, var(--map-dot) 0.9px, transparent 1px),
+    linear-gradient(115deg, var(--land), var(--night) 47%);
   background-size:
-    64px 64px,
-    64px 64px,
-    16px 16px,
+    auto,
+    19px 19px,
     auto;
-  background-position: center;
 }
 .diagram {
   position: relative;
@@ -335,14 +361,13 @@ button.primary:hover:not(:disabled) {
   fill: none;
   stroke: var(--trace);
   stroke-width: 1.6px;
-  stroke-linecap: square;
-  stroke-linejoin: bevel;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
 .tracks path.active {
   stroke: var(--live);
-  stroke-width: 2.6px;
-  filter: drop-shadow(0 0 3px #fcd94140);
+  stroke-width: 3px;
 }
 .tracks.compact,
 .mini-route {
@@ -350,22 +375,22 @@ button.primary:hover:not(:disabled) {
 }
 .root-stop {
   position: absolute;
-  width: 14px;
-  height: 14px;
-  transform: translate(-50%, -50%) rotate(45deg);
-  border: 2px solid #cbe7f2;
+  width: 15px;
+  height: 15px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 3px solid var(--live);
   background: var(--night);
   box-shadow:
     0 0 0 3px var(--night),
-    0 0 0 4px #7497ba;
+    0 0 0 4px var(--trace);
 }
 .root-stop:after {
   content: attr(data-label);
   position: absolute;
-  left: 16px;
-  top: 13px;
-  transform: rotate(-45deg);
-  transform-origin: 0 0;
+  left: 0;
+  top: 21px;
+  transform: translateX(-35%);
   font: 10px var(--mono);
   color: var(--scope-muted);
 }
@@ -398,10 +423,11 @@ button.primary:hover:not(:disabled) {
   letter-spacing: 0;
 }
 .route-id {
-  border: 1px solid #4e718a;
-  padding: 2px 3px;
+  border: 1px solid var(--map-line);
+  border-radius: 8px;
+  padding: 1px 5px;
   background: var(--night);
-  color: #b8d4e4;
+  color: var(--scope-muted);
 }
 .route-station.current,
 .station[aria-pressed="true"],
@@ -439,10 +465,11 @@ button.primary:hover:not(:disabled) {
   position: absolute;
   left: 0;
   top: 50%;
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
   box-sizing: border-box;
-  border: 1px solid #91b9c8;
+  border: 1px solid var(--trace);
   background: var(--night);
   transform: translate(-50%, -50%);
 }
@@ -452,40 +479,36 @@ button.primary:hover:not(:disabled) {
   border-color: var(--live);
   box-shadow:
     0 0 0 3px var(--night),
-    0 0 0 4px #ffe13c;
+    0 0 0 4px var(--live);
 }
 .board button:hover:not(:disabled) {
-  background: #253449;
+  background: var(--map-hover);
 }
 .mini-route {
   display: none;
 }
 .boardfoot {
   min-height: 29px;
-  border-top: 1px solid #2d3448;
+  border-top: 1px solid var(--map-line);
   color: var(--scope-muted);
   font-size: 10px;
   letter-spacing: 0;
   font-weight: 450;
 }
-.ticks {
-  width: 39px;
+.tide-mark {
+  width: 30px;
   height: 7px;
   flex: none;
-  background: repeating-linear-gradient(
-    90deg,
-    #7895aa 0 1px,
-    transparent 1px 5px
-  );
+  border-block: 1px solid var(--trace);
+  border-radius: 50%;
+  transform: skewX(-35deg);
 }
 .inspector {
   grid-area: evidence;
-  position: relative;
   align-self: stretch;
   background: var(--panel);
   border: 1px solid var(--border);
-  border-top: 3px solid #e75d66;
-  border-radius: 2px;
+  border-radius: 12px;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -494,7 +517,7 @@ button.primary:hover:not(:disabled) {
 .inspecthead {
   grid-area: head;
   justify-content: space-between;
-  padding: 20px 20px 0;
+  padding: 13px 19px 0;
   gap: 8px;
 }
 .inspecthead .kicker,
@@ -513,23 +536,19 @@ button.primary:hover:not(:disabled) {
 .route-info {
   grid-area: stops;
   min-width: 0;
-  padding: 14px 20px 21px;
+  padding: 3px 19px 10px;
 }
 .route-info h2 {
-  font: 700 clamp(31px, 2.5vw, 40px) / 1.04 var(--heading);
-  letter-spacing: -0.02em;
-  height: 2.08em;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
+  font: italic 700 clamp(22px, 2vw, 31px) / 1.13 var(--heading);
+  letter-spacing: -0.045em;
+  min-height: 1.13em;
   overflow-wrap: anywhere;
   margin-bottom: 5px;
 }
 #stoplist {
   display: grid;
   align-content: start;
-  min-height: 102px;
+  min-height: 65px;
 }
 .stop {
   min-width: 0;
@@ -564,7 +583,7 @@ button.primary:hover:not(:disabled) {
   grid-area: proof;
   min-width: 0;
   border-top: 1px solid var(--border);
-  padding: 22px 20px;
+  padding: 13px 19px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -583,12 +602,12 @@ button.primary:hover:not(:disabled) {
   white-space: nowrap;
 }
 blockquote {
-  font: 500 clamp(17px, 1.45vw, 22px) / 1.48 var(--display);
-  letter-spacing: -0.022em;
+  font: 500 clamp(16px, 1.33vw, 20px) / 1.48 var(--display);
+  letter-spacing: -0.018em;
   overflow-wrap: anywhere;
-  margin: 14px 0 20px;
+  margin: 8px 0 10px;
   width: 100%;
-  height: 5.92em;
+  height: 4.44em;
   overflow: auto;
   scrollbar-width: thin;
 }
@@ -605,8 +624,7 @@ blockquote {
   min-width: 0;
   justify-content: space-between;
   gap: 12px;
-  min-height: 34px;
-  margin-top: 5px;
+  min-height: 24px;
 }
 .bottom button,
 #urlToggle {
@@ -638,7 +656,7 @@ dialog {
   box-shadow: 0 13px 50px #0b0d205e;
 }
 dialog::backdrop {
-  background: #080a1cc2;
+  background: #21101fb3;
 }
 .dialoghead {
   justify-content: space-between;
@@ -646,7 +664,7 @@ dialog::backdrop {
   margin-bottom: 15px;
 }
 .dialoghead h2 {
-  font: 650 26px/1.2 var(--display);
+  font: italic 700 26px/1.2 var(--heading);
   letter-spacing: -0.045em;
 }
 .close {
@@ -666,7 +684,7 @@ textarea {
   color: var(--ink);
   background: var(--inset);
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 9px;
   padding: 9px;
   width: 100%;
   min-width: 0;
@@ -728,12 +746,12 @@ textarea::placeholder {
 }
 .card header {
   justify-content: space-between;
-  padding: 11px 14px;
-  color: #fff;
+  padding: 11px 16px;
+  color: #fff3e0;
   background:
-    linear-gradient(90deg, #101221de, #11132744),
-    url("night-transit.jpg") center 54% / cover;
-  border-bottom: 2px solid var(--live);
+    linear-gradient(90deg, #40203ae0, #51224073),
+    url("paloma-bay.webp") center 48% / cover;
+  border-bottom: 2px solid #ee9795;
 }
 .card header .brand {
   font-size: 18px;
@@ -744,8 +762,8 @@ textarea::placeholder {
   height: 23px;
 }
 .card header button {
-  border-color: #718293;
-  color: var(--scope-text);
+  border-color: #bd899b;
+  color: #fff8ee;
   font-size: 11px;
   min-height: 25px;
   padding: 2px 6px;
@@ -760,9 +778,9 @@ textarea::placeholder {
   color: var(--accent);
 }
 .card h1 {
-  font: 700 clamp(29px, 3.6vw, 40px) / 1.1 var(--heading);
+  font: italic 700 clamp(24px, 3.2vw, 32px) / 1.12 var(--heading);
   margin: 7px 0 10px;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.045em;
   overflow-wrap: anywhere;
 }
 #routes {
@@ -812,15 +830,17 @@ textarea::placeholder {
 }
 
 .actions .primary {
-  border-radius: 2px 2px 10px 2px;
+  border-radius: 20px;
 }
 #sourceCode {
-  background: #ffe13c;
-  color: #191b28;
-  border-color: #c6a92d;
+  background: var(--inset);
+  color: var(--accent);
+  border-color: var(--border);
+  border-radius: 18px;
+  padding: 3px 7px;
 }
 .card header button {
-  background: #141527c9;
+  background: #462139d9;
 }
 .stop[aria-pressed="true"] {
   border-inline-start: 3px solid var(--accent);
@@ -830,14 +850,44 @@ textarea::placeholder {
   font-size: clamp(32px, 3.5vw, 55px);
   line-height: 1.14;
 }
+.intro .kicker {
+  color: #ffc5a0;
+}
+.intro :focus-visible,
+.card header :focus-visible {
+  outline-color: #ffdfa9;
+}
+#keep,
+#routes button,
+.pair button,
+.mast nav button {
+  border-radius: 24px;
+}
+.card header button:hover:not(:disabled) {
+  background: #67324d;
+}
+.card {
+  border-radius: 12px;
+}
+:lang(zh-CN) .brand {
+  font-style: italic;
+}
+:lang(zh-CN) .intro h1,
+:lang(zh-CN) .route-info h2,
+:lang(zh-CN) .card h1 {
+  font-family: var(--display);
+  font-style: normal;
+  letter-spacing: -0.045em;
+}
 @media (min-width: 621px) and (max-width: 950px) {
   .shell {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "mast" "intro" "plot" "evidence" "bottom";
+    gap: 9px;
     padding-inline: 18px;
   }
   .inspector {
-    margin-top: 12px;
+    margin-top: 0;
     display: grid;
     grid-template-columns: minmax(185px, 0.8fr) minmax(0, 1.4fr);
     grid-template-areas: "head proof" "stops proof";
@@ -891,25 +941,27 @@ textarea::placeholder {
     display: none;
   }
   .intro {
-    min-height: 131px;
-    border-radius: 2px;
+    min-height: 141px;
+    border-radius: 9px;
   }
-  .skyline {
-    background-position:
-      center,
-      67% 51%;
+  .coast {
+    background:
+      linear-gradient(90deg, #3b1d35ef 4%, #48233ac9 47%, #4c224022 100%),
+      url("paloma-bay.webp") 75% 56% / cover;
   }
   .intro-text {
     padding: 10px 12px 0;
   }
   .intro h1,
   :lang(zh-CN) .intro h1 {
-    font-size: clamp(26px, 9vw, 39px);
+    font-size: clamp(25px, 7vw, 37px);
     margin: 4px 0;
     max-width: 94%;
+    line-height: 1.1;
   }
   .intro p {
     font-size: 11px;
+    max-width: 92%;
   }
   .intro .kicker {
     font-size: 9px;
@@ -1061,7 +1113,7 @@ textarea::placeholder {
   }
   @keyframes acquire {
     from {
-      outline: 5px solid #ffe13c60;
+      outline: 5px solid #f4a49b60;
       outline-offset: 3px;
     }
     to {

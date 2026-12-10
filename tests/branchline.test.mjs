@@ -8,7 +8,7 @@ import {
   record,
   sample,
   selection,
-} from "../apps/cove/branchline/versions/1.1.0/package/maps.js";
+} from "../apps/cove/branchline/versions/1.2.0/package/maps.js";
 
 test("page title, heading hierarchy and verbatim evidence survive mapping", () => {
   const input = selection({
