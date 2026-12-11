@@ -174,7 +174,7 @@
         "app": "branchline",
         "name": "Branchline",
         "description": "Turn a passage into an explorable mind map. Trace each idea to its source and bring a branch into Chat.",
-        "version": "1.2.0",
+        "version": "1.3.0",
         "min_host_version": "0.1.0-beta.18",
         "entry": "index.html",
         "icon": "icon.png",
@@ -220,7 +220,7 @@
       "artwork": "branchline",
       "features": [
         "Map a pasted selection or read a public webpage with Cove's reviewed reader.",
-        "Follow each route to an idea and its verbatim source passage.",
+        "Select an idea to see its branch and verbatim source passage.",
         "Build a map offline or use the selected Cove model to group ideas.",
         "Save maps in the installed copy, send a quotation to a draft, or attach frozen branches to a conversation."
       ],
@@ -229,11 +229,11 @@
         "Source inspection",
         "Saved branches"
       ],
-      "download_url": "/apps/cove/branchline/1.2.0.coveapp",
-      "digest": "50eafe6542c4151f5bddec60a76211d88bbe6b8d8be5470cb4f6902f15405adf",
-      "source_digest": "bc3f21728b594551dd84cbeefffdfb539a5935ed0b7514d7483b1c1104daf383",
-      "bytes": 325338,
-      "package_blob_path": "mini-app-packages/cove/branchline/1.2.0/50eafe6542c4151f5bddec60a76211d88bbe6b8d8be5470cb4f6902f15405adf/1.2.0.coveapp"
+      "download_url": "/apps/cove/branchline/1.3.0.coveapp",
+      "digest": "79845ee20a4b6ab4d881996404a462ccac4157653670b99fae3856a58ee1e12a",
+      "source_digest": "a141a837e182cf64d4dea5a9480e9347906cda519a1b98592db6a5e21a116430",
+      "bytes": 30705,
+      "package_blob_path": "mini-app-packages/cove/branchline/1.3.0/79845ee20a4b6ab4d881996404a462ccac4157653670b99fae3856a58ee1e12a/1.3.0.coveapp"
     },
     {
       "manifest": {

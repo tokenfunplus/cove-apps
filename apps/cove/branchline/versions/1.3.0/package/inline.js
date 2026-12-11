@@ -10,6 +10,7 @@ function paint() {
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
   $("language").textContent = langLabel(lang);
   $("frozen").textContent = t("frozen");
+  document.body.dataset.tone = ((r?.line ?? 1) - 1) % 3;
   $("cardTitle").textContent = r?.title || t("missing");
   $("routes").replaceChildren(
     ...records.map((v, i) => {
@@ -17,6 +18,7 @@ function paint() {
         t("route") + " " + String(v.line).padStart(2, "0") + " · " + v.route,
         () => select(i),
       );
+      b.dataset.tone = (v.line - 1) % 3;
       b.setAttribute("aria-pressed", String(i === index));
       return b;
     }),
@@ -67,5 +69,6 @@ try {
   context(cove.ui.getContext());
   cove.ui.onContextChange(context);
 } catch {
+  document.body.dataset.tone = ((r?.line ?? 1) - 1) % 3;
   $("cardTitle").textContent = words(lang, "startup");
 }

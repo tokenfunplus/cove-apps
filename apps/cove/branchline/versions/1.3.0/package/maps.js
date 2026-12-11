@@ -1,62 +1,62 @@
 export const MAX_TEXT = 12000;
 const examples = {
   en: [
-    "Sunset on Paloma Bay",
-    "Field notes from the waterfront",
+    "How seeds travel",
+    "A passage on seed dispersal",
     [
       [
-        "Ocean Drive",
+        "On the wind",
         [
-          "Palm shadows",
-          "Palm shadows stretch across the boulevard as the last buses leave the beach.",
+          "Winged seeds",
+          "A maple seed spins as it falls, giving the wind more time to carry it.",
         ],
         [
-          "Motel signs",
-          "The motel signs come on one by one before the sky turns violet.",
-        ],
-      ],
-      [
-        "Across the bay",
-        [
-          "The causeway",
-          "From the causeway, the last strip of sunlight runs straight across the bay.",
-        ],
-        [
-          "Tide line",
-          "At low tide, a ribbon of pale sand links the two mangrove islands.",
+          "Silk parachutes",
+          "A dandelion seed hangs beneath a tuft of fine hairs that catches the breeze.",
         ],
       ],
       [
-        "After dark",
+        "By water",
         [
-          "Dock lights",
-          "Dock lights pull silvery schools of baitfish toward the surface.",
+          "Buoyant husks",
+          "A coconut’s fibrous husk holds air, helping the seed float.",
         ],
         [
-          "Last ferry",
-          "The last ferry crosses the inlet just as the music on the pier winds down.",
+          "River currents",
+          "A stream can carry fallen seeds downstream and leave them on a muddy bank.",
+        ],
+      ],
+      [
+        "With animals",
+        [
+          "Hooked burrs",
+          "The tiny hooks of a burr catch on fur until movement brushes the burr loose.",
+        ],
+        [
+          "Buried stores",
+          "A squirrel may leave a buried acorn behind, giving it a place to sprout.",
         ],
       ],
     ],
   ],
   zh: [
-    "帕洛玛湾的日落",
-    "海滨漫步的沿途笔记",
+    "种子如何远行",
+    "一段关于种子传播的文字",
     [
       [
-        "滨海大道",
-        ["棕榈树影", "末班公交驶离海滩时，棕榈树的影子已经横过了整条大道。"],
-        ["旅馆招牌", "在天色转紫之前，旅馆的招牌一盏接一盏地亮了起来。"],
+        "借风飞行",
+        ["带翅的种子", "枫树的种子在下落时旋转，让风有更长的时间把它带走。"],
+        ["绒毛降落伞", "蒲公英的种子悬在一簇细绒毛下，微风就能托起它。"],
       ],
       [
-        "横穿海湾",
-        ["跨海堤道", "站在跨海堤道上，可以看见最后一线夕阳横贯整个海湾。"],
-        ["潮线", "退潮时，一条浅色沙带把两座红树林小岛连了起来。"],
+        "随水漂流",
+        ["浮在水面的果壳", "椰子的纤维外壳里藏着空气，能帮助种子浮在水面上。"],
+        ["顺流而下", "溪流会把落水的种子带向下游，再把它们留在泥泞的河岸上。"],
       ],
       [
-        "入夜以后",
-        ["码头灯火", "码头的灯光把一群群银色的小鱼引向水面。"],
-        ["末班渡轮", "栈桥上的音乐渐渐散去时，末班渡轮正好驶过湾口。"],
+        "搭乘动物",
+        ["带钩的刺果", "刺果上的小钩子挂住动物皮毛，直到动物活动时把它蹭落。"],
+        ["埋藏的贮粮", "松鼠有时会忘记埋过的橡子，让它有机会在土中发芽。"],
       ],
     ],
   ],

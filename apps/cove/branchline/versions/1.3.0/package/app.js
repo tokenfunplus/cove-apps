@@ -81,7 +81,9 @@ function showPoint() {
     String(route + 1).padStart(2, "0") +
     " / " +
     String(map.routes.length).padStart(2, "0");
+  $("inspector").dataset.tone = route % 3;
   $("routeName").textContent = current.name;
+  $("routeName").title = current.name;
   $("sourceCode").textContent = stationCode(route, stop);
   $("quote").textContent = active.quote;
   $("quote").scrollTop = 0;
@@ -107,8 +109,11 @@ function showPoint() {
     );
     if (active) p.parentNode.append(p);
   }
-  for (const b of document.querySelectorAll("[data-route]"))
-    b.classList.toggle("current", Number(b.dataset.route) === route);
+  for (const b of document.querySelectorAll("[data-route]")) {
+    const selected = Number(b.dataset.route) === route;
+    b.classList.toggle("current", selected);
+    b.setAttribute("aria-pressed", String(selected));
+  }
   for (const b of document.querySelectorAll("[data-point]"))
     b.setAttribute(
       "aria-pressed",
@@ -143,6 +148,10 @@ function render() {
     map.routes.reduce((n, r) => n + r.stops.length, 0) +
     " " +
     t("stops");
+  $("stoplist").style.setProperty(
+    "--stop-rows",
+    Math.max(...map.routes.map((branch) => branch.stops.length)),
+  );
   drawNetwork($("network"), map, lang, pick);
   showPoint();
   controls();

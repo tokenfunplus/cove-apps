@@ -15,6 +15,7 @@ function wire(layer, path, route, stop) {
   const line = document.createElementNS(namespace, "path");
   line.setAttribute("d", path);
   line.dataset.track = route;
+  line.dataset.tone = route % 3;
   if (stop !== undefined) line.dataset.terminal = stop;
   layer.append(line);
 }
@@ -27,7 +28,7 @@ function position(node, x, y, height) {
 
 export function drawNetwork(host, map, lang, pick) {
   const diagram = element("div", "diagram", "");
-  const bands = map.routes.map((r) => Math.max(76, 37 * r.stops.length + 10));
+  const bands = map.routes.map((r) => Math.max(94, 45 * r.stops.length + 16));
   const height = 22 + bands.reduce((sum, size) => sum + size, 0);
   const compactHeight = 16 + 32 * bands.length;
   diagram.style.setProperty("--diagram-height", height + "px");
@@ -57,15 +58,17 @@ export function drawNetwork(host, map, lang, pick) {
     );
     toggle.title = branch.name;
     toggle.dataset.route = i;
+    toggle.dataset.tone = i % 3;
     diagram.append(position(toggle, 236, y, height));
     branch.stops.forEach((s, j) => {
-      const sy = y + (j - (branch.stops.length - 1) / 2) * 37;
+      const sy = y + (j - (branch.stops.length - 1) / 2) * 45;
       wire(wide, `M490 ${y} H512 C550 ${y} 550 ${sy} 590 ${sy} H605`, i, j);
       const point = button(s.label, () => pick(i, j, "station"), "station");
       point.replaceChildren(
         element("small", "terminal-id", stationCode(i, j)),
         element("span", "point-name", s.label),
       );
+      point.dataset.tone = i % 3;
       point.dataset.point = i + "-" + j;
       point.title = s.label;
       diagram.append(position(point, 605, sy, height));
@@ -76,12 +79,13 @@ export function drawNetwork(host, map, lang, pick) {
       element("span", "branch-name", branch.name),
     );
     mini.dataset.mini = i;
+    mini.dataset.tone = i % 3;
     mini.title = branch.name;
     diagram.append(position(mini, 320, cy, compactHeight));
     top += bands[i];
   });
   const root = element("span", "root-stop", "");
-  root.dataset.label = lang === "zh" ? "起点" : "Origin";
+  root.dataset.label = lang === "zh" ? "原文" : "Source";
   diagram.append(position(root, 54, center, height));
   host.replaceChildren(diagram);
 }
