@@ -16,12 +16,29 @@ html {
   --map-bg: #fcfbff;
   --map-dot: #a9a4b649;
   --trace: #afa6bf;
-  --coral: #a54269;
-  --orange: #935212;
-  --violet: #5f50aa;
-  --coral-paper: #fce7ee;
-  --orange-paper: #ffedda;
-  --violet-paper: #ede9fc;
+  --coral: #a82b57;
+  --orange: #853e06;
+  --violet: #5031ad;
+  --coral-paper: #ffd1e0;
+  --orange-paper: #ffdbaf;
+  --violet-paper: #ded5ff;
+  --paint-coral: #ff5186;
+  --paint-orange: #ff9a32;
+  --paint-orchid: #d86cda;
+  --paint-violet: #9678ff;
+  --ribbon: linear-gradient(
+    105deg,
+    var(--paint-coral),
+    var(--paint-orange) 38%,
+    var(--paint-orchid) 69%,
+    var(--paint-violet)
+  );
+  --ribbon-ink: #21112e;
+  --flow-coral: #da275f;
+  --flow-orange: #c8580b;
+  --flow-orchid: #ad2dad;
+  --flow-violet: #6037e6;
+  --wash: 25%;
   --tone: var(--violet);
   --paper: var(--violet-paper);
   --display: "Avenir Next", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -29,6 +46,11 @@ html {
 }
 html[data-cove-theme="dark"] {
   color-scheme: dark;
+  --flow-coral: #ff5689;
+  --flow-orange: #ffa03f;
+  --flow-orchid: #ef79df;
+  --flow-violet: #ad8bff;
+  --wash: 19%;
   --page: #1b1924;
   --panel: #24212f;
   --inset: #302c3f;
@@ -42,12 +64,12 @@ html[data-cove-theme="dark"] {
   --map-bg: #211f2c;
   --map-dot: #88829e48;
   --trace: #7e768c;
-  --coral: #ffadc7;
-  --orange: #ffc58a;
-  --violet: #c9baff;
-  --coral-paper: #4c2c40;
-  --orange-paper: #4b362b;
-  --violet-paper: #393251;
+  --coral: #ff99b8;
+  --orange: #ffb56d;
+  --violet: #bfacff;
+  --coral-paper: #57273f;
+  --orange-paper: #563822;
+  --violet-paper: #403259;
 }
 body {
   margin: 0;
@@ -272,7 +294,13 @@ button.primary:hover:not(:disabled) {
   background:
     radial-gradient(circle, var(--map-dot) 0.85px, transparent 1.05px)
       center/18px 18px,
-    var(--map-bg);
+    linear-gradient(
+      110deg,
+      color-mix(in srgb, var(--paint-coral) var(--wash), var(--map-bg)) 0%,
+      color-mix(in srgb, var(--paint-orange) var(--wash), var(--map-bg)) 38%,
+      color-mix(in srgb, var(--paint-orchid) var(--wash), var(--map-bg)) 68%,
+      color-mix(in srgb, var(--paint-violet) var(--wash), var(--map-bg)) 100%
+    );
 }
 .diagram {
   position: relative;
@@ -287,15 +315,15 @@ button.primary:hover:not(:disabled) {
 }
 .tracks path {
   fill: none;
-  stroke: color-mix(in srgb, var(--tone) 62%, var(--map-bg));
+  stroke: color-mix(in srgb, var(--tone) 78%, var(--map-bg));
   stroke-width: 2px;
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
 .tracks path.active {
-  stroke: var(--tone);
-  stroke-width: 3.5px;
+  stroke: var(--active-stroke);
+  stroke-width: 4.25px;
 }
 .tracks.compact,
 .mini-route {
@@ -496,7 +524,12 @@ button.primary:hover:not(:disabled) {
   font-size: 12px;
 }
 .stop[aria-pressed="true"] {
-  background: var(--paper);
+  background: linear-gradient(
+    105deg,
+    var(--paper),
+    color-mix(in srgb, var(--paper) 55%, var(--panel))
+  );
+
   color: var(--ink);
   box-shadow: inset 3px 0 var(--tone);
 }
@@ -731,8 +764,6 @@ textarea::placeholder {
   white-space: nowrap;
 }
 #routes button[aria-pressed="true"] {
-  background: var(--paper);
-  color: var(--tone);
   border-color: var(--tone);
 }
 .cardstop {
@@ -776,12 +807,23 @@ textarea::placeholder {
 .route-station {
   --map-label-border: color-mix(in srgb, var(--tone) 34%, var(--paper));
 }
+.route-station.current,
+.mini-route[aria-pressed="true"],
+.board .route-station.current:hover:not(:disabled),
+.board .mini-route[aria-pressed="true"]:hover:not(:disabled),
+#routes button[aria-pressed="true"],
+#sourceCode {
+  color: var(--ribbon-ink);
+  background: var(--ribbon);
+}
 .route-station.current {
   border-color: var(--tone);
 }
 .station[aria-pressed="true"] {
-  background: var(--paper);
-  border-color: color-mix(in srgb, var(--tone) 28%, var(--paper));
+  background:
+    linear-gradient(var(--paper), var(--paper)) padding-box,
+    var(--ribbon) border-box;
+  border-color: transparent;
 }
 .root-stop:before {
   content: "";
@@ -935,7 +977,7 @@ textarea::placeholder {
     stroke-width: 1.35px;
   }
   .tracks path.active {
-    stroke-width: 2px;
+    stroke-width: 3px;
   }
   .root-stop {
     width: 13px;
