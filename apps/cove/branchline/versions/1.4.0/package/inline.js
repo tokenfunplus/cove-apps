@@ -69,6 +69,5 @@ try {
   context(cove.ui.getContext());
   cove.ui.onContextChange(context);
 } catch {
-  document.body.dataset.tone = ((r?.line ?? 1) - 1) % 3;
   $("cardTitle").textContent = words(lang, "startup");
 }

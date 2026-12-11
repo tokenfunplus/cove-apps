@@ -40,8 +40,11 @@
         <section class="inspector" id="inspector" aria-labelledby="routeName">
           <header class="inspecthead">
             <span class="kicker" id="routeNo"></span>
-            <div class="pair">
-              <button id="prev">←</button><button id="next">→</button>
+            <div class="edit-tools">
+              <button class="edit-tool" id="editBranch"></button>
+              <div class="pair">
+                <button id="prev">←</button><button id="next">→</button>
+              </div>
             </div>
           </header>
           <div class="route-info">
@@ -50,8 +53,11 @@
           </div>
           <div class="evidence">
             <div class="evidence-label">
-              <span class="kicker" id="quoteLabel"></span
-              ><span id="sourceCode" class="address-chip"></span>
+              <span class="kicker" id="quoteLabel"></span>
+              <div class="edit-tools">
+                <span id="sourceCode" class="address-chip"></span
+                ><button class="edit-tool" id="editIdea"></button>
+              </div>
             </div>
             <blockquote id="quote"></blockquote>
             <button id="draft"></button>
@@ -62,7 +68,7 @@
         <button id="source"></button><span id="status" role="status"></span>
       </footer>
     </main>
-    <dialog id="editor">
+    <dialog id="editor" aria-labelledby="editorTitle">
       <div class="dialoghead">
         <h2 id="editorTitle"></h2>
         <button data-close="editor" class="close">×</button>
@@ -85,10 +91,55 @@
           /><button id="read"></button>
         </div>
       </div>
+      <fieldset id="method">
+        <legend id="methodTitle"></legend>
+        <div class="mode-options">
+          <label class="mode-option" for="structureMode"
+            ><input
+              type="radio"
+              name="method"
+              id="structureMode"
+              value="structure"
+              checked
+            />
+            <span
+              ><strong id="structureName"></strong
+              ><small id="structureHelp"></small
+            ></span>
+          </label>
+          <label class="mode-option" for="topicsMode"
+            ><input type="radio" name="method" id="topicsMode" value="topics" />
+            <span
+              ><strong id="topicsName"></strong><small id="topicsHelp"></small
+            ></span>
+          </label>
+        </div>
+      </fieldset>
       <p class="message" id="editStatus" role="status"></p>
       <div class="dialogactions">
-        <button id="cancelAI" hidden></button><button id="ai"></button
+        <button id="cancelAI" hidden></button
         ><button class="primary" id="build"></button>
+      </div>
+    </dialog>
+    <dialog id="mapEditor" aria-labelledby="mapEditorTitle">
+      <div class="map-edit-fields">
+        <div class="dialoghead">
+          <h2 id="mapEditorTitle"></h2>
+          <button type="button" class="close" data-close="mapEditor">×</button>
+        </div>
+        <label id="nameLabel" for="nodeName"></label>
+        <input id="nodeName" required maxlength="80" autocomplete="off" />
+        <label id="destinationLabel" for="destination"></label>
+        <select id="destination"></select>
+        <div id="editEvidence">
+          <span class="kicker" id="originalLabel"></span>
+          <p id="editQuote"></p>
+        </div>
+        <p id="nodeStatus" class="message" role="status"></p>
+        <div class="dialogactions">
+          <button type="button" id="cancelEdit" data-close="mapEditor"></button
+          ><button type="button" class="primary" id="applyEdit"></button>
+        </div>
       </div>
     </dialog>
     <dialog id="shelf">

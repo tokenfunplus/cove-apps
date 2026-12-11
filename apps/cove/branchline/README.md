@@ -2,7 +2,11 @@
 
 Paste a webpage selection, group it into a mind map, and trace an idea to its original passage. The page opens on an interactive example. Each branch has a color and a number. The selected idea’s identifier, such as 02A, appears beside its original quotation in the workspace and in shared cards. The Chat panel can add one quotation to the current draft. Reviewing Branchline context lets the user attach complete branches whose titles and quotations survive subsequent edits.
 
-**Map passage** extracts a bounded overview from headings, paragraphs, and sentences on the device. **Group with Cove AI** uses the model configured in Cove. The model supplies topic labels and source indices. Branchline resolves every quotation against the original selection and asks the user to review the map before saving. **Read a webpage** uses the host's reviewed public page reader. Saved maps and language preferences live in the installed copy's SQLite database.
+**Original structure** builds a bounded overview from headings, paragraphs, and sentences on this device. **By topic · AI** asks the model selected in Cove to group related excerpts and paraphrase them as short idea names in the source language. The editor suggests a method based on the pasted text. Users can change it before selecting **Generate map**. A model failure leaves the passage open for retry. Each idea links to an excerpt supplied by the app through a checked source identifier.
+
+**Edit idea** changes the selected label or moves the idea and its original quotation to another branch. **Edit branch** changes its name or position. **Save map** keeps the edits locally. Rebuilding from source creates a fresh preview. Previously shared snapshots retain their saved names and quotations.
+
+**Read a webpage** uses the host's reviewed public page reader. Saved maps and language preferences live in the installed copy's SQLite database.
 
 ## Web selection input
 

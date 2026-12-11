@@ -2,13 +2,15 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   evidence,
+  editMap,
+  recommendedMode,
   makeMap,
   modelMap,
   readRecord,
   record,
   sample,
   selection,
-} from "../apps/cove/branchline/versions/1.3.1/package/maps.js";
+} from "../apps/cove/branchline/versions/1.4.0/package/maps.js";
 
 test("page title, heading hierarchy and verbatim evidence survive mapping", () => {
   const input = selection({
@@ -29,20 +31,122 @@ test("page title, heading hierarchy and verbatim evidence survive mapping", () =
   assert.throws(() => selection({ text: "x".repeat(12001) }));
 });
 
-test("model labels can only refer to original evidence and repeated IDs are deduplicated", () => {
-  const input = selection({ text: "Rivers flood. Trees grow. Birds nest." });
+test("AI labels refer to original evidence and ambiguous or repeated IDs are skipped", () => {
+  const input = selection({
+    title: "Riversides",
+    text: "Rivers flood. Trees grow. Birds nest.",
+  });
   const rows = evidence(input.text);
   const map = modelMap(
     input,
     rows,
-    "Here is the map.\nTitle | Riversides\nWater | 0, 0, 99\nWildlife | Nesting sites\n  2",
+    "## Water\n- Seasonal flooding (S0)\n- Duplicate (S0)\n- Fabricated (S99)\n## Wildlife\n- S1: Conflicting links (Source: S2)\n* S2: Nesting sites (Source: S2 Editor)",
   );
   assert.equal(map.title, "Riversides");
-  assert.deepEqual(
-    map.routes.map((r) => r.stops[0].quote),
-    ["Rivers flood.", "Birds nest."],
+  assert.deepEqual(map.routes, [
+    {
+      name: "Water",
+      stops: [{ label: "Seasonal flooding", quote: "Rivers flood." }],
+    },
+    {
+      name: "Wildlife",
+      stops: [{ label: "Nesting sites", quote: "Birds nest." }],
+    },
+  ]);
+  assert.throws(() => modelMap(input, rows, "## Water\n- Orphan (S22)"));
+});
+
+test("structured articles and interleaved speaker notes suggest different methods", () => {
+  assert.equal(
+    recommendedMode(
+      "## Life cycle\nSeeds germinate. Roots develop. Leaves appear.",
+    ),
+    "structure",
   );
-  assert.throws(() => modelMap(input, rows, "Fabricated | 30"));
+  assert.equal(
+    recommendedMode(
+      "Sprint meeting\nKim: The export is blank\nLee: We ship Friday\nKim: Dates shifted too",
+    ),
+    "topics",
+  );
+  assert.equal(
+    recommendedMode("Kim\uff1aFriday\nLee\uff1aMonday\nKim\uff1aNovember"),
+    "topics",
+  );
+  assert.equal(recommendedMode("A single quote."), "structure");
+});
+
+test("renaming and reordering branches preserves the saved snapshot and original text", () => {
+  const base = sample("en"),
+    frozen = record(base, 2, "en");
+  const change = editMap(base, {
+    part: "branch",
+    route: 2,
+    stop: 1,
+    destination: 0,
+    name: "Animal carriers",
+  });
+  assert.equal(change.route, 0);
+  assert.equal(change.stop, 1);
+  assert.equal(change.map.routes[0].name, "Animal carriers");
+  assert.equal(change.map.text, base.text);
+  assert.deepEqual(change.map.routes[0].stops, base.routes[2].stops);
+  assert.equal(readRecord(frozen).route, "With animals");
+  assert.equal(base.routes[2].name, "With animals");
+  assert.throws(
+    () =>
+      editMap(base, {
+        part: "idea",
+        route: 0,
+        stop: 0,
+        destination: 0,
+        name: "  ",
+      }),
+    /invalidName/,
+  );
+});
+
+test("an idea carries its quotation and stays selected when its old branch disappears", () => {
+  for (const [from, to] of [
+    [0, 1],
+    [1, 0],
+  ]) {
+    const base = sample("en");
+    base.routes[from].stops.splice(1);
+    base.routes[to].stops.push({ label: "Third", quote: "Third point." });
+    const moved = editMap(base, {
+      part: "idea",
+      route: from,
+      stop: 0,
+      destination: to,
+      name: "Renamed point",
+    });
+    assert.equal(moved.map.routes.length, 2);
+    assert.equal(moved.route, 0);
+    assert.equal(moved.stop, 3);
+    assert.deepEqual(moved.map.routes[moved.route].stops[moved.stop], {
+      label: "Renamed point",
+      quote: base.routes[from].stops[0].quote,
+    });
+    assert.equal(base.routes[to].stops.length, 3);
+  }
+});
+
+test("an edit cannot create a branch exceeding the host record limit", () => {
+  const map = sample("en");
+  map.routes[0].stops = [{ label: "Large", quote: "a".repeat(16384) }];
+  assert.throws(
+    () =>
+      editMap(map, {
+        part: "idea",
+        route: 1,
+        stop: 0,
+        destination: 0,
+        name: "Move",
+      }),
+    /shareLimit/,
+  );
+  assert.equal(map.routes[1].stops.length, 2);
 });
 
 test("a reviewed branch survives later edits and fits the single-selection budget", () => {

@@ -130,6 +130,7 @@ export function passages(text) {
       (clean.length <= 52 &&
         lines[i + 1]?.trim() &&
         !/[.!?。！？]$/u.test(clean) &&
+        !/[:：]\s*\S/u.test(clean) &&
         !/^(?:[-*•]|\d+[.)]\s)/u.test(clean));
     if (heading) {
       if (group.name && !group.quotes.length) group.quotes.push(group.name);
@@ -198,48 +199,125 @@ export function makeMap(input) {
     routes,
   };
 }
+export function recommendedMode(text) {
+  const source = text.slice(0, MAX_TEXT).trim();
+  if (!source) return "structure";
+  const groups = passages(source);
+  const headings = groups.filter((group) => group.name).length;
+  if (headings > 1) return "structure";
+  const linesWithSpeakers = source
+    .split(/\r?\n/u)
+    .filter((line) => /^\s*[^:：\n]{1,24}[:：]\s*\S/u.test(line)).length;
+  if (headings && linesWithSpeakers < 2) return "structure";
+  const count = groups.reduce((total, group) => total + group.quotes.length, 0);
+  return count >= 3 ? "topics" : "structure";
+}
+
+export function groupingPrompt(rows) {
+  const data = rows
+    .map(
+      ({ quote, group }, id) =>
+        "S" + id + " " + (group ? group + " — " : "") + quote,
+    )
+    .join("\n");
+  const sourceLetters = rows.map((row) => row.quote).join("");
+  const han =
+    (sourceLetters.match(/\p{Script=Han}/gu)?.length || 0) >
+      (sourceLetters.match(/\p{Letter}/gu)?.length || 0) / 2 &&
+    !/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(
+      sourceLetters,
+    );
+  const language = han ? "Chinese" : "source-language";
+  return (
+    "Read the following notes and write a CONCISE " +
+    language +
+    " mind map. Identify a few recurring subjects and use one heading for each. Summarize each finding or next step in a maximum of " +
+    (han ? "10 Chinese characters" : "five words in the original language") +
+    ". Keep the source tags after each headline. Do not invent facts.\n\n" +
+    data +
+    "\n\nOutput Markdown: ## topic, then one bullet per idea: - short summary (S0)."
+  );
+}
+
 export function modelMap(input, rows, reply) {
   const routes = new Map(),
     used = new Set();
-  let title = input.title,
-    pendingTopic = "";
+  let name = "";
   for (const line of reply.split(/\r?\n/u)) {
-    const clean = line.trim().replace(/^[-*#\s]+|[|*\s]+$/gu, "");
-    if (/^title\s*\|/iu.test(clean)) {
-      if (!title) title = short(clean.slice(clean.indexOf("|") + 1), 90);
+    const clean = line.trim().replace(/\*\*|__/gu, "");
+    const heading = clean.match(/^#{1,6}\s*(.+)/u);
+    if (heading) {
+      name = short(
+        heading[1]
+          .replace(/^\d+[.)、]\s*/u, "")
+          .replace(/(\p{Script=Han})\s*\([A-Za-z][A-Za-z -]+\)$/u, "$1"),
+        45,
+      );
       continue;
     }
-    const columns = clean
-      .split(/[|:：]/u)
-      .map((value) => value.trim())
-      .filter(Boolean);
-    const numbers = (columns.at(-1) || "").replace(/^\[|\]$/gu, "");
-    if (!/^\d{1,2}(?:[\s,，]+\d{1,2})*$/u.test(numbers)) {
-      pendingTopic = columns.length > 1 ? short(columns[0], 45) : "";
+    if (!name) continue;
+    const bullet = clean.replace(/^(?:[-*•]|\d+[.)])\s+/u, "");
+    // Providers place source identifiers before the label, after it, or in both places.
+    const leading = bullet.match(/^\[?S(\d+)\]?\s*[:：–—-]?\s+/iu);
+    const trailing = bullet.match(
+      /\s*[(（\[]\s*(?:Source\s*:\s*)?S(\d+)(?:\s+[^()（）\[\]]{1,24})?\s*[)）\]]\s*$/iu,
+    );
+    if (!leading && !trailing) continue;
+    if (leading && trailing && Number(leading[1]) !== Number(trailing[1]))
       continue;
-    }
-    const name =
-      columns.length > 1
-        ? short(columns.slice(0, -1).join(" / "), 45)
-        : pendingTopic;
-    if (!name || (!routes.has(name) && routes.size >= 6)) continue;
-    const stops = routes.get(name)?.stops ?? [];
-    for (const value of numbers.match(/\d+/gu)) {
-      const id = Number(value);
-      if (!rows[id] || used.has(id) || stops.length >= 3) continue;
-      used.add(id);
-      const quote = rows[id].quote;
-      stops.push({ label: headline(quote.split(/[:：]/u)[0] || quote), quote });
-    }
-    if (stops.length) routes.set(name, { name, stops });
+    const id = Number((leading || trailing)[1]);
+    if (!rows[id] || used.has(id)) continue;
+    const phrase = bullet
+      .slice(leading?.[0].length || 0, trailing ? trailing.index : undefined)
+      .trim();
+    if (!phrase || (!routes.has(name) && routes.size >= 6)) continue;
+    const stops = routes.get(name) || [];
+    if (stops.length >= 3) continue;
+    used.add(id);
+    stops.push({ label: short(phrase, 32), quote: rows[id].quote });
+    routes.set(name, stops);
   }
   if (!used.size) throw Error("source");
   return {
     ...input,
-    title: title || headline(input.text),
-    routes: [...routes.values()],
+    title: input.title || headline(input.text.split(/\n/u)[0]),
+    evidenceCount: rows.length,
+    routes: [...routes].map(([name, stops]) => ({ name, stops })),
   };
 }
+
+// Edits change the organization of a map. Quoted source text always travels with its idea.
+export function editMap(map, { part, route, stop, destination, name }) {
+  const label = name.trim();
+  if (!label || label.length > 80) throw Error("invalidName");
+  if (!Number.isInteger(destination) || !map.routes[destination])
+    throw Error("invalidDestination");
+  const routes = structuredClone(map.routes);
+  const branch = routes[route],
+    item = branch.stops[stop];
+  if (part === "branch") {
+    branch.name = label;
+    routes.splice(route, 1);
+    routes.splice(destination, 0, branch);
+  } else if (part === "idea") {
+    item.label = label;
+    if (route !== destination) {
+      const target = routes[destination];
+      branch.stops.splice(stop, 1);
+      target.stops.push(item);
+      if (!branch.stops.length) routes.splice(route, 1);
+      destination = routes.indexOf(target);
+      stop = target.stops.length - 1;
+    }
+  } else throw Error("invalidDestination");
+  const updated = { ...map, routes };
+  const bytes = new TextEncoder().encode(
+    JSON.stringify({ items: [record(updated, destination, "zh")] }),
+  ).length;
+  if (bytes > 16 * 1024) throw Error("shareLimit");
+  return { map: updated, route: destination, stop };
+}
+
 export function record(map, index, lang) {
   const route = map.routes[index];
   const content = JSON.stringify({
