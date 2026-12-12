@@ -132,14 +132,14 @@ function showPoint() {
     ]),
   );
   for (const p of document.querySelectorAll("[data-track]")) {
-    const active = p.classList.toggle(
+    const highlighted = p.classList.toggle(
       "active",
       Number(p.dataset.track) === route &&
         (p.dataset.terminal === undefined ||
           Number(p.dataset.terminal) === stop) &&
         (!p.dataset.subtopic || p.dataset.subtopic === active.subtopic),
     );
-    if (active) p.parentNode.append(p);
+    if (highlighted) p.parentNode.append(p);
   }
   for (const b of document.querySelectorAll("[data-route]")) {
     const selected = Number(b.dataset.route) === route;
