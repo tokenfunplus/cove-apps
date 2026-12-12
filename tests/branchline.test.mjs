@@ -376,5 +376,6 @@ test("a branch proposal keeps the exact originals and skips invented source IDs"
     { label: "Doors at nine", quote: original[0].quote, subtopic: "Access" },
     original[1],
   ]);
+  assert.equal(branchRevision(original, "S0 | Gates at nine")[0].label, "Gates at nine");
   assert.equal(branchRevision(original, "S14 | Elsewhere | Unrelated"), null);
 });

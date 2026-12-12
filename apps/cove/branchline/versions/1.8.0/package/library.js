@@ -94,11 +94,11 @@ export function branchRevision(ideas, reply) {
   const used = new Set();
   const next = [];
   for (const line of reply.split(/\r?\n/)) {
-    const cells = line.match(/^\s*(?:[-*]|\d+[.)])?\s*\|?\s*S(\d+)\s*\|\s*([^|]+)\|\s*([^|]+?)\s*\|?\s*$/i);
+    const cells = line.match(/^\s*(?:[-*]|\d+[.)])?\s*\|?\s*S(\d+)\s*\|\s*([^|]+?)(?:\s*\|\s*([^|]+?))?\s*\|?\s*$/i);
     if (!cells) continue;
-    const id = Number(cells[1]), original = ideas[id], label = cells[3].trim();
+    const id = Number(cells[1]), original = ideas[id], label = (cells[3] ?? cells[2]).trim();
     if (!original || used.has(id) || !label || /[<>]|\]\(/.test(label)) continue;
-    const subtopic = cells[2].trim();
+    const subtopic = cells[3] ? cells[2].trim() : original.subtopic;
     used.add(id);
     next.push({ label: Array.from(label).slice(0, 60).join(""), quote: original.quote,
       ...(subtopic !== "-" && subtopic && { subtopic: Array.from(subtopic).slice(0, 40).join("") }) });
