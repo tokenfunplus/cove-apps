@@ -7,11 +7,53 @@ import {
   makeMap,
   modelMap,
   readRecord,
+  readPanelMap,
   record,
   sample,
   selection,
   subgroups,
-} from "../apps/cove/branchline/versions/1.5.2/package/maps.js";
+} from "../apps/cove/branchline/versions/1.6.0/package/maps.js";
+
+test("a panel starts at the selected excerpt and edits an independent copy", () => {
+  const input = {
+    scope: "shared",
+    branch: 0,
+    stop: 1,
+    map: {
+      version: 1,
+      title: "Opening day",
+      branches: [
+        {
+          label: "Stage",
+          stops: [
+            { label: "Audio", quote: "Test the sound." },
+            {
+              label: "Camera",
+              subtopic: "Broadcast",
+              quote: "Set the camera after rehearsal.",
+            },
+          ],
+        },
+      ],
+    },
+  };
+  const frozen = structuredClone(input);
+  const projected = readPanelMap(input);
+  assert.equal(projected.kind, "sharedSnapshot");
+  assert.equal(projected.stop, 1);
+  assert.equal(projected.map.routes.length, 1);
+  assert.equal(
+    projected.map.text,
+    "Test the sound.\nSet the camera after rehearsal.",
+  );
+  projected.map.routes[0].stops[1].label = "Reposition camera";
+  assert.deepEqual(input, frozen);
+  assert.equal(readPanelMap({ scope: "page", map: input.map }), null);
+  assert.equal(
+    readPanelMap({ ...input, map: { ...input.map, version: 2 } }),
+    null,
+  );
+});
 
 test("page title, heading hierarchy and verbatim evidence survive mapping", () => {
   const input = selection({
