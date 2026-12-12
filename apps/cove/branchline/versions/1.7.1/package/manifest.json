@@ -1,0 +1,47 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "branchline",
+  "name": "Branchline",
+  "description": "Turn a passage into an explorable mind map. Trace each idea to its source and bring a branch into Chat.",
+  "version": "1.7.1",
+  "min_host_version": "0.1.0-beta.18",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "ai.generate",
+    "chat.attach",
+    "web.readPage",
+    "files.save"
+  ],
+  "actions": [
+    {
+      "name": "map.branches",
+      "description": "Choose branches of the open map, with their original quotations.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "map.branches",
+    "fields": [
+      {
+        "name": "route",
+        "description": "Topic of a branch in the selected map."
+      },
+      {
+        "name": "stops",
+        "description": "Ideas on the branch, each paired with a verbatim source excerpt."
+      }
+    ]
+  },
+  "views": {
+    "panel": "index.html",
+    "page": "index.html",
+    "inline": "inline.html"
+  }
+}

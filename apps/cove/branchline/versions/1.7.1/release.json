@@ -1,0 +1,24 @@
+{
+  "channel": "stable",
+  "host_version": "0.1.0-beta.18",
+  "category": "Reading & research",
+  "artwork": "branchline",
+  "features": [
+    "Paste webpage text directly into Branchline in the Ask Cove side panel and save maps to the same local library you use in Cove.",
+    "Add or remove quoted ideas, undo edits, find nodes, and fold sub-branches.",
+    "Export an editable Markdown outline from Cove, including the original excerpts.",
+    "Explore a saved Chat map at its selected idea on compatible Cove hosts, add a quote to the conversation draft, or edit a separate local copy.",
+    "Map a pasted selection or read a public webpage with Cove's reviewed reader.",
+    "Select an idea to see its branch and verbatim source passage.",
+    "Follow the original structure locally or use Cove AI to group related excerpts under short idea names.",
+    "Group related ideas into sub-branches and follow every idea back to its original excerpt.",
+    "Explore larger maps with branches on both sides of the source and trace each idea to its excerpt.",
+    "Rename ideas and branches, move an idea to another branch, or reorder whole branches.",
+    "Save maps in the installed copy, send a quotation to a draft, or attach frozen branches to a conversation."
+  ],
+  "sections": [
+    "Passage mapping",
+    "Source inspection",
+    "Saved branches"
+  ]
+}

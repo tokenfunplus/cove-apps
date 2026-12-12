@@ -8,15 +8,19 @@ Long selections can span up to twelve branches with eight ideas per branch. The 
 
 Enable **Add sub-branches** to group ideas within main branches. The local method uses deeper Markdown headings and the AI method infers subtopics. Give ideas within a branch the same sub-branch name to group them manually. Shared branches retain these subheadings.
 
-**Edit idea** changes the selected label or moves the idea and its original quotation to another branch. **Edit branch** changes its name or position. **Save map** keeps the edits locally. Rebuilding from source creates a fresh preview. Previously shared snapshots retain their saved names and quotations.
+**Edit idea** changes the selected label or moves the idea with its quotation. **Move sub-branch** moves every idea in that group. **Add an idea** lets the reader reuse an exact excerpt from the original material. Delete an idea or a branch, then use **Undo edit** to restore it before leaving the map. Selecting **Save to library** keeps the changes in the current copy's local database. Shared snapshots and old Chat answers retain their captured evidence.
+
+Use **Find a node** to search names and quotations. The desktop diagram has a main-branches overview, and the branch inspector can fold its idea list. **Export Markdown** shows an editable outline with quotations. Download it in Cove or select its text to copy in Chrome.
+
+In a paired Ask Cove panel, select **Apps → Branchline → Paste text**. Paste text copied from a webpage, choose **Original structure** or **By topic · AI**, and select **Generate map**. Original structure runs without a model. For AI in Chrome, the selected Branchline copy needs Cove's AI grant and a managed on-device model. **Save to library** adds the result to that installed copy. Use **Library** in Chrome or Cove to search and reopen it.
 
 **Read a webpage** uses the host's reviewed public page reader. Saved maps and language preferences live in the installed copy's SQLite database.
 
 ## Web selection input
 
-The package's `selection({text, title, url})` function is the input boundary for manual paste and reviewed webpage imports. A future Cove Chrome integration can adapt a host-authorized selection to the same object. `text` is the selected plain text, up to 12,000 UTF-16 code units. `title` and `url` are optional page metadata. Branchline requires an explicit mapping and sharing action.
+The package's `selection({text, title, url})` function is the input boundary for manual paste and reviewed webpage imports. Ask Cove hosts the same editor in Chrome and does not need clipboard access for manual paste. `text` is the selected plain text, up to 12,000 UTF-16 code units. `title` and `url` are optional page metadata. Branchline requires an explicit mapping and sharing action.
 
-The proposed chat result and Chrome selection flows are documented in [Branchline in Cove Chat and Chrome](chat-and-browser-design.md).
+The Chat result and Chrome selection flows are documented in [Branchline in Cove Chat and Chrome](chat-and-browser-design.md).
 
 ## Compatibility
 

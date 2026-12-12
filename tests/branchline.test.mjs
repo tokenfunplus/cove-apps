@@ -12,7 +12,9 @@ import {
   sample,
   selection,
   subgroups,
-} from "../apps/cove/branchline/versions/1.6.0/package/maps.js";
+} from "../apps/cove/branchline/versions/1.7.1/package/maps.js";
+
+import { addIdea, findIdeas, markdownOutline, removeIdea, unusedQuotes } from "../apps/cove/branchline/versions/1.7.1/package/library.js";
 
 test("a panel starts at the selected excerpt and edits an independent copy", () => {
   const input = {
@@ -330,4 +332,36 @@ test("nested Markdown keeps headings separate and leaves direct ideas selectable
     },
   ]);
   assert.equal(makeMap(input).routes[0].stops[0].label, "Opening day");
+});
+
+test("a chat preview can recover an unused exact quote while a shared branch cannot", () => {
+  const map = {
+    version: 1,
+    title: "Opening day",
+    total_excerpts: 2,
+    branches: [{ label: "Stage", stops: [{ label: "Plan sound", quote: "Sound check Friday." }] }],
+  };
+  const source = { map, excerpts: ["Sound check Friday.", "Door opens at 9."] };
+  const snapshot = readPanelMap({ ...source, scope: "answer" }).map;
+  const shared = readPanelMap({ ...source, scope: "shared" }).map;
+  assert.deepEqual(unusedQuotes(shared), []);
+  assert.deepEqual(unusedQuotes(snapshot), ["Door opens at 9."]);
+  const updated = addIdea(snapshot, 0, "Open at nine", "Door opens at 9.", "Doors", "Timing");
+  assert.equal(updated.map.routes[1].stops[0].quote, "Door opens at 9.");
+  assert.equal(snapshot.routes.length, 1);
+  assert.throws(() => addIdea(snapshot, 0, "Fabricated", "Door opens at 8."), /invalidNewIdea/);
+  assert.deepEqual(removeIdea(updated.map, 1, 0).map.routes, snapshot.routes);
+  assert.equal(removeIdea(snapshot, 0, 0), null);
+  assert.equal(findIdeas(updated.map, "9.")[0].path, "Doors / Timing / Open at nine");
+  assert.match(markdownOutline(updated.map), /- Doors\n    - Timing\n        - Open at nine\n            > Door opens at 9\./);
+});
+
+test("moving a sub-branch keeps all exact quotes together and drops its empty parent", () => {
+  const input = { text: "# Opening day\n\n## Gates\n### Signs\nPrint arrows.\nFollow safety rules.\n\n## Stage\nTest audio." };
+  const original = makeMap(input, true);
+  const copy = editMap(original, { part: "group", route: 0, stop: 1, destination: 1, name: "Wayfinding" });
+  assert.equal(copy.map.routes[copy.route].name, original.routes[1].name);
+  assert.deepEqual(copy.map.routes[copy.route].stops.slice(-2).map((s) => s.quote), ["Print arrows.", "Follow safety rules."]);
+  assert.equal(copy.map.routes[copy.route].stops[copy.stop].subtopic, "Wayfinding");
+  assert.equal(original.routes[0].stops.length, 2);
 });
