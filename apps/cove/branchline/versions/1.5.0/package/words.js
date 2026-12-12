@@ -1,4 +1,26 @@
 const dictionary = {
+  nestedName: ["Add sub-branches", "生成子分支"],
+  nestedAI: [
+    "Group related ideas inside each main branch.",
+    "在主分支内再归一层相关观点。",
+  ],
+  nestedStructure: [
+    "Use deeper Markdown headings as sub-branches.",
+    "将下一级 Markdown 标题作为子分支。",
+  ],
+  subtopicName: ["Sub-branch (optional)", "子分支（选填）"],
+  subtopicHelp: [
+    "Use the same sub-branch name to group ideas. Leave blank to place the idea directly on the main branch.",
+    "子分支名称相同的观点会归到一起。留空则直接挂在主分支下。",
+  ],
+  nestedFormat: [
+    "The model did not return usable sub-branches. Try again or turn off sub-branches.",
+    "模型未返回可用的子分支。请重试，或关闭子分支。",
+  ],
+  invalidSubtopic: [
+    "Enter a sub-branch name of up to 40 characters.",
+    "子分支名称最多 40 个字符。",
+  ],
   cancelAI: ["Cancel grouping", "取消归类"],
   conflict: [
     "This map changed in another window. Save again to keep a separate copy.",

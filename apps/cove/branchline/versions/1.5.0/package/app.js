@@ -6,6 +6,7 @@ import {
   recommendedMode,
   selection,
   evidence,
+  subgroups,
   record,
   sample,
   MAX_TEXT,
@@ -39,6 +40,7 @@ function controls() {
   $("structureMode").disabled = busy;
   $("topicsMode").disabled = busy || !can("ai.generate");
   $("read").disabled = busy;
+  $("nestedMode").disabled = busy;
   for (const id of [
     "new",
     "source",
@@ -76,6 +78,9 @@ function labels() {
     read: "read",
     build: "build",
     methodTitle: "method",
+    nestedName: "nestedName",
+    subtopicLabel: "subtopicName",
+    subtopicHelp: "subtopicHelp",
     structureName: "structure",
     topicsName: "topics",
     structureHelp: "structureHelp",
@@ -111,24 +116,28 @@ function showPoint() {
   $("quote").textContent = active.quote;
   $("quote").scrollTop = 0;
   $("stoplist").replaceChildren(
-    ...current.stops.map((s, j) => {
-      const b = button(s.label, () => pick(route, j, "stop"), "stop");
-      b.replaceChildren(
-        element("span", "station-code", stationCode(route, j)),
-        element("span", "stop-name", s.label),
-      );
-      b.dataset.stop = j;
-      b.title = s.label;
-      b.setAttribute("aria-pressed", String(j === stop));
-      return b;
-    }),
+    ...subgroups(current.stops).flatMap(({ name, entries }) => [
+      ...(name ? [element("div", "subheading", name)] : []),
+      ...entries.map(({ stop: idea, index: j }) => {
+        const b = button(idea.label, () => pick(route, j, "stop"), "stop");
+        b.replaceChildren(
+          element("span", "station-code", stationCode(route, j)),
+          element("span", "stop-name", idea.label),
+        );
+        b.dataset.stop = j;
+        b.title = idea.label;
+        b.setAttribute("aria-pressed", String(j === stop));
+        return b;
+      }),
+    ]),
   );
   for (const p of document.querySelectorAll("[data-track]")) {
     const active = p.classList.toggle(
       "active",
       Number(p.dataset.track) === route &&
         (p.dataset.terminal === undefined ||
-          Number(p.dataset.terminal) === stop),
+          Number(p.dataset.terminal) === stop) &&
+        (!p.dataset.subtopic || p.dataset.subtopic === active.subtopic),
     );
     if (active) p.parentNode.append(p);
   }
@@ -137,6 +146,14 @@ function showPoint() {
     b.classList.toggle("current", selected);
     b.setAttribute("aria-pressed", String(selected));
   }
+  for (const b of $("network").querySelectorAll("[data-subnode]"))
+    b.setAttribute(
+      "aria-pressed",
+      String(
+        Number(b.dataset.subnode) === route &&
+          b.dataset.subtopic === active.subtopic,
+      ),
+    );
   for (const b of document.querySelectorAll("[data-point]"))
     b.setAttribute(
       "aria-pressed",
@@ -182,6 +199,15 @@ function render() {
     "--stop-rows",
     Math.max(...map.routes.map((branch) => branch.stops.length)),
   );
+  $("stoplist").style.setProperty(
+    "--sub-rows",
+    Math.max(
+      ...map.routes.map(
+        (branch) =>
+          subgroups(branch.stops).filter((group) => group.name).length,
+      ),
+    ),
+  );
   drawNetwork($("network"), map, lang, pick);
   showPoint();
   controls();
@@ -208,7 +234,10 @@ $("network").onkeydown = (e) => {
   e.preventDefault();
   const [i, j] = b.dataset.point
     ? b.dataset.point.split("-").map(Number)
-    : [Number(b.dataset.route ?? b.dataset.mini), 0];
+    : [
+        Number(b.dataset.route ?? b.dataset.mini ?? b.dataset.subnode),
+        Number(b.dataset.first || 0),
+      ];
   const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1;
   const r =
     e.key === "ArrowDown" || e.key === "ArrowUp"
@@ -227,11 +256,13 @@ $("network").onkeydown = (e) => {
 $("stoplist").onkeydown = (e) => {
   if (!["ArrowDown", "ArrowUp"].includes(e.key)) return;
   e.preventDefault();
+  const buttons = [...$("stoplist").querySelectorAll("[data-stop]")];
+  const i = buttons.findIndex((button) => Number(button.dataset.stop) === stop);
   pick(
     route,
-    wrap(
-      stop + (e.key === "ArrowDown" ? 1 : -1),
-      map.routes[route].stops.length,
+    Number(
+      buttons[wrap(i + (e.key === "ArrowDown" ? 1 : -1), buttons.length)]
+        .dataset.stop,
     ),
     "stop",
   );
@@ -285,11 +316,18 @@ function count() {
     can("ai.generate") && (manualMode || recommendedMode(text)) === "topics";
   $("topicsMode").checked = useAI;
   $("structureMode").checked = !useAI;
+  explainNesting();
   $("length").textContent =
     $("inputText").value.length.toLocaleString(lang) + " / 12,000";
 }
+function explainNesting() {
+  say("nestedHelp", $("topicsMode").checked ? "nestedAI" : "nestedStructure");
+}
 function editor(edit) {
   editing = edit;
+  $("nestedMode").checked =
+    edit &&
+    map.routes.some((branch) => branch.stops.some((stop) => stop.subtopic));
   manualMode = edit ? map.method || null : null;
   sourceURL = edit ? map.url : "";
   $("inputUrl").value = sourceURL;
@@ -304,6 +342,7 @@ function editor(edit) {
 }
 $("method").onchange = (event) => {
   manualMode = event.target.value;
+  explainNesting();
   say("editStatus", "");
 };
 $("new").onclick = () => editor(false);
@@ -370,6 +409,7 @@ async function build(ai) {
     $("inputText").focus();
     return;
   }
+  const nested = $("nestedMode").checked;
   busy = true;
   controls();
   try {
@@ -381,7 +421,7 @@ async function build(ai) {
       controls();
       say("editStatus", "aiBusy");
       const rows = evidence(input.text);
-      const prompt = groupingPrompt(rows);
+      const prompt = groupingPrompt(rows, nested);
       let result;
       try {
         result = await cove.ai.generate(prompt);
@@ -394,12 +434,12 @@ async function build(ai) {
         return;
       }
       try {
-        next = modelMap(input, rows, result);
+        next = modelMap(input, rows, result, nested);
       } catch {
-        say("editStatus", "aiFormat");
+        say("editStatus", nested ? "nestedFormat" : "aiFormat");
         return;
       }
-    } else next = makeMap(input);
+    } else next = makeMap(input, nested);
     next.method = ai ? "topics" : "structure";
     $("editor").close();
     load(next, "preview", editing ? mapID : null, editing ? revision : 0);
@@ -447,6 +487,8 @@ function openMapEdit(part) {
   );
   $("destination").value = String(route);
   $("destination").disabled = map.routes.length === 1;
+  $("subtopicEdit").hidden = !isIdea;
+  $("subtopicName").value = isIdea ? branch.stops[stop].subtopic || "" : "";
   $("editEvidence").hidden = !isIdea;
   $("editQuote").textContent = isIdea ? branch.stops[stop].quote : "";
   editNotice();
@@ -457,12 +499,13 @@ function openMapEdit(part) {
 $("editBranch").onclick = () => openMapEdit("branch");
 $("editIdea").onclick = () => openMapEdit("idea");
 $("destination").onchange = editNotice;
-$("nodeName").onkeydown = (event) => {
-  if (event.key === "Enter" && !event.isComposing) {
-    event.preventDefault();
-    $("applyEdit").click();
-  }
-};
+for (const id of ["nodeName", "subtopicName"])
+  $(id).onkeydown = (event) => {
+    if (event.key === "Enter" && !event.isComposing) {
+      event.preventDefault();
+      $("applyEdit").click();
+    }
+  };
 $("applyEdit").onclick = () => {
   const name = $("nodeName").value.trim(),
     destination = Number($("destination").value);
@@ -470,7 +513,14 @@ $("applyEdit").onclick = () => {
     editPart === "idea"
       ? map.routes[route].stops[stop].label
       : map.routes[route].name;
-  if (name !== original || destination !== route) {
+  const subtopic =
+    editPart === "idea" ? $("subtopicName").value.trim() : undefined;
+  const previous = map.routes[route].stops[stop].subtopic || "";
+  if (
+    name !== original ||
+    destination !== route ||
+    (subtopic !== undefined && subtopic !== previous)
+  ) {
     try {
       const updated = editMap(map, {
         part: editPart,
@@ -478,6 +528,7 @@ $("applyEdit").onclick = () => {
         stop,
         destination,
         name,
+        subtopic,
       });
       map = updated.map;
       map.customized = true;
@@ -489,7 +540,9 @@ $("applyEdit").onclick = () => {
     } catch (error) {
       say(
         "nodeStatus",
-        error.message === "shareLimit" ? "shareLimit" : "invalidName",
+        ["shareLimit", "invalidSubtopic"].includes(error.message)
+          ? error.message
+          : "invalidName",
       );
       if (error.message === "invalidName") $("nodeName").focus();
       return;

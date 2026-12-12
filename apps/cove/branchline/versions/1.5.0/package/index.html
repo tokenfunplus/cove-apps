@@ -115,6 +115,12 @@
           </label>
         </div>
       </fieldset>
+      <label class="nested-mode"
+        ><input type="checkbox" id="nestedMode" aria-describedby="nestedHelp" />
+        <span
+          ><strong id="nestedName"></strong><small id="nestedHelp"></small
+        ></span>
+      </label>
       <p class="message" id="editStatus" role="status"></p>
       <div class="dialogactions">
         <button id="cancelAI" hidden></button
@@ -131,6 +137,16 @@
         <input id="nodeName" required maxlength="80" autocomplete="off" />
         <label id="destinationLabel" for="destination"></label>
         <select id="destination"></select>
+        <div id="subtopicEdit">
+          <label id="subtopicLabel" for="subtopicName"></label>
+          <input
+            id="subtopicName"
+            maxlength="40"
+            autocomplete="off"
+            aria-describedby="subtopicHelp"
+          />
+          <small id="subtopicHelp"></small>
+        </div>
         <div id="editEvidence">
           <span class="kicker" id="originalLabel"></span>
           <p id="editQuote"></p>

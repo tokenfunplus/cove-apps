@@ -6,6 +6,8 @@ Paste a webpage selection, group it into a mind map, and trace an idea to its or
 
 Long selections can span up to twelve branches with eight ideas per branch. The model reviews up to 48 sampled excerpts. Larger maps put branches on both sides of the source in a wide window. The panel provides a compact branch list.
 
+Enable **Add sub-branches** to group ideas within main branches. The local method uses deeper Markdown headings and the AI method infers subtopics. Give ideas within a branch the same sub-branch name to group them manually. Shared branches retain these subheadings.
+
 **Edit idea** changes the selected label or moves the idea and its original quotation to another branch. **Edit branch** changes its name or position. **Save map** keeps the edits locally. Rebuilding from source creates a fresh preview. Previously shared snapshots retain their saved names and quotations.
 
 **Read a webpage** uses the host's reviewed public page reader. Saved maps and language preferences live in the installed copy's SQLite database.

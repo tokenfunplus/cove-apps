@@ -1,3 +1,4 @@
+import { subgroups } from "./maps.js";
 import { button, element, routeCode, stationCode } from "./words.js";
 
 const namespace = "http://www.w3.org/2000/svg";
@@ -33,12 +34,13 @@ function layer(name, height, lastX, startX = 54) {
   return svg;
 }
 
-function wire(layer, path, route, stop) {
+function wire(layer, path, route, stop, subtopic) {
   const line = document.createElementNS(namespace, "path");
   line.setAttribute("d", path);
   line.dataset.track = route;
   line.dataset.tone = route % 3;
   if (stop !== undefined) line.dataset.terminal = stop;
+  if (subtopic) line.dataset.subtopic = subtopic;
   layer.append(line);
 }
 
@@ -54,12 +56,24 @@ export function drawNetwork(host, map, lang, pick) {
     (sum, route) => sum + route.stops.length,
     0,
   );
+  const nested = map.routes.some((branch) =>
+    branch.stops.some((stop) => stop.subtopic),
+  );
+  diagram.classList.toggle("nested", nested);
   const bilateral =
-    map.routes.length > 1 && (ideaCount > 18 || map.routes.length > 6);
+    map.routes.length > 1 &&
+    (nested || ideaCount > 18 || map.routes.length > 6);
   diagram.classList.toggle("bilateral", bilateral);
   const spacing = bilateral ? 39 : 45;
-  const bands = map.routes.map((r) =>
-    Math.max(bilateral ? 60 : 94, spacing * r.stops.length + 16),
+  const groupGap = nested ? 10 : 0;
+  const branchGroups = map.routes.map((branch) => subgroups(branch.stops));
+  const bands = map.routes.map((branch, i) =>
+    Math.max(
+      bilateral ? 60 : 94,
+      spacing * branch.stops.length +
+        16 +
+        groupGap * (branchGroups[i].length - 1),
+    ),
   );
   const total = bands.reduce((sum, band) => sum + band, 0);
   // Keep consecutive branch numbers together and balance the two column heights.
@@ -80,8 +94,11 @@ export function drawNetwork(host, map, lang, pick) {
   diagram.style.setProperty("--diagram-height", height + "px");
   diagram.style.setProperty("--compact-height", compactHeight + "px");
   const origin = bilateral ? 500 : 54,
-    leaf = bilateral ? 764 : 605,
-    fork = bilateral ? 568 : 236;
+    leaf = nested ? (bilateral ? 847 : 766) : bilateral ? 764 : 605,
+    fork = bilateral ? 568 : 236,
+    subfork = bilateral ? 721 : 537;
+  const mainEnd = nested ? (bilateral ? 680 : 431) : bilateral ? 701 : 490;
+  const subEnd = bilateral ? 814 : 687;
   const wide = layer("wide", height, leaf, origin);
   const compact = layer("compact", compactHeight, 320);
   diagram.append(wide, compact);
@@ -96,11 +113,15 @@ export function drawNetwork(host, map, lang, pick) {
     if (bilateral) {
       wire(
         wide,
-        `M500 ${center} C${x(530)} ${center} ${x(530)} ${y} ${x(fork)} ${y} H${x(701)}`,
+        `M500 ${center} C${x(530)} ${center} ${x(530)} ${y} ${x(fork)} ${y} H${x(mainEnd)}`,
         i,
       );
     } else {
-      wire(wide, `M54 ${center} H100 C160 ${center} 162 ${y} 236 ${y} H495`, i);
+      wire(
+        wide,
+        `M54 ${center} H100 C160 ${center} 162 ${y} 236 ${y} H${mainEnd}`,
+        i,
+      );
     }
     wire(
       compact,
@@ -121,28 +142,64 @@ export function drawNetwork(host, map, lang, pick) {
     toggle.dataset.tone = i % 3;
     toggle.classList.toggle("on-left", left);
     diagram.append(position(toggle, x(fork), y, height));
-    branch.stops.forEach((s, j) => {
-      const sy = y + (j - (branch.stops.length - 1) / 2) * spacing;
-      if (bilateral) {
+    let cursor =
+      y -
+      (spacing * branch.stops.length +
+        groupGap * (branchGroups[i].length - 1)) /
+        2;
+    for (const group of branchGroups[i]) {
+      const gy = cursor + (spacing * group.entries.length) / 2;
+      if (group.name) {
+        const mid = (mainEnd + subfork) / 2;
         wire(
           wide,
-          `M${x(701)} ${y} C${x(730)} ${y} ${x(736)} ${sy} ${x(leaf)} ${sy}`,
+          `M${x(mainEnd)} ${y} C${x(mid)} ${y} ${x(mid)} ${gy} ${x(subfork)} ${gy} H${x(subEnd)}`,
+          i,
+          undefined,
+          group.name,
+        );
+        const sub = button(
+          group.name,
+          () => pick(i, group.entries[0].index, "subtopic"),
+          "sub-station",
+        );
+        sub.dataset.subnode = i;
+        sub.dataset.subtopic = group.name;
+        sub.dataset.tone = i % 3;
+        sub.dataset.first = group.entries[0].index;
+        sub.title = group.name;
+        sub.classList.toggle("on-left", left);
+        diagram.append(position(sub, x(subfork), gy, height));
+      }
+      const start = group.name ? subEnd : mainEnd;
+      const edgeY = group.name ? gy : y;
+      const mid = (start + leaf) / 2;
+      for (const { stop: idea, index: j } of group.entries) {
+        const sy = cursor + spacing / 2;
+        cursor += spacing;
+        wire(
+          wide,
+          `M${x(start)} ${edgeY} C${x(mid)} ${edgeY} ${x(mid)} ${sy} ${x(leaf)} ${sy}`,
           i,
           j,
         );
-      } else
-        wire(wide, `M490 ${y} H512 C550 ${y} 550 ${sy} 590 ${sy} H605`, i, j);
-      const point = button(s.label, () => pick(i, j, "station"), "station");
-      point.replaceChildren(
-        element("small", "terminal-id", stationCode(i, j)),
-        element("span", "point-name", s.label),
-      );
-      point.dataset.tone = i % 3;
-      point.dataset.point = i + "-" + j;
-      point.title = s.label;
-      point.classList.toggle("on-left", left);
-      diagram.append(position(point, x(leaf), sy, height));
-    });
+        const point = button(
+          idea.label,
+          () => pick(i, j, "station"),
+          "station",
+        );
+        point.replaceChildren(
+          element("small", "terminal-id", stationCode(i, j)),
+          element("span", "point-name", idea.label),
+        );
+        point.dataset.tone = i % 3;
+        point.dataset.point = i + "-" + j;
+        point.title = idea.label;
+        point.classList.toggle("on-left", left);
+        diagram.append(position(point, x(leaf), sy, height));
+      }
+      cursor += groupGap;
+    }
     const mini = button(branch.name, () => pick(i, 0, "mini"), "mini-route");
     mini.replaceChildren(
       element("small", "route-id", routeCode(i)),
@@ -156,6 +213,11 @@ export function drawNetwork(host, map, lang, pick) {
   });
   const root = element("span", "root-stop", "");
   root.dataset.label = lang === "zh" ? "原文" : "Source";
+  if (nested) {
+    root.title = map.title;
+    root.setAttribute("role", "img");
+    root.setAttribute("aria-label", map.title);
+  }
   diagram.append(position(root, origin, center, height));
   host.replaceChildren(diagram);
 }

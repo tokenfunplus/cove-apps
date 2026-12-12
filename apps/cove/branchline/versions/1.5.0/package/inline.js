@@ -1,4 +1,4 @@
-import { readRecord } from "./maps.js";
+import { readRecord, subgroups } from "./maps.js";
 import { $, words, button, element, langLabel, stationCode } from "./words.js";
 let records = [],
   index = 0,
@@ -24,15 +24,18 @@ function paint() {
     }),
   );
   $("cardStops").replaceChildren(
-    ...(r?.stops || []).map((s, j) => {
-      const item = element("div", "cardstop", "");
-      item.append(
-        element("span", "address-chip", stationCode(r.line - 1, j)),
-        element("strong", "", s.label),
-        element("p", "", "“" + s.quote + "”"),
-      );
-      return item;
-    }),
+    ...subgroups(r?.stops || []).flatMap(({ name, entries }) => [
+      ...(name ? [element("div", "subheading", name)] : []),
+      ...entries.map(({ stop, index: j }) => {
+        const item = element("div", "cardstop", "");
+        item.append(
+          element("span", "address-chip", stationCode(r.line - 1, j)),
+          element("strong", "", stop.label),
+          element("p", "", "“" + stop.quote + "”"),
+        );
+        return item;
+      }),
+    ]),
   );
   $("address").textContent = r?.url || "";
 }

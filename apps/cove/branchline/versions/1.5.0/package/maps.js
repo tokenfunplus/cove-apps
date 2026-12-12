@@ -112,13 +112,13 @@ export function selection({ text, title = "", url = "" }) {
   }
   return { text: text.trim(), title: short(title, 90), url: address };
 }
-export function passages(text) {
+export function passages(text, keepOutline = false) {
   const segments = new Intl.Segmenter(undefined, { granularity: "sentence" });
   const groups = [];
-  let group = { name: "", quotes: [] };
+  let group = { name: "", level: 0, quotes: [] };
   const flush = () => {
-    if (group.quotes.length) groups.push(group);
-    group = { name: "", quotes: [] };
+    if (group.quotes.length || (keepOutline && group.level)) groups.push(group);
+    group = { name: "", level: 0, quotes: [] };
   };
   const lines = text.trim().split(/\r?\n/);
   for (const [i, line] of lines.entries()) {
@@ -135,9 +135,11 @@ export function passages(text) {
         !/[:：]\s*\S/u.test(clean) &&
         !/^(?:[-*•]|\d+[.)]\s)/u.test(clean));
     if (heading) {
-      if (group.name && !group.quotes.length) group.quotes.push(group.name);
+      if (!keepOutline && group.name && !group.quotes.length)
+        group.quotes.push(group.name);
       flush();
       group.name = clean.replace(/^#+\s*/u, "");
+      group.level = clean.match(/^#+(?=\s)/u)?.[0].length || 0;
       continue;
     }
     for (const { segment } of segments.segment(clean)) {
@@ -145,9 +147,20 @@ export function passages(text) {
       if (s) group.quotes.push(s);
     }
   }
-  if (group.name && !group.quotes.length) group.quotes.push(group.name);
+  if (!keepOutline && group.name && !group.quotes.length)
+    group.quotes.push(group.name);
   flush();
   return groups;
+}
+// A sub-branch groups ideas while their original branch addresses stay stable.
+export function subgroups(stops) {
+  const groups = new Map();
+  stops.forEach((stop, index) => {
+    const name = stop.subtopic || "";
+    if (!groups.has(name)) groups.set(name, { name, entries: [] });
+    groups.get(name).entries.push({ stop, index });
+  });
+  return [...groups.values()];
 }
 function spread(items, count) {
   if (items.length <= count) return items;
@@ -175,9 +188,9 @@ export function evidence(text) {
   }
   return candidates;
 }
-export function makeMap(input) {
+export function makeMap(input, nested = false) {
   const source = selection(input);
-  let groups = passages(source.text);
+  let groups = passages(source.text, nested);
   if (groups.length === 1 && !groups[0].name && groups[0].quotes.length > 2) {
     const quotes = groups[0].quotes,
       size = Math.ceil(
@@ -194,11 +207,50 @@ export function makeMap(input) {
       (_, i) => ({ name: "", quotes: quotes.slice(i * size, (i + 1) * size) }),
     );
   }
-  const routes = spread(groups, MAX_BRANCHES).map(({ name, quotes }) => ({
-    name: headline(name || quotes[0].split(/[,;:，；：–—]/u)[0]),
-    stops: spread(quotes, MAX_BRANCH_IDEAS).map((s) => ({
-      label: headline(s.split(/[:：]/u)[0] || s),
-      quote: Array.from(s).slice(0, 240).join(""),
+  let rootHeading = groups.find((group) => group.level)?.level;
+  // A leading document title can sit above both topic headings and subheadings.
+  if (
+    rootHeading === 1 &&
+    groups.some((group) => group.level >= 3) &&
+    groups.filter((group) => group.level === 1).length === 1
+  )
+    rootHeading = 2;
+  const branches = [];
+  for (const group of groups) {
+    const current = branches.at(-1);
+    if (
+      nested &&
+      current &&
+      group.level > rootHeading &&
+      current.level === rootHeading
+    ) {
+      current.ideas.push(
+        ...group.quotes.map((quote) => ({
+          quote,
+          subtopic: headline(group.name),
+        })),
+      );
+    } else {
+      branches.push({
+        name: headline(
+          group.name || group.quotes[0].split(/[,;:，；：–—]/u)[0],
+        ),
+        level: group.level,
+        ideas: group.quotes.map((quote) => ({ quote })),
+      });
+    }
+  }
+  if (!branches.some((branch) => branch.ideas.length) && nested)
+    return makeMap(input);
+  const routes = spread(
+    branches.filter((branch) => branch.ideas.length),
+    MAX_BRANCHES,
+  ).map(({ name, ideas }) => ({
+    name,
+    stops: spread(ideas, MAX_BRANCH_IDEAS).map(({ quote, subtopic }) => ({
+      label: headline(quote.split(/[:：]/u)[0] || quote),
+      quote: Array.from(quote).slice(0, 240).join(""),
+      ...(subtopic ? { subtopic } : {}),
     })),
   }));
   return {
@@ -221,13 +273,12 @@ export function recommendedMode(text) {
   return count >= 3 ? "topics" : "structure";
 }
 
-export function groupingPrompt(rows) {
-  const data = rows
-    .map(
-      ({ quote, group }, id) =>
-        "S" + id + " " + (group ? group + " — " : "") + quote,
-    )
-    .join("\n");
+export function groupingPrompt(rows, nested = false) {
+  const numbered = rows.map(
+    ({ quote, group }, id) =>
+      "S" + id + " " + (group ? group + " — " : "") + quote,
+  );
+  const data = numbered.join("\n");
   const sourceLetters = rows.map((row) => row.quote).join("");
   const han =
     (sourceLetters.match(/\p{Script=Han}/gu)?.length || 0) >
@@ -235,6 +286,19 @@ export function groupingPrompt(rows) {
     !/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(
       sourceLetters,
     );
+  if (nested) {
+    const request = han
+      ? "Write a detailed Chinese mind map with themes and subtopics. For every note, copy its topic tag if supplied or infer a shared theme. Split each theme into 2 named subtopics, with closely related notes sharing one subtopic. Summarize each note in a very short Chinese label. Keep every source ID exactly once. Preserve quantities and pending decisions."
+      : "Organize the notes into a four-level mind map in the source language. Reuse any supplied topics or infer common themes. Group related ideas within a topic under a shared subtopic. Give each idea a brief label that preserves important conditions. Keep every source ID exactly once.";
+    const columns = han
+      ? "ID | 主分支 | 子分支 | 节点名"
+      : "ID | topic | subtopic | idea label";
+    return [
+      request,
+      data,
+      "Output a four-column Markdown table: " + columns + ".",
+    ].join("\n\n");
+  }
   if (rows.length > 18) {
     const request = han
       ? "Write extremely brief Chinese labels for a mind map, one for every source row. Keep the original topic in each row. Use at most EIGHT Chinese characters for each label, like a button on a small screen. Preserve numbers or conditions if they are essential. Do not just copy the full note. If the input has no topic tags, assign recurring topics."
@@ -256,37 +320,47 @@ export function groupingPrompt(rows) {
   );
 }
 
-export function modelMap(input, rows, reply) {
+export function modelMap(input, rows, reply, nested = false) {
   const routes = new Map(),
     used = new Set();
-  function addIdea(id, topic, label) {
+  function addIdea(id, topic, label, subtopic = "") {
     if (!rows[id] || used.has(id) || !topic || !label) return;
     const name = short(topic, 45);
     if (!routes.has(name) && routes.size >= MAX_BRANCHES) return;
     const stops = routes.get(name) || [];
     if (stops.length >= MAX_BRANCH_IDEAS) return;
     used.add(id);
-    stops.push({ label: short(label, 32), quote: rows[id].quote });
+    const idea = { label: short(label, 32), quote: rows[id].quote };
+    if (nested && subtopic && subtopic !== "-" && subtopic !== topic)
+      idea.subtopic = short(subtopic, 32);
+    stops.push(idea);
     routes.set(name, stops);
   }
-  let name = "";
+  let name = "",
+    section = "";
   for (const line of reply.split(/\r?\n/u)) {
     const clean = line.trim().replace(/\*\*|__/gu, "");
     const cells = clean.match(
-      /^(?:\d+[.)]\s*)?\|?\s*S(\d+)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|?$/iu,
+      /^(?:\d+[.)]\s*)?\|?\s*S(\d+)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*(?:\|\s*([^|]+?))?\s*\|?$/iu,
     );
     if (cells) {
-      addIdea(Number(cells[1]), cells[2].trim(), cells[3].trim());
+      const [, id, topic, third, fourth] = cells.map((part) => part?.trim());
+      addIdea(Number(id), topic, fourth || third, fourth ? third : "");
       continue;
     }
-    const heading = clean.match(/^#{1,6}\s*(.+)/u);
+    const heading = clean.match(/^(#{1,6})\s*(.+)/u);
     if (heading) {
-      name = short(
-        heading[1]
+      const headingName = short(
+        heading[2]
           .replace(/^\d+[.)、]\s*/u, "")
           .replace(/(\p{Script=Han})\s*\([A-Za-z][A-Za-z -]+\)$/u, "$1"),
         45,
       );
+      if (nested && heading[1].length > 2 && name) section = headingName;
+      else {
+        name = headingName;
+        section = "";
+      }
       continue;
     }
     if (!name) continue;
@@ -304,9 +378,14 @@ export function modelMap(input, rows, reply) {
     const phrase = bullet
       .slice(leading?.[0].length || 0, trailing ? trailing.index : undefined)
       .trim();
-    addIdea(id, name, phrase);
+    addIdea(id, name, phrase, section);
   }
   if (!used.size) throw Error("source");
+  if (
+    nested &&
+    ![...routes.values()].some((stops) => stops.some((stop) => stop.subtopic))
+  )
+    throw Error("subtopics");
   return {
     ...input,
     title: input.title || headline(input.text.split(/\n/u)[0]),
@@ -316,7 +395,10 @@ export function modelMap(input, rows, reply) {
 }
 
 // Edits change the organization of a map. Quoted source text always travels with its idea.
-export function editMap(map, { part, route, stop, destination, name }) {
+export function editMap(
+  map,
+  { part, route, stop, destination, name, subtopic },
+) {
   const label = name.trim();
   if (!label || label.length > 80) throw Error("invalidName");
   if (!Number.isInteger(destination) || !map.routes[destination])
@@ -330,6 +412,12 @@ export function editMap(map, { part, route, stop, destination, name }) {
     routes.splice(destination, 0, branch);
   } else if (part === "idea") {
     item.label = label;
+    if (subtopic !== undefined) {
+      const group = tidy(subtopic);
+      if (group.length > 40) throw Error("invalidSubtopic");
+      if (group) item.subtopic = group;
+      else delete item.subtopic;
+    }
     if (route !== destination) {
       const target = routes[destination];
       branch.stops.splice(stop, 1);

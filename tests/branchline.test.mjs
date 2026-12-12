@@ -10,7 +10,8 @@ import {
   record,
   sample,
   selection,
-} from "../apps/cove/branchline/versions/1.4.1/package/maps.js";
+  subgroups,
+} from "../apps/cove/branchline/versions/1.5.0/package/maps.js";
 
 test("page title, heading hierarchy and verbatim evidence survive mapping", () => {
   const input = selection({
@@ -222,4 +223,69 @@ test("source IDs stay unique when a detailed reply mixes tables and headings", (
     result.routes.map((r) => r.stops[0].label),
     ["Showers", "Thaw", "Gusts"],
   );
+});
+
+test("four-level replies group matching subtopics under the same branch", () => {
+  const input = selection({
+    text: "Move signs. Print tickets. Add floor arrows. Check the sound.",
+  });
+  const rows = evidence(input.text);
+  const reply = [
+    "| S0 | Doors | Signage | Move signs |",
+    "| S1 | Doors | Tickets | Print tickets |",
+    "| S2 | Doors | Signage | Add arrows |",
+    "| S3 | Stage | Equipment | Sound check |",
+    "| S0 | Stage | Equipment | Duplicate |",
+  ].join("\n");
+  const result = modelMap(input, rows, reply, true);
+  assert.deepEqual(
+    subgroups(result.routes[0].stops).map((group) => [
+      group.name,
+      group.entries.map((e) => e.index),
+    ]),
+    [
+      ["Signage", [0, 2]],
+      ["Tickets", [1]],
+    ],
+  );
+  assert.equal(result.routes[0].stops[2].quote, "Add floor arrows.");
+  const frozen = record(result, 0, "en");
+  const updated = editMap(result, {
+    part: "idea",
+    route: 0,
+    stop: 2,
+    destination: 1,
+    name: "Add arrows",
+    subtopic: "Wayfinding",
+  }).map;
+  assert.equal(updated.routes[1].stops[1].subtopic, "Wayfinding");
+  assert.equal(updated.routes[1].stops[1].quote, "Add floor arrows.");
+  assert.equal(readRecord(frozen).stops[2].subtopic, "Signage");
+  assert.throws(
+    () => modelMap(input, rows, "S0 | Doors | Signage", true),
+    /subtopics/,
+  );
+});
+
+test("nested Markdown keeps headings separate and leaves direct ideas selectable", () => {
+  const input = {
+    text: "# Opening day\n\n## Gates\nPrepare the entrance.\n\n### Signage\nPrint directions.\nPlace the stand.\n\n### Queues\nMark overflow.\n\n## Stage\n\n### Audio\nTest the microphone.",
+  };
+  const result = makeMap(input, true);
+  assert.deepEqual(
+    result.routes.map((r) => r.name),
+    ["Gates", "Stage"],
+  );
+  assert.deepEqual(
+    result.routes[0].stops.map((s) => s.subtopic),
+    [undefined, "Signage", "Signage", "Queues"],
+  );
+  assert.deepEqual(result.routes[1].stops, [
+    {
+      label: "Test the microphone",
+      quote: "Test the microphone.",
+      subtopic: "Audio",
+    },
+  ]);
+  assert.equal(makeMap(input).routes[0].stops[0].label, "Opening day");
 });
