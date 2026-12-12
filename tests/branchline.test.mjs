@@ -12,10 +12,10 @@ import {
   sample,
   selection,
   subgroups,
-} from "../development/branchline/1.8.1/package/maps.js";
+} from "../apps/cove/branchline/versions/1.8.1/package/maps.js";
 
-import { addIdea, branchRevision, findIdeas, markdownOutline, removeIdea, unusedQuotes } from "../development/branchline/1.8.1/package/library.js";
-import { editorAutosave } from "../development/branchline/1.8.1/package/recovery.js";
+import { addIdea, branchRevision, findIdeas, markdownOutline, removeIdea, unusedQuotes } from "../apps/cove/branchline/versions/1.8.1/package/library.js";
+import { editorAutosave } from "../apps/cove/branchline/versions/1.8.1/package/recovery.js";
 
 test("rapid passage edits coalesce and the generate action flushes the current draft once", async (t) => {
   t.mock.timers.enable({ apis: ["setTimeout"] });

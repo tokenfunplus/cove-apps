@@ -20,6 +20,8 @@ importers:
 
   apps/bookshelf/reading-inbox: {}
 
+  apps/cove/branchline: {}
+
   apps/cove/dosefolio: {}
 
   apps/cove/duskbell-keep: {}
@@ -48,9 +50,9 @@ importers:
 
   apps/examples/pocket-tarot: {}
 
-  apps/personal-tools/chirp-deck: {}
-
   apps/personal-practice/kaiwa: {}
+
+  apps/personal-tools/chirp-deck: {}
 
   apps/personal/arcana-atlas: {}
 
