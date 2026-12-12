@@ -170,87 +170,6 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
-        "publisher": "cove",
-        "app": "branchline",
-        "name": "Branchline",
-        "description": "Turn a passage into an explorable mind map. Trace each idea to its source and bring a branch into Chat.",
-        "version": "1.8.1",
-        "min_host_version": "0.1.0-beta.18",
-        "entry": "index.html",
-        "icon": "icon.png",
-        "capabilities": [
-          "ai.generate",
-          "chat.attach",
-          "web.readPage",
-          "files.save"
-        ],
-        "actions": [
-          {
-            "name": "map.branches",
-            "description": "Choose branches of the open map, with their original quotations.",
-            "inputSchema": {
-              "type": "object",
-              "properties": {},
-              "additionalProperties": false
-            }
-          }
-        ],
-        "assistant": {
-          "guide": "agent.md",
-          "contextAction": "map.branches",
-          "fields": [
-            {
-              "name": "route",
-              "description": "Topic of a branch in the selected map."
-            },
-            {
-              "name": "stops",
-              "description": "Ideas on the branch, each paired with a verbatim source excerpt."
-            }
-          ]
-        },
-        "views": {
-          "panel": "index.html",
-          "page": "index.html",
-          "inline": "inline.html"
-        }
-      },
-      "channel": "stable",
-      "host_version": "0.1.0-beta.18",
-      "category": "Reading & research",
-      "artwork": "branchline",
-      "features": [
-        "Keep long passage drafts responsive during fast edits, with a clear offline option when no model is selected.",
-        "Open a reviewed webpage selection directly in Branchline from the Ask Cove Chrome menu on compatible hosts.",
-        "Recover unsaved passages and maps from the local library, and rename saved maps.",
-        "Review unused quotations and preview an on-device AI revision of one branch.",
-        "Zoom, fit, center the selected idea, and export a full map or branch as a PNG on compatible hosts.",
-        "Paste webpage text directly into Branchline in the Ask Cove side panel and save maps to the same local library you use in Cove.",
-        "Add or remove quoted ideas, undo edits, find nodes, and fold sub-branches.",
-        "Export an editable Markdown outline from Cove, including the original excerpts.",
-        "Explore a saved Chat map at its selected idea on compatible Cove hosts, add a quote to the conversation draft, or edit a separate local copy.",
-        "Map a pasted selection or read a public webpage with Cove's reviewed reader.",
-        "Select an idea to see its branch and verbatim source passage.",
-        "Follow the original structure locally or use Cove AI to group related excerpts under short idea names.",
-        "Group related ideas into sub-branches and follow every idea back to its original excerpt.",
-        "Explore larger maps with branches on both sides of the source and trace each idea to its excerpt.",
-        "Rename ideas and branches, move an idea to another branch, or reorder whole branches.",
-        "Save maps in the installed copy, send a quotation to a draft, or attach frozen branches to a conversation."
-      ],
-      "sections": [
-        "Passage mapping",
-        "Source inspection",
-        "Saved branches"
-      ],
-      "download_url": "/apps/cove/branchline/1.8.1.coveapp",
-      "digest": "d14e4e9a575afc53fcc470642bd825a6e5a53e681cf9fe39742a5b4bf8a5e43a",
-      "source_digest": "bdf900dd83e422ad00dbba35257c5ee5755771c42bd6af7c485270f6715f4538",
-      "bytes": 54009,
-      "package_blob_path": "mini-app-packages/cove/branchline/1.8.1/d14e4e9a575afc53fcc470642bd825a6e5a53e681cf9fe39742a5b4bf8a5e43a/1.8.1.coveapp"
-    },
-    {
-      "manifest": {
-        "format": "cove.browser-app/1",
         "publisher": "personal-tools",
         "app": "chirp-deck",
         "name": "Chirp Deck",
@@ -3224,10 +3143,6 @@
       "bookshelf/reading-inbox": [
         "reading-lists",
         "personal-organization"
-      ],
-      "cove/branchline": [
-        "research-tools",
-        "reading-companions"
       ],
       "cove/dosefolio": [
         "habits-wellbeing",
