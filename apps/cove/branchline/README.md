@@ -33,3 +33,13 @@ Ask Cove 0.4 and a matching Cove host. The selection opens as an editable local
 draft. The application asks for a generation only after the reader chooses a
 generation or branch revision action. View recovered drafts in **Library**.
 Supported hosts confirm a full-map or selected-branch PNG download.
+
+Branchline 1.8.1 batches passage draft writes during rapid edits and explains
+how to use Original structure when there is no selected on-device model.
+
+The catalog now stages 1.8.1 as the first public Branchline package. The
+`local-previews/` sources remain available for upgrade checks. The manifest's
+minimum version covers App installation. Before publishing the full workflow,
+set the store compatibility version to the released Cove author kit that
+includes saved Chat maps, direct selections and PNG export. Run the same
+checks with the Chrome Web Store build of Ask Cove 0.4.0.

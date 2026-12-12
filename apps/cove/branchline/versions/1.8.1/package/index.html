@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Branchline</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="/cove-sdk.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="mast">
+        <div class="brand"><img src="icon.png" alt="" />Branchline</div>
+        <nav>
+          <button id="library"></button
+          ><button class="language" id="language"></button>
+        </nav>
+      </header>
+      <section class="intro" aria-labelledby="title">
+        <div class="intro-text">
+          <div id="mapKind" class="kicker"></div>
+          <h1 id="title">Branchline</h1>
+          <p id="origin"></p>
+        </div>
+        <div class="actions">
+          <button class="primary" id="new"></button><button id="keep"></button>
+          <button id="resume" hidden></button>
+        </div>
+      </section>
+      <div class="workspace">
+        <section class="board" aria-labelledby="boardLabel">
+          <header class="boardhead">
+            <span class="kicker" id="boardLabel"></span><span id="count"></span>
+          </header>
+          <div class="map-tools">
+            <button id="find"></button>
+            <button id="overview" aria-controls="network" aria-expanded="true"></button>
+            <button id="download"></button>
+            <button id="undo" disabled></button>
+            <button id="reviewBranch"></button>
+          </div>
+          <div id="network" tabindex="0" aria-labelledby="boardLabel"></div>
+          <div class="map-tools map-navigation">
+            <button id="zoomOut">−</button>
+            <output id="zoomLevel" aria-live="polite">100%</output>
+            <button id="zoomIn">+</button>
+            <button id="fitMap"></button>
+            <button id="locate"></button>
+          </div>
+          <footer class="boardfoot">
+            <span id="legend"></span>
+          </footer>
+        </section>
+        <section class="inspector" id="inspector" aria-labelledby="routeName">
+          <header class="inspecthead">
+            <span class="kicker" id="routeNo"></span>
+            <div class="edit-tools">
+              <button class="edit-tool" id="editBranch"></button>
+              <div class="pair">
+                <button id="prev">←</button><button id="next">→</button>
+              </div>
+            </div>
+          </header>
+          <div class="route-info">
+            <h2 id="routeName"></h2>
+            <button id="fold" aria-controls="stoplist" aria-expanded="true"></button>
+            <div id="stoplist"></div>
+          </div>
+          <div class="evidence">
+            <div class="evidence-label">
+              <span class="kicker" id="quoteLabel"></span>
+              <div class="edit-tools">
+                <span id="sourceCode" class="address-chip"></span
+                ><button class="edit-tool" id="editIdea"></button>
+                <button class="edit-tool" id="removeIdea"></button>
+                <button class="edit-tool" id="moveGroup"></button>
+              </div>
+            </div>
+            <blockquote id="quote"></blockquote>
+            <div class="map-tools">
+              <button id="draft"></button>
+              <button id="addIdea"></button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <footer class="bottom">
+        <button id="source"></button><span id="status" role="status"></span>
+      </footer>
+    </main>
+    <dialog id="editor" aria-labelledby="editorTitle">
+      <div class="dialoghead">
+        <h2 id="editorTitle"></h2>
+        <button data-close="editor" class="close">×</button>
+      </div>
+      <label for="inputTitle" id="titleLabel"></label
+      ><input id="inputTitle" maxlength="90" />
+      <label for="inputText" id="passageLabel"></label
+      ><textarea id="inputText" rows="7"></textarea>
+      <div class="inputmeta">
+        <button type="button" id="urlToggle"></button><span id="length"></span>
+      </div>
+      <div id="urlbox" hidden>
+        <label for="inputUrl" id="urlLabel"></label>
+        <div class="urlrow">
+          <input
+            id="inputUrl"
+            type="url"
+            maxlength="1500"
+            placeholder="https://"
+          /><button id="read"></button>
+        </div>
+      </div>
+      <fieldset id="method">
+        <legend id="methodTitle"></legend>
+        <div class="mode-options">
+          <label class="mode-option" for="structureMode"
+            ><input
+              type="radio"
+              name="method"
+              id="structureMode"
+              value="structure"
+              checked
+            />
+            <span
+              ><strong id="structureName"></strong
+              ><small id="structureHelp"></small
+            ></span>
+          </label>
+          <label class="mode-option" for="topicsMode"
+            ><input type="radio" name="method" id="topicsMode" value="topics" />
+            <span
+              ><strong id="topicsName"></strong><small id="topicsHelp"></small
+            ></span>
+          </label>
+        </div>
+      </fieldset>
+      <label class="nested-mode"
+        ><input type="checkbox" id="nestedMode" aria-describedby="nestedHelp" />
+        <span
+          ><strong id="nestedName"></strong><small id="nestedHelp"></small
+        ></span>
+      </label>
+      <p id="editorRecovery" role="status"></p>
+      <p class="message" id="editStatus" role="status"></p>
+      <div class="dialogactions">
+        <button id="cancelAI" hidden></button
+        ><button class="primary" id="build"></button>
+      </div>
+    </dialog>
+    <dialog id="mapEditor" aria-labelledby="mapEditorTitle">
+      <div class="map-edit-fields">
+        <div class="dialoghead">
+          <h2 id="mapEditorTitle"></h2>
+          <button type="button" class="close" data-close="mapEditor">×</button>
+        </div>
+        <label id="nameLabel" for="nodeName"></label>
+        <input id="nodeName" required maxlength="80" autocomplete="off" />
+        <label id="destinationLabel" for="destination"></label>
+        <select id="destination"></select>
+        <div id="subtopicEdit">
+          <label id="subtopicLabel" for="subtopicName"></label>
+          <input
+            id="subtopicName"
+            maxlength="40"
+            autocomplete="off"
+            aria-describedby="subtopicHelp"
+          />
+          <small id="subtopicHelp"></small>
+        </div>
+        <div id="editEvidence">
+          <span class="kicker" id="originalLabel"></span>
+          <p id="editQuote"></p>
+        </div>
+        <p id="nodeStatus" class="message" role="status"></p>
+        <div class="dialogactions">
+          <button type="button" id="removeBranch"></button>
+          <button type="button" id="cancelEdit" data-close="mapEditor"></button
+          ><button type="button" class="primary" id="applyEdit"></button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="findDialog" aria-labelledby="findTitle">
+      <div class="dialoghead">
+        <h2 id="findTitle"></h2>
+        <button class="close" data-close="findDialog">×</button>
+      </div>
+      <label for="findInput" id="findLabel"></label>
+      <input id="findInput" type="search" autocomplete="off" />
+      <div id="findResults" class="result-list"></div>
+      <p id="findStatus" role="status"></p>
+    </dialog>
+    <dialog id="addDialog" aria-labelledby="addTitle">
+      <div class="dialoghead">
+        <h2 id="addTitle"></h2>
+        <button class="close" data-close="addDialog">×</button>
+      </div>
+      <label for="newIdeaName" id="newIdeaLabel"></label>
+      <input id="newIdeaName" maxlength="80" required />
+      <label for="newIdeaBranch" id="newBranchLabel"></label>
+      <select id="newIdeaBranch"></select>
+      <div id="newBranchField" hidden>
+        <label for="newBranchName" id="branchNameLabel"></label>
+        <input id="newBranchName" maxlength="80" />
+      </div>
+      <label for="newIdeaSubtopic" id="newSubtopicLabel"></label>
+      <input id="newIdeaSubtopic" maxlength="40" />
+      <label for="addSource" id="addSourceLabel"></label>
+      <select id="addSource"></select>
+      <blockquote id="newQuote" hidden></blockquote>
+      <p id="addStatus" role="status"></p>
+      <button class="primary" id="commitIdea"></button>
+    </dialog>
+    <dialog id="exportDialog" aria-labelledby="exportTitle">
+      <div class="dialoghead">
+        <h2 id="exportTitle"></h2>
+        <button class="close" data-close="exportDialog">×</button>
+      </div>
+      <label for="markdown" id="exportLabel"></label>
+      <textarea id="markdown" readonly rows="8"></textarea>
+      <div class="dialogactions">
+        <button id="selectMarkdown"></button>
+        <button class="primary" id="saveMarkdown"></button>
+        <button id="savePNG"></button>
+        <button id="saveBranchPNG"></button>
+      </div>
+      <p id="exportStatus" role="status"></p>
+    </dialog>
+    <dialog id="reviewDialog" aria-labelledby="reviewHeading">
+      <div class="dialoghead">
+        <h2 id="reviewHeading"></h2>
+        <button class="close" data-close="reviewDialog">×</button>
+      </div>
+      <p id="reviewCoverage"></p>
+      <div id="unmapped" class="result-list"></div>
+      <p id="branchReviewStatus" role="status"></p>
+      <button id="regenerateBranch"></button>
+      <div id="branchProposal" hidden>
+        <h3 id="proposalHeading"></h3>
+        <ul id="proposalList"></ul>
+        <button id="applyBranch" class="primary"></button>
+      </div>
+    </dialog>
+    <dialog id="renameDialog" aria-labelledby="renameTitle">
+      <div class="dialoghead">
+        <h2 id="renameTitle"></h2>
+        <button class="close" data-close="renameDialog">×</button>
+      </div>
+      <label id="renameLabel" for="renameInput"></label>
+      <input id="renameInput" maxlength="90" required />
+      <p id="renameStatus" role="status"></p>
+      <button id="confirmRename" class="primary"></button>
+    </dialog>
+    <dialog id="shelf" aria-labelledby="shelfTitle">
+      <div class="dialoghead">
+        <h2 id="shelfTitle"></h2>
+        <button class="close" data-close="shelf">×</button>
+      </div>
+      <label for="shelfSearch" id="shelfSearchLabel"></label>
+      <input id="shelfSearch" type="search" autocomplete="off" />
+      <section id="draftShelf" hidden>
+        <h3 id="draftTitle"></h3>
+        <div id="draftRecords" class="result-list"></div>
+      </section>
+      <div id="records" class="result-list"></div>
+      <div class="shelfnav">
+        <button id="older"></button><button id="newer"></button>
+      </div>
+    </dialog>
+  </body>
+</html>

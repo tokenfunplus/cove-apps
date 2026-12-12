@@ -12,9 +12,30 @@ import {
   sample,
   selection,
   subgroups,
-} from "../apps/cove/branchline/versions/1.8.0/package/maps.js";
+} from "../apps/cove/branchline/versions/1.8.1/package/maps.js";
 
-import { addIdea, branchRevision, findIdeas, markdownOutline, removeIdea, unusedQuotes } from "../apps/cove/branchline/versions/1.8.0/package/library.js";
+import { addIdea, branchRevision, findIdeas, markdownOutline, removeIdea, unusedQuotes } from "../apps/cove/branchline/versions/1.8.1/package/library.js";
+import { editorAutosave } from "../apps/cove/branchline/versions/1.8.1/package/recovery.js";
+
+test("rapid passage edits coalesce and the generate action flushes the current draft once", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  let passage = "";
+  const saved = [];
+  const autosave = editorAutosave(async () => { saved.push(passage); });
+  for (let i = 0; i < 150; i++) {
+    passage += "x";
+    autosave.schedule();
+  }
+  assert.deepEqual(saved, []);
+  t.mock.timers.tick(180);
+  assert.deepEqual(saved, ["x".repeat(150)]);
+
+  passage += " current draft";
+  autosave.schedule();
+  await autosave.flush();
+  t.mock.timers.tick(180);
+  assert.deepEqual(saved, ["x".repeat(150), passage]);
+});
 
 test("a panel starts at the selected excerpt and edits an independent copy", () => {
   const input = {
