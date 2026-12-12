@@ -16,6 +16,8 @@ Enable **Add sub-branches** to group ideas within main branches. The local metho
 
 The package's `selection({text, title, url})` function is the input boundary for manual paste and reviewed webpage imports. A future Cove Chrome integration can adapt a host-authorized selection to the same object. `text` is the selected plain text, up to 12,000 UTF-16 code units. `title` and `url` are optional page metadata. Branchline requires an explicit mapping and sharing action.
 
+The proposed chat result and Chrome selection flows are documented in [Branchline in Cove Chat and Chrome](chat-and-browser-design.md).
+
 ## Compatibility
 
 Authored against the Cove beta.22 kit. The oldest targeted host is beta.18, which introduced reviewed webpage reading. The archive has no runtime dependencies or network-loaded resources. Run `node --test tests/branchline.test.mjs` from the repository root for the mapping and snapshot tests.
