@@ -216,13 +216,13 @@ $("network").onkeydown = (e) => {
       : i;
   const s = r === i ? wrap(j + step, map.routes[r].stops.length) : 0;
   pick(r, s);
-  document
-    .querySelector(
-      b.dataset.mini !== undefined
-        ? '[data-mini="' + r + '"]'
-        : '[data-point="' + r + "-" + s + '"]',
-    )
-    .focus({ preventScroll: true });
+  const next = document.querySelector(
+    b.dataset.mini !== undefined
+      ? '[data-mini="' + r + '"]'
+      : '[data-point="' + r + "-" + s + '"]',
+  );
+  next.focus({ preventScroll: true });
+  next.scrollIntoView({ block: "nearest", inline: "nearest" });
 };
 $("stoplist").onkeydown = (e) => {
   if (!["ArrowDown", "ArrowUp"].includes(e.key)) return;

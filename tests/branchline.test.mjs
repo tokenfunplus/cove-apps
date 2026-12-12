@@ -10,7 +10,7 @@ import {
   record,
   sample,
   selection,
-} from "../apps/cove/branchline/versions/1.4.0/package/maps.js";
+} from "../apps/cove/branchline/versions/1.4.1/package/maps.js";
 
 test("page title, heading hierarchy and verbatim evidence survive mapping", () => {
   const input = selection({
@@ -168,4 +168,58 @@ test("a reviewed branch survives later edits and fits the single-selection budge
     for (const point of multilingual.routes[i].stops)
       assert.ok(multilingual.text.includes(point.quote));
   }
+});
+
+test("a detailed overview keeps all eight sections and thirty-two traceable ideas", () => {
+  const topics = Array.from({ length: 8 }, (_, i) => "Track " + (i + 1));
+  const text = topics
+    .map(
+      (name, i) =>
+        "## " +
+        name +
+        "\n" +
+        Array.from(
+          { length: 4 },
+          (_, j) =>
+            "Item " + (j + 1) + ": Check condition " + i + "-" + j + ".",
+        ).join("\n"),
+    )
+    .join("\n\n");
+  const input = selection({ text, title: "Opening day" }),
+    rows = evidence(text);
+  const expected = topics.map((name) => ({ name, count: 4 }));
+  const reply = rows
+    .map(
+      ({ group }, i) =>
+        i + 1 + ". | S" + i + " | " + group + " | Finding " + i + " |",
+    )
+    .join("\n");
+  for (const map of [makeMap(input), modelMap(input, rows, reply)]) {
+    assert.deepEqual(
+      map.routes.map((r) => ({ name: r.name, count: r.stops.length })),
+      expected,
+    );
+    const quotes = map.routes.flatMap((r) => r.stops.map((s) => s.quote));
+    assert.deepEqual(
+      quotes,
+      rows.map((r) => r.quote),
+    );
+    assert.equal(new Set(quotes).size, 32);
+    for (const [i, r] of map.routes.entries())
+      assert.deepEqual(readRecord(record(map, i, "en")).stops, r.stops);
+  }
+});
+
+test("source IDs stay unique when a detailed reply mixes tables and headings", () => {
+  const input = selection({ text: "Rain fell. Wind rose. Snow melted." });
+  const rows = evidence(input.text);
+  const result = modelMap(
+    input,
+    rows,
+    "S99 | Weather | Invalid\nS0 | Rain | Showers\n## Weather\n- Repeat (S0)\nS2 | Snow | Thaw\nS1 | Wind | Gusts",
+  );
+  assert.deepEqual(
+    result.routes.map((r) => r.stops[0].label),
+    ["Showers", "Thaw", "Gusts"],
+  );
 });

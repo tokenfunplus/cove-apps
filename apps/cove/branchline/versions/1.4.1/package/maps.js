@@ -1,4 +1,6 @@
 export const MAX_TEXT = 12000;
+const MAX_BRANCHES = 12;
+const MAX_BRANCH_IDEAS = 8;
 const examples = {
   en: [
     "How seeds travel",
@@ -179,16 +181,22 @@ export function makeMap(input) {
   if (groups.length === 1 && !groups[0].name && groups[0].quotes.length > 2) {
     const quotes = groups[0].quotes,
       size = Math.ceil(
-        quotes.length / Math.min(5, Math.ceil(quotes.length / 2)),
+        quotes.length /
+          (quotes.length <= 10
+            ? Math.ceil(quotes.length / 2)
+            : Math.min(
+                MAX_BRANCHES,
+                Math.max(5, Math.ceil(quotes.length / 5)),
+              )),
       );
     groups = Array.from(
       { length: Math.ceil(quotes.length / size) },
       (_, i) => ({ name: "", quotes: quotes.slice(i * size, (i + 1) * size) }),
     );
   }
-  const routes = spread(groups, 6).map(({ name, quotes }) => ({
+  const routes = spread(groups, MAX_BRANCHES).map(({ name, quotes }) => ({
     name: headline(name || quotes[0].split(/[,;:，；：–—]/u)[0]),
-    stops: spread(quotes, 3).map((s) => ({
+    stops: spread(quotes, MAX_BRANCH_IDEAS).map((s) => ({
       label: headline(s.split(/[:：]/u)[0] || s),
       quote: Array.from(s).slice(0, 240).join(""),
     })),
@@ -227,6 +235,15 @@ export function groupingPrompt(rows) {
     !/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(
       sourceLetters,
     );
+  if (rows.length > 18) {
+    const request = han
+      ? "Write extremely brief Chinese labels for a mind map, one for every source row. Keep the original topic in each row. Use at most EIGHT Chinese characters for each label, like a button on a small screen. Preserve numbers or conditions if they are essential. Do not just copy the full note. If the input has no topic tags, assign recurring topics."
+      : "Create a detailed mind map in the source language. Keep each distinct excerpt as a concise idea. Reuse supplied topic tags or group related passages under the same topic name. Preserve quantities, conditions and open questions. Use only the supplied facts.";
+    const format = han
+      ? "Return the complete table in Chinese: ID | 主题 | 八字以内的节点名."
+      : "Return one table row per excerpt in source order: source ID | topic | short idea name. No introduction.";
+    return [request, data, format].join("\n\n");
+  }
   const language = han ? "Chinese" : "source-language";
   return (
     "Read the following notes and write a CONCISE " +
@@ -242,9 +259,26 @@ export function groupingPrompt(rows) {
 export function modelMap(input, rows, reply) {
   const routes = new Map(),
     used = new Set();
+  function addIdea(id, topic, label) {
+    if (!rows[id] || used.has(id) || !topic || !label) return;
+    const name = short(topic, 45);
+    if (!routes.has(name) && routes.size >= MAX_BRANCHES) return;
+    const stops = routes.get(name) || [];
+    if (stops.length >= MAX_BRANCH_IDEAS) return;
+    used.add(id);
+    stops.push({ label: short(label, 32), quote: rows[id].quote });
+    routes.set(name, stops);
+  }
   let name = "";
   for (const line of reply.split(/\r?\n/u)) {
     const clean = line.trim().replace(/\*\*|__/gu, "");
+    const cells = clean.match(
+      /^(?:\d+[.)]\s*)?\|?\s*S(\d+)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|?$/iu,
+    );
+    if (cells) {
+      addIdea(Number(cells[1]), cells[2].trim(), cells[3].trim());
+      continue;
+    }
     const heading = clean.match(/^#{1,6}\s*(.+)/u);
     if (heading) {
       name = short(
@@ -270,12 +304,7 @@ export function modelMap(input, rows, reply) {
     const phrase = bullet
       .slice(leading?.[0].length || 0, trailing ? trailing.index : undefined)
       .trim();
-    if (!phrase || (!routes.has(name) && routes.size >= 6)) continue;
-    const stops = routes.get(name) || [];
-    if (stops.length >= 3) continue;
-    used.add(id);
-    stops.push({ label: short(phrase, 32), quote: rows[id].quote });
-    routes.set(name, stops);
+    addIdea(id, name, phrase);
   }
   if (!used.size) throw Error("source");
   return {

@@ -162,5 +162,9 @@ export function element(tag, cls, text) {
 }
 
 export const routeCode = (index) => String(index + 1).padStart(2, "0");
-export const stationCode = (route, stop) =>
-  routeCode(route) + String.fromCharCode(65 + stop);
+export function stationCode(route, stop) {
+  let suffix = "";
+  for (let n = stop + 1; n > 0; n = Math.floor((n - 1) / 26))
+    suffix = String.fromCharCode(65 + ((n - 1) % 26)) + suffix;
+  return routeCode(route) + suffix;
+}

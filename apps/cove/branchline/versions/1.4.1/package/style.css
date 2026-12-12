@@ -1206,3 +1206,42 @@ label.mode-option {
     height: 95px;
   }
 }
+
+@media (min-width: 621px) {
+  .bilateral .route-station {
+    max-width: 14%;
+    min-height: 29px;
+    padding: 4px 6px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .bilateral .station {
+    max-width: 23.6%;
+    padding: 3px 3px 3px 8px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .bilateral .on-left {
+    transform: translate(-100%, -50%);
+    flex-direction: row-reverse;
+    text-align: right;
+  }
+  .bilateral .station.on-left {
+    padding: 3px 8px 3px 3px;
+  }
+  .bilateral .station.on-left::before {
+    left: 100%;
+  }
+}
+@media (max-width: 620px) {
+  .bilateral .root-stop {
+    left: 5.4% !important;
+  }
+}
+@media (min-width: 951px) {
+  .shell:has(.bilateral) .inspector {
+    align-self: start;
+    position: sticky;
+    top: 8px;
+  }
+}

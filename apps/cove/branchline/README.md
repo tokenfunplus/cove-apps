@@ -4,6 +4,8 @@ Paste a webpage selection, group it into a mind map, and trace an idea to its or
 
 **Original structure** builds a bounded overview from headings, paragraphs, and sentences on this device. **By topic · AI** asks the model selected in Cove to group related excerpts and paraphrase them as short idea names in the source language. The editor suggests a method based on the pasted text. Users can change it before selecting **Generate map**. A model failure leaves the passage open for retry. Each idea links to an excerpt supplied by the app through a checked source identifier.
 
+Long selections can span up to twelve branches with eight ideas per branch. The model reviews up to 48 sampled excerpts. Larger maps put branches on both sides of the source in a wide window. The panel provides a compact branch list.
+
 **Edit idea** changes the selected label or moves the idea and its original quotation to another branch. **Edit branch** changes its name or position. **Save map** keeps the edits locally. Rebuilding from source creates a fresh preview. Previously shared snapshots retain their saved names and quotations.
 
 **Read a webpage** uses the host's reviewed public page reader. Saved maps and language preferences live in the installed copy's SQLite database.
