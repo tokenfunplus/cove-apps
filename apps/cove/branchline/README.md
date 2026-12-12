@@ -25,3 +25,11 @@ The Chat result and Chrome selection flows are documented in [Branchline in Cove
 ## Compatibility
 
 Authored against the Cove beta.22 kit. The oldest targeted host is beta.18, which introduced reviewed webpage reading. The archive has no runtime dependencies or network-loaded resources. Run `node --test tests/branchline.test.mjs` from the repository root for the mapping and snapshot tests.
+
+Branchline 1.8 adds a direct Chrome selection action, local draft recovery,
+library renaming, source review and an on-device revision preview for one
+branch, plus diagram navigation and PNG export. **Open in Branchline** requires
+Ask Cove 0.4 and a matching Cove host. The selection opens as an editable local
+draft. The application asks for a generation only after the reader chooses a
+generation or branch revision action. View recovered drafts in **Library**.
+Supported hosts confirm a full-map or selected-branch PNG download.

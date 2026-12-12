@@ -12,9 +12,9 @@ import {
   sample,
   selection,
   subgroups,
-} from "../apps/cove/branchline/versions/1.7.1/package/maps.js";
+} from "../apps/cove/branchline/versions/1.8.0/package/maps.js";
 
-import { addIdea, findIdeas, markdownOutline, removeIdea, unusedQuotes } from "../apps/cove/branchline/versions/1.7.1/package/library.js";
+import { addIdea, branchRevision, findIdeas, markdownOutline, removeIdea, unusedQuotes } from "../apps/cove/branchline/versions/1.8.0/package/library.js";
 
 test("a panel starts at the selected excerpt and edits an independent copy", () => {
   const input = {
@@ -364,4 +364,17 @@ test("moving a sub-branch keeps all exact quotes together and drops its empty pa
   assert.deepEqual(copy.map.routes[copy.route].stops.slice(-2).map((s) => s.quote), ["Print arrows.", "Follow safety rules."]);
   assert.equal(copy.map.routes[copy.route].stops[copy.stop].subtopic, "Wayfinding");
   assert.equal(original.routes[0].stops.length, 2);
+});
+
+test("a branch proposal keeps the exact originals and skips invented source IDs", () => {
+  const original = [
+    { label: "Doors", quote: "Doors open at nine." },
+    { label: "Audio", quote: "Sound check is still pending." },
+  ];
+  const reply = "- S0 | Access | Doors at nine\nS123 | Other | Unsupported\nS0 | Other | Duplicate";
+  assert.deepEqual(branchRevision(original, reply), [
+    { label: "Doors at nine", quote: original[0].quote, subtopic: "Access" },
+    original[1],
+  ]);
+  assert.equal(branchRevision(original, "S14 | Elsewhere | Unrelated"), null);
 });
