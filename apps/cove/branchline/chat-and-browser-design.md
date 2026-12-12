@@ -45,3 +45,18 @@ For an empty selection, invite the reader to select text. For a selection above 
 | Chrome capture | Use a real selection on a public and an authenticated page with the installed extension. Confirm the domain, optional link and exact text at review. Try an existing draft, a new conversation, cancel, duplicate delivery and a closed tab. Verify the requested graph appears only in the chosen conversation after Send. |
 
 Local approval requires the matching Chat host, Mini App and extension. Install the extension as an unpacked build and pair it with the preview host in **Settings → General → Chrome extension**. The Mini App package can also open as a standalone workspace.
+
+## Package compatibility
+
+Branchline 1.8.1 declares Cove beta.18 as its minimum installation version. **Original
+structure** runs offline, and **By topic · AI** uses a managed on-device model
+on a compatible host. The first store release needs a Cove author kit matching
+the released host that provides saved Chat maps, direct Chrome selections, and
+PNG downloads. Earlier package sources in `local-previews/` support upgrade
+checks.
+
+With Ask Cove 0.4 and a compatible host, **Open in Branchline** stages an
+editable passage in the Chrome sidebar and acknowledges the selection after
+the App has saved its local draft. Generation requires an explicit action in
+Branchline. Saved maps and drafts belong to the same installed copy in Chrome
+and Cove.
