@@ -52,7 +52,7 @@ Branchline 1.8.1 declares Cove beta.18 as its minimum installation version. **Or
 structure** runs offline, and **By topic · AI** uses a managed on-device model
 on a compatible host. The first store release needs a Cove author kit matching
 the released host that provides saved Chat maps, direct Chrome selections, and
-PNG downloads. Build the local candidate from `development/branchline/1.8.1/package` with the
+PNG downloads. Build the local candidate from `apps/cove/branchline/versions/1.8.1/package` with the
 beta.18 author CLI.
 
 With Ask Cove 0.4 and a compatible host, **Open in Branchline** stages an

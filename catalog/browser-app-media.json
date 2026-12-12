@@ -1248,6 +1248,47 @@
           }
         ]
       }
+    },
+    "cove/branchline": {
+      "screenshots": {
+        "1.8.1": [
+          {
+            "path": "/mini-apps/cove/branchline/1.8.1/source-linked-map-1f49c72f7312.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A sixteen-idea map of a neighborhood book fair with an original excerpt beside the map.",
+            "caption": "Explore a multi-level map and read the original passage beside it.",
+            "sha256": "1f49c72f73125adf5a2f140f2a18997d5c794aecfff7d7cf691356afbde8aeae",
+            "bytes": 179458
+          },
+          {
+            "path": "/mini-apps/cove/branchline/1.8.1/edit-an-idea-f383e5309270.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "The Branchline editor in dark mode with a selected idea and its source excerpt.",
+            "caption": "Rename ideas and move them between branches while keeping the original passage in view.",
+            "sha256": "f383e5309270799dde44293a4e45bed32d0dc55309c3e0095f900e4ed8052f5f",
+            "bytes": 108570
+          },
+          {
+            "path": "/mini-apps/cove/branchline/1.8.1/local-map-library-28575ce6ef46.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "The Branchline local library with three saved mind maps and the book fair map open.",
+            "caption": "Reopen saved maps and continue editing.",
+            "sha256": "28575ce6ef463bd84a00d901cf53f076b8e0180b2b6a0ebf3457573f34ff34e4",
+            "bytes": 93876
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/branchline/1.8.1/branchline-cover-ef837a3f7af4.webp",
+        "width": 2880,
+        "height": 1620,
+        "alt": "Branchline on a dark background with coral, amber, and violet lines linking a source to three branches.",
+        "sha256": "ef837a3f7af44cd2f37a6f06f76dac2e3672582c35721682d4751d6c2e61203f",
+        "bytes": 92374
+      }
     }
   }
 }
