@@ -2102,6 +2102,62 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "personal-practice",
+        "app": "kaiwa",
+        "name": "kaiwa",
+        "description": "Meet twelve Japanese conversation partners, speak or type in the scene, and keep a personal phrasebook.",
+        "version": "0.6.0",
+        "min_host_version": "0.1.0-beta.21",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "speech.record",
+          "speech.speak",
+          "images.generate",
+          "chat.attach"
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "practice.context"
+        },
+        "actions": [
+          {
+            "name": "practice.context",
+            "description": "Review recent learner lines, field notes, and saved expressions for Chat",
+            "inputSchema": {
+              "type": "object",
+              "properties": {}
+            }
+          }
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.21",
+      "category": "Education",
+      "artwork": "kaiwa",
+      "features": [
+        "Speak or type in twelve illustrated Japanese settings, from a midnight convenience store to a rooftop observatory.",
+        "Listen first, reveal subtitles when you want them, and ask for a hint that follows the latest reply.",
+        "Review grammar, word choices and more natural alternatives alongside your original line.",
+        "Save useful phrases to a local notebook and attach selected practice lines, field notes or expressions to a Cove Chat draft.",
+        "Use the interface and coaching explanations in English, Korean, Simplified Chinese or Spanish."
+      ],
+      "sections": [
+        "Conversation scenes",
+        "Listening and speaking practice",
+        "Field notes",
+        "Phrase notebook"
+      ],
+      "download_url": "/apps/personal-practice/kaiwa/0.6.0.coveapp",
+      "digest": "5471ae2cd5acf952065b26e2f703d6cbff6b1a89dd6c4151f7567160b9be4e23",
+      "source_digest": "fe3485eb5102ff76642cb71fa384a1f9c7bc2f2777f4ecc8013a2d4673267efb",
+      "bytes": 11272106,
+      "package_blob_path": "mini-app-packages/personal-practice/kaiwa/0.6.0/5471ae2cd5acf952065b26e2f703d6cbff6b1a89dd6c4151f7567160b9be4e23/0.6.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "cove",
         "app": "product-image-studio",
         "name": "Product Image Studio",
@@ -3440,6 +3496,9 @@
       "epoch-studio/epoch": [
         "study-review",
         "educational-games",
+        "language-learning"
+      ],
+      "personal-practice/kaiwa": [
         "language-learning"
       ],
       "personal-tools/chirp-deck": [

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#292e26">
+  <title>kaiwa</title><link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css">
+  <script>if (location.protocol !== 'file:') document.write('<script src="/cove-sdk.js"><\/script>');</script>
+  <script src="scenes.js" defer></script><script src="i18n.js" defer></script><script src="learning.js" defer></script><script src="practice.js" defer></script><script src="context.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+  <header class="mast"><div class="bar"><a class="brand" href="#studio" aria-label="Kaiwa"><span class="seal" aria-hidden="true">会</span><b>kaiwa</b></a>
+    <nav aria-label="Navigation"><button id="nav-studio" class="nav" data-i>Scenes</button><button id="nav-book" class="nav"><span data-i>Notebook</span> <span id="book-count"></span></button></nav>
+    <div class="language"><span data-icon="globe"></span><button class="pick-trigger" id="language" aria-label="Interface language"></button></div>
+    <button id="settings" class="square" aria-label="Model and voice settings" title="Model and voice settings" data-icon="settings"></button>
+  </div></header>
+  <main id="studio">
+    <section class="work" aria-labelledby="scene-title"><div class="stage-wrap">
+      <div class="stage-left"><div class="backdrop"><img id="hero-img" alt=""><div class="shade"></div></div>
+        <div class="scene-heading"><div class="place-row"><span id="place"></span><span aria-hidden="true">/</span><span lang="ja" id="scene-jp"></span></div>
+          <h1 id="scene-title"></h1><p id="hook"></p></div>
+        <div class="conversation"><p id="learner-said" hidden></p>
+          <div class="speaker"><span class="speaker-label"><i></i><b id="speaker"></b><span id="person"></span></span><div>
+            <button id="translate" class="mini" title="Show opening translation" aria-label="Show opening translation" data-icon="translation"></button>
+            <button id="listen" class="mini" title="Listen to this line" aria-label="Listen to this line" data-icon="volume"><span hidden data-i id="listen-label">Listen to this line</span></button></div></div>
+          <button id="reveal" class="text-btn reveal" data-i hidden>Show subtitles</button><p id="line" lang="ja" aria-live="polite"></p><p id="gloss" hidden></p>
+          <div id="composer"><label class="sr" for="draft" data-i>Your Japanese reply</label><textarea id="draft" rows="1" maxlength="350" lang="ja"></textarea>
+            <button id="send" class="send" aria-label="Send reply" title="Send reply" data-icon="arrow" hidden></button><button id="call" class="mic"></button></div>
+          <div id="activity" hidden><span id="signal" aria-hidden="true"></span><span id="notice" role="status"></span><button id="finish-turn" class="text-btn" data-i hidden>Finish turn</button><button id="cancel" class="text-btn" data-i hidden>Cancel</button><button id="stop" class="text-btn" data-i hidden>Stop audio</button></div>
+        </div>
+      </div>
+      <div class="rail"><div class="stage-tools"><button class="tool end-practice" id="end-practice" data-i>End practice</button><button id="scene-info" class="tool" aria-label="Scene direction and artwork" title="Scene direction and artwork" data-icon="art"></button><button id="history" class="tool" aria-label="Conversation transcript" title="Conversation transcript" data-icon="history"></button></div>
+        <aside class="side"><div class="coach-head"><h2><span data-icon="pen"></span><span data-i>Field notes</span></h2><button id="coach-switch" class="switch" role="switch" aria-label="Quiet grammar coaching"></button></div>
+          <div id="guide-tabs" class="guide-tabs"></div><div id="coach-page"><div class="coach-content"><div class="section-label" data-i>Quiet corrections</div><div id="notes" aria-live="polite"></div></div>
+          <div class="phrase-section"><div class="section-label" data-i>A way to begin</div><button id="hint-more" class="bare"></button><p lang="ja" id="phrase"></p><p id="meaning"></p><button class="bare" id="kana" aria-expanded="false" data-i>Reading</button><p hidden lang="ja" id="reading"></p><div class="phrase-actions"><button id="use" class="bare"><span data-i>Try this line</span><span data-icon="arrow"></span></button><button id="save" class="mini" aria-label="Save starter to notebook" title="Save starter to notebook" data-icon="bookmark"></button></div></div>
+        </div><div id="guide-page" hidden></div><div id="ask-panel" hidden><div id="answers"></div><label class="sr" for="ask-input" data-i>Ask the coach</label><textarea id="ask-input" maxlength="350" rows="2"></textarea><button id="ask-send" class="light" data-i>Ask</button><p id="ask-status" role="status"></p></div><div class="annotation" id="annotation" aria-live="polite"></div></aside></div>
+    </div></section>
+    <section id="library" class="library" aria-labelledby="library-title"><div class="library-head"><div><div class="kicker"><i></i><span data-i>Explore Japan</span></div><h2 id="library-title"><span data-i>Scene library</span> <small id="scene-count">12</small></h2></div><div class="filters" id="filters" aria-label="Filter scenes"></div></div><div id="cards" class="cards"></div><p id="mode" class="mode"></p></section>
+  </main>
+  <div id="overlay" hidden><section id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"><div class="sheet-head"><span class="brand-text">kaiwa</span><button class="mini" id="close-sheet" aria-label="Close" data-icon="close"></button></div><h2 id="sheet-title"></h2><div id="sheet-body"></div></section></div>
+</body></html>

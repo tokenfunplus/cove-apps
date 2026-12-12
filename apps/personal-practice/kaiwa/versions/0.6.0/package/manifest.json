@@ -1,0 +1,23 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "personal-practice",
+  "app": "kaiwa",
+  "name": "kaiwa",
+  "description": "Meet twelve Japanese conversation partners, speak or type in the scene, and keep a personal phrasebook.",
+  "version": "0.6.0",
+  "min_host_version": "0.1.0-beta.21",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": ["ai.generate", "speech.record", "speech.speak", "images.generate", "chat.attach"],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "practice.context"
+  },
+  "actions": [
+    {
+      "name": "practice.context",
+      "description": "Review recent learner lines, field notes, and saved expressions for Chat",
+      "inputSchema": {"type": "object", "properties": {}}
+    }
+  ]
+}
