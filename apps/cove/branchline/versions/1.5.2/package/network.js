@@ -3,34 +3,12 @@ import { button, element, routeCode, stationCode } from "./words.js";
 
 const namespace = "http://www.w3.org/2000/svg";
 
-function layer(name, height, lastX, startX = 54) {
+function layer(name, height) {
   const svg = document.createElementNS(namespace, "svg");
   svg.setAttribute("class", "tracks " + name);
   svg.setAttribute("viewBox", "0 0 1000 " + height);
   svg.setAttribute("preserveAspectRatio", "none");
   svg.setAttribute("aria-hidden", "true");
-  const defs = document.createElementNS(namespace, "defs");
-  const gradient = document.createElementNS(namespace, "linearGradient");
-  gradient.id = "active-path-" + name;
-  gradient.setAttribute("gradientUnits", "userSpaceOnUse");
-  gradient.setAttribute("x1", String(startX));
-  gradient.setAttribute("spreadMethod", "reflect");
-  gradient.setAttribute("x2", String(lastX));
-  // Shared diagram coordinates keep the color continuous across adjoining paths.
-  for (const [offset, color] of [
-    [0, "coral"],
-    [0.38, "orange"],
-    [0.69, "orchid"],
-    [1, "violet"],
-  ]) {
-    const stop = document.createElementNS(namespace, "stop");
-    stop.setAttribute("offset", String(offset));
-    stop.setAttribute("stop-color", "var(--flow-" + color + ")");
-    gradient.append(stop);
-  }
-  defs.append(gradient);
-  svg.append(defs);
-  svg.style.setProperty("--active-stroke", "url(#" + gradient.id + ")");
   return svg;
 }
 
@@ -99,8 +77,8 @@ export function drawNetwork(host, map, lang, pick) {
     subfork = bilateral ? 721 : 537;
   const mainEnd = nested ? (bilateral ? 680 : 431) : bilateral ? 701 : 490;
   const subEnd = bilateral ? 814 : 687;
-  const wide = layer("wide", height, leaf, origin);
-  const compact = layer("compact", compactHeight, 320);
+  const wide = layer("wide", height);
+  const compact = layer("compact", compactHeight);
   diagram.append(wide, compact);
   const center = height / 2;
   let top = bilateral ? (height - leftHeight) / 2 : 11;

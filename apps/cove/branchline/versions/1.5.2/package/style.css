@@ -3,81 +3,73 @@
 }
 html {
   color-scheme: light;
-  --page: #fff7f6;
-  --panel: #fffafb;
-  --inset: #f4eaf4;
-  --ink: #24142e;
-  --muted: #614a68;
-  --border: #e6cfdc;
-  --accent: #832461;
-  --button: #ff628d;
-  --on-button: #2d102c;
-  --focus: #591cc0;
-  --map-bg: #fff1f0;
-  --map-dot: #5e2e7735;
-  --trace: #815986;
-  --coral: #8b164c;
-  --orange: #793407;
-  --violet: #43259a;
-  --coral-paper: #ffc4da;
-  --orange-paper: #ffd1a5;
-  --violet-paper: #ded4ff;
-  --paint-coral: #ff468b;
-  --paint-orange: #ffa147;
-  --paint-orchid: #ed62c1;
-  --paint-violet: #7765f9;
-  --ribbon: linear-gradient(
-    105deg,
-    var(--paint-coral),
-    var(--paint-orange) 38%,
-    var(--paint-orchid) 69%,
-    var(--paint-violet)
+  --page: #f6f5f3;
+  --panel: #fffefc;
+  --inset: #f0eeec;
+  --ink: #272631;
+  --muted: #62616c;
+  --border: #dedcd9;
+  --accent: #8d4552;
+  --button: #984951;
+  --on-button: #fffaf6;
+  --focus: #5354a0;
+  --map-bg: #fcfaf7;
+  --canvas-cool: #ecebf4;
+  --map-dot: #62596e20;
+  --trace: #7d7885;
+  --wire-tint: 80%;
+  --coral: #a34759;
+  --orange: #93511f;
+  --violet: #635097;
+  --coral-paper: #f8e8e8;
+  --orange-paper: #f8ecdf;
+  --violet-paper: #eeebf7;
+  --sky: linear-gradient(
+    103deg,
+    #ee9c9f,
+    #f4bc96 29%,
+    #deb5c6 58%,
+    #abaddd
   );
-  --ribbon-ink: #21112e;
-  --flow-coral: #c4105c;
-  --flow-orange: #aa3804;
-  --flow-orchid: #a5177d;
-  --flow-violet: #4926cc;
-  --wash: 32%;
-  --bloom: 50%;
-  --heading-from: #42203d;
-  --heading-to: #45258f;
-  --depth: #551d5418;
+  --on-tone: #fffefd;
+  --depth: #3126330b;
   --tone: var(--violet);
   --paper: var(--violet-paper);
-  --display: "Avenir Next", -apple-system, BlinkMacSystemFont, sans-serif;
+  --display: "Avenir Next", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 html[data-cove-theme="dark"] {
   color-scheme: dark;
-  --flow-coral: #ff619b;
-  --flow-orange: #ffae5a;
-  --flow-orchid: #ff80d7;
-  --flow-violet: #a99aff;
-  --wash: 32%;
-  --bloom: 41%;
-  --heading-from: #ffdfd4;
-  --heading-to: #e0d9ff;
-  --depth: #09041058;
-  --page: #151125;
-  --panel: #21182e;
-  --inset: #342240;
-  --ink: #fff4fb;
-  --muted: #d2bdd5;
-  --border: #523657;
-  --accent: #ffc1de;
-  --button: #ff739c;
-  --on-button: #2d102c;
-  --focus: #ffe0f4;
-  --map-bg: #1b122f;
-  --map-dot: #f0c1ef38;
-  --trace: #d0abdb;
-  --coral: #ffabc8;
-  --orange: #ffc083;
-  --violet: #cfc4ff;
-  --coral-paper: #632344;
-  --orange-paper: #5d351f;
-  --violet-paper: #423074;
+  --page: #17171d;
+  --panel: #202027;
+  --inset: #2b2b33;
+  --ink: #f4f1f0;
+  --muted: #b8b6bf;
+  --border: #3b3b46;
+  --accent: #e8a29e;
+  --button: #e7a199;
+  --on-button: #302023;
+  --focus: #c4b9ff;
+  --map-bg: #202027;
+  --canvas-cool: #282938;
+  --map-dot: #d1c8e119;
+  --trace: #97929e;
+  --wire-tint: 65%;
+  --coral: #e8a1a9;
+  --orange: #e9b082;
+  --violet: #b7a9e6;
+  --coral-paper: #3a2b33;
+  --orange-paper: #3b302b;
+  --violet-paper: #343141;
+  --sky: linear-gradient(
+    103deg,
+    #8b4f5b,
+    #8b5945 29%,
+    #684e65 58%,
+    #525683
+  );
+  --on-tone: #24212a;
+  --depth: #08080c26;
 }
 body {
   margin: 0;
@@ -123,13 +115,12 @@ textarea:focus-visible {
   z-index: 3;
 }
 button.primary {
-  background: linear-gradient(108deg, var(--button), #ffad60);
+  background: var(--button);
   color: var(--on-button);
   border-color: transparent;
 }
 button.primary:hover:not(:disabled) {
-  box-shadow: inset 0 0 0 1px
-    color-mix(in srgb, var(--on-button) 35%, transparent);
+  background: color-mix(in srgb, var(--button) 92%, var(--on-button));
 }
 [hidden] {
   display: none !important;
@@ -235,18 +226,11 @@ button.primary:hover:not(:disabled) {
   overflow-wrap: anywhere;
   margin: 5px 0 6px;
   text-wrap: balance;
-  color: var(--heading-from);
+  color: var(--ink);
 }
-@supports (background-clip: text) {
-  .intro h1 {
-    background: linear-gradient(
-      108deg,
-      var(--heading-from) 12%,
-      var(--heading-to)
-    );
-    background-clip: text;
-    color: transparent;
-  }
+.intro h1:lang(zh-CN),
+.route-info h2:lang(zh-CN) {
+  letter-spacing: -0.035em;
 }
 .intro p {
   color: var(--muted);
@@ -282,8 +266,18 @@ button.primary:hover:not(:disabled) {
   border: 1px solid var(--border);
   border-radius: 15px;
   overflow: hidden;
-  background: var(--map-bg);
-  box-shadow: 0 5px 18px var(--depth);
+  background: radial-gradient(ellipse at 100% 100%, var(--canvas-cool), transparent 70%), var(--map-bg);
+  box-shadow: 0 3px 12px var(--depth);
+}
+/* A continuous band of color fades behind the first rows of the diagram. */
+.board::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(92px, 18vw, 205px);
+  pointer-events: none;
+  background: var(--sky);
+  mask-image: linear-gradient(#000 0%, #000d 22%, #0003 62%, transparent);
 }
 .boardhead,
 .boardfoot {
@@ -294,17 +288,7 @@ button.primary:hover:not(:disabled) {
 }
 .boardhead {
   min-height: 52px;
-  border-bottom: 1px solid var(--border);
-  background: var(--panel);
-}
-.boardhead::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 -1px;
-  height: 2px;
-  background: var(--ribbon);
-  z-index: 1;
-  pointer-events: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
 }
 .boardhead .kicker {
   font: 680 16px/1.3 var(--display);
@@ -322,45 +306,8 @@ button.primary:hover:not(:disabled) {
   display: grid;
   align-items: center;
   padding: 22px clamp(12px, 2vw, 28px);
-  background:
-    radial-gradient(circle, var(--map-dot) 0.8px, transparent 1.1px) center/19px
-      19px,
-    radial-gradient(
-      ellipse at 31% 16%,
-      color-mix(in srgb, var(--paint-orange) var(--bloom), transparent),
-      transparent 58%
-    ),
-    radial-gradient(
-      ellipse at 81% 35%,
-      color-mix(
-        in srgb,
-        var(--paint-orchid) calc(var(--bloom) / 2),
-        transparent
-      ),
-      transparent 56%
-    ),
-    linear-gradient(
-      112deg,
-      color-mix(
-          in srgb,
-          var(--paint-coral) calc(var(--wash) * 1.4),
-          var(--map-bg)
-        )
-        0%,
-      color-mix(in srgb, var(--paint-coral) var(--wash), var(--map-bg)) 26%,
-      color-mix(
-          in srgb,
-          var(--paint-orchid) calc(var(--wash) * 0.73),
-          var(--map-bg)
-        )
-        64%,
-      color-mix(
-          in srgb,
-          var(--paint-violet) calc(var(--wash) * 1.46),
-          var(--map-bg)
-        )
-        100%
-    );
+  position: relative;
+  background: radial-gradient(circle, var(--map-dot) 0.65px, transparent 0.95px) center/22px 22px;
 }
 .diagram {
   position: relative;
@@ -375,20 +322,15 @@ button.primary:hover:not(:disabled) {
 }
 .tracks path {
   fill: none;
-  stroke: color-mix(in srgb, var(--tone) 70%, var(--map-bg));
-  stroke-width: 2px;
+  stroke: color-mix(in srgb, var(--tone) var(--wire-tint), var(--map-bg));
+  stroke-width: 1.65px;
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
 .tracks path.active {
-  stroke: var(--active-stroke);
-  stroke-width: 4.25px;
-}
-html[data-cove-theme="dark"] .tracks path.active {
-  filter: drop-shadow(
-    0 0 3px color-mix(in srgb, var(--flow-orchid) 54%, transparent)
-  );
+  stroke: var(--tone);
+  stroke-width: 3.25px;
 }
 .tracks.compact,
 .mini-route {
@@ -400,11 +342,8 @@ html[data-cove-theme="dark"] .tracks path.active {
   height: 35px;
   transform: translate(-50%, -50%);
   background: var(--panel);
-  border: 1.5px solid transparent;
-  border-radius: 6px;
-  background:
-    linear-gradient(var(--panel), var(--panel)) padding-box,
-    var(--ribbon) border-box;
+  border: 1.5px solid var(--trace);
+  border-radius: 7px;
   box-shadow: 0 2px 7px var(--depth);
 }
 .root-stop:after {
@@ -532,7 +471,7 @@ html[data-cove-theme="dark"] .tracks path.active {
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 15px;
-  box-shadow: 0 5px 18px var(--depth);
+  box-shadow: 0 3px 12px var(--depth);
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -593,12 +532,7 @@ html[data-cove-theme="dark"] .tracks path.active {
   font-size: 12px;
 }
 .stop[aria-pressed="true"] {
-  background: linear-gradient(
-    105deg,
-    var(--paper),
-    color-mix(in srgb, var(--paper) 55%, var(--panel))
-  );
-
+  background: var(--paper);
   color: var(--ink);
   box-shadow: inset 3px 0 var(--tone);
 }
@@ -615,11 +549,7 @@ html[data-cove-theme="dark"] .tracks path.active {
 .evidence {
   grid-area: proof;
   min-width: 0;
-  background: linear-gradient(
-    140deg,
-    color-mix(in srgb, var(--paper) 32%, var(--panel)),
-    var(--panel) 78%
-  );
+  background: color-mix(in srgb, var(--inset) 42%, var(--panel));
   border-top: 1px solid var(--border);
   padding: 18px 21px;
   display: flex;
@@ -781,7 +711,7 @@ textarea::placeholder {
 }
 .card {
   border: 1px solid var(--border);
-  border-inline-start: 3px solid var(--coral);
+  border-inline-start: 3px solid var(--tone);
   border-radius: 12px;
   background: var(--panel);
   max-width: 950px;
@@ -792,11 +722,9 @@ textarea::placeholder {
   padding: 10px 15px;
   border-bottom: 1px solid var(--border);
   background: linear-gradient(
-    105deg,
-    color-mix(in srgb, var(--coral-paper) 32%, var(--panel)),
-    var(--panel) 54%,
-    color-mix(in srgb, var(--violet-paper) 36%, var(--panel))
-  );
+      color-mix(in srgb, var(--panel) 60%, transparent),
+      color-mix(in srgb, var(--panel) 83%, transparent)
+    ), var(--sky);
 }
 .card header .brand {
   font-size: 18px;
@@ -884,34 +812,29 @@ textarea::placeholder {
   --paper: var(--violet-paper);
 }
 .route-station {
-  --map-label-border: color-mix(in srgb, var(--tone) 34%, var(--paper));
+  --map-label-border: color-mix(in srgb, var(--tone) 27%, var(--paper));
 }
 .route-station.current,
 .mini-route[aria-pressed="true"],
 .board .route-station.current:hover:not(:disabled),
 .board .mini-route[aria-pressed="true"]:hover:not(:disabled),
-#routes button[aria-pressed="true"],
-#sourceCode {
-  color: var(--ribbon-ink);
-  background: var(--ribbon);
-}
-.route-station.current {
+#routes button[aria-pressed="true"] {
+  color: var(--on-tone);
+  background: var(--tone);
   border-color: var(--tone);
 }
 .station[aria-pressed="true"] {
-  background:
-    linear-gradient(var(--paper), var(--paper)) padding-box,
-    var(--ribbon) border-box;
-  border-color: transparent;
+  background: var(--paper);
+  border-color: var(--tone);
 }
 .root-stop:before {
   content: "";
   position: absolute;
   inset: 8px 6px;
   background:
-    linear-gradient(var(--coral), var(--coral)) 0 0/100% 2px,
-    linear-gradient(var(--orange), var(--orange)) 0 50%/74% 2px,
-    linear-gradient(var(--violet), var(--violet)) 0 100%/89% 2px;
+    linear-gradient(currentColor, currentColor) 0 0/100% 2px,
+    linear-gradient(currentColor, currentColor) 0 50%/74% 2px,
+    linear-gradient(currentColor, currentColor) 0 100%/89% 2px;
   background-repeat: no-repeat;
 }
 #mapKind,
@@ -920,9 +843,10 @@ textarea::placeholder {
   letter-spacing: 0.09em;
 }
 .boardhead #count {
-  background: var(--inset);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--panel) 62%, transparent);
   padding: 4px 8px;
-  border-radius: 5px;
+  border-radius: 6px;
 }
 @media (min-width: 621px) and (max-width: 950px) {
   .shell {
@@ -1067,6 +991,7 @@ textarea::placeholder {
     display: flex;
     transform: translateY(-50%);
     width: 68%;
+    border-radius: 6px;
     min-height: 27px;
     padding: 1px 3px 1px 9px;
     font-size: 11px;
@@ -1152,7 +1077,7 @@ textarea::placeholder {
   }
   @keyframes acquire {
     from {
-      outline: 5px solid #f4a49b60;
+      outline: 5px solid color-mix(in srgb, var(--tone) 35%, transparent);
       outline-offset: 3px;
     }
     to {
@@ -1388,7 +1313,7 @@ label.mode-option {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    border: 1px solid color-mix(in srgb, var(--tone) 42%, var(--panel));
+    border: 1px solid color-mix(in srgb, var(--tone) 32%, var(--panel));
     border-radius: 6px;
     background: var(--panel);
     color: var(--tone);
