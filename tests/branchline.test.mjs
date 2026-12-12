@@ -11,7 +11,7 @@ import {
   sample,
   selection,
   subgroups,
-} from "../apps/cove/branchline/versions/1.5.0/package/maps.js";
+} from "../apps/cove/branchline/versions/1.5.1/package/maps.js";
 
 test("page title, heading hierarchy and verbatim evidence survive mapping", () => {
   const input = selection({
