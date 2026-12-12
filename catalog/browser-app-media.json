@@ -1216,6 +1216,38 @@
           "bytes": 2130918
         }
       }
+    },
+    "personal-practice/kaiwa": {
+      "cover": {
+        "path": "/mini-apps/personal-practice/kaiwa/0.6.0/cover-6cc3eaf2e7db.webp",
+        "width": 1440,
+        "height": 960,
+        "alt": "Haru pours a cup of coffee in Kaiwa’s illustrated Tokyo kissaten.",
+        "sha256": "6cc3eaf2e7db95591dfd7b6b29ca64dc37277603bedf7f5772018e240fb06ac6",
+        "bytes": 457036
+      },
+      "screenshots": {
+        "0.6.0": [
+          {
+            "path": "/mini-apps/personal-practice/kaiwa/0.6.0/rainy-kissaten-db654d05ae61.webp",
+            "width": 1440,
+            "height": 940,
+            "alt": "Kaiwa's rainy Tokyo café scene with Haru, Japanese subtitles, and a suggested opening line",
+            "caption": "Listen to Haru, reveal the Japanese line when you are ready, and use a hint to begin.",
+            "sha256": "db654d05ae61cd5bc73a46d674a8b6b0b3e4c246d4f2d799139fda7f9e0d5dd5",
+            "bytes": 192078
+          },
+          {
+            "path": "/mini-apps/personal-practice/kaiwa/0.6.0/scene-library-001e852b3238.webp",
+            "width": 1440,
+            "height": 845,
+            "alt": "Kaiwa's illustrated scene library with twelve Japanese places and conversation partners",
+            "caption": "Choose from twelve settings, including a late ramen counter, a coastal train station, and a rooftop observatory.",
+            "sha256": "001e852b323814312b1b2f0150905acfef184dc370405fa85a6a01a71e10367a",
+            "bytes": 190734
+          }
+        ]
+      }
     }
   }
 }
