@@ -1,0 +1,17 @@
+{
+  "channel": "preview",
+  "host_version": null,
+  "category": "Creativity",
+  "artwork": "product-image-studio",
+  "features": [
+    "Preview a locally extracted foreground on checkerboard, light and dark backgrounds with Cove SDK 1.5",
+    "Describe a PNG with a vision model and review the visible details",
+    "Draft a listing title, image alt text and description from verified product facts",
+    "Save listing copy locally, export Markdown or add it to a Cove Chat draft"
+  ],
+  "sections": [
+    "Product details",
+    "Listing copy",
+    "Recent listings"
+  ]
+}

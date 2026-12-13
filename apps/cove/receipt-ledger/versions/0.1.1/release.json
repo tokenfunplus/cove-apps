@@ -1,0 +1,16 @@
+{
+  "channel": "stable",
+  "host_version": "0.1.0-beta.17",
+  "category": "Personal finance",
+  "artwork": "receipt-ledger",
+  "features": [
+    "Read receipt text from a PNG with a vision model, paste a receipt, or import a text file",
+    "Check the merchant, date, currency and exact amount before saving",
+    "Export saved receipts as CSV or add an entry to a Cove Chat draft"
+  ],
+  "sections": [
+    "Receipt source",
+    "Review the receipt",
+    "Recent receipts"
+  ]
+}

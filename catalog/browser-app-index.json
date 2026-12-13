@@ -574,6 +574,44 @@
         "publisher": "cove",
         "app": "duskbell-keep",
         "name": "Duskbell Keep",
+        "description": "Draw your bow, cast frost and defend a medieval watchtower through six waves of pixel monsters.",
+        "version": "1.0.1",
+        "min_host_version": "0.1.0-beta.17",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate"
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.17",
+      "category": "Entertainment",
+      "artwork": "duskbell-keep",
+      "features": [
+        "Aim, hold and release arrows by mouse, touch or keyboard",
+        "Defend the keep through six waves of mosslings, lantern moths, stonebacks and the Hollow King",
+        "Earn points and spend embers on the bow, tower or area frost spell",
+        "Keep a local high score and optionally ask a Cove model for a watch chronicle",
+        "Play in English, Japanese, Simplified Chinese, Spanish, Korean or Russian",
+        "Pixel animation and synthesized sound react to each shot, spell and siege bell"
+      ],
+      "sections": [
+        "The western watch",
+        "The armory",
+        "Watch chronicle"
+      ],
+      "download_url": "/apps/cove/duskbell-keep/1.0.1.coveapp",
+      "digest": "e6abc93244f8675c08e99fb69e17c706ff34ce20b0399e3248cfe2e9f26990a5",
+      "source_digest": "9e05f4298c5946e925131af5d020b8a142398c11ec63739e96ddd293c88f8384",
+      "bytes": 62047,
+      "package_blob_path": "mini-app-packages/cove/duskbell-keep/1.0.1/e6abc93244f8675c08e99fb69e17c706ff34ce20b0399e3248cfe2e9f26990a5/1.0.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "duskbell-keep",
+        "name": "Duskbell Keep",
         "description": "Defend the keep through sixteen waves with enchanted arrows, upgradable troops, and two-phase bosses. Rest at a candlelit pixel-art tavern between battles.",
         "version": "1.3.3",
         "min_host_version": "0.1.0-beta.17",
@@ -1518,6 +1556,65 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "interview-notes",
+        "name": "Interview Notes",
+        "description": "Review a local transcript, organize interview notes, and share exact excerpts with Cove Chat.",
+        "version": "0.1.1",
+        "min_host_version": "0.1.0-beta.17",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "files.save",
+          "files.open"
+        ],
+        "actions": [
+          {
+            "name": "entries.recent",
+            "description": "Choose recent interview notes records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "entries.recent",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A bounded excerpt of a reviewed saved entry."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.17",
+      "category": "Productivity",
+      "artwork": "interview-notes",
+      "features": [
+        "Import a text transcript or paste it into the editor",
+        "Draft findings, follow-up questions and next steps, then review them against the transcript",
+        "Select a verbatim passage for Cove Chat or export the interview as Markdown"
+      ],
+      "sections": [
+        "Interview transcript",
+        "Selected passage",
+        "Review and save"
+      ],
+      "download_url": "/apps/cove/interview-notes/0.1.1.coveapp",
+      "digest": "7081c97542cb6e6363392d48ae4882f7dca0084e95606ee559730dbabe6806c4",
+      "source_digest": "20390bc1015049818f20294e6c074eb9c818ec0a8e5c0db563faee072439f3d5",
+      "bytes": 42461,
+      "package_blob_path": "mini-app-packages/cove/interview-notes/0.1.1/7081c97542cb6e6363392d48ae4882f7dca0084e95606ee559730dbabe6806c4/0.1.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "japanese-review-book",
         "name": "Japanese Review Book",
         "description": "Turn study material into your own questions, review what is due, and keep your progress on this Mac.",
@@ -1622,6 +1719,117 @@
       "digest": "171d9c5f79a955b0575df3b1f7110245cb8e7c545545c11d52398e87b155acf3",
       "source_digest": "3652bc4aa51495b2170bb6fc171275234df3e117bfaecbffcc825adabd26c137",
       "bytes": 11469
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "japanese-review-book",
+        "name": "Japanese Review Book",
+        "description": "Turn study material into your own questions, review what is due, and keep your progress on this Mac.",
+        "version": "2.1.1",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach"
+        ],
+        "actions": [
+          {
+            "name": "review.listDue",
+            "description": "List questions due for review",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "description": "Optional local date, YYYY-MM-DD"
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "review.addQuestion",
+            "description": "Save a question and answer",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "question": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "answer": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              },
+              "required": [
+                "question",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "review.listDue",
+          "fields": [
+            {
+              "name": "question",
+              "description": "The saved study prompt."
+            },
+            {
+              "name": "answer",
+              "description": "The saved answer; user-authored or reviewed AI output."
+            },
+            {
+              "name": "due",
+              "description": "Local YYYY-MM-DD date when the question is next due."
+            },
+            {
+              "name": "reviews",
+              "description": "Consecutive successful reviews, reset after an incorrect answer."
+            },
+            {
+              "name": "archived",
+              "description": "Whether the question is excluded from due review."
+            }
+          ]
+        },
+        "views": {
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.16",
+      "category": "Learning",
+      "artwork": "book",
+      "features": [
+        "Practice due questions with revealable answers",
+        "Review again tomorrow or grow a 1 / 3 / 7 / 14 day interval",
+        "Edit, search, archive, restore and delete questions",
+        "Generate editable questions from pasted material with an optional model",
+        "Choose due questions or add a question from Chat"
+      ],
+      "sections": [
+        "Today’s review",
+        "Question library",
+        "Add questions"
+      ],
+      "download_url": "/apps/cove/japanese-review-book/2.1.1.coveapp",
+      "digest": "a07ecb34545a21fc55e1a922c0c2baf94f783f3b94171a1a34182a4cac8ba345",
+      "source_digest": "eafe529a2bf9ab00981fd0c9fd17f605eacd486b5fb01eaa665479b32b86f608",
+      "bytes": 43788,
+      "package_blob_path": "mini-app-packages/cove/japanese-review-book/2.1.1/a07ecb34545a21fc55e1a922c0c2baf94f783f3b94171a1a34182a4cac8ba345/2.1.1.coveapp"
     },
     {
       "manifest": {
@@ -1986,6 +2194,65 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "product-image-studio",
+        "name": "Product Image Studio",
+        "description": "Turn product photos and verified details into listing copy and image alt text.",
+        "version": "0.1.1",
+        "min_host_version": "0.1.0-beta.17",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "files.save",
+          "images.recognize"
+        ],
+        "actions": [
+          {
+            "name": "entries.recent",
+            "description": "Choose recent product image studio records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "entries.recent",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A bounded excerpt of a reviewed saved entry."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.17",
+      "category": "Creativity",
+      "artwork": "product-image-studio",
+      "features": [
+        "Describe a PNG with a vision model and review the visible details",
+        "Draft a listing title, image alt text and description from verified product facts",
+        "Save listing copy locally, export Markdown or add it to a Cove Chat draft"
+      ],
+      "sections": [
+        "Product details",
+        "Listing copy",
+        "Recent listings"
+      ],
+      "download_url": "/apps/cove/product-image-studio/0.1.1.coveapp",
+      "digest": "02e0f65d1b0440ea2d76d1efcbdcf8a402e352afd8d4360046eb8a7ced54f60c",
+      "source_digest": "722a3f1a1e287bdb7f5a77b775ee0b94fa78f517e7248657e7133026b87f23c5",
+      "bytes": 38260,
+      "package_blob_path": "mini-app-packages/cove/product-image-studio/0.1.1/02e0f65d1b0440ea2d76d1efcbdcf8a402e352afd8d4360046eb8a7ced54f60c/0.1.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "bookshelf",
         "app": "reading-inbox",
         "name": "Reading Inbox",
@@ -2083,6 +2350,109 @@
       "digest": "9db0c7648b6eb112f5305663f43e6781b82efcb7020bee1ebae904246d2c9210",
       "source_digest": "18e476201b395700a0fef80bc0210ef7a461552d317139f6fb47e3afd85bea9f",
       "bytes": 10551
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "bookshelf",
+        "app": "reading-inbox",
+        "name": "Reading Inbox",
+        "description": "A quiet reading queue. Keep notes, revisit something later, and bring an idea to Chat when you are ready.",
+        "version": "2.1.1",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach"
+        ],
+        "actions": [
+          {
+            "name": "inbox.queue",
+            "description": "Choose reading that is ready today",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "inbox.add",
+            "description": "Save something to read",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                },
+                "note": {
+                  "type": "string",
+                  "maxLength": 3000
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "inbox.queue",
+          "fields": [
+            {
+              "name": "title",
+              "description": "Reading item title."
+            },
+            {
+              "name": "note",
+              "description": "User notes about the reading item."
+            },
+            {
+              "name": "source",
+              "description": "User-supplied reference URL or text; never fetched by this App."
+            },
+            {
+              "name": "status",
+              "description": "queued or archived."
+            },
+            {
+              "name": "revisit",
+              "description": "Local YYYY-MM-DD date when the item is next available."
+            },
+            {
+              "name": "deferrals",
+              "description": "Number of times this item has been deferred."
+            }
+          ]
+        },
+        "views": {
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.16",
+      "category": "Everyday tools",
+      "artwork": "inbox",
+      "features": [
+        "Save a title, a source reference and your own note",
+        "Defer for two days first, then seven days on later deferrals",
+        "Search Ready today, Upcoming, All reading and Archive",
+        "Edit, restore or explicitly delete an item",
+        "Bring reading to an unsent Chat draft"
+      ],
+      "sections": [
+        "Ready today",
+        "Upcoming",
+        "All reading",
+        "Archive"
+      ],
+      "download_url": "/apps/bookshelf/reading-inbox/2.1.1.coveapp",
+      "digest": "8625ead3225c0023fc9b1f705400d58756c22d37698a6c89c229e572caa4a5d9",
+      "source_digest": "f359dc6075007d8836d18b87e1edfc4780bbe2bf656081fd4ef38ee7bb271116",
+      "bytes": 43492,
+      "package_blob_path": "mini-app-packages/bookshelf/reading-inbox/2.1.1/8625ead3225c0023fc9b1f705400d58756c22d37698a6c89c229e572caa4a5d9/2.1.1.coveapp"
     },
     {
       "manifest": {
@@ -2328,6 +2698,170 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "bookshelf",
+        "app": "reading-inbox",
+        "name": "Reading Inbox",
+        "description": "Collect passages, write in the margins, and bring a saved reading slip into conversation.",
+        "version": "3.3.0",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach",
+          "web.readPage"
+        ],
+        "actions": [
+          {
+            "name": "inbox.queue",
+            "description": "Choose reading that is ready today",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "inbox.add",
+            "description": "Save something to read",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                },
+                "note": {
+                  "type": "string",
+                  "maxLength": 3000
+                },
+                "url": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "passage": {
+                  "type": "string",
+                  "maxLength": 2400
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "inbox.shelf",
+            "description": "Find saved clippings across the shelf. A blank search uses the current Find text.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "search": {
+                  "type": "string",
+                  "maxLength": 180
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "inbox.browserClippings",
+            "description": "Save, find and manage highlights from the paired Chrome side panel.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "operation": {
+                  "type": "string",
+                  "enum": [
+                    "list",
+                    "save",
+                    "update",
+                    "reanchor",
+                    "snapshot",
+                    "readSnapshot",
+                    "remove",
+                    "import"
+                  ]
+                },
+                "payload": {
+                  "type": "string",
+                  "maxLength": 16000
+                }
+              },
+              "required": [
+                "operation",
+                "payload"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "inbox.shelf",
+          "fields": [
+            {
+              "name": "title",
+              "description": "Reading item title."
+            },
+            {
+              "name": "note",
+              "description": "User notes about the reading item."
+            },
+            {
+              "name": "source",
+              "description": "Optional source URL reviewed by the user."
+            },
+            {
+              "name": "status",
+              "description": "queued or archived."
+            },
+            {
+              "name": "revisit",
+              "description": "Local YYYY-MM-DD date when the item is next available."
+            },
+            {
+              "name": "deferrals",
+              "description": "Number of times this item has been deferred."
+            },
+            {
+              "name": "passage",
+              "description": "A passage selected and saved by the reader."
+            }
+          ]
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        },
+        "min_host_version": "0.1.0-beta.18"
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Everyday tools",
+      "artwork": "inbox",
+      "features": [
+        "Save browser highlights with their source from Ask Cove on a paired Mac",
+        "Keep tagged article snapshots and structured notes with Ask Cove 0.4.0 and Cove beta.24 or later",
+        "Search clips by tag, revisit a passage and edit your margin notes",
+        "Choose a clipping to share with Chat in English or Simplified Chinese"
+      ],
+      "sections": [
+        "Marginalia desk",
+        "Reading shelf",
+        "Browser highlights",
+        "Article snapshots",
+        "Share a clipping"
+      ],
+      "download_url": "/apps/bookshelf/reading-inbox/3.3.0.coveapp",
+      "digest": "2f085fc4d483f4d518928b7f9a32241ff5494fb22b835486f8fc3bcd9ae8c582",
+      "source_digest": "a84b5ba2dc26fe94ce79d33c80fff5548376f4818172b285ac4d789d9d70d324",
+      "bytes": 279320,
+      "package_blob_path": "mini-app-packages/bookshelf/reading-inbox/3.3.0/2f085fc4d483f4d518928b7f9a32241ff5494fb22b835486f8fc3bcd9ae8c582/3.3.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "cove",
         "app": "receipt-ledger",
         "name": "Receipt Ledger",
@@ -2387,6 +2921,66 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "receipt-ledger",
+        "name": "Receipt Ledger",
+        "description": "Review receipt text, record exact amounts, and export a local expense ledger.",
+        "version": "0.1.1",
+        "min_host_version": "0.1.0-beta.17",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "files.save",
+          "files.open",
+          "images.recognize"
+        ],
+        "actions": [
+          {
+            "name": "entries.recent",
+            "description": "Choose recent receipt ledger records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "entries.recent",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A bounded excerpt of a reviewed saved entry."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.17",
+      "category": "Personal finance",
+      "artwork": "receipt-ledger",
+      "features": [
+        "Read receipt text from a PNG with a vision model, paste a receipt, or import a text file",
+        "Check the merchant, date, currency and exact amount before saving",
+        "Export saved receipts as CSV or add an entry to a Cove Chat draft"
+      ],
+      "sections": [
+        "Receipt source",
+        "Review the receipt",
+        "Recent receipts"
+      ],
+      "download_url": "/apps/cove/receipt-ledger/0.1.1.coveapp",
+      "digest": "0cf2f96c467c92ae97cd1d922f74eaf06a6194668bd98da1d0f4d235a0e419a7",
+      "source_digest": "ddf313dcc68e261e35b959b4d422bbeadca21c25f94b847b1451d91cc17e0033",
+      "bytes": 41696,
+      "package_blob_path": "mini-app-packages/cove/receipt-ledger/0.1.1/0cf2f96c467c92ae97cd1d922f74eaf06a6194668bd98da1d0f4d235a0e419a7/0.1.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "recipe-prep",
         "name": "Recipe Prep",
         "description": "Scale recipes, combine shopping lists, and hear the cooking step you select.",
@@ -2440,6 +3034,66 @@
       "digest": "5c0c242ebd81343e647488887b7be58cb1fe74707f5e362ba491c39619533438",
       "source_digest": "dd01a94ae50ae7b214f5fc465a417eacf42227c34d12e6bb76100ed26710f5f8",
       "bytes": 10396
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "recipe-prep",
+        "name": "Recipe Prep",
+        "description": "Scale recipes, combine shopping lists, and hear the cooking step you select.",
+        "version": "0.1.1",
+        "min_host_version": "0.1.0-beta.17",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "files.save",
+          "files.open",
+          "speech.speak"
+        ],
+        "actions": [
+          {
+            "name": "entries.recent",
+            "description": "Choose recent recipe prep records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "entries.recent",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A bounded excerpt of a reviewed saved entry."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.17",
+      "category": "Lifestyle",
+      "artwork": "recipe-prep",
+      "features": [
+        "Turn a pasted recipe into editable ingredients and cooking steps",
+        "Scale servings and combine compatible quantities across saved recipes",
+        "Export a shopping checklist or listen to the selected cooking step"
+      ],
+      "sections": [
+        "Recipe editor",
+        "Cooking steps",
+        "Shopping list"
+      ],
+      "download_url": "/apps/cove/recipe-prep/0.1.1.coveapp",
+      "digest": "7455d3e4d5ca10c10d8638fd1fd648a6ae11ebe9154ea837278e3a0b5ec585b9",
+      "source_digest": "0ec48d0de795917278b8b8abe46ed4c4d84da0b09d93d6c246ae985d5a80277d",
+      "bytes": 46002,
+      "package_blob_path": "mini-app-packages/cove/recipe-prep/0.1.1/7455d3e4d5ca10c10d8638fd1fd648a6ae11ebe9154ea837278e3a0b5ec585b9/0.1.1.coveapp"
     },
     {
       "manifest": {
@@ -2934,6 +3588,67 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "interview-notes",
+        "name": "Interview Notes",
+        "description": "Review a local transcript, organize interview notes, and share exact excerpts with Cove Chat.",
+        "version": "0.2.1",
+        "min_host_version": "0.1.0-beta.17",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "files.save",
+          "files.open",
+          "speech.transcribe"
+        ],
+        "actions": [
+          {
+            "name": "entries.recent",
+            "description": "Choose recent interview notes records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "entries.recent",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A bounded excerpt of a reviewed saved entry."
+            }
+          ]
+        }
+      },
+      "channel": "preview",
+      "host_version": null,
+      "category": "Productivity",
+      "artwork": "interview-notes",
+      "features": [
+        "Transcribe an audio file locally with Cove SDK 1.5",
+        "Import a text transcript or paste it into the editor",
+        "Draft findings, follow-up questions and next steps, then review them against the transcript",
+        "Select a verbatim passage for Cove Chat or export the interview as Markdown"
+      ],
+      "sections": [
+        "Interview transcript",
+        "Selected passage",
+        "Review and save"
+      ],
+      "download_url": "/apps/cove/interview-notes/0.2.1.coveapp",
+      "digest": "4a26ffd97c186f792f801b8eaebff4ecf4e40390114e9078877f9c5bdecfb151",
+      "source_digest": "ce05f2920861fb77034358f4f37c49804c106312a3fd7ef456798c547a9c53ea",
+      "bytes": 42652,
+      "package_blob_path": "mini-app-packages/cove/interview-notes/0.2.1/4a26ffd97c186f792f801b8eaebff4ecf4e40390114e9078877f9c5bdecfb151/0.2.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "product-image-studio",
         "name": "Product Image Studio",
         "description": "Preview a cutout against multiple backgrounds and prepare reviewed listing copy.",
@@ -2993,6 +3708,67 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "product-image-studio",
+        "name": "Product Image Studio",
+        "description": "Preview a cutout against multiple backgrounds and prepare reviewed listing copy.",
+        "version": "0.2.1",
+        "min_host_version": "0.1.0-beta.17",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "files.save",
+          "images.removeBackground",
+          "images.recognize"
+        ],
+        "actions": [
+          {
+            "name": "entries.recent",
+            "description": "Choose recent product image studio records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "entries.recent",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A bounded excerpt of a reviewed saved entry."
+            }
+          ]
+        }
+      },
+      "channel": "preview",
+      "host_version": null,
+      "category": "Creativity",
+      "artwork": "product-image-studio",
+      "features": [
+        "Preview a locally extracted foreground on checkerboard, light and dark backgrounds with Cove SDK 1.5",
+        "Describe a PNG with a vision model and review the visible details",
+        "Draft a listing title, image alt text and description from verified product facts",
+        "Save listing copy locally, export Markdown or add it to a Cove Chat draft"
+      ],
+      "sections": [
+        "Product details",
+        "Listing copy",
+        "Recent listings"
+      ],
+      "download_url": "/apps/cove/product-image-studio/0.2.1.coveapp",
+      "digest": "b34107f964f1bb13c38356c6a6f5b80359ecf0af1180280bc3fdd66fb563789f",
+      "source_digest": "4e6fce2d5fa93c657cf03c1abd6335fd471a0903fbe19491fcb2c3bbd249f433",
+      "bytes": 38957,
+      "package_blob_path": "mini-app-packages/cove/product-image-studio/0.2.1/b34107f964f1bb13c38356c6a6f5b80359ecf0af1180280bc3fdd66fb563789f/0.2.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "receipt-ledger",
         "name": "Receipt Ledger",
         "description": "Review receipt text, record exact amounts, and export a local expense ledger.",
@@ -3046,6 +3822,66 @@
       "digest": "bf09575e145d5707ab7b76d8c613e0bbf60b67dcc08dbfe831ffe92cbab6232f",
       "source_digest": "a4602efa4be32e6efb04457c04dc40456c6ee7504862ddf3dfcc1e548fa8a193",
       "bytes": 8337
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "receipt-ledger",
+        "name": "Receipt Ledger",
+        "description": "Review receipt text, record exact amounts, and export a local expense ledger.",
+        "version": "0.2.1",
+        "min_host_version": "0.1.0-beta.17",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "files.save",
+          "files.open",
+          "images.extractText"
+        ],
+        "actions": [
+          {
+            "name": "entries.recent",
+            "description": "Choose recent receipt ledger records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "entries.recent",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A bounded excerpt of a reviewed saved entry."
+            }
+          ]
+        }
+      },
+      "channel": "preview",
+      "host_version": null,
+      "category": "Personal finance",
+      "artwork": "receipt-ledger",
+      "features": [
+        "Read image or PDF text locally with Cove SDK 1.5",
+        "Check the merchant, date, currency and exact amount before saving",
+        "Export saved receipts as CSV or add an entry to a Cove Chat draft"
+      ],
+      "sections": [
+        "Receipt source",
+        "Review the receipt",
+        "Recent receipts"
+      ],
+      "download_url": "/apps/cove/receipt-ledger/0.2.1.coveapp",
+      "digest": "3a67254a6b9305f0d79a11a4a67444764aca90b5527bb20881634a6e42083c0e",
+      "source_digest": "a8bd170ec0879c79a980d30ed11eb55cbc4d517d560de8233fefe2102ec3f3de",
+      "bytes": 41620,
+      "package_blob_path": "mini-app-packages/cove/receipt-ledger/0.2.1/3a67254a6b9305f0d79a11a4a67444764aca90b5527bb20881634a6e42083c0e/0.2.1.coveapp"
     }
   ],
   "classification": {
