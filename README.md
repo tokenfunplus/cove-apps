@@ -27,10 +27,13 @@ The `package/` folder is intentionally isolated from `package.json`,
 `apps/examples/pocket-tarot` is an unpublished development example: it has no
 `release.json`, catalog entry, or public archive.
 
-The unpublished icon updates for existing Apps can be imported directly into
-Cove from their `package/` folders. The icon updates use separate patch versions
-so the published packages and their versioned storefront media remain available
-under the original versions.
+Reading Inbox 3.3.0 supports Ask Cove highlights and tagged article snapshots.
+Use Cove beta.24 or later with Ask Cove 0.4.0 or later for full article saves.
+Select the existing Reading Inbox copy when upgrading to retain saved records.
+
+The icon patch releases keep the original channels and host requirements. Older
+branches remain available from the version picker. The highest stable version
+continues to be the default for each App.
 
 The existing Japanese Review Book and Reading Inbox 2.0.0 previous (Cove
 0.1.0-beta.15) and 2.1.0 stable (Cove 0.1.0-beta.16) archives were copied
