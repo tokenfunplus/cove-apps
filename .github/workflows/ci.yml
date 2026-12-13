@@ -146,6 +146,10 @@ jobs:
         run: pnpm apps:validate previous
       - name: Validate preview App sources and archives
         env:
+          COVEAPP_HOST_CLIS: >-
+            {"0.1.0-beta.18":"${{ github.workspace }}/.artifacts/coveapp-beta18",
+             "0.1.0-beta.20":"${{ github.workspace }}/.artifacts/coveapp-beta20",
+             "0.1.0-beta.21":"${{ github.workspace }}/.artifacts/coveapp-beta21"}
           COVEAPP_CLI: ${{ github.workspace }}/.artifacts/coveapp-preview
         run: pnpm apps:validate preview
       - name: Test release building and signing with the pinned preview CLI

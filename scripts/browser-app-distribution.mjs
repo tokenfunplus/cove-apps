@@ -344,9 +344,18 @@ export async function browserDistribution({
       Object.entries(hostCliMap).some(([host, path]) =>
         !/^[a-zA-Z0-9][a-zA-Z0-9.+-]*$/.test(host) || typeof path !== "string" || !path))
     throw new Error("COVEAPP_HOST_CLIS must map Cove host versions to CLI paths.");
-  const cliFor = (item) => item.metadata?.host_version
-    ? hostCliMap[item.metadata.host_version] ?? (mode === "validate" ? configuredCli : cli)
-    : process.env.COVEAPP_PREVIEW_CLI ?? configuredCli;
+  const previewHost = (mode === "build" || mode === "validate") && Object.keys(hostCliMap).length
+    ? (await readJSON(join(root, "contracts", "preview", "contract.json"))).host_version
+    : undefined;
+  const cliFor = (item) => {
+    if (item.metadata?.host_version)
+      return hostCliMap[item.metadata.host_version] ?? (mode === "validate" ? configuredCli : cli);
+    // Unpublished sources may target a stable contract newer than preview.
+    const minimum = item.manifest.min_host_version;
+    if (!item.metadata && previewHost && typeof minimum === "string" && Object.hasOwn(hostCliMap, minimum) &&
+        minimum.localeCompare(previewHost, "en", { numeric: true }) > 0) return hostCliMap[minimum];
+    return process.env.COVEAPP_PREVIEW_CLI ?? configuredCli;
+  };
   const selectedBuildKeys = buildKeys === undefined ? null : new Set(buildKeys);
   const indexPath = join(root, "catalog", "browser-app-index.json");
   const priorBytes = await readFile(indexPath);

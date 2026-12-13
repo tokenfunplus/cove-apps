@@ -474,3 +474,17 @@ test("Reading Inbox schedules local days and rejects unsafe saved references", (
     { title: "x".repeat(181) },
   ]) assert.throws(() => normalizeEntry(input));
 });
+
+test("unpublished packages use their pinned minimum host ahead of the preview CLI", async (t) => {
+  const root = await fixture(t);
+  const relative = "apps/bookshelf/reading-inbox/versions/3.2.2";
+  await cp(new URL(relative, project), join(root, relative), { recursive: true });
+  const log = join(root, "checked");
+  const validator = join(root, "beta18");
+  await writeFile(validator, '#!/bin/sh\necho "$2" >> "' + log + '"\n', { mode: 0o755 });
+  await browserDistribution({
+    root, mode: "validate", channel: "preview", cli: "/usr/bin/true",
+    hostClis: { "0.1.0-beta.18": validator },
+  });
+  assert.equal((await readFile(log, "utf8")).trim(), join(root, relative, "package"));
+});
