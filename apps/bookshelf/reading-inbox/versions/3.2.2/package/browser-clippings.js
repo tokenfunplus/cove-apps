@@ -52,6 +52,8 @@ function locator(value) {
 }
 
 function newClipping(value) {
+  if (value.snapshot !== undefined || value.metadata?.parts || value.snapshotTransfer)
+    throw new Error("Update Reading Inbox to 3.3.0 before importing saved articles.");
   const fields = normalizeEntry(value);
   const place = locator(value.locator);
   const passage = short(value.passage, 2400).trim();
@@ -74,6 +76,7 @@ export function browserClippingAction(sql, refresh) {
   return async ({ operation, payload }) => {
     const args = JSON.parse(short(payload, 16000));
     if (operation === "list") {
+      if (args.features === true) return result({ snapshots: false });
       const cursor = args.cursor === undefined ? "" : key(args.cursor);
       const url = short(args.url ?? "", 1000);
       const search = short(args.search ?? "", 180).toLowerCase();
