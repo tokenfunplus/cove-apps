@@ -5,8 +5,15 @@ const colors = ["yellow", "green", "blue", "pink"];
 const maxActionResultBytes = 64 * 1024;
 const columns =
   "clip_key AS key, title, passage, note, source AS url, clip_locator AS locator, clip_color AS color, clip_created AS created, clip_tags AS tags, clip_meta AS metadata";
-const insert =
-  "INSERT INTO items (title, passage, note, source, revisit, clip_key, clip_locator, clip_color, clip_created, clip_tags, clip_meta) VALUES (?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(clip_key) DO NOTHING";
+// A 3.2 import could save the excerpt before rejecting the first part.
+// Repair only the same capture after migration. Preserve edits and complete copies.
+const insertBase =
+  "INSERT INTO items (title, passage, note, source, revisit, clip_key, clip_locator, clip_color, clip_created, clip_tags, clip_meta) VALUES (?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(clip_key) ";
+const insert = insertBase + "DO NOTHING";
+const restoreSnapshot = insertBase +
+  "DO UPDATE SET clip_meta=excluded.clip_meta, clip_tags=excluded.clip_tags " +
+  "WHERE items.clip_meta='{}' AND items.source=excluded.source AND items.passage=excluded.passage " +
+  "AND items.clip_created=excluded.clip_created";
 
 export const clippingMigration = [
   { sql: "ALTER TABLE items ADD COLUMN clip_key TEXT" },
@@ -170,7 +177,12 @@ export function browserClippingAction(sql, refresh) {
       const values = operation === "save" ? [args] : args;
       if (!Array.isArray(values) || values.length < 1 || values.length > 8)
         throw new Error("Select up to eight clippings for each import batch.");
-      const statements = values.map((entry) => ({ sql: insert, params: newClipping(entry) }));
+      const statements = values.map((entry) => {
+        const article = Boolean(entry.metadata?.parts);
+        if (article && operation === "import" && entry.snapshotTransfer !== true)
+          throw new Error("Use an updated Ask Cove backup containing the complete article.");
+        return { sql: article ? restoreSnapshot : insert, params: newClipping(entry) };
+      });
       await sql.transaction(statements);
       await refresh();
       return result({ keys: values.map((entry) => entry.key) });

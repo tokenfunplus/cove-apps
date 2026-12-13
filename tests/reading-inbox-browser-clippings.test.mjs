@@ -44,3 +44,15 @@ test("browser clipping pages fit the action result envelope without skipping row
   assert.equal(last.next, "");
   assert.deepEqual([...first.rows, ...last.rows].map(row => row.key), rows.map(row => row.key));
 });
+
+test("3.2.2 refuses snapshot transfers before creating any clipping", async () => {
+  let writes = 0;
+  const action = browserClippingAction({ async transaction() { writes++; } }, async () => {});
+  const features = await action({ operation: "list", payload: '{"features":true}' });
+  assert.equal(JSON.parse(features.text).snapshots, false);
+  for (const operation of ["save", "import"]) {
+    const row = { metadata: { parts: 1 } };
+    await assert.rejects(action({ operation, payload: JSON.stringify(operation === "save" ? row : [row]) }), /3.3.0/);
+  }
+  assert.equal(writes, 0);
+});
