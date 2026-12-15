@@ -24,6 +24,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
+      - name: Exercise Diff page, panel and saved card in Chrome
+        run: node tests/diff-surfaces.mjs
       - name: Check pull request publication history
         if: github.event_name == 'pull_request'
         run: pnpm apps:baseline origin/main

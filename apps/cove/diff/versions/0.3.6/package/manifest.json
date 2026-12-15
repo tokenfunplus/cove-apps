@@ -1,0 +1,44 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "diff",
+  "name": "Diff",
+  "version": "0.3.6",
+  "min_host_version": "0.1.0-beta.18",
+  "description": "Compare text, code and tables, review changes in Chat, restore drafts and check the merged result before export.",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "files.open",
+    "files.save",
+    "images.extractText",
+    "ai.generate",
+    "chat.attach"
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html"
+  },
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "changes.list",
+    "fields": [
+      {
+        "name": "content",
+        "description": "Lines with a minus prefix are original. Lines with a plus prefix are revised."
+      }
+    ]
+  },
+  "actions": [
+    {
+      "name": "changes.list",
+      "description": "Select changes from the current comparison, starting with the active change",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ]
+}
