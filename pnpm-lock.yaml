@@ -17,12 +17,18 @@ importers:
       webp-wasm:
         specifier: 1.0.3
         version: 1.0.3
+    devDependencies:
+      playwright-core:
+        specifier: 1.65.2
+        version: 1.65.2
 
   apps/bookshelf/reading-inbox: {}
 
   apps/cove/branchline: {}
 
   apps/cove/calca: {}
+
+  apps/cove/diff: {}
 
   apps/cove/dosefolio: {}
 
@@ -140,6 +146,11 @@ packages:
   path-key@3.1.1:
     resolution: {integrity: sha512-ojmeN0qd+y0jszEtoY48r0Peq5dwMEkIlCOu6Q5f41lfkswXuKtYrhgoTpLnyIcHm24Uhqx+5Tqm2InSwLhE6Q==}
     engines: {node: '>=8'}
+
+  playwright-core@1.65.2:
+    resolution: {integrity: sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   proper-lockfile@4.1.2:
     resolution: {integrity: sha512-TjNPblN4BwAWMXU8s9AEz4JmQxnD1NNL7bNOY/AKUzyamc379FWASUhc/K1pL2noVb+XmZKLL68cjzLsiOAMaA==}
@@ -273,6 +284,8 @@ snapshots:
   os-paths@4.4.0: {}
 
   path-key@3.1.1: {}
+
+  playwright-core@1.65.2: {}
 
   proper-lockfile@4.1.2:
     dependencies:

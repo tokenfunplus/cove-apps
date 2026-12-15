@@ -364,6 +364,72 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "diff",
+        "name": "Diff",
+        "version": "0.3.6",
+        "min_host_version": "0.1.0-beta.18",
+        "description": "Compare text, code and tables, review changes in Chat, restore drafts and check the merged result before export.",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "files.open",
+          "files.save",
+          "images.extractText",
+          "ai.generate",
+          "chat.attach"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        },
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "changes.list",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Lines with a minus prefix are original. Lines with a plus prefix are revised."
+            }
+          ]
+        },
+        "actions": [
+          {
+            "name": "changes.list",
+            "description": "Select changes from the current comparison, starting with the active change",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Utilities",
+      "artwork": "diff",
+      "features": [
+        "Search changes in text, code and tables, and compare CSV records by their first column",
+        "Save review decisions, restore earlier drafts and check the result against either input before export",
+        "Review edits beside Chat and revisit the exact excerpts attached to a conversation"
+      ],
+      "sections": [
+        "Find changes",
+        "Review edits",
+        "Check the result",
+        "Saved selection"
+      ],
+      "download_url": "/apps/cove/diff/0.3.6.coveapp",
+      "digest": "b2a9f7ad476b1731420574ab9953e6baf3001b17e775ad88bd2beb6c520be5b9",
+      "source_digest": "3d7fb9c9deb305bb0107ebe7f936407978177d4d39a588c47e0b666fc916ed67",
+      "bytes": 93938,
+      "package_blob_path": "mini-app-packages/cove/diff/0.3.6/b2a9f7ad476b1731420574ab9953e6baf3001b17e775ad88bd2beb6c520be5b9/0.3.6.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "dosefolio",
         "name": "Dosefolio",
         "description": "A home medicine cabinet with a daily dose log, stock and expiry checks, and selected records you can bring into Chat.",
@@ -4121,6 +4187,10 @@
       ],
       "cove/calca": [
         "calculators"
+      ],
+      "cove/diff": [
+        "developer-tools",
+        "writing"
       ],
       "cove/dosefolio": [
         "habits-wellbeing",

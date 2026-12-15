@@ -1330,6 +1330,83 @@
           }
         ]
       }
+    },
+    "cove/diff": {
+      "screenshots": {
+        "0.3.6": [
+          {
+            "path": "/mini-apps/cove/diff/0.3.6/compare-d5f46e3df437.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "Diff highlights the revised launch date, trial duration and seat count in two versions of a launch brief.",
+            "caption": "Find the edits that changed a date, price or quantity.",
+            "sha256": "d5f46e3df437a6472d1aca7c29c47cde50e24a20702ab8b320166e2dc9855e05",
+            "bytes": 174100
+          },
+          {
+            "path": "/mini-apps/cove/diff/0.3.6/merge-acd0bda47160.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "An editable merged draft keeps the original 14-day trial while other lines use the revision.",
+            "caption": "Keep either version, combine both or write your own replacement.",
+            "sha256": "acd0bda471600a8ccc3f6be758bdead1245a648d5fcd880b762a3d502ecc85a0",
+            "bytes": 168338
+          },
+          {
+            "path": "/mini-apps/cove/diff/0.3.6/preflight-6126bdd43cbb.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The export check shows three reviewed changes, four pending decisions and a flag on the trial length.",
+            "caption": "Check outstanding edits and compare the final draft with either version.",
+            "sha256": "6126bdd43cbbd2d7d2cd3b2619e9a54813a384ce22903c003c93a8f28a83bd54",
+            "bytes": 194534
+          },
+          {
+            "path": "/mini-apps/cove/diff/0.3.6/panel-27bc1531c5c7.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The Diff review panel shows item 8 changing from 120 to 124 units beside an answer in Cove Chat.",
+            "caption": "Check a quantity against the original row without leaving Chat.",
+            "sha256": "27bc1531c5c77b55bd3a30482d85d82bb6062572dfec3e3fe0278e9a57f347ed",
+            "bytes": 114006
+          },
+          {
+            "path": "/mini-apps/cove/diff/0.3.6/card-164b4301f130.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "An interactive Diff card lists the three saved quantity changes by item ID, with the first row selected.",
+            "caption": "Revisit the values you shared, even after editing the live table.",
+            "sha256": "164b4301f1308db086fcc53b520afe2470455fa45ebe9209e161beb6955a898e",
+            "bytes": 89312
+          },
+          {
+            "path": "/mini-apps/cove/diff/0.3.6/search-c6ac3bc39f4f.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A search for trial matches both the 14-day original and the 30-day revision.",
+            "caption": "Search both versions or jump directly to a line number.",
+            "sha256": "c6ac3bc39f4f08ebe06a7dd6a3b3a6f29e714781ecde96cace98cbf07bf6c348",
+            "bytes": 190980
+          },
+          {
+            "path": "/mini-apps/cove/diff/0.3.6/zh-dark-ee225966f662.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The Simplified Chinese interface compares a launch brief in dark mode.",
+            "caption": "Switch between English and Simplified Chinese.",
+            "sha256": "ee225966f6621e5a8a7d7bec738874b0a681b8234c2c847b491f7943c4799b64",
+            "bytes": 149260
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/diff/0.3.6/cover-f923aff5356a.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "Two overlapping documents with coral and green highlights beside the Diff wordmark.",
+        "sha256": "f923aff5356a0efb7632a5678083336db55e833e55cfd7e03800fcd562f2681a",
+        "bytes": 2256724
+      }
     }
   }
 }
