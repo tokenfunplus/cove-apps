@@ -240,6 +240,71 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "calca",
+        "name": "Calca",
+        "description": "Turn a description into editable calculations, compare up to three plans and bring the results to Chat.",
+        "version": "0.6.0",
+        "min_host_version": "0.1.0-beta.18",
+        "entry": "index.html",
+        "icon": "icon.svg",
+        "capabilities": [
+          "chat.attach",
+          "ai.generate",
+          "files.open",
+          "files.save"
+        ],
+        "actions": [
+          {
+            "name": "sheets.current",
+            "description": "Review the current sheet or select plans from the open comparison",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "sheets.current",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A saved calculation sheet with its formulas and rounded results."
+            }
+          ]
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Utilities",
+      "artwork": "calca",
+      "features": [
+        "Write calculations line by line using named values, percentages, dates and unit conversions",
+        "Compare up to three plans and adjust inputs to see how the results change without editing the original sheet",
+        "Turn a description into a draft with a configured model, review the formulas and choose which results to share in Chat"
+      ],
+      "sections": [
+        "Calculation notebook",
+        "What-if trials",
+        "Plan comparison",
+        "Saved Chat cards"
+      ],
+      "download_url": "/apps/cove/calca/0.6.0.coveapp",
+      "digest": "c15211f66ab100f993b72f62956230b83445e90f96a2a1ec31ee949c6ae3acbd",
+      "source_digest": "3bb21a75b5497df482af1d359aa8f3f508325124d47e2ae4e851053825f52580",
+      "bytes": 76413,
+      "package_blob_path": "mini-app-packages/cove/calca/0.6.0/c15211f66ab100f993b72f62956230b83445e90f96a2a1ec31ee949c6ae3acbd/0.6.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "personal-tools",
         "app": "chirp-deck",
         "name": "Chirp Deck",
@@ -4053,6 +4118,9 @@
       "cove/branchline": [
         "research-tools",
         "notes-journals"
+      ],
+      "cove/calca": [
+        "calculators"
       ],
       "cove/dosefolio": [
         "habits-wellbeing",
