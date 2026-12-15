@@ -1289,6 +1289,47 @@
         "sha256": "ef837a3f7af44cd2f37a6f06f76dac2e3672582c35721682d4751d6c2e61203f",
         "bytes": 92374
       }
+    },
+    "cove/calca": {
+      "cover": {
+        "path": "/mini-apps/cove/calca/0.6.0/cover-378feb8351f0.webp",
+        "width": 1100,
+        "height": 688,
+        "alt": "The blue Calca equals sign above an illustrated mountain range.",
+        "sha256": "378feb8351f0509141f12c17404547e128a09634e983d1b523ba5930681b13a1",
+        "bytes": 95876
+      },
+      "screenshots": {
+        "0.6.0": [
+          {
+            "path": "/mini-apps/cove/calca/0.6.0/notebook-cf2dd006eebb.webp",
+            "width": 1250,
+            "height": 830,
+            "alt": "Calca sheet with cabin costs and a graph of the cost per person.",
+            "caption": "Name a value once and use it throughout the sheet.",
+            "sha256": "cf2dd006eebbe2d27a788f93a5d17dfe0d42d8e8fead09673118b12a00ea1004",
+            "bytes": 65020
+          },
+          {
+            "path": "/mini-apps/cove/calca/0.6.0/compare-21aaa512f637.webp",
+            "width": 1250,
+            "height": 830,
+            "alt": "Three plans compare cabin costs for eight, ten and twelve people.",
+            "caption": "Compare three scenarios before deciding which changes to keep.",
+            "sha256": "21aaa512f63785f3240e324559a28c61f7fa0b60ea581c5165b22c5eb65f981e",
+            "bytes": 47832
+          },
+          {
+            "path": "/mini-apps/cove/calca/0.6.0/card-cf78f09e187b.webp",
+            "width": 720,
+            "height": 360,
+            "alt": "Saved comparison with three per-person costs and differences from the baseline.",
+            "caption": "Explore a saved comparison in Chat without changing the source sheet.",
+            "sha256": "cf78f09e187b85ce2e9d0fcd2da65fb47418fbb8a44bf2c948886f2b2d04ee3c",
+            "bytes": 20042
+          }
+        ]
+      }
     }
   }
 }
