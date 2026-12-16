@@ -1,0 +1,19 @@
+{
+  "format": "cove.startup/1",
+  "steps": [
+    [
+      {
+        "sql": "CREATE TABLE journal(id TEXT PRIMARY KEY, kind TEXT NOT NULL, day TEXT NOT NULL, rev INTEGER NOT NULL, body TEXT NOT NULL)",
+        "params": []
+      },
+      {
+        "sql": "CREATE INDEX journal_kind_day ON journal(kind,day)",
+        "params": []
+      },
+      {
+        "sql": "CREATE TABLE pictures(id TEXT PRIMARY KEY, data TEXT NOT NULL)",
+        "params": []
+      }
+    ]
+  ]
+}

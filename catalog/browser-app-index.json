@@ -2269,6 +2269,150 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "morsel",
+        "name": "Morsel",
+        "description": "A local food diary with editable portions, offline nutrition search, recipes and activity trends.",
+        "version": "0.5.1",
+        "min_host_version": "0.1.0-beta.18",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "images.recognize",
+          "images.extractText",
+          "speech.transcribe",
+          "files.open",
+          "files.save",
+          "chat.attach"
+        ],
+        "views": {
+          "panel": "index.html",
+          "page": "index.html",
+          "inline": "inline.html"
+        },
+        "actions": [
+          {
+            "name": "nutrition.selected",
+            "description": "Review nutrition for the day selected in the diary",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "nutrition.today",
+            "description": "Review today’s logged nutrition",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "nutrition.history",
+            "description": "Review the past 14 days with meals",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "meals.recent",
+            "description": "Review recent meals",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "meals.search",
+            "description": "Search by meal or ingredient name",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "query"
+              ]
+            }
+          },
+          {
+            "name": "weight.history",
+            "description": "Review recent weights in kg",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "activity.summary",
+            "description": "Review recent activity and water totals",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "recipes.list",
+            "description": "Review saved recipe nutrients per serving",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "nutrition.weekly",
+            "description": "Review meal coverage and seven-day averages",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "nutrition.selected"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Lifestyle",
+      "artwork": "morsel",
+      "features": [
+        "Enter a meal in everyday portions, review the estimate and adjust it in half servings",
+        "Search offline foods or use a compatible local model to review a meal photo on your Mac",
+        "Share a selected day in Chat and reopen the original totals even after your diary changes"
+      ],
+      "sections": [
+        "Quick meal entry",
+        "Portion review",
+        "Food library and recipes",
+        "Activity and trends",
+        "Saved summaries in Chat"
+      ],
+      "download_url": "/apps/cove/morsel/0.5.1.coveapp",
+      "digest": "dc93b440b6426e02bce2a0a86df796eabfe654c8b15d6aafd614cd2460ac739e",
+      "source_digest": "57aa0fbe094a3238b089f1fe7e18a9134b37940043ed79cd478ac0fc5658586b",
+      "bytes": 837436,
+      "package_blob_path": "mini-app-packages/cove/morsel/0.5.1/dc93b440b6426e02bce2a0a86df796eabfe654c8b15d6aafd614cd2460ac739e/0.5.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "product-image-studio",
         "name": "Product Image Studio",
         "description": "Turn product photos and verified details into listing copy and image alt text.",
@@ -4218,6 +4362,10 @@
       "cove/japanese-review-book": [
         "study-review",
         "language-learning"
+      ],
+      "cove/morsel": [
+        "habits-wellbeing",
+        "cooking"
       ],
       "cove/product-image-studio": [
         "photo-video",
