@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Morsel · Saved view</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="/cove-sdk.js"></script>
+  </head>
+  <body class="inlineView">
+    <main>
+      <div class="row"><small id="caption">Saved summary</small><div class="actions"><button id="open" hidden>Open diary</button><button id="toggle">简中</button></div></div>
+      <div id="saved"></div>
+      <div id="trial" hidden>
+        <label><span id="trialLabel"></span><input id="request" required maxlength="120"></label>
+        <button id="tryMeal" class="primary" type="button"></button>
+        <p role="status" id="trialResult"></p>
+      </div>
+    </main>
+    <script src="inline.js"></script>
+  </body>
+</html>
