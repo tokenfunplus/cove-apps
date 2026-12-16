@@ -1407,6 +1407,56 @@
         "sha256": "f923aff5356a0efb7632a5678083336db55e833e55cfd7e03800fcd562f2681a",
         "bytes": 2256724
       }
+    },
+    "cove/morsel": {
+      "screenshots": {
+        "0.5.1": [
+          {
+            "path": "/mini-apps/cove/morsel/0.5.1/standalone-aec14e10c77b.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Morsel Today with a bowl of noodles and a meal entry field above the daily totals.",
+            "caption": "Type a meal in everyday words or start with a photo.",
+            "sha256": "aec14e10c77bc873c7a9fb30cc2cfc92e608dd7b90a43a6a5a4addf06bce8ef7",
+            "bytes": 226220
+          },
+          {
+            "path": "/mini-apps/cove/morsel/0.5.1/portion-dbc2f1bae417.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Simplified Chinese review of a bowl of beef noodles with an editable serving size.",
+            "caption": "Review the estimated serving and nutrients before saving.",
+            "sha256": "dbc2f1bae417367473bc632557388ce8d4f371728b74710b0df3b1baae02e2e9",
+            "bytes": 127246
+          },
+          {
+            "path": "/mini-apps/cove/morsel/0.5.1/panel-ed925635041d.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "The dark Chat sidebar shows half a bowl of beef noodles alongside a conversation.",
+            "caption": "Adjust a portion without leaving your conversation.",
+            "sha256": "ed925635041de8c5188786d50b520a6b289f6d3ab1c29edc1242d4ce68e886b2",
+            "bytes": 224028
+          },
+          {
+            "path": "/mini-apps/cove/morsel/0.5.1/card-5bd135774be0.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "The saved meal summary in Chat shows 95 kcal and the original macronutrient totals.",
+            "caption": "Reopen the numbers you shared, even after your diary changes.",
+            "sha256": "5bd135774be0fcdda3d04fd7bdf50053d2a433d08ed28bff80e61e4a12b8b191",
+            "bytes": 154252
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/morsel/0.5.1/cover-2a99610cd710.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "Morsel and an illustrated bowl of beef noodle soup against a deep green background.",
+        "sha256": "2a99610cd710491dc80a197423b521763ddfe804a9f9d10b013692c23b4ef817",
+        "bytes": 620532
+      }
     }
   }
 }
