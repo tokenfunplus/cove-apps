@@ -1457,6 +1457,56 @@
         "sha256": "2a99610cd710491dc80a197423b521763ddfe804a9f9d10b013692c23b4ef817",
         "bytes": 620532
       }
+    },
+    "cove/dayflow": {
+      "screenshots": {
+        "0.1.7": [
+          {
+            "path": "/mini-apps/cove/dayflow/0.1.7/first-42b710a56312.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "Example showing a longer meeting, updated notes and a train at 15:15.",
+            "caption": "Try a delay without adding sample tasks to your day.",
+            "sha256": "42b710a56312851156d9d202e3bda313f2eaabe1a6fa470076f9d749784b7fa3",
+            "bytes": 196952
+          },
+          {
+            "path": "/mini-apps/cove/dayflow/0.1.7/replan-65e986eb06d4.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "Three plans for a meeting that now ends at 16:15, with changed times highlighted.",
+            "caption": "Compare the consequences of a longer meeting before you apply the change.",
+            "sha256": "65e986eb06d4f401d84b951b17519f2a3538e3b11b530d55d13d264edd012b26",
+            "bytes": 239166
+          },
+          {
+            "path": "/mini-apps/cove/dayflow/0.1.7/panel-b00cb48699ef.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "Cove Chat alongside the current meeting timer and quick scheduling controls.",
+            "caption": "Check the time left and find a 15-minute opening alongside a conversation.",
+            "sha256": "b00cb48699efa60433de36740d178f32b62a40105bcfb1c54959e5eb0710a326",
+            "bytes": 269560
+          },
+          {
+            "path": "/mini-apps/cove/dayflow/0.1.7/card-351858197da5.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The saved agenda inside a dark Cove reply with a local trial of a 15-minute extension.",
+            "caption": "Reopen the original plan and try a change before reviewing it against your live day.",
+            "sha256": "351858197da5ae335bc92f8a781bb66e35c1c17fba5ef747ac85037975e811dc",
+            "bytes": 184656
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/dayflow/0.1.7/cover-e1828a9956a3.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "Dayflow beside a sunrise clock over a pine forest and lake.",
+        "sha256": "e1828a9956a3fff7ab57eca7a429793dcefb87e41979eb1c6cb4c0e31e2ca4cd",
+        "bytes": 218278
+      }
     }
   }
 }
