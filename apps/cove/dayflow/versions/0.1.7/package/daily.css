@@ -1,0 +1,278 @@
+#dock,.focusing #viewport,.focusing #summary,.focusing #return{display:none}
+#focus{overflow:auto;min-height:0;flex:1;display:flex;overscroll-behavior:contain}
+#nav .workspace{color:var(--muted);font-size:12px;height:30px;padding-inline:9px;background:var(--paper);border-radius:20px}
+#actions .modeButton,.findButton,.coming .btn{color:var(--accent)}
+.focusGrid{display:grid;width:100%;max-width:1050px;grid-template-columns:minmax(0,1.35fr) minmax(245px,1fr);align-items:center;gap:clamp(20px,5vw,84px);margin:auto;padding:28px clamp(26px,4vw,64px) 70px}
+.stage{text-align:center;min-width:0}
+.stage .eyebrow{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:550;color:var(--muted);font-size:13px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.eyebrow i{width:5px;height:5px;border-radius:50%;background:var(--orange)}
+.subject,.stage h2{font:clamp(32px,3.5vw,55px)/1.1 var(--serif);letter-spacing:-.045em;max-width:100%;position:relative;margin:10px 0;white-space:normal;overflow-wrap:anywhere}
+.subject .i{width:16px;height:16px;color:var(--muted)}
+.interval{color:var(--muted);justify-content:center;font-size:14px}
+.interval .i{width:14px}
+.dial{margin:clamp(14px,3vh,32px) auto;position:relative;width:min(100%,38dvh,335px);min-width:min(190px,100%);container-type:inline-size}
+.dial>svg{display:block;width:100%}
+.dialText{position:absolute;top:44%;width:100%;transform:translateY(-50%);color:var(--accent)}
+.dialText small{font-size:clamp(12px,5.5cqw,16px);display:block;font-weight:550;margin-bottom:4px}
+#digits{font:500 21cqw/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+#digits.long{font-size:16cqw}
+.primaryActions,.secondaryActions{max-width:384px;margin:auto;justify-content:center}
+.primaryActions .btn,.stage>.btn{flex:1;font-size:16px;height:50px;border-radius:14px}
+.primaryActions .primary{flex:1.35}
+.secondaryActions{margin-top:8px}
+.secondaryActions .btn{min-height:44px;color:var(--muted);padding:0 10px;flex:1}
+.rest{font-size:65px;color:var(--orange)}
+.stage>.btn{margin:20px auto 0;display:flex;max-width:100%}
+.stage>.btn span{overflow:hidden;text-overflow:ellipsis}
+.coming{min-width:0}
+.coming h2{font:28px/1.3 var(--serif);letter-spacing:-.04em}
+.limit{display:grid;grid-template-columns:1fr auto;gap:10px;border-radius:19px;padding:22px;background:var(--ok);color:var(--accent);width:100%;text-align:left;white-space:normal;margin-bottom:32px;align-items:baseline}
+.limit>.row{grid-column:1/-1;overflow-wrap:anywhere;font-size:14px}
+.limit strong{font:clamp(26px,2.5vw,37px) var(--serif);letter-spacing:-.04em}
+.limit small{font:14px -apple-system,sans-serif;letter-spacing:0}
+.limit .freeText{display:flex;align-items:center;font-size:13px}
+.taskLine{display:flex;width:100%;padding:16px 0;gap:13px;text-align:left;white-space:normal;overflow-wrap:anywhere;border-bottom:1px solid var(--line);border-radius:0}
+.taskLine .grow{font-size:16px;font-weight:550}
+.taskLine small{display:block;margin-top:6px;color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.taskLine>.i{color:var(--muted);width:16px}
+.swatch{width:42px;height:42px;font-size:18px;display:grid;place-items:center;border-radius:13px;color:var(--accent);background:var(--ok)}
+.swatch.book{background:#eaedd7;color:#58682f}
+.swatch.meeting,.swatch.home,.swatch.dinner{background:#f7e5d6;color:#895d34}
+.dark .swatch{background:var(--soft);color:var(--accent)}
+.missed{margin-top:16px;color:var(--orange);min-height:44px}
+.sheet,#repeatFields{display:grid;gap:16px;overflow-wrap:anywhere}
+#interpret,.budget{background:var(--paper);padding:16px;border-radius:13px}
+#interpret strong{display:block;margin-bottom:6px}
+.budget{display:flex;gap:18px;color:var(--accent);font-size:13px}
+.budget div{flex:1}
+.budget b{display:block;font:27px var(--serif);margin-top:4px}
+.filters .btn{flex:1;padding:0 7px}
+#weekdays{display:flex;gap:2px;margin-top:8px}
+#weekdays label{flex:1;font-size:12px;cursor:pointer;display:grid;justify-items:center;align-content:center;height:44px;border-radius:8px;gap:4px;background:var(--paper)}
+#weekdays label:has(:checked){background:var(--ok);color:var(--accent)}
+dialog{overflow:auto;max-height:92dvh;overscroll-behavior:contain}
+dialog input:not([type=checkbox]),dialog select,dialog button.btn{min-height:44px}
+.todo .grow small{display:block}
+#app.reviewing #dock{display:none}
+@media(max-width:1120px){
+  #actions .modeButton{padding-inline:8px}
+  .focusGrid{padding:20px;gap:24px}
+  .limit{padding:15px}
+  .limit strong{font-size:24px}
+}
+@media(min-width:760px) and (max-width:980px){
+  #nav .workspace .i,#actions .modeButton .i{display:none}
+  #nav{gap:0}
+  .focusGrid{grid-template-columns:1fr 1fr;gap:20px}
+  .dial{width:min(90%,33dvh)}
+  .primaryActions button.btn,.secondaryActions button.btn{font-size:13px;padding:0 5px}
+  .secondaryActions{gap:0}
+  .limit small{display:none}
+  #actions .modeButton{font-size:13px;padding-inline:4px}
+}
+@media(max-width:759px){
+  #app{border:0;padding-top:env(safe-area-inset-top);--dock:calc(66px + env(safe-area-inset-bottom))}
+  #dock{display:flex;flex:none;height:var(--dock);background:var(--bg);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+  #dock button{flex:1;font-size:11px;color:var(--muted);flex-direction:column;gap:4px;min-width:0}
+  #dock button[aria-pressed=true]{color:var(--accent);font-weight:700}
+  #dock .i{font-size:18px}
+  #dock [aria-pressed=true] .i{stroke-width:2.4}
+  #dock [data-act=add]{background:var(--button);color:white;border-radius:17px;padding:4px;max-width:61px}
+  #actions .modeButton,#actions [data-act=add],#summary .findButton{display:none}
+  #app:not(.reviewing) #return:not(.above),#app:not(.reviewing) #notice{bottom:calc(var(--dock) + 8px)}
+  .focusGrid{display:flex;flex-direction:column;gap:14px;padding:8px 20px 30px;max-width:490px}
+  .stage,.coming{width:100%}
+  .dial{width:clamp(170px,28dvh,280px);margin:12px auto}
+  .subject{margin:6px auto;font-size:clamp(29px,8.5vw,37px)}
+  .primaryActions .btn{height:48px}
+  .secondaryActions{margin-top:2px}
+  .limit{padding:13px 16px;gap:4px 8px;margin-bottom:16px;border-radius:15px}
+  .limit strong{font-size:25px}
+  .limit>.row{font-size:13px}
+  .coming h2{font-size:24px}
+  .coming .taskLine{padding:11px 0}
+  .coming .taskLine .grow{font-size:15px}
+  .taskLine small{margin-top:3px}
+  .swatch{height:37px;width:37px;border-radius:11px}
+  /* Keep the same slots when switching modes, including the preview close button. */
+  header{flex:0 0 52px;height:52px;padding-block:0}
+  header button:not(:disabled):active{transform:none}
+  #heading{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  #mobile,#app:not(.reviewing) #actions>.icon{width:36px;height:44px}
+  #actions [data-act=cancel]{display:none}
+  #actions,#nav{flex:none}
+  #actions [data-act=original]{min-width:118px}
+  #actions [data-act=apply],#actions [data-act=compare],#actions [data-act=original]{height:38px}
+  #app:not(.reviewing) #nav{display:flex;gap:0}
+  #app:not(.reviewing) #nav .icon{width:26px!important}
+  #app:not(.reviewing) #nav .small{display:none}
+  #app:not(.focusing) #nav .workspace{display:none}
+  #app.focusing #nav .workspace{padding:0 7px}
+  #app.focusing #nav .workspace .i{display:none}
+  #compare .apply button.btn{height:44px}
+  #compare{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  #foot{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  dialog{width:min(100%,500px);max-width:100%;border-radius:22px 22px 0 0;margin:auto auto 0;padding:18px 20px calc(22px + env(safe-area-inset-bottom))}
+  dialog input,dialog select{font-size:16px}
+  dialog .icon{height:44px;width:44px}
+  #edit{gap:12px}
+  #edit>.row{min-width:0}
+  #edit input[type=time]{appearance:none;height:44px}
+}
+@media(max-width:380px){
+  #app:not(.reviewing) #actions>.icon{width:29px}
+  .focusGrid{padding-inline:14px}
+  .secondaryActions .btn{padding:0 6px}
+  .sheet .btn{padding-inline:9px}
+  #nav .workspace{font-size:11px}
+  #app:not(.reviewing) #nav .icon{width:21px!important}
+  #actions .btn.primary{padding:0 6px}
+}
+@media(max-height:720px) and (max-width:759px){
+  .dial{margin:5px auto;width:clamp(158px,25dvh,180px)}
+  .focusGrid{padding-top:0;gap:5px}
+  .subject{font-size:28px}
+  .limit{margin-bottom:8px}
+  .coming .taskLine{padding:8px 0}
+}
+@media(max-height:550px) and (max-width:759px){
+  #app{--dock:52px}
+  #dock button{gap:1px}
+  #dock .i{font-size:15px}
+  #compare .apply button.btn{height:32px}
+}
+
+
+.limit{container-type:inline-size}
+.limit strong{white-space:nowrap}
+:lang(zh) .limit strong{font-size:min(24px,7cqw)}
+:lang(zh) .limit small{font:13px -apple-system,sans-serif}
+.limit .freeText{white-space:nowrap}
+@media(min-width:760px) and (max-width:980px){
+  :lang(zh) .limit small{display:none}
+  :lang(zh) .limit .freeText{font-size:12px}
+}
+@media(max-width:759px) and (min-height:551px){
+  #compare{max-height:56%;padding-top:6px}
+  #compare .section{top:14px}
+  #plans{display:grid;gap:5px;overflow:visible}
+  #plans button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:7px 10px;gap:2px 4px}
+  #plans button .row{justify-content:flex-start}
+  #plans .radio{order:-1;width:14px;height:14px}
+  #plans p{grid-area:2/1/3/3;margin:0 0 0 22px;line-height:1.2}
+  #plans footer{grid-area:1/2/2/3;margin:0;font-size:11px}
+  #compare .presets button{height:35px}
+  #compare .apply{bottom:0}
+  #app.comparing #summary{margin-bottom:2px}
+}
+@media(max-width:759px) and (max-height:720px){
+  .limit{padding:10px 12px}
+  .stage .eyebrow{font-size:12px}
+  .primaryActions .btn{height:44px}
+  .coming .taskLine{padding:6px 0}
+  .coming h2{font-size:22px}
+  .coming .taskLine small{font-size:12px}
+  .secondaryActions{margin-top:0}
+  .dial{min-width:0;width:clamp(150px,24dvh,175px)}
+}
+@media(max-width:759px) and (max-height:680px){
+  .coming .taskLine .grow{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+  .coming .taskLine .swatch{width:32px;height:32px}
+  .coming .taskLine small{margin-top:0}
+  .stage .eyebrow{display:none}
+  .limit{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px}
+  .limit>.row{width:100%}
+  .limit strong{font-size:21px}
+  .interval{font-size:13px}
+}
+@media(max-width:759px){
+  #app:not(.reviewing) #actions .btn.primary{height:38px}
+  #app:not(.reviewing) #actions>.icon{position:relative}
+  #app:not(.reviewing) #actions>.icon:after,.block .tools .circle:after{content:"";position:absolute;inset:-4px}
+  .block .tools .circle{position:relative}
+  #app:not(.reviewing) #nav .workspace{min-height:34px}
+  #compare #reason{overflow-wrap:anywhere}
+}
+
+
+@media(max-width:759px) and (min-height:551px) and (max-height:710px){
+  #compare .presets button{height:30px}
+  #compare #reason{margin-top:3px}
+  #plans{margin:5px 0;gap:4px}
+  #plans button{padding:6px 8px}
+  #compare .apply button.btn{height:39px}
+  #compare{padding-top:2px}
+  #compare .section{top:12px}
+}
+@media(max-width:759px) and (max-height:680px){
+  .stage .eyebrow{display:flex;font-size:11px}
+  .subject{margin:3px auto}
+}
+
+
+@media(min-width:760px) and (max-width:920px){
+  #nav:has([data-act=today]) .workspace{display:none}
+}
+@media(max-width:359px){
+  header{gap:2px;padding-inline:8px}
+  #heading{font-size:22px}
+  #app:not(.focusing) #nav{margin:0}
+}
+
+
+.earlyOptions{margin:20px auto 0;max-width:384px;justify-content:center;gap:10px}
+.earlyOptions .btn{min-height:48px}
+.earlyOptions .startEarly{min-width:0}
+.earlyOptions .startEarly span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.editHint{display:inline-flex;gap:5px;align-items:center;flex:none;color:var(--accent);font-size:14px;font-weight:550}
+.editHint .i{width:15px;height:15px}
+#extendCurrent{height:auto;white-space:normal;overflow-wrap:anywhere;padding:10px 12px;color:var(--accent);background:var(--ok)}
+
+
+.prefGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.prefGrid label.row{grid-column:1/-1}
+.prefGrid input:disabled{opacity:.45}
+.suggested{padding:12px 14px;background:var(--ok);border-radius:18px;margin:12px 0}
+.suggested .taskLine:last-child{border-bottom:0}
+#plans .best{color:var(--accent)}
+#plans .impact{display:block;color:var(--muted);margin:5px 0 0;font-size:12px;font-variant-numeric:tabular-nums}
+@media(max-width:759px){
+  #plans .impact{grid-column:1/-1;font-size:11px;margin:1px 0 0 22px}
+  #plans footer{white-space:nowrap}
+}
+.timeReview{display:block;color:var(--muted);font-variant-numeric:tabular-nums;margin:4px 0 10px}
+
+#welcome{flex:1;min-height:0;display:flex;overflow:auto}
+#welcome:not([hidden])~#viewport{display:none}
+.example{margin:auto;width:min(520px,100%);padding:24px 20px 36px;display:grid;justify-items:center;text-align:center;gap:15px}
+.example>small{display:flex;align-items:center;gap:8px;color:var(--accent);font-size:11px;letter-spacing:.14em;font-weight:650}
+.example>small .i{height:21px;width:21px}
+.example h2{font:clamp(28px,3.3vw,42px)/1.08 var(--serif);letter-spacing:-.04em;margin:0;text-wrap:balance}
+.sample{display:grid;width:100%;gap:6px;font-size:15px}
+.sample>div{display:flex;justify-content:space-between;align-items:center;padding:15px 17px;border-radius:12px;background:var(--paper);gap:5px}
+.sample b{display:flex;gap:6px;align-items:center;font-weight:580}
+.sample>div:first-child{background:var(--ok);color:var(--accent)}
+.sample>div:nth-child(2){background:color-mix(in srgb,#819bdb 20%,var(--bg))}
+.sample time{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sampleBar{display:flex;gap:3px;width:100%;height:8px}
+.sampleBar i{border-radius:6px;width:33%;background:var(--accent)}
+.sampleBar i:nth-child(2){background:#819bdb;width:22%}
+.sampleBar i:last-child{margin-left:auto;width:16%;background:#dba46f}
+.shifted .sampleBar i:first-child{width:50%}
+.shifted .notesAt,.shifted .endAt{font-weight:680}
+@media(prefers-reduced-motion:no-preference){.sampleBar i{transition:width .34s ease}.shifted .sample>div:nth-child(2){animation:shiftIn .32s ease}}
+@keyframes shiftIn{from{transform:translateY(-6px);opacity:.6}}
+.example output{color:var(--muted);line-height:1.4;min-height:2.8em;text-wrap:balance}
+.example .row .primary{min-width:125px}
+.example>.small{color:var(--muted)}
+.panelActions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.panelActions .btn{font-size:13px;padding:8px 4px}
+@media(max-width:480px){
+  .example{gap:11px;padding:12px 14px}
+  .sample>div{padding:11px;font-size:14px}
+  .example output{font-size:14px}
+  .chatFocus .subject{font-size:29px}
+  .chatFocus .dial{width:min(140px,21dvh)}
+  .chatFocus .limit{padding-block:10px}
+}
+

@@ -1,0 +1,42 @@
+// Isolated browser lifecycle tests for the trusted local phone host.
+import {readFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
+import {join} from 'node:path';
+import assert from 'node:assert/strict';
+const js=readFileSync(join(process.env.COVE_ROOT||'../cove','services/local-service/internal/phoneweb/assets/offline.js'),'utf8');
+const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE||'playwright-core');
+const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',headless:true});
+try{
+  const page=await browser.newPage({viewport:{width:390,height:844}});
+  page.setDefaultTimeout(5000);
+  await page.route('**/*',r=>r.fulfill({contentType:'text/html',body:'<header></header><script>'+js+'</script>'}));
+  await page.goto('https://fixture.test/');
+  const vault=page.locator('#vault');
+  const pass=await page.evaluate(()=>crypto.randomUUID());
+  const request=copy=>page.evaluate(copy=>{phoneInbox.show({copy,label:'Test',live:()=>true,snapshot:'Plan',finish:()=>{}})},copy);
+  const lock=async()=>{await vault.getByText('Lock',{exact:true}).click();await vault.waitFor({state:'detached'})};
+  const unlock=async phrase=>{await vault.locator('input[type=password]').fill(phrase);await vault.getByText('Unlock',{exact:true}).click()};
+  const now=Date.now();
+  await page.clock.setFixedTime(now);
+  await request('one');await vault.locator('input').fill(pass);
+  await vault.getByText('Create encrypted inbox').click();
+  await vault.getByText('Save this plan for 24 hours').click();
+  await vault.getByText('Remove saved plan').waitFor();
+  await vault.locator('input').fill('Test note');await vault.getByText('Save on phone').click();
+  await vault.getByText('Test note').waitFor();await lock();
+  await page.reload();await request('two');
+  assert.equal(await vault.getByText('Create encrypted inbox').count(),1);
+  await vault.getByText('Cancel').click();await vault.waitFor({state:'detached'});
+  await request('one');await unlock('wrong-password');
+  await vault.getByText(/Could not unlock/).waitFor();
+  assert.equal(await vault.getByText('Test note').count(),0);
+  await unlock(pass);await vault.getByText('Test note').waitFor();await lock();
+  await page.clock.setFixedTime(now+26*3600000);
+  await page.reload();await request('one');await unlock(pass);
+  await vault.getByText('Test note').waitFor();
+  assert.equal(await vault.getByText('Remove saved plan').count(),0);
+  await lock();
+  await page.clock.setFixedTime(now+8*86400000);await page.reload();
+  assert.equal(await page.evaluate(()=>localStorage.length),0);
+  console.log('Export isolation, relaunch, passphrase rejection and expiration passed.');
+}finally{await browser.close()}

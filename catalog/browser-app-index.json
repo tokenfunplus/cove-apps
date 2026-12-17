@@ -364,6 +364,70 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "dayflow",
+        "name": "Dayflow",
+        "version": "0.1.7",
+        "min_host_version": "0.1.0-beta.22",
+        "description": "Plan a day on your Mac, follow it on a paired phone and review schedule changes before applying them.",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach",
+          "images.extractText",
+          "speech.transcribe"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        },
+        "actions": [
+          {
+            "name": "schedule.review",
+            "description": "Review the visible day's saved agenda and try extending one task",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "schedule.review",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A dated snapshot of scheduled tasks in local time, with task durations and fixed starts."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.25",
+      "category": "Productivity",
+      "artwork": "dayflow",
+      "features": [
+        "Extend a meeting and compare the effect on later tasks before saving",
+        "Follow the current task on a paired phone and review interruptions on your Mac",
+        "Try a change on a saved Chat schedule and check it against your current day"
+      ],
+      "sections": [
+        "Today and Now",
+        "Replan",
+        "Chat trials",
+        "Routines and history"
+      ],
+      "download_url": "/apps/cove/dayflow/0.1.7.coveapp",
+      "digest": "dafdcca21e7b16cd693d31ba723ee914952a7f0e9b6716312be03c3262ba4736",
+      "source_digest": "401648a00627828522a0bed491f1c7735ce68c36e9b25f4ff666f1f6a53060ce",
+      "bytes": 101832,
+      "package_blob_path": "mini-app-packages/cove/dayflow/0.1.7/dafdcca21e7b16cd693d31ba723ee914952a7f0e9b6716312be03c3262ba4736/0.1.7.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "diff",
         "name": "Diff",
         "version": "0.3.6",
@@ -4408,6 +4472,9 @@
       "reading-room/furi-reader": [
         "language-learning",
         "reading-companions"
+      ],
+      "cove/dayflow": [
+        "tasks-planning"
       ]
     }
   }
