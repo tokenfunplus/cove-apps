@@ -3631,6 +3631,83 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "rowfold",
+        "name": "Rowfold",
+        "description": "Turn web lists into a ranked shortlist. Weigh trade-offs, check changes and share selected rows.",
+        "version": "0.9.3",
+        "min_host_version": "0.1.0-beta.26",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "files.open",
+          "files.save",
+          "chat.attach"
+        ],
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Compare these offers by price and rating.",
+            "Rank this list and make a shortlist.",
+            "比较这些选项的价格和评分。"
+          ]
+        },
+        "actions": [
+          {
+            "name": "tables.review",
+            "description": "Choose rows from the open comparison to discuss",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "tables.review",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A row of original values with its headers and source."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.26",
+      "category": "Productivity",
+      "artwork": "rowfold",
+      "features": [
+        "Compare pasted lists, CSV files and selections from Ask Cove",
+        "Set a budget, weigh trade-offs and see why a row ranks first",
+        "Review changes and revisit the shortlist saved with a Chat answer"
+      ],
+      "sections": [
+        "Import and match",
+        "Rank and explain",
+        "Review changes",
+        "Chat shortlists"
+      ],
+      "download_url": "/apps/cove/rowfold/0.9.3.coveapp",
+      "digest": "a332c02095cee9d06d4d360cf4d0ba6e51efb928c548099c69dfc2d59edac196",
+      "source_digest": "27d448b8fb444568cbebafa7c2ce85b2372f9de0c5bbbe7fb95c6a87381d639d",
+      "bytes": 80952,
+      "package_blob_path": "mini-app-packages/cove/rowfold/0.9.3/a332c02095cee9d06d4d360cf4d0ba6e51efb928c548099c69dfc2d59edac196/0.9.3.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "sejian",
         "name": "Sejian",
         "description": "Explore traditional Chinese colors, compare swatches and bring a palette into your design conversation.",
@@ -4635,6 +4712,10 @@
       "cove/recipe-prep": [
         "cooking",
         "tasks-planning"
+      ],
+      "cove/rowfold": [
+        "research-tools",
+        "personal-organization"
       ],
       "cove/sejian": [
         "design-illustration",
