@@ -1507,6 +1507,242 @@
         "sha256": "e1828a9956a3fff7ab57eca7a429793dcefb87e41979eb1c6cb4c0e31e2ca4cd",
         "bytes": 218278
       }
+    },
+    "personal/nami-rail": {
+      "screenshots": {
+        "1.4.0": [
+          {
+            "path": "/mini-apps/personal/nami-rail/1.4.0/lemon-3ee8012bbd39.webp",
+            "width": 1380,
+            "height": 745,
+            "alt": "The tram waits at the first station with the tide dial in the corner.",
+            "caption": "Check the tide before leaving Lemon Hill.",
+            "sha256": "3ee8012bbd39eac30c51c8eb1e6fb8c959ed4c9534a8447b402d2fef0145d974",
+            "bytes": 327830
+          },
+          {
+            "path": "/mini-apps/personal/nami-rail/1.4.0/cab-93f5c65b2470.webp",
+            "width": 1380,
+            "height": 745,
+            "alt": "A view along the rails through the tram’s front window.",
+            "caption": "Take a seat in the cab for a closer look at the track.",
+            "sha256": "93f5c65b2470ad8ca4021ba3f1488e701a42eee9ec75ef9aab281934e6e746ec",
+            "bytes": 171732
+          },
+          {
+            "path": "/mini-apps/personal/nami-rail/1.4.0/isle-41cee3ed5d8c.webp",
+            "width": 1380,
+            "height": 745,
+            "alt": "A model railway loops around an acrylic island on a display stand.",
+            "caption": "Turn the island to see how the railway fits together.",
+            "sha256": "41cee3ed5d8cd6cbd2fb80515ef532520fa96950f52806ace5c66ff6a7800474",
+            "bytes": 177742
+          },
+          {
+            "path": "/mini-apps/personal/nami-rail/1.4.0/mini-6211767ff24a.webp",
+            "width": 1380,
+            "height": 745,
+            "alt": "A miniature red tram runs along the edge of the island.",
+            "caption": "Follow the tram around the model railway.",
+            "sha256": "6211767ff24afacfb970972d1fef1ce3721caf6a9ae0fa13107ecf04294d2172",
+            "bytes": 349378
+          },
+          {
+            "path": "/mini-apps/personal/nami-rail/1.4.0/finale-97028e00e4f3.webp",
+            "width": 1380,
+            "height": 745,
+            "alt": "Fireworks light up the water above the railway at night.",
+            "caption": "Bring back the fireworks train for one last ride.",
+            "sha256": "97028e00e4f31abe01fc03d02f2a5c2107925f80992242dc67335a70ac6f6cfe",
+            "bytes": 177824
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/personal/nami-rail/1.4.0/cover-b370514905f2.webp",
+        "width": 1200,
+        "height": 650,
+        "alt": "Nami Rail’s red tram rounds a bend toward a coastal tunnel.",
+        "sha256": "b370514905f283505cc28994db4440e55f0cb56170d9d3acff08c70afcbbd608",
+        "bytes": 194932
+      },
+      "videos": {
+        "1.4.0": {
+          "path": "/mini-apps/personal/nami-rail/1.4.0/coast-d5ba35d5b72a.mp4",
+          "alt": "A red tram winds along the coast, through a tunnel and past the sea.",
+          "caption": "Ride the coastal line, circle the miniature island and watch the fireworks.",
+          "sha256": "d5ba35d5b72a932c87b621b52240134de03bd232b5cecfac1eb11b3f691e02c8",
+          "bytes": 3944534
+        }
+      }
+    },
+    "personal/charm-club": {
+      "screenshots": {
+        "1.0.0": [
+          {
+            "path": "/mini-apps/personal/charm-club/1.0.0/studio-e38ed22b15b5.webp",
+            "width": 1380,
+            "height": 745,
+            "alt": "A silver heart clasp holds three acrylic charms above a periwinkle worktop with color swatches, Style and Shake controls.",
+            "caption": "Drag a charm or tap Shake to set the chains swinging.",
+            "sha256": "e38ed22b15b50768cf804b1b2a75688574ddf68998820a3193f10eaa200787bd",
+            "bytes": 185858
+          },
+          {
+            "path": "/mini-apps/personal/charm-club/1.0.0/library-09f95a1fdb0d.webp",
+            "width": 1380,
+            "height": 745,
+            "alt": "The Beach tray offers ramune soda, a shell, an ice cream float, a sun, a dolphin and a sailboat.",
+            "caption": "Pick a single charm for any spot or try the whole beach set.",
+            "sha256": "09f95a1fdb0d86a23d9aa9f31212161b4cbd06b5cb9a2fe96de6be207f60587c",
+            "bytes": 49226
+          },
+          {
+            "path": "/mini-apps/personal/charm-club/1.0.0/hardware-d9425b0f8264.webp",
+            "width": 1380,
+            "height": 745,
+            "alt": "The middle float charm has an enamel finish and a regular-length link chain. Seven clasp shapes appear below.",
+            "caption": "Choose a clasp, then adjust the finish and chain on each charm.",
+            "sha256": "d9425b0f82649373a4d6c2e52dec03b1673d2d65836bafb78fe5f7ae199dc754",
+            "bytes": 47056
+          },
+          {
+            "path": "/mini-apps/personal/charm-club/1.0.0/collection-1bae06e1ce64.webp",
+            "width": 1380,
+            "height": 745,
+            "alt": "The shelf shows four saved sets named Orbit Mail, Sunday Café, Soda Bay and Cherry Picnic.",
+            "caption": "Save your favorite combinations and return to them from the shelf.",
+            "sha256": "1bae06e1ce641f3fba795603e9be2f27d45b2fb5905387123f5aa6af24b0f664",
+            "bytes": 84280
+          },
+          {
+            "path": "/mini-apps/personal/charm-club/1.0.0/keepsake-366c794d9056.webp",
+            "width": 1380,
+            "height": 745,
+            "alt": "A lilac star clasp holds Saturn, a rocket and a green alien against denim. The card reads Orbit Mail, № 004, Studio Maru.",
+            "caption": "Give a set a title and signature, then display it as a keepsake.",
+            "sha256": "366c794d90565aa20b1ba3981163233a636fe64feb7543ccb2056c42d7853b09",
+            "bytes": 307860
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/personal/charm-club/1.0.0/cover-0326365d12c0.webp",
+        "width": 1200,
+        "height": 650,
+        "alt": "Blue Charm Club lettering beside a silver heart clasp with a smiling tabby, strawberry and star.",
+        "sha256": "0326365d12c0d39f3e357bf6cc390130f58ce5b4bec25478547951c02635cbb4",
+        "bytes": 145518
+      }
+    },
+    "personal/poco-steps": {
+      "screenshots": {
+        "1.0.0": [
+          {
+            "path": "/mini-apps/personal/poco-steps/1.0.0/blossom-isle-36543f36cfa1.webp",
+            "width": 1380,
+            "height": 746,
+            "alt": "The Blossom Isle home screen shows 6,840 steps and a glowing stone path from a wooden pier to a lighthouse.",
+            "caption": "Log your daily steps to light the path to the lighthouse.",
+            "sha256": "36543f36cfa181c2ba6bb80e0bae4007fa6d2c7ddcc9d246d8587a7ae8092b2d",
+            "bytes": 371858
+          },
+          {
+            "path": "/mini-apps/personal/poco-steps/1.0.0/island-hopping-f508bca992a4.webp",
+            "width": 1380,
+            "height": 746,
+            "alt": "The island picker shows Blossom Isle, Coral Bay, Maple Village and Snow Harbor, with Maple Village set as home.",
+            "caption": "Unlock another island for every three days you log a walk.",
+            "sha256": "f508bca992a4dc159389e1871c1b21f8591d49267594b242577a4f1c190b2928",
+            "bytes": 116498
+          },
+          {
+            "path": "/mini-apps/personal/poco-steps/1.0.0/maple-village-880d8e457d02.webp",
+            "width": 1380,
+            "height": 746,
+            "alt": "Red and gold maples surround a village with a bakery, a flower bed, two sheep and a wooden lookout.",
+            "caption": "Collect shells as you walk to unlock new buildings and decorations.",
+            "sha256": "880d8e457d021569c6a746a39f69322f76e26728d9fe1abc2959e02523d103b8",
+            "bytes": 409484
+          },
+          {
+            "path": "/mini-apps/personal/poco-steps/1.0.0/walk-calendar-6219cea29a4e.webp",
+            "width": 1380,
+            "height": 746,
+            "alt": "The May walk calendar shows color-coded visits to all four islands and a total of 137,902 steps.",
+            "caption": "Check your monthly total and see which island you visited each day.",
+            "sha256": "6219cea29a4e10e4ecda30a18ecac3e882b600e8563cddbde20b41ef905980b0",
+            "bytes": 79586
+          },
+          {
+            "path": "/mini-apps/personal/poco-steps/1.0.0/snow-harbor-2375b33dcefd.webp",
+            "width": 1380,
+            "height": 746,
+            "alt": "The Snow Harbor trail glows under a night sky as the lighthouse casts a beam across the water.",
+            "caption": "Visit Snow Harbor at night and follow the lights through the snow.",
+            "sha256": "2375b33dcefd6941adefddf4c392680fc4b9ce0739a87cdf3a1813c9365605a1",
+            "bytes": 218044
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/personal/poco-steps/1.0.0/cover-04995e1e69e5.webp",
+        "width": 1200,
+        "height": 650,
+        "alt": "Poco Steps lettering beside a miniature island with a red lighthouse, cherry blossoms and a yellow rowboat.",
+        "sha256": "04995e1e69e5b9244546f58a46ce4615e75921b53baa82f05d8dfce6adb242b6",
+        "bytes": 288982
+      }
+    },
+    "personal/kissa-25": {
+      "screenshots": {
+        "1.0.0": [
+          {
+            "path": "/mini-apps/personal/kissa-25/1.0.0/kamakura-8af308db5a44.webp",
+            "width": 1380,
+            "height": 745,
+            "alt": "A 25-minute timer sits above Kamakura Bay. The current task is to sketch the green train passing the café window.",
+            "caption": "Set a task and start a 25-minute focus session by the sea.",
+            "sha256": "8af308db5a4467528cb8dd295289778277ad135059b2187b4e7e345b28690c64",
+            "bytes": 331394
+          },
+          {
+            "path": "/mini-apps/personal/kissa-25/1.0.0/tokyo-442f63b6f3a4.webp",
+            "width": 1380,
+            "height": 745,
+            "alt": "A focus timer counts down over the Tokyo skyline, with a café latte on the counter.",
+            "caption": "Keep the timer in sight as you work at a Tokyo café.",
+            "sha256": "442f63b6f3a4b4f1cfb53682c208b04a1e556fe718d7080456145619a9fa8054",
+            "bytes": 307928
+          },
+          {
+            "path": "/mini-apps/personal/kissa-25/1.0.0/windows-caec4b2968c5.webp",
+            "width": 1380,
+            "height": 745,
+            "alt": "The café picker shows six illustrated views, from Kamakura to Okinawa.",
+            "caption": "Choose a window seat in one of six Japanese cafés.",
+            "sha256": "caec4b2968c5ce529b0f20ac5ccb92a7a0e72ea9765fe95e95ce468595d193ee",
+            "bytes": 119212
+          },
+          {
+            "path": "/mini-apps/personal/kissa-25/1.0.0/stamps-81911cb214b1.webp",
+            "width": 1380,
+            "height": 745,
+            "alt": "A full Window Seat Club card displays six illustrated stamps and the postcard album button.",
+            "caption": "Collect a stamp for each completed session and fill a card to earn a postcard.",
+            "sha256": "81911cb214b14daa05b1694927689b95aef234e42a17cbb8234fe0fa66223608",
+            "bytes": 94296
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/personal/kissa-25/1.0.0/cover-b223ceba4e2e.webp",
+        "width": 1200,
+        "height": 650,
+        "alt": "Kissa 25 in ivory script above a green seaside train, iced coffee and blue hydrangeas.",
+        "sha256": "b223ceba4e2e4897be6a691faa5c4bed35e509492b8ed2fdfc4d83acd5b07ada",
+        "bytes": 290620
+      }
     }
   }
 }
