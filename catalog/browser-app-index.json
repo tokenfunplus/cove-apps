@@ -1057,6 +1057,45 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "fuu-post",
+        "name": "Fuu",
+        "version": "1.1.0",
+        "description": "Pilot a folded letter through wind rings and deliver summer mail across a miniature coastal town.",
+        "min_host_version": "0.1.0-beta.26",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.26",
+      "category": "Entertainment",
+      "artwork": "fuu-post",
+      "features": [
+        "Skim the waves beside a seaside tram and thread your paper plane through wind rings on five mail routes.",
+        "Steer by the compass or switch on Assist to line up your next ring. Each delivery reveals a letter.",
+        "Race the clock on three express runs. Time your boosts to collect five stamps and earn a gold star.",
+        "Pick a stop on the island map and fly there at your own pace. Find eight drifting letters and unlock new paper designs."
+      ],
+      "sections": [
+        "Mail routes",
+        "Express runs",
+        "Free flight",
+        "Drift mail"
+      ],
+      "download_url": "/apps/personal/fuu-post/1.1.0.coveapp",
+      "digest": "4f59b3381b80cf2e5cca05ae460ac7ece3592d19ab889fecc47ab0175a21eabb",
+      "source_digest": "87fa277ff22f1807a80a1dc8d507f88b2f76d2267cfbf2c30648a4d147077788",
+      "bytes": 13530709,
+      "package_blob_path": "mini-app-packages/personal/fuu-post/1.1.0/4f59b3381b80cf2e5cca05ae460ac7ece3592d19ab889fecc47ab0175a21eabb/1.1.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "cove",
         "app": "guilie",
         "name": "Rowmark · 归列",
@@ -3630,6 +3669,45 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "room-404",
+        "name": "Room 404",
+        "version": "1.1.0",
+        "description": "Link two summers in an old Japanese inn. Restore a photograph, tune a lost broadcast and change the fate of an unsent letter.",
+        "min_host_version": "0.1.0-beta.26",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.26",
+      "category": "Entertainment",
+      "artwork": "room-404",
+      "features": [
+        "Step between a sunny afternoon in 1986 and a rainy night in 2026. Look for clues in the same room, forty years apart.",
+        "Piece together a photograph of a young maple tree. A note in your mother’s handwriting may help you open a locked drawer.",
+        "Tune a crackling television, dial a red rotary phone and answer a flickering lantern with a glass wind bell.",
+        "Choose who gets your reply. Explore two side stories to unlock all four endings and reread them in your journal."
+      ],
+      "sections": [
+        "Two summers",
+        "Photo puzzle",
+        "Lost broadcast",
+        "Guest journal"
+      ],
+      "download_url": "/apps/personal/room-404/1.1.0.coveapp",
+      "digest": "617847419a9380b884b0063de14b82ea5c37213df4648a7a4af39dd10089734d",
+      "source_digest": "68d40c7b249e736e421b4382f47faea45f3c8d4eb8b19d5accc5e0935bfaf0a0",
+      "bytes": 4346630,
+      "package_blob_path": "mini-app-packages/personal/room-404/1.1.0/617847419a9380b884b0063de14b82ea5c37213df4648a7a4af39dd10089734d/1.1.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "cove",
         "app": "rowfold",
         "name": "Rowfold",
@@ -3985,6 +4063,51 @@
       "source_digest": "d6010b243e19211a8da3bf9449d4ef2dffe8c743f8e1794ce9875744921b2c1d",
       "bytes": 10011761,
       "package_blob_path": "mini-app-packages/quiet-practice/tide/1.4.2/d025c902f0176ec0825a2fa9ccb2db871307d98244e577860ea00ae385da53bb/1.4.2.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "yokai-pocket",
+        "name": "Yōkai Pocket",
+        "version": "1.2.0",
+        "description": "Guide a nameless lantern through eight festivals. Master 36 spirits, discover Duets and find both endings.",
+        "min_host_version": "0.1.0-beta.26",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "images.recognize",
+          "images.generate",
+          "ai.generate",
+          "speech.speak",
+          "chat.attach"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.26",
+      "category": "Entertainment",
+      "artwork": "yokai-pocket",
+      "features": [
+        "Lead three yōkai through eight festivals, from the stalls of Shrine Lane to the lights of Lantern Gate.",
+        "See who the enemy plans to attack. Light three stars with counters, interrupts or chains to turn your next spell into a Duet.",
+        "Meet 36 spirits and find pairs that can heal your whole party or strike every foe at once.",
+        "Feed your friends dango and take seasonal courtyard photos. On the road, your choices between Flame and Chime lead to two endings."
+      ],
+      "sections": [
+        "Festival map",
+        "Turn-based battles",
+        "Duets",
+        "Courtyard"
+      ],
+      "download_url": "/apps/personal/yokai-pocket/1.2.0.coveapp",
+      "digest": "e8ec7092c1896e5bc280ab30466756b1efeff6a41db6af155c70c8d4bc4c0d98",
+      "source_digest": "377b7c621aae75870c529884ffe4b5d55732d229cbc85eec9589d8c3c4c780f3",
+      "bytes": 19617234,
+      "package_blob_path": "mini-app-packages/personal/yokai-pocket/1.2.0/e8ec7092c1896e5bc280ab30466756b1efeff6a41db6af155c70c8d4bc4c0d98/1.2.0.coveapp"
     },
     {
       "manifest": {
@@ -4766,6 +4889,17 @@
       "personal/poco-steps": [
         "casual-games",
         "notes-journals"
+      ],
+      "personal/fuu-post": [
+        "casual-games"
+      ],
+      "personal/room-404": [
+        "puzzles-trivia",
+        "casual-games"
+      ],
+      "personal/yokai-pocket": [
+        "strategy-games",
+        "casual-games"
       ]
     }
   }

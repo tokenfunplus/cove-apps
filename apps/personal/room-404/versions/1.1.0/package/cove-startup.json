@@ -1,0 +1,1 @@
+{"format":"cove.startup/1","steps":[[{"sql":"CREATE TABLE progress(id INTEGER PRIMARY KEY,rev INTEGER NOT NULL,state TEXT NOT NULL)"}]]}

@@ -1,0 +1,22 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "personal",
+  "app": "yokai-pocket",
+  "name": "Yōkai Pocket",
+  "version": "1.2.0",
+  "description": "Guide a nameless lantern through eight festivals. Master 36 spirits, discover Duets and find both endings.",
+  "min_host_version": "0.1.0-beta.26",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "images.recognize",
+    "images.generate",
+    "ai.generate",
+    "speech.speak",
+    "chat.attach"
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html"
+  }
+}
