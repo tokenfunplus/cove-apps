@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Poco Steps</title><script src="/cove-sdk.js"></script><link rel="stylesheet" href="style.css"></head><body><div class="sea"><img id="ocean" src="sea.webp" alt=""><img id="land" src="island.webp" alt=""></div>
+<canvas aria-hidden="true"></canvas>
+<header><h1>Poco<br><span>Steps</span></h1>
+<button id="steps" data-do="record"><svg viewBox="0 0 46 31" fill="none" aria-hidden="true"><path d="M3 20C4 15 11 16 16 12L24 3C28 0 30 8 33 9C37 10 38 5 40 7L43 16L32 18L21 23L6 24Z" fill="currentColor"/><path d="M4 27Q16 30 28 23L43 19" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path stroke="#fff8e6" stroke-linecap="round" stroke-width="2.4" d="M17 10l6 4m-2-8 6 4"/></svg><b id="count">0</b><i>+</i></button></header>
+<button id="compass" data-do="prefs"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#fff7dd" stroke="#bbb393" stroke-width="2"/><circle cx="50" cy="50" r="39" fill="none" stroke="#bcb497" stroke-width="2" stroke-dasharray="1 6.64"/><path d="M50 8V22M50 78v14M8 50h14m56 0h14" stroke="#846949" stroke-width="3"/><g id="needle" transform="rotate(39 50 50)"><path d="M50 13L41 50H59Z" fill="#d44728"/><path d="M50 87L41 50H59Z" fill="#005756"/><circle cx="50" cy="50" r="5" fill="#fff7dd" stroke="#836541" stroke-width="2.5"/></g></svg></button>
+<button id="tour" data-do="tour"></button>
+<img id="props" hidden src="buildings.webp" alt=""><div id="dock"><button data-do="routes" id="routes"></button><button data-do="book" id="notebook"></button></div>
+<div id="announce" role="status"></div>
+<dialog aria-labelledby="heading"></dialog><div id="toast" role="status"></div><script src="app.js"></script></body></html>

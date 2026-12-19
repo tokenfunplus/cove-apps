@@ -14,7 +14,7 @@ checked-in catalogs and serves authenticated downloads at the catalog's stable
 | `apps/<publisher>/<app>/versions/<version>/release.json` | Channel, supported host version, and collection details for a published version |
 | `apps/<publisher>/<app>/package.json` | pnpm workspace metadata, outside the App archive |
 | `catalog/browser-app-index.json` | Generated public catalog (`cove.browser-app/1`) consumed by CoveWeb |
-| `catalog/browser-app-media.json` | Cover and versioned screenshot references consumed by CoveWeb |
+| `catalog/browser-app-media.json` | Cover, video and versioned screenshot references consumed by CoveWeb |
 | `catalog/app-categories.json` | Category groups, topics and assignments by App identity |
 | `catalog/migration-baseline.json` | Fixed record of the four pre-migration releases |
 | `releases/<publisher>/<app>/<version>.coveapp` | Historical archives and ignored local outputs for new releases |
@@ -26,6 +26,11 @@ The `package/` folder is intentionally isolated from `package.json`,
 `node_modules`, tests, and publication metadata. The `Pocket Tarot` source in
 `apps/examples/pocket-tarot` is an unpublished development example: it has no
 `release.json`, catalog entry, or public archive.
+
+Nami Rail 1.4.0, Poco Steps 1.0.0, Charm Club 1.0.0 and Kissa 25 1.0.0
+require Cove beta.26. Keep their original `personal` publisher IDs to update
+existing installations. Kissa 25 includes the offline radio credits and
+license in `package/credits.txt`.
 
 Reading Inbox 3.3.0 supports Ask Cove highlights and tagged article snapshots.
 Use Cove beta.24 or later with Ask Cove 0.4.0 or later for full article saves.
@@ -84,7 +89,7 @@ The publication gate uses CoveWeb's limits: each complete `.coveapp` archive
 must be at most 32 MiB and the generated catalog at most 32 MiB. Public
 manifests need a nonblank name, a description string, and a capabilities array.
 CI builds Cove CLIs from the exact source revisions recorded in the
-beta.15, beta.16, beta.17, beta.18, beta.20, beta.21, and preview author-kit snapshots. It uses each CLI
+beta.15, beta.16, beta.17, beta.18, beta.20, beta.21, beta.25, beta.26, and preview author-kit snapshots. It uses each CLI
 to validate the matching previous, stable, or preview channel's source folders
 and archives. It reruns the full test suite with the pinned preview CLI to
 exercise building, signing, and failed-build recovery. If the
@@ -102,11 +107,12 @@ stable author-kit contracts and schemas are pinned to their published bytes.
 For local package-parser validation, use the CLIs built from the source
 revisions in `contracts/0.1.0-beta.15/contract.json`,
 `contracts/0.1.0-beta.16/contract.json`, `contracts/0.1.0-beta.17/contract.json`, `contracts/0.1.0-beta.18/contract.json`, `contracts/0.1.0-beta.20/contract.json`,
-`contracts/0.1.0-beta.21/contract.json`, and `contracts/preview/contract.json`:
+`contracts/0.1.0-beta.21/contract.json`, `contracts/0.1.0-beta.25/contract.json`,
+`contracts/0.1.0-beta.26/contract.json`, and `contracts/preview/contract.json`:
 
 ```sh
 COVEAPP_CLI=/path/to/beta15/coveapp pnpm apps:validate previous
-COVEAPP_HOST_CLIS='{"0.1.0-beta.16":"/path/to/beta16/coveapp","0.1.0-beta.17":"/path/to/beta17/coveapp","0.1.0-beta.18":"/path/to/beta18/coveapp","0.1.0-beta.20":"/path/to/beta20/coveapp","0.1.0-beta.21":"/path/to/beta21/coveapp"}' pnpm apps:validate stable
+COVEAPP_HOST_CLIS='{"0.1.0-beta.16":"/path/to/beta16/coveapp","0.1.0-beta.17":"/path/to/beta17/coveapp","0.1.0-beta.18":"/path/to/beta18/coveapp","0.1.0-beta.20":"/path/to/beta20/coveapp","0.1.0-beta.21":"/path/to/beta21/coveapp","0.1.0-beta.25":"/path/to/beta25/coveapp","0.1.0-beta.26":"/path/to/beta26/coveapp"}' pnpm apps:validate stable
 COVEAPP_CLI=/path/to/preview/coveapp pnpm apps:validate preview
 ```
 
@@ -185,7 +191,7 @@ are assigned to them. For a new App, add its topics before running
    bytes on retry.
 
    ```sh
-   COVEAPP_HOST_CLIS='{"0.1.0-beta.15":"/path/to/beta15/coveapp","0.1.0-beta.16":"/path/to/beta16/coveapp","0.1.0-beta.17":"/path/to/beta17/coveapp","0.1.0-beta.18":"/path/to/beta18/coveapp","0.1.0-beta.20":"/path/to/beta20/coveapp","0.1.0-beta.21":"/path/to/beta21/coveapp"}' \
+   COVEAPP_HOST_CLIS='{"0.1.0-beta.15":"/path/to/beta15/coveapp","0.1.0-beta.16":"/path/to/beta16/coveapp","0.1.0-beta.17":"/path/to/beta17/coveapp","0.1.0-beta.18":"/path/to/beta18/coveapp","0.1.0-beta.20":"/path/to/beta20/coveapp","0.1.0-beta.21":"/path/to/beta21/coveapp","0.1.0-beta.25":"/path/to/beta25/coveapp","0.1.0-beta.26":"/path/to/beta26/coveapp"}' \
      COVEAPP_PREVIEW_CLI=/path/to/preview/coveapp \
      pnpm apps:build
    # For one signed preview release, also set COVEAPP_SIGNING_KEY=/path/to/private-key.

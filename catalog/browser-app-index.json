@@ -305,6 +305,46 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "charm-club",
+        "name": "Charm Club",
+        "description": "Build a collection of custom charms, pick materials and play with swinging chains.",
+        "version": "1.0.0",
+        "min_host_version": "0.1.0-beta.26",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "images.removeBackground",
+          "images.generate"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.26",
+      "category": "Creativity",
+      "artwork": "charm-club",
+      "features": [
+        "Start with a matching set or pick each charm, clasp, chain and finish yourself.",
+        "Drag a charm and let go, or shake the whole set to watch the chains swing.",
+        "Give a design a title and signature, then save it to your shelf. Cove’s optional image tools can turn your own art into a charm."
+      ],
+      "sections": [
+        "Workshop",
+        "Materials",
+        "Collection"
+      ],
+      "download_url": "/apps/personal/charm-club/1.0.0.coveapp",
+      "digest": "0f2cf1f48427d1d364367ea0996d9398e4b2996d485dc8e1e938582ffae472d3",
+      "source_digest": "c8e6ff87babf8c78fb9b8779754f02d039f72a104fdfa04a967b795753560869",
+      "bytes": 1543473,
+      "package_blob_path": "mini-app-packages/personal/charm-club/1.0.0/0f2cf1f48427d1d364367ea0996d9398e4b2996d485dc8e1e938582ffae472d3/1.0.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "personal-tools",
         "app": "chirp-deck",
         "name": "Chirp Deck",
@@ -2332,6 +2372,80 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "kissa-25",
+        "version": "1.0.0",
+        "min_host_version": "0.1.0-beta.26",
+        "name": "Kissa 25",
+        "description": "Set a focus timer by a Japanese café window. Keep a task, collect stamps, and review your visits with offline music.",
+        "entry": "index.html",
+        "icon": "art/icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "suggestFor": [
+            "Set a focus timer for this task.",
+            "把这段内容变成一个专注任务。",
+            "この内容をもとに集中する作業を決めたい。"
+          ],
+          "accepts": [
+            "text/plain"
+          ]
+        },
+        "actions": [
+          {
+            "name": "visits.recent",
+            "description": "Review the ten most recent focus receipts.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "visits.recent",
+          "fields": [
+            {
+              "name": "task",
+              "description": "Optional task label written or accepted by the visitor."
+            },
+            {
+              "name": "time",
+              "description": "Duration of active focus, excluding breaks and pauses."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.26",
+      "category": "Productivity",
+      "artwork": "kissa-25",
+      "features": [
+        "Choose a seat in one of six cafés, from a window in Kamakura to the Tokyo skyline.",
+        "Write down one task, set a timer and tune in to eight instrumental tracks that play offline.",
+        "Collect a stamp and a receipt for each completed session. Fill your stamp card to earn a postcard."
+      ],
+      "sections": [
+        "Café",
+        "Timer",
+        "Radio",
+        "Receipts"
+      ],
+      "download_url": "/apps/personal/kissa-25/1.0.0.coveapp",
+      "digest": "152f73a369319cde426f7155c6c0eb0ffac2238bdce6899c48b15d40199f01e5",
+      "source_digest": "4e80db5efa6894b933a43b7c15ecc789d309332d9b76a9a00ee43bd71f8cfac9",
+      "bytes": 17927074,
+      "package_blob_path": "mini-app-packages/personal/kissa-25/1.0.0/152f73a369319cde426f7155c6c0eb0ffac2238bdce6899c48b15d40199f01e5/1.0.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "cove",
         "app": "morsel",
         "name": "Morsel",
@@ -2472,6 +2586,85 @@
       "source_digest": "57aa0fbe094a3238b089f1fe7e18a9134b37940043ed79cd478ac0fc5658586b",
       "bytes": 837436,
       "package_blob_path": "mini-app-packages/cove/morsel/0.5.1/dc93b440b6426e02bce2a0a86df796eabfe654c8b15d6aafd614cd2460ac739e/0.5.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "nami-rail",
+        "name": "Nami Rail",
+        "description": "Drive a vintage tram across tidal bridges, explore six seaside stations and bring back the fireworks train.",
+        "version": "1.4.0",
+        "min_host_version": "0.1.0-beta.26",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.26",
+      "category": "Entertainment",
+      "artwork": "nami-rail",
+      "features": [
+        "Lower the tide to uncover the rails or raise it to lift a floating bridge. Find a route through six seaside stations.",
+        "Take the controls or let the tram brake for you. Step off to ring wind chimes, deliver parcels and photograph the islands.",
+        "Turn a miniature acrylic island in your hands, zoom in on the harbor or follow the tram around its own little railway.",
+        "Restore the fireworks train, then try to reach all six stations in just three tide changes."
+      ],
+      "sections": [
+        "Railway",
+        "Island walks",
+        "Photo album",
+        "Model viewer"
+      ],
+      "download_url": "/apps/personal/nami-rail/1.4.0.coveapp",
+      "digest": "9093ef28cade83f89232d781a7c7c9e69005329c7ea7e1925b9cedf86ee7e8a4",
+      "source_digest": "a7b9a9795e4c8891ff2cf3c764fd55aec64cada1de084ecf19ee06208381adb8",
+      "bytes": 26530707,
+      "package_blob_path": "mini-app-packages/personal/nami-rail/1.4.0/9093ef28cade83f89232d781a7c7c9e69005329c7ea7e1925b9cedf86ee7e8a4/1.4.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "poco-steps",
+        "name": "Poco Steps",
+        "description": "Follow a lighthouse trail, visit four miniature islands and keep a walking journal.",
+        "version": "1.0.0",
+        "min_host_version": "0.1.0-beta.26",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.26",
+      "category": "Entertainment",
+      "artwork": "poco-steps",
+      "features": [
+        "Enter your daily step count to light the path to the lighthouse. Each walk adds an entry to your journal.",
+        "Log walks on three days to unlock another island. Collect shells to unlock buildings and decorations.",
+        "Look back at your monthly total, or revisit the island you walked on a particular day."
+      ],
+      "sections": [
+        "Trail",
+        "Islands",
+        "Walking journal"
+      ],
+      "download_url": "/apps/personal/poco-steps/1.0.0.coveapp",
+      "digest": "d125c60a4693b540394ff7ba8671c0ae984707241c7e2768c415cb153a93e714",
+      "source_digest": "284953d7c65d77dda8cd5b134713f6f5dedcf000db24cde712e5545856627c3c",
+      "bytes": 2250727,
+      "package_blob_path": "mini-app-packages/personal/poco-steps/1.0.0/d125c60a4693b540394ff7ba8671c0ae984707241c7e2768c415cb153a93e714/1.0.0.coveapp"
     },
     {
       "manifest": {
@@ -4475,6 +4668,23 @@
       ],
       "cove/dayflow": [
         "tasks-planning"
+      ],
+      "personal/charm-club": [
+        "design-illustration",
+        "casual-games"
+      ],
+      "personal/kissa-25": [
+        "focus-time",
+        "music-audio"
+      ],
+      "personal/nami-rail": [
+        "casual-games",
+        "puzzles-trivia",
+        "travel"
+      ],
+      "personal/poco-steps": [
+        "casual-games",
+        "notes-journals"
       ]
     }
   }
