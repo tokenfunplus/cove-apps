@@ -1,0 +1,16 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "personal",
+  "app": "room-404",
+  "name": "Room 404",
+  "version": "1.1.0",
+  "description": "Link two summers in an old Japanese inn. Restore a photograph, tune a lost broadcast and change the fate of an unsent letter.",
+  "min_host_version": "0.1.0-beta.26",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html"
+  }
+}

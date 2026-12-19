@@ -1743,6 +1743,183 @@
         "sha256": "b223ceba4e2e4897be6a691faa5c4bed35e509492b8ed2fdfc4d83acd5b07ada",
         "bytes": 290620
       }
+    },
+    "personal/room-404": {
+      "screenshots": {
+        "1.1.0": [
+          {
+            "path": "/mini-apps/personal/room-404/1.1.0/rain-4aaac201dce3.webp",
+            "width": 1360,
+            "height": 708,
+            "alt": "The garden glows blue through the open doors of Room 404 in 2026.",
+            "caption": "Look for traces of the last guest on a rainy night.",
+            "sha256": "4aaac201dce31ba5f3bb63aae7f66b048f866b991d8b1c5e8d3dbc2caa23dcde",
+            "bytes": 393372
+          },
+          {
+            "path": "/mini-apps/personal/room-404/1.1.0/sun-96105bc5f420.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "Sunlight falls across the tatami in 1986, with a glimpse of 2026 at the side.",
+            "caption": "Step into the summer of 1986 and see what has changed.",
+            "sha256": "96105bc5f420f49cced2e2cd112dd19a352a6d1924aa1397122a09cdd74af174",
+            "bytes": 434214
+          },
+          {
+            "path": "/mini-apps/personal/room-404/1.1.0/phone-db071cf37213.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "A red rotary phone sits above three empty spaces for a number.",
+            "caption": "Work out which three digits to dial.",
+            "sha256": "db071cf372132be43d58b84f308d13157af5ae5811a4d188153d2193264d5be4",
+            "bytes": 103732
+          },
+          {
+            "path": "/mini-apps/personal/room-404/1.1.0/bell-9a488198f571.webp",
+            "width": 1360,
+            "height": 765,
+            "alt": "A glass wind bell hangs above a row of four rhythm marks.",
+            "caption": "Ring the bell in time with the lantern.",
+            "sha256": "9a488198f571c1153e5a141d66617b9ed5837ca6de88bb238102152e64694912",
+            "bytes": 72954
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/personal/room-404/1.1.0/cover-a666f8abe159.webp",
+        "width": 1200,
+        "height": 650,
+        "alt": "A paper lantern lights a tatami room overlooking a rain-soaked maple garden.",
+        "sha256": "a666f8abe159bf16bd7cdf1699219e5e8c66b3f4d9cd1d2090b8142a7b35d65c",
+        "bytes": 232102
+      },
+      "videos": {
+        "1.1.0": {
+          "path": "/mini-apps/personal/room-404/1.1.0/two-summers-230beb1cd6a4.mp4",
+          "alt": "The same inn room changes from a rainy night to a sunny afternoon. A red phone and a paper lantern hold clues.",
+          "caption": "Cross forty years in one room and pick up the trail of a letter.",
+          "sha256": "230beb1cd6a4c0859a251f01140eeffec3a9a130376f5f0400a611b2fe823da2",
+          "bytes": 4289597
+        }
+      }
+    },
+    "personal/fuu-post": {
+      "screenshots": {
+        "1.1.0": [
+          {
+            "path": "/mini-apps/personal/fuu-post/1.1.0/coast-92eb93b4f038.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "A paper plane heads toward golden rings between a green tram and a seaside shrine.",
+            "caption": "Thread the wind rings on your first mail run.",
+            "sha256": "92eb93b4f03834bc708a2b57a8bf02b0659c72fcbbb1659d47dc609634b3cfa2",
+            "bytes": 376864
+          },
+          {
+            "path": "/mini-apps/personal/fuu-post/1.1.0/windmill-e969a1f849bf.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "A red envelope floats beside a windmill on a small island.",
+            "caption": "Go off route to collect a drifting letter.",
+            "sha256": "e969a1f849bf64aa3bc332a229dc53a542f3d5a385264b5cb6a0d06b3f0ad834",
+            "bytes": 296782
+          },
+          {
+            "path": "/mini-apps/personal/fuu-post/1.1.0/express-757fcd9d62de.webp",
+            "width": 1360,
+            "height": 765,
+            "alt": "A banked paper plane lines up with a blue ring on a timed flight.",
+            "caption": "Chase a faster time on the express route.",
+            "sha256": "757fcd9d62de21b0cbf188eabcd31fceb9a82705322d976ab50af53dd505d29d",
+            "bytes": 315316
+          },
+          {
+            "path": "/mini-apps/personal/fuu-post/1.1.0/chart-bb02ef88b28f.webp",
+            "width": 1360,
+            "height": 765,
+            "alt": "The island chart shows a rail line, outlying islands and eight numbered stops.",
+            "caption": "Pick your next stop on the chart.",
+            "sha256": "bb02ef88b28f1864329629d0c5999722d9d22233a5a2733a534e2b7844273997",
+            "bytes": 102158
+          },
+          {
+            "path": "/mini-apps/personal/fuu-post/1.1.0/sunset-2c6244ed1e3b.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "The sunset turns the sea pink beneath a paper plane.",
+            "caption": "Fly back to the lighthouse at sundown.",
+            "sha256": "2c6244ed1e3b42fb4eee838eba97ad5665a7daf90283147a904e6ae07bfa2624",
+            "bytes": 365738
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/personal/fuu-post/1.1.0/cover-f05d8ae84e74.webp",
+        "width": 1200,
+        "height": 650,
+        "alt": "A paper plane follows golden rings past a seaside tram and a lighthouse.",
+        "sha256": "f05d8ae84e7485c1d1e3ee4756daa90fbdd2bc52904ac87c887b75e9bd8b318f",
+        "bytes": 212596
+      },
+      "videos": {
+        "1.1.0": {
+          "path": "/mini-apps/personal/fuu-post/1.1.0/summer-flight-6554bd1f7eee.mp4",
+          "alt": "A folded letter flies along the shore, circles a windmill and heads for the lighthouse at sunset.",
+          "caption": "Follow the tram out to sea, then take a detour to the windmill.",
+          "sha256": "6554bd1f7eee49c2437690738f36147a83eaa947343666faca3f1ef8de7ee66f",
+          "bytes": 4311835
+        }
+      }
+    },
+    "personal/yokai-pocket": {
+      "screenshots": {
+        "1.2.0": [
+          {
+            "path": "/mini-apps/personal/yokai-pocket/1.2.0/teatime-5dfffbf17a11.webp",
+            "width": 1440,
+            "height": 810,
+            "alt": "An umbrella spirit and a teacup summon a swirl of red leaves.",
+            "caption": "Pair two spirits to discover their Duet.",
+            "sha256": "5dfffbf17a115973f37e60198df482fa2fd6d337b4e25faf6f9fcd369dc6dbcf",
+            "bytes": 347130
+          },
+          {
+            "path": "/mini-apps/personal/yokai-pocket/1.2.0/map-ff9de3a25304.webp",
+            "width": 1440,
+            "height": 810,
+            "alt": "Eight stops are linked by a winding path through a festival town at night.",
+            "caption": "Trace the lantern’s journey across eight festivals.",
+            "sha256": "ff9de3a25304baa6de06a155ce81c84dd0828c52fb7ee9eb63bcc5272d92fee9",
+            "bytes": 309562
+          },
+          {
+            "path": "/mini-apps/personal/yokai-pocket/1.2.0/garden-af2019a81515.webp",
+            "width": 1440,
+            "height": 810,
+            "alt": "Tiny spirits gather on a lawn beside a waterfall and a red footbridge.",
+            "caption": "Spend a quiet moment with your companions between festivals.",
+            "sha256": "af2019a815156d801330ee7b26e5c162cfee87ab43b90d23ef5fd5c44137a80d",
+            "bytes": 340802
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/personal/yokai-pocket/1.2.0/cover-8683a80739b2.webp",
+        "width": 1200,
+        "height": 650,
+        "alt": "A teacup, a fox and an umbrella spirit face two rivals beside a lantern-lit shrine.",
+        "sha256": "8683a80739b25d58aaaa1123be773f5190b7e961fc8132384933c0725a3433db",
+        "bytes": 273250
+      },
+      "videos": {
+        "1.2.0": {
+          "path": "/mini-apps/personal/yokai-pocket/1.2.0/duets-56dac3144038.mp4",
+          "alt": "Pairs of spirits cast spells in a lantern-lit market before returning to a green courtyard.",
+          "caption": "Watch the spirits team up in battle and unwind in the courtyard.",
+          "sha256": "56dac3144038f08c375334e5d019ed0230235758bf75db7a6823df745a1fe18d",
+          "bytes": 4224022
+        }
+      }
     }
   }
 }
