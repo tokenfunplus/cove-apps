@@ -1,0 +1,23 @@
+{
+  "format": "cove-app-author-kit/1",
+  "host_version": "0.1.0-beta.26",
+  "sdk_version": "1.18.0",
+  "channel": "stable",
+  "source_revision": "a6522258544a906a5c0f0df6fb6c0fe66fd6ec14",
+  "source_dirty": false,
+  "files": {
+    "browser-authoring.md": "4e6b5684445b2a68e11cc2f0b9c3083367d2ef5f9380c5a7f796ac7193b2ceb7",
+    "browser-app-manifest.schema.json": "155a6d9ba826108c253a1fde97c89cf74dab83e252ca4f4c8cd9664c28aec7f7",
+    "examples/starter/manifest.json": "91bf224fc73610560706149599c6f1d367c9c7afa9e69e00fd9cb3d63eb24257",
+    "examples/starter/index.html": "b31a78cbff29559771fa1ba41a22c39b5783afed96f3fceee23d03b4651e8222",
+    "examples/local-images/manifest.json": "253e0f81f4c2931500ced3a193c01ca28b15d2ebbe635b7663a3e260e02772d4",
+    "examples/local-images/index.html": "38f74de01dee44945876e2c6ba701a00178b9d6e6a18b211209492baf2c5fe14",
+    "cove-sdk.d.ts": "e77f9200a67b5b2776920f4627fddab31091805a7fd00c2820132ef48f2dd33d",
+    "images/browser-app-saved-proofs.png": "add2c72f439f6e6cf5c00f0138c4adf5ba31f9d5e1fbd84d7e02ec62e3a82dee",
+    "images/browser-app-saved-summary.png": "6dd10a91d1795fcf333162c850f4b97b4619b12166f8538924bcf22dd9efb00d",
+    "images/browser-app-interactive-comparison.png": "bf5a15ed3bb110f47ad2de20f256eb899d89f213e29f1a8bb438b382b602ebf8",
+    "examples/starter/agent.md": "4e719f584b2145cd6ecefbe81cd5169613eb5676bc7924fe060b8027f958d7d4",
+    "examples/starter/inline.html": "50ed850b38c9fe4c4e76922d16e378c1ba47d2a12a2c7dbe6c980e32f4577a67"
+  },
+  "snapshot": "56fac1d780c22047a5cb18aeeeaf91134313ae3405fabad5b2aae7565aee7f22"
+}

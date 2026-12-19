@@ -1,0 +1,16 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "personal",
+  "app": "nami-rail",
+  "name": "Nami Rail",
+  "description": "Drive a vintage tram across tidal bridges, explore six seaside stations and bring back the fireworks train.",
+  "version": "1.4.0",
+  "min_host_version": "0.1.0-beta.26",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html"
+  }
+}
