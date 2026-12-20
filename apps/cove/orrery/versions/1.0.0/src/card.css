@@ -1,0 +1,47 @@
+:root { color-scheme:dark; --gold:#f3d39e; --pad:clamp(12px,3vw,23px) }
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body { margin:0; background:#010205; color:#fff; font:400 13px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif }
+.postcard { position:relative; isolation:isolate; height:100vh; min-height:240px; overflow:hidden }
+canvas,.shade { position:absolute; inset:0; width:100%; height:100% }
+#sky { touch-action:none; cursor:grab }
+#sky:active { cursor:grabbing }
+.fade,.shade { pointer-events:none }
+.fade { opacity:0 }
+.shade { background:linear-gradient(#010205b8,transparent 24%,transparent 69%,#010205dc),radial-gradient(ellipse at 0% 100%,#01020599,transparent 42%) }
+header,.caption { position:absolute; inset-inline:var(--pad); justify-content:space-between; gap:6px; pointer-events:none; text-shadow:0 1px 6px #000 }
+header,.caption,.brand,nav,button,.controls,h1 { display:flex; align-items:center }
+header { top:12px }
+.brand { gap:8px; font-size:11px; letter-spacing:.32em }
+svg { width:17px; height:17px; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; fill:none }
+.brand svg { width:31px; height:24px; stroke-width:1.5 }
+nav,#open,#replay,#reset { border:1px solid #ffffff4d; background:#10152088; border-radius:30px; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px) }
+nav { pointer-events:auto; font-variant-numeric:tabular-nums; font-size:11px; gap:2px }
+button { padding:0; border:none; min-width:32px; height:32px; background:transparent; color:inherit; font:inherit; cursor:pointer; gap:6px; justify-content:center; pointer-events:auto; border-radius:20px }
+button:hover, #open:hover, #replay:hover, #reset:hover { color:var(--gold); background-color:#151a23cc }
+:focus-visible { outline:2px solid var(--gold); outline-offset:2px }
+#sky:focus-visible { outline-offset:-2px }
+#open,#replay { padding-inline:12px; font-weight:500 }
+#open svg,#replay svg { width:14px }
+.caption { bottom:16px; align-items:flex-end }
+.copy { min-width:0; overflow-wrap:anywhere }
+small { text-transform:uppercase; font-weight:500; font-size:10px; letter-spacing:.19em; color:var(--gold) }
+h1 { margin:4px 0 0; font:normal clamp(23px,4.6vw,34px)/1.05 "Times New Roman",serif }
+#info { color:#e2e7ef }
+#info[aria-expanded=true] { color:var(--gold) }
+.controls { gap:6px; flex:none }
+#replay { color:#0b1018; background:#f4f2ec; border-color:transparent }
+#replay:hover { color:#0b1018; background:var(--gold) }
+#note { position:absolute; bottom:80px; left:var(--pad); max-width:min(400px,100% - 2*var(--pad)); max-height:calc(100% - 140px); overflow:auto; margin:0; padding:13px; background:#0c101ae8; border:1px solid #fff3; border-radius:10px; overflow-wrap:anywhere }
+#status { margin:0; padding:16px; color:#d7dce5; overflow-wrap:anywhere; white-space:pre-wrap }
+#status:empty { display:none }
+@media(max-width:440px) {
+  .postcard:has(nav:not([hidden])) .brand span { display:none }
+  #open,#replay { padding-inline:9px; font-size:12px }
+  #note { bottom:103px }
+  small { font-size:9px; letter-spacing:.13em }
+}
+@media(max-width:295px) {
+  .brand { display:none }
+  .caption { align-items:start; flex-direction:column }
+}
