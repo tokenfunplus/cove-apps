@@ -7,7 +7,7 @@ const { chromium } = createRequire(import.meta.url)(
   process.env.PLAYWRIGHT_CORE ?? "playwright-core",
 );
 const pkg = new URL(
-  "../apps/cove/diff/versions/0.3.6/package/",
+  "../apps/cove/diff/versions/0.3.7/package/",
   import.meta.url,
 );
 const browser = await chromium.launch({
@@ -836,9 +836,17 @@ try {
     "id,value\n" + table.join("\n"),
     "id,value\n" + table.toReversed().join("\n") + "\n",
   );
+  const chooseRange = async (value) => {
+    const index = await p.locator("#chatRange option").evaluateAll(
+      (options, value) => options.findIndex(option => option.value === value), value,
+    );
+    assert(index >= 0);
+    await p.locator('.cv-choice[data-for="chatRange"]').click();
+    await p.locator('.cv-popup [role="option"]').nth(index).click();
+  };
   const selectRange = async (value) => {
     await click("format");
-    await p.locator("#chatRange").selectOption(value);
+    await chooseRange(value);
     await checkModal();
   };
   await selectRange("100-110");
@@ -885,7 +893,7 @@ try {
   assert(options.length > 2);
   let seen = 0;
   for (const value of options) {
-    await p.locator("#chatRange").selectOption(value);
+    await chooseRange(value);
     const chunk = await p.evaluate(() => window.capture());
     assert(
       Buffer.byteLength(JSON.stringify(chunk).replace(/[<>&]/g, "\\u0000")) <=
@@ -912,7 +920,7 @@ try {
       .evaluateAll((list) => list.map((e) => e.value));
   const english = await batches();
   const first = english[1];
-  await p.locator("#chatRange").selectOption(first);
+  await chooseRange(first);
   await click("dismiss");
   await click("language");
   const translated = await handoff();
@@ -941,7 +949,7 @@ try {
   await checkModal();
   const smaller = (await batches()).find((s) => s.startsWith("0-"));
   assert(Number(smaller.split("-")[1]) < translated.length);
-  await p.locator("#chatRange").selectOption(smaller);
+  await chooseRange(smaller);
   assert(!(await batches()).includes("choose"));
   await click("dismiss");
   const afterRename = await handoff();

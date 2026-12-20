@@ -1,0 +1,117 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "morsel",
+  "name": "Morsel",
+  "description": "A local food diary with editable portions, offline nutrition search, recipes and activity trends.",
+  "version": "0.5.2",
+  "min_host_version": "0.1.0-beta.18",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "ai.generate",
+    "images.recognize",
+    "images.extractText",
+    "speech.transcribe",
+    "files.open",
+    "files.save",
+    "chat.attach"
+  ],
+  "views": {
+    "panel": "index.html",
+    "page": "index.html",
+    "inline": "inline.html"
+  },
+  "actions": [
+    {
+      "name": "nutrition.selected",
+      "description": "Review nutrition for the day selected in the diary",
+      "inputSchema": {"type":"object","properties":{},"additionalProperties":false}
+    },
+    {
+      "name": "nutrition.today",
+      "description": "Review today\u2019s logged nutrition",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "nutrition.history",
+      "description": "Review the past 14 days with meals",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "meals.recent",
+      "description": "Review recent meals",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "meals.search",
+      "description": "Search by meal or ingredient name",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "weight.history",
+      "description": "Review recent weights in kg",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "activity.summary",
+      "description": "Review recent activity and water totals",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "recipes.list",
+      "description": "Review saved recipe nutrients per serving",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "nutrition.weekly",
+      "description": "Review meal coverage and seven-day averages",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "nutrition.selected"
+  }
+}

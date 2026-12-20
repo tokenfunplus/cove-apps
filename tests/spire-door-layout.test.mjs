@@ -7,9 +7,9 @@ import {tmpdir} from 'node:os';
 import {extname, join} from 'node:path';
 import test from 'node:test';
 import {promisify} from 'node:util';
-import {newRun, tiles} from '../apps/cove/spire-of-tides/versions/1.0.7/package/adventure.js';
+import {newRun, tiles} from '../apps/cove/spire-of-tides/versions/1.0.8/package/adventure.js';
 
-const game = new URL('../apps/cove/spire-of-tides/versions/1.0.7/package/', import.meta.url);
+const game = new URL('../apps/cove/spire-of-tides/versions/1.0.8/package/', import.meta.url);
 const contentType = {'.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.jpg':'image/jpeg', '.webp':'image/webp', '.png':'image/png'};
 
 // Run in a real layout engine by setting COVE_BROWSER_BIN to the Chrome executable.

@@ -1,0 +1,466 @@
+#game.onPier > :not(#load, #island, #pier, #toast, dialog) {
+  display: none !important;
+}
+#pierTitle small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--teal);
+}
+#pierInfo:hover {
+  background: #e8b95836;
+}
+#pier {
+  position: absolute;
+  inset: 0;
+}
+.pierTop,
+.pierBottom,
+.pierBottom .panel,
+#pierInfo,
+#pierTrade,
+#pierTrade b {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+}
+.pierTop {
+  position: absolute;
+  top: var(--gap);
+  left: var(--gap);
+  right: var(--gap);
+  justify-content: space-between;
+}
+.pierTop > * {
+  padding: 9px 15px;
+  gap: 5px;
+  font-weight: 600;
+  font-size: 17px;
+  min-height: 46px;
+}
+#pierTitle {
+  font-size: 20px;
+  line-height: 1.1;
+  padding: 6px 20px;
+  gap: 9px;
+}
+#pierTitle small {
+  font-size: 14px;
+  line-height: 1.55;
+}
+#pierCash {
+  font-size: 19px;
+}
+.pierBottom {
+  position: absolute;
+  bottom: calc(var(--gap) + 6px);
+  flex-direction: column;
+  width: 100%;
+  gap: 10px;
+  pointer-events: none;
+}
+.pierBottom .panel {
+  pointer-events: auto;
+  max-width: 94%;
+  padding: 5px 7px;
+}
+#pierHint {
+  max-width: 94%;
+  background: #164642eb;
+  color: white;
+  text-align: center;
+  padding: 6px 14px;
+  border-radius: 18px;
+  line-height: 1.28;
+  font-size: 15px;
+}
+#pierTrade {
+  min-width: 215px;
+  gap: 8px;
+  width: auto;
+  margin: 0;
+  box-shadow: 0 2px #204436;
+  text-align: center;
+}
+#pierInfo {
+  font-weight: 550;
+  padding: 8px 11px 8px 5px;
+  border-radius: 15px;
+}
+#game.onPier #toast {
+  top: 96px;
+  bottom: auto;
+}
+.lot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 84px;
+  min-height: 60px;
+  line-height: 1.05;
+  font-size: 16px;
+  font-weight: 620;
+  border-radius: 20px;
+}
+.lot span {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 7px 11px 8px;
+  border: 2px solid var(--edge);
+  background: var(--cream);
+  border-radius: 22px;
+  box-shadow: var(--shadow), var(--inset);
+}
+.lot.built span {
+  background: #153e41e8;
+  color: #fff8dd;
+  border-color: #fff3c5;
+  box-shadow: 0 2px 6px #180c0c66;
+}
+.lot.built:before {
+  content: '';
+  position: absolute;
+  bottom: 55%;
+  width: 140%;
+  left: -20%;
+  height: clamp(38px, 10vw, 130px);
+}
+.lot.selected span,
+.lot:hover span,
+.lot:focus-visible span {
+  background: #ffdb75;
+  border-color: #744824;
+  color: #503529;
+}
+#lots .lot:active {
+  transform: translate(-50%, -50%) scale(0.96);
+}
+#lots .lot:focus-visible {
+  outline: none;
+}
+#lots .lot:focus-visible span {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+.print {
+  border: 2px solid var(--edge);
+  padding: 7px;
+  background: #fff5de;
+  color: #553822;
+  border-radius: 11px;
+  box-shadow: 0 3px 0 #aa724a;
+}
+.print > div {
+  padding: 8px 6px;
+}
+#sheet .print p {
+  color: #673f33;
+  line-height: 1.45;
+  font-size: 16px;
+  font-weight: 480;
+  margin-top: 5px;
+}
+.print svg,
+.travelGrid .travel-art {
+  border-radius: 6px;
+}
+.travelGift {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 14px 0 10px;
+  font-weight: 550;
+  color: var(--teal);
+}
+.travelGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 13px;
+}
+.travelGrid button {
+  background: #edac5b36;
+  border-radius: 10px;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 79px;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.travelGrid button:hover:enabled {
+  background: #e3a44366;
+}
+.tally {
+  display: grid;
+  justify-items: center;
+  color: var(--teal);
+  margin: 12px 0;
+}
+.tally strong {
+  font-size: 30px;
+  font-weight: 620;
+}
+.living progress {
+  width: 100%;
+  height: 12px;
+  accent-color: var(--teal);
+}
+.living b {
+  text-align: right;
+}
+.living .row b {
+  max-width: 32%;
+}
+.living .row span {
+  font-size: 15px;
+}
+.friendship {
+  color: #ae3936;
+  white-space: nowrap;
+  font: 600 15px/1.5 system-ui;
+  letter-spacing: -1px;
+}
+[data-cove-theme='dark'] .friendship {
+  color: #ffabac;
+}
+.calendar,
+.week {
+  display: flex;
+  gap: 5px;
+  text-align: center;
+  justify-content: space-around;
+  margin: 0 0 14px;
+}
+.calendar div,
+.week span {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  gap: 3px;
+  flex: 1;
+  border-radius: 10px;
+  background: #c38a4130;
+  padding: 6px 0;
+  font-size: 14px;
+}
+.calendar .current,
+.week .current {
+  color: white;
+  background: #176955;
+}
+@media (max-width: 590px), (max-height: 610px) {
+  .pierTop > * {
+    min-height: 39px;
+    font-size: 14px;
+    padding: 7px 9px;
+    gap: 4px;
+  }
+  #pierTitle {
+    font-size: 16px;
+    padding: 6px 12px;
+  }
+  #pierTitle small {
+    font-size: 12px;
+  }
+  #pierCash {
+    font-size: 15px;
+  }
+  .lot {
+    font-size: clamp(11px, 3.1vw, 14px);
+    min-height: 40px;
+    min-width: 52px;
+  }
+  .lot span {
+    padding: 5px;
+    border-width: 1.6px;
+  }
+  #pierHint {
+    font-size: 14px;
+  }
+  #pierTrade {
+    min-width: 180px;
+    font-size: 15px;
+  }
+  #pierInfo {
+    font-size: 14px;
+  }
+  .pierBottom .panel {
+    gap: 2px;
+  }
+}
+@media (max-width: 520px) {
+  #pierTitle svg,
+  #pierBack svg {
+    display: none;
+  }
+  #pierTitle {
+    padding: 6px 10px;
+    gap: 3px;
+    min-width: 129px;
+  }
+  #pierTitle small {
+    font-size: 11px;
+  }
+  #pierBack {
+    min-width: 57px;
+  }
+  #pierHint {
+    min-height: 44px;
+    display: grid;
+    place-items: center;
+  }
+  .pierBottom {
+    bottom: 8vh;
+  }
+  .pierTop {
+    top: 6vh;
+  }
+  .pierBottom .panel {
+    max-width: 96%;
+  }
+  #game.onPier #toast {
+    top: calc(6vh + 61px);
+    bottom: auto;
+  }
+  .living .row b {
+    font-size: 13px;
+  }
+  .living .row span {
+    font-size: 14px;
+  }
+  .calendar div {
+    font-size: 12px;
+  }
+}
+@media (max-width: 400px) {
+  #pierInfo {
+    padding: 7px 6px;
+  }
+  #pierTrade {
+    min-width: 166px;
+    font-size: 14px;
+    min-height: 42px;
+  }
+}
+@media (max-height: 610px) {
+  .pierTop {
+    top: 10px;
+  }
+  .pierBottom {
+    bottom: 13px;
+    gap: 5px;
+  }
+  #pierHint {
+    min-height: 0;
+    font-size: 13px;
+    padding: 4px 12px;
+  }
+  #pierTrade {
+    min-height: 35px;
+    padding: 5px 10px;
+  }
+  .pierBottom .panel {
+    padding: 3px 5px;
+  }
+}
+@media (max-height: 475px) {
+  #pierHint {
+    display: none;
+  }
+  #pierTitle {
+    font-size: 15px;
+  }
+  #game.onPier #toast {
+    top: 62px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .print {
+    animation: openLetter 0.28s ease-out;
+  }
+  .tally svg {
+    animation: openLetter 0.35s ease;
+  }
+  @keyframes openLetter {
+    from {
+      transform: translateY(12px) rotate(-3deg);
+      opacity: 0;
+    }
+  }
+}
+#game.together > :not(#island, dialog) {
+  opacity: 0;
+  pointer-events: none;
+}
+.together dialog::backdrop {
+  background: linear-gradient(transparent 55%, #25312c45);
+}
+.together dialog {
+  margin: auto auto clamp(16px, 4vh, 40px);
+  width: min(484px, calc(100% - 24px));
+  max-height: 48vh;
+}
+.together #sheet {
+  padding: 13px 17px 16px;
+  display: flow-root;
+}
+.together #sheet .sheetTitle {
+  padding: 0 0 3px;
+  position: relative;
+  margin: 0;
+}
+.together #sheet .sheetTitle .close {
+  top: 0;
+  right: 0;
+}
+.together .sheetTitle h2 {
+  font-size: 20px;
+  margin: 0 30px 6px 0;
+}
+.together .sheetTitle h2 svg {
+  width: 28px;
+  height: 28px;
+}
+.together #sheet p {
+  font-size: 16px;
+  line-height: 1.42;
+  font-weight: 500;
+}
+.together .togetherNext {
+  float: right;
+  min-height: 32px;
+  font-size: 15px;
+  background: var(--teal);
+  border-radius: 16px;
+  color: var(--cream);
+  padding: 0 12px;
+  margin-top: 8px;
+}
+.together #sheet #status:not(:empty) {
+  position: static;
+  box-shadow: none;
+  background: none;
+  padding: 6px 0;
+  min-height: 32px;
+  margin: 8px 0 0;
+  overflow: hidden;
+  text-align: left;
+  font-weight: 600;
+}
+@media (max-width: 420px) {
+  .together #sheet {
+    padding: 13px;
+  }
+  .together #sheet p {
+    font-size: 15px;
+  }
+  .together #status {
+    font-size: 13px;
+  }
+}

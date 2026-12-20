@@ -1,0 +1,52 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "personal",
+  "app": "kissa-25",
+  "version": "1.1.1",
+  "min_host_version": "0.1.0-beta.26",
+  "name": "Kissa 25",
+  "description": "Set a focus timer by a Japanese café window. Visit six cafés with offline music, track your week and collect illustrated postcards.",
+  "entry": "index.html",
+  "icon": "art/icon.png",
+  "capabilities": [
+    "ai.generate",
+    "chat.attach"
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "suggestFor": [
+      "Set a focus timer for this task.",
+      "把这段内容变成一个专注任务。",
+      "この内容をもとに集中する作業を決めたい。"
+    ],
+    "accepts": [
+      "text/plain"
+    ]
+  },
+  "actions": [
+    {
+      "name": "visits.recent",
+      "description": "Review the ten most recent focus receipts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "visits.recent",
+    "fields": [
+      {
+        "name": "task",
+        "description": "Optional task label written or accepted by the visitor."
+      },
+      {
+        "name": "time",
+        "description": "Duration of active focus, excluding breaks and pauses."
+      }
+    ]
+  }
+}

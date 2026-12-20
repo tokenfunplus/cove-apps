@@ -1,0 +1,643 @@
+/* One status row and one action row. On a narrow panel the tools fold up above the current errand. */
+#game {
+  --inset-x: clamp(10px, 2vw, 22px);
+  --inset-y: clamp(10px, 2vh, 22px);
+  --hud-height: 50px;
+  --dock-height: 66px;
+  --paper: #fff6de;
+  --rim: #80512e;
+  --crease: #c28c525c;
+  --hover: #f7d58366;
+  --hud-shadow: 0 2px 0 #99572d, 0 5px 10px #3020133d, inset 0 2px #fffbec;
+}
+[data-cove-theme='dark'] #game {
+  --paper: #233c4ef7;
+  --rim: #142d39;
+  --crease: #fff9de35;
+  --hover: #7dc2ca35;
+  --hud-shadow: 0 2px 0 #163544, 0 5px 10px #15201f49, inset 0 1px #ffffff29;
+}
+#game .paper {
+  background: var(--paper);
+  border: 1.5px solid var(--rim);
+  border-radius: 19px;
+  box-shadow: var(--hud-shadow);
+}
+header,
+#dock,
+#dayBar,
+#dayBar button,
+.shortcuts,
+.shortcuts button,
+#today,
+#routeAction,
+#tray,
+#actions,
+.settings,
+#camera,
+#quickMenu button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+header,
+#dock,
+#quickMenu,
+#restoreHud {
+  position: absolute;
+  z-index: 2;
+}
+header {
+  top: var(--inset-y);
+  left: var(--inset-x);
+  right: var(--inset-x);
+  justify-content: space-between;
+  gap: 6px;
+  pointer-events: none;
+}
+header button,
+header #dayBar {
+  pointer-events: auto;
+}
+#dayBar,
+.shortcuts button {
+  height: var(--hud-height);
+}
+#dayBar {
+  gap: 1px;
+  min-width: 0;
+  justify-content: flex-start;
+  padding: 2px;
+}
+#dayBar button,
+.shortcuts button,
+#quickMenu button,
+#routeAction,
+#toolToggle,
+#actions button,
+#tend button {
+  border-radius: 14px;
+  min-width: 0;
+  font-weight: 550;
+}
+#dayBar button {
+  height: 100%;
+  gap: 5px;
+  padding: 0 11px 0 6px;
+}
+#dayBar #date {
+  padding-left: 5px;
+  text-align: left;
+}
+#date span,
+#wallet span {
+  min-width: 0;
+}
+#date strong,
+#date small,
+#wallet span,
+#routeAction strong,
+#routeAction small {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#date strong {
+  font-size: 17px;
+  line-height: 1.13;
+  font-weight: 610;
+}
+#date small,
+#routeAction small,
+#quickMenu small {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--teal);
+  line-height: 1.25;
+}
+#dayBar #wallet {
+  padding-left: 10px;
+  position: relative;
+  font-size: 18px;
+  font-weight: 610;
+}
+#wallet:before,
+#toolToggle:before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  background: var(--crease);
+  width: 1px;
+  height: 58%;
+  top: 21%;
+}
+.shortcuts {
+  gap: 8px;
+}
+.shortcuts button {
+  gap: 6px;
+  padding: 0 14px 0 9px;
+  white-space: nowrap;
+}
+#worldMap svg {
+  width: 30px;
+  height: 30px;
+}
+#game #menuToggle,
+#restoreHud {
+  width: var(--hud-height);
+  border-radius: 50%;
+  position: relative;
+  padding: 0;
+}
+#game #scraps.invitation {
+  color: #683926;
+  background: #ffe299;
+  border-color: #96582e;
+  box-shadow:
+    0 2px #935932,
+    0 4px 10px #6d40192b,
+    inset 0 2px #fff3c6;
+}
+#menuToggle.newMail:after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f56b38;
+  border: 2px solid var(--cream);
+}
+#dismissHud {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #10273d29;
+  cursor: default;
+  transform: none;
+}
+#game.menuOpen header,
+#game.toolsOpen #dock {
+  z-index: 4;
+}
+#quickMenu {
+  top: calc(var(--inset-y) + var(--hud-height) + 10px);
+  right: var(--inset-x);
+  width: min(346px, 100% - 2 * var(--inset-x));
+  padding: 9px;
+  z-index: 5;
+  overflow: auto;
+  max-height: calc(100% - var(--hud-height) - var(--inset-y) * 2 - 12px);
+  overscroll-behavior: contain;
+}
+.destinations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+#quickMenu .destinations button {
+  background: var(--hover);
+  min-height: 54px;
+  padding: 6px 7px;
+  justify-content: flex-start;
+  font-size: 15px;
+  line-height: 1.18;
+  gap: 6px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#quickMenu .destinations svg {
+  width: 29px;
+  height: 29px;
+}
+#quickMenu .destinations .unread {
+  background: #ffda85;
+  color: #623a27;
+}
+#quickMenu small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+}
+#quickMenu .unread small {
+  color: #994323;
+}
+.settings {
+  padding-top: 5px;
+  margin-top: 7px;
+  border-top: 1px solid var(--crease);
+}
+.settings button {
+  height: 39px;
+  flex: 1;
+}
+#camera {
+  flex: 3;
+  margin-right: 3px;
+  border-right: 1px solid var(--crease);
+}
+#camera button {
+  font-size: 23px;
+}
+#camera svg,
+#audio svg,
+#hideHud svg {
+  width: 21px;
+  height: 21px;
+}
+#game #restoreHud {
+  position: absolute;
+  top: var(--inset-y);
+  right: var(--inset-x);
+  height: 38px;
+  width: 38px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #1636408a;
+  opacity: 0.62;
+}
+#game #restoreHud:is(:hover, :focus-visible) {
+  opacity: 1;
+}
+#game #restoreHud:active {
+  background: #163640cc;
+}
+#game.viewOnly > :not(#island, #restoreHud, #load) {
+  display: none !important;
+}
+#game.atlas :is(header, #dock, #tip, #guide, #visitor),
+#game:has(#fishing:not([hidden])) :is(header, #dock, #tip, #guide, #visitor) {
+  display: none;
+}
+#dock {
+  bottom: max(var(--inset-y), env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  gap: 10px;
+  pointer-events: none;
+}
+#dock .paper {
+  pointer-events: auto;
+  height: var(--dock-height);
+  padding: 3px;
+}
+#today {
+  width: clamp(244px, 24vw, 290px);
+}
+#routeAction {
+  flex: 1;
+  text-align: left;
+  gap: 7px;
+  height: 100%;
+  padding: 2px 6px;
+}
+#routeAction span {
+  flex: 1;
+  min-width: 0;
+}
+#routeAction strong {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.22;
+}
+#routeAction small {
+  font-size: 14px;
+  margin-top: 1px;
+}
+#routeAction svg:last-child {
+  color: var(--teal);
+}
+#toolToggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  font-size: 12px;
+  line-height: 1.12;
+  position: relative;
+  width: 58px;
+  height: 100%;
+  color: var(--teal);
+}
+#toolToggle[aria-expanded='true'] {
+  background: var(--hover);
+  gap: 4px;
+}
+#actions {
+  height: 100%;
+  gap: 2px;
+  width: clamp(390px, 33vw, 446px);
+}
+#actions button,
+#tend button {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1.15;
+  gap: 1px;
+  height: 100%;
+}
+#actions button > svg {
+  width: 35px;
+  height: 35px;
+}
+#actions .token {
+  position: absolute;
+  top: 0;
+  right: 8%;
+  background: #fff2cd;
+  border: 1px solid #855530;
+  border-radius: 50%;
+}
+#actions .token svg {
+  width: 16px;
+  height: 16px;
+}
+#tend {
+  display: none;
+}
+#game:not(.onPier) #toast {
+  bottom: calc(var(--dock-height) + var(--inset-y) + 14px);
+  z-index: 3;
+}
+#game.toolsOpen #toast {
+  bottom: calc(var(--dock-height) + var(--inset-y) + 155px);
+  z-index: 5;
+}
+
+@media (hover: hover) {
+  #game
+    :is(
+      #dayBar button,
+      #quickMenu button,
+      #routeAction,
+      #actions button,
+      #tend button,
+      #toolToggle
+    ):enabled:hover {
+    background: var(--hover);
+  }
+  #quickMenu .destinations button:hover,
+  .shortcuts button:hover {
+    filter: brightness(1.085);
+  }
+}
+#game :is(#quickMenu button, header button, #dock button):focus-visible {
+  outline-offset: -2px;
+  outline-width: 2px;
+}
+@media (max-width: 739px), (max-height: 470px) {
+  #game {
+    --hud-height: 43px;
+    --dock-height: 56px;
+  }
+  #game .paper {
+    border-radius: 16px;
+  }
+  .shortcuts {
+    gap: 6px;
+  }
+  #game .shortcuts button {
+    width: var(--hud-height);
+    padding: 0;
+    border-radius: 50%;
+  }
+  .shortcuts span {
+    display: none;
+  }
+  #game #worldMap svg,
+  #game #scraps svg {
+    width: 26px;
+    height: 26px;
+  }
+  #dayBar #date {
+    padding: 0 8px 0 3px;
+    gap: 4px;
+  }
+  #date svg {
+    width: 25px;
+    height: 25px;
+  }
+  #date strong {
+    font-size: 15px;
+  }
+  #date small {
+    font-size: 11.5px;
+  }
+  #dayBar #wallet {
+    padding: 0 7px;
+    gap: 3px;
+    font-size: 16px;
+  }
+  #wallet svg {
+    height: 20px;
+    width: 20px;
+  }
+  #dock {
+    max-width: 425px;
+    margin-inline: auto;
+    width: calc(100% - 2 * var(--inset-x));
+  }
+  #today {
+    width: 100%;
+  }
+  #routeAction strong {
+    font-size: 15px;
+  }
+  #routeAction small {
+    font-size: 13px;
+  }
+  #routeAction svg:first-child {
+    width: 31px;
+    height: 31px;
+  }
+  #routeAction svg:last-child {
+    width: 18px;
+  }
+  #dock #tray {
+    width: 100%;
+    height: auto;
+    padding: 6px;
+    position: absolute;
+    bottom: calc(100% + 9px);
+    flex-direction: column;
+    gap: 5px;
+  }
+  #actions {
+    width: 100%;
+    height: 58px;
+  }
+  #actions button {
+    font-size: 12px;
+  }
+  #actions button > svg {
+    height: 32px;
+    width: 32px;
+  }
+  #tend {
+    display: flex;
+    width: 100%;
+    height: 55px;
+    gap: 3px;
+  }
+  #tend button {
+    font-size: 12px;
+    background: var(--hover);
+    border-radius: 11px;
+  }
+  #tend button[data-kind='harvest'] {
+    background: #f3b94747;
+  }
+  #tend button[data-kind='water'] {
+    background: #52bfd445;
+  }
+  #tend button[data-kind='wait'] {
+    color: var(--teal);
+  }
+}
+@media (max-width: 370px) {
+  #game {
+    --hud-height: 39px;
+  }
+  #date svg {
+    width: 20px;
+    height: 20px;
+  }
+  #date strong {
+    font-size: 14px;
+  }
+  #date small {
+    font-size: 11px;
+  }
+  .shortcuts {
+    gap: 5px;
+  }
+  #quickMenu .destinations button {
+    font-size: 13px;
+    padding: 6px 5px;
+    gap: 5px;
+  }
+  #quickMenu .destinations svg {
+    width: 25px;
+    height: 25px;
+  }
+  #quickMenu small {
+    font-size: 11.5px;
+  }
+  #routeAction {
+    gap: 5px;
+  }
+}
+@media (max-height: 440px) {
+  #game {
+    --hud-height: 38px;
+    --dock-height: 49px;
+    --inset-y: 8px;
+  }
+  #quickMenu .destinations button {
+    min-height: 44px;
+  }
+  #toolToggle svg {
+    height: 21px;
+  }
+  #date strong {
+    font-size: 14px;
+  }
+  #date small {
+    font-size: 11px;
+  }
+}
+
+/* Speech bubbles belong to the lit island even when the surrounding panels are dark. */
+#guide,
+#tip,
+#visitor {
+  --paper-tone: #fff7df;
+  --line: #966238;
+  position: absolute;
+  transform: translate(-50%, -100%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--paper-tone);
+  color: #603b26;
+  padding: 5px 10px;
+  box-shadow: inset 0 2px #fffdf1;
+  filter: drop-shadow(0 2px 2px #57311640);
+  font-size: 14px;
+  font-weight: 560;
+  line-height: 1.22;
+  white-space: nowrap;
+}
+#guide,
+#tip {
+  pointer-events: none;
+  margin-top: -10px;
+}
+#guide {
+  pointer-events: auto;
+}
+#visitor {
+  padding: 4px 10px 4px 7px;
+  min-height: 27px;
+}
+#guide:before,
+#visitor:before,
+#tip:before {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--paper-tone);
+  border: solid var(--line);
+  border-width: 0 1px 1px 0;
+  border-radius: 0 0 3px;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+}
+#game :is(#visitor, #guide):hover {
+  --paper-tone: #ffedb8;
+  color: #78421e;
+}
+#game :is(#visitor, #guide):active {
+  transform: translate(-50%, -100%) scale(0.96);
+}
+#game :is(#visitor, #guide):after {
+  content: '';
+  position: absolute;
+  inset: -5px -3px -7px;
+}
+@media (max-width: 590px) {
+  #visitor,
+  #guide,
+  #tip {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+  #visitor {
+    gap: 3px;
+    min-height: 24px;
+    padding: 3px 8px 3px 5px;
+  }
+  #visitor svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+@media (max-height: 475px) {
+  #guide {
+    display: none;
+  }
+}

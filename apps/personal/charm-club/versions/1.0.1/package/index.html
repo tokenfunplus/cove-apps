@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Charm Club</title><script src="/cove-sdk.js"></script><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="cove-controls.css"><script defer src="cove-controls.js"></script>
+</head><body><img hidden id="sheet" crossorigin="anonymous" src="charms.webp" alt="">
+<img id="sets" crossorigin="anonymous" src="sets.webp" hidden alt=""><img id="hardware" crossorigin="anonymous" hidden src="hardware.webp" alt="">
+<div id="desk"></div><canvas tabindex="0" aria-label="Charm Club"></canvas>
+<header><h1>Charm Club</h1></header>
+<div id="controls"><button id="undo" data-do="undo"></button><button id="redo" data-do="redo"></button><button id="cabinet" data-do="collection"></button><button id="gear" data-do="prefs" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M3 8h3m5 0h10M3 16h10m5 0h3"/><circle cx="8.5" cy="8" r="2.5"/><circle cx="15.5" cy="16" r="2.5"/></svg></button></div>
+<div id="tag"></div>
+<footer><div id="swatches"></div><button id="shop" data-do="fit"></button><button id="shake" data-do="shake"></button><button id="add" data-do="library"><svg viewBox="0 0 32 32"><path d="M16 5V27M5 16H27" stroke="white" stroke-width="4" stroke-linecap="round"/></svg></button></footer>
+<dialog aria-labelledby="heading"></dialog><div id="toast" role="status"></div><script src="app.js"></script></body></html>

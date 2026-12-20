@@ -1,0 +1,11 @@
+select[hidden]{display:none!important}
+button.choice,.choiceBox{color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;font:inherit}
+button.choice{display:block;min-width:0;max-width:100%;width:100%;margin-top:5px;font-size:15px;font-weight:400;text-align:left;padding:10px 26px 10px 10px;position:relative;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+button.choice:after{content:'⌄';position:absolute;right:10px;top:8px}
+button.choice:disabled{opacity:.6}
+.choiceBox{padding:7px;max-height:84dvh;width:min(320px,90vw);overflow:auto;overscroll-behavior:contain;margin:auto}
+.choiceBox::backdrop{background:#101c1959}
+.choiceBox button{background:transparent;color:inherit;display:block;border:none;text-align:left;border-radius:7px;padding:11px;width:100%;overflow-wrap:anywhere}
+.choiceBox [aria-selected=true]{font-weight:650;background:var(--soft)}
+.choiceBox button:focus,.choice:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.choiceBox button:hover{color:var(--accent)}

@@ -1,0 +1,19 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "personal",
+  "app": "charm-club",
+  "name": "Charm Club",
+  "description": "Build a collection of custom charms, pick materials and play with swinging chains.",
+  "version": "1.0.1",
+  "min_host_version": "0.1.0-beta.26",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "images.removeBackground",
+    "images.generate"
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html"
+  }
+}

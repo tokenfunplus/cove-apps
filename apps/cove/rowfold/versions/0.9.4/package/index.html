@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rowfold</title>
+  <script src="/cove-sdk.js"></script>
+  <link href="style.css" rel="stylesheet">
+  <link href="tour.css" rel="stylesheet">
+  <script type="module" src="app.js"></script>
+<link rel="stylesheet" href="cove-controls.css"><script defer src="cove-controls.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="" width="30" height="30">
+    <strong>Rowfold</strong>
+    <div class="tools">
+      <button id="language" lang="zh-CN">简中</button>
+      <button id="tour-open" aria-controls="tour" aria-expanded="false" aria-label="User guide"><span aria-hidden="true">?</span><span>Guide</span></button>
+      <button id="shelf" aria-expanded="false" aria-controls="library">Saved</button>
+      <button id="import" class="primary" aria-controls="intake" aria-expanded="false">+ Import</button>
+    </div>
+  </header>
+  <section id="tour" aria-label="User guide" hidden>
+    <div class="tour-nav">
+      <strong>Interactive guide</strong>
+      <div id="tour-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <button id="tour-dismiss">Skip guide</button>
+    </div>
+    <div id="tour-demo">
+      <div class="chrome-bar">
+        <span aria-hidden="true" class="chrome-lights"><i></i><i></i><i></i></span>
+        <span class="address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="10" width="12" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>folio.example<span class="address-path"> / books</span></span></span>
+        <button id="tour-extension" aria-label="Extensions" aria-expanded="false" aria-controls="tour-popup">
+          <span class="start-hint" aria-hidden="true">
+            <span>Start here</span>
+            <svg viewBox="0 0 40 24"><path d="M2 17Q17 4 36 12M29 3l8 9-10 7"/></svg>
+          </span>
+          <svg class="puzzle" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h5V3a2 2 0 0 1 4 0v2h5a1 1 0 0 1 1 1v5h2a2 2 0 0 1 0 4h-2v5H13v-1a2.5 2.5 0 0 0-5 0v1H3v-6h1a2.5 2.5 0 0 0 0-5H3V6a1 1 0 0 1 1-1Z"/></svg>
+        </button>
+        <div id="tour-popup" hidden><small>Extensions</small><button id="tour-ask"><img src="icon.png" width="23" height="23" alt="">Ask Cove <span aria-hidden="true">→</span></button></div>
+      </div>
+      <div class="shop">
+        <div class="shop-head"><b>Folio<span>.</span></b><small>Sample bookshop</small></div>
+        <div id="tour-rows"></div>
+      </div>
+      <div class="tour-rail">
+        <div class="rail-top"><span id="tour-label"></span><button id="tour-replay" aria-label="Try again" hidden>↺</button></div>
+        <div aria-live="polite" aria-atomic="true"><h2 id="tour-title" tabindex="-1"></h2><p id="tour-note"></p></div>
+        <button id="tour-select" hidden><img src="icon.png" width="22" height="22" alt="">Apps → Rowfold <span>↗</span></button>
+        <div id="tour-sheet" hidden></div>
+        <button id="tour-use" hidden>Open practice table</button>
+        <p id="tour-finish" hidden></p>
+      </div>
+    </div>
+    <div id="tour-actions">
+      <button id="tour-rewind" hidden>Back one step</button>
+      <button id="tour-paste">Paste my own list</button>
+      <button id="tour-pair" class="primary"></button>
+    </div>
+    <div id="tour-help" hidden>
+      <div class="spread"><strong id="help-heading" tabindex="-1">Connect Ask Cove</strong><button id="help-close">Back to practice</button></div>
+      <div id="help-path"></div><p id="help-note" role="status"></p>
+    </div>
+  </section>
+  <p id="status" role="status">Opening your workspace…</p>
+  <button type="button" id="resume-draft" hidden></button>
+  <section id="starter" hidden>
+    <div id="picker-start" hidden>
+      <h2>Collect from this page</h2>
+      <ol>
+        <li>Select text on the page. Right-click and choose Ask Cove.</li>
+        <li>Choose Use in Mini App. Turn on Include page link to keep the address.</li>
+        <li>Choose Rowfold to save your selection.</li>
+      </ol>
+      <p>If you see Pick from page above, you can also pick a title and price to collect a whole list.</p>
+    </div>
+    <div class="book-preview" aria-hidden="true">
+      <small>Sample</small>
+      <span>01</span><strong>The Atlas of Trees</strong><b>£11.00</b>
+      <span>02</span><strong>Quiet Cities</strong><b>£9.75</b>
+      <span>03</span><strong>Tide Pools</strong><b>£12.50</b>
+    </div>
+    <h2 id="starter-heading">Start with a list</h2>
+    <p>Paste a table or a list of titles. Add prices and compare offers side by side.</p>
+    <button class="primary" id="starter-paste">Paste a list or table</button>
+    <button id="starter-demo">Try a book comparison</button>
+    <h3>From a website</h3>
+    <p>Select text on a page, right-click Ask Cove and choose Use in Mini App. Select Rowfold or paste a list here.</p>
+    <p>Include page link saves the page address. Returning to a specific row requires live picking with Save source links on.</p>
+  </section>
+  <div class="spread" id="web-tools" hidden>
+    <section id="web-start" hidden>
+      <div class="pick-art" aria-hidden="true"><i></i><i></i><i></i>
+        <svg width="31" height="36" viewBox="0 0 31 36"><path d="M3 3 27 19 16 20 11 31Z" fill="currentColor" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>
+      </div>
+      <h2>Turn this page into a table</h2>
+      <p>Pick one title on the page to find the rest. Then pick a price or another detail to add a column.</p>
+      <p>Turn on Save source links to revisit each item later.</p>
+      <input id="new-title" type="text" maxlength="72" placeholder="Name this table (optional)" aria-label="Name this table (optional)">
+    </section>
+    <span id="collection-target" hidden></span>
+    <button type="button" id="web-pick" class="primary">Pick from page</button>
+    <button type="button" id="web-more" hidden>Review more</button>
+    <button type="button" id="web-next" class="primary" hidden>Append next page</button>
+    <span id="web-detail" role="status"></span>
+    <div id="page-matches" role="group" aria-label="Matches on this page" hidden>
+      <button id="match-previous" aria-label="Locate previous match">‹</button>
+      <button id="match-locate">
+        <span id="match-label" aria-live="polite" aria-atomic="true"></span>
+        <span id="match-count"></span>
+      </button>
+      <button id="match-next" aria-label="Locate next match">›</button>
+    </div>
+  </div>
+  <div id="last-merge" class="spread" hidden>
+    <span id="merge-info" role="status"></span>
+    <button type="button" id="undo-merge">Undo</button>
+    <div id="merge-hidden" hidden>
+      <span></span> <button type="button" id="show-all">Show all without ranking</button>
+    </div>
+  </div>
+  <div id="notice" hidden><span>Saved data changed in another view. Your work is still here.</span> <button id="save-copy">Save as copy</button> <button id="reload">Review saved tables</button></div>
+  <section id="library" class="card" hidden>
+    <div class="spread"><h2>My tables</h2><button id="refresh">Refresh</button></div>
+    <button id="fresh" class="primary" hidden>New table from page</button>
+    <div id="library-filters" role="group" aria-label="Filter tables">
+      <button data-library="all" aria-pressed="true">All tables</button>
+      <button data-library="tracked" aria-pressed="false">Price changes</button>
+      <button data-library="drafts" aria-pressed="false">Drafts</button>
+    </div>
+    <input id="find-saved" type="search" placeholder="Find a table" aria-label="Find a table">
+    <div id="saved"></div><p id="none-saved" hidden>No matching tables.</p>
+  </section>
+  <section id="intake" class="card" hidden>
+    <div id="import-source">
+    <div class="spread"><h2>Add a table</h2><button id="file">Open file</button></div>
+    <p>Open a Rowfold JSON file from Ask Cove, a CSV or a TSV. Or paste a list or tab-separated rows with headers.</p>
+    <div class="tools" id="paste-format" role="group" aria-label="Paste format">
+      <button type="button" data-format="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-format="list" aria-pressed="false">List</button>
+      <button type="button" data-format="csv" aria-pressed="false">CSV</button>
+      <button type="button" data-format="tsv" aria-pressed="false">TSV</button>
+    </div>
+    <textarea id="paste" aria-label="Paste a list or table" placeholder="Paste here…" rows="3"></textarea>
+    <div class="spread"><button id="cancel">Cancel</button><button id="preview" class="primary">Preview</button></div>
+    </div>
+    <div id="staged" hidden>
+      <div id="page-intake" class="spread" hidden><strong tabindex="-1">From this page</strong><button id="cancel-page">Cancel</button></div>
+      <p id="page-target" hidden></p>
+      <label id="destination" hidden><span>Add rows to</span>
+        <select id="destination-table" aria-label="Add rows to"></select>
+      </label>
+      <div id="incoming-total" role="status" hidden></div>
+      <p id="page-links" hidden></p>
+      <div class="spread"><h3 id="summary"></h3><button id="rename" aria-expanded="false" aria-controls="header-fields">Edit columns</button></div>
+      <p id="header-hint" hidden>Repeated names were numbered. Check the column order before merging.</p>
+      <div id="header-fields" hidden></div>
+      <p id="header-error" role="alert" hidden></p>
+      <div class="scroll" tabindex="0" aria-label="Import preview"><table id="incoming"></table></div>
+      <div id="mapping" hidden></div>
+      <p id="repeat-note" hidden>Previously collected page or product. Review changes before updating.</p>
+      <div class="tools" id="import-actions">
+        <button id="append">Append to current</button>
+        <button id="review-changes" aria-expanded="false" aria-controls="changes">Review changes</button>
+        <button id="create" class="primary">Use as new table</button>
+      </div>
+      <p id="import-error" role="alert" hidden></p>
+      <button type="button" id="reload-targets" hidden>Refresh tables</button>
+      <section id="changes" hidden aria-label="Review changes">
+        <h3>Match rows by</h3>
+        <div id="match-fields" class="tools"></div>
+        <p id="change-summary" role="status"></p>
+        <button id="apply-changes" class="primary" hidden>Apply changes</button>
+        <div id="change-list" tabindex="0" aria-label="Changed values"></div>
+      </section>
+    </div>
+  </section>
+  <section id="workspace" hidden>
+    <div class="spread titlebar">
+      <input id="title" aria-label="Table name" maxlength="72" placeholder="Name your table">
+      <button id="save" class="primary">Save</button>
+    </div>
+    <div class="spread" id="info"><span id="meta"></span><div class="tools"><button id="demo">Try sample</button><button id="guide" aria-expanded="false" aria-controls="how">From Chrome</button></div></div>
+    <div id="how" hidden>
+      <p>Select text on a page, right-click Ask Cove and choose Use in Mini App. Select Rowfold or paste a list here.</p>
+      <p>If Pick from page is available, pick a title and a value, review the rows and send them to Rowfold.</p>
+      <p>Include page link saves the page address. Returning to a specific row requires live picking with Save source links on.</p>
+    </div>
+    <section id="old-prices" hidden>
+      <strong>Older prices found</strong>
+      <p>Only the latest capture of each matching product is ranked. Turn off Compare to see all rows.</p>
+      <div id="previous-offers"></div>
+      <button id="combine-prices">Move old prices to history</button>
+    </section>
+    <p id="source-tip" hidden></p>
+    <div id="comparison"></div>
+    <div class="spread" id="share-page" hidden>
+      <button id="prior-page">Previous</button><span id="page-info"></span><button id="next-page">Next</button>
+    </div>
+    <footer>
+      <button id="export">Export CSV</button>
+      <button id="share">Review for Chat</button>
+      <button id="delete" class="danger" hidden>Delete</button>
+    </footer>
+  </section>
+  <dialog id="source-dialog" aria-labelledby="source-heading">
+    <h2 id="source-heading">Source details</h2>
+    <p id="source-captured"></p>
+    <strong id="source-quote" dir="auto"></strong>
+    <p id="source-help"></p>
+    <section id="source-history" hidden>
+      <h3>Price history</h3>
+      <div id="price-events"></div>
+      <small>Up to 120 changes per table. Prices update when you edit or review a new capture.</small>
+    </section>
+    <textarea id="source-address" readonly rows="3" aria-label="Source link"></textarea>
+    <div class="spread"><button id="source-close">Close</button><button id="source-go" class="primary">Open source</button></div>
+  </dialog>
+  <dialog id="editor" aria-labelledby="edit-label">
+    <h2 id="edit-label">Edit row</h2>
+    <p>Edits stay in this table. Applying them ends any live page link.</p>
+    <div id="edit-fields"></div>
+    <p id="edit-error" role="alert"></p>
+    <div class="spread"><button id="remove-row" class="danger">Remove row</button><div class="tools"><button id="cancel-edit">Cancel</button><button id="apply-edit" class="primary">Apply</button></div></div>
+  </dialog>
+</main>
+</body></html>

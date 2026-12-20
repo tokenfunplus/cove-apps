@@ -1,0 +1,14 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "duskbell-keep",
+  "name": "Duskbell Keep",
+  "description": "Carry the dusk bell across eight castles. Command a company, draft blessings, and face the Ash Wyrm in a branching pixel-art siege campaign.",
+  "version": "2.1.1",
+  "min_host_version": "0.1.0-beta.17",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "ai.generate"
+  ]
+}

@@ -1,0 +1,22 @@
+svg.travel-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2;
+  overflow: hidden;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .travel-art:not(.travel-thumb) .travel-spark {
+    animation: travel-glow 3s ease-in-out infinite alternate;
+  }
+  @keyframes travel-glow {
+    0% {
+      opacity: 0.72;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+}

@@ -1,0 +1,48 @@
+/* Cove controls. Preserve application layout and the editing semantics of text fields. */
+:root {
+  --cv-brand: var(--accent, #167765);
+  --cv-line: color-mix(in srgb, currentColor 22%, transparent);
+  --cv-wash: color-mix(in srgb, currentColor 7%, transparent);
+}
+html body :is(button, input, textarea) { -webkit-appearance: none; appearance: none }
+html body :is(input, textarea) { caret-color: currentColor }
+html body input:is([type="search"],[type="number"]) { appearance: textfield }
+html body input::-webkit-search-cancel-button,
+html body input::-webkit-inner-spin-button,
+html body input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0 }
+html body :is(button, input, textarea, summary):focus-visible {
+  outline: 2px solid var(--cv-brand);
+  outline-offset: 3px;
+}
+html body :is(input[type="checkbox"],input[type="radio"]):not([hidden]) {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  display: inline-grid;
+  vertical-align: middle;
+  width: 17px; height: 17px; min-width: 17px; min-height: 17px;
+  box-sizing: border-box;
+  flex: none;
+  margin: 0 3px;
+  padding: 0;
+  border: 1.4px solid color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 5px;
+  color: inherit;
+  background: transparent;
+  place-content: center;
+  cursor: pointer;
+}
+html body input[type="radio"]:not([hidden]) { border-radius: 50% }
+html body :is(input[type="checkbox"], input[type="radio"]):is(:checked,:indeterminate) {
+  background: var(--cv-brand);
+  border-color: var(--cv-brand);
+}
+html body :is(input[type="checkbox"], input[type="radio"])::before {
+  content: ""; box-sizing: border-box;
+  display: block; position: static; background: none;
+  width: 5px; height: 10px; border: solid var(--cv-check,white); border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg); opacity: 0;
+}
+html body :is(input[type="checkbox"], input[type="radio"]):checked::before { opacity: 1 }
+html body input[type="radio"]::before { background: var(--cv-check,white); border: 0; width: 7px; height: 7px; border-radius: 50%; transform: none }
+html body input[type="checkbox"]:indeterminate::before { opacity: 1; width: 9px; height: 2px; border: 0; background: var(--cv-check,white); transform: none }
+html body input:disabled { cursor: default; opacity: .55 }
