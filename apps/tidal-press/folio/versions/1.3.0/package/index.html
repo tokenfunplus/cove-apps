@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Folio</title>
+  <script src="/cove-sdk.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="markdown.js" defer></script>
+  <script src="language.js" defer></script>
+  <script src="find.js" defer></script>
+  <script src="passage.js" defer></script>
+  <script src="excerpt.js" defer></script>
+  <script src="reader.js" defer></script>
+</head>
+<body inert aria-busy="true">
+  <header>
+    <div class="bar">
+      <div class="brand">Folio<span>.</span></div>
+      <div class="tag" data-zh="Markdown 阅读器">Markdown reader</div>
+      <button type="button" id="language" disabled data-zh="EN" title="Switch to Simplified Chinese" data-zh-title="切换到英文">中文</button>
+      <div class="actions">
+        <button type="button" id="find" title="Find (⌘F)" data-zh-title="文内查找 (⌘F)" aria-controls="findBar" aria-expanded="false" aria-keyshortcuts="Meta+F Control+F">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></svg><span data-zh="查找">Find</span>
+        </button>
+        <button type="button" id="paste" title="Paste Markdown" data-zh-title="粘贴 Markdown">
+          <svg viewBox="0 0 24 24"><path d="M8 5H5Q4 5 4 6V20Q4 21 5 21H19Q20 21 20 20V6Q20 5 19 5H16M8 3H16V7H8ZM8 12H16M8 16H14"/></svg><span data-zh="粘贴">Paste</span>
+        </button>
+        <button type="button" id="open" class="solid" title="Open a local text file" data-zh-title="打开本地文本文件" hidden>
+          <svg viewBox="0 0 24 24"><path d="M2 18V5Q2 4 3 4H9L12 7H20V10M2 19L5 10.5H22L19 19H2Z"/></svg><span data-zh="打开">Open</span>
+        </button>
+      </div>
+    </div>
+    <div id="findBar" role="search" aria-label="Find in text" data-zh-aria="文内查找" hidden>
+      <div class="findLine">
+        <label for="query" data-zh="文内查找">Find in text</label>
+        <input id="query" type="text" inputmode="search" aria-label="Search text" data-zh-aria="查找词句" aria-controls="article" placeholder="Find a word or phrase" data-zh-placeholder="输入要查找的词句" maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <output id="findCount" for="query" aria-live="polite" aria-atomic="true"></output>
+        <button type="button" id="previous" aria-label="Previous match" data-zh-aria="上一个匹配" title="Previous (Shift + Enter)" data-zh-title="上一个 (Shift + Enter)" disabled>
+          <svg viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></svg>
+        </button>
+        <button type="button" id="next" aria-label="Next match" data-zh-aria="下一个匹配" title="Next (Enter)" data-zh-title="下一个 (Enter)" disabled>
+          <svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg>
+        </button>
+        <button type="button" id="closeFind" aria-label="Close find" data-zh-aria="关闭查找" title="Close (Esc)" data-zh-title="关闭查找 (Esc)">
+          <svg viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="progress"></div>
+  </header>
+  <div class="compact">
+    <button id="contents" type="button" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 5h1m5 0h12M3 12h1m5 0h12M3 19h1m5 0h12"/></svg><span data-zh="目录">Contents</span></button>
+    <span id="compactTitle"></span>
+    <div id="smallControls"></div>
+  </div>
+  <div class="layout">
+    <aside id="sidebar">
+      <div class="label">
+        <svg viewBox="0 0 24 24"><path d="M3 5h1m5 0h12M3 12h1m5 0h12M3 19h1m5 0h12"/></svg><span data-zh="目录">Contents</span>
+        <span id="counter"></span>
+      </div>
+      <nav aria-label="Table of contents" data-zh-aria="文章目录" id="toc"></nav>
+      <div id="wideShare">
+        <button type="button" id="share" aria-haspopup="dialog" title="Review a passage for Chat" data-zh-title="预览要分享至对话的摘录">
+          <svg viewBox="0 0 24 24"><path d="M3 5h7v8l-4 6H3l3-6H3zM14 5h7v8l-4 6h-3l3-6h-3z"/></svg><span data-zh="摘录">Excerpt</span>
+        </button>
+      </div>
+      <button type="button" id="export" hidden><svg viewBox="0 0 24 24"><path d="M12 3V15M7 10L12 15 17 10M4 15V20H20V15"/></svg><span data-zh="导出大纲">Export outline</span></button>
+      <button type="button" id="sample" hidden><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg><span></span></button>
+      <div id="wideControls">
+        <div id="type"><button type="button" id="smaller" aria-label="Decrease type size" data-zh-aria="缩小字号">A⁻</button><button type="button" id="larger" aria-label="Increase type size" data-zh-aria="放大字号">A⁺</button></div>
+        <span id="percent">0%</span>
+      </div>
+    </aside>
+    <main id="reader" tabindex="-1">
+      <article id="article"></article>
+      <div class="end" aria-hidden="true">✳</div>
+      <button type="button" id="backTop"><span data-zh="回到开头">Back to top</span> ↑</button>
+    </main>
+  </div>
+  <dialog aria-labelledby="sourceTitle" id="editor">
+    <h2 id="sourceTitle" data-zh="粘贴 Markdown">Paste Markdown</h2>
+    <p data-zh="用 # 标记标题，Folio 会自动生成目录。原文仅在本窗口中保留。">Use # for headings to build an outline. Your text stays in this window.</p>
+    <textarea id="source" aria-label="Markdown source" data-zh-aria="Markdown 原文" spellcheck="false" autofocus placeholder="# Title&#10;&#10;## First section&#10;&#10;Paste or type your text here…" data-zh-placeholder="# 文章标题&#10;&#10;## 第一节&#10;&#10;在这里粘贴或输入内容…"></textarea>
+    <div class="row"><span id="hint" role="status"></span>
+      <button type="button" id="cancel" data-zh="取消">Cancel</button>
+      <button type="button" id="read" class="solid" data-zh="开始阅读">Read</button>
+    </div>
+  </dialog>
+  <dialog aria-labelledby="excerptTitle" id="excerptDialog">
+    <div class="dialogHeading">
+      <h2 id="excerptTitle" data-zh="摘录到对话">Excerpt for Chat</h2>
+      <button type="button" id="closeExcerpt" aria-label="Close excerpt" data-zh-aria="关闭摘录">
+        <svg viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></svg>
+      </button>
+    </div>
+    <p id="excerptHelp" data-zh="选中原文或在下方编辑。只会分享你确认的这段文字，文件名和其他段落不会被附上。">Select text in the article or edit the passage below. Only this excerpt is offered for review. Your filename stays private.</p>
+    <textarea id="excerpt" aria-label="Excerpt text" data-zh-aria="摘录文字" aria-describedby="excerptHelp" spellcheck="false" autofocus></textarea>
+    <div class="excerptInfo"><span id="excerptCount"></span><button id="forget" type="button" data-zh="撤回待选摘录" hidden>Clear prepared excerpt</button></div>
+    <p id="shareNote" role="status"></p>
+    <div class="row">
+      <button type="button" id="toDraft" data-zh="添加到草稿" hidden>Add to draft</button>
+      <button type="button" id="review" class="solid" hidden>Review in Chat</button>
+    </div>
+  </dialog>
+  <div id="status" role="status"></div>
+</body>
+</html>

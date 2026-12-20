@@ -1,0 +1,27 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "tidal-press",
+  "app": "folio",
+  "name": "Folio",
+  "description": "Read Markdown with a live outline, find a passage and review one excerpt for Chat.",
+  "version": "1.3.0",
+  "min_host_version": "0.1.0-beta.21",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": ["files.open", "files.save", "chat.attach"],
+  "actions": [
+    {
+      "name": "excerpt.current",
+      "description": "Review the one excerpt prepared in this Folio window",
+      "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "excerpt.current",
+    "fields": [
+      { "name": "content", "description": "The reader's reviewed passage in plain text." }
+    ]
+  },
+  "views": { "page": "index.html", "panel": "index.html", "inline": "inline.html" }
+}

@@ -2517,6 +2517,156 @@
           "bytes": 3898159
         }
       }
+    },
+    "fern-studio/sprout": {
+      "screenshots": {
+        "1.3.0": [
+          {
+            "path": "/mini-apps/fern-studio/sprout/1.3.0/page-start-5ee1f3d3eeee.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Sprout opens with six illustrated plants, each ready to name and add.",
+            "caption": "Choose your first plant from six illustrations.",
+            "sha256": "5ee1f3d3eeee530babbbf67a795c3fd425a0e93975039ea66a66a565005ee726",
+            "bytes": 258136
+          },
+          {
+            "path": "/mini-apps/fern-studio/sprout/1.3.0/page-garden-77e61de70633.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Six pots in the garden show watering intervals, due dates and undo controls.",
+            "caption": "See what needs water today and when to check each plant next.",
+            "sha256": "77e61de70633bc02f029727003fd6497e985db69a239ac50c8fd89801b0ff99b",
+            "bytes": 306478
+          },
+          {
+            "path": "/mini-apps/fern-studio/sprout/1.3.0/panel-f35dfc45fd78.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Sprout’s narrow dark panel shows the garden beside a discussion of plant care.",
+            "caption": "Log a watering without leaving the conversation.",
+            "sha256": "f35dfc45fd7809c766190e06496129c661305601aa519fe8bcf16ff433f7b32e",
+            "bytes": 231256
+          },
+          {
+            "path": "/mini-apps/fern-studio/sprout/1.3.0/card-c82702a94cdf.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A saved Monstera card shows the interval, next watering date and recent history in Chat.",
+            "caption": "Return to the exact schedule you shared.",
+            "sha256": "c82702a94cdf58e48926b4836f05d1ddab1d4631b9ce3e8636d719f9d7975428",
+            "bytes": 175124
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/fern-studio/sprout/1.3.0/cover-5ba88fc83c84.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "A potted monstera, peace lily and flowering cactus beside the Sprout wordmark.",
+        "sha256": "5ba88fc83c84557bc046e1cb6c28d0a1bae1795c8fb4992edf9d99e161b64f1d",
+        "bytes": 448540
+      }
+    },
+    "tidal-press/folio": {
+      "screenshots": {
+        "1.3.0": [
+          {
+            "path": "/mini-apps/tidal-press/folio/1.3.0/page-start-fd234b9a584d.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Folio shows A Wind from the Sea with a chapter outline and a lighthouse illustration.",
+            "caption": "Start with an illustrated essay or open your own Markdown file.",
+            "sha256": "fd234b9a584dfe07218f7839ea1a018e2c2effcc60ac07e0ab8eb40bca7ae35b",
+            "bytes": 560852
+          },
+          {
+            "path": "/mini-apps/tidal-press/folio/1.3.0/page-find-df4443cb0a18.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A search for lighthouse highlights a match in the essay in dark mode.",
+            "caption": "Move between matching passages with the keyboard.",
+            "sha256": "df4443cb0a18a28b594cd7901b18067a429e483364fe1f1cc67326b1c6cb27ea",
+            "bytes": 364992
+          },
+          {
+            "path": "/mini-apps/tidal-press/folio/1.3.0/panel-aa665c976ed3.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Folio displays the search results and reading controls beside Chat.",
+            "caption": "Find the right paragraph while discussing the text.",
+            "sha256": "aa665c976ed3255c776c0522a3f4d8dc2e6e78722820e12fbf1f8d3db2232580",
+            "bytes": 276374
+          },
+          {
+            "path": "/mini-apps/tidal-press/folio/1.3.0/card-3eac47400c2d.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A saved excerpt about the lighthouse appears under the answer with a text size control.",
+            "caption": "Share just the lines you want to discuss.",
+            "sha256": "3eac47400c2d949717b7acae8df45827ffbf33106751f532d0ac889eac690ea8",
+            "bytes": 429052
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/tidal-press/folio/1.3.0/cover-1bba631fb4dd.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "A lighthouse and sailboats on a woodcut coastline beneath the Folio title.",
+        "sha256": "1bba631fb4dda67c0650b5881bfd8841064489644f12cbb84ff74d8f5f3247bd",
+        "bytes": 2038024
+      }
+    },
+    "ear-studio/pitch": {
+      "screenshots": {
+        "1.3.0": [
+          {
+            "path": "/mini-apps/ear-studio/pitch/1.3.0/page-start-91cd76cf114b.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Pitch’s instrument has eight white keys, a waveform, a volume control and a Start round button.",
+            "caption": "Play a reference tone and try to match the next note.",
+            "sha256": "91cd76cf114b54896f5f45fe757360b1cd45fe91bf7cdf681fd9868f74dd98d4",
+            "bytes": 313890
+          },
+          {
+            "path": "/mini-apps/ear-studio/pitch/1.3.0/page-practice-e15165f1bfe5.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A ten-note listening exercise in dark mode marks a missed answer on the keyboard.",
+            "caption": "See which key you chose and hear the target again.",
+            "sha256": "e15165f1bfe53b2088978b18eddaf2e9867d66f10b41d6e441d3bb2a74a21a69",
+            "bytes": 293560
+          },
+          {
+            "path": "/mini-apps/ear-studio/pitch/1.3.0/panel-b486b0991ae7.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Pitch shows a score of seven out of ten and three pairs of notes to replay in the narrow panel.",
+            "caption": "Review missed pairs right beside Chat.",
+            "sha256": "b486b0991ae7e0b5a9ad53a69498233a53668600725eb01267908908472d2edd",
+            "bytes": 240774
+          },
+          {
+            "path": "/mini-apps/ear-studio/pitch/1.3.0/card-a9549fb6eae2.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A frozen scorecard shows ten answers and lets the reader compare each missed note with its target.",
+            "caption": "Play back the notes from a saved round.",
+            "sha256": "a9549fb6eae2cc4f7bb11081b3ed40929c6cd23030c7c82fed8c6b83c47c58c4",
+            "bytes": 205654
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/ear-studio/pitch/1.3.0/cover-683f3292883d.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "A glowing waveform and orange piano key beside the Pitch name.",
+        "sha256": "683f3292883dc689d2bbba70d30e762c3776195e81fbb15941b8f19e4f6587da",
+        "bytes": 357470
+      }
     }
   }
 }

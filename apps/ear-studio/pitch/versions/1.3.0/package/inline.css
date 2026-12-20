@@ -1,0 +1,32 @@
+body { display:block; min-height:0; padding:8px 8px 18px; background:var(--cove-bg,transparent) }
+#card { width:100%;padding:12px;border-radius:15px; box-shadow:inset 0 1px 1px var(--shine),0 3px var(--edge),0 5px 8px #0002 }
+header { margin:0 0 10px;gap:8px }
+h1 { font-size:24px }
+#range { font:600 13px var(--mono) }
+nav { display:flex;gap:8px;align-items:center;font-size:13px }
+nav button { width:29px;height:29px;color:#f6f5ed;background:#363834;border-radius:6px;font-size:20px }
+nav button:disabled { opacity:.55 }
+nav:not([hidden]) + #range { display:none }
+#card .display { min-height:0; padding:14px 10px 12px;border-width:4px;border-radius:12px;overflow:visible;text-align:left;gap:11px }
+#summary { display:flex;gap:4px 10px;align-items:baseline;flex-wrap:wrap;font-size:13px;font-weight:600 }
+#card-score { font:700 27px var(--mono);letter-spacing:-.06em }
+#qualifier { color:#d8e6d6;margin-left:auto }
+#sequence { display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px }
+#sequence button { padding:9px 0 12px;background:linear-gradient(#d6ffb7,#a6e48c);color:#1b291b;box-shadow:inset 0 -5px #669254,0 2px 3px #0007;border-radius:5px;font:700 15px var(--mono) }
+#sequence button.miss { background:linear-gradient(#ffcbab,#ff9664); box-shadow:inset 0 -5px #af5832,0 2px 3px #0007 }
+#sequence small { display:block;font:600 11px var(--mono);margin-bottom:6px }
+#sequence button.playing,#pairs button.playing { outline:2px solid white; outline-offset:1px;filter:brightness(1.2) }
+#hint { color:#cfdfd4;font-size:12px }
+#card #mistakes { display:grid;gap:10px;margin-top:10px;padding:11px 10px 13px }
+#card .legend { display:flex;align-items:center;justify-content:space-between;gap:3px;flex-wrap:wrap }
+#card .legend h3 { font-size:13px }
+#card #pairs { display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:9px }
+#pairs button { width:auto;flex:1;font-size:13px;gap:4px }
+@media(max-width:440px) {
+  #sequence { grid-template-columns:repeat(5,minmax(0,1fr)) }
+  #sequence button { padding-block:6px 10px;font-size:14px }
+  #sequence small { margin-bottom:3px }
+  #summary { font-size:12px }
+  #card-score { font-size:22px }
+  #card { padding:9px }
+}
