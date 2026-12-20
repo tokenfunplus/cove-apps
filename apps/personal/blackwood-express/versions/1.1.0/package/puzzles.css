@@ -1,0 +1,139 @@
+/* The five instruments share a lacquered chassis and stamped brass trim. */
+#box.device:has(.pz){width:min(580px,94vw);padding:23px clamp(17px,4.3vw,29px);overflow:auto}
+#box.device:has(.pz) h2{margin-bottom:13px}
+.pz{
+  --line:#a9844a;--cream:#fff0bb;--coal:#031614;
+  --brass:linear-gradient(110deg,#8a5928,#f6d583 31%,#a56e30 59%,#ffd88e 79%,#875422);
+  --tube:linear-gradient(#53311b,#b78040 13%,#fbd999 28%,#ad7436 46%,#6a3717 75%,#cb924a 94%,#663919);
+  clear:both;text-align:center;color:var(--cream);font-variant-numeric:tabular-nums
+}
+.pz-pane{
+  position:relative;border-radius:7px;border:1px solid #b89253;outline:1px solid #bfa16857;outline-offset:-5px;
+  box-shadow:inset 0 1px 2px #f1d38e75,inset 0 -8px 16px #0107069e,0 4px 13px #01100b63;
+  padding:11px clamp(12px,4vw,24px) 15px;
+  background:repeating-linear-gradient(128deg,#fbfadd03 0 1px,transparent 1px 4px),radial-gradient(ellipse at top,#25524a,#092624 68%,#071a18)
+}
+.pz-pane:before,.pz-pane:after{content:"";position:absolute;top:10px;bottom:10px;width:6px;pointer-events:none;background:radial-gradient(circle,#ffd98d,#734f2e 62%,#13201d 72%,transparent 75%) center top / 6px 6px no-repeat,radial-gradient(circle,#ffd98d,#734f2e 62%,#13201d 72%,transparent 75%) center bottom / 6px 6px no-repeat}
+.pz-pane:before{left:10px}.pz-pane:after{right:10px}
+.pz-plate{display:flex;align-items:center;justify-content:center;gap:10px;font:600 10px Georgia,serif;letter-spacing:.21em;color:#d6ae66;text-shadow:0 1px 1px #000;line-height:14px;margin:0 auto 9px}
+.pz-plate:before,.pz-plate:after{content:"";width:16%;height:4px;border-block:1px solid #bb904c91}
+.pz-foot,.pz-row{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+#box .pz button{padding:6px 12px;line-height:1.15;min-height:38px}
+#box .pz .primary{color:#271c10;background:linear-gradient(#f9db95,#d9aa5f);box-shadow:inset 0 0 0 1px #ffffbb8c,0 3px 0 #7e5328,0 5px 7px #0008;font-weight:bold}
+#box .pz .soft{box-shadow:inset 0 1px 0 #ffedb323,0 2px 0 #010d0ced;background:linear-gradient(#1b3c35,#08231f);border-color:#b89253b8}
+#box .pz .pz-foot button{font-size:14px;min-width:87px;color:#dec893;padding:5px 10px;min-height:36px}
+#box .pz .pz-foot [aria-expanded=true]{background:#5c4829;color:#ffebbc}
+.pz-status,.pz-help{font-size:15px;line-height:1.4;margin:12px 0 10px;text-wrap:pretty}
+.pz-status{color:#f1dfbd}
+.pz-help{border-left:2px solid #daa959;background:#010f1044;padding:6px 9px;text-align:left;margin-top:0;font-size:14px}
+.pz-error .pz-status{color:#ffb691}
+.pz-shake{animation:pz-wrong .32s}
+.pz-sr{position:absolute;clip-path:inset(50%);overflow:hidden;height:1px;width:1px;white-space:nowrap}
+.pz-slots{display:flex;align-items:center;justify-content:center;gap:6px;margin:9px auto}
+.pz-slots i{
+  display:grid;place-items:center;min-width:0;height:35px;width:39px;background:linear-gradient(#010906,#0e2421 62%,#061615);
+  border-radius:3px;border:1px solid #967b49;box-shadow:inset 0 2px 5px #000,0 1px 0 #fff3;
+  font:23px/1 Georgia,serif;color:#ffe5a2;text-shadow:0 0 9px #ffb53688
+}
+.pz-slots i:not(.pz-set):before{content:"";width:10px;height:1px;background:#f6d49477}
+.pz-slots .pz-set{animation:pz-type .24s ease-out;border-color:#ddbb6f}
+/* Combination lock. */
+.pz-vault{display:flex;justify-content:center;align-items:center;gap:clamp(9px,4vw,28px);margin:3px auto 13px}
+.pz-vault .pz-slots{margin:0;gap:4px}
+.pz-vault .pz-slots i{height:48px;width:clamp(29px,8vw,43px);font-size:29px}
+.pz-wheel,.pz-gear{
+  flex:none;width:61px;aspect-ratio:1;display:grid;place-items:center;border:2px solid #c79c5a;border-radius:50%;
+  background:radial-gradient(circle,transparent 54%,#051412 55% 58%,transparent 59%),repeating-conic-gradient(#e4c581 0deg 2deg,#141f19 2deg 9deg);
+  box-shadow:inset 0 0 4px #000,0 2px 4px #000;transition:transform .46s cubic-bezier(.24,.78,.34,1.31)
+}
+.pz-wheel i{width:75%;height:75%;border-radius:50%;background:conic-gradient(#ac772f,#ecce87,#60361b,#dcb370,#ffdf9b,#ac772f);border:1px solid #171510;box-shadow:inset 0 0 0 3px #ffeaac55,0 0 6px #000;display:grid;justify-items:center}
+.pz-wheel i:before{content:"";width:3px;height:12px;background:#40260c;box-shadow:1px 0 0 #fff5}
+.pz-pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:325px;margin:auto}
+#box .pz-pad button{height:41px;font:20px Georgia,serif;padding:3px}
+#box .pz-pad [data-a=key9],#box .pz-pad [data-a=key11]{font-family:inherit;font-size:15px}
+/* Perforated paper feed and the operator's key chart. */
+.pz-tape,.pz-staff{
+  overflow:hidden;color:#312519;background:linear-gradient(98deg,#c8a572,#f6e3af 21%,#ffe9b2 60%,#d7b67c);
+  box-shadow:inset 0 0 10px #61300b66,0 3px 6px #0008;border-radius:2px
+}
+.pz-tape{display:flex;justify-content:space-evenly;position:relative;align-items:center;min-height:64px;margin-bottom:13px}
+.pz-tape:before,.pz-tape:after,.pz-film:before,.pz-film:after{content:"";position:absolute;left:0;right:0;height:5px;z-index:1;pointer-events:none}
+.pz-tape:before,.pz-tape:after{background:radial-gradient(circle,#0a2421 2px,transparent 2.5px) 0 50% / 13px 5px}
+.pz-tape:before,.pz-film:before{top:4px}.pz-tape:after,.pz-film:after{bottom:4px}
+.pz-tape i{display:inline-block;color:#432c14;font:700 clamp(23px,6vw,33px)/1 Georgia,serif;padding:1px 2px 4px;border-radius:4px}
+.pz-tape .pz-lit{background:#7f3426;color:#ffedb9;box-shadow:0 0 12px #95401f77}
+.pz-code{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px auto}
+#box .pz-code button{display:flex;flex-direction:column;gap:0;padding:9px 0 7px}
+.pz-code strong{font:21px/1 Georgia,serif;color:#f6cb79}
+.pz-code span{font:bold 19px/1.1 Georgia,serif;letter-spacing:.095em}
+/* Staff, ivory naturals and playable raised accidentals. */
+.pz-staff{height:56px;position:relative;display:flex;justify-content:space-evenly;align-items:end;padding-left:34px}
+.pz-staff:before{content:"";position:absolute;inset:11px 0 12px;background:repeating-linear-gradient(#4c320a87 0 1px,transparent 1px 8px)}
+.pz-staff svg{position:absolute;left:8px;top:0;height:56px}
+.pz-staff i{position:relative;width:10px;height:8px;display:block;visibility:hidden;border-radius:50%;background:#193640;transform:rotate(-19deg);color:#193640;text-indent:-13px;font:16px/.6 Georgia,serif}
+.pz-staff .pz-written{visibility:visible;animation:pz-type .24s}
+.pz-staff .pz-ledger:after{content:"";position:absolute;width:19px;height:1px;top:4px;left:-4px;transform:rotate(19deg);background:currentColor}
+.pz-staff i:before{content:"";width:1.5px;height:20px;position:absolute;right:-3px;bottom:3px;background:currentColor;transform:rotate(19deg)}
+.pz-piano{display:flex;position:relative;margin:10px auto 13px;background:#110d08;gap:2px;border-block:4px solid #67392a;outline:1px solid #b5884a;box-shadow:0 4px 6px #0008}
+#box .pz-piano .pz-white{
+  color:#493424;font:bold 17px Georgia,serif;flex:1 1 0;align-items:end;height:109px;padding:0 0 10px;
+  border-radius:0 0 3px 3px;background:linear-gradient(#958571,#d4c6a8 11%,#f7eccf 55%,#fff3d9 90%,#d6bb87);
+  box-shadow:inset 1px 0 1px #fff9,inset 0 -4px #986d3b;min-width:0
+}
+.pz-piano>span{position:absolute;top:0;transform:translateX(-50%);width:9%;height:61%}
+#box .pz-piano .pz-black{display:block;width:100%;padding:0;height:100%;background:linear-gradient(95deg,#1c211f,#353433 21%,#110f0d 71%);box-shadow:inset 0 -6px #080605,inset -2px 0 #080808,inset 1px 0 #7f7762,2px 4px 5px #23170991;border-radius:0 0 3px 3px}
+#box .pz-piano button:hover{transform:none;filter:brightness(1.1)}
+#box .pz-piano button:is(.pz-lit,:active){transform:translateY(3px);box-shadow:inset 0 -5px #af7023,inset 0 -32px 36px #f7aa53bb;filter:brightness(.94)}
+/* Wet plate and the progressive exposure of the actual evidence crop. */
+.pz-tray{padding:8px 0;border-radius:5px;border:1px solid #a46847;background:radial-gradient(ellipse,#983724,#551813 60%,#260f0b);box-shadow:inset 0 3px 8px #100203,inset 0 0 0 4px #ca705533}
+.pz-film{position:relative;width:min(89%,277px);margin:auto;padding:12px 5px;overflow:hidden;border-radius:2px;background:#1e0e0a;box-shadow:0 4px 5px #1c0503b5}
+.pz-film:before,.pz-film:after{background:repeating-linear-gradient(90deg,transparent 0 6px,#efb269 6px 10px)}
+#box .pz-film .exhibit{
+  width:100%;height:auto;aspect-ratio:16/9;border-radius:0;margin:0;border:0;position:relative;isolation:isolate;
+  filter:blur(var(--blur,2px)) grayscale(.46) sepia(.53) contrast(var(--contrast,.65)) brightness(var(--light,1.3));transition:filter .135s
+}
+.pz-film .exhibit:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse,#ffa27633,#611414);opacity:var(--grain,.3);pointer-events:none}
+.pz-scale{margin:8px auto 5px;max-width:397px}
+.pz-value{display:flex;gap:10px;align-items:baseline;justify-content:center;line-height:1}
+.pz-value label,.pz-value span{font-size:14px;color:#e7c47e;letter-spacing:.03em}
+.pz-value output{font:27px/1.1 Georgia,serif;text-shadow:0 0 7px #f9b74f86;min-width:1.2em}
+.pz-slider{display:flex;gap:9px;align-items:center}
+.pz-slider input{min-width:0;flex:1;cursor:pointer;appearance:none;-webkit-appearance:none;height:38px;margin:0;background:repeating-linear-gradient(to right,#dec38899 0 1px,transparent 1px 10px) center 1px/97% 5px no-repeat}
+.pz-slider input::-webkit-slider-runnable-track{height:7px;background:#05110d;box-shadow:0 1px #ddb25891,inset 0 1px 3px #000;border-radius:4px}
+.pz-slider input::-webkit-slider-thumb{-webkit-appearance:none;display:block;width:22px;height:27px;border-radius:4px;margin-top:-10px;border:1px solid #b79151;background:linear-gradient(90deg,transparent 44%,#5d340d 44% 56%,transparent 56%),var(--tube);box-shadow:0 2px 5px #0009}
+.pz-slider input::-moz-range-track{height:6px;background:#04130e;border-bottom:1px solid #bb9149}
+.pz-slider input::-moz-range-thumb{width:22px;height:25px;background:var(--tube);border:1px solid #b79151;border-radius:4px}
+#box .pz-slider button{width:38px;border-radius:50%;padding:2px;font:22px Georgia,serif}
+#box .pz .pz-main{min-width:50%;margin-top:2px;padding-inline:21px}
+/* The spindle passes behind the recording. A narrow reflection travels over
+   the black wax while the stylus tracks across the grooves. */
+.pz-player{position:relative;margin:0 auto 9px;width:min(100%,347px);height:96px;background:radial-gradient(ellipse at bottom,#59392566,transparent 75%);isolation:isolate}
+.pz-bed{position:absolute;bottom:3px;left:1%;right:1%;height:18px;background:linear-gradient(#cf9968,#7a3820 32%,#4b210f 70%,#ae7239 76%,#3f170c 84%);border-radius:4px;box-shadow:0 3px 4px #0009}
+.pz-bed:before,.pz-bed:after{content:"";position:absolute;width:7%;height:42px;bottom:16px;background:var(--brass);border-radius:6px 6px 2px 2px;box-shadow:0 2px 4px #180e05}
+.pz-bed:before{left:5%}.pz-bed:after{right:5%}
+.pz-mandrel{position:absolute;top:41px;left:3%;right:3%;height:15px;border-radius:3px;background:var(--tube);box-shadow:0 2px 4px #0007}
+.pz-roll{position:absolute;top:17px;bottom:21px;left:13%;right:17%;border-radius:6%/50%;background:var(--tube);box-shadow:0 4px 8px #000b}
+.pz-roll i{display:block;position:absolute;inset:0 4%;overflow:hidden;border-radius:3%/50%;background:repeating-linear-gradient(90deg,#0608075c 0 1px,transparent 1px 2.6px),linear-gradient(#0c1513,#35453f 22%,#787d68 34%,#222a27 49%,#050b0b 74%,#182726 91%,#13100f)}
+.pz-roll i:after{content:"";position:absolute;inset:0;background:linear-gradient(175deg,transparent 40%,#fde4a52b 50%,transparent 61%)}
+.pz-arm{position:absolute;width:67%;height:8px;left:15%;top:5px;border-radius:5px;background:var(--tube);box-shadow:0 1px 4px #0009}
+.pz-arm i{position:absolute;width:21px;height:19px;background:var(--brass);border-radius:3px;box-shadow:0 3px 6px #000;top:-5px;left:5%}
+.pz-arm i:after{content:"";position:absolute;top:19px;left:8px;border-top:9px solid #ffe2a9;border-inline:2px solid transparent}
+.pz-gear{position:absolute;top:24px;right:1.4%;width:47px;background:radial-gradient(circle,#885128 0 8%,#dcac55 9% 16%,transparent 17% 57%,#916028 59% 63%,#ce9b55 64%),repeating-conic-gradient(#c59a59 0deg 13deg,transparent 14deg 59deg)}
+.pz-playing .pz-roll i:after{animation:pz-spin var(--turn) linear infinite}
+.pz-playing .pz-gear{animation:pz-gear var(--turn) linear infinite}
+.pz-playing .pz-arm i{animation:pz-track calc(4 * var(--turn)) linear both}
+.pz-20 .pz-slots{margin-bottom:3px}
+@keyframes pz-wrong{20%,60%{transform:translateX(3px)}40%,80%{transform:translateX(-3px)}}
+@keyframes pz-type{from{transform:translateY(-4px);filter:brightness(1.7)}}
+@keyframes pz-track{from{left:5%}to{left:79%}}
+@keyframes pz-gear{to{transform:rotate(360deg)}}
+@keyframes pz-spin{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+@media(max-width:390px){
+  .pz-vault{gap:7px}.pz-wheel{width:42px}.pz-code{gap:4px}
+  .pz-code span{font-size:17px;letter-spacing:0}
+  .pz-film{width:93%}.pz-tape i{padding-inline:1px}
+  .pz-slider{gap:6px}.pz-row{gap:6px}
+  #box .pz-row button{font-size:14px;padding:6px 9px}
+  #box .pz .pz-main{padding-inline:14px}
+  .pz-gear{width:36px;top:30px}
+}

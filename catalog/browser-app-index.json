@@ -5,6 +5,57 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "personal",
+        "app": "after-hours",
+        "name": "After Hours",
+        "description": "A private late-night radio. Plan a show with a local DJ, turn selected text into a broadcast, mix live music and weather or start a quiet focus session.",
+        "version": "2.0.0",
+        "min_host_version": "0.1.0-beta.26",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "speech.speak",
+          "speech.record"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Turn this passage into a private radio show.",
+            "Read this answer on a late-night radio station.",
+            "Play a quiet focus session while I work."
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.26",
+      "category": "Entertainment",
+      "artwork": "after-hours",
+      "features": [
+        "Tune through five stations, from a late jazz set to a hidden dawn broadcast. Listen to 13 original recordings and their live arrangements.",
+        "Type a request or dictate it. With a local model in Cove, you can review the running order and rewrite the DJ’s lines before going on air.",
+        "Mix rain, surf and vinyl crackle. Keep a smaller player beside Chat for a quiet focus, reading or sleep session.",
+        "Follow a listener’s story across frequencies or seal a letter to open on a future visit. Voice playback and dictation need compatible local voices and models."
+      ],
+      "sections": [
+        "Private DJ",
+        "Live arrangements",
+        "Night letters",
+        "Mini radio"
+      ],
+      "download_url": "/apps/personal/after-hours/2.0.0.coveapp",
+      "digest": "8f647251e5fc19b3ffe386b680b68b82f1429fd61dd460da62389a7feff4b7a5",
+      "source_digest": "633bf77600d546561f85b6069a2fd4e6228916fca3cb844a12c1921992b4c07c",
+      "bytes": 27595695,
+      "package_blob_path": "mini-app-packages/personal/after-hours/2.0.0/8f647251e5fc19b3ffe386b680b68b82f1429fd61dd460da62389a7feff4b7a5/2.0.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "personal",
         "app": "arcana-atlas",
         "name": "星图塔罗",
         "description": "A three-card tarot journal with local illustrations, readings, reflection and selected references for Cove Chat.",
@@ -166,6 +217,44 @@
       "digest": "d0e63b93d2e4777aa353053cd65c111c074f78fdf4cc2bb9080351f10d20e430",
       "source_digest": "db61adc3392011788fa3b00111c82daa4b54444cb518e75e0376f9bf391049b4",
       "bytes": 1353946
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "blackwood-express",
+        "name": "Blackwood Express",
+        "description": "A missing score. A silenced duet. Investigate six carriages, question six witnesses and restore a lost recording before the Blackwood Express reaches its final stop.",
+        "version": "1.1.0",
+        "min_host_version": "0.1.0-beta.26",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.26",
+      "category": "Entertainment",
+      "artwork": "blackwood-express",
+      "features": [
+        "Walk through six carriages and look closely at the objects left behind on the overnight train.",
+        "Question six witnesses. Pin two clues together on the evidence board to test what their stories have in common.",
+        "Follow the missing score into a second chapter, restore a recording and revisit the endings and diary fragments you found."
+      ],
+      "sections": [
+        "Carriages",
+        "Witnesses",
+        "Evidence board",
+        "Recordings"
+      ],
+      "download_url": "/apps/personal/blackwood-express/1.1.0.coveapp",
+      "digest": "434f8e6f722304beaaa18132e0e1bac1c64186f3fd683794a3134e54cf72e67b",
+      "source_digest": "98543b914420e8e40a5dc977977cae787bb0a560128e31bb1d6dc4d3d517b101",
+      "bytes": 16952463,
+      "package_blob_path": "mini-app-packages/personal/blackwood-express/1.1.0/434f8e6f722304beaaa18132e0e1bac1c64186f3fd683794a3134e54cf72e67b/1.1.0.coveapp"
     },
     {
       "manifest": {
@@ -2562,6 +2651,80 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "kissa-25",
+        "version": "1.1.0",
+        "min_host_version": "0.1.0-beta.26",
+        "name": "Kissa 25",
+        "description": "Set a focus timer by a Japanese café window. Visit six cafés with offline music, track your week and collect illustrated postcards.",
+        "entry": "index.html",
+        "icon": "art/icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "suggestFor": [
+            "Set a focus timer for this task.",
+            "把这段内容变成一个专注任务。",
+            "この内容をもとに集中する作業を決めたい。"
+          ],
+          "accepts": [
+            "text/plain"
+          ]
+        },
+        "actions": [
+          {
+            "name": "visits.recent",
+            "description": "Review the ten most recent focus receipts.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "visits.recent",
+          "fields": [
+            {
+              "name": "task",
+              "description": "Optional task label written or accepted by the visitor."
+            },
+            {
+              "name": "time",
+              "description": "Duration of active focus, excluding breaks and pauses."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.26",
+      "category": "Productivity",
+      "artwork": "kissa-25",
+      "features": [
+        "Pick one task and set a timer by the window in Kamakura, Kyoto, Tokyo, Hokkaido, Nara or Okinawa.",
+        "Choose a drink and listen to eight instrumental tracks offline while you work.",
+        "Set a daily goal, check your week by day and collect receipts, stamps and illustrated postcards as you finish sessions."
+      ],
+      "sections": [
+        "Window seats",
+        "Focus timer",
+        "Week in review",
+        "Postcards"
+      ],
+      "download_url": "/apps/personal/kissa-25/1.1.0.coveapp",
+      "digest": "f419f6e52a9e4c4ba297b4ef5e857a72d9515acc602651635639390f14c7a311",
+      "source_digest": "f28ea86fcde3b06ade3deebc9586e1416787694f494d317e31194460faa14925",
+      "bytes": 17940979,
+      "package_blob_path": "mini-app-packages/personal/kissa-25/1.1.0/f419f6e52a9e4c4ba297b4ef5e857a72d9515acc602651635639390f14c7a311/1.1.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "cove",
         "app": "morsel",
         "name": "Morsel",
@@ -4086,6 +4249,44 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "sora-yu",
+        "name": "Sora Yu",
+        "description": "Explore a floating bathhouse in 3D. Balance the springs, befriend the animals and ring the wind bells to light the sky.",
+        "version": "1.1.0",
+        "min_host_version": "0.1.0-beta.26",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.26",
+      "category": "Entertainment",
+      "artwork": "sora-yu",
+      "features": [
+        "Turn the floating bathhouse around and zoom in to look behind the roof, trees and steaming pools.",
+        "Move heat between three pools to find just the right bath for the capybaras, snow fox and cloud whale.",
+        "Look for hidden yuzu, get to know the snow hare and ring the wind bells as the sky turns to dusk."
+      ],
+      "sections": [
+        "Floating inn",
+        "Hot springs",
+        "Animal guests",
+        "Wind bells"
+      ],
+      "download_url": "/apps/personal/sora-yu/1.1.0.coveapp",
+      "digest": "22fad80fcd788c1fdb783ac3cee62c21622393e216fcb5a600b7bc4c07b55000",
+      "source_digest": "8ba94e84a7a438f8d5d692c334db2242ccb5af7311e678a01175d6c6fc215181",
+      "bytes": 19224899,
+      "package_blob_path": "mini-app-packages/personal/sora-yu/1.1.0/22fad80fcd788c1fdb783ac3cee62c21622393e216fcb5a600b7bc4c07b55000/1.1.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "cove",
         "app": "spire-of-tides",
         "name": "Spire of Tides",
@@ -4210,6 +4411,46 @@
       "source_digest": "207b31535b95a393ccfc40eca4d7989820e593f5b9e1a304fd9a13e7e20a2431",
       "bytes": 1714789,
       "package_blob_path": "mini-app-packages/cove/spire-of-tides/1.0.7/5863de62f0c7d6f6f4dfbae610ebc588bc7feceeaf815d5de633906a75228e3a/1.0.7.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "the-edit",
+        "name": "The Edit",
+        "description": "Explore 12 editorial stories, arrange 72 pieces and personal cutouts, style for the weather and plan your week.",
+        "version": "1.1.0",
+        "min_host_version": "0.1.0-beta.26",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "images.removeBackground"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.26",
+      "category": "Lifestyle",
+      "artwork": "the-edit",
+      "features": [
+        "Browse 12 editorial looks and start with any of 72 garments, shoes and accessories.",
+        "Pin a favorite piece and change the weather or occasion to see new combinations that keep it in the outfit.",
+        "Add your own pieces, save looks and plan a week of outfits. Cove can help cut out a garment from a photo on your device."
+      ],
+      "sections": [
+        "Wardrobe",
+        "Style guide",
+        "Lookbook",
+        "Week planner"
+      ],
+      "download_url": "/apps/personal/the-edit/1.1.0.coveapp",
+      "digest": "f1b93e18acab22c36793b13f88d7c071e5aa510eeba5c53eae568b6d22bbc1cc",
+      "source_digest": "b65dba400551ecc121e33edf543844722bf3d24a9195b9d39fedb0bfaf7b6340",
+      "bytes": 12911439,
+      "package_blob_path": "mini-app-packages/personal/the-edit/1.1.0/f1b93e18acab22c36793b13f88d7c071e5aa510eeba5c53eae568b6d22bbc1cc/1.1.0.coveapp"
     },
     {
       "manifest": {
@@ -5128,6 +5369,22 @@
       "personal/yokai-pocket": [
         "strategy-games",
         "casual-games"
+      ],
+      "personal/after-hours": [
+        "music-audio",
+        "focus-time"
+      ],
+      "personal/sora-yu": [
+        "casual-games",
+        "puzzles-trivia"
+      ],
+      "personal/blackwood-express": [
+        "puzzles-trivia",
+        "casual-games"
+      ],
+      "personal/the-edit": [
+        "personal-organization",
+        "design-illustration"
       ]
     }
   }

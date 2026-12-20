@@ -1,0 +1,25 @@
+'use strict'
+const nightCars=()=>T(['Dining car','Sleeper 7','Mail office'],['餐车','七号包厢','邮务车'],['食堂車','七号個室','郵便車'])
+const nightCast=()=>[
+['Ada Voss',T('Violinist','小提琴手','ヴァイオリニスト'),T('I played beside the piano through the tunnel. Mother wrote the coda for me. The last page bore a dedication in blue ink.','进隧道时我一直在琴旁演奏。尾声是母亲为我写的，最后一页有她蓝墨水写的题词。','トンネルではずっとピアノの脇で弾いていました。最後のページには母が青インクで私に宛てた献辞が。'),T('My violin case was never locked. The blue velvet in my luggage is a different shade.','蓝色琴盒从不上锁。行李箱里也有蓝绒布，颜色更深一点。','青いケースには鍵なんかありません。鞄の青い裏地の方が濃い色です。')],
+['Otto Weiss',T('Conductor','列车长','車掌'),T('I lost my spare key at dinner. When the tunnel lights failed I was at the telegraph with Miss Vale.','晚餐时我弄丢了备用钥匙。隧道里熄灯时，维尔小姐和我都在电报机前。','夕食中に予備の鍵をなくしました。消灯時にはヴェイルさんと電信機の前にいました。'),T('Number 7 is the compartment, not a seat. Under the little brass plate is a second lock for the luggage shelf.','7 是包厢号，不是座位号。黄铜铭牌下还有一把锁，管着行李架。','七は座席ではなく個室番号です。真鍮の札の下に荷棚の鍵穴もあります。')],
+['Iris Vale',T('Reporter','记者','記者'),T('I sent a dispatch. I have a photograph of the man at dinner, but developing it will take until dawn.','我在发稿。晚餐时我拍了那位先生的照片，但冲洗要等到天亮。','記事を送っていました。夕食時の紳士の写真は撮りましたが、現像は夜明けまでかかります。'),T('My dispatch quotes Ada’s dedication verbatim. A public correction could keep the rights from the bank.','我的电报逐字引述了艾达的题词。发一份公开更正，或许能让版权免落银行之手。','電報には献辞の原文があります。訂正記事で銀行への権利譲渡を止められるかも。')],
+['Hugo Kern',T('Banker','银行家','銀行家'),T('I never left my table. The manuscript belongs to the bank. I mailed nothing tonight.','我一直没离开餐桌。手稿属于银行。今晚我什么都没寄。','席を立っていません。原稿は銀行のものです。今夜は何も発送していません。'),T('That broken corner on the signet? An old accident. But a torn page proves no ownership.','你说印戒上缺掉的那一角？陈年旧伤罢了。撕下来的一页纸可不能证明所有权。','印章の欠け？ 昔ぶつけてね。ちぎれた紙切れで権利は証明できんよ。')]]
+const nightFacts=()=>[
+[T('Brass key','黄铜钥匙','真鍮の鍵'),T('A key stamped 7, still warm, on a first-class ticket punched H.K. A thread of blue velvet clings to its teeth.','钥匙刻着 7，还带着余温，压在姓名缩写 H.K. 的头等车票上。齿缝夹着蓝色绒丝。','7の刻印。H.K.の一等切符の上にあり、歯に青いビロードの糸が絡んでいる。')],
+[T('Stopped time','停摆的表','止まった時計'),T('A scratch by the hands. The watch stopped at 23:17 when the train lurched entering the tunnel.','指针附近有道划痕。列车入隧道时猛然一晃，怀表停在了 23:17。','針の横に傷。トンネル進入の振動で23時17分に止まった。')],
+[T('Half seal','残缺的火漆','割れた封蝋'),T('Dark red wax on the table. The imprint of a fir tree has a triangular chip on the right edge.','餐桌上残留深红火漆，冷杉印记右侧有一处三角形缺口。','食卓の赤い蝋。モミの木の刻印は右が三角に欠けている。')],
+[T('Dinner bill','餐费签单','食事の伝票'),T('A glass of port for Kern, signed at 23:04. His next drink was not served until 23:28.','克恩先生的波特酒签单时间是 23:04。下一杯酒直到 23:28 才端上来。','ケルンのポート酒の署名は23時04分。次の一杯は23時28分に届いた。')],
+[T('Velvet lining','绒布衬里','ビロードの裏地'),T('The luggage lock has been forced shut. A curl of blue velvet is missing. Inside lies a score with the last page torn out.','行李锁被强行扣上，衬里的蓝绒布少了一小绺。里面的乐谱被撕掉了最后一页。','荷物の錠は無理に閉められ、青い裏地がほつれた。楽譜の最終頁だけが破り取られている。')],
+[T('Impression','笔压痕迹','筆圧の跡'),T('The page beneath retains a few words. “To my daughter Ada, I leave the rights to this music.”','下一张纸上还留有字迹的压痕。“这部作品的版权，我留给女儿艾达。”','下の紙に「この曲の権利を娘アダに遺す」という筆跡の跡が残っている。')],
+[T('Violin case','小提琴盒','楽器ケース'),T('A timetable under the strings. The first tunnel comes right after the 23:15 stop. A card reads “Ada, encore until 23:25.”','琴弦下夹着时刻表。列车在 23:15 停站后驶入首条隧道。演出卡写着“艾达，加演至 23:25”。','弦の下の時刻表。23時15分の停車後に最初のトンネル。演奏予定はアダ、23時25分まで。')],
+[T('Old contract','旧合约','古い契約'),T('The bank collects the royalties unless the composer has named a beneficiary in her own hand.','除非作曲家亲笔指定受益人，否则版税归银行收取。','作曲者が自筆で受取人を指定しなかった場合、印税は銀行に帰属する。')],
+[T('Dispatch strip','发报纸带','送信テープ'),T('Continuous two-person transmission from 23:16 to 23:21. Signatures of Vale and Weiss. One phrase remains in code.','双人连续发报，时间从 23:16 到 23:21，署名维尔和魏斯。有一个词仍是密码。','23時16分から21分まで二人で送信。ヴェイルとヴァイスの署名。最後の言葉は暗号。')],
+[T('Mail ledger','寄件簿','郵便台帳'),T('A single registered envelope, deposited by H. Kern at 23:20. Destination Zurich. The clerk marked it with a fir seal.','唯一一封挂号信，H. 克恩于 23:20 投递，寄往苏黎世。书记员标明了冷杉火漆印。','書留は一通。23時20分にH・ケルンがチューリヒ宛に投函。印はモミの木。')],
+[T('Sealed packet','密封邮包','封印された郵便物'),T('In the outgoing safe lies a page folded in thirds. On the back, a second fir seal bears the same chipped edge. Blue handwriting shines through the envelope.','待发保险柜里有张折成三折的纸。翻到背面，第二枚冷杉印右侧也缺了一角。信封里透出蓝色的笔迹。','発送金庫の中に三つ折りの紙。裏面の二つ目のモミの印も右が欠けている。封筒から青い筆跡が透けている。')],
+[T('Night rule','夜班守则','夜勤の規則'),T('“Set the safe to the time the lights went out. Use four figures, railway time.” Someone underlined “went out” twice.','“保险柜设为熄灯时刻。铁路计时，四位数字。”有人在“熄灯”下画了两道线。','「金庫は停電した時刻に合わせる。24時間制で4桁」。停電に二重の下線がある。')]]
+const nightLinks=()=>[
+[0,4,T('How did the thief enter?','如何接触手稿？','原稿にどう近づいた？'),T('The stolen spare key opened the lined luggage shelf in compartment 7.','丢失的备用钥匙打开了七号包厢里衬着蓝绒布的行李架。','予備の鍵で七号個室の青い裏地の荷棚が開いた。')],
+[5,7,T('Why a single page?','为何只拿一页？','なぜ一枚だけ？'),T('Removing the dedication would send the royalties to the bank.','抹去题词就可以把版税转到银行名下。','献辞が消えれば印税は銀行に渡る。')],
+[2,10,T('Where is the missing page?','失窃的一页在哪里？','消えた頁はどこへ？'),T('The chipped seal on the table matches the envelope in the outgoing safe.','餐桌火漆的三角缺口与待发保险柜里那封信完全相符。','食卓の欠けた印と発送金庫の封筒の印が一致した。')]]
+
