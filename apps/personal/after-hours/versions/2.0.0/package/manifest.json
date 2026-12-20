@@ -1,0 +1,28 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "personal",
+  "app": "after-hours",
+  "name": "After Hours",
+  "description": "A private late-night radio. Plan a show with a local DJ, turn selected text into a broadcast, mix live music and weather or start a quiet focus session.",
+  "version": "2.0.0",
+  "min_host_version": "0.1.0-beta.26",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "ai.generate",
+    "speech.speak",
+    "speech.record"
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "accepts": [
+      "text/plain"
+    ],
+    "suggestFor": [
+      "Turn this passage into a private radio show.",
+      "Read this answer on a late-night radio station.",
+      "Play a quiet focus session while I work."
+    ]
+  }
+}

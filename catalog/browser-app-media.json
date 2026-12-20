@@ -1733,15 +1733,71 @@
             "sha256": "81911cb214b14daa05b1694927689b95aef234e42a17cbb8234fe0fa66223608",
             "bytes": 94296
           }
+        ],
+        "1.1.0": [
+          {
+            "path": "/mini-apps/personal/kissa-25/1.1.0/kamakura-7dabad1c6dd8.webp",
+            "width": 1376,
+            "height": 774,
+            "alt": "The timer reads 25:00 above the Kamakura coast. The task is to sketch the morning train.",
+            "caption": "Pick one task and start the timer by the sea.",
+            "sha256": "7dabad1c6dd8340565084bf391639a9b2f61a2c99cc2d67c682e8e247c87c2c5",
+            "bytes": 266372
+          },
+          {
+            "path": "/mini-apps/personal/kissa-25/1.1.0/drinks-42495a6aec9c.webp",
+            "width": 1376,
+            "height": 774,
+            "alt": "The illustrated drinks menu offers six choices, from iced coffee to lemon soda.",
+            "caption": "Choose a drink to keep you company at the counter.",
+            "sha256": "42495a6aec9cbb417314b9a83c2c91d82d246ebe7a442e7558422f6ae2d47434",
+            "bytes": 70924
+          },
+          {
+            "path": "/mini-apps/personal/kissa-25/1.1.0/radio-441bc94f18da.webp",
+            "width": 1376,
+            "height": 774,
+            "alt": "The sound panel shows Hanadoki playing, with controls for sea breeze and a ceramic chime.",
+            "caption": "Balance the piano and the sea breeze with separate volume controls.",
+            "sha256": "441bc94f18da0b27a944c5fc6e157835ae52043049f96512d2acaf338432435c",
+            "bytes": 48030
+          },
+          {
+            "path": "/mini-apps/personal/kissa-25/1.1.0/receipt-8dd8066bf1f9.webp",
+            "width": 1376,
+            "height": 774,
+            "alt": "A stamped Kamakura receipt records 25 minutes of focus and offers to carry the task forward.",
+            "caption": "Save the receipt, take five minutes or head to the next stop.",
+            "sha256": "8dd8066bf1f9db4670e599565cca9e40ae81fbadfe4ddf0f79b9232f4cf66e23",
+            "bytes": 62334
+          },
+          {
+            "path": "/mini-apps/personal/kissa-25/1.1.0/windows-74bf7b70b890.webp",
+            "width": 1376,
+            "height": 774,
+            "alt": "Six window seats show Kamakura, Kyoto, Tokyo, Hokkaido, Nara and Okinawa.",
+            "caption": "Trade Kyoto’s rainy garden for Tokyo’s city lights or a sunset in Okinawa.",
+            "sha256": "74bf7b70b8901322f5c165298416a9d994030a1634c3c39917dc5dabbdfa1225",
+            "bytes": 90504
+          }
         ]
       },
       "cover": {
-        "path": "/mini-apps/personal/kissa-25/1.0.0/cover-b223ceba4e2e.webp",
+        "path": "/mini-apps/personal/kissa-25/1.1.0/cover-4a040c58bcfb.webp",
         "width": 1200,
         "height": 650,
-        "alt": "Kissa 25 in ivory script above a green seaside train, iced coffee and blue hydrangeas.",
-        "sha256": "b223ceba4e2e4897be6a691faa5c4bed35e509492b8ed2fdfc4d83acd5b07ada",
-        "bytes": 290620
+        "alt": "A green train passes a café window in Kamakura beside hydrangeas and an iced coffee.",
+        "sha256": "4a040c58bcfbe72003d63d62a7fab2b61bd9710e6e6e03021c9c7d381d617f8c",
+        "bytes": 229184
+      },
+      "videos": {
+        "1.1.0": {
+          "path": "/mini-apps/personal/kissa-25/1.1.0/demo-9db712d415da.mp4",
+          "alt": "A latte arrives in Kamakura, a stamped receipt marks the end of a session, and the view changes to Kyoto and Tokyo.",
+          "caption": "A 25-minute session in brief. Music from Hanadoki (Piano solo) by PeriTune, CC BY 4.0, excerpted with fades.",
+          "sha256": "9db712d415daca66b44918bb2afd4d96e7ed7755d998471d0d6bb482c2f45871",
+          "bytes": 4592596
+        }
       }
     },
     "personal/room-404": {
@@ -2090,6 +2146,269 @@
           "caption": "From the ice of Saturn’s rings to the heart of a supernova remnant, in 41 seconds.",
           "sha256": "458cc875e92b06dbf4443bee403475052826e52315537e0235f5401f5699c915",
           "bytes": 19890892
+        }
+      }
+    },
+    "personal/after-hours": {
+      "screenshots": {
+        "2.0.0": [
+          {
+            "path": "/mini-apps/personal/after-hours/2.0.0/velvet-cb78668c76ef.webp",
+            "width": 1376,
+            "height": 774,
+            "alt": "Velvet Room is playing Plum Light on 89.6 FM beneath a crescent moon.",
+            "caption": "Tune in to Rin for a little late-night jazz.",
+            "sha256": "cb78668c76ef2edeb425cf7ad1ce811b2935f6522c2ff898c1c146e2896e93eb",
+            "bytes": 294732
+          },
+          {
+            "path": "/mini-apps/personal/after-hours/2.0.0/studio-9237be87d1f5.webp",
+            "width": 1376,
+            "height": 774,
+            "alt": "Rin’s studio has a request box, a local AI option and three listening presets.",
+            "caption": "Type or dictate a request, or pick a preset for focus, reading or sleep.",
+            "sha256": "9237be87d1f535951fabe3941baff335825226a72d2a13d39e1934f929788905",
+            "bytes": 51756
+          },
+          {
+            "path": "/mini-apps/personal/after-hours/2.0.0/harbor-916a1171f284.webp",
+            "width": 1376,
+            "height": 774,
+            "alt": "Ao welcomes listeners to Still Water as moonlight falls across the harbor.",
+            "caption": "Set a sleep timer and let Frost on the Pier play by the water.",
+            "sha256": "916a1171f284f320134fd95f79594d246e3cdfbc2e82052fe36c291837df3332",
+            "bytes": 263000
+          },
+          {
+            "path": "/mini-apps/personal/after-hours/2.0.0/vinyl-84a858818a2e.webp",
+            "width": 1376,
+            "height": 774,
+            "alt": "A black record spins beside a saxophone sleeve in the listening room.",
+            "caption": "Turn the record to find a favorite passage. One full turn moves 30 seconds.",
+            "sha256": "84a858818a2e35436e1fd0f82ce91d7d9f5f84cafeab9adbfeef90b7ba6bef1f",
+            "bytes": 80424
+          },
+          {
+            "path": "/mini-apps/personal/after-hours/2.0.0/train-fea1b655af2c.webp",
+            "width": 1376,
+            "height": 774,
+            "alt": "An orange cat and a pocket watch sit by a window overlooking a rainy street and a passing train.",
+            "caption": "Tuck the radio away and watch the train pass above the lanterns.",
+            "sha256": "fea1b655af2cd3a4f7717562567ceba7648311b5f0085625c120a480a5f4b0e0",
+            "bytes": 281494
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/personal/after-hours/2.0.0/cover-3795ac459a2d.webp",
+        "width": 1200,
+        "height": 650,
+        "alt": "A wooden radio glows beside a sleeping cat above the lights of Tokyo.",
+        "sha256": "3795ac459a2db777bf8408fd76be3d5b023099f4a63de652ebcd54543a12f923",
+        "bytes": 242980
+      },
+      "videos": {
+        "2.0.0": {
+          "path": "/mini-apps/personal/after-hours/2.0.0/demo-5298423ec072.mp4",
+          "alt": "A record spins, Ao takes a request for rain and piano, and the radio tunes to Side B.",
+          "caption": "Ask for a 20-minute set, mix in the rain and tap the sleeping cat by the window.",
+          "sha256": "5298423ec0722ef0451c1d612c1e20259b6f69a3752391d4dcf14826ca17d09c",
+          "bytes": 4967775
+        }
+      }
+    },
+    "personal/sora-yu": {
+      "screenshots": {
+        "1.1.0": [
+          {
+            "path": "/mini-apps/personal/sora-yu/1.1.0/yuzu-808d108ea176.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "A golden yuzu glows between a red bridge and a bath full of capybaras.",
+            "caption": "Turn the island to spot three hidden yuzu.",
+            "sha256": "808d108ea176db7a459d39abcd93a5c2fcb1de798c133784339527fb7efcbe72",
+            "bytes": 238882
+          },
+          {
+            "path": "/mini-apps/personal/sora-yu/1.1.0/hare-10a1a4bc233f.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "The snow hare sits in a steaming wooden bath beside the inn, with a Gifts button below.",
+            "caption": "Read the snow hare’s wish and pick a treat.",
+            "sha256": "10a1a4bc233f4fdb5c4f3d01e1c9b3a02b1aa97af78430cbeea28195eb786637",
+            "bytes": 217350
+          },
+          {
+            "path": "/mini-apps/personal/sora-yu/1.1.0/valves-57dcb996f6b1.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "Temperature labels hover over three baths, with the Cedar bath selected above a brass wheel.",
+            "caption": "Turn the wheel and watch how a change in one bath affects the next.",
+            "sha256": "57dcb996f6b1702c14821b215eb669d76ff11b969f4d9300c34bf821e7ee3382",
+            "bytes": 165308
+          },
+          {
+            "path": "/mini-apps/personal/sora-yu/1.1.0/twilight-7cddedb854a3.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "Lanterns light the snowy bridges as a full moon shines above the floating inn.",
+            "caption": "Switch to night for a moonlit soak above the clouds.",
+            "sha256": "7cddedb854a35acc858a15661bb08d9fa164183a142c836f31347c8255b47038",
+            "bytes": 155176
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/personal/sora-yu/1.1.0/cover-6680e5f2747d.webp",
+        "width": 1200,
+        "height": 650,
+        "alt": "A snow-covered inn and three outdoor baths float above pink clouds beside a glowing whale.",
+        "sha256": "6680e5f2747d526a08ab636df7f140757a67ed6e0a3ff082f67cf3a047f1091d",
+        "bytes": 161040
+      },
+      "videos": {
+        "1.1.0": {
+          "path": "/mini-apps/personal/sora-yu/1.1.0/demo-f55fc7485953.mp4",
+          "alt": "A tour of the floating inn follows a golden yuzu, a visit to the snow hare and a turn of the bath wheel.",
+          "caption": "Find a golden yuzu, bring the snow hare a gift and watch the moon rise over the baths.",
+          "sha256": "f55fc7485953c2d817b5c2c9583e6c7b310f2fea24297ebd856842a2ecfdea61",
+          "bytes": 4752903
+        }
+      }
+    },
+    "personal/blackwood-express": {
+      "screenshots": {
+        "1.1.0": [
+          {
+            "path": "/mini-apps/personal/blackwood-express/1.1.0/dining-82499454341a.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "A pocket watch, a sealed envelope and a brass key lie on a lamplit dining table.",
+            "caption": "Begin at the dining table. Which object would you examine first?",
+            "sha256": "82499454341a29c9fb6b83d558df7ef2be166636e44b98ad0c36ac8f6d22a173",
+            "bytes": 285854
+          },
+          {
+            "path": "/mini-apps/personal/blackwood-express/1.1.0/cabin-bf5d97ad23cc.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "A blue violin case and an open suitcase sit in Sleeper 7 as snowy trees rush past the window.",
+            "caption": "Search Sleeper 7 for clues among the luggage.",
+            "sha256": "bf5d97ad23ccd85c2d9e223834a33b32b681d29f5bedb2b2d9ac75c04c428906",
+            "bytes": 255530
+          },
+          {
+            "path": "/mini-apps/personal/blackwood-express/1.1.0/cast-572637543cf3.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "The interview screen shows a violinist, a conductor, a reporter and a banker.",
+            "caption": "Choose whom to question and bring new evidence back to them.",
+            "sha256": "572637543cf3e435f20e259a1e75c64379b5fc0679fd8426c0e7530aff78af30",
+            "bytes": 102236
+          },
+          {
+            "path": "/mini-apps/personal/blackwood-express/1.1.0/witness-f2909f1c9a1b.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "Ada Voss holds her violin beside her statement about the journey through the tunnel.",
+            "caption": "Compare Ada’s account with what you found in her compartment.",
+            "sha256": "f2909f1c9a1b49af4f4d619638163e2daa428b4c546cce1ba9f96ae34aae4b13",
+            "bytes": 87682
+          },
+          {
+            "path": "/mini-apps/personal/blackwood-express/1.1.0/lock-b7dc16c1c24d.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "The mail safe has a brass dial, four blank digits and a keypad.",
+            "caption": "What time did the lights go out? Try it on the mail safe.",
+            "sha256": "b7dc16c1c24d574f42340f18a07e166e6a82ec93675ec274de77680948323921",
+            "bytes": 31986
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/personal/blackwood-express/1.1.0/cover-83a85bf23138.webp",
+        "width": 1200,
+        "height": 650,
+        "alt": "The Blackwood Express crosses a snowy mountain viaduct by moonlight.",
+        "sha256": "83a85bf2313885183767123e501f4479a0958dc17e094a9df778dc4519eaac46",
+        "bytes": 158046
+      },
+      "videos": {
+        "1.1.0": {
+          "path": "/mini-apps/personal/blackwood-express/1.1.0/demo-9048784e4c78.mp4",
+          "alt": "A brass key in the dining car leads to Sleeper 7, a violinist’s statement and the mail safe.",
+          "caption": "Board the night train, inspect a key and question the violinist before trying the safe.",
+          "sha256": "9048784e4c78d21257acd3da3fd6f28d15e91bebcbf5c9259f3b37e1515ea63d",
+          "bytes": 3848320
+        }
+      }
+    },
+    "personal/the-edit": {
+      "screenshots": {
+        "1.1.0": [
+          {
+            "path": "/mini-apps/personal/the-edit/1.1.0/left-bank-40330826ba14.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "The Café de Flore look appears alongside a flat lay, six color swatches and a styling note.",
+            "caption": "Compare a street photo with the pieces that make up the look.",
+            "sha256": "40330826ba14048ac4cf4ca7c96d8693ac4cbd9e46b47086988ca174f02ddeb5",
+            "bytes": 110918
+          },
+          {
+            "path": "/mini-apps/personal/the-edit/1.1.0/stories-c9aecf81dd27.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "The Editorial gallery shows outfits photographed on city streets, at a market and beside a marina.",
+            "caption": "Pick a look for a day at work or a weekend by the sea.",
+            "sha256": "c9aecf81dd27e493f317652d0668e92edd90632cab707e48bf57cb913240ed60",
+            "bytes": 164654
+          },
+          {
+            "path": "/mini-apps/personal/the-edit/1.1.0/bags-fc587655f651.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "A grid of twelve bags with the leather-trim canvas tote selected.",
+            "caption": "Swap the canvas tote for a different bag or add a photo of your own.",
+            "sha256": "fc587655f6510e3c9c5c48ec9e2e10c18a5bf2e7961b7d4c7b3ba719a042e9f0",
+            "bytes": 59904
+          },
+          {
+            "path": "/mini-apps/personal/the-edit/1.1.0/ideas-f7857d874de3.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "Three outfits for cool weather share a pinned red mini Boston bag.",
+            "caption": "Pin a favorite piece and compare three ways to wear it.",
+            "sha256": "f7857d874de369aca6e3c0e3aadb1b8b08b336d558b89120df02bd0c11cdb5c1",
+            "bytes": 72074
+          },
+          {
+            "path": "/mini-apps/personal/the-edit/1.1.0/print-f4e2ff314aea.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "A burgundy magazine page pairs the Milano Notte portrait with a flat lay and close-ups of the bag and jacket.",
+            "caption": "Save a magazine page as a JPEG, or switch to a packing list.",
+            "sha256": "f4e2ff314aea0ecff4d12391b290b996a2ff4447a16542d106d8a4f8fb23108c",
+            "bytes": 48264
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/personal/the-edit/1.1.0/cover-cfa8a7051578.webp",
+        "width": 1200,
+        "height": 650,
+        "alt": "A street-style portrait beside the six pieces of the outfit, including a camel trench and a burgundy bag.",
+        "sha256": "cfa8a7051578829e388586ae6219e67ed01cd69c9c294e6daa28da98a955dc82",
+        "bytes": 118264
+      },
+      "videos": {
+        "1.1.0": {
+          "path": "/mini-apps/personal/the-edit/1.1.0/demo-12a6c8964f06.mp4",
+          "alt": "The Edit cycles through outfits, swaps a tote for a red bag, then previews an evening look on a magazine page.",
+          "caption": "See how one red bag works with three travel outfits, then try the magazine layout.",
+          "sha256": "12a6c8964f06b63b4bda5df127f88ed62548f70a457600e8e87ed14cedaf8d02",
+          "bytes": 3860378
         }
       }
     }

@@ -1,0 +1,99 @@
+.jIntro{font-size:14px;margin:0 0 18px;min-height:28px;flex-wrap:wrap}
+.jEmpty{text-align:center;padding:32px 5px;color:var(--accent)}
+.jEmpty p{margin:14px 0 24px;color:var(--ink)}
+.jGrid,.jPair,.jBag{display:grid;gap:24px 17px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.jLook,.jPair>div,.jOptions,.jCurrent .fill,.jDay .fill{min-width:0}
+.jCover{width:100%;display:flex;flex-direction:column;padding:0;align-items:stretch;text-align:left;gap:6px}
+.jCover canvas,.jPair canvas,.jCurrent canvas,.jPlan canvas{display:block;width:100%;height:auto;border-radius:3px;box-shadow:inset 0 0 0 1px var(--line)}
+.jCover canvas{margin-bottom:5px}
+.jSelected canvas{outline:2px solid var(--accent);outline-offset:3px}
+.jCover strong,.jPair h3,.jCurrent h3,.jOptions h3{font:400 23px/1.17 var(--serif);color:var(--ink);overflow-wrap:anywhere;margin:0}
+.jCover span{font-size:13px;color:var(--muted);line-height:1.55;overflow-wrap:anywhere;white-space:pre-line}
+.jLook{display:flex;flex-direction:column;align-items:stretch}
+.jTools{display:flex;border-bottom:1px solid var(--line);margin-top:auto;padding-top:6px;gap:10px;flex-wrap:wrap}
+.jTools button,.jBack,.jLog button{font-size:13px;min-height:36px;padding:3px 0;color:var(--accent)}
+.jTools .icon{margin-left:auto;width:24px;color:var(--muted)}
+.jMemo{display:block;font-size:14px;color:var(--muted)}
+.jMemo textarea{display:block;margin:8px 0 16px;width:100%;padding:12px;resize:vertical;border-radius:4px;border:1px solid var(--line);background:#fffdf9;color:var(--ink);font-size:16px}
+.jPair,.jBag{grid-template-columns:repeat(2,minmax(0,1fr));margin:15px 0}
+.jPair .kicker{margin:17px 0 7px}
+.jPair h3{margin-bottom:12px;font-size:clamp(18px,3.4vw,29px)}
+.jList{margin:15px 0;border-bottom:1px solid var(--line)}
+.jList>div{display:flex;align-items:center;gap:11px;font-size:13px;height:49px;border-top:1px solid var(--line);overflow-wrap:anywhere;overflow:hidden}
+.jList img,.jLog img,.jBag img{object-fit:contain;width:42px;height:42px;flex:none;display:block}
+.jDiff{color:var(--accent)}
+.jPair .primary{width:100%;padding:10px}
+.jCurrent,.jLog,.jDay,.jPlan,.jBag label,.jFoot,.jTemplate{display:flex;align-items:center;gap:13px}
+.jCurrent{padding:12px;background:#ebdfd450;border-radius:4px;border:1px solid var(--line)}
+.jCurrent h3{margin:5px 0 0}
+.jCurrent canvas{width:99px}
+.jCurrent button{flex:none}
+.jLog{color:var(--accent);font-size:13px;padding:7px 0 0}
+.jLog .fill{display:flex;min-width:0;flex:1}
+.jLog img{width:16.66%;max-width:37px;height:36px}
+.jLog button{flex:none}
+.jSchedule{margin:16px 0 10px;border-bottom:1px solid var(--line)}
+.jDay{border-top:1px solid var(--line);padding:5px 0;min-height:60px}
+.jDate{flex:none;width:83px}
+.jDate b{font:500 18px/1.15 var(--serif);display:block}
+.jDate small,.jTemplate small{color:var(--muted);font-size:12px}
+.jDay:first-child .jDate,.jSet,.jCount{color:var(--accent)}
+.jSet{padding:6px;font-size:13px;flex:none}
+.jDay>.icon{width:33px;flex:none;min-height:33px}
+.jDay>.fill{flex:1}
+.jPlan{flex:1;min-width:0;text-align:left;padding:0;justify-content:flex-start}
+.jPlan canvas{width:65px;flex:none}
+.jPlan span{overflow-wrap:anywhere}
+.jFoot{gap:10px;flex-wrap:wrap;position:sticky;bottom:-1px;background:var(--paper);padding:9px 0;z-index:1}
+.jBag{gap:0 20px}
+.jBag label{border-top:1px solid var(--line);padding:10px 0;cursor:pointer;font-size:14px;overflow-wrap:anywhere}
+.jBag .fill,.jTemplate .fill{flex:1}
+.jBag input{width:18px;height:18px;flex:none;accent-color:var(--accent)}
+.jBag label:has(input:checked) span{text-decoration:line-through;color:var(--muted)}
+.jOutput{display:grid;grid-template-columns:minmax(0,1.63fr) minmax(220px,1fr);gap:clamp(18px,4vw,52px);align-items:center}
+.jPrint{background:#eae3da;display:grid;place-items:center;min-height:180px;padding:clamp(16px,2.7vw,40px);color:var(--muted)}
+.jPrint canvas{width:100%;max-width:49dvh;height:auto;display:block;box-shadow:0 6px 18px #412c2424}
+.jOptions h3{font-size:clamp(25px,3vw,36px);margin:8px 0 22px}
+.jTemplate{border-top:1px solid var(--line);border-radius:0;width:100%;text-align:left;padding:14px 3px}
+.jTemplate.jActive,.jTemplate.jActive small{color:var(--accent);font-weight:650}
+.jOptions>.muted{display:block;border-top:1px solid var(--line);padding:22px 0 14px;font-size:12px}
+.jOptions .primary{width:100%}
+@media(max-width:760px){
+ .jGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 11px}
+ .jOutput{grid-template-columns:100%;gap:13px}
+ .jPrint{padding:14px}
+ .jPrint canvas{max-width:36dvh}
+ .jOptions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .jOptions h3,.jOptions .kicker{display:none}
+ .jTemplate{border:1px solid var(--line);border-radius:4px;justify-content:center;padding:9px 4px;text-align:center;font-size:13px}
+ .jTemplate.jActive{border-color:var(--accent);background:#6b162c0c}
+ .jTemplate small,.jTemplate svg{display:none}
+ .jOptions>.muted,.jOptions .primary{grid-column:1/-1;text-align:center}
+ .jOptions>.muted{border:0;padding:6px}
+}
+@media(max-width:540px){
+ .jBag{grid-template-columns:minmax(0,1fr)}
+ .jCurrent,.jLog,.jDay,.jPlan{gap:7px}
+ .jCurrent{padding:8px}
+ .jCurrent canvas{width:53px}
+ .jCurrent h3,.jCover strong{font-size:17px}
+ .jCurrent .kicker,.jPair .kicker{font-size:10px;letter-spacing:.05em}
+ .jCurrent button,.jFoot button,.jPair .primary{padding:8px;font-size:12px}
+ .jCurrent button{max-width:112px}
+ .jCurrent button svg,.jSet svg{display:none}
+ .jPlan canvas{width:45px}
+ .jPlan span,.jDay button{font-size:12px;line-height:1.25}
+ .jDate{width:54px}
+ .jDate b{font-size:16px}
+ .jDate small{font-size:11px}
+ .jDay>.icon{width:26px;min-height:30px;padding:3px}
+ .jLog,.jLog button{font-size:11px}
+ .jTools{gap:4px 7px}
+ .jTools button{font-size:12px}
+ .jTools button:not(.icon) svg{display:none}
+ .jPair{gap:10px}
+ .jList>div{font-size:12px;line-height:1.18;gap:5px;height:auto;min-height:51px;padding-block:5px}
+ .jList img{width:32px;height:35px}
+ .jPair>div{display:flex;flex-direction:column}
+ .jPair .primary{margin-top:auto}
+}

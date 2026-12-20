@@ -1,0 +1,15 @@
+/* Transparent, focusable targets over the physical objects. */
+#places .spot{padding:0;min-width:32px;min-height:32px}
+#places .spot[data-a=pet]{width:13%;height:13%}
+#places .spot[data-a=chime]{width:6.2%;height:19%}
+#places .spot[data-a=crane]{width:13%;height:14%}
+#places .spot[data-a=skyline]{width:7%;height:11%}
+#places .spot:hover,#places .spot:focus-visible{background:radial-gradient(#ffe8b521,transparent 69%)}
+#places .spot:focus-visible{outline-color:#ffe0a5;box-shadow:0 0 12px 3px #32101b99}
+#places .spot:active{background:radial-gradient(#fff3ca4b,transparent 66%)}
+#places .spot[data-a=pocket]{width:13%;height:14.2%}
+#places .spot[hidden]{display:none}
+/* Let the uncovered desk receive touches while the stereo is tucked away. */
+.view #table{pointer-events:none}
+.view #table .compact{pointer-events:auto}
+.view #table #announcement.show{pointer-events:auto}

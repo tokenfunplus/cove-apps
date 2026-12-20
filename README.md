@@ -27,6 +27,11 @@ The `package/` folder is intentionally isolated from `package.json`,
 `apps/examples/pocket-tarot` is an unpublished development example: it has no
 `release.json`, catalog entry, or public archive.
 
+After Hours 2.0.0, Blackwood Express 1.1.0, Sora Yu 1.1.0, The Edit 1.1.0
+and Kissa 25 1.1.0 require Cove beta.26. Each release includes an MP4
+walkthrough in the media catalog. The Kissa 25 update keeps its original
+publisher and App ID so existing installations can upgrade in place.
+
 Nami Rail 1.4.0, Poco Steps 1.0.0, Charm Club 1.0.0 and Kissa 25 1.0.0
 require Cove beta.26. Keep their original `personal` publisher IDs to update
 existing installations. Kissa 25 includes the offline radio credits and
