@@ -1,0 +1,27 @@
+{
+  "format": "cove-app-author-kit/1",
+  "host_version": "0.1.0-beta.27",
+  "sdk_version": "1.22.0",
+  "channel": "stable",
+  "source_revision": "791a766e0bfb9aac1db1726a3faa44a00ccdf5e3",
+  "source_dirty": false,
+  "files": {
+    "browser-authoring.md": "cd7acf8e7872ca2c246790d64ea24d141e1af1c9f9e5d7d23f3855845941cba1",
+    "browser-app-manifest.schema.json": "7972ef2044563d0133b7fae5cebc4830c0537436f089972f115df13db582d576",
+    "examples/starter/manifest.json": "91bf224fc73610560706149599c6f1d367c9c7afa9e69e00fd9cb3d63eb24257",
+    "examples/starter/index.html": "b31a78cbff29559771fa1ba41a22c39b5783afed96f3fceee23d03b4651e8222",
+    "examples/page-list/manifest.json": "73ac4b5b449a863b45937487f045f76814df57e956674e3e1fccd0a91dad171a",
+    "examples/page-list/index.html": "8dd17ee60ef5f2a2951ce204eefc56327c94bea842c24b98526eb7b300e272ec",
+    "examples/page-list/list.js": "778cef2afe6be93121f66fa3d3f507ac44f9f524e64036c79c3dc0e68e8ca831",
+    "examples/page-list/cove-optional-inputs.json": "5958633f2cbd1db31b405f45bbccbd1c60251806826a67d2e1f83e70d1f50e67",
+    "examples/local-images/manifest.json": "253e0f81f4c2931500ced3a193c01ca28b15d2ebbe635b7663a3e260e02772d4",
+    "examples/local-images/index.html": "38f74de01dee44945876e2c6ba701a00178b9d6e6a18b211209492baf2c5fe14",
+    "cove-sdk.d.ts": "155ccad18334509b4aca071a1e66eb8f33baec0b3bd0f5d0f1b5e84533c26cc0",
+    "images/browser-app-saved-proofs.png": "add2c72f439f6e6cf5c00f0138c4adf5ba31f9d5e1fbd84d7e02ec62e3a82dee",
+    "images/browser-app-saved-summary.png": "6dd10a91d1795fcf333162c850f4b97b4619b12166f8538924bcf22dd9efb00d",
+    "images/browser-app-interactive-comparison.png": "bf5a15ed3bb110f47ad2de20f256eb899d89f213e29f1a8bb438b382b602ebf8",
+    "examples/starter/agent.md": "4e719f584b2145cd6ecefbe81cd5169613eb5676bc7924fe060b8027f958d7d4",
+    "examples/starter/inline.html": "50ed850b38c9fe4c4e76922d16e378c1ba47d2a12a2c7dbe6c980e32f4577a67"
+  },
+  "snapshot": "6681fd429187a9f745a7b1eb15d4c6339242a37823b9499400738395e27ddf27"
+}

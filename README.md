@@ -27,6 +27,11 @@ The `package/` folder is intentionally isolated from `package.json`,
 `apps/examples/pocket-tarot` is an unpublished development example: it has no
 `release.json`, catalog entry, or public archive.
 
+Pika Roll 1.4.0 requires Cove beta.27 for camera capture and portrait
+effects. The camera session starts after review in an installed App.
+The App receives up to four original photos, including their backgrounds.
+Voice cues are optional. The store demo uses the built-in sample photos.
+
 After Hours 2.0.0, Blackwood Express 1.1.0, Sora Yu 1.1.0, The Edit 1.1.0
 and Kissa 25 1.1.0 require Cove beta.26. Each release includes an MP4
 walkthrough in the media catalog. The Kissa 25 update keeps its original
@@ -94,7 +99,7 @@ The publication gate uses CoveWeb's limits: each complete `.coveapp` archive
 must be at most 32 MiB and the generated catalog at most 32 MiB. Public
 manifests need a nonblank name, a description string, and a capabilities array.
 CI builds Cove CLIs from the exact source revisions recorded in the
-beta.15, beta.16, beta.17, beta.18, beta.20, beta.21, beta.25, beta.26, and preview author-kit snapshots. It uses each CLI
+beta.15, beta.16, beta.17, beta.18, beta.20, beta.21, beta.25, beta.26, beta.27, and preview author-kit snapshots. It uses each CLI
 to validate the matching previous, stable, or preview channel's source folders
 and archives. It reruns the full test suite with the pinned preview CLI to
 exercise building, signing, and failed-build recovery. If the
@@ -113,11 +118,11 @@ For local package-parser validation, use the CLIs built from the source
 revisions in `contracts/0.1.0-beta.15/contract.json`,
 `contracts/0.1.0-beta.16/contract.json`, `contracts/0.1.0-beta.17/contract.json`, `contracts/0.1.0-beta.18/contract.json`, `contracts/0.1.0-beta.20/contract.json`,
 `contracts/0.1.0-beta.21/contract.json`, `contracts/0.1.0-beta.25/contract.json`,
-`contracts/0.1.0-beta.26/contract.json`, and `contracts/preview/contract.json`:
+`contracts/0.1.0-beta.26/contract.json`, `contracts/0.1.0-beta.27/contract.json`, and `contracts/preview/contract.json`:
 
 ```sh
 COVEAPP_CLI=/path/to/beta15/coveapp pnpm apps:validate previous
-COVEAPP_HOST_CLIS='{"0.1.0-beta.16":"/path/to/beta16/coveapp","0.1.0-beta.17":"/path/to/beta17/coveapp","0.1.0-beta.18":"/path/to/beta18/coveapp","0.1.0-beta.20":"/path/to/beta20/coveapp","0.1.0-beta.21":"/path/to/beta21/coveapp","0.1.0-beta.25":"/path/to/beta25/coveapp","0.1.0-beta.26":"/path/to/beta26/coveapp"}' pnpm apps:validate stable
+COVEAPP_HOST_CLIS='{"0.1.0-beta.16":"/path/to/beta16/coveapp","0.1.0-beta.17":"/path/to/beta17/coveapp","0.1.0-beta.18":"/path/to/beta18/coveapp","0.1.0-beta.20":"/path/to/beta20/coveapp","0.1.0-beta.21":"/path/to/beta21/coveapp","0.1.0-beta.25":"/path/to/beta25/coveapp","0.1.0-beta.26":"/path/to/beta26/coveapp","0.1.0-beta.27":"/path/to/beta27/coveapp"}' pnpm apps:validate stable
 COVEAPP_CLI=/path/to/preview/coveapp pnpm apps:validate preview
 ```
 
@@ -196,7 +201,7 @@ are assigned to them. For a new App, add its topics before running
    bytes on retry.
 
    ```sh
-   COVEAPP_HOST_CLIS='{"0.1.0-beta.15":"/path/to/beta15/coveapp","0.1.0-beta.16":"/path/to/beta16/coveapp","0.1.0-beta.17":"/path/to/beta17/coveapp","0.1.0-beta.18":"/path/to/beta18/coveapp","0.1.0-beta.20":"/path/to/beta20/coveapp","0.1.0-beta.21":"/path/to/beta21/coveapp","0.1.0-beta.25":"/path/to/beta25/coveapp","0.1.0-beta.26":"/path/to/beta26/coveapp"}' \
+   COVEAPP_HOST_CLIS='{"0.1.0-beta.15":"/path/to/beta15/coveapp","0.1.0-beta.16":"/path/to/beta16/coveapp","0.1.0-beta.17":"/path/to/beta17/coveapp","0.1.0-beta.18":"/path/to/beta18/coveapp","0.1.0-beta.20":"/path/to/beta20/coveapp","0.1.0-beta.21":"/path/to/beta21/coveapp","0.1.0-beta.25":"/path/to/beta25/coveapp","0.1.0-beta.26":"/path/to/beta26/coveapp","0.1.0-beta.27":"/path/to/beta27/coveapp"}' \
      COVEAPP_PREVIEW_CLI=/path/to/preview/coveapp \
      pnpm apps:build
    # For one signed preview release, also set COVEAPP_SIGNING_KEY=/path/to/private-key.

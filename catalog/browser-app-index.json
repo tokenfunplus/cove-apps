@@ -3092,6 +3092,47 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "personal",
+        "app": "pika-roll",
+        "name": "Pika Roll",
+        "description": "Take four photos together with natural portrait controls, six travel backdrops and animated face effects. Adjust each side, decorate and print two photo strips.",
+        "version": "1.4.0",
+        "min_host_version": "0.1.0-beta.27",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "camera.capture",
+          "speech.speak"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.27",
+      "category": "Creativity",
+      "artwork": "pika-roll",
+      "features": [
+        "Use the camera for a hands-free sequence with spoken cues, import photos or start with a sample roll.",
+        "Adjust portrait effects for two people independently, add face stickers and try six travel backdrops.",
+        "Reframe each shot, mix filters and frames, then decorate and export two four-frame strips."
+      ],
+      "sections": [
+        "Photo strips",
+        "Portraits",
+        "Travel backgrounds",
+        "Prints"
+      ],
+      "download_url": "/apps/personal/pika-roll/1.4.0.coveapp",
+      "digest": "8e4d9c3e221b04d0d6e9c4e026273477dd56a11fa291c6a98716130af6dccfd2",
+      "source_digest": "da6384d95cf6b6989f3e9b5f58caf678876db687b1a4e349c3a33c628c79105e",
+      "bytes": 13537255,
+      "package_blob_path": "mini-app-packages/personal/pika-roll/1.4.0/8e4d9c3e221b04d0d6e9c4e026273477dd56a11fa291c6a98716130af6dccfd2/1.4.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "personal",
         "app": "poco-steps",
         "name": "Poco Steps",
         "description": "Follow a lighthouse trail, visit four miniature islands and keep a walking journal.",
@@ -5424,6 +5465,10 @@
       ],
       "personal/the-edit": [
         "personal-organization",
+        "design-illustration"
+      ],
+      "personal/pika-roll": [
+        "photo-video",
         "design-illustration"
       ]
     }
