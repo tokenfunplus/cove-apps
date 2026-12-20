@@ -1,0 +1,15 @@
+const fs=require('fs'),path=require('path'),cp=require('child_process')
+const base=path.resolve(__dirname,'..'),src=path.join(base,'src'),pkg=path.join(base,'package')
+const out=path.resolve(process.argv[2]||base)
+const read=file=>fs.readFileSync(file,'utf8')
+fs.mkdirSync(pkg,{recursive:true});fs.mkdirSync(out,{recursive:true})
+for(const file of fs.readdirSync(src).filter(f=>/\.(html|md|json|css|txt|png)$/.test(f)))fs.copyFileSync(path.join(src,file),path.join(pkg,file))
+const inline=path.join(pkg,'inline.html')
+fs.writeFileSync(inline,read(inline).replace('card.js','main.js'))
+const app=path.join(pkg,'main.js')
+cp.execFileSync(process.env.ESBUILD||'esbuild',[path.join(src,'entry.js'),'--bundle','--loader:.txt=text','--target=safari16','--minify','--legal-comments=inline','--outfile='+app],{stdio:'inherit'})
+const html=read(path.join(pkg,'index.html')).replace('<script src="/cove-sdk.js"></script>','').replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+read(path.join(pkg,'style.css'))+'</style>').replace('<script src="main.js"></script>',()=>'<script>'+read(app).replaceAll(/<\/script/gi,'<\\/script')+'</script>')
+fs.writeFileSync(path.join(out,'Orrery.html'),html)
+if(process.env.COVEAPP_CLI){
+  for(const args of [['validate',pkg],['pack',pkg,path.join(out,'Orrery.coveapp')],['validate',path.join(out,'Orrery.coveapp')]])cp.execFileSync(process.env.COVEAPP_CLI,args,{stdio:'inherit'})
+}
