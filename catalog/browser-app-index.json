@@ -404,6 +404,83 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "cozy-cove",
+        "name": "Cozy Cove",
+        "version": "0.5.2",
+        "description": "Decorate your cottage with Pip, run the boardwalk, celebrate seasonal festivals and follow Maple’s postcards on island adventures.",
+        "min_host_version": "0.1.0-beta.18",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach",
+          "images.removeBackground"
+        ],
+        "actions": [
+          {
+            "name": "island.postcard",
+            "description": "Choose a progress report, Maple’s latest postcard or a festival memory to review and share",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "island.postcard",
+          "fields": [
+            {
+              "name": "day",
+              "description": "Saved island day, location, daily harvest and catch, balance in coins and islands visited."
+            },
+            {
+              "name": "lighthouse",
+              "description": "Repairs finished and supplies on hand versus the amount needed for the next step at Lantern Port."
+            },
+            {
+              "name": "trip",
+              "description": "Maple’s latest destination, return day, story and souvenir quantity, if selected."
+            },
+            {
+              "name": "festival",
+              "description": "Latest festival attended, game day, season and illustrated story, if selected."
+            }
+          ]
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Entertainment",
+      "artwork": "cozy-cove",
+      "features": [
+        "Grow a garden, fish from the jetty and help your neighbors repair the lighthouse across six islands.",
+        "Move shops along the boardwalk to attract more guests, then cook a seasonal special for the crowd.",
+        "Pack a picnic for Maple and collect illustrated postcards. While the boat is away, tend the garden with Mira or play with Pip.",
+        "Decorate your cottage and revisit a favorite trip or festival by sharing a postcard in Chat.",
+        "Play in English or Simplified Chinese in a full window or beside a conversation. Your island saves locally."
+      ],
+      "sections": [
+        "Island life",
+        "Boardwalk shops",
+        "Friends and festivals",
+        "Maple’s postcards"
+      ],
+      "download_url": "/apps/cove/cozy-cove/0.5.2.coveapp",
+      "digest": "6baf5e0304f4c0579b8d3c001e6633d879cd55dc180f2408cbf63a6fa28ffd62",
+      "source_digest": "28b7cc85ce6abfcdfb7ee8c58927b218683f2ef654a81e3c238bfe0c83cc63d3",
+      "bytes": 461820,
+      "package_blob_path": "mini-app-packages/cove/cozy-cove/0.5.2/6baf5e0304f4c0579b8d3c001e6633d879cd55dc180f2408cbf63a6fa28ffd62/0.5.2.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "dayflow",
         "name": "Dayflow",
         "version": "0.1.7",
@@ -4859,6 +4936,10 @@
       ],
       "cove/calca": [
         "calculators"
+      ],
+      "cove/cozy-cove": [
+        "casual-games",
+        "strategy-games"
       ],
       "cove/diff": [
         "developer-tools",

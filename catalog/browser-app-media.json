@@ -1920,6 +1920,83 @@
           "bytes": 4224022
         }
       }
+    },
+    "cove/cozy-cove": {
+      "screenshots": {
+        "0.5.2": [
+          {
+            "path": "/mini-apps/cove/cozy-cove/0.5.2/six-islands-b104e4ac24d4.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "Six islands linked by wooden bridges, with Crystal Ridge in the northwest and Pearl Bay in the southeast.",
+            "caption": "Walk through Maple Woods for timber or jump straight to Pearl Bay from the map.",
+            "sha256": "b104e4ac24d429080a456cf941737a7d46604a2d4682db69b09a722e55083a85",
+            "bytes": 263304
+          },
+          {
+            "path": "/mini-apps/cove/cozy-cove/0.5.2/watering-with-mira-ea4476c9c500.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "Mira and the farmer tip their watering cans over the garden as Pip watches nearby.",
+            "caption": "While Maple is away, spend time with Mira. Together you can water every dry bed in one visit.",
+            "sha256": "ea4476c9c500402461eba5ce1f7deb78f98eafbfd2db62d4f974b9797e4b7324",
+            "bytes": 119666
+          },
+          {
+            "path": "/mini-apps/cove/cozy-cove/0.5.2/maple-by-mail-3769454cff53.webp",
+            "width": 1200,
+            "height": 830,
+            "alt": "An illustrated postcard from Maple’s trip into the woods, with a note and a souvenir.",
+            "caption": "Pack a pocket roll for Maple. The next morning, see what the mail boat brings and follow the postcard to a new adventure.",
+            "sha256": "3769454cff535818480894147c307021d54b37b03784c1fc3c0f0a018fe0cebf",
+            "bytes": 94954
+          },
+          {
+            "path": "/mini-apps/cove/cozy-cove/0.5.2/seaside-shops-1ad2ab778a60.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "A bakery, café, florist, park and fish bar fill five of the six lots on the boardwalk.",
+            "caption": "Put the bakery next to the café to draw more guests in spring. Move shops for free when the season changes.",
+            "sha256": "1ad2ab778a60b0047b7a405499c2d556ce724fb74a4f212c8edc10d5a39da338",
+            "bytes": 208980
+          },
+          {
+            "path": "/mini-apps/cove/cozy-cove/0.5.2/berry-cream-b85739a6200d.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "Pip rests in a wicker basket near a flower rug and a tea table in a sunny pink cottage.",
+            "caption": "Try the Berry cream palette, set out tea for two and leave a corner for Pip’s wicker bed.",
+            "sha256": "b85739a6200d33fc14a0c7b97227835a7e8f8acc5252a47237f35245b37611de",
+            "bytes": 135852
+          },
+          {
+            "path": "/mini-apps/cove/cozy-cove/0.5.2/fireworks-bay-e61386391a54.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "Four islanders and two cats gather under a string of lanterns as fireworks light up the bay.",
+            "caption": "Preview the summer fireworks, then join the celebration on festival day to collect a stamp.",
+            "sha256": "e61386391a543f8fbbdc8db9b175563a8ffc20835ed63c7bbf04df973953200b",
+            "bytes": 124092
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/cozy-cove/0.5.2/seaside-cottage-afed341cd323.webp",
+        "width": 1520,
+        "height": 855,
+        "alt": "Pip waits on the path beside a red-roofed cottage, a vegetable patch and a cherry tree in bloom.",
+        "sha256": "afed341cd3236363283077104d2c9759e0f9d5d7d9ea667e86a84ac939fd0448",
+        "bytes": 191658
+      },
+      "videos": {
+        "0.5.2": {
+          "path": "/mini-apps/cove/cozy-cove/0.5.2/island-days-eaa19e0ef5f1.mp4",
+          "alt": "A tour of the seaside cottage, carrot harvest, gardening with Mira, a postcard from Maple, boardwalk shops and the fireworks festival.",
+          "caption": "Harvest your first carrot, water the garden with Mira and end the day under the fireworks.",
+          "sha256": "eaa19e0ef5f1e1e1ecb057cb215a723c71792baffeeb4ebd4d55401c75f90655",
+          "bytes": 12108967
+        }
+      }
     }
   }
 }

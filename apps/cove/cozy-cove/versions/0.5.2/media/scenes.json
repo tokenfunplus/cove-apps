@@ -1,0 +1,451 @@
+{
+  "cover": {
+    "name": "seaside-cottage",
+    "width": 1520,
+    "height": 855,
+    "ready": "#game:has(#load[hidden]) #routeAction",
+    "steps": [
+      {
+        "click": "#menuToggle"
+      },
+      {
+        "click": "[data-do=\"plus\"]"
+      },
+      {
+        "click": "[data-do=\"plus\"]"
+      },
+      {
+        "click": "#hideHud"
+      },
+      {
+        "waitFor": "#restoreHud"
+      }
+    ],
+    "alt": "Pip waits on the path beside a red-roofed cottage, a vegetable patch and a cherry tree in bloom."
+  },
+  "shots": [
+    {
+      "name": "six-islands",
+      "width": 1440,
+      "height": 900,
+      "ready": "#restoreHud",
+      "steps": [
+        {
+          "click": "#restoreHud"
+        },
+        {
+          "click": "#menuToggle"
+        },
+        {
+          "click": "[data-do=\"reset\"]"
+        },
+        {
+          "click": "#menuToggle"
+        },
+        {
+          "click": "#worldMap"
+        },
+        {
+          "waitFor": "#regions button[style]"
+        }
+      ],
+      "alt": "Six islands linked by wooden bridges, with Crystal Ridge in the northwest and Pearl Bay in the southeast.",
+      "caption": "Walk through Maple Woods for timber or jump straight to Pearl Bay from the map."
+    },
+    {
+      "name": "watering-with-mira",
+      "width": 1440,
+      "height": 900,
+      "ready": "#mapExit",
+      "steps": [
+        {
+          "click": "#mapExit"
+        },
+        {
+          "click": "#routeAction"
+        },
+        {
+          "waitText": {
+            "selector": "#routeAction",
+            "text": "Deliver"
+          }
+        },
+        {
+          "click": "#routeAction"
+        },
+        {
+          "waitText": {
+            "selector": "#routeAction",
+            "text": "Open the boardwalk"
+          }
+        },
+        {
+          "click": "#routeAction"
+        },
+        {
+          "click": "[data-do=\"life:lot:4\"]"
+        },
+        {
+          "click": "[data-do=\"life:build:4:park\"]"
+        },
+        {
+          "waitFor": "#game:has(#load[hidden]):not(:has(dialog[open])):has(#transition[hidden]) #pierTrade"
+        },
+        {
+          "click": "#pierTrade"
+        },
+        {
+          "click": "[data-do=\"life:serve:carrot\"]"
+        },
+        {
+          "waitFor": "dialog[open] .tally"
+        },
+        {
+          "click": "dialog[open] [data-do=\"life:home\"]"
+        },
+        {
+          "click": "nav [data-do=\"garden\"]"
+        },
+        {
+          "click": "dialog[open] [data-do=\"plot3\"]"
+        },
+        {
+          "waitText": {
+            "selector": "#toast:not([hidden])",
+            "text": "planted"
+          }
+        },
+        {
+          "waitFor": "#game:has(#load[hidden]):has(#toast[hidden]) #routeAction"
+        },
+        {
+          "click": "nav [data-do=\"garden\"]"
+        },
+        {
+          "click": "dialog[open] [data-do=\"plot4\"]"
+        },
+        {
+          "waitText": {
+            "selector": "#toast:not([hidden])",
+            "text": "planted"
+          }
+        },
+        {
+          "waitFor": "#game:has(#load[hidden]):has(#toast[hidden]) #routeAction"
+        },
+        {
+          "click": "#menuToggle"
+        },
+        {
+          "click": "#courier"
+        },
+        {
+          "click": "[data-do=\"life:sail:0\"]"
+        },
+        {
+          "waitFor": "#game:has(#load[hidden]):not(:has(dialog[open])):has(#transition[hidden]) #visitor"
+        },
+        {
+          "click": "#visitor"
+        },
+        {
+          "click": "[data-do=\"life:hang:0\"]"
+        },
+        {
+          "waitFor": ".together .togetherNext"
+        },
+        {
+          "waitFor": "#game:has(#load[hidden]):has(#toast[hidden]) .togetherNext"
+        }
+      ],
+      "alt": "Mira and the farmer tip their watering cans over the garden as Pip watches nearby.",
+      "caption": "While Maple is away, spend time with Mira. Together you can water every dry bed in one visit."
+    },
+    {
+      "name": "maple-by-mail",
+      "width": 1200,
+      "height": 830,
+      "ready": ".togetherNext",
+      "steps": [
+        {
+          "click": "dialog[open] [data-do=\"close\"]"
+        },
+        {
+          "click": "nav [data-do=\"room\"]"
+        },
+        {
+          "click": "nav [data-do=\"rest\"]"
+        },
+        {
+          "click": "dialog[open] [data-do=\"sleep\"]"
+        },
+        {
+          "waitFor": "#game:has(#transition[hidden]) dialog[open] .print"
+        }
+      ],
+      "alt": "An illustrated postcard from Maple’s trip into the woods, with a note and a souvenir.",
+      "caption": "Pack a pocket roll for Maple. The next morning, see what the mail boat brings and follow the postcard to a new adventure."
+    },
+    {
+      "name": "seaside-shops",
+      "width": 1440,
+      "height": 900,
+      "ready": "dialog[open] .print",
+      "steps": [
+        {
+          "click": "dialog[open] [data-do=\"close\"]"
+        },
+        {
+          "click": "nav [data-do=\"garden\"]"
+        },
+        {
+          "click": "dialog[open] [data-do=\"plot3\"]"
+        },
+        {
+          "waitText": {
+            "selector": "#toast:not([hidden])",
+            "text": "harvest"
+          }
+        },
+        {
+          "click": "#menuToggle"
+        },
+        {
+          "click": "#boardwalk"
+        },
+        {
+          "click": "[data-do=\"life:lot:0\"]"
+        },
+        {
+          "click": "[data-do=\"life:build:0:bakery\"]"
+        },
+        {
+          "waitFor": "#game:has(#load[hidden]):not(:has(dialog[open])):has(#transition[hidden]) #pierTrade"
+        },
+        {
+          "click": "#pierTrade"
+        },
+        {
+          "click": "[data-do=\"life:serve:carrot\"]"
+        },
+        {
+          "click": "dialog[open] [data-do=\"life:home\"]"
+        },
+        {
+          "click": "nav [data-do=\"room\"]"
+        },
+        {
+          "click": "nav [data-do=\"rest\"]"
+        },
+        {
+          "click": "dialog[open] [data-do=\"sleep\"]"
+        },
+        {
+          "waitFor": "#game:has(#load[hidden]):not(:has(dialog[open])):has(#transition[hidden]) #routeAction"
+        },
+        {
+          "click": "#menuToggle"
+        },
+        {
+          "click": "#boardwalk"
+        },
+        {
+          "click": "#pierTrade"
+        },
+        {
+          "click": "[data-do=\"life:serve:carrot\"]"
+        },
+        {
+          "click": "dialog[open] [data-do=\"life:back\"]"
+        },
+        {
+          "click": "[data-do=\"life:lot:3\"]"
+        },
+        {
+          "click": "[data-do=\"life:build:3:florist\"]"
+        },
+        {
+          "waitFor": "#game:has(#load[hidden]):not(:has(dialog[open])):has(#transition[hidden]) #pierBack"
+        },
+        {
+          "click": "#pierBack"
+        },
+        {
+          "click": "nav [data-do=\"room\"]"
+        },
+        {
+          "click": "nav [data-do=\"rest\"]"
+        },
+        {
+          "click": "dialog[open] [data-do=\"sleep\"]"
+        },
+        {
+          "waitFor": "#game:has(#load[hidden]):not(:has(dialog[open])):has(#transition[hidden]) #routeAction"
+        },
+        {
+          "click": "nav [data-do=\"garden\"]"
+        },
+        {
+          "click": "dialog[open] [data-do=\"plot4\"]"
+        },
+        {
+          "waitText": {
+            "selector": "#toast:not([hidden])",
+            "text": "harvest"
+          }
+        },
+        {
+          "click": "#menuToggle"
+        },
+        {
+          "click": "#boardwalk"
+        },
+        {
+          "click": "#pierTrade"
+        },
+        {
+          "click": "[data-do=\"life:serve:carrot\"]"
+        },
+        {
+          "click": "dialog[open] [data-do=\"life:back\"]"
+        },
+        {
+          "click": "[data-do=\"life:lot:5\"]"
+        },
+        {
+          "click": "[data-do=\"life:build:5:fish\"]"
+        },
+        {
+          "waitFor": "#game:has(#load[hidden]):not(:has(dialog[open])):has(#transition[hidden]) #pierTrade"
+        },
+        {
+          "waitFor": "#game:has(#load[hidden]):has(#toast[hidden]) #pierTrade"
+        },
+        {
+          "click": "#pierBack"
+        },
+        {
+          "click": "nav [data-do=\"room\"]"
+        },
+        {
+          "click": "nav [data-do=\"rest\"]"
+        },
+        {
+          "click": "dialog[open] [data-do=\"sleep\"]"
+        },
+        {
+          "waitText": {
+            "selector": "#date",
+            "text": "Day 5"
+          }
+        },
+        {
+          "waitFor": "#game:has(#load[hidden]):not(:has(dialog[open])):has(#transition[hidden]) #routeAction"
+        },
+        {
+          "click": "#menuToggle"
+        },
+        {
+          "click": "#boardwalk"
+        },
+        {
+          "waitFor": "#lots button[style]"
+        }
+      ],
+      "alt": "A bakery, café, florist, park and fish bar fill five of the six lots on the boardwalk.",
+      "caption": "Put the bakery next to the café to draw more guests in spring. Move shops for free when the season changes."
+    },
+    {
+      "name": "berry-cream",
+      "width": 1440,
+      "height": 900,
+      "ready": "#pierBack",
+      "steps": [
+        {
+          "click": "#pierBack"
+        },
+        {
+          "click": "nav [data-do=\"room\"]"
+        },
+        {
+          "waitFor": "nav [data-do=\"rest\"]"
+        },
+        {
+          "click": "#menuToggle"
+        },
+        {
+          "click": "[data-do=\"decor:open\"]"
+        },
+        {
+          "click": "[data-do=\"decor:spot:2\"]"
+        },
+        {
+          "click": "[data-do=\"decor:place:tea\"]"
+        },
+        {
+          "waitFor": "#game:has(#load[hidden]):not(:has(dialog[open])):has(#transition[hidden]) #decorator"
+        },
+        {
+          "click": "[data-do=\"decor:spot:4\"]"
+        },
+        {
+          "click": "[data-do=\"decor:place:daisy\"]"
+        },
+        {
+          "waitFor": "#game:has(#load[hidden]):not(:has(dialog[open])):has(#transition[hidden]) #decorator"
+        },
+        {
+          "click": "[data-do=\"decor:colors\"]"
+        },
+        {
+          "click": "[data-do=\"decor:paint:1\"]"
+        },
+        {
+          "waitFor": "#game:has(#load[hidden]):not(:has(dialog[open])):has(#transition[hidden]) #decorator"
+        },
+        {
+          "click": "[data-do=\"decor:end\"]"
+        },
+        {
+          "waitFor": "nav [data-do=\"rest\"]"
+        }
+      ],
+      "alt": "Pip rests in a wicker basket near a flower rug and a tea table in a sunny pink cottage.",
+      "caption": "Try the Berry cream palette, set out tea for two and leave a corner for Pip’s wicker bed."
+    },
+    {
+      "name": "fireworks-bay",
+      "width": 1440,
+      "height": 900,
+      "ready": "nav [data-do=\"rest\"]",
+      "steps": [
+        {
+          "click": "nav [data-do=\"room\"]"
+        },
+        {
+          "waitFor": "nav [data-do=\"garden\"]"
+        },
+        {
+          "click": "#scraps"
+        },
+        {
+          "click": "[data-do=\"tide:seasons\"]"
+        },
+        {
+          "click": "[data-do=\"tide:party:1\"]"
+        },
+        {
+          "click": "[data-do=\"tide:celebrate\"]"
+        },
+        {
+          "waitText": {
+            "selector": "#lineUp",
+            "text": "echoes"
+          }
+        }
+      ],
+      "alt": "Four islanders and two cats gather under a string of lanterns as fireworks light up the bay.",
+      "caption": "Preview the summer fireworks, then join the celebration on festival day to collect a stamp."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "cozy-cove",
+  "name": "Cozy Cove",
+  "version": "0.5.2",
+  "description": "Decorate your cottage with Pip, run the boardwalk, celebrate seasonal festivals and follow Maple’s postcards on island adventures.",
+  "min_host_version": "0.1.0-beta.18",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": ["chat.attach", "images.removeBackground"],
+  "actions": [
+    {
+      "name": "island.postcard",
+      "description": "Choose a progress report, Maple’s latest postcard or a festival memory to review and share",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "island.postcard",
+    "fields": [
+      {
+        "name": "day",
+        "description": "Saved island day, location, daily harvest and catch, balance in coins and islands visited."
+      },
+      {
+        "name": "lighthouse",
+        "description": "Repairs finished and supplies on hand versus the amount needed for the next step at Lantern Port."
+      },
+      {
+        "name": "trip",
+        "description": "Maple’s latest destination, return day, story and souvenir quantity, if selected."
+      },
+      {
+        "name": "festival",
+        "description": "Latest festival attended, game day, season and illustrated story, if selected."
+      }
+    ]
+  },
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html"
+  }
+}
