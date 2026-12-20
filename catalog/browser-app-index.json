@@ -2745,6 +2745,77 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "orrery",
+        "version": "1.0.0",
+        "name": "Orrery",
+        "min_host_version": "0.1.0-beta.18",
+        "description": "Fly among 88 constellations and explore 30 scenes from Saturn’s rings to the deep universe. Save a viewpoint or bring it into Chat.",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach",
+          "speech.speak"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        },
+        "assistant": {
+          "contextAction": "atlas.saved",
+          "guide": "agent.md",
+          "fields": [
+            {
+              "name": "name",
+              "description": "The astronomical object in the saved view."
+            },
+            {
+              "name": "note",
+              "description": "An observation from the guide."
+            },
+            {
+              "name": "infrared",
+              "description": "For the Pillars, 0 is visible light and 1 is near-infrared."
+            }
+          ]
+        },
+        "actions": [
+          {
+            "name": "atlas.saved",
+            "description": "Choose saved views for Chat.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Education",
+      "artwork": "orrery",
+      "features": [
+        "Dive through Saturn’s rings and skim the ice plumes of Enceladus",
+        "Hunt for constellations and turn their patterns sideways to compare stellar distances",
+        "Compare the Pillars of Creation in visible and infrared light, then share a saved view in Chat"
+      ],
+      "sections": [
+        "Solar System",
+        "Milky Way",
+        "Deep sky",
+        "Free flight"
+      ],
+      "download_url": "/apps/cove/orrery/1.0.0.coveapp",
+      "digest": "489bd732f6cf4542b156daeff95c632d9968b2520e7063e0ea4b2fc5e1df8695",
+      "source_digest": "bf840d784fac6582d725ee65a1b8abb3cc3a4687d58594898089c7ede9b56a81",
+      "bytes": 17281067,
+      "package_blob_path": "mini-app-packages/cove/orrery/1.0.0/489bd732f6cf4542b156daeff95c632d9968b2520e7063e0ea4b2fc5e1df8695/1.0.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "personal",
         "app": "poco-steps",
         "name": "Poco Steps",
@@ -4904,6 +4975,10 @@
       "cove/morsel": [
         "habits-wellbeing",
         "cooking"
+      ],
+      "cove/orrery": [
+        "educational-games",
+        "reference"
       ],
       "cove/product-image-studio": [
         "photo-video",
