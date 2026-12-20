@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Orrery · 宇宙漫游</title><link rel="stylesheet" href="style.css">
+<script src="/cove-sdk.js"></script></head>
+<body>
+<main id="atlas">
+  <div id="loading"><span class="planet"></span><span>ORRERY</span></div>
+  <canvas id="stage" tabindex="0"></canvas><div id="markers"></div>
+  <div class="shade"></div>
+  <button id="moonGate" hidden><span></span></button>
+  <header>
+    <button id="brand" class="brand" aria-label="Orrery"><svg viewBox="0 0 55 40" fill="none" stroke="currentColor" stroke-width="1.25"><ellipse cx="27" cy="20" rx="25.6" ry="8" transform="rotate(-22 27 20)"/><ellipse cx="27" cy="20" rx="17" ry="13" transform="rotate(39 27 20)"/><circle cx="41" cy="6.5" r="2.4" fill="currentColor"/></svg><span>ORRERY</span></button>
+    <nav class="glass"><button id="system"></button><button id="galaxy"></button><button id="pillars"></button><button id="drift"></button></nav>
+    <div class="tools"><button id="audio"></button><button id="lang"></button><button id="search"></button><button id="save"></button><button id="library"></button></div>
+  </header>
+  <div id="hunt" hidden class="glass"><div id="sketch"></div><div><small id="task"></small><div id="target"></div></div><div id="compass"><span>↑</span><b></b></div><button id="abandon"></button></div>
+  <div id="flight" hidden class="glass"><button id="last"></button><div><small id="counter"></small><span id="narrative"></span><div id="progress"></div></div><button id="hold"></button><button id="next"></button><button id="end"></button></div>
+  <section id="caption">
+    <div class="kicker" id="kicker"></div>
+    <h1><button id="title"></button><button id="info"></button></h1>
+    <div id="quick"><button id="traverse" hidden></button><button id="returnDrift" hidden></button><button id="widen" hidden></button><button id="dive" hidden></button><button id="fly"></button><button id="depth" hidden></button></div>
+  </section>
+  <div class="foot">
+    <div id="layout" class="glass" hidden><button id="face"></button><button id="profile"></button><button id="backSky"></button></div>
+    <div id="helm" hidden class="glass"><button id="surprise"></button><button id="cruise"></button><button id="log"></button></div>
+    <div id="extra" hidden class="glass"><button id="prevExtra"></button><button id="middle"></button><button id="nextExtra"></button></div>
+    <div id="approach" hidden class="glass">
+      <button id="orbitEnd"></button><input id="altitude" type="range" min="0" max="3000" step="5" value="0"><button id="iceEnd"></button>
+    </div>
+    <div id="planetbar" class="glass"><button id="prevPlanet"></button><button id="overview"></button><button id="nextPlanet"></button></div>
+    <div id="timeline" hidden><div class="glass"><button id="slower"></button><button id="timePlay"></button><button id="faster"></button><button id="rate"></button></div><small id="epoch"></small></div>
+    <div id="spectrum" hidden class="glass"><button id="visible"></button><button id="infrared"></button></div>
+    <button id="home" hidden class="glass"></button>
+  </div>
+  <aside id="controls">
+    <button id="clean"></button><button id="reset"><svg viewBox="0 0 94 94" stroke="currentColor" stroke-width=".96" fill="none"><circle cx="47" cy="47" r="38"/><ellipse cx="47" cy="47" rx="18" ry="38"/><path d="M47 9V85M9 47H85"/><g id="axis"><ellipse cx="47" cy="47" rx="43" ry="13"/><circle cx="81" cy="39" r="3.5" fill="currentColor"/></g></svg></button>
+    <div><button id="plus"></button><button id="minus"></button></div>
+  </aside>
+  <button id="reveal" hidden></button><dialog id="sheet"><div class="sheet-head"><h2 id="heading"></h2><button id="close"></button></div><div id="content"></div></dialog>
+  <div id="message" role="status" hidden></div>
+</main>
+<script src="main.js"></script>
+</body></html>

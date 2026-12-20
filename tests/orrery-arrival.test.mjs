@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {driftApproach,driftTarget} from '../apps/cove/orrery/versions/1.0.0/src/drift.js'
+import {driftApproach,driftTarget} from '../apps/cove/orrery/versions/1.1.0/src/drift.js'
 
 const blackHole=[-32,-4,-50]
 function approach([x,y,z],distance){

@@ -1997,6 +1997,101 @@
           "bytes": 12108967
         }
       }
+    },
+    "cove/orrery": {
+      "screenshots": {
+        "1.1.0": [
+          {
+            "path": "/mini-apps/cove/orrery/1.1.0/pillars-26e467881b1f.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Three glowing towers of dust rise against a field of stars. Infrared is selected in the Pillars of Creation view.",
+            "caption": "Compare visible and infrared light, then fly between the Pillars of Creation.",
+            "sha256": "26e467881b1f5ff05eb6e41e5a4cb3545bdc1379d4af8ac2dd169a25ff6c3b07",
+            "bytes": 635204
+          },
+          {
+            "path": "/mini-apps/cove/orrery/1.1.0/rings-5b7e814996cf.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Sunlit pieces of ice float between Saturn and the small blue-white disk of Enceladus.",
+            "caption": "Fly between chunks of ice and pick out Enceladus in the distance.",
+            "sha256": "5b7e814996cfeec138041094af0da4c95e0a4fb2f3063b432f8563c9032fa5ef",
+            "bytes": 672264
+          },
+          {
+            "path": "/mini-apps/cove/orrery/1.1.0/helix-fb27db3bc698.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A blue-white star shines inside the red and blue rings of the Helix Nebula.",
+            "caption": "Fly into the Helix Nebula and watch its rings change shape as you turn.",
+            "sha256": "fb27db3bc698c0a2be26d5e6fa2fabc1acacde154fc6b51a8efcbd58ecdd57da",
+            "bytes": 249450
+          },
+          {
+            "path": "/mini-apps/cove/orrery/1.1.0/crab-pulsar-333401901a46.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Blue jets stream from the Crab pulsar above and below a tilted ring of glowing gas.",
+            "caption": "Get close to the Crab pulsar and follow its twin jets.",
+            "sha256": "333401901a461c06ee4ddb9ba0a5219cfa5b3599b0e32dbaf84e61409133a2d4",
+            "bytes": 477728
+          },
+          {
+            "path": "/mini-apps/cove/orrery/1.1.0/saturnrise-d98a885be396.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Plumes rise from the icy south pole of Enceladus, framing Saturn and its rings below.",
+            "caption": "Skim the south pole of Enceladus and look back at Saturn.",
+            "sha256": "d98a885be39659e733b0b1b0eaf29dae6a1c0227c092f55278d2cd1b19212d66",
+            "bytes": 718050
+          },
+          {
+            "path": "/mini-apps/cove/orrery/1.1.0/galaxy-d0dfa9f6a6ec.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A small marker points to the Sun on an outer arm of the spiral Milky Way.",
+            "caption": "Pull back to the Milky Way and find the Sun among its spiral arms.",
+            "sha256": "d0dfa9f6a6ec17dba0644558219403c2be6362f7e4e1dfb9472c3c0f490cf686",
+            "bytes": 926780
+          },
+          {
+            "path": "/mini-apps/cove/orrery/1.1.0/black-hole-60a3e86989fb.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Light from a bright accretion disk curves above and below a black hole in the lensed view.",
+            "caption": "Turn gravitational lensing on and off to see how a black hole bends light.",
+            "sha256": "60a3e86989fbcdf43c9bfac7aee1df05dc63b22526492f3e2bf3c13a377aa531",
+            "bytes": 726906
+          },
+          {
+            "path": "/mini-apps/cove/orrery/1.1.0/orion-side-06bf97c5bea3.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A side view of Orion places its stars at different distances from the Solar System, measured in light-years.",
+            "caption": "Turn Orion sideways to see how far apart its stars really are.",
+            "sha256": "06bf97c5bea3840917548321bf246e5b23ee17e215861d8b92905ff773ad434f",
+            "bytes": 284840
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/orrery/1.1.0/saturn-dawn-8e5684f39ee5.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "Sunlight peeks over the golden rim of Saturn as its rings sweep across a star field.",
+        "sha256": "8e5684f39ee5ea5303c40275e46d2b559e20eae75b528ce352a7e05098b17345",
+        "bytes": 828996
+      },
+      "videos": {
+        "1.1.0": {
+          "path": "/mini-apps/cove/orrery/1.1.0/flight-458cc875e92b.mp4",
+          "alt": "Orrery flies past Enceladus, pulls back to the Milky Way and passes through the Pillars of Creation, the Helix and the Crab before reaching a black hole.",
+          "caption": "From the ice of Saturn’s rings to the heart of a supernova remnant, in 41 seconds.",
+          "sha256": "458cc875e92b06dbf4443bee403475052826e52315537e0235f5401f5699c915",
+          "bytes": 19890892
+        }
+      }
     }
   }
 }

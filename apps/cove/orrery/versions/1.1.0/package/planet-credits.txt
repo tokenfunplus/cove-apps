@@ -1,0 +1,29 @@
+ORRERY | Planet maps
+
+The planetary artwork in planet-maps.js is adapted from Solar System Scope
+by INOVE. The source textures are based on NASA imagery and elevation data.
+Source collection: https://www.solarsystemscope.com/textures/
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Source files from https://www.solarsystemscope.com/textures/download/
+  Mercury    2k_mercury.jpg
+  Venus      4k_venus_atmosphere.jpg
+  Earth      2k_earth_daymap.jpg and 2k_earth_clouds.jpg
+  Mars       2k_mars.jpg
+  Jupiter    2k_jupiter.jpg
+  Saturn     8k_saturn.jpg
+  Uranus     2k_uranus.jpg
+  Neptune    2k_neptune.jpg
+  Moon       2k_moon.jpg
+  Sun        2k_sun.jpg
+
+Solar System Scope adjusted colors and filled some gaps in the available
+terrain data. These maps illustrate the bodies' appearances. Cloud patterns,
+colors and surface detail are approximate.
+
+ORRERY combines the Earth day and cloud layers, adjusts the color balance
+of Mars and Jupiter, emphasizes the Great Red Spot, and sharpens details on
+Earth, Venus, Jupiter and Saturn. All maps are supplied as 2048 x 1024
+equirectangular WebP images. The adapted maps retain the CC BY 4.0 license.
+No endorsement by Solar System Scope, INOVE or NASA is implied.

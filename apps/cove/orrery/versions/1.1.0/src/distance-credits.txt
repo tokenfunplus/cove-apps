@@ -1,0 +1,15 @@
+Stellar distances for constellation figures
+
+Adapted from HYG Database v4.1 by David Nash (Astronexus) and contributors.
+https://github.com/astronexus/HYG-Database/blob/main/hyg/CURRENT/hygdata_v41.csv
+https://github.com/astronexus/HYG-Database/blob/main/hyg/README.md
+
+HYG v4.1 and this adapted data in distances.js are licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Orrery selected the stars at the vertices of the constellation figures, matched them by Hipparcos identifier or J2000 coordinates and indexed the results by sky position. See constellation-credits.txt for D3-Celestial source credits. Catalog distances in parsecs were multiplied by 3.26156 and rounded to whole light-years. The data include apparent visual magnitude, B-V color index and a catalog name or HIP identifier.
+
+Distances are approximate, especially for remote stars and multiple systems. Zero denotes an unavailable or unreliable catalog distance. Some companion labels are informal. The connecting lines show a pattern seen from Earth. Stars in that pattern can be widely separated in space.
+
+Of 757 unique vertices, 747 have a distance estimate and 10 have unknown distances. Three matches use sky coordinates within 0.31 arcsecond. For the multiple system Alula Australis, HIP 55203 corresponds to primary HD 98231.
+https://www.stelledoppie.it/index2.php?iddoppia=50367&menu=29

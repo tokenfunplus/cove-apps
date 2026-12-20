@@ -1,0 +1,17 @@
+{
+  "format": "cove.browser-app/1", "publisher": "cove", "app": "orrery",
+  "version": "1.1.0", "name": "Orrery", "min_host_version": "0.1.0-beta.18",
+  "description": "Dive through Saturn’s rings and fly between the Pillars of Creation. Explore 32 scenes, find 88 constellations and share your view in Chat.",
+  "entry": "index.html", "icon": "icon.png",
+  "capabilities": ["chat.attach", "speech.speak"],
+  "views": {"page":"index.html","panel":"index.html","inline":"inline.html"},
+  "assistant": {
+    "contextAction": "atlas.saved", "guide":"agent.md",
+    "fields": [
+      {"name":"name","description":"The astronomical object in the saved view."},
+      {"name":"note","description":"An observation from the guide."},
+      {"name":"infrared","description":"For the Pillars, 0 is visible light and 1 is near-infrared."}
+    ]
+  },
+  "actions": [{"name":"atlas.saved","description":"Choose saved views for Chat.","inputSchema":{"type":"object","properties":{},"additionalProperties":false}}]
+}

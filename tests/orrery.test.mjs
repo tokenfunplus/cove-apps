@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import test from 'node:test'
-import {objects,route,routes,bodies} from '../apps/cove/orrery/versions/1.0.0/src/catalog.js'
-import {starsData} from '../apps/cove/orrery/versions/1.0.0/src/constellation-data.js'
-import {skyIndex,aim} from '../apps/cove/orrery/versions/1.0.0/src/drift.js'
-import {course,trail} from '../apps/cove/orrery/versions/1.0.0/src/hunt.js'
-import {members} from '../apps/cove/orrery/versions/1.0.0/src/figures.js'
-import {depthOf,zoomAt,ringPath} from '../apps/cove/orrery/versions/1.0.0/src/ring-path.js'
+import {objects,route,routes,bodies,hasPassage} from '../apps/cove/orrery/versions/1.1.0/src/catalog.js'
+import {starsData} from '../apps/cove/orrery/versions/1.1.0/src/constellation-data.js'
+import {skyIndex,aim} from '../apps/cove/orrery/versions/1.1.0/src/drift.js'
+import {course,trail} from '../apps/cove/orrery/versions/1.1.0/src/hunt.js'
+import {members} from '../apps/cove/orrery/versions/1.1.0/src/figures.js'
+import {depthOf,zoomAt,ringPath} from '../apps/cove/orrery/versions/1.1.0/src/ring-path.js'
 
 test('Saturn bookmarks preserve flight depth and clamp zoom outside the dive',()=>{
   assert.deepEqual([.65,1,2,4,5].map(depthOf),[0,0,.5,1,1])
@@ -36,7 +36,7 @@ test('Saturn approaches the A ring smoothly even when turning past half a revolu
 
 test('Orrery tour visits each scene once and all presentations have bilingual notes',()=>{
   assert.equal(routes.length,5)
-  assert.equal(route.length,30)
+  assert.equal(route.length,32)
   assert.equal(new Set(route).size,route.length)
   assert.equal(Object.keys(bodies).length,9)
   for(const key of [...route,'drift',...skyIndex.map(s=>'shape-'+s.key)]){
@@ -79,7 +79,7 @@ test('Star hunt does not repeat targets even after completing the entire log',()
 })
 
 test('Orrery ships three entry points using one offline bundle',async()=>{
-  const pkg=new URL('../apps/cove/orrery/versions/1.0.0/package/',import.meta.url)
+  const pkg=new URL('../apps/cove/orrery/versions/1.1.0/package/',import.meta.url)
   const data=JSON.parse(await readFile(new URL('manifest.json',pkg),'utf8'))
   assert.deepEqual(Object.keys(data.views).sort(),['inline','page','panel'])
   for(const view of Object.values(data.views)){
@@ -89,4 +89,16 @@ test('Orrery ships three entry points using one offline bundle',async()=>{
   }
   const js=await readFile(new URL('main.js',pkg),'utf8')
   assert.ok(js.includes('Star hunt')&&js.includes('Stellar distances'))
+})
+
+test('Nebula flights lead the same atlas route and include source credits',async()=>{
+  const passage=route.filter(hasPassage)
+  assert.deepEqual(passage,['pillars','helix','crab'])
+  const [, , nebulae]=routes.find(([name])=>name==='Nebulae')
+  assert.deepEqual(nebulae.slice(0,3),passage)
+  for(const id of passage){
+    const file=new URL('../apps/cove/orrery/versions/1.1.0/package/'+id+'-credits.txt',import.meta.url)
+    const credit=await readFile(file,'utf8')
+    assert.ok(credit.includes('science.nasa.gov')&&credit.includes('illustrative'),id)
+  }
 })
