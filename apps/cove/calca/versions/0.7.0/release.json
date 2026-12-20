@@ -1,0 +1,17 @@
+{
+  "channel": "stable",
+  "host_version": "0.1.0-beta.18",
+  "category": "Utilities",
+  "artwork": "calca",
+  "features": [
+    "Write calculations line by line using named values, percentages, dates and unit conversions",
+    "Review a calculation prompt from Cove Tasks before generating a sheet",
+    "Turn a description into a draft with a configured model, review the formulas and choose which results to share in Chat"
+  ],
+  "sections": [
+    "Calculation notebook",
+    "What-if trials",
+    "Plan comparison",
+    "Saved Chat cards"
+  ]
+}
