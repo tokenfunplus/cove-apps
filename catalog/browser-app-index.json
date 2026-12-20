@@ -1049,6 +1049,46 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "duskbell-keep",
+        "name": "Duskbell Keep",
+        "description": "Carry the dusk bell across eight castles. Command a company, draft blessings, and face the Ash Wyrm in a branching pixel-art siege campaign.",
+        "version": "2.1.0",
+        "min_host_version": "0.1.0-beta.17",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate"
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.20",
+      "category": "Entertainment",
+      "artwork": "duskbell-keep",
+      "features": [
+        "Choose a route through eight castles. Each road changes the enemies you face, the help you receive and the ending you see.",
+        "Defend the keep for 16 waves, take on the daily watch, try Nightmare or see how far you can march in Endless.",
+        "Aim for weak spots, intercept spells and command your troops. Choose from 15 blessings and learn how to counter 27 kinds of monsters.",
+        "Make promises to five companions in the tavern. Keep your word to earn their trust and unlock new skills.",
+        "Reopen the same copy to resume a paused battle or finish your choices in camp. Cove saves one expedition across all four modes.",
+        "Play in English, Japanese, Simplified Chinese, Spanish, Korean or Russian. Only optional generated stories and tavern conversations need a model."
+      ],
+      "sections": [
+        "Battlefield",
+        "Expedition map",
+        "Armory",
+        "Tavern",
+        "Field book"
+      ],
+      "download_url": "/apps/cove/duskbell-keep/2.1.0.coveapp",
+      "digest": "406420643d54da17dcba478ed66e0598b1472866348f1bca5998ca929390f0a8",
+      "source_digest": "75f907c4452c3f2c7cae8e9e734abfebff932b442bd4e764e5472f1f41a4c4a3",
+      "bytes": 327776,
+      "package_blob_path": "mini-app-packages/cove/duskbell-keep/2.1.0/406420643d54da17dcba478ed66e0598b1472866348f1bca5998ca929390f0a8/2.1.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "epoch-studio",
         "app": "epoch",
         "name": "Epoch",
