@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {encounter,flightZoom,legOf,moonCenter,moonRadius} from '../apps/cove/orrery/versions/1.0.0/src/encounter.js'
+import {encounter,flightZoom,legOf,moonCenter,moonRadius} from '../apps/cove/orrery/versions/1.1.0/src/encounter.js'
 
 const aspects=[320/675,1440/900]
 const at=(aspect,leg,yaw=0,pitch=0)=>encounter({aspect,zoom:flightZoom(leg),yaw,pitch,time:8})

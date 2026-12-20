@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Orrery</title>
+  <link rel="stylesheet" href="card.css">
+  <script src="/cove-sdk.js"></script>
+</head>
+<body>
+<main>
+  <article class="postcard" hidden>
+    <canvas id="sky" tabindex="0"></canvas>
+    <div class="shade"></div>
+    <header>
+      <div class="brand" aria-label="Orrery">
+        <svg viewBox="0 0 55 40" aria-hidden="true"><ellipse cx="27" cy="20" rx="25.6" ry="8" transform="rotate(-22 27 20)"/><ellipse cx="27" cy="20" rx="17" ry="13" transform="rotate(39 27 20)"/><circle cx="41" cy="6.5" r="2.4" fill="currentColor"/></svg>
+        <span>ORRERY</span>
+      </div>
+      <nav hidden>
+        <button id="prev" type="button"><svg viewBox="0 0 20 20"><path d="m13 4-6 6 6 6"/></svg></button>
+        <span id="counter"></span>
+        <button id="next" type="button"><svg viewBox="0 0 20 20"><path d="m7 4 6 6-6 6"/></svg></button>
+      </nav>
+      <button id="open" type="button" hidden><span></span><svg viewBox="0 0 20 20"><path d="m4 16 12-12M5 4h11v11"/></svg></button>
+    </header>
+    <div class="caption">
+      <div class="copy" aria-live="polite">
+        <small id="kind"></small>
+        <h1><span id="name"></span><button id="info" type="button" aria-controls="note" aria-expanded="false"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 9v5m0-8v.2"/></svg></button></h1>
+      </div>
+      <div class="controls">
+        <button id="replay" type="button"><svg viewBox="0 0 20 20"><path fill="currentColor" d="M5 3 16 10 5 17Z"/></svg><span></span></button>
+        <button id="reset" type="button"><svg viewBox="0 0 20 20"><path d="M3 8a7.1 7.1 0 1 1 .35 5M3 3v5h5"/></svg></button>
+      </div>
+    </div>
+    <p id="note" hidden></p>
+  </article>
+  <p id="status" role="status">Opening Orrery…</p>
+</main>
+<script src="main.js"></script>
+</body>
+</html>

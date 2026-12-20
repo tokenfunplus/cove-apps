@@ -67,6 +67,56 @@ async function frame(surface, ready) {
   return view;
 }
 
+async function checkMoonLabel(atlas) {
+  const gate = atlas.locator('#moonGate');
+  const label = gate.locator('span');
+  // Playwright considers transparent elements visible. Check the painted opacity.
+  const waitForOpacity = opacity => atlas.waitForFunction(value => {
+    const span = document.querySelector('#moonGate span');
+    return span && getComputedStyle(span).opacity === value;
+  }, opacity);
+  assert.match(await label.innerText(), /Enceladus/);
+  assert.equal(await label.evaluate(span => getComputedStyle(span).opacity), '0',
+    'The moon label should be hidden before interaction');
+  await gate.hover();
+  await waitForOpacity('1');
+  const brand = atlas.locator('#brand');
+  await brand.hover();
+  await waitForOpacity('0');
+  await brand.press('Shift+Tab');
+  await atlas.waitForSelector('#moonGate:focus-visible');
+  await waitForOpacity('1');
+}
+
+async function checkNebulaFlight(atlas, id) {
+  checkpoint('Checking pause, resume and reset in ' + id + '.');
+  await atlas.waitForSelector('#stage[data-object="' + id + '"]');
+  const progress = () => atlas.locator('#traverse').evaluate(button =>
+    parseFloat(button.style.getPropertyValue('--passage')));
+  const waitForAdvance = previous => atlas.waitForFunction(start => {
+    const button = document.getElementById('traverse');
+    return parseFloat(button.style.getPropertyValue('--passage')) > start + 3;
+  }, previous);
+  await atlas.waitForSelector('#traverse[aria-label="Fly through"]');
+  assert.equal(await progress(), 0);
+  await atlas.click('#traverse');
+  await atlas.waitForSelector('#traverse[aria-label="Pause flight"]');
+  await waitForAdvance(0);
+  await atlas.click('#traverse');
+  await atlas.waitForSelector('#traverse[aria-label="Resume flight"]');
+  const paused = await progress();
+  assert.ok(paused > 0 && paused < 100, 'Expected a partially completed flight in ' + id);
+  await atlas.waitForTimeout(300);
+  assert.equal(await progress(), paused, 'Flight continued while paused in ' + id);
+  await atlas.click('#traverse');
+  await atlas.waitForSelector('#traverse[aria-label="Pause flight"]');
+  await waitForAdvance(paused);
+  await atlas.click('#reset');
+  await atlas.waitForSelector('#traverse[aria-label="Fly through"]');
+  await atlas.waitForTimeout(300);
+  assert.equal(await progress(), 0, 'Reset did not stop the flight at the start of ' + id);
+}
+
 async function explore(atlas) {
   await atlas.waitForSelector('#stage[data-object="saturn"]');
   assert.ok(await atlas.locator('canvas#stage').evaluate(canvas => {
@@ -87,6 +137,7 @@ async function explore(atlas) {
   await shot('rings');
   await atlas.click('#save');
   await atlas.waitForSelector('#save[aria-pressed="true"]');
+  await checkMoonLabel(atlas);
   await atlas.locator('#moonGate').press('Enter');
   await atlas.waitForSelector('#dive[aria-label="Skim the plumes"]');
   await atlas.waitForSelector('#save[aria-pressed="false"]');
@@ -115,6 +166,12 @@ async function explore(atlas) {
     return button && (!button.hasAttribute('aria-pressed') || button.getAttribute('aria-pressed') === 'true');
   });
   await shot('visible');
+  await checkNebulaFlight(atlas, 'pillars');
+  for (const id of ['helix', 'crab']) {
+    await atlas.click('#search');
+    await atlas.click('[data-id="' + id + '"]');
+    await checkNebulaFlight(atlas, id);
+  }
   checkpoint('Checking the black hole, free flight, distances and a star hunt.');
   await atlas.click('#search');
   await atlas.click('[data-id="abyss"]');
@@ -313,7 +370,7 @@ async function run() {
   await saved.waitForSelector('#replay');
   await shot('reopened');
   assert.equal(pageErrors.length, 0, 'An unhandled exception occurred in the browser');
-  checkpoint('PASS: installed atlas, Enceladus bookmark, system, galaxy, Pillars, language, 320 px panel, Chat postcard and reload.');
+  checkpoint('PASS: installed atlas, Enceladus bookmark, system, galaxy, Pillars, Helix, Crab, language, 320 px panel, Chat postcard and reload.');
 }
 
 try {
