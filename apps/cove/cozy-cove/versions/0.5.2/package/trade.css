@@ -1,0 +1,88 @@
+.incomeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 13px;
+  font-size: 14px;
+  font-weight: 480;
+  margin-top: 8px;
+}
+.incomeGrid span {
+  display: flex;
+  justify-content: space-between;
+  gap: 3px;
+}
+.incomeGrid b {
+  color: var(--teal);
+  font-weight: 600;
+}
+.pairTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 8px 0;
+}
+.pairTags span,
+.pairList > div {
+  border-radius: 10px;
+  background: #bb8b4520;
+  font-size: 14px;
+  font-weight: 510;
+  padding: 4px 7px;
+}
+.pairTags .paired,
+.pairList .paired {
+  color: #ffffeb;
+  background: #117363;
+}
+.pairList {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0;
+}
+.pairList > div {
+  display: grid;
+  grid-template-columns: auto 1fr 18px auto 1fr 18px;
+  align-items: center;
+  gap: 4px;
+}
+.pairList b {
+  text-align: center;
+}
+#lots .improve span {
+  background: #13705e;
+  color: #fffcef;
+  border-color: #c4ffd3;
+}
+#lots .decrease span {
+  background: #953d27;
+  color: #fff8e9;
+  border-color: #ffe9bb;
+}
+#lots .built span i {
+  margin-left: 4px;
+  font-weight: 500;
+  font-style: normal;
+  letter-spacing: -1px;
+  color: #ffcb54;
+}
+#lots .built:is(:focus-visible, :hover) span i {
+  color: #81411a;
+}
+@media (max-width: 370px) {
+  .incomeGrid {
+    gap: 5px 9px;
+    font-size: 13px;
+  }
+  .pairTags span,
+  .pairList > div {
+    font-size: 13px;
+  }
+  .pairList > div {
+    padding: 4px 5px;
+    gap: 3px;
+  }
+  #lots .built span i {
+    font-size: 9px;
+    margin-left: 2px;
+  }
+}

@@ -1,0 +1,285 @@
+#game.editingRoom > :not(#decorator, #island, dialog, #load) {
+  display: none !important;
+}
+#decorator {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.decHeader,
+.decTools,
+.decSelect,
+.decCancel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.decHeader {
+  position: absolute;
+  top: var(--gap);
+  left: var(--gap);
+  right: var(--gap);
+  justify-content: space-between;
+}
+.decHeader .panel,
+.decCancel {
+  min-height: 44px;
+  gap: 4px;
+  padding: 8px 16px;
+  font-weight: 600;
+}
+.decHeader .panel:last-child,
+.decCancel {
+  background: #186855;
+  color: white;
+  box-shadow: 0 4px #184634;
+}
+.decCoins b,
+.decBalance b {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.decFooter {
+  position: absolute;
+  bottom: var(--gap);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  width: min(426px, calc(100% - 20px));
+  pointer-events: none;
+}
+.decFooter > * {
+  pointer-events: auto;
+}
+.decSelect {
+  font-size: 16px;
+  min-height: 46px;
+  line-height: 1.15;
+  padding: 5px 8px;
+  gap: 5px;
+  max-width: 100%;
+  border-radius: 19px;
+}
+.decCaption {
+  text-align: center;
+  min-width: 194px;
+}
+.decCaption strong {
+  font-weight: 600;
+}
+.decCaption small {
+  margin-top: 2px;
+  display: block;
+  color: var(--teal);
+  font-size: 14px;
+}
+.decSelect button {
+  padding: 8px;
+  border-radius: 18px;
+}
+.decTools {
+  width: 100%;
+  padding: 5px;
+  gap: 1px;
+}
+.decTools button {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 54px;
+  border-radius: 16px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.decTools button:first-child {
+  background: #fcd280;
+  color: #533926;
+  box-shadow: inset 0 -2px #dda05e;
+}
+.decTools button:enabled:hover,
+.decSelect button:hover {
+  background: #eeb75e60;
+}
+.decTools button:first-child:hover {
+  background: #f9bd62;
+}
+.decTools button:disabled {
+  opacity: 0.42;
+}
+.decSpot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  border: 2px solid #fff5cf;
+  box-shadow: 0 2px 5px #311b10b3;
+  width: 31px;
+  height: 31px;
+  background: #164543cc;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+}
+.decSpot.used {
+  background: #fff7dfde;
+  border-color: #763f2e;
+  color: #682f17;
+}
+.decSpot[aria-pressed='true'],
+.decSpot:hover {
+  color: #5e3813;
+  background: #ffd258;
+  box-shadow:
+    0 0 0 2px #743c1f,
+    0 0 0 5px #fff5d481;
+  z-index: 1;
+}
+.decSpot:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+.decSwatch {
+  width: 33px;
+  height: 33px;
+  flex: none !important;
+  border: 2px solid var(--edge);
+  border-radius: 50%;
+}
+.decBalance {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.decBalance b {
+  color: var(--teal);
+}
+.decorSheet .row {
+  min-height: 56px;
+  line-height: 1.24;
+}
+@media (max-width: 540px), (max-height: 580px) {
+  .decHeader .panel,
+  .decCancel {
+    font-size: 14px;
+    padding: 6px 10px;
+    min-height: 37px;
+    gap: 3px;
+  }
+  .decHeader svg {
+    width: 19px;
+    height: 19px;
+  }
+  .decFooter {
+    gap: 10px;
+    bottom: 13px;
+  }
+  .decSelect {
+    font-size: 14px;
+    padding: 3px 4px;
+    line-height: 1.12;
+    min-height: 40px;
+  }
+  .decCaption {
+    min-width: 180px;
+  }
+  .decCaption small {
+    font-size: 12px;
+  }
+  .decTools button {
+    font-size: 13px;
+    min-height: 45px;
+    gap: 2px;
+  }
+  .decTools svg {
+    width: 21px;
+    height: 21px;
+  }
+  .decSpot {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+    border-width: 1.5px;
+  }
+  .decSpot[aria-pressed='true'] {
+    box-shadow:
+      0 0 0 1px #743c1f,
+      0 0 0 3px #fff5d497;
+  }
+  .decorSheet .row svg:first-child {
+    width: 29px;
+  }
+  .decorSheet .row span {
+    font-size: 15px;
+  }
+}
+@media (max-width: 360px) {
+  .decSpot {
+    width: 21px;
+    height: 21px;
+  }
+  .decSpot svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+@media (max-height: 465px) {
+  .decHeader {
+    top: 8px;
+  }
+  .decFooter {
+    gap: 6px;
+    bottom: 9px;
+  }
+  .decCaption small {
+    display: none;
+  }
+  .decSelect button {
+    padding: 3px;
+  }
+  .decSelect {
+    min-height: 29px;
+  }
+  .decTools {
+    padding: 2px;
+  }
+  .decTools button {
+    min-height: 36px;
+    font-size: 12px;
+  }
+  .decTools button svg {
+    height: 17px;
+  }
+}
+.decBalance b,
+.decorSheet .row b,
+.decCoins b {
+  white-space: nowrap;
+  flex: none;
+}
+.decorSheet .row span {
+  min-width: 0;
+}
+.decSpot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+}
+@media (max-width: 360px) {
+  .decSpot::after {
+    inset: -3px;
+  }
+  .decorSheet .row {
+    gap: 7px;
+    padding-inline: 8px;
+  }
+}
