@@ -1,0 +1,62 @@
+* {box-sizing:border-box}
+:root {
+  color-scheme:light;
+  --paper:var(--cove-bg,#f7f5ef); --ink:var(--cove-text,#212c29);
+  --soft:var(--cove-muted,#59645f); --edge:var(--cove-border,#bdc4b9);
+  --surface:var(--cove-surface,#fffdf6); --green:#23473e; --screen:#deedc5; --dark:#152f29;
+  font:16px/1.45 "Avenir Next",var(--cove-font,system-ui),sans-serif;
+}
+:root[data-cove-theme="dark"] {color-scheme:dark; --screen:#cee0b9}
+body {margin:0; background:var(--paper); color:var(--ink)}
+main {max-width:760px; margin:auto; padding:clamp(14px,4.4vw,38px)}
+header,.toolbar,.voices {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header {gap:12px; margin-bottom:20px}
+.logo {display:block;flex:none;border-radius:10px;background:var(--green)}
+h1,h2,p {margin:0}
+h1 {font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-.055em;line-height:1.15}
+h2 {font-size:1.15rem;letter-spacing:-.025em}
+.screen {display:flex;align-items:center;gap:clamp(14px,3.5vw,26px);color:var(--dark);background:var(--screen);
+ border:2px solid var(--green);border-radius:12px;box-shadow:0 4px 0 var(--green);padding:clamp(12px,3.8vw,26px);min-height:142px}
+.portrait {flex:none;display:grid;place-items:center;width:clamp(64px,14vw,110px);aspect-ratio:1;
+ background:repeating-linear-gradient(0deg,#bfd1aa 0px,#bfd1aa 1px,transparent 1px,transparent 4px),#d0e0b9;border-radius:6px}
+canvas {width:100%;height:auto;image-rendering:pixelated}
+.dialog {min-width:0}
+#speaker {font:700 .8rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em}
+#caption {font:600 clamp(1rem,2.8vw,1.38rem)/1.45 ui-monospace,monospace;margin-top:4px;min-height:1.45em}
+#caption,#candidate,.take {overflow-wrap:anywhere;white-space:pre-wrap}
+.controls {display:flex;align-items:flex-start;gap:14px 32px;flex-wrap:wrap;margin:24px 0 18px}
+fieldset {border:0;padding:0;margin:0;min-width:0}
+legend,main>label,.tempo,aside>strong {font-weight:650;font-size:.9rem}
+legend {padding:0;margin-bottom:5px}
+button,.voices span {line-height:1.2;font-family:inherit;font-size:.875rem;font-weight:600;color:var(--ink);
+ background:var(--surface);border:1px solid var(--edge);border-radius:7px;padding:9px 13px;cursor:pointer}
+button:disabled {opacity:.52;cursor:default}
+button:hover:enabled,.voices label:hover span {border-color:var(--soft)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,.voices input:focus-visible+span {outline:3px solid #be742c;outline-offset:3px}
+.voices {gap:4px}
+.voices label {position:relative}
+.voices input {position:absolute;opacity:0;width:1px;height:1px}
+.voices span {display:block}
+.voices input:checked+span {background:var(--green);color:white;border-color:var(--green)}
+.tempo {width:148px;display:grid;grid-template-columns:1fr auto;align-items:center}
+.tempo output {font: .82rem ui-monospace,monospace;color:var(--soft)}
+.tempo input {grid-column:span 2;width:100%;margin:10px 0;accent-color:#43835c}
+textarea {display:block;resize:vertical;width:100%;min-height:72px;margin:5px 0 12px;padding:11px 13px;font:inherit;
+ color:var(--ink);background:var(--surface);border:1px solid var(--edge);border-radius:8px}
+.primary {color:white;background:var(--green);border-color:var(--green)}
+.primary::before {content:"\25b6";margin-right:7px;font-size:.72rem}
+.primary[data-playing="true"]::before {content:"\25a0"}
+#status,#empty,.take small {color:var(--soft);font-size:.85rem}
+#status {margin-top:10px;min-height:1.5em}
+.library {border-top:1px solid var(--edge);margin-top:17px;padding-top:16px}
+#empty {margin-top:4px}
+ul {list-style:none;padding:0;margin:6px 0}
+li {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;border-bottom:1px solid var(--edge);padding:8px 0}
+.take {width:100%;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:start;background:transparent;border-color:transparent}
+.replay {min-width:3.75rem}
+.take small {flex:none;font-weight:500}
+aside {background:var(--surface);border-left:3px solid var(--green);margin-top:12px;padding:12px}
+aside p {margin:6px 0 10px}
+aside button+button {margin-left:6px}
+[hidden] {display:none!important}
+@media (max-width:420px) {.screen{min-height:116px}.controls{gap:12px}.tempo{width:100%}.tempo input{margin:6px 0}.take{align-items:flex-start;flex-direction:column;gap:3px}.take,.replay{min-height:44px}}

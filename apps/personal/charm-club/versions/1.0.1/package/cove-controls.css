@@ -1,0 +1,137 @@
+/* Cove controls. Preserve application layout and the editing semantics of text fields. */
+:root {
+  --cv-brand: var(--accent, #167765);
+  --cv-line: color-mix(in srgb, currentColor 22%, transparent);
+  --cv-wash: color-mix(in srgb, currentColor 7%, transparent);
+}
+html body :is(button, input, textarea) { -webkit-appearance: none; appearance: none }
+html body :is(input, textarea) { caret-color: currentColor }
+html body input:is([type="search"],[type="number"]) { appearance: textfield }
+html body input::-webkit-search-cancel-button,
+html body input::-webkit-inner-spin-button,
+html body input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0 }
+html body :is(button, input, textarea, summary):focus-visible {
+  outline: 2px solid var(--cv-brand);
+  outline-offset: 3px;
+}
+html body :is(input[type="checkbox"],input[type="radio"]):not([hidden]) {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  display: inline-grid;
+  vertical-align: middle;
+  width: 17px; height: 17px; min-width: 17px; min-height: 17px;
+  box-sizing: border-box;
+  flex: none;
+  margin: 0 3px;
+  padding: 0;
+  border: 1.4px solid color-mix(in srgb, currentColor 45%, transparent);
+  border-radius: 5px;
+  color: inherit;
+  background: transparent;
+  place-content: center;
+  cursor: pointer;
+}
+html body input[type="radio"]:not([hidden]) { border-radius: 50% }
+html body :is(input[type="checkbox"], input[type="radio"]):is(:checked,:indeterminate) {
+  background: var(--cv-brand);
+  border-color: var(--cv-brand);
+}
+html body :is(input[type="checkbox"], input[type="radio"])::before {
+  content: ""; box-sizing: border-box;
+  display: block; position: static; background: none;
+  width: 5px; height: 10px; border: solid var(--cv-check,white); border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg); opacity: 0;
+}
+html body :is(input[type="checkbox"], input[type="radio"]):checked::before { opacity: 1 }
+html body input[type="radio"]::before { background: var(--cv-check,white); border: 0; width: 7px; height: 7px; border-radius: 50%; transform: none }
+html body input[type="checkbox"]:indeterminate::before { opacity: 1; width: 9px; height: 2px; border: 0; background: var(--cv-check,white); transform: none }
+html body input:disabled { cursor: default; opacity: .55 }
+html body input[type="range"]:not([hidden]) {
+  -webkit-appearance: none; appearance: none;
+  border: none; box-shadow: none; border-radius: 8px; cursor: pointer; padding: 0;
+  height: 26px; min-height: 24px; color: inherit; min-width: 0;
+  background: linear-gradient(to right, var(--cv-brand) var(--cv-pct,0%),var(--cv-line) var(--cv-pct,0%)) center / 100% 5px no-repeat;
+}
+html body input[type="range"]::-webkit-slider-runnable-track { height: 5px; background: transparent; border: none }
+html body input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; height: 16px; width: 16px; border-radius: 50%;
+  background: var(--cv-brand); border: 2px solid white; margin-top: -5.5px; box-shadow: 0 1px 4px #06161e55;
+}
+html body input[type="range"]::-moz-range-thumb { background: var(--cv-brand); border: 2px solid white; border-radius: 50%; width: 13px; height: 13px }
+html body input[type="range"]::-moz-range-track { background: transparent }
+html body [data-cv-model] { display: none !important }
+html body button.cv-choice {
+  display: inline-flex; justify-content: space-between; align-items: center; box-sizing: border-box;
+  position: relative; inset: auto; flex: 0 1 auto; gap: 9px; margin: 0;
+  max-width: 100%; min-width: 0; min-height: 34px; height: auto; width: auto;
+  font: inherit; font-size: max(12px, .95em); line-height: 1.35; letter-spacing: normal;
+  border: 1px solid var(--cv-line); border-radius: 9px;
+  background: var(--cv-wash); box-shadow: none; color: inherit; padding: 7px 11px;
+  text-transform: none; text-align: start; cursor: pointer; white-space: nowrap;
+}
+html body button.cv-choice[hidden] { display: none !important }
+html body button.cv-choice .cv-value {
+  display: block; flex: 1; font: inherit; color: inherit; min-width: 0; max-width: 100%; text-align: start;
+  white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding: 0; margin: 0;
+}
+html body button.cv-choice::after {
+  content: ""; display: block; flex: none; position: static; border: 0;
+  height: 6px; width: 6px; border-right: 1.6px solid; border-bottom: 1.6px solid;
+  transform: translateY(-2px) rotate(45deg); opacity: .78;
+}
+html body button.cv-choice[aria-expanded=true] { border-color: var(--cv-brand); box-shadow: 0 0 0 2px var(--cv-wash) }
+html body button.cv-choice[aria-expanded=true]::after { transform: translateY(2px) rotate(225deg) }
+html body button.cv-choice:disabled { opacity: .5; cursor: default }
+html body button.cv-choice:hover:enabled { border-color: var(--cv-brand); background: var(--cv-wash) }
+html body button.cv-choice .cv-chip { flex: none; width: 17px; height: 17px; border-radius: 50%; border: 1px solid var(--cv-line) }
+html body button.cv-choice[data-kind="file"]::after { transform: rotate(0); border: 0; height: 14px; width: 14px; background:linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat,linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat }
+html body .cv-popup {
+  all: initial; display: block; position: fixed; inset: auto; box-sizing: border-box;
+  max-width: calc(100vw - 16px); max-height: min(390px, 60dvh);
+  min-width: min(156px, calc(100vw - 16px)); margin: 0; padding: 5px;
+  z-index: 2147483646; border-radius: 13px; background: #fff; color: #192d28;
+  border: 1px solid #18302729; box-shadow: 0 10px 36px #101e2333, 0 2px 7px #0616140f;
+  font: 14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin;
+  --cv-hi:#e5f2ed; --cv-ink:#126650; --cv-separator:#18302722;
+}
+html body .cv-popup[data-dark] {
+  color-scheme: dark; color: #f2f6f6; background: #202a2a; border-color: #ffffff30;
+  --cv-hi:#344947; --cv-ink:#95e3c9; --cv-separator:#ffffff29;
+}
+html body .cv-popup * { box-sizing: border-box }
+html body .cv-popup :is(button,[role=option]) {
+  all: unset; box-sizing: border-box; color: inherit; border-radius: 8px; display: flex; align-items: center;
+  cursor: pointer; min-width: 0; min-height: 34px; padding: 7px 10px; gap: 9px;
+  justify-content: space-between; overflow-wrap: anywhere; font: inherit; text-align: start;
+}
+html body .cv-popup [role=option][data-active],html body .cv-popup button:hover:enabled { background: var(--cv-hi) }
+html body .cv-popup [role=option][aria-selected=true] { color: var(--cv-ink); font-weight: 600 }
+html body .cv-popup [role=option][aria-selected=true]::after {
+  content:""; width: 6px; height: 11px; border: solid; border-width:0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg); margin-inline-end: 3px; flex:none;
+}
+html body .cv-popup [aria-disabled=true],html body .cv-popup button:disabled { pointer-events:none; opacity:.44 }
+html body .cv-popup button:focus-visible { outline: 2px solid var(--cv-ink); outline-offset:-2px }
+html body .cv-popup .cv-row { display: flex; align-items: center; gap: 6px; padding: 5px }
+html body .cv-popup .cv-row strong { color: inherit; flex:1; text-align: center; font-size:14px }
+html body .cv-popup .cv-row > button { justify-content:center; flex:1 }
+html body .cv-popup .cv-nav > button { flex: none; width:35px }
+html body .cv-popup .cv-grid { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 2px; padding:4px }
+html body .cv-popup .cv-grid button,html body .cv-popup .cv-grid span { padding:0; justify-content:center; font-size:13px; text-align:center; color:inherit }
+html body .cv-popup .cv-grid span { opacity:.62; padding-block:6px }
+html body .cv-popup button[aria-pressed=true],html body .cv-popup .cv-save { background:var(--cv-hi); color:var(--cv-ink); font-weight:650 }
+html body .cv-popup .cv-grid button.cv-color { height:30px; min-height:30px; box-shadow: inset 0 0 0 1px #8886 }
+html body .cv-popup .cv-color[aria-pressed=true] { outline:2px solid currentColor; outline-offset:1px }
+html body .cv-popup .cv-row input {
+  appearance:none; width:0; flex:1; min-height:34px; padding:6px; font:inherit; color:inherit;
+  border-radius:8px; border:1px solid var(--cv-separator); background:transparent; text-align:center;
+}
+html body .cv-popup .cv-row input[aria-invalid=true] { border-color:#ca553b }
+html body .cv-popup .cv-clock { display:flex; align-items:stretch; gap:4px; height:190px; padding:4px }
+html body .cv-popup .cv-clock > div {flex:1; overflow:auto; scrollbar-width:thin; overscroll-behavior:contain}
+html body .cv-popup .cv-clock button { width:100%; justify-content:center; font-variant-numeric: tabular-nums }
+html body .cv-invalid { padding:8px 12px; font-size:13px; color:#b63c2e }
+@media(forced-colors:active){html body button.cv-choice,html body .cv-popup {border:1px solid ButtonText}html body input:checked::before{border-color:HighlightText}}
+
+html body button.cv-choice[data-kind=color]{max-width:145px}

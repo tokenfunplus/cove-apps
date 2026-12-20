@@ -2667,6 +2667,56 @@
         "sha256": "683f3292883dc689d2bbba70d30e762c3776195e81fbb15941b8f19e4f6587da",
         "bytes": 357470
       }
+    },
+    "personal/pageskiff": {
+      "screenshots": {
+        "1.0.1": [
+          {
+            "path": "/mini-apps/personal/pageskiff/1.0.1/workspace-58f2c4c76748.webp",
+            "width": 1290,
+            "height": 810,
+            "alt": "PageSkiff shows two sample journals with one page selected.",
+            "caption": "Drag pages into order across documents and undo changes.",
+            "sha256": "58f2c4c7674880d4730ea2f93eb21b1d4cc0bbbbf999f04d6f6b57feb1ba1e71",
+            "bytes": 56714
+          },
+          {
+            "path": "/mini-apps/personal/pageskiff/1.0.1/tools-7877b396830d.webp",
+            "width": 1190,
+            "height": 790,
+            "alt": "The tool menu lists page operations and file conversions.",
+            "caption": "Find any of the 34 tools by name or number.",
+            "sha256": "7877b396830d781f8a3a9b6fa5b8bb7dfa18af8a0bddb53e34301fa029070a40",
+            "bytes": 24800
+          },
+          {
+            "path": "/mini-apps/personal/pageskiff/1.0.1/highlight-945b2426c195.webp",
+            "width": 1210,
+            "height": 840,
+            "alt": "A page preview beside the highlight controls in PageSkiff.",
+            "caption": "Preview annotations on the selected page before export.",
+            "sha256": "945b2426c19532aed1da6c80e1d8c1e3b7e16d02ed35aaf57aab18b2524efcc5",
+            "bytes": 36630
+          },
+          {
+            "path": "/mini-apps/personal/pageskiff/1.0.1/search-af0b80fa8d51.webp",
+            "width": 1130,
+            "height": 760,
+            "alt": "Search results for harbor in the two sample journals.",
+            "caption": "Search several PDFs together and review the matching pages.",
+            "sha256": "af0b80fa8d519130cc859eee746bbd7a73ad933091a3191c7bf9b5b49cb7ed94",
+            "bytes": 49354
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/personal/pageskiff/1.0.1/cover-acc74ea2f249.webp",
+        "width": 1440,
+        "height": 780,
+        "alt": "A paper sailboat beside the illustrated covers of Tidal Atlas and Light Studies.",
+        "sha256": "acc74ea2f249c4165e15440eae86f7b9b0a566a46a81ec43be721a1775be011a",
+        "bytes": 69936
+      }
     }
   }
 }

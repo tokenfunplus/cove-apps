@@ -1,0 +1,481 @@
+@font-face {
+  font-family: Fredoka;
+  src: url(fredoka.woff2) format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --ink: #533926;
+  --edge: #784a2b;
+  --cream: #fff4d9;
+  --base: #efbc76;
+  --teal: #116d71;
+  --shade: #61412f;
+  --shadow: 0 4px 0 #ac6839, 0 6px 0 var(--edge), 0 9px 12px #0f475338;
+  --inset: inset 0 3px #fffaf0, inset 0 -3px #f5d8a6;
+  --gap: clamp(12px, 2vw, 28px);
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+main {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+body {
+  font:
+    500 16px/1.28 Fredoka,
+    'Trebuchet MS',
+    sans-serif;
+  color: var(--ink);
+  background: #20b4bd;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+main {
+  position: relative;
+  isolation: isolate;
+}
+button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform 0.13s,
+    background-color 0.13s;
+}
+button:focus-visible,
+canvas:focus-visible {
+  outline: 3px solid #063f4b;
+  outline-offset: 3px;
+}
+canvas:focus-visible {
+  outline-offset: -4px;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.54;
+}
+button:active:not(:disabled) {
+  transform: translateY(2px) scale(0.97);
+}
+[hidden] {
+  display: none !important;
+}
+svg {
+  display: block;
+  flex: none;
+  pointer-events: none;
+}
+#island {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+#island:active {
+  cursor: grabbing;
+}
+nav,
+#fishing {
+  pointer-events: auto;
+}
+.panel,
+dialog {
+  background: var(--cream);
+  border: 2.5px solid var(--edge);
+  box-shadow: var(--shadow), var(--inset);
+  border-radius: 23px;
+}
+.panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#fishing {
+  position: absolute;
+  bottom: calc(var(--gap) + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+#marks,
+#toast {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+#toast {
+  padding: 7px 13px;
+  border-radius: 16px;
+  background: #fff8e3;
+  border: 2px solid var(--edge);
+  font-size: 15px;
+  font-weight: 550;
+  box-shadow:
+    0 3px 0 #6c463a49,
+    0 4px 9px #37553036;
+  transform: translate(-50%, -100%);
+  white-space: nowrap;
+}
+#marks i {
+  position: absolute;
+  display: block;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 2px 1px #704a2666);
+  animation: bob 2.8s ease-in-out infinite alternate;
+}
+#marks .spark {
+  color: #fffca3;
+  font-size: 26px;
+  font-style: normal;
+  text-shadow:
+    0 0 5px #fc8412,
+    0 0 3px #fa6003;
+}
+#toast {
+  top: auto;
+  bottom: 136px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #254b46f2;
+  color: #fff7d9;
+  box-shadow: 0 3px 9px #02363738;
+  border-color: #fcebbd;
+  padding: 9px 17px;
+  border-radius: 22px;
+  text-align: center;
+  white-space: normal;
+  width: max-content;
+  max-width: 90%;
+  animation: pop 0.18s ease-out;
+}
+#fishing {
+  gap: 12px;
+  width: max-content;
+  max-width: calc(100% - 20px);
+  padding: 12px 16px;
+}
+#fishing strong {
+  display: block;
+}
+#fishing small {
+  color: #805230;
+}
+#fishing .close {
+  position: static;
+  flex-shrink: 0;
+}
+#load,
+#transition {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 11px;
+  z-index: 5;
+  text-align: center;
+  padding: 20px;
+  background: radial-gradient(ellipse at 34% 24%, #42c8bc, #107792);
+  color: #fff7e2;
+}
+#load strong,
+#transition strong {
+  font-size: 40px;
+  text-shadow: 0 3px #38634b;
+}
+#transition {
+  background: #153c4af0;
+  animation: fade 0.24s ease;
+}
+#load button {
+  background: var(--cream);
+  border-radius: 20px;
+  padding: 10px 22px;
+  color: var(--ink);
+}
+dialog {
+  color: inherit;
+  padding: 0;
+  width: min(386px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100% - 36px);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  animation: pop 0.15s ease;
+  box-shadow:
+    0 6px #ad6c3e,
+    0 9px var(--edge),
+    0 12px 28px #1d281751,
+    inset 0 4px #fffae9;
+}
+dialog::backdrop {
+  background: #112b32a3;
+}
+#sheet {
+  padding: 21px 20px;
+  position: relative;
+}
+h2,
+h3,
+p {
+  margin: 0;
+}
+h2 {
+  font-size: 25px;
+  line-height: 1.1;
+  font-weight: 600;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0 25px 17px 0;
+}
+h3 {
+  font-weight: 600;
+  font-size: 18px;
+  margin: 16px 0 7px;
+}
+p {
+  font-size: 15px;
+  color: #805737;
+  font-weight: 450;
+  line-height: 1.43;
+}
+.close {
+  border-radius: 50%;
+  position: absolute;
+  top: 16px;
+  right: 15px;
+  width: 33px;
+  height: 33px;
+  display: grid;
+  place-items: center;
+  background: #f1d8a8;
+}
+.row,
+.card,
+.primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  border-radius: 15px;
+  background: #ffe6b4;
+  border: 2px solid #ebc181;
+  font-weight: 550;
+  padding: 10px;
+  margin: 8px 0;
+  text-align: left;
+}
+.row {
+  justify-content: flex-start;
+}
+.row span {
+  flex: auto;
+}
+.row small,
+.card small {
+  display: block;
+  font-weight: 450;
+  color: #8a5635;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.row b {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  font-weight: 600;
+}
+.row.active {
+  background: #e2edbf;
+  border-color: #609856;
+}
+.primary {
+  background: #1f8b78;
+  color: white;
+  border-color: #276454;
+  box-shadow: 0 3px #205145;
+  min-height: 46px;
+  padding: 9px 12px;
+  margin: 12px 0 5px;
+}
+.card {
+  display: block;
+  background: #fffaf0;
+  padding: 13px 14px;
+  font-size: 15px;
+}
+.card small {
+  margin-top: 4px;
+}
+.card img {
+  display: block;
+  object-fit: contain;
+  max-width: 95px;
+  margin: 0 auto;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 14px 0;
+}
+.grid .row {
+  padding: 8px 1px;
+  flex-direction: column;
+  text-align: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin: 0;
+  font-size: 14px;
+}
+.grid small {
+  font-size: 13px;
+}
+.finds {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 10px 0;
+}
+.finds span {
+  padding: 3px;
+}
+.locked {
+  opacity: 0.32;
+  filter: grayscale(1);
+}
+.note {
+  white-space: pre-line;
+  line-height: 1.52;
+}
+dialog [role='status'] {
+  font-size: 14px;
+  color: var(--teal);
+  padding-top: 7px;
+  text-align: center;
+}
+dialog [role='status']:empty {
+  display: none;
+}
+@media (hover: hover) {
+  .close:hover {
+    background-color: #ffe4a0;
+  }
+  button.row:hover:not(:disabled) {
+    background-color: #ffdb91;
+    border-color: #ac703c;
+  }
+  .primary:hover:not(:disabled) {
+    background-color: #127967;
+  }
+}
+@keyframes bob {
+  to {
+    margin-top: -5px;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0.5;
+    scale: 0.96;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (max-width: 590px), (max-height: 610px) {
+  :root {
+    --gap: 12px;
+    --shadow: 0 2px 0 #ac6839, 0 4px 0 var(--edge), 0 6px 9px #0f475338;
+  }
+  #toast {
+    font-size: 14px;
+  }
+  #fishing {
+    gap: 8px;
+    padding: 10px;
+    font-size: 14px;
+  }
+  #fishing .primary {
+    width: auto;
+    min-width: 78px;
+    margin: 0;
+  }
+  #fishing svg {
+    width: 28px;
+  }
+  #sheet {
+    padding: 16px 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+#fishing .primary {
+  width: auto;
+  white-space: nowrap;
+  min-width: 92px;
+  margin: 0;
+}
+#fishing div {
+  flex: auto;
+  min-width: 112px;
+}
+@media (max-width: 400px) {
+  #fishing > svg {
+    display: none;
+  }
+}
+@media (max-height: 430px) {
+  #fishing {
+    padding: 6px 12px;
+  }
+}
+.reward {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  transform: translate(-50%, -120%);
+  animation: reward 1.18s ease-out both;
+  filter: drop-shadow(0 3px 4px #54231f47);
+}
+@keyframes reward {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-50%, -145%) scale(1.14);
+  }
+  76% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -220%);
+  }
+}
