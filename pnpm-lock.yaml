@@ -64,9 +64,13 @@ importers:
 
   apps/cove/spire-of-tides: {}
 
+  apps/ear-studio/pitch: {}
+
   apps/epoch-studio/epoch: {}
 
   apps/examples/pocket-tarot: {}
+
+  apps/fern-studio/sprout: {}
 
   apps/personal-practice/kaiwa: {}
 
@@ -101,6 +105,8 @@ importers:
   apps/quiet-practice/tide: {}
 
   apps/reading-room/furi-reader: {}
+
+  apps/tidal-press/folio: {}
 
 packages:
 

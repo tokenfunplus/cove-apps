@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sprout</title>
+  <script src="/cove-sdk.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="sprout.js" type="module"></script>
+</head>
+<body>
+  <header>
+    <h1><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M20 37Q21 23 31 11M20 36Q21 25 10 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M21 23Q15 5 38 3Q37 22 21 23" fill="currentColor"/><path d="M18 28Q18 12 2 14Q3 30 18 28" fill="#8fb43b"/></svg>Sprout</h1>
+    <nav aria-label="Garden navigation" data-attr="aria-label" data-zh="日记导航">
+      <button type="button" id="garden" aria-pressed="true"><i data-icon="leaf"></i><span data-zh="我的花园">Garden</span></button>
+      <button type="button" id="journal" aria-pressed="false"><i data-icon="book"></i><span data-zh="浇水日记">Journal</span></button>
+    </nav>
+    <div class="tools">
+      <button type="button" id="language" class="write" disabled aria-label="Switch to Simplified Chinese" data-attr="aria-label" data-zh="切换到英文"><span data-zh="EN">中文</span></button>
+      <button type="button" class="primary write" id="add" disabled><i data-icon="plus"></i><span data-zh="添加植物">Add plant</span></button>
+    </div>
+  </header>
+  <main>
+    <aside role="alert" id="notice" hidden></aside>
+    <div id="toolbar" hidden>
+      <span id="date"></span>
+      <div id="flash" role="status"></div>
+      <button type="button" id="due" aria-pressed="false"></button>
+      <button type="button" id="backfill-open" class="write" hidden><i data-icon="backfill"></i><span data-zh="补记浇水">Log past</span></button>
+    </div>
+    <div id="filtered" hidden>
+      <img class="thumb" id="filtered-art" alt="">
+      <div class="meta"><strong id="filtered-name"></strong><p id="filtered-schedule"></p></div>
+      <button type="button" id="share"><i data-icon="share"></i><span data-zh="分享">Share</span></button>
+      <button id="clear-filter" type="button"><span data-zh="查看全部记录">All entries</span></button>
+    </div>
+    <div id="list"><span data-zh="正在翻开日记…">Opening your garden…</span></div>
+  </main>
+  <dialog id="sharing" aria-labelledby="share-title">
+    <div class="between">
+      <h2 id="share-title" data-zh="分享浇水计划">Share schedule</h2>
+      <button type="button" id="share-cancel" class="round" aria-label="Cancel sharing" data-attr="aria-label" data-zh="取消分享"><i data-icon="close"></i></button>
+    </div>
+    <p id="preview"></p>
+    <p class="hint" id="instructions"></p>
+    <p role="alert" id="share-error" class="danger"></p>
+    <div class="share-buttons">
+      <button type="button" id="review" hidden data-zh="选择附件">Review plants</button>
+      <button type="button" id="draft" class="primary" hidden data-zh="添加到草稿">Add to draft</button>
+    </div>
+  </dialog>
+  <dialog id="backfill" aria-labelledby="backfill-title">
+    <div class="between">
+      <h2 id="backfill-title"><span data-zh="补记浇水">Log past</span></h2>
+      <button type="button" class="round" id="backfill-cancel" aria-label="Cancel entry" data-attr="aria-label" data-zh="取消补记"><i data-icon="close"></i></button>
+    </div>
+    <div id="plant-choices" hidden></div>
+    <fieldset id="backfill-form">
+      <div class="between" id="subject">
+        <img class="thumb" alt="">
+        <div class="meta"><h3></h3><p class="hint"></p></div>
+        <button type="button" id="switch-plant"><span data-zh="更换">Change</span></button>
+      </div>
+      <div class="between date-controls">
+        <label for="backfill-date"><span data-zh="浇水日期">Date</span></label>
+        <input type="text" id="backfill-date" placeholder="YYYY-MM-DD" autocomplete="off" spellcheck="false" aria-describedby="backfill-error backfill-hint">
+        <button type="button" id="yesterday"><span data-zh="昨天">Yesterday</span></button>
+      </div>
+      <div class="between month">
+        <button type="button" class="round" id="previous-month" aria-label="Previous month" data-attr="aria-label" data-zh="上个月">‹</button>
+        <strong id="month" aria-live="polite"></strong>
+        <button type="button" class="round" id="next-month" aria-label="Next month" data-attr="aria-label" data-zh="下个月">›</button>
+      </div>
+      <div class="weekdays" aria-hidden="true"></div>
+      <div id="calendar" role="group" aria-labelledby="month"></div>
+      <div class="legend"><span></span><small data-zh="已浇水">Watered</small></div>
+      <p class="danger" role="alert" id="backfill-error"></p>
+      <p class="hint" aria-live="polite" id="backfill-hint"></p>
+      <button type="button" id="backfill-save" class="primary" disabled><span data-zh="保存补记">Save watering</span></button>
+    </fieldset>
+  </dialog>
+  <dialog id="editor" aria-labelledby="heading">
+    <div class="between"><h2 id="heading"></h2><button type="button" class="round" id="cancel" aria-label="Cancel" data-attr="aria-label" data-zh="取消"><i data-icon="close"></i></button></div>
+    <fieldset>
+      <legend><span data-zh="植物插画">Illustration</span></legend>
+      <div id="kinds"></div>
+    </fieldset>
+    <label for="name"><span data-zh="植物名称">Plant name</span></label>
+    <input id="name" type="text" placeholder="Name your plant" data-attr="placeholder" data-zh="给植物起个名字" maxlength="32" autocomplete="off">
+    <label for="interval"><span data-zh="浇水间隔">Watering interval</span></label>
+    <div class="between spacing"><span><span data-zh="每">Every</span></span><button type="button" id="minus" class="round" aria-label="One day less" data-attr="aria-label" data-zh="减少一天"><i data-icon="minus"></i></button><input id="interval" inputmode="numeric" maxlength="3"><button type="button" id="plus" class="round" aria-label="One day more" data-attr="aria-label" data-zh="增加一天"><i data-icon="plus"></i></button><span id="unit">days</span></div>
+    <p class="hint" id="hint"></p>
+    <div id="confirm" hidden><p data-zh="移除这盆植物和全部浇水记录？此操作无法撤销。">Remove this plant and all its waterings? This cannot be undone.</p><div class="between"><button type="button" id="keep"><span data-zh="保留">Keep plant</span></button><button type="button" class="danger write" id="remove"><span data-zh="确认移除">Remove</span></button></div></div>
+    <p role="alert" class="danger" id="error"></p>
+    <div class="between" id="actions"><button type="button" class="danger write" id="delete"><span data-zh="移除植物">Remove plant</span></button><button type="button" class="primary write" id="save"><span data-zh="保存">Save</span></button></div>
+  </dialog>
+</body>
+</html>

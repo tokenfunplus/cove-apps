@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Folio</title>
+  <script src="/cove-sdk.js"></script>
+  <link rel="stylesheet" href="card.css">
+  <script src="passage.js" defer></script>
+  <script src="card.js" defer></script>
+</head>
+<body>
+  <main>
+    <div id="print" aria-hidden="true"></div>
+    <div class="ribbon">
+      <span id="edition"></span>
+      <button type="button" id="cardType" aria-pressed="false">Aa</button>
+      <div id="pager" hidden>
+        <button type="button" id="cardPrevious">‹</button>
+        <span id="position"></span>
+        <button type="button" id="cardNext">›</button>
+      </div>
+    </div>
+    <blockquote id="passage" tabindex="0" aria-live="polite"></blockquote>
+  </main>
+</body>
+</html>

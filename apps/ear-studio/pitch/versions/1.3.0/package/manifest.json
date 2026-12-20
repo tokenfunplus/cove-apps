@@ -1,0 +1,26 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "ear-studio",
+  "app": "pitch",
+  "name": "Pitch",
+  "version": "1.3.0",
+  "min_host_version": "0.1.0-beta.21",
+  "description": "Train your ear on a pocket synth. Match ten notes, replay missed pairs, track accuracy by key and share a round with Chat.",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": ["chat.attach"],
+  "actions": [{
+    "name": "pitch.results",
+    "description": "Choose a completed ear training round or review",
+    "inputSchema": {"type":"object","properties":{},"additionalProperties":false}
+  }],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "pitch.results",
+    "fields": [
+      {"name":"score","description":"Correct choices divided by the number of questions in this round."},
+      {"name":"answers","description":"Original question number, selected note and correct note, in playback order."}
+    ]
+  },
+  "views": { "page":"index.html", "panel":"index.html", "inline":"inline.html" }
+}

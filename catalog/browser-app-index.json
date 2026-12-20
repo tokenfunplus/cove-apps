@@ -1195,6 +1195,69 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "tidal-press",
+        "app": "folio",
+        "name": "Folio",
+        "description": "Read Markdown with a live outline, find a passage and review one excerpt for Chat.",
+        "version": "1.3.0",
+        "min_host_version": "0.1.0-beta.21",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "files.open",
+          "files.save",
+          "chat.attach"
+        ],
+        "actions": [
+          {
+            "name": "excerpt.current",
+            "description": "Review the one excerpt prepared in this Folio window",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "excerpt.current",
+          "fields": [
+            {
+              "name": "content",
+              "description": "The reader's reviewed passage in plain text."
+            }
+          ]
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.21",
+      "category": "Reading & research",
+      "artwork": "folio",
+      "features": [
+        "Open a local Markdown or text file, paste a draft or start with an illustrated coastal essay.",
+        "Jump between headings, find every match and export a plain-text outline.",
+        "Edit an excerpt before sharing it with Chat. The rest of your document stays in the reader."
+      ],
+      "sections": [
+        "Reader",
+        "Outline and search",
+        "Excerpts"
+      ],
+      "download_url": "/apps/tidal-press/folio/1.3.0.coveapp",
+      "digest": "e3bdfe93ac9bdcec67e038d1141a9d0a08e2cbad250de9b76e10c9b5102ea83a",
+      "source_digest": "f16feb8aef05a118b49c85ed03b1707f30c112df7043fcbfd95dd6d5d4eb7128",
+      "bytes": 659938,
+      "package_blob_path": "mini-app-packages/tidal-press/folio/1.3.0/e3bdfe93ac9bdcec67e038d1141a9d0a08e2cbad250de9b76e10c9b5102ea83a/1.3.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "reading-room",
         "app": "furi-reader",
         "name": "Furi Reader",
@@ -3132,6 +3195,71 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "ear-studio",
+        "app": "pitch",
+        "name": "Pitch",
+        "version": "1.3.0",
+        "min_host_version": "0.1.0-beta.21",
+        "description": "Train your ear on a pocket synth. Match ten notes, replay missed pairs, track accuracy by key and share a round with Chat.",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach"
+        ],
+        "actions": [
+          {
+            "name": "pitch.results",
+            "description": "Choose a completed ear training round or review",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "pitch.results",
+          "fields": [
+            {
+              "name": "score",
+              "description": "Correct choices divided by the number of questions in this round."
+            },
+            {
+              "name": "answers",
+              "description": "Original question number, selected note and correct note, in playback order."
+            }
+          ]
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.21",
+      "category": "Creativity",
+      "artwork": "pitch",
+      "features": [
+        "Listen to a note and find its key on an octave of white keys.",
+        "Compare each missed note with your answer, then practice the ones you missed.",
+        "Track accuracy by key, play freely or share a round with replayable notes in Chat."
+      ],
+      "sections": [
+        "Ear training",
+        "Free play",
+        "Round review"
+      ],
+      "download_url": "/apps/ear-studio/pitch/1.3.0.coveapp",
+      "digest": "64cc490ddbafe39263c24add7d79d593e10a5b6694bfb6bdb70a62c20ce1a42d",
+      "source_digest": "cb8818715e1600f353fef55761eb2b8d7ddde6dd5a3d33fb85f7245575704c05",
+      "bytes": 52896,
+      "package_blob_path": "mini-app-packages/ear-studio/pitch/1.3.0/64cc490ddbafe39263c24add7d79d593e10a5b6694bfb6bdb70a62c20ce1a42d/1.3.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "personal",
         "app": "poco-steps",
         "name": "Poco Steps",
@@ -4496,6 +4624,79 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "fern-studio",
+        "app": "sprout",
+        "name": "Sprout",
+        "description": "An illustrated plant journal. Log waterings, fill in missed dates and share a plant’s schedule with Chat.",
+        "version": "1.3.0",
+        "min_host_version": "0.1.0-beta.21",
+        "entry": "index.html",
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        },
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach"
+        ],
+        "actions": [
+          {
+            "name": "plants.schedule",
+            "description": "Choose plants to share their watering schedules and recent history",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "plants.schedule",
+          "fields": [
+            {
+              "name": "plant",
+              "description": "Plant nickname entered by the user."
+            },
+            {
+              "name": "intervalDays",
+              "description": "Target spacing chosen by the user, in calendar days."
+            },
+            {
+              "name": "nextWatering",
+              "description": "Planned date at the time of review."
+            },
+            {
+              "name": "recentWaterings",
+              "description": "Up to seven recorded dates, newest first."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.21",
+      "category": "Lifestyle",
+      "artwork": "sprout",
+      "features": [
+        "Choose an illustration, give your plant a name and set its watering interval.",
+        "Log a watering, correct a missed date or undo a tap from the garden.",
+        "See which plants are due while you chat and share a dated record of a plant’s recent care."
+      ],
+      "sections": [
+        "Garden",
+        "Watering journal",
+        "Care cards"
+      ],
+      "download_url": "/apps/fern-studio/sprout/1.3.0.coveapp",
+      "digest": "f08b66099f18088d296939ae2a3275e9c9fc66d0c0ee8651c8dae4b782ac2c0e",
+      "source_digest": "a27cc4cab5033dbda1a365463aa308214bd0eef6030e32039553620f0d2700bf",
+      "bytes": 86559,
+      "package_blob_path": "mini-app-packages/fern-studio/sprout/1.3.0/f08b66099f18088d296939ae2a3275e9c9fc66d0c0ee8651c8dae4b782ac2c0e/1.3.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "personal",
         "app": "the-edit",
         "name": "The Edit",
@@ -5470,6 +5671,18 @@
       "personal/pika-roll": [
         "photo-video",
         "design-illustration"
+      ],
+      "fern-studio/sprout": [
+        "habits-wellbeing",
+        "personal-organization"
+      ],
+      "tidal-press/folio": [
+        "reading-companions",
+        "files-conversion"
+      ],
+      "ear-studio/pitch": [
+        "music-audio",
+        "study-review"
       ]
     }
   }
