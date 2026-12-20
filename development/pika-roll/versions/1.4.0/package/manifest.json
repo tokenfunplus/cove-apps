@@ -1,0 +1,16 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "personal",
+  "app": "pika-roll",
+  "name": "Pika Roll",
+  "description": "Take four photos together with natural portrait controls, six travel backdrops and animated face effects. Adjust each side, decorate and print two photo strips.",
+  "version": "1.4.0",
+  "min_host_version": "0.1.0-beta.27",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": ["camera.capture", "speech.speak"],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html"
+  }
+}
