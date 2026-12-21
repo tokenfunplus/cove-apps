@@ -2803,6 +2803,83 @@
           }
         ]
       }
+    },
+    "personal/salt-camera": {
+      "screenshots": {
+        "2.0.1": [
+          {
+            "path": "/mini-apps/personal/salt-camera/2.0.1/collection-64598b7247c5.webp",
+            "width": 1198,
+            "height": 998,
+            "alt": "A Contax T2 illustration beside a coastal railway scene and a shelf of classic cameras.",
+            "caption": "Find your first camera among 36 illustrated models.",
+            "sha256": "64598b7247c5a593c48c3f5bc34bb85bb29f5133d58091d3ed56fb4d804cd064",
+            "bytes": 128142
+          },
+          {
+            "path": "/mini-apps/personal/salt-camera/2.0.1/compare-16f1ca5a210d.webp",
+            "width": 1198,
+            "height": 958,
+            "alt": "A split view of a seaside crossing in monochrome and color.",
+            "caption": "Drag across the same photograph to compare two looks.",
+            "sha256": "16f1ca5a210df7c305321305658215507c41af34b406e3e07de2f1530d8cde1f",
+            "bytes": 218922
+          },
+          {
+            "path": "/mini-apps/personal/salt-camera/2.0.1/film-791e5cca7b7c.webp",
+            "width": 1198,
+            "height": 988,
+            "alt": "A silver camera back with a red shutter and a line of film boxes.",
+            "caption": "Try a film stock on the seaside sample before shooting.",
+            "sha256": "791e5cca7b7c17aed4a75a9f9e53574c9200571a954d5ff133d937db7d2f1036",
+            "bytes": 175644
+          },
+          {
+            "path": "/mini-apps/personal/salt-camera/2.0.1/profile-6dbd42a3a0a4.webp",
+            "width": 1198,
+            "height": 998,
+            "alt": "The Contax T2 profile shows its 1990 Japanese price, a camera photograph and a sample exposure.",
+            "caption": "Look up period prices and open the photographic archive.",
+            "sha256": "6dbd42a3a0a4a91f20c0c5eab8906651d91d68d1dbfd83a771431a69ff57ab32",
+            "bytes": 112664
+          },
+          {
+            "path": "/mini-apps/personal/salt-camera/2.0.1/digital-dc7d2ee5c168.webp",
+            "width": 1198,
+            "height": 988,
+            "alt": "A monochrome train scene in a compact digital viewfinder with a row of camera choices.",
+            "caption": "Switch from film to the compact digital cameras of the early 2000s.",
+            "sha256": "dc7d2ee5c168fb942bff0c617ba89e0752491d852bd40ad30195dca9a020c2db",
+            "bytes": 165766
+          },
+          {
+            "path": "/mini-apps/personal/salt-camera/2.0.1/studio-c7cf506b67c9.webp",
+            "width": 1198,
+            "height": 958,
+            "alt": "A black-and-white railway photograph, a histogram and exposure controls in the darkroom.",
+            "caption": "Read the histogram and adjust exposure without changing the original.",
+            "sha256": "c7cf506b67c9f902eb306542223103db73d5ca0750fd2cbba0b8055ba733b76e",
+            "bytes": 164764
+          },
+          {
+            "path": "/mini-apps/personal/salt-camera/2.0.1/monthly-c12152819691.webp",
+            "width": 1198,
+            "height": 958,
+            "alt": "A magazine cover with a red Salt masthead and a black-and-white seaside photograph.",
+            "caption": "Give the roll a title and lay out a printable photo magazine.",
+            "sha256": "c1215281969131b3ef57aa8f6c1f05ead94ca2406b3f2f8c1f42755ea0b26d65",
+            "bytes": 103736
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/personal/salt-camera/2.0.1/cover-78c877c152cf.webp",
+        "width": 1706,
+        "height": 922,
+        "alt": "A titanium compact camera, a roll of film and two seaside prints beside the Salt Camera wordmark.",
+        "sha256": "78c877c152cf4afe2f1220b37a0e6d3b08f5bce64556d5bacda416dd3b41fd0e",
+        "bytes": 487078
+      }
     }
   }
 }

@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Salt Camera</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="workspace.css" />
+    <link rel="stylesheet" href="darkroom.css" />
+    <link rel="stylesheet" href="edition.css" />
+    <script src="/cove-sdk.js"></script>
+  </head>
+  <body>
+    <div id="salt-lab">
+      <svg
+        aria-hidden="true"
+        width="0"
+        height="0"
+        style="position: absolute; overflow: hidden"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <symbol id="sl-script" viewBox="0 0 128 64">
+            <g
+              stroke="currentColor"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                stroke-width="5.5"
+                d="M39 17C55 4 40 1 23 11C-8 30 49 23 37 43C27 60 -3 61 9 43C13 37 20 35 24 35M67 32C65 20 46 33 45 45C44 57 58 46 67 29C60 42 56 59 76 39C105 10 99 1 92 8C84 14 68 48 78 49C91 51 111 10 111 10C93 46 92 61 122 36"
+              />
+              <path stroke-width="4" d="M95 24Q105 21 125 21" />
+            </g>
+          </symbol>
+          <symbol id="sl-wave" viewBox="0 0 32 32">
+            <circle cx="16" cy="16" r="16" fill="currentColor" />
+            <path
+              d="M6 15q3 -4 10 0t10 0M6 20q3 -4 10 0t10 0"
+              stroke="white"
+              fill="none"
+              stroke-width="2.3"
+              stroke-linecap="round"
+            />
+          </symbol>
+          <symbol id="sl-date" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="16" rx="3" />
+            <path d="M8 3v4m8-4v4M3 10h18M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1" />
+          </symbol>
+          <symbol id="sl-grid" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <path d="M9 3v18M15 3v18M3 9h18M3 15h18" />
+          </symbol>
+          <symbol id="sl-cam" viewBox="0 0 24 24">
+            <path
+              d="M5 6h2l1.5-2h7L17 6h2q3 0 3 3v8q0 3-3 3H5q-3 0-3-3V9q0-3 3-3Z"
+            />
+            <circle cx="12" cy="13" r="4.2" />
+            <path d="M18.5 9h.1" />
+          </symbol>
+          <symbol id="sl-bat" viewBox="0 0 26 14">
+            <rect
+              x="1"
+              y="1"
+              rx="2"
+              width="21"
+              height="12"
+              stroke-width="1.5"
+            />
+            <path d="M25 5v4" />
+            <path
+              fill="currentColor"
+              stroke="none"
+              d="M3.5 3.5h4v7h-4zM9.5 3.5h4v7h-4zM15.5 3.5h4v7h-4z"
+            />
+          </symbol>
+          <symbol id="sl-x" viewBox="0 0 24 24">
+            <path d="m6 6 12 12m0-12L6 18" />
+          </symbol>
+          <filter id="sl-noise">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency=".75"
+              numOctaves="3"
+              stitchTiles="stitch"
+            />
+          </filter>
+        </defs>
+      </svg>
+
+      <div id="sl-club">
+        <header class="cc-top">
+          <div class="cc-brand">
+            <svg width="24" height="24"><use href="#sl-wave" /></svg
+            ><svg width="65" height="34"><use href="#sl-script" /></svg
+            ><strong lang="ja">&#20889;&#30495;&#39208;</strong
+            ><small>SALT　PHOTO　SERVICE</small>
+          </div>
+          <nav aria-label="Salt Camera">
+            <button data-view="hall">Collection</button
+            ><button data-view="compare">Compare</button
+            ><button data-view="camera">Camera</button
+            ><button data-view="room">Studio</button>
+            <button data-view="journal">Monthly</button>
+          </nav>
+          <button data-view="phone" class="cc-pair">
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <rect x="5" y="2" width="14" height="20" rx="3" />
+              <path d="M10 18.6h4" /></svg
+            >Phone
+          </button>
+          <button
+            id="cc-lang"
+            class="choice"
+            aria-haspopup="dialog"
+            aria-label="Language"
+          ></button>
+        </header>
+        <main class="cc-main">
+          <section id="sl-hall" aria-label="Camera collection">
+            <div class="cc-cover">
+              <div class="cc-title">
+                <div>
+                  <small id="cc-origin"></small>
+                  <h2 id="cc-name"></h2>
+                </div>
+                <button data-go="save" aria-label="Favorite">☆</button>
+              </div>
+              <button
+                class="cc-portrait"
+                data-go="details"
+                aria-label="Camera profile"
+              ></button>
+              <div class="cc-foot">
+                <button data-go="details" class="archive-entry">
+                  Photos & price</button
+                ><span></span>
+              </div>
+            </div>
+            <div class="museum-links">
+              <button data-go="timeline">Timeline</button><i></i
+              ><button data-go="blind">Blind test</button>
+            </div>
+            <div class="cc-salon">
+              <div class="cc-heading">
+                <h2>Cameras</h2>
+                <small id="cc-total">36</small>
+
+                <button class="cc-ai" data-go="guide">Find a camera</button>
+              </div>
+              <div class="cc-tabs" aria-label="Camera categories"></div>
+              <div class="cc-case">
+                <div class="cc-shelf"></div>
+                <div class="cc-shelf"></div>
+                <div class="cc-empty" hidden>
+                  Star a camera to keep it here.
+                </div>
+              </div>
+              <div class="cc-pages">
+                <button data-go="back" aria-label="Previous page">‹</button
+                ><span></span
+                ><button data-go="next" aria-label="Next page">›</button>
+              </div>
+            </div>
+            <article class="cc-bio" aria-label="Camera profile">
+              <button id="cc-photo" data-go="cycle" aria-label="Next photo">
+                <canvas></canvas><span></span>
+              </button>
+              <div class="cc-caption">
+                <span></span>
+                <div class="cc-dots"></div>
+              </div>
+              <p id="cc-history"></p>
+              <dl class="cc-pros">
+                <dt>Best for</dt>
+                <dd></dd>
+                <dt>Limits</dt>
+                <dd></dd>
+              </dl>
+              <div class="cc-cta">
+                <button class="cc-soft" data-go="versus">Compare</button
+                ><button class="cc-hot" data-go="take">Use camera</button>
+              </div>
+            </article>
+          </section>
+          <section id="sl-compare" aria-label="Compare looks" hidden>
+            <div class="cc-line">
+              <h2>Compare</h2>
+              <div class="cc-picks"></div>
+              <button data-go="swap" class="cc-soft">Swap</button>
+            </div>
+            <div class="cc-comparison">
+              <canvas class="b-side"></canvas><canvas class="a-side"></canvas>
+              <div class="cc-cut"><span>‹ ›</span></div>
+              <b class="left-id">A</b><b class="right-id">B</b>
+              <div
+                class="divider"
+                aria-label="Drag to compare the two looks"
+              ></div>
+            </div>
+            <div class="cc-selectors">
+              <div>
+                <button
+                  class="choice"
+                  aria-haspopup="dialog"
+                  aria-label="Left camera"
+                ></button
+                ><button data-go="takeA" class="cc-hot">Use A</button>
+                <p></p>
+              </div>
+              <div>
+                <button
+                  class="choice"
+                  aria-haspopup="dialog"
+                  aria-label="Right camera"
+                ></button
+                ><button data-go="takeB" class="cc-hot">Use B</button>
+                <p></p>
+              </div>
+            </div>
+          </section>
+          <section id="sl-camera" aria-label="Camera" hidden>
+            <div class="cc-line">
+              <button class="cc-link" data-go="choose"></button>
+              <div class="cc-toggle">
+                <button data-mode="0">Film</button
+                ><button data-mode="1">Digital</button>
+              </div>
+              <div class="cc-options">
+                <button data-go="import" class="cc-soft">Import</button
+                ><button class="cc-soft" data-go="proof">Studio</button>
+              </div>
+            </div>
+            <div class="camera-strip">
+              <button data-go="cabinet">
+                <b>Film & lens</b><span id="stock-summary"></span></button
+              ><button id="film-control"></button><button id="sound"></button
+              ><button id="countdown"></button
+              ><button class="switch" id="continuous">Keep shooting</button>
+            </div>
+            <section aria-label="Film rangefinder" id="cc-analog">
+              <div
+                class="sc-app analog"
+                aria-label="Film rangefinder"
+                data-camera="analog"
+              >
+                <div class="housing">
+                  <div class="crown"></div>
+                  <div class="plate">
+                    <div class="optic"><div></div></div>
+                    <div class="led"></div>
+                    <div class="maker">
+                      <svg class="wave"><use href="#sl-wave" /></svg
+                      ><svg class="logo"><use href="#sl-script" /></svg
+                      ><span>S-35</span>
+                    </div>
+                    <div class="meter">
+                      <span>ISO <b class="isoval">200</b></span
+                      ><strong data-count>08</strong
+                      ><small id="film-limit">/36</small>
+                    </div>
+                    <div class="screw"></div>
+                  </div>
+                  <div class="bodypiece">
+                    <svg class="grain" aria-hidden="true">
+                      <rect
+                        width="100%"
+                        height="100%"
+                        filter="url(#sl-noise)"
+                      />
+                    </svg>
+                    <div class="ridges"></div>
+                    <div class="bezel">
+                      <div class="screen">
+                        <div class="sample mainpic"><canvas></canvas></div>
+                        <div class="vignette"></div>
+                        <div class="gridlines" hidden></div>
+                        <div class="crosshair">
+                          <i></i><i></i><i></i><i></i><span></span>
+                        </div>
+                        <div class="readouts">
+                          <span class="af">AF-S</span
+                          ><svg class="ico"><use href="#sl-bat" /></svg>
+                        </div>
+                        <div class="filmdata"></div>
+                        <div class="datestamp"></div>
+                      </div>
+                    </div>
+                    <div class="grip">
+                      <div class="s-release">
+                        <button
+                          data-act="shoot"
+                          class="release"
+                          aria-label="Release shutter"
+                          title="Release shutter"
+                        ></button>
+                        <span>SHUTTER</span>
+                      </div>
+                      <div class="dial">
+                        <div class="dialface"><div class="dialmark"></div></div>
+                        <button data-act="minus" aria-label="Decrease exposure">
+                          −
+                        </button>
+                        <div class="evbadge">EV<b class="evnum">0.0</b></div>
+                        <button data-act="plus" aria-label="Increase exposure">
+                          +
+                        </button>
+                      </div>
+                      <div class="switches">
+                        <button data-act="grid" aria-label="Grid" title="Grid">
+                          <svg class="ico"><use href="#sl-grid" /></svg>
+                        </button>
+                        <button
+                          data-act="stamp"
+                          aria-label="Date stamp"
+                          title="Date stamp"
+                        >
+                          <svg class="ico"><use href="#sl-date" /></svg>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="sole"></div>
+                </div>
+                <div class="rolls" role="group" aria-label="Change film">
+                  <button
+                    data-style="0"
+                    style="--tin: #5bb8ad; --strip: #226358"
+                  >
+                    <span class="can"><i>Salt</i><b>200</b></span
+                    ><span>Sea<small>SEA 200</small></span>
+                  </button>
+                  <button
+                    data-style="1"
+                    style="--tin: #f7b837; --strip: #b33d19"
+                  >
+                    <span class="can"><i>Salt</i><b>400</b></span
+                    ><span>Sun<small>SUN 400</small></span>
+                  </button>
+                  <button
+                    data-style="2"
+                    style="--tin: #e6929e; --strip: #833853"
+                  >
+                    <span class="can"><i>Salt</i><b>160</b></span
+                    ><span>Pink<small>PINK 160</small></span>
+                  </button>
+                  <button
+                    data-style="3"
+                    style="--tin: #acb0b1; --strip: #313137"
+                  >
+                    <span class="can"><i>Salt</i><b>400</b></span
+                    ><span>Mono<small>MONO 400</small></span>
+                  </button>
+                  <div class="split"></div>
+                  <button class="album" data-act="album" aria-label="Roll">
+                    <span class="miniprint"
+                      ><span class="sample"><canvas></canvas></span></span
+                    ><span>Roll</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+            <section aria-label="Y2K digital" id="cc-digital" hidden>
+              <div
+                class="sc-app digital"
+                aria-label="Y2K digital"
+                data-camera="digital"
+              >
+                <div class="screen">
+                  <div class="sample mainpic"><canvas></canvas></div>
+                  <div class="vignette"></div>
+                  <div class="gridlines" hidden></div>
+                  <div class="crosshair"><i></i><i></i><i></i><i></i></div>
+                </div>
+                <div class="digibar">
+                  <div class="digilogo">SALT<span>✳</span><em>DIGITAL</em></div>
+                  <div class="digitalinfo">
+                    <span>HQ</span><b>[<span data-count>008</span>]</b
+                    ><svg class="ico"><use href="#sl-bat" /></svg>
+                  </div>
+                </div>
+                <div class="digiopts">
+                  <button data-act="grid" aria-label="Grid" title="Grid">
+                    <svg class="ico"><use href="#sl-grid" /></svg>
+                  </button>
+                  <button
+                    data-act="stamp"
+                    aria-label="Date stamp"
+                    title="Date stamp"
+                  >
+                    <svg class="ico"><use href="#sl-date" /></svg>
+                  </button>
+                </div>
+                <div class="fader">
+                  <span>+</span>
+                  <div class="scale">
+                    <div
+                      class="evslide"
+                      aria-label="Exposure compensation"
+                    ></div>
+                  </div>
+                  <span>−</span>
+                  <span class="eval">EV <b class="evnum">0.0</b></span>
+                </div>
+                <div class="dcontrols">
+                  <button
+                    data-act="zoom"
+                    aria-label="Digital zoom"
+                    class="zoom"
+                  >
+                    1×
+                  </button>
+                  <button
+                    data-act="shoot"
+                    class="release"
+                    aria-label="Release shutter"
+                    title="Release shutter"
+                  ></button>
+                  <button
+                    data-act="album"
+                    class="dgal"
+                    aria-label="Roll"
+                    title="Roll"
+                  >
+                    <span class="sample"><canvas></canvas></span>
+                  </button>
+                </div>
+                <div class="datestamp"></div>
+                <div class="digidock">
+                  <div class="digitype">
+                    <div><i></i> SALT <span>· DIGITAL</span></div>
+                    <strong>DC-07</strong>
+                  </div>
+                  <div
+                    class="digicams"
+                    role="group"
+                    aria-label="Change digital look"
+                  >
+                    <button data-style="0" style="--paint: #b7d8f4">
+                      <span class="dc"><i></i><b></b></span><span>Sky</span>
+                    </button>
+                    <button data-style="1" style="--paint: #f9b6ca">
+                      <span class="dc"><i></i><b></b></span><span>Peach</span>
+                    </button>
+                    <button data-style="2" style="--paint: #d7d6cf">
+                      <span class="dc"><i></i><b></b></span><span>True</span>
+                    </button>
+                    <button data-style="3" style="--paint: #cf4842">
+                      <span class="dc"><i></i><b></b></span><span>Dusk</span>
+                    </button>
+                    <button data-style="4" style="--paint: #585962">
+                      <span class="dc"><i></i><b></b></span><span>Night</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <div id="last-shots"></div>
+            <div class="shoot-options">
+              <b id="film-counter"></b><span id="shoot-note"></span
+              ><button class="cc-link" data-go="library">Roll</button
+              ><button id="burst" class="switch" aria-pressed="false">
+                Three shots
+              </button>
+            </div>
+          </section>
+          <section id="sl-room" aria-label="Studio Digital darkroom" hidden>
+            <div class="cc-darkroom">
+              <div class="cc-line">
+                <div class="cc-negative"></div>
+                <button class="cc-soft" data-go="import">Import</button
+                ><button class="cc-soft" data-go="original">Original</button>
+              </div>
+              <div class="edit-status">
+                <span id="photo-state"></span
+                ><button id="undo" data-go="undo">Undo</button
+                ><button id="redo" data-go="redo">Redo</button
+                ><button data-go="versions">Versions</button>
+              </div>
+              <div class="cc-lighttable">
+                <canvas id="cc-print" aria-label="Print preview"></canvas>
+              </div>
+              <div class="cc-proofrow">
+                <div class="cc-picks"></div>
+                <button data-go="library" class="cc-soft">Roll</button
+                ><button class="cc-soft" data-go="shotlist">
+                  Proofs <span>0</span>
+                </button>
+              </div>
+            </div>
+            <div class="cc-desk">
+              <div class="cc-heading">
+                <h2>Studio</h2>
+                <button class="cc-link" data-go="reset">Reset</button>
+              </div>
+              <div class="cc-toggle">
+                <button data-desk="0">Develop</button
+                ><button data-desk="1">Print</button
+                ><button data-desk="2">AI review</button>
+              </div>
+              <div class="cc-tools">
+                <button
+                  class="cc-hist"
+                  data-go="zebra"
+                  aria-label="Toggle luminance warnings"
+                  title="Show highlight and shadow warnings"
+                >
+                  <canvas width="500" height="124"></canvas><small></small>
+                </button>
+                <div class="hist-options">
+                  <button data-go="channels">RGB</button
+                  ><button data-go="curves">Tone curve</button
+                  ><button data-go="pixels">1:1 view</button>
+                </div>
+                <div class="cc-knobs"></div>
+                <div class="advanced">
+                  <button data-go="cabinet">Film & lens</button
+                  ><button data-go="develop">Color & texture</button
+                  ><button data-go="match">Match a photo</button
+                  ><button data-go="recipes">Recipes</button>
+                </div>
+                <div class="cc-recipes">
+                  <button class="cc-soft" data-go="memorize">Save recipe</button
+                  ><button data-go="apply" class="cc-soft">Apply recipe</button>
+                </div>
+              </div>
+              <div class="cc-tools" hidden>
+                <div class="cc-kicker">Layout</div>
+                <div class="cc-frames">
+                  <button data-frameid="0">Full bleed</button
+                  ><button data-frameid="1">Instant</button
+                  ><button data-frameid="2">Cinema</button
+                  ><button data-frameid="3">Strip</button>
+                </div>
+                <div class="line-edit">
+                  Crop<button
+                    id="crop"
+                    class="choice"
+                    aria-haspopup="dialog"
+                  ></button>
+                </div>
+                <button class="cc-soft" data-go="reframe">Reframe</button
+                ><button class="cc-soft" data-go="arrange">
+                  Arrange strip
+                </button>
+                <div class="cc-material">
+                  <div class="cc-kicker">Paper</div>
+                  <div class="cc-papers"></div>
+                  <label class="cc-kicker" for="cc-handwrite">Caption</label
+                  ><input id="cc-handwrite" type="text" maxlength="30" />
+                </div>
+                <button
+                  id="cc-stamped"
+                  class="cc-date switch"
+                  aria-pressed="false"
+                >
+                  Date stamp
+                </button>
+              </div>
+              <div class="cc-tools" hidden id="review-tools">
+                <div class="review-group">
+                  <button data-go="review" class="cc-soft">
+                    Local critique</button
+                  ><button data-go="rank" class="cc-soft">Select shots</button>
+                </div>
+                <div class="advanced">
+                  <button data-go="match">Match a photo</button
+                  ><button data-go="inspire">Suggest a look</button>
+                </div>
+                <div id="analysis"></div>
+                <label for="notes">Field notes</label
+                ><textarea id="notes" rows="3" maxlength="400"></textarea>
+                <div class="review-group">
+                  <button data-go="voice" class="cc-soft">Voice note</button
+                  ><button data-go="ocr" class="cc-soft">Read text</button>
+                </div>
+              </div>
+              <div class="export-row">
+                <button class="cc-soft" data-go="export">Export</button
+                ><button class="cc-hot" data-go="print">Save proof</button>
+              </div>
+            </div>
+          </section>
+          <section id="sl-journal" hidden></section>
+          <section id="sl-phone" hidden>
+            <div id="connection"></div>
+            <div id="inbox"></div>
+          </section>
+        </main>
+        <div id="film-motion" aria-live="polite" hidden></div>
+        <div id="veil" hidden></div>
+        <div
+          role="dialog"
+          id="popup"
+          aria-modal="true"
+          aria-labelledby="sheet-name"
+          hidden
+        >
+          <div class="popup-title">
+            <h2 id="sheet-name"></h2>
+            <button data-go="close" aria-label="Close">×</button>
+          </div>
+          <div id="popup-body"></div>
+        </div>
+        <div class="cc-notice" role="status" aria-live="polite" hidden></div>
+      </div>
+    </div>
+
+    <input
+      id="photos"
+      type="file"
+      hidden
+      multiple
+      accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+    />
+    <script src="catalog.js"></script>
+    <script src="locales.js"></script>
+    <script src="store.js"></script>
+    <script src="photo.js"></script>
+    <script src="controls.js"></script>
+    <script src="darkroom-i18n.js"></script>
+    <script src="darkroom.js"></script>
+    <script src="negatives.js"></script>
+    <script src="plates.js"></script>
+    <script src="history.js"></script>
+    <script src="archive-codes.js"></script>
+    <script src="archive.js"></script>
+    <script src="edition.js"></script>
+    <script src="assistant.js"></script>
+    <script src="edition-i18n.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
