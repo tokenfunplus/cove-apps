@@ -2014,6 +2014,67 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "forma-id",
+        "name": "Forma ID",
+        "version": "1.4.0",
+        "min_host_version": "0.1.0-beta.21",
+        "description": "Crop a portrait, change the background and prepare ID photos or print sheets on this device. Review a size and photo proof in Chat.",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach"
+        ],
+        "actions": [
+          {
+            "name": "photo.proof",
+            "description": "Review the current cropped portrait preview and size details from this window.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "photo.proof",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Size, background, output and print details for one reviewed photo proof."
+            }
+          ]
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.21",
+      "category": "Creativity",
+      "artwork": "forma-id",
+      "features": [
+        "Change the background to a color, gradient or image. Zoom in up to 4× to check and refine hair and clothing edges.",
+        "Search 36 presets by country, document or size. Paste a size or preview a custom crop in millimeters, inches or pixels.",
+        "Check framing and crop resolution, set a JPEG size limit, print a 4 × 6 inch sheet, or review a saved proof in Chat."
+      ],
+      "sections": [
+        "Country & size",
+        "Background",
+        "Layout"
+      ],
+      "download_url": "/apps/cove/forma-id/1.4.0.coveapp",
+      "digest": "6d28d8418b051b3d8d4f6babb9566deb567eadef10eef8543f22442b4660f5bb",
+      "source_digest": "d1fd6bc7f4b39b9ff1ac8146d728310b5fbff6d47abad60591314ab719530a7b",
+      "bytes": 990522,
+      "package_blob_path": "mini-app-packages/cove/forma-id/1.4.0/6d28d8418b051b3d8d4f6babb9566deb567eadef10eef8543f22442b4660f5bb/1.4.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "reading-room",
         "app": "furi-reader",
         "name": "Furi Reader",
@@ -7275,6 +7336,10 @@
       "cove/foldwalk": [
         "travel",
         "tasks-planning"
+      ],
+      "cove/forma-id": [
+        "photo-video",
+        "files-conversion"
       ],
       "cove/guilie": [
         "files-conversion"
