@@ -1,0 +1,86 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "receipt-ledger",
+  "name": "Receipt Ledger",
+  "description": "Review receipt text, record exact amounts, and export a local expense ledger.",
+  "version": "0.3.0",
+  "min_host_version": "0.1.0-beta.17",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "ai.generate",
+    "chat.attach",
+    "files.save",
+    "files.open",
+    "images.extractText"
+  ],
+  "actions": [
+    {
+      "name": "entries.recent",
+      "description": "Choose recent receipt ledger records",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "receipt.add",
+      "description": "Save a reviewed receipt",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "merchant": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1
+          },
+          "date": {
+            "type": "string",
+            "maxLength": 10,
+            "minLength": 1
+          },
+          "amount": {
+            "type": "string",
+            "maxLength": 16,
+            "minLength": 1
+          },
+          "currency": {
+            "type": "string",
+            "maxLength": 3,
+            "minLength": 1
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 70
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 600
+          }
+        },
+        "required": [
+          "merchant",
+          "date",
+          "amount",
+          "currency"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "entries.recent",
+    "fields": [
+      {
+        "name": "content",
+        "description": "A bounded excerpt of a reviewed saved entry."
+      }
+    ]
+  },
+  "views": {
+    "panel": "index.html"
+  }
+}

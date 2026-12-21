@@ -160,6 +160,26 @@
             "sha256": "ece0693c0169dc23a7742745c6f0e9858b181ac98decacf803e5e60122ac3f61",
             "bytes": 13402
           }
+        ],
+        "0.3.0": [
+          {
+            "path": "/mini-apps/cove/receipt-ledger/0.3.0/ledger-52ee40427ed4.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A pasted North Pier Printworks receipt totals USD 184.80 beside five recent expenses.",
+            "caption": "Check the line items and tax on a pasted receipt.",
+            "sha256": "52ee40427ed47b7c9bca188bae0074cd1244c1b3c124253a31d7405fdf2c8823",
+            "bytes": 83034
+          },
+          {
+            "path": "/mini-apps/cove/receipt-ledger/0.3.0/review-0c3e7820d89f.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "The dark review form shows the print shop, date, USD total, category and notes beside the CSV export controls.",
+            "caption": "Reopen a receipt saved from Cove Tasks and export the ledger as CSV.",
+            "sha256": "0c3e7820d89fd392cc34f8687ef08e57c1954d83e3bc8061953ea2237bbd966c",
+            "bytes": 60820
+          }
         ]
       }
     },
@@ -1366,6 +1386,44 @@
             "sha256": "cf78f09e187b85ce2e9d0fcd2da65fb47418fbb8a44bf2c948886f2b2d04ee3c",
             "bytes": 20042
           }
+        ],
+        "0.7.0": [
+          {
+            "path": "/mini-apps/cove/calca/0.7.0/notebook-f031629e948a.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Calca adds lodging, a guide, passes and meals for an eight-person alpine retreat. The sheet totals $3,576, or $447 per person.",
+            "caption": "Change the group size or number of nights to see how much each guest would pay.",
+            "sha256": "f031629e948a63817721a945f16a1be7f17b876dc3390186b2eaedaa470db4c8",
+            "bytes": 163934
+          },
+          {
+            "path": "/mini-apps/cove/calca/0.7.0/task-prompt-7a6ec3689a93.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "An editable prompt asks Calca to compare a three-night stay for eight, ten or twelve people. The Generate button awaits approval.",
+            "caption": "Review the amounts from Cove Tasks and edit the request before choosing Generate.",
+            "sha256": "7a6ec3689a93061f94c5c257abddb4547833bb3de77d214213b79a822ed067ee",
+            "bytes": 219918
+          },
+          {
+            "path": "/mini-apps/cove/calca/0.7.0/compare-187604a22c66.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A dark comparison table shows only the five values that change across three group sizes. The per-person costs are $447, $396 and $362.",
+            "caption": "Filter out fixed costs to see what changes as more guests join.",
+            "sha256": "187604a22c66914a9dd489d253f0d06624a66ea9d32a2a0959110d5b345532b3",
+            "bytes": 56618
+          },
+          {
+            "path": "/mini-apps/cove/calca/0.7.0/card-preview-e7db631304d5.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Calca previews a Chat card with three per-person costs. The twelve-person option saves $85 per guest against the eight-person baseline.",
+            "caption": "Preview the comparison card and check the savings before sharing in Chat.",
+            "sha256": "e7db631304d5524f9cfe9a01351709c1e08aaeb00c8461a6a1bd78afb580c91a",
+            "bytes": 57848
+          }
         ]
       }
     },
@@ -1534,6 +1592,44 @@
             "caption": "Reopen the original plan and try a change before reviewing it against your live day.",
             "sha256": "351858197da5ae335bc92f8a781bb66e35c1c17fba5ef747ac85037975e811dc",
             "bytes": 184656
+          }
+        ],
+        "0.1.9": [
+          {
+            "path": "/mini-apps/cove/dayflow/0.1.9/timeline-5af194ccecb2.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "An afternoon timeline with a design review, project notes, a print studio call and a fixed 17:20 train. Three unscheduled tasks sit beside the calendar.",
+            "caption": "See the 25-minute gap before the train and which inbox tasks could fit.",
+            "sha256": "5af194ccecb23e770fde25e5d811cfaf2a267d30ed9f41553785a53213397219",
+            "bytes": 254310
+          },
+          {
+            "path": "/mini-apps/cove/dayflow/0.1.9/proposal-3cb984491174.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Dayflow’s New task editor with a proposed packaging design review on December 16 at 15:00 for 60 minutes.",
+            "caption": "Check an event from Cove Tasks, adjust the time or duration, then save it to your day.",
+            "sha256": "3cb9844911740dc62bf47ca6b37b78821949adbdf4b056c8f5700d2c01175471",
+            "bytes": 315242
+          },
+          {
+            "path": "/mini-apps/cove/dayflow/0.1.9/replan-2ac601083f3f.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Three possible schedules for a review extended by 15 minutes. The highlighted plan shifts project notes and a call while the train stays at 17:20.",
+            "caption": "Compare ways to give a meeting more time before applying any changes.",
+            "sha256": "2ac601083f3fd7cc94f5dee937e92cd6f3390992ba9968db5f6a1f0e57869766",
+            "bytes": 96056
+          },
+          {
+            "path": "/mini-apps/cove/dayflow/0.1.9/focus-2719c66da6a8.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "The Now view in dark mode shows 30 minutes left in the design review, the next two tasks and time remaining before the train.",
+            "caption": "Run a timer for the current task and see what comes next.",
+            "sha256": "2719c66da6a84c3ba35d2f62049aa1a3294ba7d778cbdacfc094989fbf970662",
+            "bytes": 313164
           }
         ]
       },

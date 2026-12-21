@@ -1,0 +1,579 @@
+.ticket {
+  --cardpad: clamp(12px, 3vw, 22px);
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 10px var(--cardpad) 8px;
+  background: var(--paper);
+  color: var(--ink);
+  container-type: inline-size;
+}
+body:not(.inline) .ticket {
+  margin: 24px auto 0;
+  max-width: 580px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+}
+.preview-hint {
+  font-size: 13px;
+  line-height: 1.5;
+  max-width: 560px;
+  margin: 14px auto;
+  padding: 0 12px;
+  color: var(--muted);
+}
+.ticket [hidden] {
+  display: none !important;
+}
+.ticket-heading,
+.ticket-footer,
+.ledger-head,
+.ledger-info,
+.pager,
+.ledger-pairs,
+.ledger-info label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ticket-heading {
+  margin-bottom: 8px;
+  height: 32px;
+}
+.ticket-heading i {
+  display: grid;
+  place-items: center;
+  color: var(--blue);
+}
+.ticket-heading h2 {
+  font: 600 15px/1.25 system-ui;
+  letter-spacing: -0.4px;
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.ticket-heading .square {
+  width: 30px;
+  height: 30px;
+}
+.ticket-heading .square svg {
+  width: 16px;
+}
+.ticket #scenario {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 0 14px;
+  padding: 14px 16px 12px;
+  background: linear-gradient(
+    112deg,
+    var(--panel),
+    color-mix(in srgb, var(--soft) 70%, var(--paper))
+  );
+  border-color: var(--soft);
+  border-radius: 14px;
+}
+.ticket .summary {
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+.ticket .summary span,
+.ticket .axis,
+.ticket-label span,
+.fit {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ticket .summary span {
+  font-size: 12px;
+  line-height: 18px;
+}
+.ticket .summary strong {
+  font-size: clamp(24px, 6cqw, 36px);
+  line-height: 38px;
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+.ticket .summary small,
+.ticket .summary small:not(:empty) {
+  position: static;
+  display: block;
+  height: 17px;
+  line-height: 17px;
+  color: var(--blue);
+  font-weight: 500;
+  font-size: 12px;
+  margin: 0;
+}
+.ticket #graph {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+.ticket #graph svg {
+  height: 69px;
+  max-width: 100%;
+}
+.ticket #graph .axis {
+  display: flex;
+  font-size: 10px;
+  gap: 4px;
+}
+.ticket .axis span {
+  max-width: none;
+}
+.ticket #graph:empty {
+  display: none;
+}
+.ticket #scenario:has(#graph:empty) .summary,
+.ticket .hint {
+  grid-column: 1/-1;
+}
+.ticket .sliders:not(:empty) {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--blue) 13%, transparent);
+  padding-top: 12px;
+}
+.ticket .knob {
+  min-width: 0;
+  gap: 5px 3px;
+  margin: 0;
+  font-size: 13px;
+}
+.ticket .knob:only-child {
+  grid-column: 1/-1;
+}
+.ticket .exact {
+  font-size: 12px;
+  max-width: 126px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.ticket .ticket-footer {
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 5px;
+  min-height: 31px;
+}
+.ticket .drill,
+.pager button,
+.ledger-pairs button {
+  color: var(--blue);
+  font-size: 12px;
+  gap: 6px;
+  padding: 6px;
+}
+.ticket .drill {
+  margin-left: -5px;
+}
+.ticket .drill svg,
+.pager svg {
+  width: 15px;
+  height: 15px;
+}
+.ticket-plans {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+}
+.ticket-plan {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 24px 1fr minmax(108px, 26%) minmax(85px, 21%);
+  gap: 10px;
+  min-height: 60px;
+  padding: 8px 14px;
+}
+.ticket-plan + .ticket-plan {
+  border-top: 1px solid var(--line);
+}
+.ticket-plan.baseline {
+  background: var(--panel);
+}
+.ticket-plan > b {
+  background: var(--soft);
+  color: var(--blue);
+  border-radius: 7px;
+  text-align: center;
+  line-height: 25px;
+  font-size: 12px;
+}
+.ticket-label {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+.ticket-plan strong,
+.ticket-plan small {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.ticket-plan strong {
+  font-size: clamp(16px, 3.4cqw, 21px);
+  font-weight: 600;
+  letter-spacing: -0.6px;
+}
+.ticket-plan small {
+  font-size: 12px;
+  color: var(--blue);
+}
+.ticket-plan.baseline small {
+  color: var(--muted);
+}
+.meter {
+  height: 4px;
+  background: var(--line);
+  border-radius: 4px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+  border-radius: inherit;
+}
+.baseline .meter i {
+  opacity: 0.52;
+}
+.ledger-head,
+.ledger-info,
+.pager {
+  justify-content: space-between;
+}
+.ledger-info {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 8px 0;
+}
+.ledger-pairs button.selected {
+  background: var(--soft);
+}
+.ledger-body {
+  max-height: 200px;
+  overflow: auto;
+}
+.source-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 45px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  padding: 7px 0;
+  overflow-wrap: anywhere;
+}
+.source-row > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px 15px;
+  max-width: 65%;
+}
+.source-row b {
+  font: 500 12px var(--mono);
+  text-align: right;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.source-row b i {
+  font: 600 11px system-ui;
+  color: var(--blue);
+  margin-right: 4px;
+}
+.ledger-info input {
+  accent-color: var(--blue);
+}
+.pager {
+  border-top: 1px solid var(--line);
+  padding: 4px 0;
+}
+@container (max-width:440px) {
+  .ticket #scenario {
+    padding: 10px;
+    gap: 0 8px;
+    border-radius: 11px;
+  }
+  .ticket #graph svg {
+    height: 48px;
+  }
+  .ticket #graph .axis {
+    display: none;
+  }
+  .ticket .summary strong {
+    line-height: 31px;
+  }
+  .ticket .sliders:not(:empty) {
+    display: flex;
+    flex-direction: column;
+    margin-top: 9px;
+    padding-top: 8px;
+    gap: 6px;
+  }
+  .ticket .knob {
+    grid-template-columns: minmax(0, 1fr) minmax(44px, 1.3fr) auto;
+    gap: 8px;
+    min-height: 31px;
+  }
+  .ticket input[type="range"] {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .ticket .exact {
+    grid-column: 3;
+    max-width: 100px;
+  }
+  .ticket .choose select {
+    font-size: 12px;
+  }
+  .ticket-plan {
+    grid-template-columns: 21px minmax(0, 1fr) 44%;
+    gap: 1px 9px;
+    padding: 7px 10px;
+    min-height: 55px;
+  }
+  .ticket-plan > b,
+  .ticket-label {
+    grid-row: 1/3;
+  }
+  .ticket-plan small {
+    grid-row: 2;
+    grid-column: 3;
+    font-size: 11px;
+  }
+  .ticket-label {
+    font-size: 12px;
+  }
+  .ticket-heading {
+    gap: 4px;
+  }
+  .ticket .knob > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .source-row {
+    font-size: 12px;
+  }
+}
+.ticket .summary,
+.ticket .summary > * {
+  min-width: 0;
+}
+.ticket .summary .expression {
+  color: var(--ink);
+  font: 13px/1.5 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.ticket #scenario:not(:has(.knob)) .summary small:empty,
+.ticket:not(:has(.knob)) [data-do="reset"] {
+  display: none;
+}
+.ticket .summary .expression + strong {
+  margin-top: 6px;
+}
+.ticket .knob > span {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.ticket .axis span {
+  flex-shrink: 0;
+}
+.ticket .axis b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 400;
+}
+.ticket .summary strong.lengthy {
+  font-size: clamp(19px, 4.5cqw, 28px);
+}
+.ticket .ledger-body {
+  max-height: 178px;
+  overscroll-behavior: contain;
+}
+.ticket .pager button {
+  min-height: 32px;
+}
+@container (max-width:520px) {
+  .ticket #scenario:has(.lengthy) #graph {
+    display: none;
+  }
+  .ticket #scenario:has(.lengthy) .summary {
+    grid-column: 1/-1;
+  }
+}
+@container (max-width:350px) {
+  .ticket-footer .drill[data-short] span {
+    display: none;
+  }
+  .ticket-footer [data-short]::after {
+    content: attr(data-short);
+  }
+  .ticket-footer > span[data-short] {
+    font-size: 0;
+  }
+  .ticket-footer > span[data-short]::after {
+    font-size: 11px;
+  }
+}
+
+.ticket-label button {
+  font: inherit;
+  display: block;
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border: none;
+  border-radius: 3px;
+  padding: 1px 0;
+}
+.ticket-label button:hover {
+  text-decoration: underline;
+}
+.ticket-plan.target > b {
+  background: var(--accent);
+  color: white;
+}
+.ticket-heading select,
+.base-select {
+  font: 500 12px system-ui;
+  color: var(--blue);
+  border: 0;
+  border-radius: 7px;
+  background: var(--panel);
+  height: 27px;
+  cursor: pointer;
+}
+.ticket-heading select {
+  padding: 0 3px;
+}
+.base-select {
+  padding-left: 7px;
+  display: flex;
+  align-items: center;
+}
+.ticket-plan {
+  grid-template-columns: 24px minmax(0, 1fr) minmax(87px, 23%) minmax(
+      108px,
+      26%
+    );
+}
+.ticket .transfer {
+  margin: 0;
+}
+.copy-tip {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.4;
+  margin: 10px 0;
+}
+#trial-lines {
+  font: 12px/1.55 var(--mono);
+  padding: 9px;
+  width: 100%;
+  height: 142px;
+  background: var(--panel);
+  color: inherit;
+  resize: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+@container (max-width:440px) {
+  .ticket-plan {
+    grid-template-columns: 21px minmax(0, 1fr) 46%;
+  }
+  .ticket-heading select,
+  .base-select {
+    font-size: 11px;
+  }
+  .ticket-heading:has(#base-plan) i {
+    display: none;
+  }
+}
+
+.comparison-note {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 58%;
+}
+.comparison-note b {
+  font-weight: 500;
+}
+#original-value {
+  font-style: normal;
+  float: right;
+  font-size: 11px;
+}
+@container (max-width:500px) {
+  .comparison-note b,
+  #original-value {
+    display: none;
+  }
+}
+.ticket .continue {
+  color: var(--blue);
+  background: var(--soft);
+  padding: 6px 10px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.conditions {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 2px 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+@container (max-width: 510px) {
+  .ticket-footer:has(.continue) .comparison-note {
+    display: none;
+  }
+  .ticket-footer:has(.continue) .drill[data-short] span {
+    display: none;
+  }
+  .ticket-footer:has(.continue) .drill[data-short]::after {
+    content: attr(data-short);
+  }
+  .ticket-label:has(.conditions) .meter {
+    display: none;
+  }
+}
+@container (max-width: 280px) {
+  .ticket-footer .drill svg {
+    display: none;
+  }
+}
+.preview-hint:has(button) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  font-size: 12px;
+}
+.preview-hint button {
+  padding: 8px 15px;
+  flex: none;
+}

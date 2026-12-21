@@ -1,0 +1,16 @@
+{
+  "channel": "stable",
+  "host_version": "0.1.0-beta.27",
+  "category": "Personal finance",
+  "artwork": "receipt-ledger",
+  "features": [
+    "Read image or PDF text locally with Cove SDK 1.5",
+    "Save a reviewed expense from Cove Tasks and check for duplicate entries",
+    "Export saved receipts as CSV or add an entry to a Cove Chat draft"
+  ],
+  "sections": [
+    "Receipt source",
+    "Review the receipt",
+    "Recent receipts"
+  ]
+}

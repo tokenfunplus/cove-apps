@@ -664,6 +664,89 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "calca",
+        "name": "Calca",
+        "description": "Turn a description into editable calculations, compare up to three plans and bring the results to Chat.",
+        "version": "0.7.0",
+        "min_host_version": "0.1.0-beta.18",
+        "entry": "index.html",
+        "icon": "icon.svg",
+        "capabilities": [
+          "chat.attach",
+          "ai.generate",
+          "files.open",
+          "files.save"
+        ],
+        "actions": [
+          {
+            "name": "sheets.current",
+            "description": "Review the current sheet or select plans from the open comparison",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "sheets.prepare",
+            "description": "Open an editable comparison prompt",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "description": {
+                  "type": "string",
+                  "maxLength": 2000,
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "description"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "sheets.current",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A saved calculation sheet with its formulas and rounded results."
+            }
+          ]
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Utilities",
+      "artwork": "calca",
+      "features": [
+        "Write calculations line by line using named values, percentages, dates and unit conversions",
+        "Review a calculation prompt from Cove Tasks before generating a sheet",
+        "Turn a description into a draft with a configured model, review the formulas and choose which results to share in Chat"
+      ],
+      "sections": [
+        "Calculation notebook",
+        "What-if trials",
+        "Plan comparison",
+        "Saved Chat cards"
+      ],
+      "download_url": "/apps/cove/calca/0.7.0.coveapp",
+      "digest": "4f9c67c557d712323b29a7a93a4bbf85f75011cf1d11aab3b4f41176694d93f4",
+      "source_digest": "89ab9f2f0bd112141ba37ea70891da650058c264f80194fa964016d0f630598c",
+      "bytes": 86274,
+      "package_blob_path": "mini-app-packages/cove/calca/0.7.0/4f9c67c557d712323b29a7a93a4bbf85f75011cf1d11aab3b4f41176694d93f4/0.7.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "personal",
         "app": "charm-club",
         "name": "Charm Club",
@@ -1138,6 +1221,106 @@
       "source_digest": "25701579cb235029e7ceeb722952b3d83a338dfa38fbe3e54745de8c0eb5c122",
       "bytes": 111441,
       "package_blob_path": "mini-app-packages/cove/dayflow/0.1.8/faec1231620fac8e1cd0af6a44c687399384f3e2fbefc733d20b8fe771e01fb5/0.1.8.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "dayflow",
+        "name": "Dayflow",
+        "version": "0.1.9",
+        "min_host_version": "0.1.0-beta.22",
+        "description": "Plan a day on your Mac, follow it on a paired phone and review schedule changes before applying them.",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach",
+          "images.extractText",
+          "speech.transcribe"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        },
+        "actions": [
+          {
+            "name": "schedule.review",
+            "description": "Review the visible day's saved agenda and try extending one task",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "schedule.prepare",
+            "description": "Open an editable agenda item",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "maxLength": 96,
+                  "minLength": 1
+                },
+                "date": {
+                  "type": "string",
+                  "maxLength": 10,
+                  "minLength": 1
+                },
+                "time": {
+                  "type": "string",
+                  "maxLength": 5,
+                  "minLength": 1
+                },
+                "minutes": {
+                  "type": "string",
+                  "maxLength": 3,
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "title",
+                "date",
+                "time",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "schedule.review",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A dated snapshot of scheduled tasks in local time, with task durations and fixed starts."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.25",
+      "category": "Productivity",
+      "artwork": "dayflow",
+      "features": [
+        "Extend a meeting and compare the effect on later tasks before saving",
+        "Review a proposed event from Cove Tasks before adding it to your day",
+        "Try a change on a saved Chat schedule and check it against your current day"
+      ],
+      "sections": [
+        "Today and Now",
+        "Replan",
+        "Chat trials",
+        "Routines and history"
+      ],
+      "download_url": "/apps/cove/dayflow/0.1.9.coveapp",
+      "digest": "82da80018fb23ca390fbcb13d16e0c45e926086ec68d7998ba17e2f7913766a3",
+      "source_digest": "c28a04d2939bd6672f5c6a2b1c083af1c4d64f90062736ad7b100aa8baf3c869",
+      "bytes": 112113,
+      "package_blob_path": "mini-app-packages/cove/dayflow/0.1.9/82da80018fb23ca390fbcb13d16e0c45e926086ec68d7998ba17e2f7913766a3/0.1.9.coveapp"
     },
     {
       "manifest": {
@@ -5589,6 +5772,113 @@
       "source_digest": "ddf313dcc68e261e35b959b4d422bbeadca21c25f94b847b1451d91cc17e0033",
       "bytes": 41696,
       "package_blob_path": "mini-app-packages/cove/receipt-ledger/0.1.1/0cf2f96c467c92ae97cd1d922f74eaf06a6194668bd98da1d0f4d235a0e419a7/0.1.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "receipt-ledger",
+        "name": "Receipt Ledger",
+        "description": "Review receipt text, record exact amounts, and export a local expense ledger.",
+        "version": "0.3.0",
+        "min_host_version": "0.1.0-beta.17",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "files.save",
+          "files.open",
+          "images.extractText"
+        ],
+        "actions": [
+          {
+            "name": "entries.recent",
+            "description": "Choose recent receipt ledger records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "receipt.add",
+            "description": "Save a reviewed receipt",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "merchant": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "minLength": 1
+                },
+                "date": {
+                  "type": "string",
+                  "maxLength": 10,
+                  "minLength": 1
+                },
+                "amount": {
+                  "type": "string",
+                  "maxLength": 16,
+                  "minLength": 1
+                },
+                "currency": {
+                  "type": "string",
+                  "maxLength": 3,
+                  "minLength": 1
+                },
+                "category": {
+                  "type": "string",
+                  "maxLength": 70
+                },
+                "notes": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "required": [
+                "merchant",
+                "date",
+                "amount",
+                "currency"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "entries.recent",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A bounded excerpt of a reviewed saved entry."
+            }
+          ]
+        },
+        "views": {
+          "panel": "index.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.27",
+      "category": "Personal finance",
+      "artwork": "receipt-ledger",
+      "features": [
+        "Read image or PDF text locally with Cove SDK 1.5",
+        "Save a reviewed expense from Cove Tasks and check for duplicate entries",
+        "Export saved receipts as CSV or add an entry to a Cove Chat draft"
+      ],
+      "sections": [
+        "Receipt source",
+        "Review the receipt",
+        "Recent receipts"
+      ],
+      "download_url": "/apps/cove/receipt-ledger/0.3.0.coveapp",
+      "digest": "5c96fae0891f5a599b01010fb495dd8a9d822a81d342d9e05b31e098935b1ba6",
+      "source_digest": "327590a2ffe48f3a35d70c878a5b1f351543cea84e52d01d47c53efc01a4f59b",
+      "bytes": 42133,
+      "package_blob_path": "mini-app-packages/cove/receipt-ledger/0.3.0/5c96fae0891f5a599b01010fb495dd8a9d822a81d342d9e05b31e098935b1ba6/0.3.0.coveapp"
     },
     {
       "manifest": {
