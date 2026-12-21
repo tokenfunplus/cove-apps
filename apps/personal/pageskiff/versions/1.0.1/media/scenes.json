@@ -1,0 +1,89 @@
+{
+  "shots": [
+    {
+      "name": "workspace",
+      "width": 1290,
+      "height": 810,
+      "ready": "#sample",
+      "steps": [
+        {
+          "click": ".cv-choice[data-for=\"language\"]"
+        },
+        {
+          "click": ".cv-popup [role=\"option\"]:first-child"
+        },
+        {
+          "click": "#sample"
+        },
+        {
+          "waitFor": "#file1-2 img"
+        },
+        {
+          "click": "#file1-2"
+        }
+      ],
+      "alt": "PageSkiff shows two sample journals with one page selected.",
+      "caption": "Drag pages into order across documents and undo changes."
+    },
+    {
+      "name": "tools",
+      "width": 1190,
+      "height": 790,
+      "ready": "#tools",
+      "steps": [
+        {
+          "click": "#tools"
+        },
+        {
+          "waitFor": ".toolList"
+        }
+      ],
+      "alt": "The tool menu lists page operations and file conversions.",
+      "caption": "Find any of the 34 tools by name or number."
+    },
+    {
+      "name": "highlight",
+      "width": 1210,
+      "height": 840,
+      "ready": ".toolList",
+      "steps": [
+        {
+          "fill": {
+            "selector": "#toolSearch",
+            "value": "31"
+          }
+        },
+        {
+          "click": "[data-tool=\"31\"]"
+        },
+        {
+          "waitFor": ".artboard"
+        }
+      ],
+      "alt": "A page preview beside the highlight controls in PageSkiff.",
+      "caption": "Preview annotations on the selected page before export."
+    },
+    {
+      "name": "search",
+      "width": 1130,
+      "height": 760,
+      "ready": "#close",
+      "steps": [
+        {
+          "click": "#close"
+        },
+        {
+          "fill": {
+            "selector": "#search",
+            "value": "harbor"
+          }
+        },
+        {
+          "waitFor": "#grid .page img"
+        }
+      ],
+      "alt": "Search results for harbor in the two sample journals.",
+      "caption": "Search several PDFs together and review the matching pages."
+    }
+  ]
+}

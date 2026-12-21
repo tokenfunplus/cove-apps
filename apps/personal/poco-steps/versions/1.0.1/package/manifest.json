@@ -1,0 +1,19 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "personal",
+  "app": "poco-steps",
+  "name": "Poco Steps",
+  "description": "Follow a lighthouse trail, visit four miniature islands and keep a walking journal.",
+  "version": "1.0.1",
+  "min_host_version": "0.1.0-beta.26",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "ai.generate",
+    "chat.attach"
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html"
+  }
+}

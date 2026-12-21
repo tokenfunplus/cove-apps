@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>PageSkiff</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#0f594d;color:#fffcf1;overflow:hidden;height:100vh;position:relative}
+body::before, body::after {content:"";position:absolute;inset:56% -20% -80%;border-radius:50% 50% 0 0;background:#167465;transform:rotate(-14deg)}
+body::after {background:#1e8674;inset:78% -32% -80% -12%;transform:rotate(11deg)}
+header {position:absolute;left:8%;top:31%;z-index:2}
+svg {width:8.8vw;display:block;margin:-.5vw 0 .7vw -.8vw}
+h1 {margin:0;font:600 8.2vw/1 Georgia,serif;letter-spacing:-.54vw}
+img {position:absolute;height:69vh;box-shadow:0 2vw 4vw #062a215c;border-radius:.5vw;z-index:1}
+img:first-of-type {top:21%;right:22%;transform:rotate(-10deg)}
+img:last-of-type {top:14%;right:7%;transform:rotate(9deg)}
+</style>
+<header>
+  <svg viewBox="0 0 40 40" aria-hidden="true">
+    <path fill="#fff9e9" d="M19 6v17H7zM5 25h30l-6 7H12z"/>
+    <path fill="#94d5bd" d="M21.5 11 33 23H21.5z"/>
+    <path fill="#ffc07c" d="M12 32h17l6-7z"/>
+  </svg>
+  <h1>PageSkiff</h1>
+</header>
+<img src="../samples/light.png" alt="Light Studies">
+<img src="../samples/tidal.png" alt="Tidal Atlas">
+</html>

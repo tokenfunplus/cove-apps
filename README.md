@@ -27,6 +27,12 @@ The `package/` folder is intentionally isolated from `package.json`,
 `apps/examples/pocket-tarot` is an unpublished development example: it has no
 `release.json`, catalog entry, or public archive.
 
+Salt Camera 2.0.1 requires Cove beta.28 (SDK 1.23) for its photo library,
+reviewed exports and paired phone capture. The 36 camera looks and editing
+tools work without a model. See the included credits.txt for photo credits,
+individual license terms and historical price sources. The three linked
+originals remain on their publishers’ sites.
+
 Pika Roll 1.4.0 requires Cove beta.27 for camera capture and portrait
 effects. The camera session starts after review in an installed App.
 The App receives up to four original photos, including their backgrounds.
@@ -122,7 +128,7 @@ revisions in `contracts/0.1.0-beta.15/contract.json`,
 
 ```sh
 COVEAPP_CLI=/path/to/beta15/coveapp pnpm apps:validate previous
-COVEAPP_HOST_CLIS='{"0.1.0-beta.16":"/path/to/beta16/coveapp","0.1.0-beta.17":"/path/to/beta17/coveapp","0.1.0-beta.18":"/path/to/beta18/coveapp","0.1.0-beta.20":"/path/to/beta20/coveapp","0.1.0-beta.21":"/path/to/beta21/coveapp","0.1.0-beta.25":"/path/to/beta25/coveapp","0.1.0-beta.26":"/path/to/beta26/coveapp","0.1.0-beta.27":"/path/to/beta27/coveapp"}' pnpm apps:validate stable
+COVEAPP_HOST_CLIS='{"0.1.0-beta.16":"/path/to/beta16/coveapp","0.1.0-beta.17":"/path/to/beta17/coveapp","0.1.0-beta.18":"/path/to/beta18/coveapp","0.1.0-beta.20":"/path/to/beta20/coveapp","0.1.0-beta.21":"/path/to/beta21/coveapp","0.1.0-beta.25":"/path/to/beta25/coveapp","0.1.0-beta.26":"/path/to/beta26/coveapp","0.1.0-beta.27":"/path/to/beta27/coveapp","0.1.0-beta.28":"/path/to/beta28/coveapp"}' pnpm apps:validate stable
 COVEAPP_CLI=/path/to/preview/coveapp pnpm apps:validate preview
 ```
 

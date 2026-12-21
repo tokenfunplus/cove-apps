@@ -1,0 +1,471 @@
+/* Left page for the working print, right page for tools. */
+#sl-club #popup:has(.salt-editor) {
+  width: min(960px, 95vw);
+  padding: clamp(14px, 2vw, 24px);
+}
+#sl-club .salt-editor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 26px;
+  --lab-mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+#sl-club .salt-editor :where(.lab-left, .lab-right) {
+  min-width: 0;
+}
+#sl-club .salt-editor .lab-left {
+  display: grid;
+  align-self: start;
+  gap: 13px;
+  grid-template-columns: minmax(0, 1fr);
+}
+#sl-club .salt-editor .lab-preview {
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 100%, #403d32, #24251f);
+  min-height: 180px;
+  height: clamp(210px, 35vh, 366px);
+  padding: 12px;
+  container-type: size;
+  box-shadow: inset 0 0 0 1px #282923;
+}
+#sl-club .salt-editor canvas.lab-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  min-height: 0;
+  min-width: 0;
+  filter: drop-shadow(2px 6px 12px #0d0a0777);
+}
+#sl-club .salt-editor .lab-tag {
+  font: 600 11px/1.3 var(--lab-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: var(--sub);
+}
+#sl-club .salt-editor .lab-tag:before {
+  content: "";
+  height: 6px;
+  width: 44px;
+  flex-shrink: 0;
+  background: linear-gradient(
+    90deg,
+    var(--pop) 0 24%,
+    transparent 24% 27%,
+    #e77925 27% 49%,
+    transparent 49% 52%,
+    #e2b745 52% 74%,
+    transparent 74% 77%,
+    #265951 77%
+  );
+  transform: skewX(-16deg);
+}
+#sl-club .salt-editor .lab-index {
+  font: 600 14px/1.35 var(--lab-mono);
+  min-width: 0;
+}
+#sl-club .salt-editor .lab-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+#sl-club .salt-editor .lab-row > :first-child {
+  margin-right: auto;
+}
+#sl-club .salt-editor .lab-row button {
+  min-height: 36px;
+  flex-shrink: 0;
+}
+#sl-club .salt-editor .lab-compare {
+  color: var(--pop);
+  font-weight: 600;
+}
+#sl-club .salt-editor .lab-badge {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  padding: 5px 10px;
+  font: 600 12px var(--lab-mono);
+  color: #fff;
+  background: #000a;
+}
+#sl-club .salt-editor .lab-caption {
+  display: flex;
+  gap: 0.8em;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#sl-club .salt-editor .lab-caption:empty {
+  display: none;
+}
+#sl-club .salt-editor .lab-entry {
+  display: grid;
+  grid-template-columns: minmax(110px, 36%) 1fr;
+  gap: 18px;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+  line-height: 1.4;
+}
+#sl-club .salt-editor .lab-entry b {
+  font: 600 13px/1.35 var(--lab-mono);
+  color: var(--pop);
+}
+#sl-club .salt-editor .lab-entry p {
+  font: 500 15px/1.45 var(--serif);
+}
+#sl-club .salt-editor .lab-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  grid-column: 1/-1;
+}
+#sl-club .salt-editor .lab-note,
+#sl-club .salt-editor .lab-ref-status {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--sub);
+  margin-right: auto;
+  text-wrap: pretty;
+}
+#sl-club .salt-editor .lab-actions button {
+  flex-shrink: 0;
+  min-height: 42px;
+}
+#sl-club .salt-editor .lab-tabs,
+#sl-club .salt-editor .lab-ratios {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-block: 1px solid var(--deep);
+  margin: 0 0 16px;
+}
+#sl-club .salt-editor .lab-tab {
+  flex: 1;
+  padding: 10px 4px;
+  min-height: 40px;
+  font-weight: 650;
+  border-radius: 0;
+  font-size: 14px;
+}
+#sl-club .salt-editor .lab-ratios .lab-tab {
+  font-size: 12px;
+}
+#sl-club .salt-editor .lab-tab[aria-pressed="true"] {
+  color: var(--pop);
+  box-shadow: inset 0 -3px var(--pop);
+}
+#sl-club .salt-editor .lab-rack {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px 12px;
+}
+#sl-club .salt-editor .lab-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(76px, 1fr) 32px;
+  align-items: start;
+  justify-items: start;
+  position: relative;
+  gap: 5px;
+  padding: 0;
+  border-radius: 0;
+}
+#sl-club .salt-editor .lab-card b {
+  font-size: 12px;
+  text-align: left;
+  line-height: 1.22;
+}
+#sl-club .salt-editor .lab-card[aria-pressed="true"] {
+  color: var(--pop);
+}
+#sl-club .salt-editor canvas.lab-swatch {
+  display: block;
+  aspect-ratio: 1.63;
+  width: 100%;
+  height: 100%;
+  max-height: 92px;
+  object-fit: cover;
+  background: #403d32;
+}
+#sl-club .salt-editor .lab-card[aria-pressed="true"] canvas {
+  outline: 2px solid var(--pop);
+  outline-offset: 2px;
+}
+#sl-club .salt-editor .lab-card .lab-roll,
+#sl-club .salt-editor .lab-card .lab-lens {
+  position: absolute;
+  left: 9px;
+  top: 8px;
+  box-shadow: 3px 4px 7px #1a0c0966;
+  transform: rotate(-8deg);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  color: #fcf4e8;
+  transition: transform 0.2s;
+}
+#sl-club .salt-editor .lab-card:hover :is(.lab-roll, .lab-lens) {
+  transform: rotate(0deg) scale(1.05);
+}
+#sl-club .salt-editor .lab-roll {
+  text-shadow: 0 1px 1px #241a0e80;
+  font: italic 800 9px/1 var(--lab-mono);
+  height: 43px;
+  width: 30px;
+  background:
+    linear-gradient(90deg, #0007, #fff3 30%, transparent 66%, #0009),
+    var(--film-stock);
+  border-block: 4px solid #20201e;
+  border-radius: 5px / 3px;
+}
+#sl-club .salt-editor .lab-roll:before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 28%;
+  width: 44%;
+  height: 5px;
+  background: linear-gradient(90deg, #121210, #45453c 25%, #151512);
+  border-radius: 2px;
+}
+#sl-club .salt-editor .lab-card .lab-roll b {
+  font: 800 10px/1 var(--lab-mono);
+  letter-spacing: -0.04em;
+  margin-top: 3px;
+}
+#sl-club .salt-editor .lab-lens {
+  width: 39px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 60% 31%,
+    #8d7695aa,
+    #29252c 25%,
+    #151517 31%,
+    #4a4440 33%,
+    #17171a 38%,
+    #2c2c2b 55%,
+    #6c6d6a 59%,
+    #171720 62%,
+    #3c3936 66%,
+    #151515 70%
+  );
+  font: 600 10px/1 var(--lab-mono);
+}
+#sl-club .salt-editor .lab-right {
+  align-self: start;
+}
+#sl-club .salt-editor .lab-control {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  row-gap: 1px;
+  margin: 10px 6px;
+}
+#sl-club .salt-editor .lab-control .track {
+  grid-column: 1/-1;
+  min-height: 30px;
+}
+#sl-club .salt-editor .lab-control output {
+  font: 550 13px var(--lab-mono);
+  color: var(--pop);
+}
+#sl-club .salt-editor .lab-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 15px var(--serif);
+  margin: 12px 0 4px;
+}
+#sl-club .salt-editor .lab-tone {
+  display: block;
+  width: 30px;
+  height: 16px;
+  margin-left: auto;
+}
+#sl-club .salt-editor .lab-chips {
+  display: flex;
+  gap: 4px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+#sl-club .salt-editor .lab-chip {
+  display: grid;
+  place-items: center;
+  width: clamp(34px, 7.6vw, 41px);
+  aspect-ratio: 1;
+}
+#sl-club .salt-editor .lab-chip:after {
+  content: "";
+  display: block;
+  width: 25px;
+  aspect-ratio: 1;
+  background: var(--shade);
+  border-radius: 50%;
+}
+#sl-club .salt-editor .lab-chip[aria-pressed="true"]:after {
+  box-shadow:
+    0 0 0 3px var(--sheet),
+    0 0 0 5px var(--deep);
+}
+#sl-club .salt-editor .lab-window {
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  width: min(100cqw, 100cqh * var(--lab-aspect));
+  height: min(100cqh, 100cqw / var(--lab-aspect));
+}
+#sl-club .salt-editor .lab-window:active {
+  cursor: grabbing;
+}
+#sl-club .salt-editor .lab-grid {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent calc(100% - 1px), #fff7 1px) 0 0 /
+      33.333% 100%,
+    linear-gradient(0deg, transparent calc(100% - 1px), #fff7 1px) 0 0 / 100%
+      33.333%;
+  box-shadow: inset 0 0 0 1px #fff8;
+}
+#sl-club .salt-editor .lab-crop-picker {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+#sl-club .salt-editor .lab-frame {
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  font: 600 12px var(--lab-mono);
+}
+#sl-club .salt-editor .lab-frame[aria-pressed="true"] {
+  color: var(--pop);
+  border-color: currentColor;
+}
+#sl-club .salt-editor .lab-frame canvas {
+  height: 40px;
+  max-width: 67%;
+  object-fit: cover;
+}
+#sl-club .salt-editor .lab-ref {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: 12px;
+  margin: 16px 0 8px;
+}
+#sl-club .salt-editor .lab-ref canvas {
+  height: 75px;
+  object-fit: contain;
+  background: #292823;
+}
+#sl-club .salt-editor .lab-palette {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+#sl-club .salt-editor .lab-ref-status {
+  margin-top: 10px;
+}
+#sl-club .salt-editor .lab-knobs {
+  min-height: 0;
+}
+@media (max-width: 760px) {
+  #sl-club .salt-editor {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    font-size: 14px;
+  }
+  #sl-club #popup:has(.salt-editor) {
+    max-height: 95dvh;
+  }
+  #sl-club #popup:has(.salt-editor) .popup-title {
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+  }
+  #sl-club .salt-editor .lab-left {
+    gap: 5px;
+  }
+  #sl-club .salt-editor .lab-preview {
+    height: clamp(136px, 22dvh, 225px);
+    min-height: 136px;
+    padding: 6px;
+  }
+  #sl-club .salt-editor .lab-actions {
+    position: sticky;
+    bottom: -14px;
+    background: var(--sheet);
+    margin: 0 -14px -14px;
+    padding: 7px 14px 12px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    z-index: 2;
+  }
+  #sl-club .salt-editor .lab-note {
+    width: 100%;
+    font-size: 12px;
+    line-height: 1.25;
+  }
+  #sl-club .salt-editor .lab-actions button {
+    flex: 1;
+    min-height: 39px;
+  }
+  #sl-club .salt-editor .lab-entry {
+    grid-template-columns: 32% 1fr;
+    gap: 8px;
+    padding: 5px 0;
+    align-items: center;
+  }
+  #sl-club .salt-editor .lab-entry b {
+    font-size: 11px;
+  }
+  #sl-club .salt-editor .lab-entry p {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  #sl-club .salt-editor .lab-control {
+    margin: 6px;
+  }
+  #sl-club .salt-editor .lab-tag {
+    font-size: 10px;
+  }
+  #sl-club .salt-editor .lab-tab {
+    font-size: 13px;
+    padding: 6px 3px;
+  }
+  #sl-club .salt-editor .lab-rack {
+    gap: 8px 12px;
+  }
+  #sl-club .salt-editor .lab-card {
+    grid-template-rows: 68px 31px;
+  }
+  #sl-club .salt-editor .lab-card b {
+    font-size: 11px;
+  }
+  #sl-club .salt-editor .lab-chips {
+    gap: 1px;
+  }
+  #sl-club .salt-editor .lab-chip {
+    width: 32px;
+  }
+  #sl-club .salt-editor .lab-ref {
+    margin-top: 5px;
+  }
+  #sl-club .salt-editor .lab-ref canvas {
+    height: 52px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #sl-club .salt-editor * {
+    transition: none;
+  }
+}

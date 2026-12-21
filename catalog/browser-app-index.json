@@ -56,6 +56,57 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "personal",
+        "app": "after-hours",
+        "name": "After Hours",
+        "description": "A private late-night radio. Plan a show with a local DJ, turn selected text into a broadcast, mix live music and weather or start a quiet focus session.",
+        "version": "2.0.1",
+        "min_host_version": "0.1.0-beta.26",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "speech.speak",
+          "speech.record"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Turn this passage into a private radio show.",
+            "Read this answer on a late-night radio station.",
+            "Play a quiet focus session while I work."
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.26",
+      "category": "Entertainment",
+      "artwork": "after-hours",
+      "features": [
+        "Tune through five stations, from a late jazz set to a hidden dawn broadcast. Listen to 13 original recordings and their live arrangements.",
+        "Type a request or dictate it. With a local model in Cove, you can review the running order and rewrite the DJ’s lines before going on air.",
+        "Mix rain, surf and vinyl crackle. Keep a smaller player beside Chat for a quiet focus, reading or sleep session.",
+        "Follow a listener’s story across frequencies or seal a letter to open on a future visit. Voice playback and dictation need compatible local voices and models."
+      ],
+      "sections": [
+        "Private DJ",
+        "Live arrangements",
+        "Night letters",
+        "Mini radio"
+      ],
+      "download_url": "/apps/personal/after-hours/2.0.1.coveapp",
+      "digest": "1341d2536d6b3f33ccbc0dcdd1df78930c0af47563de40950742edbe754a6d01",
+      "source_digest": "701086ead6ce47e18c6dc5109b2053b5d780d200b59f689ee86dd034b9dcda70",
+      "bytes": 27605300,
+      "package_blob_path": "mini-app-packages/personal/after-hours/2.0.1/1341d2536d6b3f33ccbc0dcdd1df78930c0af47563de40950742edbe754a6d01/2.0.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "personal",
         "app": "arcana-atlas",
         "name": "星图塔罗",
         "description": "A three-card tarot journal with local illustrations, readings, reflection and selected references for Cove Chat.",
@@ -222,6 +273,90 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "personal",
+        "app": "arcana-atlas",
+        "name": "Arcana Atlas",
+        "description": "An illustrated three-card tarot journal for readings and reflection in English, Japanese, and Simplified Chinese.",
+        "version": "1.2.1",
+        "min_host_version": "0.1.0-beta.17",
+        "entry": "index.html",
+        "icon": "assets/card-back.jpg",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "files.open",
+          "files.save",
+          "speech.speak",
+          "images.recognize",
+          "images.generate"
+        ],
+        "actions": [
+          {
+            "name": "journal.recent",
+            "description": "Choose saved spreads from the journal, including two entries to compare",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "reading.current",
+            "description": "View the complete revealed spread at the card table",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "journal.recent",
+          "fields": [
+            {
+              "name": "spread",
+              "description": "The three revealed Major Arcana in their recorded order."
+            },
+            {
+              "name": "interpretation",
+              "description": "An optional, editable interpretation."
+            },
+            {
+              "name": "reflection",
+              "description": "The user's own reflection, distinct from the interpretation."
+            }
+          ]
+        },
+        "views": {
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.17",
+      "category": "Entertainment",
+      "artwork": "tarot",
+      "features": [
+        "Draw three illustrated Major Arcana or identify a photo of your own cards",
+        "Read, reflect, and journal in English, Japanese, or Simplified Chinese",
+        "Resume an unfinished spread and revisit readings in a local journal",
+        "Select journal entries in Cove Chat and compare their saved spreads",
+        "Listen to a reading, generate a journal illustration, or export Markdown"
+      ],
+      "sections": [
+        "Three-card spread",
+        "Reading and reflection",
+        "Journal"
+      ],
+      "download_url": "/apps/personal/arcana-atlas/1.2.1.coveapp",
+      "digest": "4fdd7eb7b799e6db89ceb7dc5071942ef2534dfd061caf66a70d1028075821e6",
+      "source_digest": "735f64cf4f674a4c3496db8638b56d39dc049727dad9547fa929ccd3e4c2fd76",
+      "bytes": 1363146,
+      "package_blob_path": "mini-app-packages/personal/arcana-atlas/1.2.1/4fdd7eb7b799e6db89ceb7dc5071942ef2534dfd061caf66a70d1028075821e6/1.2.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "personal",
         "app": "blackwood-express",
         "name": "Blackwood Express",
         "description": "A missing score. A silenced duet. Investigate six carriages, question six witnesses and restore a lost recording before the Blackwood Express reaches its final stop.",
@@ -330,6 +465,76 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "branchline",
+        "name": "Branchline",
+        "description": "Turn a passage into an explorable mind map. Trace each idea to its source and bring a branch into Chat.",
+        "version": "1.8.2",
+        "min_host_version": "0.1.0-beta.18",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "web.readPage",
+          "files.save"
+        ],
+        "actions": [
+          {
+            "name": "map.branches",
+            "description": "Choose branches of the open map, with their original quotations.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "map.branches",
+          "fields": [
+            {
+              "name": "route",
+              "description": "Topic of a branch in the selected map."
+            },
+            {
+              "name": "stops",
+              "description": "Ideas on the branch, each paired with a verbatim source excerpt."
+            }
+          ]
+        },
+        "views": {
+          "panel": "index.html",
+          "page": "index.html",
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Reading & research",
+      "artwork": "branchline",
+      "features": [
+        "Turn pasted articles, selected passages, or meeting notes into multi-level mind maps.",
+        "Open any idea to read the original passage beside the map.",
+        "Follow the original structure offline, or group ideas by topic with a configured on-device Cove model.",
+        "Rename ideas, move them between branches, and fold or search larger maps.",
+        "Recover drafts, save maps in a local library, and export an editable Markdown outline with excerpts."
+      ],
+      "sections": [
+        "Passage mapping",
+        "Source inspection",
+        "Local library"
+      ],
+      "download_url": "/apps/cove/branchline/1.8.2.coveapp",
+      "digest": "e43464790ff9a865385dde53ad99fce75bfda52182c4b4dda468f544f083c45e",
+      "source_digest": "593e6471ebd43ef01e99aa9dcc9084f8bf056139ba9840b4f80e2975a39340d6",
+      "bytes": 63490,
+      "package_blob_path": "mini-app-packages/cove/branchline/1.8.2/e43464790ff9a865385dde53ad99fce75bfda52182c4b4dda468f544f083c45e/1.8.2.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "calca",
         "name": "Calca",
         "description": "Turn a description into editable calculations, compare up to three plans and bring the results to Chat.",
@@ -390,6 +595,71 @@
       "source_digest": "3bb21a75b5497df482af1d359aa8f3f508325124d47e2ae4e851053825f52580",
       "bytes": 76413,
       "package_blob_path": "mini-app-packages/cove/calca/0.6.0/c15211f66ab100f993b72f62956230b83445e90f96a2a1ec31ee949c6ae3acbd/0.6.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "calca",
+        "name": "Calca",
+        "description": "Turn a description into editable calculations, compare up to three plans and bring the results to Chat.",
+        "version": "0.6.1",
+        "min_host_version": "0.1.0-beta.18",
+        "entry": "index.html",
+        "icon": "icon.svg",
+        "capabilities": [
+          "chat.attach",
+          "ai.generate",
+          "files.open",
+          "files.save"
+        ],
+        "actions": [
+          {
+            "name": "sheets.current",
+            "description": "Review the current sheet or select plans from the open comparison",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "sheets.current",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A saved calculation sheet with its formulas and rounded results."
+            }
+          ]
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Utilities",
+      "artwork": "calca",
+      "features": [
+        "Write calculations line by line using named values, percentages, dates and unit conversions",
+        "Compare up to three plans and adjust inputs to see how the results change without editing the original sheet",
+        "Turn a description into a draft with a configured model, review the formulas and choose which results to share in Chat"
+      ],
+      "sections": [
+        "Calculation notebook",
+        "What-if trials",
+        "Plan comparison",
+        "Saved Chat cards"
+      ],
+      "download_url": "/apps/cove/calca/0.6.1.coveapp",
+      "digest": "44f08fd25b675d4737600141886b0cb749d8f560f4b568e57927dd6e1b22978f",
+      "source_digest": "483185038629fdf7c6479400b3277699645f4bb3f89ab54637dc2cd7a8a5c39c",
+      "bytes": 86002,
+      "package_blob_path": "mini-app-packages/cove/calca/0.6.1/44f08fd25b675d4737600141886b0cb749d8f560f4b568e57927dd6e1b22978f/0.6.1.coveapp"
     },
     {
       "manifest": {
@@ -469,10 +739,10 @@
         "Saved Chat cards"
       ],
       "download_url": "/apps/cove/calca/0.7.0.coveapp",
-      "digest": "995f9997ff37cd163919fe94158e88d81961331288bb0a68df8584246025f09d",
-      "source_digest": "7affdd3f5260b80024f4f09c96a1197df5eb277d58953be3d7a5274e3176ad56",
-      "bytes": 76684,
-      "package_blob_path": "mini-app-packages/cove/calca/0.7.0/995f9997ff37cd163919fe94158e88d81961331288bb0a68df8584246025f09d/0.7.0.coveapp"
+      "digest": "4f9c67c557d712323b29a7a93a4bbf85f75011cf1d11aab3b4f41176694d93f4",
+      "source_digest": "89ab9f2f0bd112141ba37ea70891da650058c264f80194fa964016d0f630598c",
+      "bytes": 86274,
+      "package_blob_path": "mini-app-packages/cove/calca/0.7.0/4f9c67c557d712323b29a7a93a4bbf85f75011cf1d11aab3b4f41176694d93f4/0.7.0.coveapp"
     },
     {
       "manifest": {
@@ -513,6 +783,46 @@
       "source_digest": "c8e6ff87babf8c78fb9b8779754f02d039f72a104fdfa04a967b795753560869",
       "bytes": 1543473,
       "package_blob_path": "mini-app-packages/personal/charm-club/1.0.0/0f2cf1f48427d1d364367ea0996d9398e4b2996d485dc8e1e938582ffae472d3/1.0.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "charm-club",
+        "name": "Charm Club",
+        "description": "Build a collection of custom charms, pick materials and play with swinging chains.",
+        "version": "1.0.1",
+        "min_host_version": "0.1.0-beta.26",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "images.removeBackground",
+          "images.generate"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.26",
+      "category": "Creativity",
+      "artwork": "charm-club",
+      "features": [
+        "Start with a matching set or pick each charm, clasp, chain and finish yourself.",
+        "Drag a charm and let go, or shake the whole set to watch the chains swing.",
+        "Give a design a title and signature, then save it to your shelf. Cove’s optional image tools can turn your own art into a charm."
+      ],
+      "sections": [
+        "Workshop",
+        "Materials",
+        "Collection"
+      ],
+      "download_url": "/apps/personal/charm-club/1.0.1.coveapp",
+      "digest": "a400cf0a859e78058a7d6589f3b67d373ad0fa5e58013be475c8a7ece6fe1c96",
+      "source_digest": "a13e9d9f3ab876ffd73839cdaa5ea93b635f283d0bd7b4cf7e7038ddea42fb88",
+      "bytes": 1553131,
+      "package_blob_path": "mini-app-packages/personal/charm-club/1.0.1/a400cf0a859e78058a7d6589f3b67d373ad0fa5e58013be475c8a7ece6fe1c96/1.0.1.coveapp"
     },
     {
       "manifest": {
@@ -571,6 +881,64 @@
       "source_digest": "fa75ce88e745192456b9f7d2232a7f25cafdffe2064063dc35605c4b645643b6",
       "bytes": 41964,
       "package_blob_path": "mini-app-packages/personal-tools/chirp-deck/1.0.1/2ad3f0a615595c622bba6f45c6c5b0f2434f081bc4842dcbe11076602bb67a50/1.0.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "personal-tools",
+        "app": "chirp-deck",
+        "name": "Chirp Deck",
+        "description": "Play dialogue in pixel character voices and keep favorite takes on this Mac.",
+        "version": "1.0.2",
+        "min_host_version": "0.1.0-beta.16",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach"
+        ],
+        "actions": [
+          {
+            "name": "takes.list",
+            "description": "Choose saved character lines",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "takes.list",
+          "fields": [
+            {
+              "name": "line",
+              "description": "Dialogue text with its character voice and tempo."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.16",
+      "category": "Music & audio",
+      "artwork": "chirp-deck",
+      "features": [
+        "Play dialogue in three synthesized pixel character voices with adjustable tempo",
+        "Follow the line with captions timed to playback",
+        "Save favorite takes on this Mac and replay them while keeping the current draft",
+        "Send a selected line to a Cove chat draft or request a rewrite to review"
+      ],
+      "sections": [
+        "Dialogue preview",
+        "Character and tempo",
+        "Saved takes"
+      ],
+      "download_url": "/apps/personal-tools/chirp-deck/1.0.2.coveapp",
+      "digest": "ab4d4ba56c97389e43fd2883e100d9d5a527e576004a4b412c2082d5e06f68c4",
+      "source_digest": "3b2d427b86cab588cf89ec1fc5d64b4aba36d92bca9d482671ba24fce5e12b00",
+      "bytes": 43911,
+      "package_blob_path": "mini-app-packages/personal-tools/chirp-deck/1.0.2/ab4d4ba56c97389e43fd2883e100d9d5a527e576004a4b412c2082d5e06f68c4/1.0.2.coveapp"
     },
     {
       "manifest": {
@@ -648,6 +1016,83 @@
       "source_digest": "28b7cc85ce6abfcdfb7ee8c58927b218683f2ef654a81e3c238bfe0c83cc63d3",
       "bytes": 461820,
       "package_blob_path": "mini-app-packages/cove/cozy-cove/0.5.2/6baf5e0304f4c0579b8d3c001e6633d879cd55dc180f2408cbf63a6fa28ffd62/0.5.2.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "cozy-cove",
+        "name": "Cozy Cove",
+        "version": "0.5.3",
+        "description": "Decorate your cottage with Pip, run the boardwalk, celebrate seasonal festivals and follow Maple’s postcards on island adventures.",
+        "min_host_version": "0.1.0-beta.18",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach",
+          "images.removeBackground"
+        ],
+        "actions": [
+          {
+            "name": "island.postcard",
+            "description": "Choose a progress report, Maple’s latest postcard or a festival memory to review and share",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "island.postcard",
+          "fields": [
+            {
+              "name": "day",
+              "description": "Saved island day, location, daily harvest and catch, balance in coins and islands visited."
+            },
+            {
+              "name": "lighthouse",
+              "description": "Repairs finished and supplies on hand versus the amount needed for the next step at Lantern Port."
+            },
+            {
+              "name": "trip",
+              "description": "Maple’s latest destination, return day, story and souvenir quantity, if selected."
+            },
+            {
+              "name": "festival",
+              "description": "Latest festival attended, game day, season and illustrated story, if selected."
+            }
+          ]
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Entertainment",
+      "artwork": "cozy-cove",
+      "features": [
+        "Grow a garden, fish from the jetty and help your neighbors repair the lighthouse across six islands.",
+        "Move shops along the boardwalk to attract more guests, then cook a seasonal special for the crowd.",
+        "Pack a picnic for Maple and collect illustrated postcards. While the boat is away, tend the garden with Mira or play with Pip.",
+        "Decorate your cottage and revisit a favorite trip or festival by sharing a postcard in Chat.",
+        "Play in English or Simplified Chinese in a full window or beside a conversation. Your island saves locally."
+      ],
+      "sections": [
+        "Island life",
+        "Boardwalk shops",
+        "Friends and festivals",
+        "Maple’s postcards"
+      ],
+      "download_url": "/apps/cove/cozy-cove/0.5.3.coveapp",
+      "digest": "4a8c9c8f34e08fdd7d4a9ce002fca43cda929b34fd55f6292c748bd2e0eeddc0",
+      "source_digest": "0f3ec936ec50a948582883a23789e4b04eb0ded68452cefc172e083110419563",
+      "bytes": 462602,
+      "package_blob_path": "mini-app-packages/cove/cozy-cove/0.5.3/4a8c9c8f34e08fdd7d4a9ce002fca43cda929b34fd55f6292c748bd2e0eeddc0/0.5.3.coveapp"
     },
     {
       "manifest": {
@@ -743,6 +1188,70 @@
               "properties": {},
               "additionalProperties": false
             }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "schedule.review",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A dated snapshot of scheduled tasks in local time, with task durations and fixed starts."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.25",
+      "category": "Productivity",
+      "artwork": "dayflow",
+      "features": [
+        "Extend a meeting and compare the effect on later tasks before saving",
+        "Follow the current task on a paired phone and review interruptions on your Mac",
+        "Try a change on a saved Chat schedule and check it against your current day"
+      ],
+      "sections": [
+        "Today and Now",
+        "Replan",
+        "Chat trials",
+        "Routines and history"
+      ],
+      "download_url": "/apps/cove/dayflow/0.1.8.coveapp",
+      "digest": "faec1231620fac8e1cd0af6a44c687399384f3e2fbefc733d20b8fe771e01fb5",
+      "source_digest": "25701579cb235029e7ceeb722952b3d83a338dfa38fbe3e54745de8c0eb5c122",
+      "bytes": 111441,
+      "package_blob_path": "mini-app-packages/cove/dayflow/0.1.8/faec1231620fac8e1cd0af6a44c687399384f3e2fbefc733d20b8fe771e01fb5/0.1.8.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "dayflow",
+        "name": "Dayflow",
+        "version": "0.1.9",
+        "min_host_version": "0.1.0-beta.22",
+        "description": "Plan a day on your Mac, follow it on a paired phone and review schedule changes before applying them.",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach",
+          "images.extractText",
+          "speech.transcribe"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        },
+        "actions": [
+          {
+            "name": "schedule.review",
+            "description": "Review the visible day's saved agenda and try extending one task",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
           },
           {
             "name": "schedule.prepare",
@@ -807,11 +1316,11 @@
         "Chat trials",
         "Routines and history"
       ],
-      "download_url": "/apps/cove/dayflow/0.1.8.coveapp",
-      "digest": "20d2c6a9d36f1cd96b2b0ecb7d6a63fd1b9b6f6631ea02549321ca9297724296",
-      "source_digest": "d4e52ba3e07b9f8bd2ea9e64f764b586c9ab4f67e5ae9da10df68b49ec90f30b",
-      "bytes": 102400,
-      "package_blob_path": "mini-app-packages/cove/dayflow/0.1.8/20d2c6a9d36f1cd96b2b0ecb7d6a63fd1b9b6f6631ea02549321ca9297724296/0.1.8.coveapp"
+      "download_url": "/apps/cove/dayflow/0.1.9.coveapp",
+      "digest": "82da80018fb23ca390fbcb13d16e0c45e926086ec68d7998ba17e2f7913766a3",
+      "source_digest": "c28a04d2939bd6672f5c6a2b1c083af1c4d64f90062736ad7b100aa8baf3c869",
+      "bytes": 112113,
+      "package_blob_path": "mini-app-packages/cove/dayflow/0.1.9/82da80018fb23ca390fbcb13d16e0c45e926086ec68d7998ba17e2f7913766a3/0.1.9.coveapp"
     },
     {
       "manifest": {
@@ -878,6 +1387,72 @@
       "source_digest": "3d7fb9c9deb305bb0107ebe7f936407978177d4d39a588c47e0b666fc916ed67",
       "bytes": 93938,
       "package_blob_path": "mini-app-packages/cove/diff/0.3.6/b2a9f7ad476b1731420574ab9953e6baf3001b17e775ad88bd2beb6c520be5b9/0.3.6.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "diff",
+        "name": "Diff",
+        "version": "0.3.7",
+        "min_host_version": "0.1.0-beta.18",
+        "description": "Compare text, code and tables, review changes in Chat, restore drafts and check the merged result before export.",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "files.open",
+          "files.save",
+          "images.extractText",
+          "ai.generate",
+          "chat.attach"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        },
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "changes.list",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Lines with a minus prefix are original. Lines with a plus prefix are revised."
+            }
+          ]
+        },
+        "actions": [
+          {
+            "name": "changes.list",
+            "description": "Select changes from the current comparison, starting with the active change",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Utilities",
+      "artwork": "diff",
+      "features": [
+        "Search changes in text, code and tables, and compare CSV records by their first column",
+        "Save review decisions, restore earlier drafts and check the result against either input before export",
+        "Review edits beside Chat and revisit the exact excerpts attached to a conversation"
+      ],
+      "sections": [
+        "Find changes",
+        "Review edits",
+        "Check the result",
+        "Saved selection"
+      ],
+      "download_url": "/apps/cove/diff/0.3.7.coveapp",
+      "digest": "653ec6eac918daec6574c27fa871643917dfae928f735f1eb2d8b080dd15fc01",
+      "source_digest": "75cd19c13f0da61893996fa5fbec61c933d9499b634eae6b7a241dbc47cd1c12",
+      "bytes": 103627,
+      "package_blob_path": "mini-app-packages/cove/diff/0.3.7/653ec6eac918daec6574c27fa871643917dfae928f735f1eb2d8b080dd15fc01/0.3.7.coveapp"
     },
     {
       "manifest": {
@@ -1119,6 +1694,85 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "dosefolio",
+        "name": "Dosefolio",
+        "description": "A family medicine cabinet with cat profiles, illustrated labels, expiry and restock lists, and personal dose plans for Chat.",
+        "version": "1.1.2",
+        "min_host_version": "0.1.0-beta.18",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach"
+        ],
+        "actions": [
+          {
+            "name": "cabinet.review",
+            "description": "Review the active local family member’s scheduled doses and shared cabinet inventory.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "cabinet.find",
+            "description": "Search the shared cabinet by name, purpose or storage location.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "cabinet.review",
+          "fields": [
+            {
+              "name": "record",
+              "description": "A dated, user-entered dose plan or an inventory record, with its recorded status at sharing time."
+            }
+          ]
+        },
+        "views": {
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Lifestyle",
+      "artwork": "dosefolio",
+      "features": [
+        "Choose from eight MedBox medicine illustrations and twenty cat portraits for local family profiles",
+        "Track custom units, low-stock thresholds, expiry dates, storage locations and a shared shopping list",
+        "Keep separate dose plans and check marks for each family member and share dated selections in Chat"
+      ],
+      "sections": [
+        "Family dose plans",
+        "Medicine cabinet",
+        "Expiry and restock",
+        "Household and locations",
+        "Saved plan cards"
+      ],
+      "download_url": "/apps/cove/dosefolio/1.1.2.coveapp",
+      "digest": "c4fe90160b10714e94febc918aa0d6cb00a2e8b3bf0f77bb2bc9aa8de920e05e",
+      "source_digest": "95d158448fd5e5d7bb3cf19caf800976522d4713023b5b0fa2bf48d6ee1f6e22",
+      "bytes": 664842,
+      "package_blob_path": "mini-app-packages/cove/dosefolio/1.1.2/c4fe90160b10714e94febc918aa0d6cb00a2e8b3bf0f77bb2bc9aa8de920e05e/1.1.2.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "duskbell-keep",
         "name": "Duskbell Keep",
         "description": "Draw your bow, cast frost and defend a medieval watchtower through six waves of pixel monsters.",
@@ -1272,6 +1926,46 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "duskbell-keep",
+        "name": "Duskbell Keep",
+        "description": "Carry the dusk bell across eight castles. Command a company, draft blessings, and face the Ash Wyrm in a branching pixel-art siege campaign.",
+        "version": "2.1.1",
+        "min_host_version": "0.1.0-beta.17",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate"
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.20",
+      "category": "Entertainment",
+      "artwork": "duskbell-keep",
+      "features": [
+        "Choose a route through eight castles. Each road changes the enemies you face, the help you receive and the ending you see.",
+        "Defend the keep for 16 waves, take on the daily watch, try Nightmare or see how far you can march in Endless.",
+        "Aim for weak spots, intercept spells and command your troops. Choose from 15 blessings and learn how to counter 27 kinds of monsters.",
+        "Make promises to five companions in the tavern. Keep your word to earn their trust and unlock new skills.",
+        "Reopen the same copy to resume a paused battle or finish your choices in camp. Cove saves one expedition across all four modes.",
+        "Play in English, Japanese, Simplified Chinese, Spanish, Korean or Russian. Only optional generated stories and tavern conversations need a model."
+      ],
+      "sections": [
+        "Battlefield",
+        "Expedition map",
+        "Armory",
+        "Tavern",
+        "Field book"
+      ],
+      "download_url": "/apps/cove/duskbell-keep/2.1.1.coveapp",
+      "digest": "64584812d30f70304c886667dbc73e1cc06413d7a648d796d32d8559e55851ea",
+      "source_digest": "1eca928fe1c5198378d0b4030598a2aeb9b32fe018a24dfc546cf47b5c613812",
+      "bytes": 328458,
+      "package_blob_path": "mini-app-packages/cove/duskbell-keep/2.1.1/64584812d30f70304c886667dbc73e1cc06413d7a648d796d32d8559e55851ea/2.1.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "epoch-studio",
         "app": "epoch",
         "name": "Epoch",
@@ -1378,6 +2072,68 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "foldwalk",
+        "name": "Foldwalk",
+        "description": "Explore 344 offline walks in 68 cities. Open landmark photo postcards in Kyoto and Shanghai, play on city prints and share selected stops in Chat.",
+        "version": "1.7.5",
+        "min_host_version": "0.1.0-beta.18",
+        "entry": "index.html",
+        "icon": "assets/icon.png",
+        "capabilities": [
+          "chat.attach",
+          "images.extractText"
+        ],
+        "actions": [
+          {
+            "name": "walks.list",
+            "description": "Choose individual stops from the open walk for Chat",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "walks.list",
+          "fields": [
+            {
+              "name": "route",
+              "description": "Selected stops, planned times, bookings, notes and rain alternatives."
+            }
+          ]
+        },
+        "views": {
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Lifestyle",
+      "artwork": "foldwalk",
+      "features": [
+        "Preview four stops on the Kyoto and Shanghai flagship walks with 12 credited offline photo postcards and bilingual field notes",
+        "Discover 344 offline walks, with bilingual field notes for every stop on the first three walks in each Chinese and Japanese city",
+        "Unfold Kyoto, Shanghai and La Boca to play directly on the artwork and collect a print study",
+        "Reorder a personal itinerary, set walking time for new legs and share reviewed stops in Chat"
+      ],
+      "sections": [
+        "Country and city atlas",
+        "Field games",
+        "Postcard collection",
+        "Pocket route card"
+      ],
+      "download_url": "/apps/cove/foldwalk/1.7.5.coveapp",
+      "digest": "6b06ff5c23006116841ed07e9fea25819772003434cefdc19850aa8991b11651",
+      "source_digest": "d67576d7de9cf507785bbaf9cf462414e7478370d39702c547cfbbaf80cc17f6",
+      "bytes": 22874155,
+      "package_blob_path": "mini-app-packages/cove/foldwalk/1.7.5/6b06ff5c23006116841ed07e9fea25819772003434cefdc19850aa8991b11651/1.7.5.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "tidal-press",
         "app": "folio",
         "name": "Folio",
@@ -1437,6 +2193,67 @@
       "source_digest": "f16feb8aef05a118b49c85ed03b1707f30c112df7043fcbfd95dd6d5d4eb7128",
       "bytes": 659938,
       "package_blob_path": "mini-app-packages/tidal-press/folio/1.3.0/e3bdfe93ac9bdcec67e038d1141a9d0a08e2cbad250de9b76e10c9b5102ea83a/1.3.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "forma-id",
+        "name": "Forma ID",
+        "version": "1.4.0",
+        "min_host_version": "0.1.0-beta.21",
+        "description": "Crop a portrait, change the background and prepare ID photos or print sheets on this device. Review a size and photo proof in Chat.",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach"
+        ],
+        "actions": [
+          {
+            "name": "photo.proof",
+            "description": "Review the current cropped portrait preview and size details from this window.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "photo.proof",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Size, background, output and print details for one reviewed photo proof."
+            }
+          ]
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.21",
+      "category": "Creativity",
+      "artwork": "forma-id",
+      "features": [
+        "Change the background to a color, gradient or image. Zoom in up to 4× to check and refine hair and clothing edges.",
+        "Search 36 presets by country, document or size. Paste a size or preview a custom crop in millimeters, inches or pixels.",
+        "Check framing and crop resolution, set a JPEG size limit, print a 4 × 6 inch sheet, or review a saved proof in Chat."
+      ],
+      "sections": [
+        "Country & size",
+        "Background",
+        "Layout"
+      ],
+      "download_url": "/apps/cove/forma-id/1.4.0.coveapp",
+      "digest": "6d28d8418b051b3d8d4f6babb9566deb567eadef10eef8543f22442b4660f5bb",
+      "source_digest": "d1fd6bc7f4b39b9ff1ac8146d728310b5fbff6d47abad60591314ab719530a7b",
+      "bytes": 990522,
+      "package_blob_path": "mini-app-packages/cove/forma-id/1.4.0/6d28d8418b051b3d8d4f6babb9566deb567eadef10eef8543f22442b4660f5bb/1.4.0.coveapp"
     },
     {
       "manifest": {
@@ -1544,6 +2361,45 @@
       "source_digest": "87fa277ff22f1807a80a1dc8d507f88b2f76d2267cfbf2c30648a4d147077788",
       "bytes": 13530709,
       "package_blob_path": "mini-app-packages/personal/fuu-post/1.1.0/4f59b3381b80cf2e5cca05ae460ac7ece3592d19ab889fecc47ab0175a21eabb/1.1.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "fuu-post",
+        "name": "Fuu",
+        "version": "1.1.1",
+        "description": "Pilot a folded letter through wind rings and deliver summer mail across a miniature coastal town.",
+        "min_host_version": "0.1.0-beta.26",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.26",
+      "category": "Entertainment",
+      "artwork": "fuu-post",
+      "features": [
+        "Skim the waves beside a seaside tram and thread your paper plane through wind rings on five mail routes.",
+        "Steer by the compass or switch on Assist to line up your next ring. Each delivery reveals a letter.",
+        "Race the clock on three express runs. Time your boosts to collect five stamps and earn a gold star.",
+        "Pick a stop on the island map and fly there at your own pace. Find eight drifting letters and unlock new paper designs."
+      ],
+      "sections": [
+        "Mail routes",
+        "Express runs",
+        "Free flight",
+        "Drift mail"
+      ],
+      "download_url": "/apps/personal/fuu-post/1.1.1.coveapp",
+      "digest": "2cae691b8dee89b8b1386f6295d3d65762911f4d680d2b7076323d1f02f8b47e",
+      "source_digest": "2d9e1b3b1fd8c4bed5c4f351421757ac7b8c67d017fa2bac150121ce2359d864",
+      "bytes": 13531395,
+      "package_blob_path": "mini-app-packages/personal/fuu-post/1.1.1/2cae691b8dee89b8b1386f6295d3d65762911f4d680d2b7076323d1f02f8b47e/1.1.1.coveapp"
     },
     {
       "manifest": {
@@ -1742,6 +2598,72 @@
       "source_digest": "9dc7f9974c86b41c9cf5f53b525d2560f035213b7b735bc5b7b0b8f37e973fc9",
       "bytes": 50429,
       "package_blob_path": "mini-app-packages/cove/guilie/1.0.3/c39e34494fc3f6d1980abae36ba40109d293a3ecf1d1841fa5c2f2cdb908cfb8/1.0.3.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "guilie",
+        "name": "Rowmark",
+        "description": "Turn signup screenshots into a roster, trace each field to its source, and share verified rows in Cove Chat.",
+        "version": "1.0.4",
+        "min_host_version": "0.1.0-beta.18",
+        "entry": "index.html",
+        "icon": "assets/icon.png",
+        "capabilities": [
+          "images.extractText",
+          "files.open",
+          "ai.generate",
+          "files.save",
+          "chat.attach"
+        ],
+        "actions": [
+          {
+            "name": "rows.selected",
+            "description": "Choose verified signups with their source quotes",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "rows.selected",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Reviewed name, party size, session and original quote."
+            }
+          ]
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Utilities",
+      "artwork": "guilie",
+      "features": [
+        "Extract signup text from a screenshot or PDF through reviewed local OCR",
+        "Trace names, party sizes and sessions back to the original wording",
+        "Review a row beside Chat and attach a frozen, expandable roster",
+        "Export verified signups as CSV and choose English, Simplified Chinese, Spanish, French or Japanese"
+      ],
+      "sections": [
+        "Source scanner",
+        "Review queue",
+        "Roster snapshot"
+      ],
+      "download_url": "/apps/cove/guilie/1.0.4.coveapp",
+      "digest": "901a9636be8a6da414a420e8b3ac2c87e600f4b5f1786fd2a51be57f817c804a",
+      "source_digest": "775d519da79d015faf1c7e509029d481eda40e86a7c27f00406bd10840696e0c",
+      "bytes": 51392,
+      "package_blob_path": "mini-app-packages/cove/guilie/1.0.4/901a9636be8a6da414a420e8b3ac2c87e600f4b5f1786fd2a51be57f817c804a/1.0.4.coveapp"
     },
     {
       "manifest": {
@@ -2220,6 +3142,66 @@
       "source_digest": "f6e3a74d2aa259fc1f708faa372a7d06370bc320084e5709584150fa1eb31544",
       "bytes": 475789,
       "package_blob_path": "mini-app-packages/cove/inkproof/1.7.0/32a185c05351d2f2907e6f378ef14a7feb3dcec3c0969c4b6c3f79b1c38388d4/1.7.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "inkproof",
+        "version": "1.7.1",
+        "name": "Inkproof",
+        "description": "Proof and compare four-color palettes on posters, tickets and event cards with your own artwork.",
+        "min_host_version": "0.1.0-beta.18",
+        "entry": "index.html",
+        "icon": "assets/icon.png",
+        "capabilities": [
+          "chat.attach",
+          "files.open",
+          "files.save",
+          "images.removeBackground"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        },
+        "actions": [
+          {
+            "name": "proofs.list",
+            "description": "Choose a working palette or a saved edition for color review",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "proofs.list"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Creativity",
+      "artwork": "inkproof",
+      "features": [
+        "Compare two four-ink palettes on a poster, ticket and event card with your own photo",
+        "Choose and crop a local image above the canvas. Optional background removal explains its first-use model download.",
+        "Recover previous and conflicting drafts in My palettes. Export just four color tokens or explicitly save the editable project.",
+        "Build proof B from the current photo crop with local color sampling, locked inks and undo",
+        "Compare both complete, frozen print proofs in Chat on hosts with visual previews"
+      ],
+      "sections": [
+        "Print studio",
+        "Ink and paper",
+        "Saved proofs"
+      ],
+      "download_url": "/apps/cove/inkproof/1.7.1.coveapp",
+      "digest": "55db22513cc2e296e58a6a16d473eda7f213c6802b6834361697e1c09cf290f6",
+      "source_digest": "69bf113a9298e1f95eb5357bc5d0ff93c0231ae687827e8629b0795f526eeae9",
+      "bytes": 477353,
+      "package_blob_path": "mini-app-packages/cove/inkproof/1.7.1/55db22513cc2e296e58a6a16d473eda7f213c6802b6834361697e1c09cf290f6/1.7.1.coveapp"
     },
     {
       "manifest": {
@@ -2807,6 +3789,130 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "japanese-review-book",
+        "name": "Japanese Review Book",
+        "description": "Practice Japanese on illustrated recall cards, make your own deck, and revisit the cards you shared in chat.",
+        "version": "3.1.1",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach"
+        ],
+        "actions": [
+          {
+            "name": "review.listDue",
+            "description": "List questions due for review",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "description": "Optional local date, YYYY-MM-DD"
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "review.addQuestion",
+            "description": "Save a question and answer",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "question": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "answer": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              },
+              "required": [
+                "question",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "review.selectCards",
+            "description": "Select active study cards, including cards scheduled for later",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "review.selectCards",
+          "fields": [
+            {
+              "name": "question",
+              "description": "The saved study prompt."
+            },
+            {
+              "name": "answer",
+              "description": "The saved answer; user-authored or reviewed AI output."
+            },
+            {
+              "name": "due",
+              "description": "Local YYYY-MM-DD date when the question is next due."
+            },
+            {
+              "name": "reviews",
+              "description": "Consecutive successful reviews, reset after an incorrect answer."
+            },
+            {
+              "name": "archived",
+              "description": "Whether the question is excluded from due review."
+            }
+          ]
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        },
+        "min_host_version": "0.1.0-beta.18"
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Learning",
+      "artwork": "book",
+      "features": [
+        "Recall your own cards and retry missed questions in the same session",
+        "See when the next review is due",
+        "Review editable question drafts from one Japanese passage at a time",
+        "Share your latest answer or a chosen excerpt with Chat"
+      ],
+      "sections": [
+        "Coastal line",
+        "Review and retry",
+        "Card cabinet",
+        "Study material",
+        "Share a card"
+      ],
+      "download_url": "/apps/cove/japanese-review-book/3.1.1.coveapp",
+      "digest": "67bb1d236dbae6cbaed3b1f62126866b9d01a720397bade36780d22727e0bcbf",
+      "source_digest": "cba2496727a1942ccab428504c1cb3e085c457814238d76690d20d99c6ad99ed",
+      "bytes": 341333,
+      "package_blob_path": "mini-app-packages/cove/japanese-review-book/3.1.1/67bb1d236dbae6cbaed3b1f62126866b9d01a720397bade36780d22727e0bcbf/3.1.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "personal-practice",
         "app": "kaiwa",
         "name": "kaiwa",
@@ -3011,6 +4117,80 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "kissa-25",
+        "version": "1.1.1",
+        "min_host_version": "0.1.0-beta.26",
+        "name": "Kissa 25",
+        "description": "Set a focus timer by a Japanese café window. Visit six cafés with offline music, track your week and collect illustrated postcards.",
+        "entry": "index.html",
+        "icon": "art/icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "suggestFor": [
+            "Set a focus timer for this task.",
+            "把这段内容变成一个专注任务。",
+            "この内容をもとに集中する作業を決めたい。"
+          ],
+          "accepts": [
+            "text/plain"
+          ]
+        },
+        "actions": [
+          {
+            "name": "visits.recent",
+            "description": "Review the ten most recent focus receipts.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "visits.recent",
+          "fields": [
+            {
+              "name": "task",
+              "description": "Optional task label written or accepted by the visitor."
+            },
+            {
+              "name": "time",
+              "description": "Duration of active focus, excluding breaks and pauses."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.26",
+      "category": "Productivity",
+      "artwork": "kissa-25",
+      "features": [
+        "Pick one task and set a timer by the window in Kamakura, Kyoto, Tokyo, Hokkaido, Nara or Okinawa.",
+        "Choose a drink and listen to eight instrumental tracks offline while you work.",
+        "Set a daily goal, check your week by day and collect receipts, stamps and illustrated postcards as you finish sessions."
+      ],
+      "sections": [
+        "Window seats",
+        "Focus timer",
+        "Week in review",
+        "Postcards"
+      ],
+      "download_url": "/apps/personal/kissa-25/1.1.1.coveapp",
+      "digest": "f1202488bb7061a38809a678a929a6a7e709a4c8c2b7de050ce8a3648ed9c4d5",
+      "source_digest": "96fb4b9cf4a81fb8d808aba70ce0b4528eca23f34ff6addcb2a1e581ad091a63",
+      "bytes": 17942531,
+      "package_blob_path": "mini-app-packages/personal/kissa-25/1.1.1/f1202488bb7061a38809a678a929a6a7e709a4c8c2b7de050ce8a3648ed9c4d5/1.1.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "cove",
         "app": "morsel",
         "name": "Morsel",
@@ -3151,6 +4331,150 @@
       "source_digest": "57aa0fbe094a3238b089f1fe7e18a9134b37940043ed79cd478ac0fc5658586b",
       "bytes": 837436,
       "package_blob_path": "mini-app-packages/cove/morsel/0.5.1/dc93b440b6426e02bce2a0a86df796eabfe654c8b15d6aafd614cd2460ac739e/0.5.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "morsel",
+        "name": "Morsel",
+        "description": "A local food diary with editable portions, offline nutrition search, recipes and activity trends.",
+        "version": "0.5.2",
+        "min_host_version": "0.1.0-beta.18",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "images.recognize",
+          "images.extractText",
+          "speech.transcribe",
+          "files.open",
+          "files.save",
+          "chat.attach"
+        ],
+        "views": {
+          "panel": "index.html",
+          "page": "index.html",
+          "inline": "inline.html"
+        },
+        "actions": [
+          {
+            "name": "nutrition.selected",
+            "description": "Review nutrition for the day selected in the diary",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "nutrition.today",
+            "description": "Review today’s logged nutrition",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "nutrition.history",
+            "description": "Review the past 14 days with meals",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "meals.recent",
+            "description": "Review recent meals",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "meals.search",
+            "description": "Search by meal or ingredient name",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "query"
+              ]
+            }
+          },
+          {
+            "name": "weight.history",
+            "description": "Review recent weights in kg",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "activity.summary",
+            "description": "Review recent activity and water totals",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "recipes.list",
+            "description": "Review saved recipe nutrients per serving",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "nutrition.weekly",
+            "description": "Review meal coverage and seven-day averages",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "nutrition.selected"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Lifestyle",
+      "artwork": "morsel",
+      "features": [
+        "Enter a meal in everyday portions, review the estimate and adjust it in half servings",
+        "Search offline foods or use a compatible local model to review a meal photo on your Mac",
+        "Share a selected day in Chat and reopen the original totals even after your diary changes"
+      ],
+      "sections": [
+        "Quick meal entry",
+        "Portion review",
+        "Food library and recipes",
+        "Activity and trends",
+        "Saved summaries in Chat"
+      ],
+      "download_url": "/apps/cove/morsel/0.5.2.coveapp",
+      "digest": "08f1eaf32cfc0150f4c15c50ec6af4a1e9d2a5efe070778a4566378e4230e4fc",
+      "source_digest": "f6120524385d35d9ea44a5f0706fef92c1b874e88f631c2a53678fd4832c76c0",
+      "bytes": 847061,
+      "package_blob_path": "mini-app-packages/cove/morsel/0.5.2/08f1eaf32cfc0150f4c15c50ec6af4a1e9d2a5efe070778a4566378e4230e4fc/0.5.2.coveapp"
     },
     {
       "manifest": {
@@ -3338,6 +4662,51 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "personal",
+        "app": "pageskiff",
+        "name": "PageSkiff",
+        "description": "Arrange, annotate and convert PDFs with 34 tools. Review selected passages in Cove and save files with the included offline editor.",
+        "version": "1.0.1",
+        "min_host_version": "0.1.0-beta.26",
+        "entry": "index.html",
+        "icon": "icon.svg",
+        "capabilities": [
+          "files.save",
+          "images.extractText",
+          "ai.generate",
+          "chat.attach",
+          "speech.speak"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.26",
+      "category": "Utilities",
+      "artwork": "pageskiff",
+      "features": [
+        "Combine reports, reorder and crop pages, fill forms and export images or tables.",
+        "Search across files, check sensitive text and review cited passages with a model you choose in Cove.",
+        "For PDF and image downloads, rename a copy of the .coveapp to .zip and open PageSkiff.html from the extracted folder.",
+        "Choose English, Simplified Chinese, Japanese, Korean or Spanish. OCR and narration need compatible local resources."
+      ],
+      "sections": [
+        "Organize pages",
+        "Edit and sign",
+        "Convert files",
+        "Read with Cove"
+      ],
+      "download_url": "/apps/personal/pageskiff/1.0.1.coveapp",
+      "digest": "921187afcd49da6f5ba1bd3546bbafe959f0f4f0d3bd8d6afc91adda72c55c76",
+      "source_digest": "e1455e01482b8b6e68956f542a8f9b687500534e1d8489a56ce56fb1728d365b",
+      "bytes": 5134036,
+      "package_blob_path": "mini-app-packages/personal/pageskiff/1.0.1/921187afcd49da6f5ba1bd3546bbafe959f0f4f0d3bd8d6afc91adda72c55c76/1.0.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "personal",
         "app": "pika-roll",
         "name": "Pika Roll",
         "description": "Take four photos together with natural portrait controls, six travel backdrops and animated face effects. Adjust each side, decorate and print two photo strips.",
@@ -3374,6 +4743,47 @@
       "source_digest": "da6384d95cf6b6989f3e9b5f58caf678876db687b1a4e349c3a33c628c79105e",
       "bytes": 13537255,
       "package_blob_path": "mini-app-packages/personal/pika-roll/1.4.0/8e4d9c3e221b04d0d6e9c4e026273477dd56a11fa291c6a98716130af6dccfd2/1.4.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "pika-roll",
+        "name": "Pika Roll",
+        "description": "Take four photos together with natural portrait controls, six travel backdrops and animated face effects. Adjust each side, decorate and print two photo strips.",
+        "version": "1.4.1",
+        "min_host_version": "0.1.0-beta.27",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "camera.capture",
+          "speech.speak"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.27",
+      "category": "Creativity",
+      "artwork": "pika-roll",
+      "features": [
+        "Use the camera for a hands-free sequence with spoken cues, import photos or start with a sample roll.",
+        "Adjust portrait effects for two people independently, add face stickers and try six travel backdrops.",
+        "Reframe each shot, mix filters and frames, then decorate and export two four-frame strips."
+      ],
+      "sections": [
+        "Photo strips",
+        "Portraits",
+        "Travel backgrounds",
+        "Prints"
+      ],
+      "download_url": "/apps/personal/pika-roll/1.4.1.coveapp",
+      "digest": "c74e64ea2da290f6b3e4fd75c7b5185a734e2bd91fdc4903d7e4be5e06678044",
+      "source_digest": "c158158f47c0fd6d795d0369394fe984ea9e3c006d5912ce3f026d90424faf15",
+      "bytes": 13546725,
+      "package_blob_path": "mini-app-packages/personal/pika-roll/1.4.1/c74e64ea2da290f6b3e4fd75c7b5185a734e2bd91fdc4903d7e4be5e06678044/1.4.1.coveapp"
     },
     {
       "manifest": {
@@ -3479,6 +4889,46 @@
       "source_digest": "284953d7c65d77dda8cd5b134713f6f5dedcf000db24cde712e5545856627c3c",
       "bytes": 2250727,
       "package_blob_path": "mini-app-packages/personal/poco-steps/1.0.0/d125c60a4693b540394ff7ba8671c0ae984707241c7e2768c415cb153a93e714/1.0.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "poco-steps",
+        "name": "Poco Steps",
+        "description": "Follow a lighthouse trail, visit four miniature islands and keep a walking journal.",
+        "version": "1.0.1",
+        "min_host_version": "0.1.0-beta.26",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.26",
+      "category": "Entertainment",
+      "artwork": "poco-steps",
+      "features": [
+        "Enter your daily step count to light the path to the lighthouse. Each walk adds an entry to your journal.",
+        "Log walks on three days to unlock another island. Collect shells to unlock buildings and decorations.",
+        "Look back at your monthly total, or revisit the island you walked on a particular day."
+      ],
+      "sections": [
+        "Trail",
+        "Islands",
+        "Walking journal"
+      ],
+      "download_url": "/apps/personal/poco-steps/1.0.1.coveapp",
+      "digest": "4f8aa369908c12659d1526234e6ca87e68c0b615f22b57a4f67de2e3eb52845a",
+      "source_digest": "b3f78d06bf924550eaf4127934ddc226f7b3b6ed56f979c01a298078e1b0aa0b",
+      "bytes": 2251676,
+      "package_blob_path": "mini-app-packages/personal/poco-steps/1.0.1/4f8aa369908c12659d1526234e6ca87e68c0b615f22b57a4f67de2e3eb52845a/1.0.1.coveapp"
     },
     {
       "manifest": {
@@ -4668,6 +6118,130 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "rowfold",
+        "name": "Rowfold",
+        "description": "Turn web lists into a ranked shortlist. Weigh trade-offs, check changes and share selected rows.",
+        "version": "0.9.4",
+        "min_host_version": "0.1.0-beta.26",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "files.open",
+          "files.save",
+          "chat.attach"
+        ],
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Compare these offers by price and rating.",
+            "Rank this list and make a shortlist.",
+            "比较这些选项的价格和评分。"
+          ]
+        },
+        "actions": [
+          {
+            "name": "tables.review",
+            "description": "Choose rows from the open comparison to discuss",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "tables.review",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A row of original values with its headers and source."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.26",
+      "category": "Productivity",
+      "artwork": "rowfold",
+      "features": [
+        "Compare pasted lists, CSV files and selections from Ask Cove",
+        "Set a budget, weigh trade-offs and see why a row ranks first",
+        "Review changes and revisit the shortlist saved with a Chat answer"
+      ],
+      "sections": [
+        "Import and match",
+        "Rank and explain",
+        "Review changes",
+        "Chat shortlists"
+      ],
+      "download_url": "/apps/cove/rowfold/0.9.4.coveapp",
+      "digest": "7eecdc8c411081648ab6de74856e2515a72720ee6282743189bb6438dc341a35",
+      "source_digest": "d457e45959399226952525467ebbb38d8e669ff1c22aa4f68b3b6ca0ca8ca6ea",
+      "bytes": 90371,
+      "package_blob_path": "mini-app-packages/cove/rowfold/0.9.4/7eecdc8c411081648ab6de74856e2515a72720ee6282743189bb6438dc341a35/0.9.4.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "salt-camera",
+        "name": "Salt Camera",
+        "description": "Try 36 vintage camera looks, shoot with a paired phone and turn a roll of photos into your own print magazine on Mac.",
+        "version": "2.0.1",
+        "min_host_version": "0.1.0-beta.28",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "camera.capture",
+          "ai.generate",
+          "images.recognize",
+          "images.extractText",
+          "speech.transcribe",
+          "local.embed",
+          "files.save"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.28",
+      "category": "Creativity",
+      "artwork": "salt-camera",
+      "features": [
+        "Browse camera histories, period prices and sample photographs. Slide between two looks on the same scene, or pick your favorite in a blind test.",
+        "Shoot one frame or a burst of three on a paired phone. Pick a lens and film stock, then develop a 24- or 36-exposure roll when you’re ready.",
+        "Keep the original while adjusting curves, grain and color. On supported Macs, optional local AI can suggest a look or find a photo from a description.",
+        "Choose a cover, add captions and export a photo magazine as a PDF. Save individual prints or a ZIP of selected frames."
+      ],
+      "sections": [
+        "Camera collection",
+        "Film and lenses",
+        "Digital darkroom",
+        "Photo monthly"
+      ],
+      "download_url": "/apps/personal/salt-camera/2.0.1.coveapp",
+      "digest": "649bac15022c49ad50e70ea5870408661e5b92a5c46a90157476d3903519a112",
+      "source_digest": "f5cef26a1335c718202cab51b244e77838129a9e40804f6b8578e092ae649342",
+      "bytes": 19921808,
+      "package_blob_path": "mini-app-packages/personal/salt-camera/2.0.1/649bac15022c49ad50e70ea5870408661e5b92a5c46a90157476d3903519a112/2.0.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "sejian",
         "name": "Sejian",
         "description": "Explore traditional Chinese colors, compare swatches and bring a palette into your design conversation.",
@@ -4744,6 +6318,87 @@
       "source_digest": "9a8f7b7f3f675c8e45543d09558468fcc3f40add80a77c84195af2e53e31dcd2",
       "bytes": 797136,
       "package_blob_path": "mini-app-packages/cove/sejian/1.2.2/1689967c88759c4777fc5752e5aad20415c4db593fbda8cade2660a3a2e995a4/1.2.2.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "sejian",
+        "name": "Sejian",
+        "description": "Explore traditional Chinese colors, compare swatches and bring a palette into your design conversation.",
+        "version": "1.2.3",
+        "min_host_version": "0.1.0-beta.18",
+        "entry": "index.html",
+        "icon": "assets/icon.png",
+        "capabilities": [
+          "chat.attach",
+          "ai.generate"
+        ],
+        "actions": [
+          {
+            "name": "palette.review",
+            "description": "Review your palette and optional color families",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "palette.recommend",
+            "description": "Find up to three traditional Chinese colors for a design brief",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "brief": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "brief"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "palette.review",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Approved Chinese color names, exact sRGB HEX values and design notes."
+            }
+          ]
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Creativity",
+      "artwork": "sejian",
+      "features": [
+        "Explore 161 traditional Chinese colors with original names, pinyin, English glosses and exact HEX values",
+        "Compare the six nearest colors and save favorites",
+        "Turn a design brief into a palette and share interactive swatches in chat",
+        "Browse in English, Simplified Chinese, Traditional Chinese, Japanese or French"
+      ],
+      "sections": [
+        "Color atlas",
+        "Palette studio",
+        "Conversation swatches"
+      ],
+      "download_url": "/apps/cove/sejian/1.2.3.coveapp",
+      "digest": "f5c6b4ba166ded918c990041158a1d0cc8c428b48d54d32486a39be6dd4428f2",
+      "source_digest": "69add887914a98ffaa894bced4b51e86e8186def492bdb93b889b7178e2ff9b9",
+      "bytes": 806373,
+      "package_blob_path": "mini-app-packages/cove/sejian/1.2.3/f5c6b4ba166ded918c990041158a1d0cc8c428b48d54d32486a39be6dd4428f2/1.2.3.coveapp"
     },
     {
       "manifest": {
@@ -4914,6 +6569,70 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "spire-of-tides",
+        "name": "Spire of Tides",
+        "description": "Climb fifty floors of tidal ruins. Plan each fight and ring the five bells to guide the last ferry home.",
+        "version": "1.0.8",
+        "min_host_version": "0.1.0-beta.18",
+        "entry": "index.html",
+        "icon": "assets/icon.png",
+        "capabilities": [
+          "chat.attach"
+        ],
+        "actions": [
+          {
+            "name": "tower.position",
+            "description": "Share the current floor and discuss a route in chat.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "tower.position",
+          "fields": [
+            {
+              "name": "position",
+              "description": "The selected map, traveler stats and visible guards on this floor."
+            }
+          ]
+        },
+        "views": {
+          "inline": "inline.html",
+          "page": "index.html",
+          "panel": "index.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.18",
+      "category": "Entertainment",
+      "artwork": "spire-of-tides",
+      "features": [
+        "Climb fifty maze floors to guide a ferry through the fog, from the first reef to West Harbor pier",
+        "Preview each fight’s HP cost and choose whether to challenge the optional Sluice Golem for a permanent attack boost on floor nine",
+        "Face five Bellkeepers in pixel-art battles and follow the ferry’s passage after each bell",
+        "Share a frozen map and guard forecast in Chat, then continue the live voyage in the sidebar",
+        "Explore in English or Simplified Chinese with keyboard controls, a steady map when opening doors, and an original chiptune score"
+      ],
+      "sections": [
+        "The voyage to West Harbor",
+        "Floor maps and combat forecasts",
+        "Bellkeepers and the ferry log",
+        "Voyage field notes"
+      ],
+      "download_url": "/apps/cove/spire-of-tides/1.0.8.coveapp",
+      "digest": "b857832f0e9571550fc56ab0be70ddeeb9dd650fd953c13158164a4ecb4a514f",
+      "source_digest": "044a0cd062bf6b2d148952ac5af82cfec8cdf35dca777bc0ad896ed6cfe5098f",
+      "bytes": 1716830,
+      "package_blob_path": "mini-app-packages/cove/spire-of-tides/1.0.8/b857832f0e9571550fc56ab0be70ddeeb9dd650fd953c13158164a4ecb4a514f/1.0.8.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "fern-studio",
         "app": "sprout",
         "name": "Sprout",
@@ -5027,6 +6746,46 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "the-edit",
+        "name": "The Edit",
+        "description": "Explore 12 editorial stories, arrange 72 pieces and personal cutouts, style for the weather and plan your week.",
+        "version": "1.1.1",
+        "min_host_version": "0.1.0-beta.26",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "images.removeBackground"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.26",
+      "category": "Lifestyle",
+      "artwork": "the-edit",
+      "features": [
+        "Browse 12 editorial looks and start with any of 72 garments, shoes and accessories.",
+        "Pin a favorite piece and change the weather or occasion to see new combinations that keep it in the outfit.",
+        "Add your own pieces, save looks and plan a week of outfits. Cove can help cut out a garment from a photo on your device."
+      ],
+      "sections": [
+        "Wardrobe",
+        "Style guide",
+        "Lookbook",
+        "Week planner"
+      ],
+      "download_url": "/apps/personal/the-edit/1.1.1.coveapp",
+      "digest": "82774a6f4071630249c492d3d79232c93b6111ce4772347bc714104a2115de73",
+      "source_digest": "5efb4a146e57ea16f0b219df4d13cba82174ba0f130a026a40480183c3cedf0d",
+      "bytes": 12921314,
+      "package_blob_path": "mini-app-packages/personal/the-edit/1.1.1/82774a6f4071630249c492d3d79232c93b6111ce4772347bc714104a2115de73/1.1.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "quiet-practice",
         "app": "tide",
         "name": "Tide",
@@ -5096,6 +6855,79 @@
       "source_digest": "d6010b243e19211a8da3bf9449d4ef2dffe8c743f8e1794ce9875744921b2c1d",
       "bytes": 10011761,
       "package_blob_path": "mini-app-packages/quiet-practice/tide/1.4.2/d025c902f0176ec0825a2fa9ccb2db871307d98244e577860ea00ae385da53bb/1.4.2.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "quiet-practice",
+        "app": "tide",
+        "name": "Tide",
+        "description": "Timed breathing with multilingual narration, an offline music visualization and a local practice log.",
+        "version": "1.4.3",
+        "min_host_version": "0.1.0-beta.21",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach",
+          "ai.generate",
+          "speech.speak",
+          "files.save"
+        ],
+        "actions": [
+          {
+            "name": "practice.recent",
+            "description": "Select recent completed breathing sessions",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "practice.recent",
+          "fields": [
+            {
+              "name": "pattern",
+              "description": "Breathing pattern with phase durations in seconds."
+            },
+            {
+              "name": "minutes",
+              "description": "Completed session duration in minutes."
+            },
+            {
+              "name": "date",
+              "description": "Local calendar date of completion."
+            }
+          ]
+        },
+        "views": {
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.21",
+      "category": "Lifestyle",
+      "artwork": "tide",
+      "features": [
+        "Follow timed breathing in a full-window visualization that reacts to music and narration.",
+        "Generate and read guidance in Simplified Chinese, Japanese, or English with one language setting.",
+        "Settle into a guided meditation with one generated sentence at a time, distinct wording, and a four-to-six-second reading pause.",
+        "Choose a model and voice from Cove speech roles. Speaking rate defaults to 0.8× and can be adjusted.",
+        "Shuffle five bundled tracks offline. Music softens while narration plays.",
+        "Keep a local practice log and share selected sessions with a Cove chat."
+      ],
+      "sections": [
+        "Breathing practice",
+        "Language and voice settings",
+        "Practice log"
+      ],
+      "download_url": "/apps/quiet-practice/tide/1.4.3.coveapp",
+      "digest": "f808827b6603ea0d1599ee67628e0cfe3afd7a9156159a4afb37cdb37868f535",
+      "source_digest": "01ce09d9a672f78644fb9a9cef343506a0695e0103f13ee40296f13a9252d063",
+      "bytes": 10021420,
+      "package_blob_path": "mini-app-packages/quiet-practice/tide/1.4.3/f808827b6603ea0d1599ee67628e0cfe3afd7a9156159a4afb37cdb37868f535/1.4.3.coveapp"
     },
     {
       "manifest": {
@@ -5842,6 +7674,10 @@
         "travel",
         "tasks-planning"
       ],
+      "cove/forma-id": [
+        "photo-video",
+        "files-conversion"
+      ],
       "cove/guilie": [
         "files-conversion"
       ],
@@ -5958,6 +7794,10 @@
         "personal-organization",
         "design-illustration"
       ],
+      "personal/pageskiff": [
+        "files-conversion",
+        "research-tools"
+      ],
       "personal/pika-roll": [
         "photo-video",
         "design-illustration"
@@ -5973,6 +7813,10 @@
       "ear-studio/pitch": [
         "music-audio",
         "study-review"
+      ],
+      "personal/salt-camera": [
+        "photo-video",
+        "design-illustration"
       ]
     }
   }

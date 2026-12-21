@@ -189,3 +189,4 @@ function chooseCapture(draft){
   }
   openDraft(draft);
 }
+

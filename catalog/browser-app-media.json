@@ -160,6 +160,26 @@
             "sha256": "ece0693c0169dc23a7742745c6f0e9858b181ac98decacf803e5e60122ac3f61",
             "bytes": 13402
           }
+        ],
+        "0.3.0": [
+          {
+            "path": "/mini-apps/cove/receipt-ledger/0.3.0/ledger-52ee40427ed4.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A pasted North Pier Printworks receipt totals USD 184.80 beside five recent expenses.",
+            "caption": "Check the line items and tax on a pasted receipt.",
+            "sha256": "52ee40427ed47b7c9bca188bae0074cd1244c1b3c124253a31d7405fdf2c8823",
+            "bytes": 83034
+          },
+          {
+            "path": "/mini-apps/cove/receipt-ledger/0.3.0/review-0c3e7820d89f.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "The dark review form shows the print shop, date, USD total, category and notes beside the CSV export controls.",
+            "caption": "Reopen a receipt saved from Cove Tasks and export the ledger as CSV.",
+            "sha256": "0c3e7820d89fd392cc34f8687ef08e57c1954d83e3bc8061953ea2237bbd966c",
+            "bytes": 60820
+          }
         ]
       }
     },
@@ -1366,6 +1386,44 @@
             "sha256": "cf78f09e187b85ce2e9d0fcd2da65fb47418fbb8a44bf2c948886f2b2d04ee3c",
             "bytes": 20042
           }
+        ],
+        "0.7.0": [
+          {
+            "path": "/mini-apps/cove/calca/0.7.0/notebook-f031629e948a.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Calca adds lodging, a guide, passes and meals for an eight-person alpine retreat. The sheet totals $3,576, or $447 per person.",
+            "caption": "Change the group size or number of nights to see how much each guest would pay.",
+            "sha256": "f031629e948a63817721a945f16a1be7f17b876dc3390186b2eaedaa470db4c8",
+            "bytes": 163934
+          },
+          {
+            "path": "/mini-apps/cove/calca/0.7.0/task-prompt-7a6ec3689a93.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "An editable prompt asks Calca to compare a three-night stay for eight, ten or twelve people. The Generate button awaits approval.",
+            "caption": "Review the amounts from Cove Tasks and edit the request before choosing Generate.",
+            "sha256": "7a6ec3689a93061f94c5c257abddb4547833bb3de77d214213b79a822ed067ee",
+            "bytes": 219918
+          },
+          {
+            "path": "/mini-apps/cove/calca/0.7.0/compare-187604a22c66.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A dark comparison table shows only the five values that change across three group sizes. The per-person costs are $447, $396 and $362.",
+            "caption": "Filter out fixed costs to see what changes as more guests join.",
+            "sha256": "187604a22c66914a9dd489d253f0d06624a66ea9d32a2a0959110d5b345532b3",
+            "bytes": 56618
+          },
+          {
+            "path": "/mini-apps/cove/calca/0.7.0/card-preview-e7db631304d5.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Calca previews a Chat card with three per-person costs. The twelve-person option saves $85 per guest against the eight-person baseline.",
+            "caption": "Preview the comparison card and check the savings before sharing in Chat.",
+            "sha256": "e7db631304d5524f9cfe9a01351709c1e08aaeb00c8461a6a1bd78afb580c91a",
+            "bytes": 57848
+          }
         ]
       }
     },
@@ -1534,6 +1592,44 @@
             "caption": "Reopen the original plan and try a change before reviewing it against your live day.",
             "sha256": "351858197da5ae335bc92f8a781bb66e35c1c17fba5ef747ac85037975e811dc",
             "bytes": 184656
+          }
+        ],
+        "0.1.9": [
+          {
+            "path": "/mini-apps/cove/dayflow/0.1.9/timeline-5af194ccecb2.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "An afternoon timeline with a design review, project notes, a print studio call and a fixed 17:20 train. Three unscheduled tasks sit beside the calendar.",
+            "caption": "See the 25-minute gap before the train and which inbox tasks could fit.",
+            "sha256": "5af194ccecb23e770fde25e5d811cfaf2a267d30ed9f41553785a53213397219",
+            "bytes": 254310
+          },
+          {
+            "path": "/mini-apps/cove/dayflow/0.1.9/proposal-3cb984491174.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Dayflow’s New task editor with a proposed packaging design review on December 16 at 15:00 for 60 minutes.",
+            "caption": "Check an event from Cove Tasks, adjust the time or duration, then save it to your day.",
+            "sha256": "3cb9844911740dc62bf47ca6b37b78821949adbdf4b056c8f5700d2c01175471",
+            "bytes": 315242
+          },
+          {
+            "path": "/mini-apps/cove/dayflow/0.1.9/replan-2ac601083f3f.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Three possible schedules for a review extended by 15 minutes. The highlighted plan shifts project notes and a call while the train stays at 17:20.",
+            "caption": "Compare ways to give a meeting more time before applying any changes.",
+            "sha256": "2ac601083f3fd7cc94f5dee937e92cd6f3390992ba9968db5f6a1f0e57869766",
+            "bytes": 96056
+          },
+          {
+            "path": "/mini-apps/cove/dayflow/0.1.9/focus-2719c66da6a8.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "The Now view in dark mode shows 30 minutes left in the design review, the next two tasks and time remaining before the train.",
+            "caption": "Run a timer for the current task and see what comes next.",
+            "sha256": "2719c66da6a84c3ba35d2f62049aa1a3294ba7d778cbdacfc094989fbf970662",
+            "bytes": 313164
           }
         ]
       },
@@ -2666,6 +2762,219 @@
         "alt": "A glowing waveform and orange piano key beside the Pitch name.",
         "sha256": "683f3292883dc689d2bbba70d30e762c3776195e81fbb15941b8f19e4f6587da",
         "bytes": 357470
+      }
+    },
+    "personal/pageskiff": {
+      "screenshots": {
+        "1.0.1": [
+          {
+            "path": "/mini-apps/personal/pageskiff/1.0.1/workspace-58f2c4c76748.webp",
+            "width": 1290,
+            "height": 810,
+            "alt": "PageSkiff shows two sample journals with one page selected.",
+            "caption": "Drag pages into order across documents and undo changes.",
+            "sha256": "58f2c4c7674880d4730ea2f93eb21b1d4cc0bbbbf999f04d6f6b57feb1ba1e71",
+            "bytes": 56714
+          },
+          {
+            "path": "/mini-apps/personal/pageskiff/1.0.1/tools-7877b396830d.webp",
+            "width": 1190,
+            "height": 790,
+            "alt": "The tool menu lists page operations and file conversions.",
+            "caption": "Find any of the 34 tools by name or number.",
+            "sha256": "7877b396830d781f8a3a9b6fa5b8bb7dfa18af8a0bddb53e34301fa029070a40",
+            "bytes": 24800
+          },
+          {
+            "path": "/mini-apps/personal/pageskiff/1.0.1/highlight-945b2426c195.webp",
+            "width": 1210,
+            "height": 840,
+            "alt": "A page preview beside the highlight controls in PageSkiff.",
+            "caption": "Preview annotations on the selected page before export.",
+            "sha256": "945b2426c19532aed1da6c80e1d8c1e3b7e16d02ed35aaf57aab18b2524efcc5",
+            "bytes": 36630
+          },
+          {
+            "path": "/mini-apps/personal/pageskiff/1.0.1/search-af0b80fa8d51.webp",
+            "width": 1130,
+            "height": 760,
+            "alt": "Search results for harbor in the two sample journals.",
+            "caption": "Search several PDFs together and review the matching pages.",
+            "sha256": "af0b80fa8d519130cc859eee746bbd7a73ad933091a3191c7bf9b5b49cb7ed94",
+            "bytes": 49354
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/personal/pageskiff/1.0.1/cover-acc74ea2f249.webp",
+        "width": 1440,
+        "height": 780,
+        "alt": "A paper sailboat beside the illustrated covers of Tidal Atlas and Light Studies.",
+        "sha256": "acc74ea2f249c4165e15440eae86f7b9b0a566a46a81ec43be721a1775be011a",
+        "bytes": 69936
+      }
+    },
+    "cove/forma-id": {
+      "cover": {
+        "path": "/mini-apps/cove/forma-id/1.4.0/cover-ef56c3fd1d69.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "Forma ID wordmark and a stack of printed ID portraits with a lavender backdrop.",
+        "sha256": "ef56c3fd1d698225bf651cf093635c452f333f28771a577161ad3da65bde7da1",
+        "bytes": 463678
+      },
+      "screenshots": {
+        "1.4.0": [
+          {
+            "path": "/mini-apps/cove/forma-id/1.4.0/page-start-cb2bd8ff4e08.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Forma ID with a sample portrait and a 35 × 45 mm crop.",
+            "caption": "Move the photo and choose a size.",
+            "sha256": "cb2bd8ff4e0880ab842554ea370faf33a5fc956922ab8f7d15580ede9055b418",
+            "bytes": 281390
+          },
+          {
+            "path": "/mini-apps/cove/forma-id/1.4.0/page-compare-45067910dff5.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A close comparison of the lavender original and the white background.",
+            "caption": "Slide to check the edges before saving.",
+            "sha256": "45067910dff58909721e84430203cf5cb4596e62c7808f3055eb9c57f0a468dc",
+            "bytes": 266784
+          },
+          {
+            "path": "/mini-apps/cove/forma-id/1.4.0/page-background-4cd2acf8290b.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Live gradient preview of a portrait at 420 × 560 px.",
+            "caption": "Pick two colors, a solid background or an image from your device.",
+            "sha256": "4cd2acf8290b54d503a4834bd7c4e33e6d86256950761238f9444693b5a410d2",
+            "bytes": 126682
+          },
+          {
+            "path": "/mini-apps/cove/forma-id/1.4.0/page-edges-4733ffb9b371.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Erase, restore or inspect fine hair on a contrasting background.",
+            "caption": "Zoom up to 4× to refine the cutout.",
+            "sha256": "4733ffb9b371d33a810775267baaaed1cd2b1cb0b426df18f946fda532e0a375",
+            "bytes": 164934
+          },
+          {
+            "path": "/mini-apps/cove/forma-id/1.4.0/page-check-27f2a55406d4.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Suggested framing and background checks for a US passport photo.",
+            "caption": "Check head height, resolution and background before export.",
+            "sha256": "27f2a55406d4c79e1c2749eb4e4ad5ae31257e3f4790c925d9ba3b40b3cae89a",
+            "bytes": 141194
+          },
+          {
+            "path": "/mini-apps/cove/forma-id/1.4.0/page-print-6b03d5b24af2.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Eight portraits on navy backgrounds with cut marks in the Simplified Chinese dark theme.",
+            "caption": "Preview a 4 × 6 inch sheet at 600 dpi.",
+            "sha256": "6b03d5b24af25a26941f24daf83dd3b00d29b1af020d7e14b4f44ff0a4c0b6f3",
+            "bytes": 326950
+          },
+          {
+            "path": "/mini-apps/cove/forma-id/1.4.0/panel-guides-400a3d6828cb.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A white background and three alignment guides in the narrow Cove Chat panel.",
+            "caption": "Adjust the crop alongside a conversation.",
+            "sha256": "400a3d6828cb7a509a67c15a5b972e6cf4a257994c37fa8846c05256d78707f3",
+            "bytes": 226716
+          },
+          {
+            "path": "/mini-apps/cove/forma-id/1.4.0/card-0848390902c3.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A saved portrait with its size, background and print count in a Cove answer.",
+            "caption": "Switch between the saved photo and print sheet.",
+            "sha256": "0848390902c3df7f8a3beed432bda999211e4ba817ef1e0e35f4ac391108e85a",
+            "bytes": 181180
+          }
+        ]
+      }
+    },
+    "personal/salt-camera": {
+      "screenshots": {
+        "2.0.1": [
+          {
+            "path": "/mini-apps/personal/salt-camera/2.0.1/collection-64598b7247c5.webp",
+            "width": 1198,
+            "height": 998,
+            "alt": "A Contax T2 illustration beside a coastal railway scene and a shelf of classic cameras.",
+            "caption": "Find your first camera among 36 illustrated models.",
+            "sha256": "64598b7247c5a593c48c3f5bc34bb85bb29f5133d58091d3ed56fb4d804cd064",
+            "bytes": 128142
+          },
+          {
+            "path": "/mini-apps/personal/salt-camera/2.0.1/compare-16f1ca5a210d.webp",
+            "width": 1198,
+            "height": 958,
+            "alt": "A split view of a seaside crossing in monochrome and color.",
+            "caption": "Drag across the same photograph to compare two looks.",
+            "sha256": "16f1ca5a210df7c305321305658215507c41af34b406e3e07de2f1530d8cde1f",
+            "bytes": 218922
+          },
+          {
+            "path": "/mini-apps/personal/salt-camera/2.0.1/film-791e5cca7b7c.webp",
+            "width": 1198,
+            "height": 988,
+            "alt": "A silver camera back with a red shutter and a line of film boxes.",
+            "caption": "Try a film stock on the seaside sample before shooting.",
+            "sha256": "791e5cca7b7c17aed4a75a9f9e53574c9200571a954d5ff133d937db7d2f1036",
+            "bytes": 175644
+          },
+          {
+            "path": "/mini-apps/personal/salt-camera/2.0.1/profile-6dbd42a3a0a4.webp",
+            "width": 1198,
+            "height": 998,
+            "alt": "The Contax T2 profile shows its 1990 Japanese price, a camera photograph and a sample exposure.",
+            "caption": "Look up period prices and open the photographic archive.",
+            "sha256": "6dbd42a3a0a4a91f20c0c5eab8906651d91d68d1dbfd83a771431a69ff57ab32",
+            "bytes": 112664
+          },
+          {
+            "path": "/mini-apps/personal/salt-camera/2.0.1/digital-dc7d2ee5c168.webp",
+            "width": 1198,
+            "height": 988,
+            "alt": "A monochrome train scene in a compact digital viewfinder with a row of camera choices.",
+            "caption": "Switch from film to the compact digital cameras of the early 2000s.",
+            "sha256": "dc7d2ee5c168fb942bff0c617ba89e0752491d852bd40ad30195dca9a020c2db",
+            "bytes": 165766
+          },
+          {
+            "path": "/mini-apps/personal/salt-camera/2.0.1/studio-c7cf506b67c9.webp",
+            "width": 1198,
+            "height": 958,
+            "alt": "A black-and-white railway photograph, a histogram and exposure controls in the darkroom.",
+            "caption": "Read the histogram and adjust exposure without changing the original.",
+            "sha256": "c7cf506b67c9f902eb306542223103db73d5ca0750fd2cbba0b8055ba733b76e",
+            "bytes": 164764
+          },
+          {
+            "path": "/mini-apps/personal/salt-camera/2.0.1/monthly-c12152819691.webp",
+            "width": 1198,
+            "height": 958,
+            "alt": "A magazine cover with a red Salt masthead and a black-and-white seaside photograph.",
+            "caption": "Give the roll a title and lay out a printable photo magazine.",
+            "sha256": "c1215281969131b3ef57aa8f6c1f05ead94ca2406b3f2f8c1f42755ea0b26d65",
+            "bytes": 103736
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/personal/salt-camera/2.0.1/cover-78c877c152cf.webp",
+        "width": 1706,
+        "height": 922,
+        "alt": "A titanium compact camera, a roll of film and two seaside prints beside the Salt Camera wordmark.",
+        "sha256": "78c877c152cf4afe2f1220b37a0e6d3b08f5bce64556d5bacda416dd3b41fd0e",
+        "bytes": 487078
       }
     }
   }

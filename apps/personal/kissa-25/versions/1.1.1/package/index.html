@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kissa 25</title>
+<script src="/cove-sdk.js"></script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cove-controls.css"><script defer src="cove-controls.js"></script>
+</head>
+<body>
+<main id="kissa" aria-label="Kissa 25">
+  <div id="world" aria-hidden="true">
+    <img id="painting" src="art/kamakura.webp" alt="">
+    <canvas id="effects" width="1672" height="941"></canvas>
+    <div id="shade"></div>
+  </div>
+  <header><strong class="brand">Kissa 25</strong><nav id="tools"></nav></header>
+  <div id="tray" aria-hidden="true">
+    <div id="coaster"></div><div id="drink" class="cup"></div>
+    <div id="wisps"><i></i><i></i><i></i></div>
+    <div id="dew"><i></i><i></i></div>
+  </div>
+  <button id="order" data-act="menu"></button>
+  <section id="clock">
+    <div id="status"></div>
+    <button id="duration"><span id="digits" role="timer">25:00</span></button>
+    <div id="controls"></div>
+    <div id="secondary"></div>
+  </section>
+  <footer><div id="task"></div><div id="sounds"></div><div id="collection"></div></footer>
+</main>
+<dialog id="sheet" aria-labelledby="heading"></dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+<div id="connection" role="alert"></div>
+<script src="catalog.js"></script>
+<script src="words.js"></script>
+<script src="view.js"></script>
+<script src="radio.js"></script>
+<script src="io.js"></script>
+<script src="journey.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

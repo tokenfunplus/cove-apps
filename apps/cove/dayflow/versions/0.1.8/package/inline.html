@@ -29,7 +29,8 @@ header img{width:27px;height:27px}#saved{font-size:12px;margin:-4px 0 0;opacity:
 #effect.problem{color:var(--ink);font-weight:600}
 #open{font-weight:600}
 button:focus-visible,#list:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-</style></head>
+</style><link rel="stylesheet" href="cove-controls.css"><script defer src="cove-controls.js"></script>
+</head>
 <body><main><header><strong><img src="icon.png" alt="">Dayflow</strong><button id="language">中文</button></header><p id="saved"></p><section id="list" tabindex="0"></section><div hidden id="trial"><label id="question"></label><select aria-label="Task" id="task"></select><select aria-label="Extend" id="extra"><option>5</option><option selected>15</option><option>45</option><option>75</option></select> <span id="unit">min</span></div>
 <output aria-live="polite" id="effect"></output><button hidden id="open">Open Dayflow</button></main>
 <script src="planning.js"></script><script src="agenda.js"></script><script src="choices.js"></script><script src="inline.js"></script></body></html>

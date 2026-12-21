@@ -376,3 +376,4 @@ function transferTools(){
   if($('sendTask'))$('sendTask').onclick=()=>request('send');
   $('receiveTask').onclick=()=>request('receive');
 }
+

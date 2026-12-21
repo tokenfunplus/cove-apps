@@ -1,0 +1,48 @@
+/* The host sets the scheme on <html> whenever the Cove appearance changes.
+   In a standalone preview the browser chooses its preferred scheme. */
+:root {
+  color-scheme: light dark;
+  --ink: var(--cove-text, light-dark(#24372e, #edf0dd));
+  --muted: color-mix(in srgb, var(--cove-muted, light-dark(#52634f, #b1c1b6)) 85%, var(--ink));
+  --bg: color-mix(in srgb, var(--cove-bg, light-dark(#f3f4eb, #112321)) 76%, light-dark(#dce5d6, #132b25));
+  --panel: color-mix(in srgb, var(--cove-surface, light-dark(#fffef8, #203632)) 83%, light-dark(#e7eddf, #183e34));
+  --edge: color-mix(in srgb, var(--cove-border, light-dark(#c3cebe, #425951)) 76%, var(--muted));
+  --control-edge: color-mix(in srgb, var(--edge) 52%, var(--ink));
+  --inset: color-mix(in srgb, var(--panel) 85%, light-dark(#69865f, #071b18));
+  --control: color-mix(in srgb, var(--panel) 82%, light-dark(#adc5a6, #568367));
+  --hover: color-mix(in srgb, var(--panel) 77%, light-dark(#82a275, #86a781));
+  --gold: light-dark(#775111, #f0c783);
+  --on-gold: light-dark(#fffdf3, #25392f);
+  --danger: light-dark(#8a3828, #f2b8a6);
+  --success: light-dark(#2c664e, #b9ddce);
+  --focus: color-mix(in srgb, var(--gold) 80%, var(--cove-accent, var(--gold)));
+}
+:root[data-cove-theme="light"] { color-scheme: light; }
+:root[data-cove-theme="dark"] { color-scheme: dark; }
+
+/* Older WebKit versions bundled with macOS 13 still receive Cove's theme tokens. */
+@supports not (color: light-dark(white, black)) {
+  :root {
+    --ink: var(--cove-text, CanvasText);
+    --muted: var(--cove-muted, var(--ink));
+    --bg: var(--cove-bg, Canvas);
+    --panel: var(--cove-surface, Canvas);
+    --edge: var(--cove-border, ButtonBorder);
+    --control-edge: var(--muted);
+    --inset: var(--bg);
+    --control: var(--panel);
+    --hover: var(--inset);
+    --gold: #775111;
+    --on-gold: #fffdf3;
+    --danger: #8a3828;
+    --success: #2c664e;
+    --focus: var(--gold);
+  }
+  :root:not([data-cove-theme]) { color-scheme: light; }
+  :root[data-cove-theme="dark"] {
+    --gold: #f0c783;
+    --on-gold: #25392f;
+    --danger: #f2b8a6;
+    --success: #b9ddce;
+  }
+}

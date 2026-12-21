@@ -1,0 +1,22 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "personal",
+  "app": "pageskiff",
+  "name": "PageSkiff",
+  "description": "Arrange, annotate and convert PDFs with 34 tools. Review selected passages in Cove and save files with the included offline editor.",
+  "version": "1.0.1",
+  "min_host_version": "0.1.0-beta.26",
+  "entry": "index.html",
+  "icon": "icon.svg",
+  "capabilities": [
+    "files.save",
+    "images.extractText",
+    "ai.generate",
+    "chat.attach",
+    "speech.speak"
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html"
+  }
+}

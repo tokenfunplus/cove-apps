@@ -1,0 +1,646 @@
+html,
+body {
+  margin: 0;
+  background: #f9f6ed;
+  color-scheme: light;
+}
+#salt-lab {
+  max-width: 1350px;
+  margin: auto;
+}
+#salt-lab #sl-club {
+  min-height: 100dvh;
+  border-radius: 0;
+}
+#sl-club button {
+  cursor: pointer;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#sl-club :focus-visible {
+  outline: 2px solid var(--pop);
+  outline-offset: 3px;
+}
+#sl-club button:disabled {
+  cursor: default;
+}
+#sl-club
+  :is(
+    .cc-top,
+    .cc-line,
+    .cc-heading,
+    .cc-proofrow,
+    .cc-title,
+    .cc-caption,
+    .shoot-options,
+    .line-edit,
+    .popup-title,
+    .hist-options
+  ) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#sl-club .cc-line,
+#sl-club .cc-proofrow {
+  gap: 1em;
+}
+#sl-club .cc-heading {
+  justify-content: start;
+}
+#sl-club .cc-cover {
+  touch-action: pan-y;
+}
+#sl-club .cc-top:before,
+#sl-club .cc-top:after,
+#salt-lab .sc-app .sample:before {
+  display: none;
+}
+#salt-lab .sample canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+#sl-club .cc-dots {
+  max-width: 40%;
+  flex-wrap: wrap;
+  justify-content: end;
+}
+#sl-club .cc-picks {
+  min-width: 0;
+  overflow: auto;
+  padding: 5px;
+}
+#sl-club .cc-picks button {
+  flex-shrink: 0;
+}
+#sl-club .cc-picks img,
+.contact img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+#sl-club [aria-pressed="true"].cc-soft,
+#sl-club .hist-options [aria-pressed="true"] {
+  border-color: var(--pop);
+  color: var(--pop);
+}
+#sl-club .cc-options,
+.review-group,
+.export-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#sl-club .shoot-options {
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 16px 3cqw;
+  color: var(--sub);
+}
+#sl-club #shoot-note {
+  margin-right: auto;
+}
+#sl-club .cc-lighttable {
+  min-height: 320px;
+}
+#sl-club #cc-print {
+  width: 91%;
+  height: 90%;
+  position: absolute;
+  inset: 5% 4.5%;
+  object-fit: contain;
+  padding: 0;
+  transform: none;
+  box-shadow: none;
+  filter: drop-shadow(0 5px 9px #0004);
+}
+#sl-club .cc-hist canvas {
+  height: 64px;
+}
+#sl-club .hist-options {
+  font: 600 0.87em var(--mono);
+  color: var(--sub);
+  gap: 8px;
+}
+#sl-club .hist-options button {
+  min-height: 38px;
+}
+#sl-club .cc-knobs label {
+  padding-top: 0.35em;
+  gap: 0;
+}
+#sl-club .cc-knobs output {
+  color: var(--pop);
+}
+#sl-club .line-edit {
+  margin: 16px 0;
+}
+#sl-club .export-row {
+  margin-top: auto;
+}
+#sl-club .export-row button {
+  flex: 1;
+  min-height: 46px;
+}
+#sl-club .review-group {
+  margin: 12px 0;
+}
+#sl-club #analysis {
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+#sl-club textarea,
+#sl-club input[type="text"],
+#sl-club #cc-handwrite,
+#sl-club input[type="search"] {
+  appearance: none;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--sub);
+  background: var(--cardstock);
+  font: inherit;
+  padding: 12px;
+  resize: vertical;
+}
+#sl-club #sl-phone {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 5cqw 4cqw;
+  gap: 6cqw;
+}
+#connection h2 {
+  font:
+    600 clamp(34px, 5cqw, 68px)/1.1 Georgia,
+    "Songti SC",
+    serif;
+  letter-spacing: -0.04em;
+  margin: 30px 0;
+}
+#connection p {
+  display: flex;
+  margin: 1.5em 0;
+  gap: 1em;
+}
+#connection p b {
+  font: 600 1.1em var(--mono);
+  color: var(--pop);
+}
+#connection .hint {
+  color: var(--sub);
+  font-size: 0.9em;
+  border-top: 1px solid var(--line);
+  padding: 1em 0;
+}
+#inbox {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  gap: 1.5em;
+}
+#inbox .contact-sheet {
+  grid-column: 1/-1;
+}
+#sl-club #popup {
+  padding: 24px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--pop);
+  color: var(--deep);
+  position: fixed;
+  z-index: 40;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(640px, 94vw);
+  max-height: 89dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 20px 64px #160c0133;
+}
+#sl-club #veil {
+  position: fixed;
+  inset: 0;
+  background: #17151088;
+  z-index: 38;
+}
+#sl-club .popup-title {
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+#sl-club .popup-title button {
+  font-size: 27px;
+  min-width: 40px;
+  min-height: 40px;
+}
+#popup-body > p {
+  margin: 0.9em 0;
+  overflow-wrap: anywhere;
+}
+#popup-body > button,
+.proof-card button,
+#connection button {
+  margin: 6px 8px 6px 0;
+}
+#sl-club .contact-sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(130px, 44%), 1fr));
+  gap: 12px;
+  margin: 1em 0;
+}
+#sl-club .contact-sheet img {
+  display: block;
+  width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+}
+#sl-club button.contact {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  position: relative;
+  overflow-wrap: anywhere;
+}
+#sl-club .contact img {
+  aspect-ratio: 1.4;
+}
+#sl-club .contact[aria-pressed="true"] {
+  border-color: var(--pop);
+}
+#sl-club .contact b {
+  position: absolute;
+  top: 1em;
+  right: 1em;
+  background: var(--pop);
+  padding: 5px;
+  color: var(--on);
+}
+#sl-club .proof-card p {
+  overflow-wrap: anywhere;
+}
+#sl-club .proof-card .cc-link {
+  font-size: 0.86em;
+}
+#sl-club .suggestions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1em;
+  margin-bottom: 1em;
+}
+#sl-club .suggestions > button {
+  grid-column: span 2;
+}
+#sl-club .suggestions .cc-product {
+  width: 100%;
+  max-width: 145px;
+  margin: auto;
+}
+#sl-club .suggestions small {
+  color: var(--sub);
+}
+#sl-club .pixels {
+  overflow: auto;
+  max-height: 56dvh;
+}
+#sl-club .print-export img {
+  display: block;
+  max-width: 100%;
+  max-height: 56dvh;
+  margin: auto;
+}
+#sl-club .curve-controls label {
+  display: grid;
+  grid-template-columns: 18px 1fr 34px;
+  align-items: center;
+  gap: 1em;
+  min-height: 42px;
+}
+#sl-club .cc-notice,
+#sl-club .progress {
+  position: fixed;
+  z-index: 90;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: normal;
+  text-align: center;
+  max-width: 90%;
+  width: max-content;
+  pointer-events: none;
+}
+#sl-club .progress {
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  background: var(--sheet);
+  pointer-events: auto;
+}
+#sl-club .progress button {
+  margin-left: 1em;
+}
+@container (max-width:680px) {
+  #sl-club #sl-phone {
+    grid-template-columns: 1fr;
+  }
+  #sl-club .cc-line,
+  #sl-club .cc-proofrow {
+    gap: 7px;
+  }
+  #sl-club .cc-proofrow .cc-soft {
+    flex-shrink: 0;
+  }
+  #sl-club #popup {
+    padding: 15px;
+  }
+  #sl-club .cc-desk {
+    padding: 20px;
+  }
+  #sl-club .cc-tabs button {
+    min-height: 36px;
+  }
+  #sl-club .cc-pair {
+    margin-left: auto;
+  }
+  #sl-club #cc-print {
+    width: 94%;
+    inset: 5% 3%;
+  }
+}
+#sl-club .cc-desk .cc-heading {
+  justify-content: space-between;
+}
+#sl-club .track {
+  display: block;
+  position: relative;
+  touch-action: none;
+  cursor: ew-resize;
+  min-height: 28px;
+  user-select: none;
+  --amount: 50%;
+}
+#sl-club .track:not(.divider, .evslide):before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1px);
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    var(--pop) var(--amount),
+    var(--line) var(--amount)
+  );
+}
+#sl-club .track:not(.divider):after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  top: 50%;
+  left: var(--amount);
+  background: var(--pop);
+  box-shadow: 0 0 0 2px var(--sheet);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+#sl-club .cc-comparison .divider {
+  position: absolute;
+  inset: 0;
+}
+#sl-club .digital .evslide.track:after {
+  left: 50%;
+  top: calc(100% - var(--amount));
+  width: 28px;
+  height: 4px;
+  background: var(--neon);
+  border-radius: 3px;
+  box-shadow: 0 1px 3px #0006;
+}
+#sl-club .cc-knobs .tuning {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding-top: 0.25em;
+}
+#sl-club .cc-knobs .track {
+  grid-column: 1/-1;
+}
+#sl-club .choice,
+#sl-club #cc-lang {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 9px 12px;
+  min-height: 38px;
+  justify-content: space-between;
+  gap: 10px;
+}
+#sl-club .choice:after {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.4px 1.4px 0;
+  transform: rotate(45deg) translateY(-2px);
+}
+#sl-club .choices {
+  display: grid;
+  gap: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(205px, 100%), 1fr));
+  column-gap: 16px;
+}
+#sl-club .choices .option {
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  min-height: 44px;
+  justify-content: space-between;
+  padding: 8px;
+  text-align: left;
+}
+#sl-club .option:hover {
+  background: var(--cardstock);
+}
+#sl-club .option[aria-pressed="true"] {
+  color: var(--pop);
+}
+#sl-club .switch {
+  min-height: 40px;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+}
+#sl-club .switch:before {
+  content: "";
+  width: 36px;
+  height: 20px;
+  border-radius: 20px;
+  background:
+    radial-gradient(
+      circle at 10px center,
+      var(--cardstock) 7px,
+      transparent 7.5px
+    ),
+    var(--sub);
+}
+#sl-club .switch[aria-pressed="true"]:before {
+  background:
+    radial-gradient(
+      circle at 26px center,
+      var(--cardstock) 7px,
+      transparent 7.5px
+    ),
+    var(--pop);
+}
+@container (max-width:680px) {
+  #sl-club .cc-top #cc-lang {
+    padding: 6px;
+    min-height: 34px;
+  }
+  #sl-club .cc-knobs .track {
+    min-height: 38px;
+  }
+}
+#sl-club .cc-top:before,
+#sl-club .cc-top:after,
+#sl-club .cc-salon h2:before,
+#sl-club .cc-brand small,
+#sl-club .cc-bio:before,
+#sl-club .cc-desk:before,
+#sl-club .cc-pages:before,
+#sl-club .cc-pages:after,
+#sl-club .cc-case:after,
+#sl-club .cc-shelf:before,
+#sl-club .cc-shelf button:after,
+#sl-club .cc-shelf .cc-year,
+#sl-club .cc-shelf .cc-num:before,
+#sl-club .cc-shelf .cc-num:after,
+#sl-club .cc-desk h2:after {
+  display: none;
+}
+#sl-club .cc-shelf button {
+  isolation: auto;
+  mix-blend-mode: normal;
+}
+#sl-club .cc-pages {
+  height: auto;
+}
+#sl-club .cc-salon .cc-heading {
+  display: contents;
+}
+#sl-club .cc-tabs button {
+  white-space: nowrap;
+}
+
+#sl-club .cc-empty {
+  grid-column: 1/-1;
+}
+#sl-club .cc-brand {
+  display: flex;
+  gap: 0.4em;
+}
+#sl-club .cc-brand strong {
+  font-size: clamp(15px, 1.8cqw, 22px);
+}
+#sl-club .cc-portrait .cc-product {
+  background-color: transparent;
+}
+#sl-club .cc-pros dt {
+  color: var(--pop);
+}
+@container (min-width:960px) {
+  #salt-lab .analog .grip {
+    gap: min(0.75cqw, 9px);
+  }
+  #salt-lab .analog .s-release {
+    gap: 8px;
+  }
+  #salt-lab .analog .release {
+    width: min(9cqw, 90px);
+  }
+  #salt-lab .analog .dial {
+    width: min(12.8cqw, 120px);
+  }
+  #salt-lab .analog .switches button {
+    width: min(5.8cqw, 62px);
+    height: min(4.25cqw, 44px);
+  }
+}
+#sl-club .cc-shelf .cc-product {
+  background-blend-mode: multiply;
+  background-color: var(--sheet);
+  mix-blend-mode: normal;
+}
+
+#sl-club .cc-portrait {
+  display: block;
+  width: 100%;
+}
+#sl-club .cc-portrait:active {
+  transform: none;
+}
+#sl-club .cc-shelf button[data-starred="true"]:before {
+  content: "★";
+  color: var(--pop);
+  position: absolute;
+  top: 0;
+  right: 4px;
+}
+#sl-club .archive {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: center;
+  gap: 1em;
+}
+#sl-club .archive .cc-product {
+  background-color: var(--sheet);
+  background-blend-mode: multiply;
+  mix-blend-mode: normal;
+}
+#sl-club .archive dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.35em 0.5em;
+}
+#sl-club .archive dd {
+  font-family: var(--mono);
+  color: var(--pop);
+}
+#sl-club .archive p {
+  color: var(--sub);
+  margin-top: 10px;
+}
+#sl-club .cc-photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+#sl-club .cc-photo-grid button {
+  overflow: hidden;
+  border-radius: 0;
+}
+#sl-club .cc-photo-grid canvas {
+  aspect-ratio: 1.55;
+}
+#sl-club .cc-negative {
+  overflow-wrap: anywhere;
+}
+#sl-club .cc-line .cc-soft {
+  flex-shrink: 0;
+}
+#sl-club .proof-card {
+  min-width: 0;
+}
+#sl-club .cc-picks .contact {
+  background: none;
+}
+#sl-club .cc-notice {
+  line-height: 1.5;
+}
+#sl-club .cc-knobs .tuning {
+  font-variant-numeric: tabular-nums;
+}

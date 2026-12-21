@@ -335,20 +335,7 @@ async function start(){
     hours=await store.preference('hours')||{...defaultHours};
     $('boot').hidden=true;$('app').hidden=false;ready=true;
     render(true);
-
-  cove.actions.register("schedule.prepare", ({title,date,time,minutes}) => {
-    if (modal.open || !canWrite()) throw Error("Finish the current Dayflow operation first.");
-    const at = new Date(date + "T12:00:00");
-    if (!title.trim() || !/^\d{4}-\d\d-\d\d$/.test(date) || !Number.isFinite(at.valueOf()) ||
-      at.getFullYear()!==Number(date.slice(0,4)) || at.getMonth()+1!==Number(date.slice(5,7)) || at.getDate()!==Number(date.slice(8)) ||
-      !/^([01]\d|2[0-3]):[0-5]\d$/.test(time) || !/^[1-9]\d{0,2}$/.test(minutes) || +minutes>720)
-      throw Error("Check the task date, time and duration.");
-    const start = +time.slice(0,2)*60 + Number(time.slice(3));
-    if (start + Number(minutes)>1440) throw Error("Choose a task within one day.");
-    editor(null,start,Number(minutes),{name:title,day:Planning.dayOf(at),hasDate:true});
-    return {text:"Check the proposed event and save it in Dayflow."};
-  });
-cove.actions.register('schedule.review',reviewedAgenda);
+    cove.actions.register('schedule.review',reviewedAgenda);
     cove.ui.onContextChange(context=>{
       if(!online()){
         checkingFailed=true;
