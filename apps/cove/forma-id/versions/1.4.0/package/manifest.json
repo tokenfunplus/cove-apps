@@ -1,0 +1,27 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "forma-id",
+  "name": "Forma ID",
+  "version": "1.4.0",
+  "min_host_version": "0.1.0-beta.21",
+  "description": "Crop a portrait, change the background and prepare ID photos or print sheets on this device. Review a size and photo proof in Chat.",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": ["chat.attach"],
+  "actions": [
+    {
+      "name": "photo.proof",
+      "description": "Review the current cropped portrait preview and size details from this window.",
+      "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "photo.proof",
+    "fields": [
+      { "name": "content", "description": "Size, background, output and print details for one reviewed photo proof." }
+    ]
+  },
+  "views": { "page": "index.html", "panel": "index.html", "inline": "inline.html" }
+}

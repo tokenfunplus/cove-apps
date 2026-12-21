@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Forma ID</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="/cove-sdk.js"></script>
+    <script defer src="formats.js"></script>
+    <script defer src="portrait.js"></script>
+    <script defer src="matte.js"></script>
+    <script defer src="editor.js"></script>
+    <script defer src="background.js"></script>
+    <script defer src="studio.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="icon.png" width="38" alt="" />Forma ID</div>
+      <button type="button" class="private" id="privacy">
+        <i data-icon="shield"></i><span data-t="local"></span>
+      </button>
+      <button id="language" type="button">中文</button>
+      <button id="import" class="upload" type="button">
+        <i data-icon="plus"></i><span data-t="import"></span>
+      </button>
+      <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+    </header>
+    <main>
+      <section id="stage">
+        <div class="topline">
+          <div id="sample">
+            <span data-t="try"></span>
+            <div id="portraits" role="group">
+              <button type="button" data-src="iris.webp"><img alt="" src="iris.webp" /></button>
+              <button type="button" data-src="leo.webp"><img alt="" src="leo.webp" /></button>
+              <button type="button" data-src="sample.webp"><img alt="" src="sample.webp" /></button>
+            </div>
+          </div>
+          <button id="clear" type="button" hidden>
+            <i data-icon="close"></i><span data-t="clear"></span>
+          </button>
+          <div class="mode">
+            <button id="compare" data-label="compare" type="button" aria-pressed="false" hidden>
+              <i data-icon="compare"></i><span data-t="compare"></span>
+            </button>
+            <button id="guides" type="button" aria-pressed="false">
+              <i data-icon="grid"></i><span data-t="guides"></span>
+            </button>
+            <button type="button" id="expand" data-label="expand" aria-pressed="false">
+              <i data-icon="expand"></i>
+            </button>
+          </div>
+        </div>
+        <div id="space">
+          <div id="paper">
+            <span class="measure across" id="width"></span><span class="measure down" id="height"></span>
+            <span class="mark"></span><span class="mark"></span><span class="mark"></span
+            ><span class="mark"></span> <canvas id="leftPrint" class="fan" aria-hidden="true"></canvas
+            ><canvas id="rightPrint" class="fan" aria-hidden="true"></canvas>
+            <canvas id="preview" tabindex="0"></canvas>
+            <div id="lines" hidden>
+              <div></div>
+              <div></div>
+              <div></div>
+            </div>
+            <div id="before" hidden>
+              <canvas id="original"></canvas>
+              <span id="splitLine"><i data-icon="split"></i></span>
+              <input type="range" id="split" min="0" max="100" value="50" data-label="before" />
+            </div>
+          </div>
+        </div>
+        <div id="tools">
+          <button id="rotate" type="button" data-label="rotate"><i data-icon="rotate"></i></button>
+          <b></b>
+          <button id="less" type="button" data-label="less"><i data-icon="minus"></i></button>
+          <input type="range" id="zoom" min="100" max="400" step="1" value="100" />
+          <button id="more" type="button" data-label="more"><i data-icon="plus"></i></button>
+          <output id="percent"></output>
+          <b></b>
+          <button id="fit" type="button" data-label="fit"><i data-icon="focus"></i></button>
+        </div>
+        <div id="hint"></div>
+        <div id="drop" hidden data-t="drop"></div>
+      </section>
+      <aside>
+        <section class="block">
+          <h2>
+            <span data-t="size"></span>
+            <button id="rules" class="link" type="button" hidden>
+              <i data-icon="info"></i><span data-t="requirements"></span>
+            </button>
+            <button id="custom" type="button" class="link">
+              <i data-icon="ruler"></i><span data-t="custom"></span>
+            </button>
+          </h2>
+          <button id="format" type="button" aria-haspopup="dialog">
+            <span class="mini"><i data-icon="globe"></i></span>
+            <span><strong id="name"></strong><span id="mm"></span></span>
+            <i data-icon="down"></i>
+          </button>
+          <div id="quick"></div>
+        </section>
+        <section class="block">
+          <h2>
+            <span data-t="bg"></span>
+            <button type="button" id="refine" class="link">
+              <i data-icon="brush"></i><span data-t="refine"></span>
+            </button>
+          </h2>
+          <div id="swatches"></div>
+          <div class="sub" id="bgNote"></div>
+        </section>
+        <section class="block out">
+          <h2><span data-t="output"></span><button id="density" type="button" class="link"></button></h2>
+          <div class="pair">
+            <button id="single" type="button">
+              <span class="proof"><canvas></canvas></span><span data-t="single"></span>
+            </button>
+            <button id="sheet" type="button">
+              <span class="proof"><canvas></canvas></span><span data-t="sheet"></span>
+            </button>
+          </div>
+          <div class="proofInfo">
+            <span class="sub" id="resolution"></span>
+            <button type="button" id="check" class="link" aria-haspopup="dialog">
+              <i data-icon="check"></i><span data-t="check"></span><b hidden></b>
+            </button>
+          </div>
+        </section>
+        <div class="actions">
+          <button type="button" id="export" class="primary">
+            <i data-icon="download"></i><span data-t="export"></span>
+          </button>
+          <button type="button" id="share" class="link">
+            <i data-icon="chat"></i><span data-t="share"></span>
+          </button>
+        </div>
+      </aside>
+    </main>
+    <dialog id="modal" aria-labelledby="title">
+      <div class="modalHead">
+        <h2 id="title"></h2>
+        <button type="button" id="close" data-label="close"><i data-icon="close"></i></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

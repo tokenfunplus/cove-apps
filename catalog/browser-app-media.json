@@ -2717,6 +2717,92 @@
         "sha256": "acc74ea2f249c4165e15440eae86f7b9b0a566a46a81ec43be721a1775be011a",
         "bytes": 69936
       }
+    },
+    "cove/forma-id": {
+      "cover": {
+        "path": "/mini-apps/cove/forma-id/1.4.0/cover-ef56c3fd1d69.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "Forma ID wordmark and a stack of printed ID portraits with a lavender backdrop.",
+        "sha256": "ef56c3fd1d698225bf651cf093635c452f333f28771a577161ad3da65bde7da1",
+        "bytes": 463678
+      },
+      "screenshots": {
+        "1.4.0": [
+          {
+            "path": "/mini-apps/cove/forma-id/1.4.0/page-start-cb2bd8ff4e08.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Forma ID with a sample portrait and a 35 × 45 mm crop.",
+            "caption": "Move the photo and choose a size.",
+            "sha256": "cb2bd8ff4e0880ab842554ea370faf33a5fc956922ab8f7d15580ede9055b418",
+            "bytes": 281390
+          },
+          {
+            "path": "/mini-apps/cove/forma-id/1.4.0/page-compare-45067910dff5.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A close comparison of the lavender original and the white background.",
+            "caption": "Slide to check the edges before saving.",
+            "sha256": "45067910dff58909721e84430203cf5cb4596e62c7808f3055eb9c57f0a468dc",
+            "bytes": 266784
+          },
+          {
+            "path": "/mini-apps/cove/forma-id/1.4.0/page-background-4cd2acf8290b.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Live gradient preview of a portrait at 420 × 560 px.",
+            "caption": "Pick two colors, a solid background or an image from your device.",
+            "sha256": "4cd2acf8290b54d503a4834bd7c4e33e6d86256950761238f9444693b5a410d2",
+            "bytes": 126682
+          },
+          {
+            "path": "/mini-apps/cove/forma-id/1.4.0/page-edges-4733ffb9b371.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Erase, restore or inspect fine hair on a contrasting background.",
+            "caption": "Zoom up to 4× to refine the cutout.",
+            "sha256": "4733ffb9b371d33a810775267baaaed1cd2b1cb0b426df18f946fda532e0a375",
+            "bytes": 164934
+          },
+          {
+            "path": "/mini-apps/cove/forma-id/1.4.0/page-check-27f2a55406d4.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Suggested framing and background checks for a US passport photo.",
+            "caption": "Check head height, resolution and background before export.",
+            "sha256": "27f2a55406d4c79e1c2749eb4e4ad5ae31257e3f4790c925d9ba3b40b3cae89a",
+            "bytes": 141194
+          },
+          {
+            "path": "/mini-apps/cove/forma-id/1.4.0/page-print-6b03d5b24af2.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Eight portraits on navy backgrounds with cut marks in the Simplified Chinese dark theme.",
+            "caption": "Preview a 4 × 6 inch sheet at 600 dpi.",
+            "sha256": "6b03d5b24af25a26941f24daf83dd3b00d29b1af020d7e14b4f44ff0a4c0b6f3",
+            "bytes": 326950
+          },
+          {
+            "path": "/mini-apps/cove/forma-id/1.4.0/panel-guides-400a3d6828cb.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A white background and three alignment guides in the narrow Cove Chat panel.",
+            "caption": "Adjust the crop alongside a conversation.",
+            "sha256": "400a3d6828cb7a509a67c15a5b972e6cf4a257994c37fa8846c05256d78707f3",
+            "bytes": 226716
+          },
+          {
+            "path": "/mini-apps/cove/forma-id/1.4.0/card-0848390902c3.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A saved portrait with its size, background and print count in a Cove answer.",
+            "caption": "Switch between the saved photo and print sheet.",
+            "sha256": "0848390902c3df7f8a3beed432bda999211e4ba817ef1e0e35f4ac391108e85a",
+            "bytes": 181180
+          }
+        ]
+      }
     }
   }
 }
