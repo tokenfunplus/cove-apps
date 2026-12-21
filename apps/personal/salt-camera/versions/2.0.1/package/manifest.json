@@ -1,0 +1,24 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "personal",
+  "app": "salt-camera",
+  "name": "Salt Camera",
+  "description": "Try 36 vintage camera looks, shoot with a paired phone and turn a roll of photos into your own print magazine on Mac.",
+  "version": "2.0.1",
+  "min_host_version": "0.1.0-beta.28",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "camera.capture",
+    "ai.generate",
+    "images.recognize",
+    "images.extractText",
+    "speech.transcribe",
+    "local.embed",
+    "files.save"
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html"
+  }
+}

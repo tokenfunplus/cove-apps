@@ -5904,6 +5904,53 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "salt-camera",
+        "name": "Salt Camera",
+        "description": "Try 36 vintage camera looks, shoot with a paired phone and turn a roll of photos into your own print magazine on Mac.",
+        "version": "2.0.1",
+        "min_host_version": "0.1.0-beta.28",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "camera.capture",
+          "ai.generate",
+          "images.recognize",
+          "images.extractText",
+          "speech.transcribe",
+          "local.embed",
+          "files.save"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.28",
+      "category": "Creativity",
+      "artwork": "salt-camera",
+      "features": [
+        "Browse camera histories, period prices and sample photographs. Slide between two looks on the same scene, or pick your favorite in a blind test.",
+        "Shoot one frame or a burst of three on a paired phone. Pick a lens and film stock, then develop a 24- or 36-exposure roll when you’re ready.",
+        "Keep the original while adjusting curves, grain and color. On supported Macs, optional local AI can suggest a look or find a photo from a description.",
+        "Choose a cover, add captions and export a photo magazine as a PDF. Save individual prints or a ZIP of selected frames."
+      ],
+      "sections": [
+        "Camera collection",
+        "Film and lenses",
+        "Digital darkroom",
+        "Photo monthly"
+      ],
+      "download_url": "/apps/personal/salt-camera/2.0.1.coveapp",
+      "digest": "649bac15022c49ad50e70ea5870408661e5b92a5c46a90157476d3903519a112",
+      "source_digest": "f5cef26a1335c718202cab51b244e77838129a9e40804f6b8578e092ae649342",
+      "bytes": 19921808,
+      "package_blob_path": "mini-app-packages/personal/salt-camera/2.0.1/649bac15022c49ad50e70ea5870408661e5b92a5c46a90157476d3903519a112/2.0.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "cove",
         "app": "sejian",
         "name": "Sejian",
@@ -7476,6 +7523,10 @@
       "ear-studio/pitch": [
         "music-audio",
         "study-review"
+      ],
+      "personal/salt-camera": [
+        "photo-video",
+        "design-illustration"
       ]
     }
   }

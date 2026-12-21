@@ -1,0 +1,3314 @@
+#salt-lab {
+  container-type: inline-size;
+  isolation: isolate;
+  --roll: url("samples.webp");
+}
+#salt-lab .sc-app {
+  width: 100%;
+  height: clamp(500px, 67cqw, 690px);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  font:
+    500 clamp(13px, 1.5cqw, 16px)/1.35 -apple-system,
+    BlinkMacSystemFont,
+    "Helvetica Neue",
+    "PingFang SC",
+    Arial,
+    sans-serif;
+  --mono: "SF Mono", Menlo, Consolas, monospace;
+  --matte: light-dark(#242425, #161618);
+  --silver: light-dark(#eeebe6, #d8d6d2);
+  --flash: #ed4c28;
+  --cream: light-dark(#fffefb, #f6f4f0);
+  --shade: #151313;
+  --glass: rgb(15 16 18/0.53);
+  --aura: rgb(1 1 1/0.3);
+  --contrast: 1;
+  --spot: 50%;
+  --exposure: 1;
+  --zoom: 1;
+  --tone: none;
+  --zoomscale: 1;
+  --foam: light-dark(#252627, #f9f8f3);
+  color: var(--foam);
+  text-align: left;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#salt-lab .sc-app * {
+  box-sizing: border-box;
+}
+#salt-lab .sc-app button {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: inherit;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  line-height: 1.2;
+  transition:
+    filter 0.16s,
+    background-color 0.18s,
+    transform 0.16s,
+    box-shadow 0.16s;
+}
+#salt-lab .sc-app button:hover {
+  filter: brightness(1.09);
+}
+#salt-lab .sc-app button:active {
+  transform: scale(0.96);
+}
+#salt-lab .sc-app svg {
+  flex: none;
+  display: block;
+}
+#salt-lab .sc-app .ico {
+  width: 1.4em;
+  height: 1.4em;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}
+#salt-lab .sc-app .grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  opacity: 0.62;
+}
+#salt-lab .sc-app [hidden] {
+  display: none !important;
+}
+#salt-lab .sc-app .sample {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+  overflow: hidden;
+  background-color: var(--matte);
+}
+#salt-lab .sc-app [data-photo="0"] {
+  --pos: 0.5% 0.5%;
+}
+#salt-lab .sc-app [data-photo="1"] {
+  --pos: 99.5% 0.5%;
+}
+#salt-lab .sc-app [data-photo="2"] {
+  --pos: 0.5% 99.5%;
+}
+#salt-lab .sc-app [data-photo="3"] {
+  --pos: 99.5% 99.5%;
+}
+#salt-lab .sc-app .mainpic {
+  filter: brightness(var(--exposure)) contrast(var(--contrast)) var(--tone);
+  transform: scale(var(--zoom));
+  transition:
+    filter 0.35s,
+    transform 0.4s;
+}
+#salt-lab .sc-app .mainpic:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--wash, transparent);
+  mix-blend-mode: soft-light;
+}
+#salt-lab .sc-app .vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse farthest-corner,
+      transparent 45%,
+      rgb(5 9 18/0.18) 100%
+    ),
+    linear-gradient(
+      to top,
+      rgb(0 0 0/0.36),
+      transparent 22% 82%,
+      rgb(0 0 0/0.21)
+    );
+}
+#salt-lab .sc-app .screen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--cream);
+}
+#salt-lab .sc-app .gridlines {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+        90deg,
+        transparent calc(100% - 1px),
+        rgb(255 255 255/0.52) 0
+      )
+      0 0/33.3333% 100%,
+    linear-gradient(0deg, transparent calc(100% - 1px), rgb(255 255 255/0.52) 0)
+      0 0/100% 33.3333%;
+}
+#salt-lab .sc-app .crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 16%;
+  aspect-ratio: 1.58;
+  opacity: 0.83;
+  filter: drop-shadow(0 1px 1px #0004);
+}
+#salt-lab .sc-app .crosshair i {
+  position: absolute;
+  border: 2px solid currentColor;
+  width: 18%;
+  height: 28%;
+  border-width: 2px 0 0 2px;
+}
+#salt-lab .sc-app .crosshair i:nth-child(2) {
+  right: 0;
+  transform: rotateY(180deg);
+}
+#salt-lab .sc-app .crosshair i:nth-child(3) {
+  bottom: 0;
+  transform: rotateX(180deg);
+}
+#salt-lab .sc-app .crosshair i:nth-child(4) {
+  bottom: 0;
+  right: 0;
+  transform: rotate(180deg);
+}
+#salt-lab .sc-app .crosshair span {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  top: 50%;
+  left: 50%;
+  background: currentColor;
+  border-radius: 50%;
+}
+#salt-lab .sc-app .datestamp {
+  position: absolute;
+  bottom: 5%;
+  right: 4%;
+  font: 600 clamp(13px, 2.05cqw, 23px)/1 var(--mono);
+  color: #ffae5e;
+  letter-spacing: 0.025em;
+  text-shadow:
+    0 0 4px #e65c00,
+    0 1px 1px #512002;
+}
+#salt-lab .analog {
+  --work: light-dark(#e6e5de, #383b39);
+  --steel: linear-gradient(
+    93deg,
+    #8c8a86,
+    #e5e4df 2.9%,
+    #f8f7f4 5%,
+    #c2c1be 12%,
+    #e7e5e0 24%,
+    #f5f4ef 39%,
+    #d6d5d0 56%,
+    #ccc9c4 73%,
+    #f6f5f1 87%,
+    #cfceca 96%,
+    #9c9a93 100%
+  );
+  --grip: light-dark(#242322, #1e1d1c);
+  --rim: conic-gradient(
+    from 20deg,
+    #575454,
+    #fefdf8 11%,
+    #a7a6a4 15%,
+    #868687 24%,
+    #fdfcf8 38%,
+    #555456 49%,
+    #f2f1ee 61%,
+    #c0bfbd 72%,
+    #fbf9f7 83%,
+    #767574 94%,
+    #575454
+  );
+  background:
+    radial-gradient(ellipse at 14% 5%, #ffffff3d, transparent 60%),
+    linear-gradient(140deg, transparent 65%, #0001), var(--work);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4.5cqw 4.5cqw 2cqw;
+}
+#salt-lab .analog .housing {
+  position: relative;
+  border-radius: 2.8cqw;
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  display: grid;
+  grid-template-rows: 15.7% 81.2% 3.1%;
+  background: var(--grip);
+  color: var(--grip);
+  box-shadow:
+    0 0.2cqw 0.2cqw #110c043b,
+    0 0.8cqw 1.1cqw -0.7cqw #23190780,
+    0 1.7cqw 2.8cqw -1.2cqw #18150862,
+    0 0 0 1px #29272477;
+}
+#salt-lab .analog .plate,
+#salt-lab .analog .sole {
+  background:
+    linear-gradient(#fff9, transparent 16%, #0001 87%, #16141029),
+    repeating-linear-gradient(0deg, #483f3607 0 1px, #ffffff15 1px 2px),
+    var(--steel);
+  position: relative;
+  box-shadow:
+    inset 0 2px 2px #fffc,
+    inset 0 -1px 0 #1918128c,
+    inset 0 -2px 1px #ffffff9c;
+}
+#salt-lab .analog .plate {
+  border-radius: 2.8cqw 2.8cqw 0.2cqw 0.2cqw;
+  display: flex;
+  align-items: center;
+  padding: 0 3.7%;
+  gap: 1.6%;
+}
+#salt-lab .analog .sole {
+  border-radius: 0 0 2.35cqw 2.35cqw/0 0 2cqw 2cqw;
+}
+#salt-lab .analog .crown {
+  position: absolute;
+  width: 13%;
+  height: 6%;
+  top: -2.8%;
+  right: 6.4%;
+  border-radius: 18% 18% 0 0/20% 20% 0 0;
+  background:
+    linear-gradient(
+      #e8e5df 0 4%,
+      #45413f 8%,
+      transparent 15%,
+      #0005 40%,
+      #211f20 44%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #343333 0 1px,
+      #a6a29f 1px 2px,
+      #eeeae7 2px 3px,
+      #777471 3px 4px
+    );
+  box-shadow: 0 -1px #16131070;
+}
+#salt-lab .analog .optic {
+  height: 71%;
+  aspect-ratio: 1.88;
+  display: grid;
+  place-items: center;
+  border-radius: 1.2cqw;
+  background: linear-gradient(155deg, #575755, #141312 65%, #393836);
+  border: 1px solid #161414;
+  box-shadow:
+    inset 0 1px 1px #ffffff63,
+    0 0.18cqw 0.28cqw #141212b3,
+    0 2px #fffd;
+}
+#salt-lab .analog .optic div {
+  height: 66%;
+  width: 78%;
+  border-radius: 0.65cqw;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 40% 33%, #dae9eb88 2%, transparent 9%),
+    linear-gradient(133deg, #eee7f45c, transparent 44%),
+    radial-gradient(
+      ellipse at 65% 55%,
+      #071320 12%,
+      #283c42 33%,
+      #080c11 48%,
+      #1b222a 66%
+    );
+  box-shadow:
+    inset 0 0 0.6cqw 0.15cqw #050608,
+    0 1px 1px #fff4,
+    0 -1px #0a0a0a;
+}
+#salt-lab .analog .led {
+  width: 0.95cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 37% 33%,
+    #fffce6 3%,
+    #93d577 35%,
+    #266027 71%
+  );
+  box-shadow:
+    0 0 0 1px #111,
+    0 1px 1px 1px #fff;
+}
+#salt-lab .analog .maker {
+  position: absolute;
+  left: 41%;
+  display: flex;
+  align-items: center;
+  gap: 0.75cqw;
+  filter: drop-shadow(0 1px #fffb);
+}
+#salt-lab .analog .maker .logo {
+  width: 8.8cqw;
+  height: 4.6cqw;
+}
+#salt-lab .analog .maker .wave {
+  color: var(--flash);
+  width: 2.95cqw;
+  height: 2.95cqw;
+}
+#salt-lab .analog .maker span {
+  font: 700 clamp(10px, 1.4cqw, 15px)/1 var(--mono);
+  letter-spacing: 0.05em;
+  margin: 0.65cqw 0 0 0.55cqw;
+}
+#salt-lab .analog .meter {
+  margin-left: auto;
+  display: flex;
+  gap: 0.4em;
+  align-items: center;
+  color: #292d25;
+  background: linear-gradient(110deg, #959f8f, #c6c9b1);
+  border: 2px solid #423f3d;
+  padding: 0.65cqw 0.96cqw;
+  border-radius: 0.65cqw;
+  box-shadow:
+    inset 0 2px 4px #0006,
+    0 1px 1px #fff;
+  font: 500 clamp(10px, 1.2cqw, 13px)/1 var(--mono);
+}
+#salt-lab .analog .meter span {
+  font-size: 0.93em;
+  display: grid;
+  gap: 0.2em;
+  letter-spacing: 0.08em;
+  margin-right: 0.3em;
+}
+#salt-lab .analog .meter strong {
+  font-size: 2.45em;
+  line-height: 0.95;
+  font-weight: 500;
+  letter-spacing: -0.08em;
+}
+#salt-lab .analog .meter small {
+  font-size: 1em;
+  align-self: flex-end;
+  margin-bottom: 0.15em;
+}
+#salt-lab .analog .screw {
+  margin-left: 1.5cqw;
+  width: 1.45cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    linear-gradient(
+      45deg,
+      transparent 38%,
+      #f8f8f8 40%,
+      #484848 47% 55%,
+      transparent 57%
+    ),
+    var(--rim);
+  box-shadow:
+    inset 0 0 2px #161312c2,
+    0 0 0 1px #5b545280,
+    0 1px 1px 1px #fff;
+}
+#salt-lab .analog .bodypiece {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6.8% 70.2% 23%;
+  padding: 2.2cqw 0 1.95cqw;
+  background:
+    linear-gradient(
+      90deg,
+      #0009,
+      #fff1 3%,
+      transparent 8% 77%,
+      #fff1 85%,
+      transparent 96%,
+      #000b
+    ),
+    var(--grip);
+  box-shadow:
+    inset 0 2px 3px #000c,
+    inset 0 -2px 1px #000d;
+  min-height: 0;
+  isolation: isolate;
+}
+#salt-lab .analog .bodypiece .grain {
+  opacity: 0.92;
+}
+#salt-lab .analog .ridges {
+  width: 36%;
+  height: 58%;
+  align-self: center;
+  justify-self: center;
+  border-radius: 0.45cqw;
+  background: repeating-linear-gradient(
+    90deg,
+    #121210 0%,
+    #383735 6%,
+    #1f1e1e 19%,
+    #080808 25%
+  );
+  box-shadow: 0 2px 3px #08080880;
+}
+#salt-lab .analog .bezel {
+  min-height: 0;
+  display: flex;
+  position: relative;
+  border: 1px solid #090807;
+  background: linear-gradient(
+    168deg,
+    #32312f,
+    #171716 37%,
+    #191918 89%,
+    #2c2c2b
+  );
+  padding: 1.25cqw;
+  border-radius: 1.45cqw;
+  box-shadow:
+    inset 0 1px 1px #fff5,
+    0 0 0.2cqw 1px #0c0c0c,
+    0 0.3cqw 0.4cqw #000b,
+    0 0.42cqw 0.3cqw #ffffff26;
+}
+#salt-lab .analog .screen {
+  flex: 1;
+  border-radius: 0.48cqw;
+  box-shadow:
+    0 0 0 2px #090908,
+    0 2px 1px 1px #ffffff5c;
+}
+#salt-lab .analog .screen:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 3px 8px #0808085e;
+  background: linear-gradient(130deg, #fffbf523, transparent 48%);
+}
+#salt-lab .analog .readouts,
+#salt-lab .analog .filmdata {
+  position: absolute;
+  left: 3.5%;
+  right: 3.5%;
+  display: flex;
+  align-items: center;
+  font: 500 clamp(11px, 1.42cqw, 15px)/1 var(--mono);
+  filter: drop-shadow(0 1px 2px #17100e);
+}
+#salt-lab .analog .readouts {
+  top: 5%;
+  justify-content: space-between;
+}
+#salt-lab .analog .readouts .ico,
+#salt-lab .digital .digitalinfo .ico {
+  width: 1.85em;
+  height: 1em;
+}
+#salt-lab .analog .af {
+  display: flex;
+  gap: 0.6em;
+  align-items: center;
+}
+#salt-lab .analog .af:before,
+#salt-lab .digital .digitype i {
+  content: "";
+  display: block;
+  width: 0.57em;
+  height: 0.57em;
+  background: #98eb94;
+  border-radius: 50%;
+}
+#salt-lab .analog .filmdata {
+  bottom: 5%;
+  gap: 1em;
+}
+#salt-lab .analog .grip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  gap: 1cqw;
+  color: var(--silver);
+  min-height: 0;
+  padding: 0 0.95cqw 0 0;
+}
+#salt-lab .analog .s-release {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 0.95cqw;
+  font: 500 clamp(10px, 1.1cqw, 13px)/1 var(--mono);
+  letter-spacing: 0.18em;
+}
+#salt-lab .analog .release {
+  width: 9.3cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--rim);
+  box-shadow:
+    0 0 0 0.3cqw #121110,
+    0 0.4cqw 0.3cqw 0.2cqw #000b,
+    0 0.35cqw 0.35cqw 0.3cqw #ffffff3b,
+    inset 0 1px 1px #fff;
+}
+#salt-lab .analog .release:before {
+  content: "";
+  display: block;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    linear-gradient(153deg, #ffffff4a, transparent 43%, #5b0c0038 86%),
+    var(--flash);
+  box-shadow:
+    inset 0 0.18cqw 0.2cqw #ffffff9e,
+    inset 0 -0.34cqw 0.35cqw #600c045c,
+    0 0 0 0.23cqw #241310,
+    0 0.32cqw 0.4cqw #140600bf;
+}
+#salt-lab .analog .release:active:before {
+  box-shadow:
+    inset 0 3px 5px #0005,
+    0 0 0 0.23cqw #241310;
+  transform: translateY(1px);
+}
+#salt-lab .analog .dial {
+  width: 13.2cqw;
+  aspect-ratio: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    #63615e 0deg 0.8deg,
+    #292826 1deg 2.4deg,
+    #131210 2.8deg 4deg
+  );
+  box-shadow:
+    0 0 0 2px #0d0d0c,
+    0 4px 6px #000e,
+    0 4px 3px #fff5;
+}
+#salt-lab .analog .dialface {
+  position: absolute;
+  inset: 5%;
+  background: linear-gradient(165deg, #51504d, #2e2e2c 44%, #1f1f1e);
+  border-radius: 50%;
+  border: 1px solid #121212;
+  box-shadow:
+    inset 0 1px 1px #ffffff59,
+    0 1px #84817f;
+}
+#salt-lab .analog .dialmark {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--deg, 0deg));
+  transition: transform 0.3s;
+}
+#salt-lab .analog .dialmark:after {
+  content: "";
+  display: block;
+  width: 3%;
+  height: 13%;
+  margin: 5% auto;
+  border-radius: 3px;
+  background: var(--flash);
+}
+#salt-lab .analog .dial button {
+  font: 500 clamp(16px, 2.1cqw, 24px) var(--mono);
+  flex: 1;
+  height: 90%;
+  z-index: 1;
+}
+#salt-lab .analog .dial button:first-of-type {
+  justify-content: flex-start;
+  padding-left: 11%;
+}
+#salt-lab .analog .dial button:last-of-type {
+  justify-content: flex-end;
+  padding-right: 11%;
+}
+#salt-lab .analog .evbadge {
+  position: absolute;
+  top: 25%;
+  left: 25%;
+  width: 50%;
+  height: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: linear-gradient(#333331, #151514);
+  box-shadow:
+    0 0 0 1px #121211,
+    0 1px 2px 1px #fff3,
+    inset 0 1px 2px #000a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font: 500 clamp(10px, 1.3cqw, 15px)/1.35 var(--mono);
+}
+#salt-lab .analog .evbadge b {
+  font-weight: 500;
+  color: #ffbc74;
+}
+#salt-lab .analog .switches {
+  display: flex;
+  gap: 1.45cqw;
+}
+#salt-lab .analog .switches button {
+  width: 5.8cqw;
+  height: 4.25cqw;
+  min-height: 32px;
+  min-width: 38px;
+  border-radius: 1.65cqw;
+  background: linear-gradient(#484644, #292827 62%, #222221);
+  box-shadow:
+    0 0 0 0.22cqw #0c0c0c,
+    0 0.35cqw 0.3cqw 0.14cqw #000a,
+    0 0.4cqw 0.3cqw 0.15cqw #fff2,
+    inset 0 1px 1px #ffffff4d;
+}
+#salt-lab .analog .switches [aria-pressed="true"] {
+  color: #ffaf65;
+  background: linear-gradient(#1a1a19, #302f2d);
+  box-shadow:
+    inset 0 1px 5px #000,
+    0 1px 1px #fff2;
+}
+#salt-lab .analog .rolls {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) 1px 0.87fr;
+  align-items: center;
+  gap: 1.05cqw;
+  width: 100%;
+  height: 9.6cqw;
+  min-height: 76px;
+  margin-top: 2.65cqw;
+}
+#salt-lab .analog .rolls button {
+  height: 100%;
+  gap: 1.25cqw;
+  border-radius: 1.65cqw;
+  font-size: clamp(13px, 1.65cqw, 17px);
+  font-weight: 600;
+}
+#salt-lab .analog .rolls [aria-pressed="true"] {
+  background: light-dark(#fffefa, #565854);
+  box-shadow:
+    0 0.35cqw 0.8cqw #1413071c,
+    inset 0 0 0 1px #fffa;
+}
+#salt-lab .analog .rolls [aria-pressed="true"]:before {
+  content: "";
+  position: absolute;
+  top: 0.9cqw;
+  right: 0.9cqw;
+  width: 0.66cqw;
+  min-width: 5px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--flash);
+}
+#salt-lab .analog .rolls button span {
+  text-align: left;
+}
+#salt-lab .analog .rolls small {
+  font: 500 clamp(10px, 1.21cqw, 13px)/1 var(--mono);
+  opacity: 0.74;
+  display: block;
+  margin-top: 0.6em;
+}
+#salt-lab .analog .can {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6%;
+  width: 4.4cqw;
+  min-width: 30px;
+  aspect-ratio: 0.79;
+  background:
+    linear-gradient(
+      90deg,
+      #0005,
+      transparent 17%,
+      #fff5 29%,
+      transparent 55%,
+      #21181160
+    ),
+    linear-gradient(
+      0deg,
+      var(--tin) 15%,
+      #f5edda 15% 32%,
+      var(--tin) 32% 87%,
+      var(--strip) 87%
+    );
+  border-radius: 10%/6%;
+  box-shadow:
+    0 -0.28cqw #1b1a1a,
+    0 0.23cqw #202020,
+    0.1cqw 0.45cqw 0.42cqw #17100761;
+  transform: rotate(-9deg);
+  color: var(--strip);
+  transition: transform 0.25s;
+}
+#salt-lab .analog .rolls button:hover .can {
+  transform: rotate(-1deg) translateY(-0.25cqw);
+}
+#salt-lab .analog .can:before {
+  content: "";
+  position: absolute;
+  bottom: 102%;
+  height: 15%;
+  left: 29%;
+  width: 42%;
+  border-radius: 15% 15% 0 0;
+  background: linear-gradient(90deg, #121212, #454543 30%, #171716 80%);
+  z-index: -1;
+}
+#salt-lab .analog .can:after {
+  content: "";
+  position: absolute;
+  top: -2%;
+  width: 104%;
+  left: -2%;
+  height: 8%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #101010, #4a4844 32%, #161615 87%);
+}
+#salt-lab .analog .can i {
+  font:
+    italic 800 clamp(11px, 1.75cqw, 19px)/1 Georgia,
+    serif;
+  letter-spacing: -0.06em;
+  width: 100%;
+  text-align: center;
+}
+#salt-lab .analog .can b {
+  font: 700 clamp(7px, 0.98cqw, 11px)/1 var(--mono);
+  margin-left: 15%;
+  position: absolute;
+  bottom: 13%;
+}
+#salt-lab .analog .split {
+  height: 57%;
+  width: 1px;
+  background: currentColor;
+  opacity: 0.17;
+}
+#salt-lab .analog .miniprint {
+  position: relative;
+  display: block;
+  width: 5.8cqw;
+  min-width: 37px;
+  aspect-ratio: 1.13;
+  border: 3px solid var(--cream);
+  border-bottom-width: 6px;
+  border-radius: 3px;
+  background: var(--cream);
+  transform: rotate(7deg);
+  box-shadow:
+    0 2px 6px #0003,
+    -3px 2px 0 1px var(--cream),
+    -4px 4px 5px #0003;
+}
+#salt-lab .digital {
+  background: var(--matte);
+  color: var(--cream);
+  --neon: light-dark(#dcff5d, #d1fa59);
+  --digitalfont: clamp(12px, 1.45cqw, 16px);
+  font: 600 var(--digitalfont)/1 var(--mono);
+}
+#salt-lab .digital .screen {
+  position: absolute;
+  inset: 0;
+}
+#salt-lab .digital .vignette {
+  background:
+    linear-gradient(
+      180deg,
+      #080d17a3,
+      transparent 22%,
+      transparent 48%,
+      #06091240 65%,
+      #080a10f0
+    ),
+    linear-gradient(90deg, #10121640, transparent 20% 74%, #10121636);
+}
+#salt-lab .digital .screen:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 2px, #090a2310 2px 3px);
+  opacity: var(--scan, 1);
+}
+#salt-lab .digital .crosshair {
+  top: 44%;
+  width: 11%;
+  aspect-ratio: 1;
+  color: var(--neon);
+  opacity: 0.96;
+}
+#salt-lab .digital .crosshair i {
+  width: 20%;
+  height: 20%;
+  border-width: 2.5px 0 0 2.5px;
+}
+#salt-lab .digital .screen:has([data-photo="1"]) .crosshair {
+  width: 26%;
+  aspect-ratio: 0.96;
+  left: 40.3%;
+  top: 29.4%;
+  opacity: 0.85;
+}
+#salt-lab .digital .screen:has([data-photo="1"]) .crosshair i {
+  width: 10%;
+  height: 10%;
+  border-width: 2px 0 0 2px;
+}
+#salt-lab .digital .mainpic[data-photo="1"] {
+  transform-origin: 41% 29%;
+}
+#salt-lab .digital[data-zoom="2"] .crosshair {
+  display: none;
+}
+#salt-lab .digital .digibar {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  filter: drop-shadow(0 1px 2px #0003);
+}
+#salt-lab .digital .digilogo {
+  display: flex;
+  align-items: baseline;
+  font:
+    900 italic clamp(26px, 3.7cqw, 40px)/1 "Helvetica Neue",
+    Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.07em;
+}
+#salt-lab .digital .digilogo span {
+  font-size: 0.8em;
+  color: var(--neon);
+  margin-left: 0.1em;
+  align-self: center;
+}
+#salt-lab .digital .digilogo em {
+  font: 500 var(--digitalfont)/1 var(--mono);
+  margin-left: 0.95em;
+  letter-spacing: 0.14em;
+}
+#salt-lab .digital .digitalinfo {
+  display: flex;
+  gap: 1.2em;
+  align-items: center;
+  font-size: 1.05em;
+}
+#salt-lab .digital .digitalinfo > span {
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  padding: 0.2em 0.35em;
+  font-size: 0.85em;
+}
+#salt-lab .digital .digitalinfo .ico {
+  color: var(--neon);
+  width: 2.25em;
+  height: 1.16em;
+}
+#salt-lab .digital .digiopts {
+  position: absolute;
+  display: flex;
+  gap: 1cqw;
+  top: 14%;
+  left: 3.8%;
+}
+#salt-lab .digital .digiopts button,
+#salt-lab .digital .zoom {
+  width: clamp(38px, 4.85cqw, 52px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 0 1px #fffbf733;
+}
+#salt-lab .digital .digiopts button[aria-pressed="true"] {
+  background: var(--neon);
+  color: #202310;
+}
+#salt-lab .digital .fader {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1cqw;
+  left: 3.5%;
+  top: 46%;
+  transform: translateY(-50%);
+  font-size: 1.35em;
+  text-shadow: 0 1px 3px #0007;
+}
+#salt-lab .digital .scale {
+  height: clamp(94px, 14cqw, 146px);
+  width: 44px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+#salt-lab .digital .scale:before {
+  content: "";
+  position: absolute;
+  inset: 5% 38%;
+  background: repeating-linear-gradient(
+    0deg,
+    #fff 0 1px,
+    transparent 1px 6.25%
+  );
+  filter: drop-shadow(0 1px 2px #0006);
+}
+#salt-lab .digital .evslide {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  appearance: none;
+  background: none;
+  border: 0;
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--neon);
+}
+#salt-lab .digital .eval {
+  font-size: clamp(11px, 1.3cqw, 14px);
+  color: var(--neon);
+  font-weight: 600;
+}
+#salt-lab .digital .dcontrols {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3.25cqw;
+  position: absolute;
+  top: 44%;
+  right: 4.3%;
+  transform: translateY(-50%);
+}
+#salt-lab .digital .zoom {
+  color: var(--neon);
+  font-size: 1.14em;
+}
+#salt-lab .digital .release {
+  border-radius: 50%;
+  width: clamp(70px, 10cqw, 104px);
+  aspect-ratio: 1;
+  border: clamp(3px, 0.45cqw, 5px) solid var(--cream);
+  box-shadow: 0 2px 14px #06090e40;
+  background: #0002;
+}
+#salt-lab .digital .release:before {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: var(--cream);
+  transition: inset 0.13s;
+}
+#salt-lab .digital .release:active:before {
+  inset: 12%;
+}
+#salt-lab .digital .dgal {
+  width: clamp(44px, 6.1cqw, 65px);
+  aspect-ratio: 1;
+  border-radius: 1.6cqw;
+  overflow: hidden;
+  border: 2px solid var(--cream);
+  box-shadow: 0 1px 6px #0003;
+}
+#salt-lab .digital .datestamp {
+  bottom: 24.5%;
+  right: 4.4%;
+  color: #ffbc64;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  transform: scaleX(0.89);
+  transform-origin: right;
+}
+#salt-lab .digital .digidock {
+  position: absolute;
+  display: grid;
+  grid-template-columns: 21% 1fr;
+  bottom: 4%;
+  left: 4%;
+  right: 4%;
+  align-items: center;
+  height: 17.5%;
+  border-radius: 2.6cqw;
+  padding: 1.5cqw 1.3cqw 1.5cqw 2.8cqw;
+  background: linear-gradient(120deg, #20242794, #0c0d10cc);
+  box-shadow:
+    inset 0 0 0 1px #ffffff25,
+    0 3px 20px #0001;
+  backdrop-filter: blur(23px) saturate(1.5);
+}
+#salt-lab .digital .digitype {
+  height: 74%;
+  align-self: center;
+  border-right: 1px solid #ffffff30;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1cqw;
+}
+#salt-lab .digital .digitype div {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font: 500 clamp(10px, 1.25cqw, 13px)/1 var(--mono);
+  color: var(--neon);
+}
+#salt-lab .digital .digitype i {
+  background: var(--neon);
+}
+#salt-lab .digital .digitype strong {
+  font:
+    700 italic clamp(23px, 3.55cqw, 39px)/1 Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.045em;
+}
+#salt-lab .digital .digicams {
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.65cqw;
+  padding-left: 1.5cqw;
+}
+#salt-lab .digital .digicams button {
+  flex-direction: column;
+  font:
+    500 clamp(12px, 1.42cqw, 16px)/1 -apple-system,
+    BlinkMacSystemFont,
+    "PingFang SC",
+    sans-serif;
+  gap: 1.06cqw;
+  border-radius: 1.55cqw;
+  min-width: 0;
+  padding: 0.6cqw 0;
+}
+#salt-lab .digital .digicams button[aria-pressed="true"] {
+  background: #ffffff14;
+  box-shadow: inset 0 0 0 1.5px var(--neon);
+  color: var(--neon);
+}
+#salt-lab .digital .dc {
+  display: block;
+  position: relative;
+  width: 7.1cqw;
+  aspect-ratio: 1.62;
+  background:
+    linear-gradient(#ffffff70, #fff1 16%, #0001 75%, #0005),
+    linear-gradient(90deg, #0002, #fff4 8%, transparent 14%, #0001 92%, #fff6),
+    var(--paint);
+  box-shadow:
+    inset 0 1px #fffc,
+    inset 0 -1px 1px #16151c66,
+    0 0.46cqw 0.55cqw #0005;
+  border-radius: 0.8cqw;
+  transition: transform 0.2s;
+}
+#salt-lab .digital .digicams button:hover .dc {
+  transform: rotate(-7deg);
+}
+#salt-lab .digital .dc:before {
+  content: "";
+  position: absolute;
+  left: 11%;
+  top: -6%;
+  width: 20%;
+  height: 7%;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(90deg, #878888, #fff, #b0b1b1);
+}
+#salt-lab .digital .dc:after {
+  content: "SALT";
+  position: absolute;
+  left: 11%;
+  bottom: 20%;
+  font:
+    900 italic 0.65cqw/1 Helvetica,
+    sans-serif;
+  color: #ffffffdc;
+  text-shadow: 0 0.5px 1px #08081145;
+}
+#salt-lab .digital .dc i {
+  position: absolute;
+  left: 10%;
+  top: 16%;
+  width: 23%;
+  height: 15%;
+  background: repeating-linear-gradient(
+    90deg,
+    #e0d4bf 0 0.7px,
+    #fff9ee 0.7px 1.5px
+  );
+  box-shadow:
+    inset 0 0 1px 1px #2f282940,
+    0 1px #fff6;
+  border-radius: 1px;
+}
+#salt-lab .digital .dc b {
+  position: absolute;
+  right: 8%;
+  top: 9%;
+  height: 82%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow:
+    0 1px 0.24cqw #0009,
+    0 0 0 1px #fffb;
+  background:
+    radial-gradient(circle at 45% 43%, #c0eaff 0 2%, transparent 7%),
+    radial-gradient(
+      circle,
+      #040716 12%,
+      #35516c 18%,
+      #171624 23% 31%,
+      #39343d 33%,
+      #0f101a 36% 41%,
+      transparent 43% 51%,
+      #211f24 54%,
+      transparent 56%
+    ),
+    conic-gradient(#aba9ad, #fff, #88858e, #e5e2dd, #888, #fff, #bcbac0);
+}
+#salt-lab .digital [data-style="1"] .dc {
+  border-radius: 1.55cqw;
+}
+#salt-lab .digital [data-style="2"] .dc {
+  border-radius: 0.4cqw;
+  background: linear-gradient(
+    90deg,
+    #cac9c2,
+    #eee 12%,
+    #bdbbb8 19%,
+    #dcdbd6 20%,
+    #fcfbfc,
+    #bbb
+  );
+}
+#salt-lab .digital [data-style="3"] .dc b {
+  height: 70%;
+  top: 16%;
+}
+#salt-lab .digital [data-style="4"] .dc {
+  border-radius: 0.5cqw;
+}
+#salt-lab .digital [data-style="4"] .dc b {
+  height: 93%;
+  top: 3.5%;
+}
+@container (min-width:600px) and (max-width:700px) {
+  #salt-lab .analog {
+    padding: 6cqw 3cqw 3cqw;
+  }
+  #salt-lab .analog .rolls small {
+    font-size: 9px;
+  }
+  #salt-lab .analog .release {
+    width: 10.5cqw;
+  }
+  #salt-lab .analog .dial {
+    width: 14.75cqw;
+  }
+  #salt-lab .digital .digitype div span {
+    display: none;
+  }
+}
+@container (max-width:599px) {
+  #salt-lab .sc-app {
+    height: clamp(544px, 113cqw, 646px);
+    border-radius: 16px;
+  }
+  #salt-lab .analog {
+    padding: 6.5cqw 2.6cqw 3.5cqw;
+  }
+  #salt-lab .analog .housing {
+    grid-template-rows: 55px 1fr 10px;
+    border-radius: 17px;
+  }
+  #salt-lab .analog .plate {
+    border-radius: 17px 17px 0 0;
+    padding: 0 4%;
+  }
+  #salt-lab .analog .optic {
+    height: 55%;
+  }
+  #salt-lab .analog .led {
+    width: 5px;
+  }
+  #salt-lab .analog .maker {
+    left: 37%;
+    gap: 1cqw;
+  }
+  #salt-lab .analog .maker .logo {
+    width: 14cqw;
+    height: 8cqw;
+  }
+  #salt-lab .analog .maker .wave {
+    width: 5.5cqw;
+    height: 5.5cqw;
+  }
+  #salt-lab .analog .maker span {
+    font-size: 10px;
+  }
+  #salt-lab .analog .meter {
+    font-size: 9px;
+    padding: 4px 5px;
+    gap: 0.3em;
+  }
+  #salt-lab .analog .meter small,
+  #salt-lab .analog .screw,
+  #salt-lab .analog .ridges,
+  #salt-lab .analog .split {
+    display: none;
+  }
+  #salt-lab .analog .crown {
+    width: 20%;
+    top: -2.25%;
+  }
+  #salt-lab .analog .bodypiece {
+    grid-template-columns: 100%;
+    grid-template-rows: 1fr 85px;
+    padding: 3cqw 3cqw 1.3cqw;
+  }
+  #salt-lab .analog .bezel {
+    padding: 1.6cqw;
+    border-radius: 2.25cqw;
+  }
+  #salt-lab .analog .grip {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 5px 2.6cqw 0;
+  }
+  #salt-lab .analog .dial {
+    width: 70px;
+    height: 70px;
+    order: -1;
+  }
+  #salt-lab .analog .s-release {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  #salt-lab .analog .release {
+    width: 62px;
+  }
+  #salt-lab .analog .s-release span {
+    display: none;
+  }
+  #salt-lab .analog .switches {
+    gap: 2cqw;
+  }
+  #salt-lab .analog .switches button {
+    width: clamp(33px, 8.6cqw, 44px);
+    min-width: 0;
+    height: 36px;
+    border-radius: 2.5cqw;
+  }
+  #salt-lab .analog .rolls {
+    height: 90px;
+    grid-template-columns: repeat(5, 1fr);
+    margin-top: 4cqw;
+  }
+  #salt-lab .analog .rolls button {
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 7px;
+    font-size: 13px;
+    border-radius: 10px;
+  }
+  #salt-lab .analog .rolls small {
+    display: none;
+  }
+  #salt-lab .analog .rolls button[aria-pressed="true"]:before {
+    right: 5px;
+    top: 6px;
+  }
+  #salt-lab .analog .miniprint {
+    width: 42px;
+  }
+  #salt-lab .analog .screen .crosshair {
+    width: 21%;
+  }
+  #salt-lab .digital .digibar {
+    top: 5.2%;
+  }
+  #salt-lab .digital .digiopts {
+    top: 14%;
+    gap: 8px;
+  }
+  #salt-lab .digital .digitalinfo {
+    gap: 0.65em;
+  }
+  #salt-lab .digital .digilogo em {
+    display: none;
+  }
+  #salt-lab .digital .fader {
+    top: 42%;
+    gap: 6px;
+    left: 4%;
+  }
+  #salt-lab .digital .dcontrols {
+    top: auto;
+    bottom: 22%;
+    left: 12%;
+    right: 12%;
+    transform: none;
+    justify-content: space-between;
+    flex-direction: row-reverse;
+  }
+  #salt-lab .digital .dgal {
+    border-radius: 11px;
+  }
+  #salt-lab .digital .mainpic[data-photo="1"]:before {
+    transform: translateX(10.5cqh);
+  }
+  #salt-lab .digital .mainpic[data-photo="1"] {
+    transform-origin: 50% 29%;
+  }
+  #salt-lab .digital .screen:has([data-photo="1"]) .crosshair {
+    width: 37%;
+    top: 30%;
+    left: 50%;
+    aspect-ratio: 1.55;
+  }
+  #salt-lab .digital .screen:has([data-photo="1"]) .crosshair i {
+    height: 16%;
+  }
+  #salt-lab .digital .crosshair {
+    top: 38%;
+    width: 20%;
+  }
+  #salt-lab .digital .datestamp {
+    bottom: 39%;
+    right: 5%;
+    font-size: 15px;
+  }
+  #salt-lab .digital .digidock {
+    grid-template-columns: 1fr;
+    padding: 2.5cqw 1.5cqw;
+    height: 16%;
+    border-radius: 15px;
+    left: 2.5%;
+    right: 2.5%;
+    bottom: 3%;
+  }
+  #salt-lab .digital .digitype {
+    position: absolute;
+    right: 3cqw;
+    top: calc(-422% + 9px);
+    height: auto;
+    border: 0;
+    align-items: flex-end;
+    filter: drop-shadow(0 1px 2px #0008);
+  }
+  #salt-lab .digital .digitype strong {
+    font-size: 17px;
+  }
+  #salt-lab .digital .digicams {
+    padding: 0;
+  }
+  #salt-lab .digital .digicams button {
+    gap: 2.5cqw;
+    border-radius: 11px;
+  }
+  #salt-lab .digital .dc {
+    width: min(12.7cqw, 59px);
+    border-radius: 1.6cqw;
+  }
+  #salt-lab .digital .dc:after {
+    font-size: 1.1cqw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #salt-lab .sc-app * {
+    transition: none !important;
+  }
+}
+
+#sl-club {
+  --sheet: light-dark(#f6f3eb, #242420);
+  --cardstock: light-dark(#fffdfa, #30302c);
+  --line: light-dark(#dcd8ce, #474842);
+  --deep: light-dark(#222520, #f4f2e8);
+  --sub: light-dark(#676761, #bbbcb4);
+  --pop: light-dark(#c33d1b, #fc7851);
+  --on: light-dark(#fffefb, #231c15);
+  --oak: light-dark(#b37946, #885c39);
+  --frame: light-dark(#f1e3c7, #e2d3b6);
+  --night: light-dark(#232422, #181917);
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+  background: var(--sheet);
+  color: var(--deep);
+  font:
+    500 clamp(13px, 1.45cqw, 16px)/1.5 -apple-system,
+    "PingFang SC",
+    Arial,
+    sans-serif;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  position: relative;
+  text-align: left;
+  overflow: hidden;
+  isolation: isolate;
+}
+#sl-club * {
+  box-sizing: border-box;
+}
+#sl-club [hidden] {
+  display: none !important;
+}
+#sl-club :where(h2, h3, dl, dd, p) {
+  margin: 0;
+}
+#sl-club :where(button, input, textarea) {
+  font: inherit;
+  min-width: 0;
+  color: inherit;
+  letter-spacing: normal;
+}
+#sl-club :where(button) {
+  appearance: none;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  line-height: 1.3;
+  gap: 0.45em;
+  border-radius: 0.62em;
+  transition:
+    background-color 0.2s,
+    filter 0.2s,
+    transform 0.2s;
+}
+#sl-club button:hover {
+  filter: brightness(1.08);
+}
+#sl-club button:active {
+  transform: translateY(1px);
+}
+#sl-club button:disabled {
+  opacity: 0.43;
+}
+#sl-club :where(input, textarea) {
+  border: 1px solid var(--line);
+  background: var(--cardstock);
+  border-radius: 9px;
+  padding: 0.7em 0.8em;
+  max-width: 100%;
+}
+#sl-club input {
+  accent-color: var(--pop);
+}
+#sl-club canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#sl-club .cc-top {
+  padding: 0 3.1cqw;
+  min-height: clamp(54px, 7.1cqw, 78px);
+  background: var(--cardstock);
+  border-bottom: 1px solid var(--line);
+}
+#sl-club .cc-brand,
+#sl-club nav {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+#sl-club .cc-brand svg:first-child,
+#sl-club .cc-kicker,
+#sl-club .cc-link {
+  color: var(--pop);
+}
+#sl-club nav {
+  gap: 3.8cqw;
+}
+#sl-club nav button {
+  min-height: 42px;
+  position: relative;
+  color: var(--sub);
+  font-weight: 550;
+}
+#sl-club nav button[aria-pressed="true"] {
+  color: var(--deep);
+  font-weight: 700;
+}
+#sl-club nav button[aria-pressed="true"]:after {
+  content: "";
+  position: absolute;
+  height: 3px;
+  bottom: 2px;
+  left: 28%;
+  right: 28%;
+  border-radius: 4px;
+  background: var(--pop);
+}
+#sl-club .cc-pair,
+#sl-club .cc-hot,
+#sl-club .cc-soft,
+#sl-club .cc-ai {
+  font-size: 0.94em;
+  border-radius: 9px;
+  font-weight: 600;
+  min-height: 38px;
+  padding: 0.72em 1.1em;
+}
+#sl-club .cc-pair,
+#sl-club .cc-soft {
+  background: var(--cardstock);
+  border: 1px solid var(--line);
+}
+#sl-club .cc-pair {
+  border-radius: 24px;
+  padding: 0.54em 1em;
+}
+#sl-club .cc-pair[aria-pressed="true"],
+#sl-club .cc-hot {
+  background: var(--pop);
+  color: var(--on);
+}
+#sl-club .cc-ai {
+  color: var(--pop);
+  background: color-mix(in srgb, var(--pop) 10%, transparent);
+  border-radius: 30px;
+  margin-left: auto;
+}
+#sl-club h2 {
+  font-size: clamp(20px, 2.65cqw, 29px);
+  font-weight: 650;
+  line-height: 1.24;
+  letter-spacing: -0.045em;
+}
+#sl-hall {
+  display: grid;
+  grid-template-columns: 61.5% 38.5%;
+}
+#sl-club .cc-salon {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 2.6cqw 2.5cqw 1.5cqw;
+}
+#sl-club .cc-heading {
+  justify-content: flex-start;
+  gap: 0.7em;
+}
+#sl-club #cc-total {
+  font: 500 0.94em var(--mono);
+  color: var(--sub);
+  align-self: center;
+}
+#sl-club .cc-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35em;
+  margin: 1.6cqw 0 1.8cqw;
+}
+#sl-club .cc-tabs button {
+  padding: 0.62em 0.14em;
+  font-size: clamp(12px, 1.35cqw, 15px);
+  color: var(--sub);
+  white-space: nowrap;
+}
+#sl-club .cc-tabs button[aria-pressed="true"] {
+  color: var(--deep);
+  font-weight: 700;
+  box-shadow: inset 0 -2px var(--pop);
+  border-radius: 0;
+}
+#sl-club .cc-shelf button {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  align-self: stretch;
+  align-items: center;
+  justify-content: flex-end;
+  flex-direction: column;
+  gap: 4%;
+  isolation: isolate;
+}
+#sl-club .cc-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--sheet);
+  text-align: center;
+  padding: 22px;
+}
+#sl-club .cc-pages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.35em;
+  margin-top: 1.2cqw;
+  font: 500 0.9em var(--mono);
+  color: var(--sub);
+}
+#sl-club .cc-pages button {
+  font:
+    400 24px/1 Georgia,
+    serif;
+  width: 34px;
+  height: 34px;
+  color: var(--deep);
+}
+#sl-club .cc-bio,
+#sl-club .cc-desk {
+  background: var(--cardstock);
+  border-left: 1px solid var(--line);
+  padding: 3cqw 2.7cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6cqw;
+  min-width: 0;
+}
+#sl-club .cc-title small,
+#sl-club .cc-kicker {
+  display: block;
+  font: 600 clamp(11px, 1.24cqw, 14px)/1.4 var(--mono);
+  letter-spacing: 0.055em;
+  color: var(--sub);
+  margin-bottom: 0.5em;
+}
+#sl-club .cc-title h2 {
+  font:
+    500 clamp(22px, 3.05cqw, 33px)/1.07 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+#sl-club .cc-title button {
+  font-size: 28px;
+  min-width: 34px;
+  color: var(--pop);
+}
+#cc-photo {
+  position: relative;
+  aspect-ratio: 1.55;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0.65cqw;
+  background: #898477;
+}
+#cc-photo span {
+  position: absolute;
+  left: 10px;
+  bottom: 9px;
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+  font-size: 11px;
+  color: #fffdf6;
+  background: #100d0a93;
+  padding: 0.4em 0.6em;
+}
+#sl-club .cc-caption {
+  margin-top: -0.65cqw;
+  font-size: clamp(11px, 1.29cqw, 14px);
+  color: var(--sub);
+}
+#sl-club .cc-dots {
+  display: flex;
+  gap: 0;
+}
+#sl-club .cc-dots button {
+  width: 1.4em;
+  height: 1.7em;
+}
+#sl-club .cc-dots button:after {
+  content: "";
+  width: 0.48em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--line);
+}
+#sl-club .cc-dots button[aria-pressed="true"]:after {
+  background: var(--pop);
+  width: 0.67em;
+}
+#sl-club p {
+  line-height: 1.7;
+  font-weight: 400;
+}
+#sl-club .cc-pros {
+  border-top: 1px solid var(--line);
+  padding-top: 1.45cqw;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.6em 1em;
+  font-size: 0.93em;
+  line-height: 1.54;
+}
+#sl-club .cc-pros dt {
+  font-weight: 650;
+  color: var(--sub);
+}
+#sl-club .cc-cta {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 0.8em;
+  margin-top: auto;
+}
+#sl-club .cc-cta button,
+#sl-club .cc-desk > .cc-hot {
+  min-height: 44px;
+}
+#sl-club .cc-line {
+  padding: 1.65cqw 2.6cqw;
+}
+#sl-club .cc-line .cc-link {
+  font:
+    600 1.08em Georgia,
+    serif;
+  color: var(--deep);
+}
+#sl-club .cc-toggle {
+  display: flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--sub) 10%, transparent);
+}
+#sl-club .cc-toggle button {
+  padding: 0.61em 1.4em;
+  min-height: 33px;
+  flex: 1;
+  white-space: nowrap;
+  color: var(--sub);
+  font-size: 0.94em;
+}
+#sl-club .cc-toggle button[aria-pressed="true"] {
+  background: var(--cardstock);
+  color: var(--deep);
+  box-shadow: 0 1px 4px #0002;
+}
+#sl-club .cc-picks {
+  display: flex;
+  gap: 1cqw;
+}
+#sl-club .cc-picks button {
+  width: clamp(38px, 5.3cqw, 55px);
+  aspect-ratio: 1.22;
+  overflow: hidden;
+  display: block;
+  border-radius: 5px;
+  background: var(--sheet);
+}
+#sl-club .cc-picks button[aria-pressed="true"],
+#sl-club .cc-papers button[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px var(--cardstock),
+    0 0 0 3.5px var(--pop);
+}
+#sl-club .cc-comparison {
+  position: relative;
+  margin: 0 2.6cqw;
+  aspect-ratio: 2.04;
+  overflow: hidden;
+  border-radius: 1.2cqw;
+  --split: 50%;
+  background: var(--night);
+}
+#sl-club .cc-comparison canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+#sl-club .cc-comparison:focus-within {
+  box-shadow: 0 0 0 3px var(--pop);
+}
+#sl-club .cc-comparison .a-side {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+#sl-club .cc-cut {
+  position: absolute;
+  left: var(--split);
+  width: 2px;
+  top: 0;
+  bottom: 0;
+  background: #fff;
+  box-shadow: 0 0 4px #17161155;
+}
+#sl-club .cc-cut span,
+#sl-club .cc-comparison b {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: #151611bb;
+  color: #fff;
+  border-radius: 50%;
+  left: 2%;
+  top: 4%;
+}
+#sl-club .cc-cut span {
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  background: #fff;
+  color: #222;
+  transform: translate(-50%, -50%);
+  font-size: 23px;
+  box-shadow: 0 2px 10px #0003;
+}
+#sl-club .cc-comparison .right-id {
+  left: auto;
+  right: 2%;
+}
+#sl-club .cc-selectors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3cqw;
+  padding: 2cqw 2.6cqw;
+}
+#sl-club .cc-selectors > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.55em;
+  min-width: 0;
+}
+#sl-club .cc-selectors p {
+  grid-column: span 2;
+  color: var(--sub);
+  font-size: 0.93em;
+}
+#sl-club #sl-room {
+  display: grid;
+  grid-template-columns: 60% 40%;
+  min-height: clamp(545px, 63cqw, 660px);
+}
+#sl-club .cc-darkroom {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background:
+    radial-gradient(ellipse at top left, #ffffff19, transparent), var(--night);
+  color: #f2f0eb;
+  min-width: 0;
+  --cardstock: #383936;
+  --line: #50504d;
+  --pop: #ff8057;
+}
+#sl-club .cc-negative {
+  font: 500 clamp(11px, 1.25cqw, 14px)/1.5 var(--mono);
+  letter-spacing: 0.03em;
+}
+#sl-club .cc-lighttable {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+}
+#sl-club .cc-lighttable:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  filter: url(#sl-noise);
+  opacity: 0.17;
+  mix-blend-mode: overlay;
+  z-index: -1;
+}
+#sl-club .cc-proofrow {
+  padding: 1.7cqw 2.6cqw 2.5cqw;
+}
+#sl-club .cc-desk {
+  padding-top: 2.3cqw;
+}
+#sl-club .cc-desk h2 {
+  font:
+    italic 550 2em/1.3 Georgia,
+    serif;
+}
+#sl-club .cc-desk .cc-toggle button {
+  padding: 0.7em 0.25em;
+}
+#sl-club .cc-desk > .cc-hot {
+  margin-top: auto;
+}
+#sl-club .cc-hist {
+  padding: 0.9em 1em;
+  background: var(--sheet);
+  border-radius: 10px;
+}
+#sl-club .cc-hist canvas {
+  height: clamp(49px, 7.2cqw, 80px);
+}
+#sl-club .cc-hist small {
+  display: block;
+  font: 500 clamp(10px, 1.16cqw, 13px)/1.4 var(--mono);
+  color: var(--sub);
+  margin-top: 0.5em;
+}
+#sl-club .cc-knobs output {
+  font: 0.98em var(--mono);
+}
+#sl-club .cc-recipes,
+#sl-club .cc-frames {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65em;
+  margin-top: 1em;
+}
+#sl-club .cc-frames button {
+  padding: 0.8em 0.1em;
+  border: 1px solid var(--line);
+}
+#sl-club .cc-frames [aria-pressed="true"] {
+  background: var(--deep);
+  color: var(--sheet);
+}
+#sl-club .cc-tools .cc-kicker {
+  margin-top: 1.6em;
+}
+#sl-club .cc-papers {
+  display: flex;
+  gap: 1.1em;
+  margin-top: 1em;
+}
+#sl-club .cc-papers button {
+  width: 34px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #86867e55;
+}
+#cc-handwrite {
+  width: 100%;
+  font-size: 16px;
+}
+#sl-club .cc-date {
+  display: flex;
+  gap: 0.4em;
+  margin-top: 1em;
+  align-items: center;
+}
+#sl-club .cc-tools p {
+  margin: 0.7em 0 1em;
+  color: var(--sub);
+}
+#sl-club .cc-tools h3 {
+  font-size: 1.14em;
+}
+#sl-club .cc-tools .cc-link {
+  margin-top: 0.8em;
+}
+
+#sl-club button[data-go="shootnow"] {
+  background: #fffdf6;
+  aspect-ratio: 1;
+  width: 25%;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3px #10100f,
+    0 0 0 5px #fff;
+}
+#sl-club .cc-notice {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.8em 1.3em;
+  background: #131413ed;
+  border-radius: 24px;
+  color: #fff;
+  box-shadow: 0 3px 10px #0003;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 25;
+}
+@container (max-width:800px) {
+  #sl-club .cc-bio {
+    padding: 2.2cqw;
+    gap: 1.4cqw;
+  }
+  #sl-club .cc-salon {
+    padding: 2.4cqw 2cqw 1.6cqw;
+  }
+  #sl-club .cc-recipe button {
+    padding: 0.6em;
+  }
+  #sl-club .cc-hist {
+    padding: 0.6em;
+  }
+  #sl-club .cc-shelf .cc-num {
+    width: 96%;
+  }
+  #sl-club .cc-desk {
+    padding: 2cqw;
+  }
+  #sl-club .cc-recipes button {
+    padding: 0.6em 0.3em;
+  }
+  #sl-club .cc-caption {
+    gap: 0;
+  }
+}
+@container (max-width:680px) {
+  #sl-club {
+    font-size: 14px;
+    border-radius: 13px;
+  }
+  #sl-club .cc-top {
+    flex-wrap: wrap;
+    padding: 8px 15px 5px;
+    gap: 3px;
+  }
+  #sl-club .cc-top nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+  #sl-club .cc-top nav button {
+    min-height: 34px;
+  }
+  #sl-club .cc-top .cc-pair {
+    font-size: 12px;
+    min-height: 32px;
+  }
+  #sl-club .cc-salon {
+    padding: 16px 12px 10px;
+  }
+  #sl-club #sl-hall,
+  #sl-club #sl-room,
+  #sl-club #sl-phone {
+    grid-template-columns: 1fr;
+  }
+  #sl-club .cc-title small {
+    margin-bottom: 4px;
+  }
+  #sl-club .cc-tabs {
+    margin: 10px 0 12px;
+    gap: 1px;
+  }
+  #sl-club .cc-tabs button {
+    font-size: clamp(11px, 3.35cqw, 14px);
+    padding: 0.6em 0;
+  }
+  #sl-club .cc-case {
+    min-height: 0;
+    height: clamp(240px, 71cqw, 384px);
+    flex: none;
+    border-radius: 9px;
+  }
+  #sl-club .cc-shelf .cc-num {
+    font-size: clamp(9px, 2.6cqw, 13px);
+    height: 18%;
+  }
+  #sl-club .cc-pages {
+    margin-top: 4px;
+    height: 27px;
+  }
+  #sl-club .cc-pages button {
+    width: 44px;
+  }
+  #sl-club .cc-bio,
+  #sl-club .cc-desk {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+    padding: 16px;
+    gap: 13px;
+  }
+  #cc-photo {
+    border-radius: 7px;
+    aspect-ratio: 2.1;
+  }
+  #sl-club .cc-pros {
+    padding-top: 10px;
+  }
+  #sl-club .cc-caption {
+    font-size: 12px;
+    margin-top: -6px;
+  }
+  #sl-club .cc-soft {
+    min-height: 34px;
+    padding: 0.6em 0.8em;
+  }
+  #sl-club .cc-line {
+    gap: 10px;
+    padding: 13px;
+    flex-wrap: wrap;
+  }
+  #sl-compare .cc-line .cc-picks {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+  #sl-club .cc-picks {
+    gap: 9px;
+  }
+  #sl-club .cc-picks button {
+    width: clamp(37px, 11cqw, 60px);
+  }
+  #sl-club .cc-comparison {
+    aspect-ratio: 1.18;
+  }
+  #sl-club .cc-selectors {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 16px;
+  }
+  #sl-camera .cc-line .cc-link {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  #sl-club .cc-darkroom {
+    min-height: clamp(395px, 100cqw, 564px);
+  }
+  #sl-club .cc-proofrow {
+    padding: 12px;
+    gap: 5px;
+  }
+  #sl-club .cc-notice {
+    font-size: 12px;
+    bottom: 9%;
+  }
+}
+@container (max-width:390px) {
+  #sl-club .cc-tabs button {
+    font-size: 11px;
+  }
+  #sl-club .cc-shelf [aria-pressed="true"] .cc-num:before {
+    left: 2%;
+  }
+  #sl-club .cc-line .cc-negative {
+    font-size: 10px;
+  }
+  #sl-club .cc-tools .cc-recipes button {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #sl-club * {
+    transition: none !important;
+  }
+}
+#salt-lab #sl-club {
+  --sheet: light-dark(#eee4cb, #252824);
+  --cardstock: light-dark(#f9f0d8, #32322b);
+  --deep: light-dark(#182e2a, #faf0d7);
+  --sub: light-dark(#66583f, #d3c4a6);
+  --line: light-dark(#bcab8b, #635d4f);
+  --pop: light-dark(#ad3720, #ed9c68);
+  --on: light-dark(#fff4d4, #181815);
+  --forest: light-dark(#153f37, #0b322d);
+  --enamel: light-dark(#164a43, #143e38);
+  --brass: light-dark(#deb277, #d5a565);
+  --wood: light-dark(#692d18, #512818);
+  --ticket: light-dark(#f8ebca, #f1dfb9);
+  --serif:
+    "Hiragino Mincho ProN", "YuMincho", "Songti SC", "STSong",
+    "Noto Serif CJK SC", Georgia, serif;
+  border: 1px solid var(--wood);
+  border-radius: 8px;
+  background-image: repeating-linear-gradient(
+    0deg,
+    #7b552106 0 1px,
+    transparent 1px 4px
+  );
+}
+#sl-club .cc-top {
+  background:
+    repeating-linear-gradient(90deg, #ffffff04 0 1px, transparent 1px 5px),
+    linear-gradient(#1f5751, var(--forest));
+  color: #fff2cd;
+  min-height: clamp(68px, 8.9cqw, 94px);
+  padding: 0 3.1cqw;
+  position: relative;
+  border-top: 4px solid #123a34;
+  border-bottom: 5px solid #7c4325;
+  box-shadow:
+    inset 0 1px #d8b36e,
+    inset 0 -1px #e5bb72,
+    0 1px 2px #40251466;
+}
+#sl-club .cc-brand {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  column-gap: 0.48cqw;
+  row-gap: 0;
+  align-items: center;
+  filter: drop-shadow(0 1px 0 #140e09a8);
+}
+#sl-club .cc-brand svg:first-child {
+  width: 3.22cqw;
+  height: 3.22cqw;
+  color: #db522a;
+  min-width: 22px;
+  min-height: 22px;
+  box-shadow: 0 0 0 1px #ffe6ae;
+  border-radius: 50%;
+  margin-right: 0.25cqw;
+}
+#sl-club .cc-brand svg:nth-child(2) {
+  width: 7.1cqw;
+  height: 3.55cqw;
+  min-width: 49px;
+  min-height: 26px;
+}
+#sl-club .cc-brand strong {
+  font: 800 clamp(15px, 2.18cqw, 23px)/1 var(--serif);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+#sl-club nav {
+  gap: 0.7cqw;
+}
+#sl-club nav button {
+  font: 700 clamp(14px, 1.62cqw, 17px)/1.3 var(--serif);
+  letter-spacing: 0.045em;
+  padding: 0.53em 0.93em;
+  min-height: 36px;
+  border-radius: 3px;
+  color: #f9eacc;
+}
+#sl-club nav button:hover {
+  background: #faf0da0e;
+}
+#sl-club nav button[aria-pressed="true"] {
+  background: linear-gradient(165deg, #ffefc7, #e2bb7b);
+  color: #1d392e;
+  box-shadow:
+    0 2px 4px #031910af,
+    inset 0 -2px #6b4025,
+    inset 0 1px #fffa;
+}
+#sl-club nav button[aria-pressed="true"]:after {
+  display: none;
+}
+#sl-club .cc-pair,
+#sl-club .cc-pair[aria-pressed="true"] {
+  background: #0b282542;
+  border: 1px solid #d9b171;
+  border-radius: 4px;
+  padding: 0.55em 0.81em;
+  color: #ffe4af;
+  min-height: 34px;
+}
+#sl-club .cc-pair[aria-pressed="true"] {
+  background: #923122;
+}
+#sl-club .cc-main {
+  position: relative;
+  isolation: isolate;
+}
+#sl-club .cc-main:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  filter: url(#sl-noise);
+  opacity: 0.13;
+  mix-blend-mode: multiply;
+  z-index: 2;
+}
+#sl-club .cc-salon {
+  padding: 1.95cqw 2.55cqw 1.1cqw;
+}
+#sl-club .cc-salon .cc-heading {
+  border-bottom: 2px solid var(--deep);
+  padding-bottom: 1.2cqw;
+  position: relative;
+  gap: 1.15cqw;
+}
+#sl-club h2,
+#sl-club .cc-salon h2 {
+  font: 800 clamp(20px, 2.85cqw, 31px)/1.12 var(--serif);
+  letter-spacing: 0.03em;
+}
+#sl-club .cc-salon h2 {
+  white-space: nowrap;
+}
+#sl-club #cc-total {
+  font: 700 clamp(12px, 1.38cqw, 16px)/1 var(--mono);
+  color: var(--pop);
+  border: 1px solid var(--pop);
+  border-radius: 50%;
+  padding: 0.26em;
+  transform: rotate(-11deg);
+}
+#sl-club .cc-soft,
+#sl-club .cc-ai {
+  background: linear-gradient(#fff3, transparent), var(--cardstock);
+  box-shadow:
+    inset 0 0 0 2px var(--cardstock),
+    inset 0 0 0 3px var(--line),
+    0 1px 2px #2d291328;
+}
+#sl-club .cc-hot {
+  background: linear-gradient(170deg, #fe773032, transparent 55%), var(--pop);
+  box-shadow:
+    inset 0 0 0 1px #57240c73,
+    inset 0 -3px #47160459,
+    inset 0 2px #fff4,
+    0 2px 3px #4e2a111c;
+  letter-spacing: 0.045em;
+}
+#sl-club .cc-ai {
+  letter-spacing: 0.025em;
+  border: 1px solid var(--pop);
+  color: var(--pop);
+  padding: 0.55em 0.95em;
+  min-height: 34px;
+  white-space: nowrap;
+  margin-left: 0;
+}
+#sl-club .cc-tabs {
+  margin: 0.62cqw 0 1.24cqw;
+  border-top: 1px solid var(--line);
+  padding-top: 0.48cqw;
+}
+#sl-club .cc-tabs button {
+  font-weight: 650;
+  color: var(--deep);
+  border-radius: 2px;
+  position: relative;
+  padding: 0.47em 0.3em;
+}
+#sl-club .cc-tabs button[aria-pressed="true"] {
+  color: var(--on);
+  background: var(--pop);
+  border-radius: 2px;
+}
+#sl-club .cc-pages {
+  margin-top: 1.9cqw;
+  margin-bottom: 0.45cqw;
+  font-weight: 650;
+}
+#sl-club .cc-bio,
+#sl-club .cc-desk {
+  position: relative;
+  background:
+    linear-gradient(95deg, #6041080c, transparent 13%), var(--cardstock);
+  gap: 1.45cqw;
+  padding: 2.65cqw;
+}
+#sl-club .cc-bio:before,
+#sl-club .cc-desk:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 6px;
+  background: linear-gradient(
+    90deg,
+    #b3341f 19%,
+    #e38429 19% 34%,
+    #eabb50 34% 49%,
+    #3a786a 49% 68%,
+    #1d453d 68%
+  );
+}
+#sl-club .cc-title h2 {
+  font:
+    600 clamp(23px, 3.12cqw, 34px)/1.15 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+}
+#sl-club .cc-title small {
+  color: var(--pop);
+  letter-spacing: 0.025em;
+  font-family: var(--mono);
+}
+#sl-club #cc-photo {
+  aspect-ratio: 1.56;
+  border-radius: 1px;
+  border: 0.68cqw solid #fff9e7;
+  box-shadow:
+    0 1px 2px #4f310a55,
+    0 3px 8px #462a151d;
+  transform: rotate(-1.25deg);
+  margin-block: 0.35cqw;
+}
+#sl-club #cc-photo span {
+  border-radius: 1px;
+}
+#sl-club .cc-caption {
+  margin-top: 0;
+}
+#sl-club .cc-bio p {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.02em;
+  letter-spacing: 0.02em;
+}
+#sl-club .cc-pros {
+  border-top: 1px dashed var(--line);
+  padding-top: 1.45cqw;
+  gap: 0.68em 0.9em;
+}
+#sl-club .cc-pros dt {
+  font-weight: 650;
+  border: 1px solid;
+  color: var(--deep);
+  text-align: center;
+  align-self: start;
+  padding: 0 0.5em;
+  border-radius: 2px;
+  font-size: 0.92em;
+}
+#sl-club .cc-pros dt:nth-of-type(2) {
+  color: var(--pop);
+}
+#sl-club .cc-darkroom {
+  background:
+    radial-gradient(ellipse at 0 50%, #ac381838, transparent 75%),
+    repeating-linear-gradient(136deg, #ffffff03 0 1px, transparent 1px 3px),
+    #192423;
+  overflow: hidden;
+}
+#sl-club .cc-darkroom .cc-soft {
+  box-shadow: inset 0 0 0 1px #c7b89247;
+  background: #16201e;
+  color: #f2d6ae;
+}
+#sl-club .cc-darkroom .cc-line {
+  border-bottom: 1px solid #ddc18544;
+}
+#sl-club .cc-negative {
+  color: #f6bd77;
+}
+#sl-club .cc-lighttable {
+  overflow: hidden;
+}
+#sl-club .cc-proofrow {
+  padding-block: 2.65cqw;
+  background:
+    repeating-linear-gradient(
+        90deg,
+        transparent 0 8px,
+        #ebdfc788 8px 16px,
+        transparent 16px 22px
+      )
+      0 7px/100% 5px no-repeat,
+    repeating-linear-gradient(
+        90deg,
+        transparent 0 8px,
+        #ebdfc788 8px 16px,
+        transparent 16px 22px
+      )
+      0 calc(100% - 7px) / 100% 5px no-repeat,
+    #151613;
+}
+#sl-club .cc-picks button {
+  border-radius: 1px;
+}
+#sl-club .cc-desk h2 {
+  font:
+    600 italic clamp(25px, 3cqw, 33px)/1 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+}
+
+#sl-club .cc-hist {
+  border: 3px solid #39372b;
+  color: #244436;
+  box-shadow: inset 0 2px 6px #0f220e60;
+  background:
+    repeating-linear-gradient(90deg, #3444201a 0 1px, transparent 1px 10%),
+    #c0c6a3;
+  border-radius: 4px;
+}
+#sl-club .cc-hist {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+#sl-club .cc-hist small {
+  color: #2e3522;
+  font-size: clamp(10px, 1.1cqw, 12px);
+  letter-spacing: -0.035em;
+}
+#sl-club .cc-hist[aria-pressed="true"] {
+  border-color: var(--pop);
+}
+#sl-club .cc-shelf .cc-num {
+  white-space: nowrap;
+}
+#sl-club
+  .cc-shelf
+  button:is(
+    [data-cameraid="3"],
+    [data-cameraid="4"],
+    [data-cameraid="9"],
+    [data-cameraid="17"],
+    [data-cameraid="35"]
+  )
+  .cc-num {
+  font-size: clamp(10px, 1.27cqw, 14px);
+}
+@container (max-width:480px) {
+  #sl-club
+    .cc-shelf
+    button:is(
+      [data-cameraid="3"],
+      [data-cameraid="4"],
+      [data-cameraid="9"],
+      [data-cameraid="17"],
+      [data-cameraid="35"]
+    )
+    .cc-num {
+    font-size: clamp(9px, 2.53cqw, 12px);
+  }
+  #sl-club .cc-hist small {
+    font-size: 11px;
+  }
+}
+@container (max-width:800px) {
+  #sl-club .cc-brand small {
+    font-size: 7.5px;
+  }
+  #sl-club .cc-tabs button {
+    font-size: 12px;
+    padding: 0.48em 0.15em;
+  }
+  #sl-club .cc-bio,
+  #sl-club .cc-desk {
+    padding: 2.7cqw 2.1cqw;
+  }
+  #sl-club .cc-salon {
+    padding: 2.2cqw 2.1cqw;
+  }
+  #sl-club .cc-shelf .cc-num {
+    font-size: 11px;
+  }
+  #sl-club .cc-pros {
+    gap: 0.45em;
+  }
+}
+@container (max-width:680px) {
+  #sl-club .cc-brand strong {
+    font-size: 19px;
+  }
+  #sl-club .cc-brand svg:nth-child(2) {
+    width: 61px;
+    height: 30px;
+  }
+  #sl-club .cc-brand small {
+    display: none;
+  }
+  #sl-club .cc-brand {
+    column-gap: 3px;
+  }
+  #sl-club .cc-top {
+    padding: 9px 16px 8px;
+    gap: 9px;
+  }
+  #sl-club .cc-top:before,
+  #sl-club .cc-top:after {
+    top: 22px;
+  }
+  #sl-club nav {
+    gap: 0;
+  }
+  #sl-club nav button {
+    padding: 0.38em 0.58em;
+    font-size: 14px;
+    min-height: 32px;
+  }
+  #sl-club .cc-pair {
+    padding: 0.4em 0.65em;
+  }
+  #sl-club .cc-salon {
+    padding: 13px;
+  }
+  #sl-club .cc-bio,
+  #sl-club .cc-desk {
+    padding: 21px 16px 16px;
+    gap: 14px;
+  }
+  #sl-club .cc-case {
+    min-height: 0;
+  }
+  #sl-club .cc-salon .cc-heading {
+    gap: 7px;
+    padding-bottom: 9px;
+  }
+  #sl-club .cc-ai {
+    margin-left: auto;
+  }
+  #sl-club .cc-tabs {
+    margin: 4px 0 10px;
+    padding-top: 6px;
+    gap: 1px;
+  }
+  #sl-club .cc-pages {
+    margin-top: 12px;
+  }
+  #sl-club .cc-proofrow {
+    padding-block: 21px;
+  }
+  #sl-club .cc-shelf .cc-num {
+    font-size: clamp(10px, 2.75cqw, 13px);
+  }
+}
+@container (max-width:450px) {
+  #sl-club .cc-tabs button {
+    font-size: clamp(11px, 3.1cqw, 13px);
+    padding: 0.45em 0;
+  }
+  #sl-club .cc-shelf .cc-num {
+    font-size: clamp(9px, 2.6cqw, 12px);
+  }
+}
+
+#salt-lab #sl-club {
+  --sheet: light-dark(#f9f6ed, #282825);
+  --cardstock: light-dark(#fffcf5, #32312e);
+  --line: light-dark(#d4d0c5, #53514b);
+  --deep: light-dark(#252422, #faf4e5);
+  --sub: light-dark(#6e695f, #c9c4b8);
+  --pop: light-dark(#c43d24, #ff8b72);
+  --on: light-dark(#fffef7, #211e1b);
+  --product: light-dark(#f9f6ed, #f0ece3);
+  border: 0;
+  border-radius: 9px;
+  background: var(--sheet);
+  font-family:
+    "Helvetica Neue",
+    -apple-system,
+    "PingFang SC",
+    Arial,
+    sans-serif;
+  font-size: clamp(13px, 1.45cqw, 16px);
+  --p0: url("collection-1.webp");
+  --p1: url("collection-2.webp");
+  --p2: url("collection-3.webp");
+  --p3: url("collection-4.webp");
+}
+#sl-club .cc-top {
+  background: none;
+  box-shadow: none;
+  color: var(--deep);
+  border-top: none;
+  border-bottom: 1px solid var(--line);
+  min-height: clamp(58px, 7.4cqw, 80px);
+  margin: 0 3.6cqw;
+  padding: 0;
+  gap: 1.8cqw;
+}
+#sl-club .cc-brand {
+  filter: none;
+}
+#sl-club .cc-brand svg:first-child {
+  box-shadow: none;
+  color: var(--pop);
+  width: 3cqw;
+  height: 3cqw;
+}
+#sl-club .cc-brand strong {
+  font-size: clamp(12px, 1.68cqw, 18px);
+  margin-top: 0.25em;
+}
+#sl-club .cc-top nav {
+  margin: 0 auto;
+  gap: 2.8cqw;
+}
+#sl-club .cc-top nav button {
+  color: var(--sub);
+  background: none;
+  padding: 0.25em 0.05em;
+  box-shadow: none;
+  font:
+    550 clamp(13px, 1.48cqw, 16px)/1.3 -apple-system,
+    "PingFang SC",
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+}
+#sl-club .cc-top nav button[aria-pressed="true"] {
+  color: var(--pop);
+  font-weight: 700;
+}
+#sl-club .cc-top nav button[aria-pressed="true"]:after {
+  display: block;
+  height: 2px;
+  bottom: 0;
+  left: 5%;
+  right: 5%;
+}
+#sl-club .cc-top .cc-pair {
+  background: none;
+  color: var(--deep);
+  border: 0;
+  padding: 0.35em 0;
+  font-weight: 550;
+  white-space: nowrap;
+}
+#sl-club .cc-top .cc-pair[aria-pressed="true"] {
+  color: var(--pop);
+}
+#sl-club #cc-lang {
+  padding: 0.42em 0.26em;
+  font-size: 0.92em;
+  background: none;
+  color: var(--deep);
+  border-color: var(--line);
+  border-radius: 5px;
+}
+#sl-club .cc-main:after {
+  opacity: 0.06;
+}
+#sl-club #sl-hall {
+  display: grid;
+  grid-template-columns: 49% 1fr;
+  gap: 2.55cqw 4.6cqw;
+  padding: 3.2cqw 3.6cqw 2.4cqw;
+}
+#sl-club .cc-cover {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+#sl-club .cc-title small {
+  font: 600 clamp(11px, 1.3cqw, 14px)/1.2 var(--mono);
+  color: var(--pop);
+  margin-bottom: 1.15cqw;
+  letter-spacing: 0.04em;
+}
+#sl-club .cc-title h2 {
+  font:
+    bold 5.9cqw/1 "Helvetica Neue",
+    Arial,
+    sans-serif;
+  letter-spacing: -0.057em;
+}
+#sl-club .cc-title h2.long {
+  font-size: 4.45cqw;
+}
+#sl-club .cc-title h2.longer {
+  font-size: 3.7cqw;
+}
+#sl-club .cc-title button {
+  align-self: flex-start;
+  line-height: 1;
+}
+#sl-club .cc-portrait {
+  display: grid;
+  place-items: center;
+  position: relative;
+  flex: 1;
+  min-height: 33cqw;
+  isolation: isolate;
+  background: var(--product);
+  margin: 0.8cqw 0 0.2cqw;
+}
+#sl-club .cc-product {
+  display: block;
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  background-size: var(--sx) var(--sy);
+  background-position: var(--px) var(--py);
+  background-image: var(--printimage);
+  mix-blend-mode: multiply;
+}
+#sl-club .cc-portrait .cc-product {
+  position: absolute;
+  width: min(100%, 40cqw);
+  max-height: 100%;
+  height: auto;
+  max-width: 100%;
+  aspect-ratio: 1;
+  width: auto;
+  height: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-repeat: no-repeat;
+}
+#sl-club .cc-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 550 clamp(9px, 1.15cqw, 12px) var(--mono);
+  letter-spacing: 0.055em;
+  color: var(--sub);
+}
+#sl-club .cc-foot:before {
+  content: "";
+  display: block;
+  width: 8cqw;
+  height: 0.75cqw;
+  background: linear-gradient(
+    110deg,
+    #bd3621 0 24%,
+    transparent 24% 28%,
+    #da6728 28% 50%,
+    transparent 50% 54%,
+    #e0ac4e 54% 76%,
+    transparent 76% 80%,
+    #2d5d56 80%
+  );
+}
+#sl-club .cc-bio {
+  grid-column: 2;
+  grid-row: 1;
+  border: none;
+  gap: 1.4cqw;
+  padding: 0;
+  background: none;
+}
+#sl-club #cc-photo {
+  border: none;
+  box-shadow: none;
+  aspect-ratio: 2.04;
+  margin: 0;
+  transform: none;
+  border-radius: 1px;
+}
+#sl-club .cc-caption {
+  margin-top: -0.7cqw;
+}
+#sl-club .cc-bio p {
+  font: 550 clamp(14px, 1.63cqw, 17px)/1.65 var(--serif);
+  letter-spacing: 0.015em;
+}
+#sl-club .cc-pros {
+  border: 0;
+  gap: 0.43em 0.9em;
+  padding-top: 0;
+  font-size: clamp(12px, 1.38cqw, 15px);
+}
+#sl-club .cc-pros dt {
+  border: none;
+  padding: 0;
+  color: var(--pop);
+  text-align: left;
+  font-weight: 650;
+  font-size: inherit;
+}
+#sl-club .cc-pros dt:last-of-type {
+  color: var(--sub);
+}
+#sl-club .cc-salon {
+  grid-column: 1/-1;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.65cqw 2.4cqw;
+  padding: 1.7cqw 0 0;
+  border-top: 1.5px solid var(--deep);
+}
+#sl-club .cc-salon .cc-heading {
+  display: contents;
+}
+#sl-club .cc-salon h2 {
+  grid-column: 1;
+  grid-row: 1;
+  font: 750 clamp(15px, 1.87cqw, 20px)/1.15 var(--serif);
+  letter-spacing: 0;
+}
+#sl-club #cc-total {
+  display: none;
+}
+#sl-club .cc-tabs {
+  grid-row: 1;
+  grid-column: 2;
+  margin: 0;
+  padding: 0;
+  border: none;
+  justify-content: space-around;
+  gap: 0.4cqw;
+}
+#sl-club .cc-tabs button {
+  font-weight: 500;
+  color: var(--sub);
+  font-size: clamp(12px, 1.35cqw, 14px);
+  padding: 0.35em 0.22em;
+}
+#sl-club .cc-tabs button[aria-pressed="true"] {
+  background: none;
+  color: var(--pop);
+  box-shadow: inset 0 -2px var(--pop);
+  font-weight: 700;
+}
+#sl-club .cc-ai {
+  grid-row: 1;
+  grid-column: 3;
+  box-shadow: none;
+  background: none;
+  border: 0;
+  color: var(--pop);
+  font-size: 0.95em;
+  min-height: 32px;
+  padding: 0;
+}
+#sl-club .cc-case {
+  position: relative;
+  grid-column: 1/-1;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: auto;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+  border: none;
+  min-height: 0;
+  height: auto;
+  padding: 0 3.6cqw;
+  gap: 1.4cqw;
+}
+#sl-club .cc-shelf {
+  display: contents;
+}
+#sl-club .cc-shelf button {
+  gap: 0.45cqw;
+  min-width: 0;
+  background: none;
+  border-radius: 0;
+  padding: 0 0 1cqw;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+#sl-club .cc-shelf button[aria-pressed="true"] {
+  box-shadow: inset 0 -2px var(--pop);
+}
+#sl-club .cc-shelf .cc-product {
+  width: 76%;
+  height: auto;
+  max-width: 99px;
+  transition: transform 0.2s;
+  isolation: isolate;
+  mix-blend-mode: multiply;
+}
+#sl-club .cc-shelf button:hover .cc-product {
+  transform: translateY(-3px);
+}
+#salt-lab #sl-club .cc-shelf button .cc-num {
+  position: static;
+  transform: none;
+  color: var(--deep);
+  display: block;
+  line-height: 1.3;
+  font-size: clamp(10px, 1.24cqw, 13px);
+  font-weight: 550;
+  font-family: inherit;
+  white-space: normal;
+  box-shadow: none;
+  background: none;
+  height: auto;
+  width: auto;
+  letter-spacing: -0.02em;
+}
+#salt-lab #sl-club .cc-shelf button[aria-pressed="true"] .cc-num {
+  color: var(--pop);
+}
+#sl-club .cc-pages {
+  grid-column: 1/-1;
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0;
+  margin: 0;
+  pointer-events: none;
+  align-self: stretch;
+}
+#sl-club .cc-pages span {
+  display: none;
+}
+#sl-club .cc-pages button {
+  pointer-events: auto;
+  border: none;
+  box-shadow: none;
+  background: none;
+  color: var(--deep);
+  font: 400 3.4cqw/1 Georgia;
+  width: 3cqw;
+  height: 100%;
+  padding-bottom: 2.5cqw;
+}
+#sl-club .cc-case:has(.cc-empty:not([hidden])) {
+  height: 95px;
+}
+#sl-club .cc-cta {
+  margin-top: auto;
+  grid-template-columns: 1fr 1.6fr;
+}
+#sl-club .cc-soft,
+#sl-club .cc-hot {
+  box-shadow: none;
+  border-radius: 6px;
+}
+#sl-club .cc-hot {
+  background: var(--pop);
+  letter-spacing: 0.01em;
+}
+#sl-club .cc-soft {
+  background: none;
+  border: 1px solid var(--line);
+}
+#sl-club .cc-desk {
+  background: var(--sheet);
+}
+#sl-club .cc-desk h2 {
+  font-family: Georgia, serif;
+  font-size: 2em;
+}
+#sl-club:is([lang="ja"], [lang="en"]) .cc-tabs button {
+  font-size: clamp(11px, 1.29cqw, 14px);
+}
+#sl-club:is([lang="ja"], [lang="en"]) .cc-salon {
+  column-gap: 1.45cqw;
+}
+#sl-club:is([lang="ja"], [lang="en"]) .cc-caption {
+  font-size: clamp(10px, 1.19cqw, 13px);
+}
+#sl-club[lang="en"] .cc-bio p {
+  font:
+    400 clamp(14px, 1.77cqw, 18px)/1.48 Georgia,
+    serif;
+  letter-spacing: 0;
+}
+#sl-club[lang="en"] .cc-title h2 {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+#sl-club[lang="ja"] .cc-pros,
+#sl-club[lang="en"] .cc-pros {
+  grid-template-columns: auto 1fr;
+}
+#sl-club[lang="en"] .cc-pros dt {
+  white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) {
+  #sl-club .cc-portrait {
+    border-radius: 6px;
+    margin-block: 2cqw;
+  }
+}
+@container (max-width:840px) {
+  #sl-club .cc-bio {
+    gap: 1.25cqw;
+  }
+  #sl-club .cc-pros {
+    gap: 0.3em 0.75em;
+  }
+  #sl-club .cc-top nav {
+    gap: 2.1cqw;
+  }
+  #sl-club .cc-salon h2 {
+    font-size: 14px;
+  }
+  #sl-club:is([lang="en"], [lang="ja"]) .cc-tabs {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  #sl-club:is([lang="en"], [lang="ja"]) :is(.cc-case, .cc-pages) {
+    grid-row: 3;
+  }
+  #sl-club:is([lang="en"], [lang="ja"]) .cc-tabs button {
+    font-size: 12px;
+  }
+  #sl-club:is([lang="en"], [lang="ja"]) .cc-salon {
+    row-gap: 1cqw;
+  }
+  #sl-club .cc-top .cc-brand strong {
+    display: none;
+  }
+}
+@container (max-width:680px) {
+  #sl-club .cc-top {
+    padding: 8px 0;
+    gap: 6px 14px;
+    margin: 0 4.5cqw;
+  }
+  #sl-club .cc-top .cc-pair {
+    margin-left: auto;
+  }
+  #sl-club .cc-top nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+  #sl-club #sl-hall {
+    grid-template-columns: 100%;
+    padding: 20px 5cqw;
+    gap: 18px;
+  }
+  #sl-club .cc-cover {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  #sl-club .cc-title h2 {
+    font-size: 10cqw;
+  }
+  #sl-club .cc-title h2.long {
+    font-size: 7.9cqw;
+  }
+  #sl-club .cc-title h2.longer {
+    font-size: 7.05cqw;
+  }
+  #sl-club .cc-title small {
+    margin-bottom: 8px;
+  }
+  #sl-club .cc-portrait {
+    height: min(66cqw, 304px);
+    flex: auto;
+  }
+  #sl-club .cc-foot {
+    font-size: 10px;
+  }
+  #sl-club .cc-bio {
+    grid-column: 1;
+    grid-row: 2;
+    gap: 11px;
+  }
+  #sl-club .cc-bio #cc-photo {
+    aspect-ratio: 2.16;
+  }
+  #sl-club .cc-salon {
+    grid-row: 3;
+    gap: 6px;
+    padding-top: 10px;
+  }
+  #sl-club .cc-tabs {
+    grid-column: 1/-1;
+    grid-row: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: start;
+    gap: 0.6em;
+    margin-bottom: 8px;
+  }
+  #sl-club :is(.cc-case, .cc-pages) {
+    grid-row: 3;
+  }
+  #sl-club .cc-case {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px 5px;
+    padding-inline: 5cqw;
+  }
+  #sl-club .cc-pages button {
+    width: 5cqw;
+    min-height: 44px;
+    font-size: 32px;
+  }
+  #sl-club .cc-shelf .cc-product {
+    max-width: 78px;
+  }
+  #sl-club .cc-shelf button {
+    padding-bottom: 7px;
+  }
+  #sl-club .cc-desk .cc-toggle button {
+    font-size: 12px;
+  }
+  #sl-club .cc-desk .cc-heading {
+    margin: 0;
+  }
+  #sl-club .cc-tools .cc-hist small {
+    font-size: 10px;
+  }
+  #sl-club .cc-picks {
+    gap: 6px;
+  }
+  #sl-club .cc-darkroom .cc-soft {
+    font-size: 11px;
+  }
+}
+
+#sl-club .cc-pages {
+  position: relative;
+  z-index: 1;
+}
+#sl-club .cc-pages button:not(:disabled) {
+  color: var(--pop);
+}
+#sl-club .cc-portrait {
+  overflow: hidden;
+}
+#sl-club .cc-portrait .cc-product {
+  height: auto;
+  max-height: none;
+  width: min(100%, 42cqw);
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+#sl-club .cc-portrait .cc-product.tall {
+  height: 99%;
+  width: auto;
+}
+#sl-club .cc-portrait .cc-product.mid {
+  height: 109%;
+  width: auto;
+}
+#sl-club .cc-picks canvas {
+  object-fit: cover;
+  height: 100%;
+}
+#sl-club .cc-negative {
+  min-width: 0;
+}
+@container (max-width:680px) {
+  #sl-club .cc-portrait .cc-product {
+    height: 120%;
+    width: auto;
+  }
+  #sl-club .cc-portrait .cc-product.tall {
+    height: 98%;
+    width: auto;
+  }
+  #sl-club .cc-portrait .cc-product.mid {
+    height: 105%;
+    width: auto;
+  }
+}
