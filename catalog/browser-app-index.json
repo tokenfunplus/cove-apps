@@ -2011,6 +2011,51 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "fluff-factory",
+        "name": "Fluff Factory",
+        "version": "0.9.0",
+        "min_host_version": "0.1.0-beta.16",
+        "description": "Turn a doodle into a 3D plush. Open blind boxes, groom your collection, and try to catch three friends in five grabs. Make keepsake cards for each adventure.",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "views": {
+          "page": "index.html",
+          "panel": "index.html"
+        },
+        "capabilities": [
+          "files.save"
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.16",
+      "category": "Entertainment",
+      "artwork": "fluff-factory",
+      "features": [
+        "Draw a plush, reshape its outline and watch the 3D preview change as you work.",
+        "Open blind boxes to find new colors, patterns and rare variants.",
+        "Give each toy a name and make a birth certificate to share.",
+        "Brush the fur, squish your plush and give it a bubble bath.",
+        "Load your own plushies into the claw machine for free play or a five-grab challenge.",
+        "Play in English, Simplified Chinese, Japanese or Korean."
+      ],
+      "sections": [
+        "Plush workshop",
+        "Blind boxes",
+        "Toy box",
+        "Birth certificates",
+        "Bath time",
+        "Claw machine"
+      ],
+      "download_url": "/apps/cove/fluff-factory/0.9.0.coveapp",
+      "digest": "9f721972250e5e7f01ad56fe603b5835e8dcc0005eea082d2e0bf926c3d1716d",
+      "source_digest": "2b6e4ebc7d8aad8b47d8a3049be0bb05cdc12a69c03f8b0e585f1ea117176787",
+      "bytes": 464507,
+      "package_blob_path": "mini-app-packages/cove/fluff-factory/0.9.0/9f721972250e5e7f01ad56fe603b5835e8dcc0005eea082d2e0bf926c3d1716d/0.9.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "foldwalk",
         "name": "Foldwalk",
         "description": "Explore 344 offline walks in 68 cities. Open landmark photo postcards in Kyoto and Shanghai, play on city prints and share selected stops in Chat.",
@@ -7742,6 +7787,10 @@
       "cove/duskbell-keep": [
         "strategy-games",
         "casual-games"
+      ],
+      "cove/fluff-factory": [
+        "casual-games",
+        "design-illustration"
       ],
       "cove/foldwalk": [
         "travel",
