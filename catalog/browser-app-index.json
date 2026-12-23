@@ -6932,6 +6932,79 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "quiet-practice",
+        "app": "tide",
+        "name": "Tide",
+        "description": "Guided breathing with six animated landscapes, layered sound, optional on-device meditation and a private practice calendar.",
+        "version": "1.8.0",
+        "min_host_version": "0.1.0-beta.21",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach",
+          "ai.generate",
+          "speech.speak",
+          "files.save"
+        ],
+        "actions": [
+          {
+            "name": "practice.recent",
+            "description": "Select recent completed breathing sessions",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "practice.recent",
+          "fields": [
+            {
+              "name": "pattern",
+              "description": "Breathing pattern with phase durations in seconds."
+            },
+            {
+              "name": "minutes",
+              "description": "Completed session duration in minutes."
+            },
+            {
+              "name": "date",
+              "description": "Local calendar date of completion."
+            }
+          ]
+        },
+        "views": {
+          "inline": "inline.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.21",
+      "category": "Lifestyle",
+      "artwork": "tide",
+      "features": [
+        "Choose a one-minute reset, daily meditation, bedtime practice, morning routine or your own pace. Set a timer from 1 to 60 minutes.",
+        "Watch the ring expand and settle across six landscapes, or close your eyes and follow the rising and falling tones.",
+        "Mix waves, rain, forest, fire, stream and night sounds with five offline music tracks. Mute everything with one tap.",
+        "Read built-in cues in English, Simplified Chinese or Japanese. Optional local models can tailor the guidance to an intention and read it aloud.",
+        "Look back at completed sessions and optional moods in a private calendar. Ask for an on-device reflection on the month whenever you like.",
+        "Share selected sessions with Chat or export the latest 12 to CSV. Both leave out moods and personal intentions."
+      ],
+      "sections": [
+        "Breathing and sound",
+        "Scenery and guidance",
+        "Practice calendar"
+      ],
+      "download_url": "/apps/quiet-practice/tide/1.8.0.coveapp",
+      "digest": "0646e516c17f2891f7d093a65e6ed643e1d122e7dddbad988c03957261e36ad3",
+      "source_digest": "ed3e034fb3f4fa6ffb8a2f1bd5b89d433c9c7b17aed9c036cddcfea70b9aec52",
+      "bytes": 10042502,
+      "package_blob_path": "mini-app-packages/quiet-practice/tide/1.8.0/0646e516c17f2891f7d093a65e6ed643e1d122e7dddbad988c03957261e36ad3/1.8.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "personal",
         "app": "yokai-pocket",
         "name": "Yōkai Pocket",

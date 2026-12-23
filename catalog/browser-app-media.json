@@ -1227,12 +1227,12 @@
     },
     "quiet-practice/tide": {
       "cover": {
-        "path": "/mini-apps/quiet-practice/tide/1.4.2/cover-00c8696c8ce5.webp",
-        "width": 1600,
-        "height": 900,
-        "alt": "Blue and violet waves ripple around the glowing breathing ring in Tide.",
-        "sha256": "00c8696c8ce5a5b53e3549c09bca602f946b0f8cdb4e67d93d547b05f9b962b5",
-        "bytes": 71300
+        "path": "/mini-apps/quiet-practice/tide/1.8.0/aurora-4b13828ca33e.webp",
+        "width": 1280,
+        "height": 720,
+        "alt": "A luminous breathing ring above mountain reflections under the northern lights.",
+        "sha256": "4b13828ca33e3cc310cfc33c66c59692fb1636f136f5403c4c9eb62629d0cca2",
+        "bytes": 188344
       },
       "screenshots": {
         "1.4.2": [
@@ -1263,6 +1263,62 @@
             "sha256": "266a139b20accb469fee7859a005d221d1dc1bd04ed2e4da4d74319db319e631",
             "bytes": 42786
           }
+        ],
+        "1.8.0": [
+          {
+            "path": "/mini-apps/quiet-practice/tide/1.8.0/home-fe815244c8e4.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "Tide opens on a five-minute Daily calm session with a long exhale over the ocean.",
+            "caption": "Pick a routine or set your own pace.",
+            "sha256": "fe815244c8e4eb8013025ab78873787faf831483af2ac5cf05cc6a95d97fa434",
+            "bytes": 122230
+          },
+          {
+            "path": "/mini-apps/quiet-practice/tide/1.8.0/breath-40bfd67df356.webp",
+            "width": 1280,
+            "height": 960,
+            "alt": "The breathing ring contracts around the word Exhale, with a quiet reminder beneath it.",
+            "caption": "Let the controls fade and follow the ring.",
+            "sha256": "40bfd67df35646de7f5e6872c0308be9ee38363186d969bc3fd5184935dd2725",
+            "bytes": 171584
+          },
+          {
+            "path": "/mini-apps/quiet-practice/tide/1.8.0/scenery-644a5fbd0c91.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "Six scenery previews show Ocean, Aurora, Ember, Mist, Moon and Stillness.",
+            "caption": "Switch landscapes and choose whether to keep the timer visible.",
+            "sha256": "644a5fbd0c91d1138cc07d45d3c3edea56818d6787549b7e7c6425f0970d0296",
+            "bytes": 97624
+          },
+          {
+            "path": "/mini-apps/quiet-practice/tide/1.8.0/sound-2b178f25a5e2.webp",
+            "width": 1280,
+            "height": 960,
+            "alt": "Eyes closed cues are on, with separate sliders for music, waves, rain and forest sounds.",
+            "caption": "Mix nature sounds, music and breathing cues at your own volume.",
+            "sha256": "2b178f25a5e2dffe10795579b3d11f5ff22e35e8397fe7344a7fbe679d1da48e",
+            "bytes": 120912
+          },
+          {
+            "path": "/mini-apps/quiet-practice/tide/1.8.0/guidance-d95b3b301ab6.webp",
+            "width": 1280,
+            "height": 960,
+            "alt": "Guidance settings show the frequency, intention, local AI and narration controls.",
+            "caption": "Choose how often to hear a cue and what to focus on.",
+            "sha256": "d95b3b301ab683cf80fd134c5d884b65fcb5ffe379d5a8ba0f9225f620b8f484",
+            "bytes": 125946
+          },
+          {
+            "path": "/mini-apps/quiet-practice/tide/1.8.0/calendar-a2595305b995.webp",
+            "width": 1280,
+            "height": 960,
+            "alt": "A sample December journal shows practice days, total minutes, mood counts and individual sessions.",
+            "caption": "Review a month of practice and the moods you chose to save.",
+            "sha256": "a2595305b995c1ce3cadfebbd656b1a503255524c748cb878b2e0a9c7a12152d",
+            "bytes": 118318
+          }
         ]
       },
       "videos": {
@@ -1272,6 +1328,13 @@
           "caption": "Follow a short Japanese breathing practice at 0.8× with Cove’s Supertonic 3 voice. Music is “Calmant” by Kevin MacLeod via Free Music Archive (CC BY 3.0).",
           "sha256": "2bacd6e30ce1b0be91f94e3f76cb41f9f3e54321b3e7a31fbde44a9ca9108dfb",
           "bytes": 2130918
+        },
+        "1.8.0": {
+          "path": "/mini-apps/quiet-practice/tide/1.8.0/tide-68ca3cd24e0f.mp4",
+          "alt": "A Daily calm session begins by the ocean and continues under the aurora as the ring expands and contracts.",
+          "caption": "Follow three breaths with ocean sounds and gentle rising and falling tones.",
+          "sha256": "68ca3cd24e0f2a3d74de03f91d23d753d7074e9afee60befe232faee4c61a922",
+          "bytes": 6478430
         }
       }
     },
