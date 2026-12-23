@@ -4237,6 +4237,165 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "lumi",
+        "name": "Lumi",
+        "description": "Read an excerpt with a focus guide, local narration and adjustable type. Keep your place and discuss a selected passage.",
+        "version": "1.1.0",
+        "min_host_version": "0.1.0-beta.28",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach",
+          "ai.generate",
+          "speech.speak",
+          "images.extractText",
+          "files.open",
+          "files.save"
+        ],
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Help me read this passage one paragraph at a time.",
+            "Read this long article aloud."
+          ]
+        },
+        "actions": [
+          {
+            "name": "saved.review",
+            "description": "Choose a current passage or a marked excerpt from a saved reading",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "saved.review",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Choose a current passage or a marked excerpt from a saved reading"
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.28",
+      "category": "Reading & research",
+      "artwork": "lumi",
+      "features": [
+        "Bring in a text file, a browser selection or text recognized from a photo or PDF. Search the reading and return to your last passage.",
+        "Adjust type, spacing and contrast. Follow one paragraph at a time or listen with a device voice. Continuous reading needs your approval.",
+        "Select a difficult sentence and ask a Cove model to explain it beside the original. Keep the explanation as a margin note if it helps.",
+        "Save excerpts, export the reading with notes or choose exactly which passage, neighboring text and note to add to a Chat draft."
+      ],
+      "sections": [
+        "Reading controls",
+        "Margin notes",
+        "Selected passages"
+      ],
+      "download_url": "/apps/cove/lumi/1.1.0.coveapp",
+      "digest": "5af04c067584cc1a7474fb44f073e62ea7eb2f6075f99c9ffca51d6b73f771a0",
+      "source_digest": "bf1a64eeb4a3cd4f5ca4aa692155bb48df9c0bcb4f5add46dfdab737e81d90bb",
+      "bytes": 364889,
+      "package_blob_path": "mini-app-packages/cove/lumi/1.1.0/5af04c067584cc1a7474fb44f073e62ea7eb2f6075f99c9ffca51d6b73f771a0/1.1.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "marquee",
+        "name": "Marquee",
+        "description": "Build a private watchlist, pick a film by mood and running time, track episodes and collect a ticket for each screening.",
+        "version": "1.1.0",
+        "min_host_version": "0.1.0-beta.28",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach",
+          "ai.generate",
+          "camera.capture",
+          "local.orient",
+          "files.open",
+          "files.save"
+        ],
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Help us pick a film for tonight.",
+            "Make a watchlist from these titles.",
+            "Keep track of this series."
+          ]
+        },
+        "actions": [
+          {
+            "name": "saved.review",
+            "description": "Choose a saved film, episode or screening note",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "saved.review",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Choose a saved film, episode or screening note"
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.28",
+      "category": "Entertainment",
+      "artwork": "marquee",
+      "features": [
+        "Keep films and series in personal lists. Choose a poster, add a photo or let the title set the design.",
+        "Filter by time, mood and list to get up to three choices. Pick together by taking turns crossing off a title.",
+        "Keep a ticket for each screening with the date, rating, episode and a note. Correct an older ticket without losing your latest progress.",
+        "Leaf through your monthly journal, share a selected ticket in Chat or back up your records. Personal cover images export separately."
+      ],
+      "sections": [
+        "Watchlist",
+        "Tonight’s shortlist",
+        "Screening journal"
+      ],
+      "download_url": "/apps/cove/marquee/1.1.0.coveapp",
+      "digest": "c8e7ba4757a7700cdfb3c01b41e1197404d77b770f5ca09172e2c31cea458f6a",
+      "source_digest": "0cd50169a1868b7d1a815abced50518cc5dad926b04b2a913ded2d3ff17f5152",
+      "bytes": 298860,
+      "package_blob_path": "mini-app-packages/cove/marquee/1.1.0/c8e7ba4757a7700cdfb3c01b41e1197404d77b770f5ca09172e2c31cea458f6a/1.1.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "morsel",
         "name": "Morsel",
         "description": "A local food diary with editable portions, offline nutrition search, recipes and activity trends.",
@@ -6287,6 +6446,87 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "second-take",
+        "name": "Second Take",
+        "description": "Practice a talk or interview. Compare timed takes, inspect pauses in approved audio and get feedback on specific lines.",
+        "version": "1.1.0",
+        "min_host_version": "0.1.0-beta.28",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach",
+          "ai.generate",
+          "speech.record",
+          "speech.transcribe",
+          "local.segments",
+          "files.save",
+          "speech.speak"
+        ],
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Help me rehearse my pitch.",
+            "Practice a job interview answer.",
+            "Turn this into a two minute talk."
+          ]
+        },
+        "actions": [
+          {
+            "name": "saved.review",
+            "description": "Review a saved rehearsal, transcript and measured delivery",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "saved.review",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Review a saved rehearsal, transcript and measured delivery"
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.28",
+      "category": "Education",
+      "artwork": "second-take",
+      "features": [
+        "Pick one of seven exercises or bring your own script. Set a time limit and adjust the scrolling cue sheet while you speak.",
+        "Use the timer on its own, record a take with local transcription or import audio. Review the transcript before keeping it. The app does not store recordings.",
+        "Choose a line to rewrite and rehearse it again. Compare duration, pace and possible filler words across two takes from the same project.",
+        "Ask a Cove model for one specific change or a follow-up interview question. Try a different pace on a saved Chat card."
+      ],
+      "sections": [
+        "Practice projects",
+        "Timed rehearsal",
+        "Take comparison"
+      ],
+      "download_url": "/apps/cove/second-take/1.1.0.coveapp",
+      "digest": "129ec2f5347fb82f2deb1e8b0d1a8cc2d9652db0b64b91bfbc26e9c7bd619a93",
+      "source_digest": "a6cd7c1383ceb4dc8fa80204badeac2af0d85b23bb8db85f4f0688a0bf9b7c20",
+      "bytes": 36348,
+      "package_blob_path": "mini-app-packages/cove/second-take/1.1.0/129ec2f5347fb82f2deb1e8b0d1a8cc2d9652db0b64b91bfbc26e9c7bd619a93/1.1.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "sejian",
         "name": "Sejian",
         "description": "Explore traditional Chinese colors, compare swatches and bring a palette into your design conversation.",
@@ -6674,6 +6914,85 @@
       "source_digest": "044a0cd062bf6b2d148952ac5af82cfec8cdf35dca777bc0ad896ed6cfe5098f",
       "bytes": 1716830,
       "package_blob_path": "mini-app-packages/cove/spire-of-tides/1.0.8/b857832f0e9571550fc56ab0be70ddeeb9dd650fd953c13158164a4ecb4a514f/1.0.8.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "split",
+        "name": "Split",
+        "description": "Assign receipt items to people, split by shares, reconcile taxes and discounts, and settle group trips in one currency.",
+        "version": "1.1.0",
+        "min_host_version": "0.1.0-beta.28",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach",
+          "ai.generate",
+          "images.extractText",
+          "camera.capture",
+          "files.open",
+          "files.save"
+        ],
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Split this dinner bill by person.",
+            "Help us settle expenses for a group trip."
+          ]
+        },
+        "actions": [
+          {
+            "name": "saved.review",
+            "description": "Review a saved group balance or a single itemized bill",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "saved.review",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Review a saved group balance or a single itemized bill"
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.28",
+      "category": "Personal finance",
+      "artwork": "split",
+      "features": [
+        "Start a group in one currency. Enter a bill by hand, import a receipt or send reviewed receipt text from a paired phone.",
+        "Tap initials beside each dish or enter custom shares. Check the printed total, tax, tip and discounts before you save.",
+        "Describe who shared what to a Cove model. Compare the suggested amounts with the original split before applying changes.",
+        "Open a personal receipt or review the whole trip. Suggested transfers explain how to settle up without moving any money."
+      ],
+      "sections": [
+        "Receipt review",
+        "Individual shares",
+        "Group balances"
+      ],
+      "download_url": "/apps/cove/split/1.1.0.coveapp",
+      "digest": "97b0ab89818214cb207ed7165bc8ab6719554c5c40434cc2b66a0249988a6cc1",
+      "source_digest": "9707d6217457b8eb4e54b38765b73135edd89ea4a84a5e13a9663a7773e59e75",
+      "bytes": 38226,
+      "package_blob_path": "mini-app-packages/cove/split/1.1.0/97b0ab89818214cb207ed7165bc8ab6719554c5c40434cc2b66a0249988a6cc1/1.1.0.coveapp"
     },
     {
       "manifest": {
@@ -7939,6 +8258,21 @@
       "personal/salt-camera": [
         "photo-video",
         "design-illustration"
+      ],
+      "cove/split": [
+        "personal-finance",
+        "calculators"
+      ],
+      "cove/second-take": [
+        "courses-tutorials",
+        "study-review"
+      ],
+      "cove/lumi": [
+        "accessibility",
+        "reading-companions"
+      ],
+      "cove/marquee": [
+        "media-fandom"
       ]
     }
   }
