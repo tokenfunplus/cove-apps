@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f6dfbf" />
+    <title>Fluff Factory</title>
+    <link rel="icon" href="icon.png" />
+    <link rel="preload" href="fredoka.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script id="cove-sdk" type="text/plain" src="/cove-sdk.js"></script>
+    <script type="module" src="studio.js"></script>
+  </head>
+  <body>
+    <canvas id="desk" aria-hidden="true"></canvas>
+    <canvas id="mat" aria-hidden="true"></canvas>
+    <div id="bathRoom" aria-hidden="true" hidden><i></i><i></i><i></i><i></i></div>
+    <canvas
+      id="toy"
+      tabindex="0"
+      aria-label="Mochi the plush rabbit. Drag to play. Use arrow keys to turn, plus or minus to zoom, and space to drop."
+    ></canvas>
+    <main id="frame">
+      <div id="tub" hidden><button id="duck" aria-label="Squeeze the rubber duck"></button></div>
+      <div id="charms" aria-hidden="true"></div>
+      <button id="trait" hidden><i></i><span></span></button>
+      <div id="quip" role="status" hidden></div>
+      <button id="rename" aria-label="Rename plush">
+        <span id="name">Mochi</span>
+        <svg viewBox="0 0 36 34" class="heart" aria-hidden="true">
+          <path
+            d="M16 30C13 24 1 18 3 10C5 3 13 4 17 13C17 0 30-1 31 8C33 16 20 24 16 30Z"
+            fill="#e46c59"
+            stroke="#e46c59"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <svg viewBox="0 0 92 62" class="arrow" aria-hidden="true">
+          <path
+            d="M6 5Q14 33 38 35C64 37 56 14 44 26Q26 45 83 54M72 44 85 54 71 60"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </main>
+    <canvas id="spray" aria-hidden="true" hidden></canvas>
+    <header>
+      <h1><img src="mark.svg" width="48" height="48" alt="" />Fluff Factory</h1>
+      <h2 id="spaName" hidden></h2>
+      <h2 id="arcadeTitle" hidden><i></i>Claw machine</h2>
+      <label id="languagePicker" class="disc">
+        <i data-icon="globe"></i><span id="languageLabel" aria-hidden="true">EN</span>
+        <select id="language" aria-label="Language" title="Language" disabled>
+          <option value="en" lang="en">English</option>
+          <option value="zh" lang="zh-Hans">简体中文</option>
+          <option value="ja" lang="ja">日本語</option>
+          <option value="ko" lang="ko">한국어</option>
+        </select>
+      </label>
+      <div class="controls">
+        <button
+          class="disc"
+          id="sound"
+          aria-label="Sound effects"
+          aria-pressed="false"
+          title="Sound effects"
+          data-icon="mute"
+        ></button>
+        <button
+          class="disc"
+          id="help"
+          aria-label="How to play"
+          title="How to play"
+          data-icon="help"
+        ></button>
+        <button class="disc" id="snapshot" aria-label="Take a snapshot" title="Snapshot">
+          <i data-icon="camera"></i>
+        </button>
+        <button class="disc" id="collection" aria-label="Toy box" title="Toy box">
+          <i data-icon="shelf"></i><span>Toy box</span>
+        </button>
+        <button class="primary" id="create" aria-label="Draw a plush" title="Draw a plush">
+          <i data-icon="plus"></i><span>Draw a plush</span>
+        </button>
+        <button class="primary" id="edit" hidden><i data-icon="pencil"></i><span>Edit plush</span></button>
+      </div>
+      <button id="leave" class="disc" data-icon="close" aria-label="Close editor"></button>
+      <output id="draftState" hidden></output>
+      <button id="bathClose" class="disc" data-icon="close" aria-label="Leave the spa" hidden></button>
+      <button id="arcadeClose" class="disc" data-icon="close" aria-label="Leave the arcade" hidden></button>
+    </header>
+    <div id="spa" hidden>
+      <div id="bathGuide">
+        <div id="bathStep" aria-live="polite"><span></span><b></b></div>
+        <div
+          id="bathProgress"
+          role="progressbar"
+          aria-label="Wash progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        >
+          <div></div>
+        </div>
+      </div>
+      <div id="bathTray" role="group" aria-label="Spa tools"></div>
+      <div id="bathReward" hidden>
+        <button
+          class="disc"
+          id="again"
+          data-icon="refresh"
+          aria-label="Another bath"
+          title="Another bath"
+        ></button>
+        <button class="primary" id="bathPrint"><i data-icon="camera"></i>Spa card</button>
+        <button class="disc" id="bathDone" data-icon="check" aria-label="Done" title="Done"></button>
+      </div>
+    </div>
+    <dialog id="tricks" aria-labelledby="trickName">
+      <button class="close" aria-label="Close" data-icon="close"></button>
+      <i id="charm"></i>
+      <h2 id="trickName"></h2>
+      <div id="traitName"></div>
+      <div class="hintPaper">
+        <strong id="secretTitle"></strong>
+        <p id="secretHint"></p>
+      </div>
+      <div id="bathCount"></div>
+      <button class="primary" id="tryTrick">Try it</button>
+    </dialog>
+    <div id="keepsakes">
+      <button id="blind"><i data-art="gift"></i>Blind box</button>
+      <button id="birth" aria-label="Birth certificate"><i data-art="diploma"></i>Birth card</button>
+      <button id="claw" aria-label="Claw machine"><i></i>Claw</button>
+    </div>
+    <section id="arcade" aria-labelledby="arcadeTitle" hidden>
+      <div id="cabinet">
+        <canvas id="machineView" tabindex="0" aria-label="Drag to aim. Press space to grab."></canvas>
+        <div id="loadingToys">Loading toys…</div>
+      </div>
+      <div id="arcadeDesk" role="group" aria-label="Claw controls">
+        <div id="scoreboard">
+          <div><i data-art="gift"></i><span id="winLabel">Caught</span><strong id="wins">00</strong></div>
+          <div><i data-icon="pull"></i><span id="tryLabel">Tries</span><strong id="tries">00</strong></div>
+        </div>
+        <div id="gameHint" role="status"></div>
+        <div id="arcadeTools">
+          <div id="stick" role="group" aria-label="Move the claw">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <path
+                d="M43 13L50 5L57 13M13 43L5 50L13 57M87 43L95 50L87 57M43 87L50 95L57 87"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="4"
+                fill="none"
+              />
+            </svg>
+            <div><b></b></div>
+          </div>
+          <button id="grab"><span>Grab!</span></button>
+        </div>
+        <div id="arcadeModes">
+          <button id="angle"><i data-icon="turn"></i><span>Top view</span></button>
+          <div id="punches" aria-hidden="true" hidden></div>
+          <button id="shuffle"><i data-icon="refresh"></i>Shuffle</button>
+          <button id="choosePrizes"><i data-icon="shelf"></i>Load toys<b></b></button>
+          <button id="challenge"><i data-icon="ticket"></i><span>Challenge</span></button>
+        </div>
+      </div>
+    </section>
+    <dialog id="round" aria-labelledby="roundTitle">
+      <button class="close" aria-label="Close" data-icon="close"></button>
+      <div id="roundStub">
+        <i data-icon="ticket"></i>
+        <h2 id="roundTitle">Five-grab challenge</h2>
+        <p id="roundBest"></p>
+      </div>
+      <p id="roundHint"></p>
+      <div id="roundSlots"></div>
+      <button id="roundMain" class="primary"></button>
+      <button id="roundPrint"><i data-icon="camera"></i>Prize ticket</button>
+      <button id="roundFree">Free play</button>
+      <div id="roundGuests" hidden>
+        <p>Pick one guest to take home</p>
+        <div></div>
+      </div>
+    </dialog>
+    <dialog id="prizes" aria-labelledby="prizesHeading">
+      <button class="close" aria-label="Close" data-icon="close"></button>
+      <h2 id="prizesHeading">Your toy box</h2>
+      <p>Select the plushies to load. Your originals stay safe.</p>
+      <div id="prizeGrid"></div>
+      <label id="guestLabel"><input type="checkbox" id="guests" />Add guest plushies</label>
+      <button class="primary" id="loadPrizes"></button>
+    </dialog>
+    <dialog id="jackpot" aria-labelledby="jackpotName">
+      <button class="close" aria-label="Close" data-icon="close"></button>
+      <div id="trophy"><img alt="" /></div>
+      <h2 id="jackpotName"></h2>
+      <p id="wonCount"></p>
+      <button id="playAgain" class="primary"></button>
+      <button id="keepPrize"></button>
+    </dialog>
+    <div id="workshop" hidden>
+      <ol id="steps" aria-label="Make a plush">
+        <li>
+          <button data-step="draw"><b>1</b>Draw</button>
+        </li>
+        <li>
+          <button data-step="stuff"><b>2</b>Stuff</button>
+        </li>
+        <li>
+          <button data-step="face"><b>3</b>Face</button>
+        </li>
+      </ol>
+      <div id="sketch">
+        <div class="sheet">
+          <canvas
+            id="pad"
+            aria-label="Draw your plush outline or drag its stitched edge to reshape it"
+          ></canvas>
+          <div id="blank"><i data-icon="pencil"></i>Draw a shape here</div>
+        </div>
+        <div class="history">
+          <button id="drawMode" aria-pressed="true"><i data-icon="pencil"></i>Draw</button>
+          <button id="pullMode" aria-pressed="false"><i data-icon="pull"></i>Pull</button>
+          <button id="undo" aria-label="Undo" title="Undo" data-icon="undo"></button>
+          <button id="redo" aria-label="Redo" title="Redo" data-icon="redo"></button>
+          <button id="clear" aria-label="Clear drawing" title="Clear drawing">
+            <i data-icon="trash"></i><span>Clear</span>
+          </button>
+        </div>
+      </div>
+      <aside id="kit">
+        <div class="sewn-edge">
+          <div id="patternTools">
+            <h2 id="drawHeading">Draw the outline</h2>
+            <p id="drawHint">Lift to close a shape. Drag the stitched edge to reshape it.</p>
+            <div id="reach" role="group" aria-label="Pull range" hidden>
+              <button data-reach="0.11">Fine</button>
+              <button data-reach="0.24" aria-pressed="true">Local</button>
+              <button data-reach="0.38">Wide</button>
+            </div>
+            <div class="preview-window">
+              <canvas
+                id="preview"
+                data-state="empty"
+                aria-label="Live plush preview. Drag to turn."
+              ></canvas>
+              <div class="preview-label">Live preview <span id="previewFill"></span></div>
+              <div class="preview-hint">
+                <i data-icon="thread"></i>
+                <span>Draw to see your plush</span>
+                <span>Try a wider shape</span>
+                <span>Preview unavailable</span>
+              </div>
+              <div class="turn-hint"><i data-art="rotate"></i>Drag to turn</div>
+            </div>
+            <h3>Try a pattern</h3>
+            <div id="samples"></div>
+            <div id="routes">
+              <button id="surprise" disabled><i data-icon="gift"></i>Blind box</button>
+              <button class="primary" id="sew" disabled>Stuff <i data-icon="next"></i></button>
+            </div>
+          </div>
+          <div id="fillingTools" hidden>
+            <h2>Fill with fluff</h2>
+            <p>Hold to fill or move the slider. Drag your plush to turn it.</p>
+            <div id="swatches" role="group" aria-label="Choose a fur color"></div>
+            <div id="printTray">
+              <div id="prints" role="group" aria-label="Fur pattern"></div>
+              <button
+                id="lucky"
+                data-icon="dice"
+                aria-label="Shuffle colors and pattern"
+                title="Shuffle colors and pattern"
+              ></button>
+            </div>
+            <div id="lining" hidden>
+              <span>Accent</span>
+              <div id="accents" role="group" aria-label="Pattern color"></div>
+            </div>
+            <div id="pileChoice">
+              <button data-length="short">Short</button><button data-length="fluffy">Fluffy</button>
+            </div>
+            <h3>
+              <label for="cotton">Stuffing</label>
+              <button id="matchFill" hidden></button>
+              <output id="amount" for="cotton">0%</output>
+            </h3>
+            <input type="range" min="0" max="100" step="1" value="0" id="cotton" />
+            <button class="pump" id="pump"><i data-icon="cloud"></i><span>Hold to stuff</span></button>
+            <div class="row">
+              <button class="disc" data-icon="back" id="redraw" aria-label="Back to drawing"></button>
+              <button class="primary" id="pins">Add a face <i data-icon="next"></i></button>
+            </div>
+          </div>
+          <div id="faceTools" hidden>
+            <div id="bitTabs" role="group" aria-label="Pieces">
+              <button data-tab="face" aria-pressed="true">Face</button>
+              <button data-tab="extras" aria-pressed="false">Extras</button>
+            </div>
+            <p>Drag pieces onto your plush. Tap a piece to adjust it.</p>
+            <div id="bits" role="group" aria-label="Face pieces"></div>
+            <div class="edit-pin">
+              <button class="disc" id="smaller" data-icon="minus" aria-label="Smaller piece"></button>
+              <button class="disc" id="bigger" data-icon="plus" aria-label="Larger piece"></button>
+              <button
+                class="disc"
+                id="turnPin"
+                data-icon="turn"
+                aria-label="Rotate piece"
+                title="Rotate piece"
+              ></button>
+              <button class="disc" id="unpin" data-icon="trash" aria-label="Remove piece"></button>
+              <button class="disc" id="undo-pin" data-icon="undo" aria-label="Undo face edit"></button>
+              <button class="disc" id="redo-pin" data-icon="redo" aria-label="Redo face edit"></button>
+            </div>
+            <button id="auto"><i data-icon="magic"></i><span>Quick face</span></button>
+            <label class="name-field"
+              >Name<input id="toyName" maxlength="18" autocomplete="off" placeholder="Puff"
+            /></label>
+            <div class="row">
+              <button class="disc" data-icon="back" id="refill" aria-label="Back to stuffing"></button>
+              <button class="disc" id="saveCopy" hidden>Save a copy</button>
+              <button class="primary" id="finish"><span>Finish</span> <i data-icon="check"></i></button>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <div id="selection" hidden></div>
+      <div id="ghost" hidden></div>
+    </div>
+    <dialog id="mystery" aria-labelledby="blindTitle">
+      <button class="close" aria-label="Close" data-icon="close"></button>
+      <h2 id="blindTitle"><i data-art="gift"></i>Blind box</h2>
+      <p id="unboxHint" aria-live="polite"></p>
+      <div id="candidates" aria-label="Surprise plushies"></div>
+      <div class="adoption">
+        <button id="reroll" title="New batch" aria-label="New batch">
+          <i data-icon="refresh"></i><span>New batch</span>
+        </button>
+        <button id="reveal" class="primary"><i data-icon="magic"></i>Open all</button>
+        <label id="pickName" hidden>Name<input id="petName" maxlength="18" autocomplete="off" /></label>
+        <button id="adopt" class="primary" disabled hidden><i data-icon="shelf"></i>Adopt</button>
+      </div>
+    </dialog>
+    <dialog id="certificate" aria-labelledby="birthTitle">
+      <button class="close" aria-label="Close" data-icon="close"></button>
+      <img id="certificateImage" alt="Plush birth certificate" />
+      <div id="cardOptions">
+        <h2 id="birthTitle">Birth certificate</h2>
+        <div class="langs" role="group" aria-label="Card language">
+          <button data-lang="en" lang="en" aria-pressed="true">English</button>
+          <button data-lang="zh" lang="zh-Hans" aria-pressed="false">中文</button>
+          <button data-lang="ja" lang="ja" aria-pressed="false">日本語</button>
+          <button data-lang="ko" lang="ko" aria-pressed="false">한국어</button>
+        </div>
+        <div id="papers" role="group" aria-label="Paper color">
+          <button data-paper="peach" aria-label="Peach paper" aria-pressed="true"></button>
+          <button data-paper="mint" aria-label="Mint paper" aria-pressed="false"></button>
+          <button data-paper="lilac" aria-label="Lilac paper" aria-pressed="false"></button>
+        </div>
+        <label id="ownerField"
+          >Adopted by<input id="owner" autocomplete="off" maxlength="12" placeholder="Optional nickname"
+        /></label>
+        <button class="primary" id="saveCard"><i data-icon="save"></i>Save PNG</button>
+        <p id="cardHint" role="status">1200 × 1600 · 3:4 portrait</p>
+      </div>
+    </dialog>
+    <dialog id="box" aria-labelledby="boxTitle">
+      <button class="close" aria-label="Close" data-icon="close"></button>
+      <h2 id="boxTitle">Toy box</h2>
+      <p id="shelfSpace"></p>
+      <div id="toys"></div>
+      <button class="primary" id="another"><i data-icon="pencil"></i>Draw a plush</button>
+    </dialog>
+    <dialog id="confirm">
+      <h2></h2>
+      <p></p>
+      <div class="row"><button id="no">Go back</button><button id="yes" class="primary"></button></div>
+    </dialog>
+    <button
+      class="mobile disc"
+      id="customize"
+      aria-label="Customize plush"
+      aria-expanded="false"
+      aria-controls="options"
+      data-icon="adjust"
+    ></button>
+    <div class="veil" hidden></div>
+    <aside id="options" aria-label="Customize plush">
+      <div class="paper">
+        <button class="mobile close" id="collapse" aria-label="Close" data-icon="close"></button>
+        <section>
+          <h2 id="colorHeading">Fur color</h2>
+          <div id="colors" role="group" aria-labelledby="colorHeading"></div>
+        </section>
+        <section>
+          <h2 id="coatHeading">Fur length</h2>
+          <div id="coats" role="group" aria-labelledby="coatHeading">
+            <button data-coat="short" aria-pressed="true"><canvas aria-hidden="true"></canvas>Short</button>
+            <button data-coat="fluffy" aria-pressed="false">
+              <canvas aria-hidden="true"></canvas>Fluffy
+            </button>
+          </div>
+        </section>
+        <section>
+          <h2><label for="fill">Stuffing</label><output for="fill" id="percent">70%</output></h2>
+          <input id="fill" type="range" min="25" max="100" value="70" aria-label="Stuffing" />
+          <div class="limits"><span>Soft</span><span>Firm</span></div>
+        </section>
+        <div class="test">
+          <button class="drop" id="drop"><i data-icon="bounce"></i><span>Drop test</span></button>
+          <button class="drop" hidden id="receipt"><i data-icon="slip"></i>View test slip</button>
+        </div>
+      </div>
+    </aside>
+    <nav aria-label="Play tools">
+      <button data-tool="poke" aria-pressed="true"><i data-art="poke"></i>Poke</button>
+      <button data-tool="brush" aria-pressed="false"><i data-art="brush"></i>Brush</button>
+      <button data-tool="lift" aria-pressed="false"><i data-art="lift"></i>Lift</button>
+      <button data-tool="rotate" aria-pressed="false"><i data-art="rotate"></i>Rotate</button>
+      <button id="bath"><i></i>Bath</button>
+      <span class="divider"></span>
+      <button id="reset" title="Reset the pose, camera and brushed fur">
+        <i data-art="reset"></i>Reset
+      </button>
+    </nav>
+    <div id="zoom">
+      <button aria-label="Zoom in" id="closer" data-icon="plus"></button>
+      <span></span>
+      <button aria-label="Zoom out" id="farther" data-icon="minus"></button>
+    </div>
+    <dialog id="guide">
+      <button class="close" aria-label="Close" data-icon="close"></button>
+      <h2>How to play</h2>
+      <p>
+        Tap the personality tag to find a secret trick. In Bath, stroke the fur or tap the selected tool for
+        help. Save your spa card before leaving.
+      </p>
+      <ul>
+        <li>
+          <i data-art="poke"></i
+          ><span
+            ><strong>Poke</strong>Press or drag across a cheek or the tummy. Grab either ear to pick your
+            bunny up.</span
+          >
+        </li>
+        <li>
+          <i data-art="brush"></i
+          ><span
+            ><strong>Brush</strong>Stroke the fur in any direction. Try drawing a heart against the
+            grain.</span
+          >
+        </li>
+        <li>
+          <i data-art="lift"></i
+          ><span
+            ><strong>Lift</strong>Pick up any part, then let go. Use Drop test to measure how much your
+            plush squishes and bounces back.</span
+          >
+        </li>
+        <li>
+          <i data-art="rotate"></i
+          ><span
+            ><strong>Rotate</strong>Drag to turn or tilt. You can also drag the empty table and scroll to
+            zoom.</span
+          >
+        </li>
+        <li>
+          <i data-art="reset"></i
+          ><span
+            ><strong>Reset</strong>Recenter your plush and smooth out the fur. Your style and name stay the
+            same.</span
+          >
+        </li>
+      </ul>
+      <p>
+        Drag a stitched edge to reshape a drawing. Pull lets you change the range. Tap the die to try
+        different fabrics. Open a Blind box for six versions of one outline. Adopt one, then use Birth card
+        to save a keepsake. Edit plush lets you make changes or save a copy.
+      </p>
+      <p>
+        In Claw, try Top view and wait for the swing to stop. Choose Challenge to catch three plushies in
+        five grabs.
+      </p>
+    </dialog>
+    <dialog id="naming">
+      <form>
+        <button class="close" type="button" aria-label="Close" data-icon="close"></button>
+        <h2><label for="newName">Name your plush</label></h2>
+        <input id="newName" required maxlength="18" autocomplete="off" />
+        <button class="primary">Save name</button>
+      </form>
+    </dialog>
+    <dialog id="photograph">
+      <button class="close" aria-label="Close" data-icon="close"></button>
+      <h2 id="photoTitle">Snapshot</h2>
+      <img id="print" alt="Your bunny on the sewing table" />
+      <button id="save" class="primary"><i data-icon="save"></i>Save PNG</button>
+      <p hidden id="manual">Right-click or hold the image to save it.</p>
+    </dialog>
+    <div id="storageNotice" role="alert" hidden></div>
+    <div id="status" role="status" hidden></div>
+    <p hidden id="error">
+      This toy needs WebGL 2. Open it in a browser with hardware acceleration enabled.
+    </p>
+  </body>
+</html>

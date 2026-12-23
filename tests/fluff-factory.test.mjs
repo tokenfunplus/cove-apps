@@ -1,0 +1,16 @@
+import './fluff-factory/care.mjs';
+import './fluff-factory/crane-physics.mjs';
+import './fluff-factory/crane-toys.mjs';
+import './fluff-factory/fabric.mjs';
+import './fluff-factory/i18n.mjs';
+import './fluff-factory/life.mjs';
+import './fluff-factory/litter.mjs';
+import './fluff-factory/motion.mjs';
+import './fluff-factory/ornaments.mjs';
+import './fluff-factory/pattern.mjs';
+import './fluff-factory/preview.mjs';
+import './fluff-factory/registry.mjs';
+import './fluff-factory/sewn.mjs';
+import './fluff-factory/shelf-safety.mjs';
+import './fluff-factory/tug.mjs';
+import './fluff-factory/wash.mjs';
