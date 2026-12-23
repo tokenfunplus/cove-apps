@@ -1,0 +1,49 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "marquee",
+  "name": "Marquee",
+  "description": "Build a private watchlist, pick a film by mood and running time, track episodes and collect a ticket for each screening.",
+  "version": "1.1.0",
+  "min_host_version": "0.1.0-beta.28",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": ["chat.attach", "ai.generate", "camera.capture","local.orient","files.open", "files.save"],
+  "accepts": [
+    {
+      "type": "cove.browser-selection/1"
+    }
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "accepts": ["text/plain"],
+    "suggestFor": [
+      "Help us pick a film for tonight.",
+      "Make a watchlist from these titles.",
+      "Keep track of this series."
+    ]
+  },
+  "actions": [
+    {
+      "name": "saved.review",
+      "description": "Choose a saved film, episode or screening note",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "saved.review",
+    "fields": [
+      {
+        "name": "content",
+        "description": "Choose a saved film, episode or screening note"
+      }
+    ]
+  }
+}

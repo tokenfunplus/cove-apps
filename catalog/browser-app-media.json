@@ -3125,6 +3125,206 @@
         "sha256": "0aeb137104d0519d570a0b709b12289c2ba06d11f8643f1b2e0480d1ea94ceeb",
         "bytes": 334718
       }
+    },
+    "cove/marquee": {
+      "screenshots": {
+        "1.1.0": [
+          {
+            "path": "/mini-apps/cove/marquee/1.1.0/page-990e4bdd48f7.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The Marquee program with six fictional posters, running times and moods.",
+            "caption": "Choose an evening film",
+            "sha256": "990e4bdd48f746d06d52d5455db2208ef296c6eb76a6008e5ecd74500976f262",
+            "bytes": 1751666
+          },
+          {
+            "path": "/mini-apps/cove/marquee/1.1.0/detail-31b5e795bfc1.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A dated ticket for Low Tide with a rating and a short reflection after the film.",
+            "caption": "Write after the credits",
+            "sha256": "31b5e795bfc1a2c7fc79b7cabb389334d49a608d52d917956a242d9dbdfe3020",
+            "bytes": 585696
+          },
+          {
+            "path": "/mini-apps/cove/marquee/1.1.0/chat-64fccf691219.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A film journal panel alongside an opened Chat card for Low Tide.",
+            "caption": "Revisit a film in Chat",
+            "sha256": "64fccf6912194b364370b0b562b33c1fd83c684529b41def70c4da96f2e5343c",
+            "bytes": 314976
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/marquee/1.1.0/cover-1071abc9739b.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "Red Marquee masthead over a strip of six illustrated film posters.",
+        "sha256": "1071abc9739bd040c1e3ddb12f04da5bfccadfb620afd891dc94a052d3bb1666",
+        "bytes": 1323816
+      },
+      "videos": {
+        "1.1.0": {
+          "path": "/mini-apps/cove/marquee/1.1.0/demo-a985dd3d3e2f.mp4",
+          "alt": "Two viewers narrow a shortlist to one film, record a screening note and see the ticket in their monthly journal.",
+          "caption": "Choose together and keep the ticket.",
+          "sha256": "a985dd3d3e2f7b62ebf7e51acc4526d3efb6e61e60b732843cf490847a04ddcd",
+          "bytes": 1881261
+        }
+      }
+    },
+    "cove/split": {
+      "screenshots": {
+        "1.1.0": [
+          {
+            "path": "/mini-apps/cove/split/1.1.0/page-5c5dc2530bd7.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "An example supper in Split with four diners, itemized shares and a ledger of proposed transfers.",
+            "caption": "Assign each dish",
+            "sha256": "5c5dc2530bd7a8c76d5db04b5295e0bf00646b3ed20c013c83044ff5af9a8271",
+            "bytes": 356512
+          },
+          {
+            "path": "/mini-apps/cove/split/1.1.0/detail-7e130ee6fcd8.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A personal receipt for Flynn’s Saturday lunch with item shares, fees and the amount due.",
+            "caption": "Check one person’s total",
+            "sha256": "7e130ee6fcd835653dd6a75e340c211e0a3ae3411764e0d77ba8fd0643d43d4f",
+            "bytes": 492516
+          },
+          {
+            "path": "/mini-apps/cove/split/1.1.0/chat-ee0c1ffd09c1.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A lunch receipt in the Split panel beside a saved Chat card with the amounts owed.",
+            "caption": "Review a settlement in Chat",
+            "sha256": "ee0c1ffd09c132d816173392b02b84cd0143f91649c433b3131ade2d3e5f4bb0",
+            "bytes": 184828
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/split/1.1.0/cover-028abf743dc3.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "An itemized restaurant receipt with colored initials beside a large green Split wordmark.",
+        "sha256": "028abf743dc3ce661f7208ab9e4595922315e63fba1ac8b9599cc651b2268921",
+        "bytes": 283796
+      },
+      "videos": {
+        "1.1.0": {
+          "path": "/mini-apps/cove/split/1.1.0/demo-6c108bc4f451.mp4",
+          "alt": "A diner adjusts who shared the salad and coffee, then opens an individual receipt with fees and a suggested transfer.",
+          "caption": "See how each share adds up.",
+          "sha256": "6c108bc4f451e25ff0e2fabc144650051adc3422e17d694e35199e199a3a4fd8",
+          "bytes": 2621601
+        }
+      }
+    },
+    "cove/second-take": {
+      "screenshots": {
+        "1.1.0": [
+          {
+            "path": "/mini-apps/cove/second-take/1.1.0/page-e8a64fb51eb4.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The opening exercise in Second Take, with the recorder, target time and practice list.",
+            "caption": "Practice an opening line",
+            "sha256": "e8a64fb51eb42552c903203ed7f1190b049e7f9b523a0b56b85694d7c5d856dd",
+            "bytes": 758372
+          },
+          {
+            "path": "/mini-apps/cove/second-take/1.1.0/detail-455b05a22d74.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A rehearsal review showing two versions of the same introduction and their timing.",
+            "caption": "Review two takes",
+            "sha256": "455b05a22d743d06b4b3931d578bb675d0691ba89d16ada81ef50535efa4f2a0",
+            "bytes": 373746
+          },
+          {
+            "path": "/mini-apps/cove/second-take/1.1.0/chat-c8d2941ca11b.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A practice session beside a saved transcript with an adjustable pace estimate.",
+            "caption": "Try a new pace in Chat",
+            "sha256": "c8d2941ca11bb5657df5370b4bdc6d335a928d093e57bf3cd01bb12a0fc7bed9",
+            "bytes": 376130
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/second-take/1.1.0/cover-b6f1fbf8a001.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "A silver recorder with two reels and an LCD next to the Second Take title.",
+        "sha256": "b6f1fbf8a001ed556cfac8d6d4c6383df09b64d1bd3ced7c53e659e2004cb693",
+        "bytes": 537494
+      },
+      "videos": {
+        "1.1.0": {
+          "path": "/mini-apps/cove/second-take/1.1.0/demo-a8a384e28dd8.mp4",
+          "alt": "A timed rehearsal leads to a side-by-side comparison of two introductions, including pace and time off target.",
+          "caption": "Rehearse, then compare two takes.",
+          "sha256": "a8a384e28dd83f84b723167ed1243a373050af7e64fb2da57a7519b7086da396",
+          "bytes": 2291609
+        }
+      }
+    },
+    "cove/lumi": {
+      "screenshots": {
+        "1.1.0": [
+          {
+            "path": "/mini-apps/cove/lumi/1.1.0/page-b42becdb9b2a.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A seaside essay in Lumi with the current passage highlighted and reading controls below.",
+            "caption": "Follow the text",
+            "sha256": "b42becdb9b2adeb96c3e3fd19c60e7432215175052371b6cb381e4b8fd1a354b",
+            "bytes": 1678760
+          },
+          {
+            "path": "/mini-apps/cove/lumi/1.1.0/detail-bb698343c154.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A reader’s note on the distinctive rhythm of a lighthouse in a dark reading view.",
+            "caption": "Keep a thought in the margin",
+            "sha256": "bb698343c1541867d2687fd56681e5fe0901edea2121c96f2f46e754ff064da7",
+            "bytes": 629036
+          },
+          {
+            "path": "/mini-apps/cove/lumi/1.1.0/chat-2b8652aa02ff.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A narrow reading panel alongside a saved passage enlarged in a Chat card.",
+            "caption": "Enlarge a passage in Chat",
+            "sha256": "2b8652aa02fffaf79d97135bbdab150a74219911b2e680efcfb284b9d96a0922",
+            "bytes": 267880
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/lumi/1.1.0/cover-a1d32f2f0a17.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "A lighthouse on the edge of a pale blue coastline beside the Lumi title.",
+        "sha256": "a1d32f2f0a1744b094a8f87012da11bcc5aff997d1b59da8c01d9fa61dc0e695",
+        "bytes": 1375236
+      },
+      "videos": {
+        "1.1.0": {
+          "path": "/mini-apps/cove/lumi/1.1.0/demo-c80c7e62574c.mp4",
+          "alt": "A reader moves to the next passage, writes a margin note and reviews whether to include it in a Chat draft.",
+          "caption": "Take a note, then choose what to share.",
+          "sha256": "c80c7e62574ca2539c7ac9ab1ab45a3fa16a224ee01e26a9521a901bd3fb327c",
+          "bytes": 2734771
+        }
+      }
     }
   }
 }
