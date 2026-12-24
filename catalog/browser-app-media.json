@@ -3601,6 +3601,83 @@
           "bytes": 6192976
         }
       }
+    },
+    "cove/pour": {
+      "screenshots": {
+        "0.4.2": [
+          {
+            "path": "/mini-apps/cove/pour/0.4.2/kono-43dfd48d3c69.webp",
+            "width": 3072,
+            "height": 1728,
+            "alt": "The KONO drip guide shows 12 g of coffee, water at 90 °C and four steps to reach 120 mL, beside an illustration of Mount Fuji.",
+            "caption": "Start with drops at the center, then widen the stream as the coffee rises in the server.",
+            "sha256": "43dfd48d3c69e64af317bc30d5dae1c3b2f6f4033d0ac124d7c4c0dbbed57812",
+            "bytes": 1406260
+          },
+          {
+            "path": "/mini-apps/cove/pour/0.4.2/match-b8d965362ad6.webp",
+            "width": 3072,
+            "height": 1728,
+            "alt": "The Floral preference is selected for a washed Gesha from Boquete, Panama. Pour recommends Du Jianing’s four-pour recipe at 93 °C.",
+            "caption": "Choose the flavor you want and see why a recipe suits your beans and past ratings.",
+            "sha256": "b8d965362ad6d308e5021671ac16377850f841d5b65584df7979d0529c919129",
+            "bytes": 1405796
+          },
+          {
+            "path": "/mini-apps/cove/pour/0.4.2/evening-c313bb2d1e97.webp",
+            "width": 3072,
+            "height": 1728,
+            "alt": "The dark brew timer shows 1:54 elapsed in Kasuya’s 4:6 method, with the third pour highlighted and a scale target of 180 g.",
+            "caption": "Follow each pour with the amount to add, the reading to aim for and the time until the next pour.",
+            "sha256": "c313bb2d1e97de8eb45d4bb598cfcd73ac2352b5459d04ecf2a4157c3157568d",
+            "bytes": 606910
+          },
+          {
+            "path": "/mini-apps/cove/pour/0.4.2/journal-2ee7593159a8.webp",
+            "width": 3072,
+            "height": 1728,
+            "alt": "The journal is filtered to three Boquete Gesha brews with ratings, water temperatures and tasting notes.",
+            "caption": "Look back at what changed between cups, then repeat the one you liked best.",
+            "sha256": "2ee7593159a83828c9364e7e1f53bc14c62927c5c63cabd33bcaee6dca943e9b",
+            "bytes": 1258670
+          },
+          {
+            "path": "/mini-apps/cove/pour/0.4.2/taste-9c360cc38213.webp",
+            "width": 3072,
+            "height": 1728,
+            "alt": "The taste profile shows floral notes in three highly rated cups, with the option to turn personalized recipes off.",
+            "caption": "See which flavors keep turning up in your favorite cups and decide whether to use them for suggestions.",
+            "sha256": "9c360cc3821361faa4248c2ce76fa0e8cf7ac59c7e5f7f30dc38c4ef095354b9",
+            "bytes": 305814
+          },
+          {
+            "path": "/mini-apps/cove/pour/0.4.2/beans-73db691afe11.webp",
+            "width": 3072,
+            "height": 1728,
+            "alt": "Three bags from Panama, Ethiopia and Brazil show roast dates, tasting scores and the grams remaining in each bag.",
+            "caption": "Log a brew to update your supply, or start another cup from the bag you have on hand.",
+            "sha256": "73db691afe1192fc0d4b314058b8fc6240c5b933884303020408f68a0cedb73b",
+            "bytes": 1321592
+          },
+          {
+            "path": "/mini-apps/cove/pour/0.4.2/yunnan-dbc987f15d0c.webp",
+            "width": 3072,
+            "height": 1728,
+            "alt": "The coffee guide shows an illustrated entry for Yunnan alongside a list of growing regions.",
+            "caption": "Explore coffee origins, varieties, processing and roast levels as you read a bag label.",
+            "sha256": "dbc987f15d0c2b56f37da4f4da4affae1a49911caf1e46968c10fa7c56eefaf3",
+            "bytes": 1208312
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/pour/0.4.2/cover-e745c5613834.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "An indigo kettle pours into a fluted dripper above a glass server. Red coffee cherries frame a woodblock print of a misty coffee valley.",
+        "sha256": "e745c5613834d4b499f4c2011ac80c91ff11232a8a402eadc872ec86cdf7159f",
+        "bytes": 905234
+      }
     }
   }
 }

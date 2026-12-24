@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pour</title>
+  <link rel="stylesheet" href="inline.css">
+  <script src="/cove-sdk.js"></script>
+  <script src="core.js" defer></script>
+  <script src="inline.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M3 4h18l-6 12H9zM6 16h12M10 7l1 6m4-6-2 6M12 19v1"/>
+        </svg>
+      </span>
+      <span id="eyebrow">Saved brew</span>
+      <nav id="pages" hidden>
+        <button type="button" id="previous">‹</button>
+        <span id="position" aria-live="polite"></span>
+        <button type="button" id="next">›</button>
+      </nav>
+    </header>
+    <article id="brew" hidden>
+      <h1 id="title"></h1>
+      <p id="detail"></p>
+      <section id="scale" hidden>
+        <div class="metrics">
+          <div class="dose">
+            <span id="coffeeLabel"></span>
+            <div class="stepper">
+              <button type="button" id="minus">−</button>
+              <strong id="coffee"></strong>
+              <button type="button" id="plus">+</button>
+            </div>
+          </div>
+          <div aria-live="polite">
+            <span id="waterLabel"></span>
+            <strong id="water"></strong>
+          </div>
+          <div>
+            <span id="ratioLabel"></span>
+            <strong id="ratio"></strong>
+          </div>
+        </div>
+        <table id="schedule">
+          <thead><tr><th id="start"></th><th id="add"></th><th id="target"></th></tr></thead>
+          <tbody id="stages"></tbody>
+        </table>
+        <button type="button" id="reset" hidden></button>
+      </section>
+      <details id="record">
+        <summary id="summary"></summary>
+        <p id="original"></p>
+      </details>
+    </article>
+    <button type="button" id="open" hidden></button>
+    <p id="status" role="status">Loading brew…</p>
+  </main>
+</body>
+</html>

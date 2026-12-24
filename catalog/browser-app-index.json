@@ -5219,6 +5219,95 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "pour",
+        "name": "Pour",
+        "description": "Discover pour-over recipes for your beans and taste, learn from your ratings on device and follow a brew timer.",
+        "version": "0.4.2",
+        "min_host_version": "0.1.0-beta.16",
+        "entry": "index.html",
+        "icon": "icon.svg",
+        "capabilities": [
+          "chat.attach",
+          "files.save"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        },
+        "actions": [
+          {
+            "name": "brews.recent",
+            "description": "Choose recent brews to review in Chat.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "brews.recent",
+          "fields": [
+            {
+              "name": "dose",
+              "description": "Dry ground coffee in grams."
+            },
+            {
+              "name": "water",
+              "description": "Water poured through the grounds in grams, excluding any water added directly to the cup."
+            },
+            {
+              "name": "yieldMl",
+              "description": "Measured coffee yield in mL before any dilution."
+            },
+            {
+              "name": "bypassMl",
+              "description": "Hot water added to the cup after removing the dripper, in mL."
+            },
+            {
+              "name": "temp",
+              "description": "Water temperature in degrees Celsius."
+            },
+            {
+              "name": "stages",
+              "description": "Each pour's start time and water added. The first pour can include a bloom."
+            },
+            {
+              "name": "notes",
+              "description": "Personal tasting impressions for this brew."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.16",
+      "category": "Lifestyle",
+      "artwork": "pour",
+      "features": [
+        "Pick a bag and a flavor you want to bring out. Compare three recipes and start brewing from the one you like.",
+        "Follow a timer with scale readings for each pour, or work by eye with step-by-step guides for KONO and Matsuya.",
+        "Log the dripper, dose, water temperature and pours in one short note. Track how many grams are left in each bag.",
+        "Compare two cups and see how your ratings shape the next recommendation. Taste preferences stay on your device."
+      ],
+      "sections": [
+        "Brew",
+        "Recipes",
+        "Journal",
+        "Beans",
+        "Learn"
+      ],
+      "download_url": "/apps/cove/pour/0.4.2.coveapp",
+      "digest": "fe813e9c4b6201f49a49995b9be8d871854f898e3a6c0c7f162ce8564526a23c",
+      "source_digest": "cd87d8ed843f518e93882866d23693488ed8388accdc233bf3624dd5c76d29db",
+      "bytes": 5986262,
+      "package_blob_path": "mini-app-packages/cove/pour/0.4.2/fe813e9c4b6201f49a49995b9be8d871854f898e3a6c0c7f162ce8564526a23c/0.4.2.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "product-image-studio",
         "name": "Product Image Studio",
         "description": "Turn product photos and verified details into listing copy and image alt text.",
@@ -8362,6 +8451,10 @@
       "cove/orrery": [
         "educational-games",
         "reference"
+      ],
+      "cove/pour": [
+        "cooking",
+        "notes-journals"
       ],
       "cove/product-image-studio": [
         "photo-video",

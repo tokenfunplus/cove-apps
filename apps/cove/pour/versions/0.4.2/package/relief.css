@@ -1,0 +1,157 @@
+/* The same upper-left light hits the hand-pressed paper and the raised ink. */
+:root {
+  --fiber: url("washi.svg");
+  --edge-light: #fffff0dc;
+  --edge-shade: #68401f36;
+  --cast: #552b1347;
+  --raised:
+    inset 1px 1px 1px var(--edge-light), inset -1px -1px 1px var(--edge-shade), 0 1px 0 var(--edge-shade),
+    1px 3px 5px #452b171f;
+  --recessed: inset 1px 2px 3px var(--edge-shade), 1px 1px 0 var(--edge-light);
+  --ink-press: 0 1px 0 var(--edge-light), 0 -0.6px 0 #30150030;
+  --painted:
+    inset 1px 1px 1px #fffbe257, inset -1px -1px 2px #100d124a, 0 2px 0 var(--edge-shade),
+    1px 3px 4px var(--cast);
+}
+:root[data-appearance="dark"] {
+  --edge-light: #f2daac30;
+  --edge-shade: #030e1ab0;
+  --cast: #020a12bd;
+  --ink-press: 0 1px 0 #010d16, 0 2px 2px #010d1688;
+}
+body {
+  background-image: var(--fiber);
+  background-blend-mode: multiply;
+}
+:root[data-appearance="dark"] body {
+  background-blend-mode: soft-light;
+}
+.bags-empty img {
+  filter: drop-shadow(-1px -1px 0 var(--edge-light)) drop-shadow(1px 2px 1px var(--cast))
+    drop-shadow(2px 5px 4px var(--edge-shade));
+}
+.logo,
+h1,
+.plan h2,
+.match-grid h2,
+.match-name,
+.match-params dd,
+.metric strong,
+.stage strong,
+.library h2,
+.bag-title h2,
+.session h2 {
+  text-shadow: var(--ink-press);
+}
+.logo svg,
+.crest,
+.bag-mark,
+.j-drawing,
+.gear-stamp svg {
+  filter: drop-shadow(-0.5px -0.5px 0 var(--edge-light)) drop-shadow(0.7px 1.4px 0.7px var(--cast));
+}
+.metrics {
+  border-color: color-mix(in srgb, var(--gilt) 60%, transparent);
+  box-shadow:
+    inset 0 3px 4px color-mix(in srgb, var(--edge-shade) 45%, transparent),
+    inset 0 -1px 0 var(--edge-light),
+    0 1px 0 var(--edge-light);
+}
+.metric + .metric {
+  box-shadow: inset 1px 0 var(--edge-light);
+}
+.bean-bar,
+.bag,
+.schedule,
+#header,
+.recent {
+  box-shadow: 0 1px var(--edge-light);
+}
+.schedule {
+  box-shadow: inset 0 1px var(--edge-light);
+}
+.step-no {
+  box-shadow: var(--recessed);
+  background: color-mix(in srgb, var(--paper) 64%, transparent);
+}
+.session .active .step-no {
+  box-shadow: var(--painted);
+}
+.switch {
+  box-shadow: var(--recessed);
+  background: var(--soft);
+}
+.switch .btn[aria-pressed="true"] {
+  box-shadow:
+    inset 0 1px 0 #fff7ce3b,
+    0.5px 1px 2px #1109054f;
+}
+.brew-actions .big:last-child,
+.plan > div:first-child .btn,
+.bag-actions .btn:not(.primary),
+.recipe-row,
+.guide-list button,
+.plate {
+  box-shadow: var(--raised);
+}
+.guide-list button[aria-pressed="true"] {
+  background-image: var(--fiber), linear-gradient(150deg, #53120138, transparent 72%, #feead424);
+  background-blend-mode: soft-light, normal;
+  box-shadow:
+    inset 1px 2px 4px #30150785,
+    1px 1px 0 var(--edge-light);
+  text-shadow: 0 -1px 0 #1406025c;
+}
+.btn.primary,
+.tools .quick,
+.tools .quick:hover,
+.btn.primary:hover {
+  box-shadow: var(--painted);
+  text-shadow: 0 -1px 0 #140e0873;
+}
+.btn.primary,
+.btn.primary:hover {
+  background:
+    var(--fiber),
+    linear-gradient(164deg, #94ada329, transparent 54%, #08132644),
+    linear-gradient(90deg, transparent, var(--print) 35% 65%, transparent),
+    var(--waves) center/38px 19px,
+    var(--print);
+  background-blend-mode: soft-light, normal, normal, normal, normal;
+}
+.tools .quick,
+.tools .quick:hover {
+  background-image: var(--fiber), linear-gradient(160deg, #ffdd9040, transparent 55%, #6b171338);
+  background-blend-mode: soft-light, normal;
+}
+.brew-actions .btn:active,
+.btn.primary:active,
+.tools .quick:active,
+.bag-actions .btn:active,
+.recipe-row:active,
+.guide-list button:active {
+  transform: translateY(1px);
+  box-shadow: var(--recessed);
+}
+.recipe-title .btn.icon {
+  filter: drop-shadow(1px 1px 0.6px var(--edge-shade));
+}
+.low-stock .btn {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ink-block {
+  position: absolute;
+  pointer-events: none;
+}
+body::after,
+.guide-land {
+  filter: url("#paper-relief");
+}
+@media (max-width: 739px) {
+  body :is(.story-info, .match-lot)::before {
+    filter: url("#paper-relief");
+  }
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20" viewBox="0 0 40 20">
+  <defs>
+    <path id="fan" d="M0 10.2Q20 -9.8 40 10.2M4 10.6Q20 -2.2 36 10.6M8 11.8Q20 4.6 32 11.8M12 13.8Q20 10.6 28 13.8M16 16.6Q20 15.8 24 16.6"/>
+    <g id="tide" fill="none">
+      <use href="#fan"/><use href="#fan" x="-20" y="10"/><use href="#fan" x="20" y="10"/>
+      <use href="#fan" x="-20" y="-10"/><use href="#fan" x="20" y="-10"/>
+    </g>
+  </defs>
+  <use href="#tide" y="1.45" stroke="#081526" stroke-width="1.5" opacity=".8"/>
+  <use href="#tide" stroke="#f6da97" stroke-width="1.1" opacity=".48"/>
+</svg>
