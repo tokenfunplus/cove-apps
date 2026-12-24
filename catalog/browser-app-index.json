@@ -7370,6 +7370,75 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "personal",
+        "app": "wobble-club",
+        "name": "Wobble Club",
+        "description": "Draw athletes whose shapes change how they move. Play eight events solo or together, win a four-runner cup and replay your wildest moments.",
+        "version": "1.1.0",
+        "min_host_version": "0.1.0-beta.22",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "files.save",
+          "chat.attach"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        },
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "meet.results",
+          "fields": [
+            {
+              "name": "event",
+              "description": "Discipline, issue number, course and play mode."
+            },
+            {
+              "name": "result",
+              "description": "Time, penalties, jump height, drink or cargo remaining, and race results as applicable."
+            }
+          ]
+        },
+        "actions": [
+          {
+            "name": "meet.results",
+            "description": "Read recent Wobble Post results for review.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.28",
+      "category": "Entertainment",
+      "artwork": "wobble-club",
+      "features": [
+        "Draw a runner and test its stride. A round one rolls, a top-heavy one tips and long legs can do the splits.",
+        "Play eight events solo or together. Catch the last train, carry a sofa through three doors or hop across a bubbling hotpot.",
+        "Enter a four-runner cup with three surprise events, changing obstacles and a printable podium photo.",
+        "Relive a tumble in slow motion, watch a portrait highlight reel and print your own illustrated sports page."
+      ],
+      "sections": [
+        "Drawing desk",
+        "Eight events",
+        "Wobble Cup",
+        "Medal book",
+        "The Wobble Post"
+      ],
+      "download_url": "/apps/personal/wobble-club/1.1.0.coveapp",
+      "digest": "b42a308ba341f7941a0a2a202572ff1b74389ba3de15c8e972505a97161aca01",
+      "source_digest": "47cf998683c57862d63d0e2f2e8912f6257896bd9565ad3b89d60ed838011e75",
+      "bytes": 1202214,
+      "package_blob_path": "mini-app-packages/personal/wobble-club/1.1.0/b42a308ba341f7941a0a2a202572ff1b74389ba3de15c8e972505a97161aca01/1.1.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "personal",
         "app": "yokai-pocket",
         "name": "Yōkai Pocket",
         "version": "1.2.0",
@@ -8273,6 +8342,10 @@
       ],
       "cove/marquee": [
         "media-fandom"
+      ],
+      "personal/wobble-club": [
+        "casual-games",
+        "design-illustration"
       ]
     }
   }
