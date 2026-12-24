@@ -6929,6 +6929,85 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "setbook",
+        "name": "Setbook",
+        "description": "Plan strength workouts, log sets, track personal records, meals and measurements locally.",
+        "version": "0.2.2",
+        "min_host_version": "0.1.0-beta.28",
+        "entry": "index.html",
+        "icon": "icon.svg",
+        "capabilities": [
+          "ai.generate",
+          "files.open",
+          "files.save",
+          "images.extractText",
+          "chat.attach",
+          "camera.capture"
+        ],
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          },
+          {
+            "type": "cove.browser-table/1"
+          }
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Turn this routine into a strength training plan.",
+            "Log a lifting workout.",
+            "把这个健身计划变成训练模板。"
+          ]
+        },
+        "actions": [
+          {
+            "name": "workouts.review",
+            "description": "Review completed workouts selected for local chat, without personal notes, meals or body measurements.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "workouts.review"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.28",
+      "category": "Lifestyle",
+      "artwork": "setbook",
+      "features": [
+        "Build a routine from the exercise library or ask a local model to draft one for the equipment you have.",
+        "Log each set on your Mac or paired phone. Start from your last weights and reps, then check off the set to start the rest timer.",
+        "Track supersets, drop sets and effort ratings. Compare personal records, exercise trends and weekly sets by muscle group.",
+        "Keep meals, water, measurements and optional progress photos with your training log on your Mac."
+      ],
+      "sections": [
+        "Today",
+        "Plans",
+        "Progress",
+        "Body",
+        "Nutrition"
+      ],
+      "download_url": "/apps/cove/setbook/0.2.2.coveapp",
+      "digest": "eb1faaf1057130a9ae1de2ecd1f1cd076f4d556430fe046aca5a58b14efc2928",
+      "source_digest": "8f30c805a6aa0c347d78bc920febcab29a825bc786f51ac914149081063516b9",
+      "bytes": 3366490,
+      "package_blob_path": "mini-app-packages/cove/setbook/0.2.2/eb1faaf1057130a9ae1de2ecd1f1cd076f4d556430fe046aca5a58b14efc2928/0.2.2.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "personal",
         "app": "sora-yu",
         "name": "Sora Yu",
@@ -8478,6 +8557,10 @@
       "cove/sejian": [
         "design-illustration",
         "reference"
+      ],
+      "cove/setbook": [
+        "habits-wellbeing",
+        "notes-journals"
       ],
       "cove/spire-of-tides": [
         "strategy-games"

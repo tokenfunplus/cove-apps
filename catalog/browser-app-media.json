@@ -3678,6 +3678,74 @@
         "sha256": "e745c5613834d4b499f4c2011ac80c91ff11232a8a402eadc872ec86cdf7159f",
         "bytes": 905234
       }
+    },
+    "cove/setbook": {
+      "screenshots": {
+        "0.2.2": [
+          {
+            "path": "/mini-apps/cove/setbook/0.2.2/today-b35981aaa746.webp",
+            "width": 2880,
+            "height": 1980,
+            "alt": "Setbook's Today screen with a Full Body A poster, five exercises, previous weights and a weekly workout summary.",
+            "caption": "Start a planned workout with the weights and reps you logged last time in view.",
+            "sha256": "b35981aaa74672da40b8162c782ac3fa616532f4551802352d2410184507f4c7",
+            "bytes": 702734
+          },
+          {
+            "path": "/mini-apps/cove/setbook/0.2.2/workout-716f33d09989.webp",
+            "width": 2680,
+            "height": 1520,
+            "alt": "A goblet squat log with two sets checked off, the previous session's reps, workout order and a rest timer.",
+            "caption": "Check off a set to start the rest timer. Add time, skip ahead or undo the last set.",
+            "sha256": "716f33d09989f32992b072e80157c3df674082645ce769fcc120c2a6d1fdf1a3",
+            "bytes": 397548
+          },
+          {
+            "path": "/mini-apps/cove/setbook/0.2.2/progress-aa8b2e4954b0.webp",
+            "width": 2880,
+            "height": 1632,
+            "alt": "A personal best, 28 days of training volume and a calendar of completed workouts on the Progress screen.",
+            "caption": "See when you beat a previous set and compare training volume across four weeks.",
+            "sha256": "aa8b2e4954b0d115ea113ed2b27d4d4783bf7820cccad0ac949b384629acd81d",
+            "bytes": 452412
+          },
+          {
+            "path": "/mini-apps/cove/setbook/0.2.2/phone-9edb3e440ae5.webp",
+            "width": 780,
+            "height": 1688,
+            "alt": "Setbook's phone layout with a large numeric keypad for adjusting the next set's weight during a rest.",
+            "caption": "On your phone, tap the weight or rep count to adjust the next set without losing sight of the timer.",
+            "sha256": "9edb3e440ae5d9d7059767eddabd44435cd798c356ca4714314cfc8877083f70",
+            "bytes": 57376
+          },
+          {
+            "path": "/mini-apps/cove/setbook/0.2.2/nutrition-d7e6b0d7b703.webp",
+            "width": 2880,
+            "height": 1952,
+            "alt": "The Nutrition diary with four meals, energy and macronutrient targets, water intake and a seven-day chart.",
+            "caption": "Log meals and water, check protein against your target and revisit a meal you enjoyed.",
+            "sha256": "d7e6b0d7b7037a70402707bef9592e4df4ff7368be45a58c99970a8d9204c09c",
+            "bytes": 444974
+          },
+          {
+            "path": "/mini-apps/cove/setbook/0.2.2/measurements-24efa1884f09.webp",
+            "width": 2880,
+            "height": 1788,
+            "alt": "Body weight history, weekly averages and recent measurements for weight, waist, chest and upper arm.",
+            "caption": "Compare weekly averages and switch between the measurements you track.",
+            "sha256": "24efa1884f0952aff6a7eae9a0db920ff1268f4fa1a04e1f03afd744f9818efe",
+            "bytes": 423798
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/setbook/0.2.2/cover-fdd51827ae94.webp",
+        "width": 1920,
+        "height": 1080,
+        "alt": "An athlete in a blue singlet lifts a dumbbell beside the red Setbook logo on a yellow sunburst.",
+        "sha256": "fdd51827ae944bdc5c6d14e2fb45cc5e59d1246d5ae8d9bb7bed2428344cb7b2",
+        "bytes": 668462
+      }
     }
   }
 }
