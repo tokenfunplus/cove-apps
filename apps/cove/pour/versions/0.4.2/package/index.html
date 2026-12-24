@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Pour · Coffee journal</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="journal.css">
+  <link rel="stylesheet" href="beans.css">
+  <link rel="stylesheet" href="landscape.css">
+  <link rel="stylesheet" href="woodblock.css">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="relief.css">
+  <link rel="stylesheet" href="scenes.css">
+  <link rel="stylesheet" href="recommend.css">
+  <link rel="stylesheet" href="palate.css">
+  <script src="/cove-sdk.js"></script>
+  <script defer src="core.js"></script>
+  <script defer src="store.js"></script>
+  <script defer src="methods.js"></script>
+  <script defer src="flavors.js"></script>
+  <script defer src="palate.js"></script>
+  <script defer src="recommend.js"></script>
+  <script defer src="ui.js"></script>
+  <script defer src="guide-data.js"></script>
+  <script defer src="guide.js"></script>
+  <script defer src="method-view.js"></script>
+  <script defer src="journal.js"></script>
+  <script defer src="editor.js"></script>
+  <script defer src="beans.js"></script>
+  <script defer src="recommend-view.js"></script>
+  <script defer src="palate-view.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="ink-block" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Light the paper at display size so narrow relief survives downsampling. -->
+      <filter id="paper-relief" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feColorMatrix in="SourceGraphic" type="luminanceToAlpha"/>
+        <feGaussianBlur stdDeviation="1.1" edgeMode="duplicate"/>
+        <feDiffuseLighting surfaceScale="3.5" diffuseConstant="1" lighting-color="#fffdf8" result="raking">
+          <feDistantLight azimuth="225" elevation="41"/>
+        </feDiffuseLighting>
+        <feComposite in="SourceGraphic" in2="raking" operator="arithmetic" k1=".32" k2=".79" k3=".31" k4="-.2"/>
+        <feComposite in2="SourceAlpha" operator="in"/>
+      </filter>
+    </defs>
+  </svg>
+  <header id="header"></header>
+  <main id="main"><div class="loading">Pour</div></main>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

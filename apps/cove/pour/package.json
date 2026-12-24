@@ -1,0 +1,9 @@
+{
+  "name": "@cove-apps/pour",
+  "version": "0.4.2",
+  "private": true,
+  "scripts": {
+    "test": "node --test ../../../tests/pour-*.test.mjs",
+    "test:preview": "node tests/preview.cjs"
+  }
+}
