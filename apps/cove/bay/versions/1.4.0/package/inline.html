@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Bay</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="/cove-sdk.js"></script>
+  </head>
+  <body class="inline">
+    <div id="mode">
+      Read only · Connect and approve editing on your Mac to save.
+    </div>
+    <div id="incoming" hidden>
+      <button>Review incoming selection</button
+      ><button aria-label="Dismiss">×</button>
+    </div>
+    <main id="app"></main>
+    <div role="status" id="status" hidden></div>
+    <dialog id="sheet"></dialog>
+    <script src="language.js"></script>
+    <script src="words.js"></script>
+    <script src="records-words.js"></script>
+    <script src="base.js"></script>
+    <script src="logic.js"></script>
+    <script src="view.js"></script>
+    <script src="inline.js"></script>
+  </body>
+</html>

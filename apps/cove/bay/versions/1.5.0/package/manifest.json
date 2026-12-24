@@ -1,0 +1,55 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "bay",
+  "name": "Bay",
+  "description": "Start with a furnished home or trace a plan, arrange furniture and walk through it in daylight or at night.",
+  "version": "1.5.0",
+  "min_host_version": "0.1.0-beta.28",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "chat.attach",
+    "ai.generate",
+    "files.save",
+    "files.open",
+    "local.orient"
+  ],
+  "accepts": [
+    {
+      "type": "cove.browser-selection/1"
+    }
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "accepts": ["text/plain"],
+    "suggestFor": [
+      "Will this sofa fit by the door?",
+      "Compare my room layouts.",
+      "Try moving the desk."
+    ]
+  },
+  "actions": [
+    {
+      "name": "saved.review",
+      "description": "Select a saved room with its measurements, furniture placements and clearance checks.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "saved.review",
+    "fields": [
+      {
+        "name": "content",
+        "description": "Select a saved room with its measurements, furniture placements and clearance checks."
+      }
+    ]
+  }
+}

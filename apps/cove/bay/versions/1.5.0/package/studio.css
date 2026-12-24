@@ -1,0 +1,416 @@
+#inspect .moves {
+  gap: 5px;
+}
+#inspect .moves #pinItem,
+#inspect .moves #remove {
+  flex: 0 0 34px;
+}
+#pinItem[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on);
+}
+#inspect .moves button {
+  padding-inline: 4px;
+  gap: 4px;
+}
+#tour #studioButton {
+  position: absolute;
+  left: var(--space);
+  top: calc(var(--space) + 56px);
+  border-radius: 30px;
+  box-shadow: 0 3px 16px #16232024;
+  gap: 8px;
+}
+#tour.cinema #studioButton {
+  display: none;
+}
+#tour #studioTabs {
+  display: flex;
+  gap: 2px;
+  background: #1223180c;
+  padding: 3px;
+  margin: 12px 14px 0;
+  border-radius: 12px;
+}
+#tour #studioTabs button {
+  font-size: 12px;
+  flex: auto;
+  padding: 4px 6px;
+  min-height: 30px;
+  border-radius: 9px;
+}
+#tour #studioTabs [aria-pressed="true"] {
+  background: #fff;
+  box-shadow: 0 1px 6px #14180316;
+}
+#tour :is(.studioLabel, .savedShot, .propActions button) {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+}
+#tour .studioLabel {
+  font-weight: 600;
+  font-size: 14px;
+  margin: 12px 0 8px;
+}
+#tour .studioLabel span,
+#tour .studioLabel button {
+  color: #476761;
+  font-size: 12px;
+}
+#tour :is(.studioLabel button, .savedShot button) {
+  padding-inline: 3px;
+}
+#tour .savedShot {
+  border-top: 1px solid #24403c20;
+}
+#tour .savedShot button:first-child {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  justify-content: flex-start;
+  gap: 10px;
+  font-size: 14px;
+}
+#tour .savedShot button > span,
+#tour .propActions button > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#tour .savedShot small {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+#tour .saveShot {
+  display: flex;
+  gap: 6px;
+  margin: 12px 0;
+}
+#tour .saveShot input,
+#tour #studioContent select {
+  width: 100%;
+  min-width: 0;
+  color: #182b23;
+  background: #fffefaeb;
+  border: 1px solid #28474426;
+  font-size: 14px;
+  border-radius: 10px;
+  min-height: 38px;
+  padding: 6px 9px;
+  color-scheme: light;
+}
+#tour #studioContent select {
+  margin-bottom: 9px;
+}
+#tour #studioContent select:focus-visible {
+  outline: 2px solid #ae6934;
+}
+#tour :is(.propActions button, .roomChips button, #power, #sequence) {
+  background: #2343420b;
+  border: 1px solid #2246421f;
+  color: #1c4440;
+}
+#tour .roomChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 15px;
+}
+#tour .roomChips button {
+  padding: 6px 10px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-height: 34px;
+}
+#tour .propActions button {
+  width: 100%;
+  margin-bottom: 5px;
+  text-align: left;
+}
+#tour .propActions button span {
+  font-size: 14px;
+}
+#tour .propActions button[aria-pressed="true"] {
+  background: #dae8de;
+}
+#tour
+  #lightPanel
+  :is(
+    .roomChips button[aria-pressed="true"],
+    #saveShot,
+    #recordFilm,
+    #saveFilm,
+    #power[aria-pressed="true"]
+  ) {
+  background: #224642;
+  color: #fffef7;
+  flex-shrink: 0;
+}
+#tour .roomChips i {
+  background: #748478;
+  box-shadow: inset 0 0 0 1px #1223181a;
+  border-radius: 50%;
+  height: 8px;
+  width: 8px;
+  flex-shrink: 0;
+}
+#tour .roomChips i.lit {
+  background: #f6c458;
+  box-shadow: 0 0 0 2px #f6c45822;
+}
+#tour #power {
+  width: 100%;
+  margin: 0 0 10px;
+}
+#tour #outsideChoices[aria-busy] {
+  opacity: 0.6;
+}
+#tour .sceneGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 18px;
+}
+#tour .sceneGrid button {
+  border: 1px solid #22464220;
+  display: flex;
+  flex-flow: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 4px 4px 6px;
+  font-size: 12px;
+}
+#tour .sceneGrid button[aria-pressed="true"] {
+  background: #e9eee7;
+  border-color: #224642;
+  box-shadow: inset 0 0 0 1px #224642;
+}
+#tour .sceneGrid i {
+  width: 100%;
+  height: 34px;
+  border-radius: 6px;
+  background: linear-gradient(#9cc7d7, #f7f3e1 57%, #4597a8 58%, #346270);
+}
+#tour [data-exterior="city"] i {
+  background:
+    linear-gradient(90deg, transparent 66%, #51657c 66% 76%, transparent 76%) 0
+      bottom/100% 67% no-repeat,
+    linear-gradient(#87afc8, #ffe4be 71%, #455669 72%);
+}
+#tour [data-exterior="forest"] i {
+  background: linear-gradient(
+    160deg,
+    #c5d7ac,
+    #6f895a 49%,
+    #315c44 50%,
+    #1b4233
+  );
+}
+#tour [data-exterior="court"] i {
+  background: linear-gradient(
+    140deg,
+    #ffe7bf 0 30%,
+    #cdb996 31% 50%,
+    #8e9557 51%,
+    #695634
+  );
+}
+#tour [data-exterior="rain"] i {
+  background:
+    repeating-linear-gradient(105deg, #ffffff42 0px, transparent 1px 7px),
+    linear-gradient(#bccad0, #556575);
+}
+#tour [data-exterior="snow"] i {
+  background:
+    radial-gradient(#fff 1px, transparent 2px) 0 0/13px 13px,
+    linear-gradient(#7293a9, #fff);
+}
+#tour .panelScroll {
+  flex: 1 1 auto;
+}
+#tour #lightPanel {
+  max-height: 770px;
+}
+@media (max-width: 730px) {
+  #tour #studioButton {
+    top: calc(var(--space) + 48px);
+    font-size: 12px;
+    padding: 6px 10px;
+    min-height: 30px;
+  }
+  #tour #lightPanel {
+    height: min(62dvh, 565px);
+  }
+}
+@media (max-width: 370px) {
+  #tour #studioTabs {
+    margin: 6px 8px 0;
+  }
+  #tour #studioTabs button {
+    padding: 4px 2px;
+  }
+}
+@media (max-height: 520px) {
+  #tour #lightPanel {
+    height: auto;
+  }
+  #tour #studioTabs {
+    margin-top: 4px;
+  }
+  #tour #lightPanel .panelTitle {
+    padding-block: 2px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1060px) {
+  #inspect .moves #copy .ic,
+  #inspect .moves #rotate .ic {
+    display: none;
+  }
+}
+#lockList {
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+}
+#lockList summary {
+  cursor: pointer;
+  font-weight: 570;
+}
+#lockList > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  max-height: 190px;
+  overflow: auto;
+  gap: 6px;
+  margin-top: 10px;
+}
+#lockList label {
+  display: flex;
+  align-items: center;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+#lockList input {
+  width: 16px;
+  min-width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+.variantPicker,
+.sameLens {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.variantPicker button[aria-pressed="true"],
+#sameLens[aria-pressed="true"] {
+  color: var(--on);
+  background: var(--accent);
+}
+#variantNote {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.sameLens {
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  font-size: 13px;
+}
+.sameLens select {
+  max-width: 48%;
+  min-width: 0;
+  width: auto;
+  text-overflow: ellipsis;
+}
+.renderPair > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.renderPair.ready > canvas {
+  opacity: 1;
+  transition: opacity 0.25s;
+}
+.renderPair > canvas + canvas {
+  clip-path: inset(0 0 0 var(--split));
+}
+.comparison .row {
+  flex-wrap: wrap;
+}
+#sheet.comparison .row button {
+  padding: 8px 10px;
+  min-width: 0;
+}
+#sheet.comparison .row small {
+  margin-left: auto;
+}
+#sheet.comparison .sameLens + .wipe {
+  height: clamp(216px, 46vh, 585px);
+}
+@media (max-width: 450px) {
+  #sheet.comparison .row small {
+    display: none;
+  }
+  #sheet.comparison .row {
+    gap: 4px;
+  }
+  #sheet.comparison .row button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+}
+
+#tour.recording > :not(#baySpace, #recordingBar) {
+  display: none !important;
+}
+#tour.recording #baySpace {
+  object-fit: contain;
+  background: #121918;
+}
+#tour #recordingBar {
+  position: absolute;
+  bottom: max(22px, var(--dock, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-radius: 80px;
+  background: #192b28e8;
+  color: white;
+  padding: 4px 6px 4px 18px;
+}
+#recordingBar progress {
+  width: min(38vw, 210px);
+  height: 5px;
+  accent-color: #ffcc92;
+}
+#tour #recordFilm,
+#tour #saveFilm,
+#tour #sequence {
+  width: 100%;
+  margin: 10px 0 4px;
+}
+#tour #filmSize {
+  font-weight: 530;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+#tour #filmStrip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  border-radius: 9px;
+  margin-bottom: 10px;
+  gap: 2px;
+}
+#filmStrip img {
+  width: 100%;
+}
