@@ -2,7 +2,7 @@
   "name": "@cove-apps/setbook",
   "private": true,
   "type": "module",
-  "version": "0.2.2",
+  "version": "0.5.0",
   "scripts": {
     "test": "node --test ../../../tests/setbook*.test.mjs",
     "test:phone": "node tests/phone/run.mjs"

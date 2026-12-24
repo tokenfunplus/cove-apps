@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createContext, runInContext } from 'node:vm';
 
-const base = new URL('../apps/cove/setbook/versions/0.2.2/package/', import.meta.url);
+const base = new URL('../apps/cove/setbook/versions/0.5.0/package/', import.meta.url);
 const date = '2026-12-24';
 function mount(rows = {}, language = 'en') {
   const listeners = {},

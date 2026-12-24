@@ -41,7 +41,7 @@ try {
       env: {
         ...process.env,
         COVE_DATA_DIR: temp,
-        SETBOOK_PACKAGE: resolve(process.env.SETBOOK_PACKAGE || local('../../versions/0.2.2/package')),
+        SETBOOK_PACKAGE: resolve(process.env.SETBOOK_PACKAGE || local('../../versions/0.5.0/package')),
         SETBOOK_PREVIOUS_PACKAGE: previous ? resolve(previous) : '',
         SETBOOK_CLIENT: local('client.mjs'),
       },

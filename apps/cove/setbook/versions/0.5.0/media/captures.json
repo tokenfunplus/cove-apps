@@ -1,0 +1,54 @@
+{
+  "publisher": "cove",
+  "app": "setbook",
+  "version": "0.5.0",
+  "cover": {
+    "name": "cover",
+    "path": "cover.webp",
+    "alt": "A runner and a kettlebell lifter flank the red Setbook logo against a yellow sunburst."
+  },
+  "shots": [
+    {
+      "name": "today",
+      "path": "1400-today.webp",
+      "alt": "The Today screen shows a dumbbell lifter, the day's exercises, weekly totals and shortcuts to voice logging and the local coach.",
+      "caption": "Start today's workout or check the weight you used last time."
+    },
+    {
+      "name": "motion",
+      "path": "390-motion.webp",
+      "alt": "A side view of a goblet squat with a playback slider, muscle diagram and equipment details.",
+      "caption": "Pause a movement, drag through a rep or switch to a front view."
+    },
+    {
+      "name": "voice",
+      "path": "390-voice.webp",
+      "alt": "The local coach previews a 60 kg bench press for eight reps with 90 seconds of rest.",
+      "caption": "Say or type a set, then check the numbers before confirming."
+    },
+    {
+      "name": "progress",
+      "path": "1400-progress.webp",
+      "alt": "The Progress dashboard shows twelve record events, 75 percent plan completion and a four-week training volume chart.",
+      "caption": "Compare four weeks of training and open the workouts behind your records."
+    },
+    {
+      "name": "adapt",
+      "path": "390-adapt.webp",
+      "alt": "A 12-minute dumbbell workout request with an estimated duration and proposed set counts.",
+      "caption": "Fit a session to the time and equipment you have while keeping your saved plan."
+    },
+    {
+      "name": "portraits",
+      "path": "390-portraits.webp",
+      "alt": "The poster picker offers automatic rotation and eight illustrations of six athletes.",
+      "caption": "Pick your favorite illustration or let it change with the day and workout."
+    },
+    {
+      "name": "report",
+      "path": "390-report.webp",
+      "alt": "A monthly training poster with active days, records, sets, minutes and training volume.",
+      "caption": "Save a month or year of training as a PNG poster."
+    }
+  ]
+}

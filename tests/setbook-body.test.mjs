@@ -4,7 +4,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { test } from 'node:test';
 import { createContext, runInContext } from 'node:vm';
 
-const pkg = new URL('../apps/cove/setbook/versions/0.2.2/package/', import.meta.url);
+const pkg = new URL('../apps/cove/setbook/versions/0.5.0/package/', import.meta.url);
 const source = (name) => readFileSync(new URL(name, pkg), 'utf8');
 const entry = { id: 'measurement', day: '2026-04-07', kg: 65, created: 1 };
 const photo = 'photo-id';
