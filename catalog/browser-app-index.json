@@ -356,6 +356,87 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "bay",
+        "name": "Bay",
+        "description": "Start with a furnished home or trace a plan, arrange furniture and walk through it in daylight or at night.",
+        "version": "1.5.0",
+        "min_host_version": "0.1.0-beta.28",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach",
+          "ai.generate",
+          "files.save",
+          "files.open",
+          "local.orient"
+        ],
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Will this sofa fit by the door?",
+            "Compare my room layouts.",
+            "Try moving the desk."
+          ]
+        },
+        "actions": [
+          {
+            "name": "saved.review",
+            "description": "Select a saved room with its measurements, furniture placements and clearance checks.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "saved.review",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Select a saved room with its measurements, furniture placements and clearance checks."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.28",
+      "category": "Creativity",
+      "artwork": "bay",
+      "features": [
+        "Start with six furnished layouts or trace your floor plan. Set the scale with one measurement, then add walls and openings.",
+        "Check the gap beside the bed or the space behind a dining chair. Pick a clearance from 45 to 90 cm to highlight narrow spots.",
+        "Lock the pieces that need to stay put. Ask a Cove model for up to three layouts or try local rules without a model.",
+        "Walk from room to room in 3D. Switch on a lamp, draw the curtains and see how wood, linen or marble looks in different light.",
+        "Save a viewpoint and slide between two designs in the same light. Record a silent 720p tour or export a set of stills."
+      ],
+      "sections": [
+        "Measured floor plans",
+        "Furniture layouts",
+        "Materials and lighting",
+        "3D walkthroughs"
+      ],
+      "download_url": "/apps/cove/bay/1.5.0.coveapp",
+      "digest": "c348a169559b02651c90e7c531bf7e83b0f81be2557a9f061a1d9a874e138711",
+      "source_digest": "690b17ce399ed2108fe64edc03ead733d4cf232f232462726086b8268d781c05",
+      "bytes": 4300993,
+      "package_blob_path": "mini-app-packages/cove/bay/1.5.0/c348a169559b02651c90e7c531bf7e83b0f81be2557a9f061a1d9a874e138711/1.5.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "personal",
         "app": "blackwood-express",
         "name": "Blackwood Express",
@@ -8420,6 +8501,10 @@
       "personal/wobble-club": [
         "casual-games",
         "design-illustration"
+      ],
+      "cove/bay": [
+        "design-illustration",
+        "tasks-planning"
       ]
     }
   }

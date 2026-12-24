@@ -3524,6 +3524,83 @@
           "bytes": 6492255
         }
       }
+    },
+    "cove/bay": {
+      "screenshots": {
+        "1.5.0": [
+          {
+            "path": "/mini-apps/cove/bay/1.5.0/living-f977661299f3.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "Late sunlight falls across a green sofa and oak table in a 3D studio with a view over the bay.",
+            "caption": "Walk through a furnished studio",
+            "sha256": "f977661299f382a6eff35d939a7ae5af470cf71b08bca5ee8080924b0b1ef801",
+            "bytes": 652552
+          },
+          {
+            "path": "/mini-apps/cove/bay/1.5.0/orbit-4b55b70a1297.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "Orbit view of a two-bedroom home with a shared living area, kitchen and dining table.",
+            "caption": "See how the rooms connect",
+            "sha256": "4b55b70a12976fa44ef25b64bf6aaaca9810f2f793be6e99571f64c5e13af438",
+            "bytes": 264446
+          },
+          {
+            "path": "/mini-apps/cove/bay/1.5.0/clearance-41d594e2304e.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A studio floor plan highlights the 46 cm gap between a bookcase and the bed, below the selected 60 cm reference.",
+            "caption": "Check the space beside the bed",
+            "sha256": "41d594e2304e2365e26eb18e63a40c87a12f0dbd1bda79c8019678c8ec812bed",
+            "bytes": 290982
+          },
+          {
+            "path": "/mini-apps/cove/bay/1.5.0/materials-c195b59fdb47.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The material library previews a marble floor alongside wood, linen, leather and microcement swatches.",
+            "caption": "Choose a finish and adjust its gloss",
+            "sha256": "c195b59fdb47116072caaad75e4d0b8ac998d36774f24f76cd8b6efa5d320250",
+            "bytes": 146058
+          },
+          {
+            "path": "/mini-apps/cove/bay/1.5.0/compare-da33c4d7ae19.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A slider divides the same living room into two versions with different sofas, floors and wall colors.",
+            "caption": "Compare two layouts from one spot",
+            "sha256": "da33c4d7ae195b1e53ad83af650aacbf7778d7354f0d48dcbbfd5829308fc267",
+            "bytes": 318402
+          },
+          {
+            "path": "/mini-apps/cove/bay/1.5.0/lighting-9d6be9b5a192.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A city skyline at night behind the living room, with controls for lamp brightness, color temperature and curtains.",
+            "caption": "Set the lights for the evening",
+            "sha256": "9d6be9b5a192d31d01518e88d1a670928228021589c7d5904379a4abbce6b38b",
+            "bytes": 586686
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/bay/1.5.0/cover-d1309eaca0bd.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "Bay room planner with a cutaway living room, a green sofa and a 4.20 m dimension line.",
+        "sha256": "d1309eaca0bdbc26fe0c9e5bf9260a580244e436cf7b8bf8d466cf4eb4a39745",
+        "bytes": 694492
+      },
+      "videos": {
+        "1.5.0": {
+          "path": "/mini-apps/cove/bay/1.5.0/demo-2647ee204462.mp4",
+          "alt": "A furnished studio in Bay shows a 46 cm bedside gap, a daylight-to-night walkthrough, material choices and a sliding comparison of two finishes.",
+          "caption": "From a floor plan to a 3D walkthrough",
+          "sha256": "2647ee204462779858909d46df298b5e7c431236dc7518ed0b9b124f852269df",
+          "bytes": 6192976
+        }
+      }
     }
   }
 }

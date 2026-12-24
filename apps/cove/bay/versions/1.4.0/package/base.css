@@ -1,0 +1,329 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    15px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  max-width: 100%;
+  min-width: 0;
+}
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-weight: 550;
+  line-height: 1.25;
+  padding: 10px 14px;
+  border-radius: 12px;
+  transition:
+    background 0.2s,
+    transform 0.2s,
+    filter 0.2s;
+}
+button:hover:not(:disabled) {
+  background-color: var(--hover);
+}
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+button.primary {
+  background: var(--accent);
+  color: var(--on);
+  padding: 12px 19px;
+}
+button.primary:hover:not(:disabled) {
+  background: var(--accent);
+  filter: brightness(1.1);
+}
+button.outline {
+  border: 1px solid var(--line);
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+button,
+select {
+  touch-action: manipulation;
+}
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  text-wrap: balance;
+}
+button,
+article,
+h1,
+h2,
+h3,
+p,
+span,
+strong {
+  overflow-wrap: anywhere;
+}
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 550;
+}
+textarea,
+input:not([type="range"], [type="checkbox"], [type="radio"]),
+select {
+  display: block;
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: var(--ink);
+}
+input,
+textarea,
+select {
+  accent-color: var(--accent);
+}
+textarea {
+  resize: vertical;
+  line-height: 1.55;
+  font-weight: 400;
+}
+textarea::placeholder,
+input::placeholder {
+  color: var(--muted);
+  opacity: 0.87;
+}
+small,
+.sub {
+  color: var(--muted);
+  font-size: 13px;
+}
+dialog {
+  border: none;
+  max-height: 92dvh;
+  width: min(520px, 94vw);
+  margin: auto;
+  border-radius: 22px;
+  box-shadow: 0 20px 100px #0003;
+  padding: clamp(17px, 4vw, 30px);
+  background: var(--paper);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #11151870;
+  backdrop-filter: blur(5px);
+}
+form {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 100%;
+}
+form label > * {
+  margin-top: 6px;
+}
+form .cap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#dismiss {
+  padding: 0;
+  width: 36px;
+  height: 36px;
+  font-size: 23px;
+  border-radius: 50%;
+  background: var(--hover);
+  flex: none;
+}
+form [role="alert"] {
+  color: var(--danger, #af4425);
+}
+form [role="alert"]:empty {
+  display: none;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.row > label {
+  flex: 1;
+  min-width: 105px;
+}
+.push {
+  margin-left: auto;
+}
+.mono {
+  font:
+    600 11px/1.5 ui-monospace,
+    "SF Mono",
+    monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.muted {
+  color: var(--muted);
+}
+#status,
+#incoming,
+.readonly #mode {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 10px 16px;
+  text-align: center;
+  font-size: 14px;
+}
+#status {
+  position: fixed;
+  z-index: 15;
+  bottom: 16px;
+  max-width: 90vw;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 5px 22px #0002;
+  border-radius: 16px;
+}
+#incoming button:first-child {
+  text-decoration: underline;
+}
+#mode {
+  display: none;
+}
+.readonly #mode {
+  display: block;
+}
+svg {
+  display: block;
+  max-width: 100%;
+}
+[hidden] {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+button {
+  font-weight: 500;
+  border-radius: 5px;
+}
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow: 0 18px 76px #19182629;
+}
+dialog::backdrop {
+  background: #16192348;
+  backdrop-filter: blur(2px);
+}
+#dismiss {
+  background: transparent;
+}
+#dismiss:hover {
+  background: var(--hover);
+}
+textarea,
+input:not([type="range"], [type="checkbox"], [type="radio"]),
+select {
+  border-radius: 4px;
+}
+form h2 {
+  font-size: 23px;
+  letter-spacing: -0.03em;
+}
+.mono {
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+#status {
+  border-radius: 4px;
+}
+
+/* Use host tokens for system feedback and the app palette for its controls. */
+:root[data-cove-theme="dark"] {
+  color-scheme: dark;
+  --danger: #ffa58e;
+}
+:root[data-cove-theme="light"] {
+  color-scheme: light;
+}
+#mode,
+#incoming,
+#status,
+.clipText {
+  overflow-wrap: anywhere;
+}
+#status {
+  background: var(--cove-text, var(--ink));
+  color: var(--cove-bg, var(--bg));
+}
+#incoming button:focus-visible {
+  outline-color: currentColor;
+}
+#incoming button:hover {
+  background: color-mix(in srgb, var(--bg) 14%, transparent);
+}
+#clipInbox {
+  display: block;
+  margin-inline: auto;
+  color: var(--accent);
+  font-size: 13px;
+}
+.clipRow {
+  display: grid;
+  text-align: left;
+  gap: 3px;
+  border-bottom: 1px solid var(--line);
+}
+.clipText {
+  max-height: 42dvh;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+dialog[aria-busy="true"] {
+  cursor: progress;
+}
+dialog {
+  overflow-wrap: anywhere;
+}
+dialog form > * {
+  min-width: 0;
+}
+@media (pointer: coarse) {
+  #dismiss {
+    min-width: 44px;
+  }
+}
