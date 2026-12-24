@@ -1,0 +1,81 @@
+{
+  "shots": [
+    {
+      "name": "today",
+      "width": 1440,
+      "height": 990,
+      "ready": ".hero .btn.primary",
+      "alt": "Setbook's Today screen with a Full Body A poster, five exercises, previous weights and a weekly workout summary.",
+      "caption": "Start a planned workout with the weights and reps you logged last time in view."
+    },
+    {
+      "name": "progress",
+      "width": 1440,
+      "height": 816,
+      "ready": "#tabs [data-to='progress']",
+      "steps": [
+        { "click": "#tabs [data-to='progress']" },
+        { "waitFor": ".pr-top" }
+      ],
+      "alt": "A personal best, 28 days of training volume and a calendar of completed workouts on the Progress screen.",
+      "caption": "See when you beat a previous set and compare training volume across four weeks."
+    },
+    {
+      "name": "nutrition",
+      "width": 1440,
+      "height": 976,
+      "ready": "#tabs [data-to='nutrition']",
+      "steps": [
+        { "click": "#tabs [data-to='nutrition']" },
+        { "waitFor": ".nut-diary" }
+      ],
+      "alt": "The Nutrition diary with four meals, energy and macronutrient targets, water intake and a seven-day chart.",
+      "caption": "Log meals and water, check protein against your target and revisit a meal you enjoyed."
+    },
+    {
+      "name": "measurements",
+      "width": 1440,
+      "height": 894,
+      "ready": "#tabs [data-to='body']",
+      "steps": [
+        { "click": "#tabs [data-to='body']" },
+        { "waitFor": ".bd-page" }
+      ],
+      "alt": "Body weight history, weekly averages and recent measurements for weight, waist, chest and upper arm.",
+      "caption": "Compare weekly averages and switch between the measurements you track."
+    },
+    {
+      "name": "workout",
+      "width": 1340,
+      "height": 760,
+      "ready": "#tabs [data-to='today']",
+      "steps": [
+        { "click": "#tabs [data-to='today']" },
+        { "click": "[data-action='begin']" },
+        { "waitFor": ".wk-current" },
+        { "click": ".wk-current [data-key='kg']" },
+        { "click": "[data-action='wk-num'][data-i='2']" },
+        { "click": "[data-action='wk-num'][data-i='4']" },
+        { "click": "[data-action='wk-saveval'][data-i='done']" },
+        { "waitFor": ".wk-done" },
+        { "click": "[data-action='wk-toggle'][data-i='1']" },
+        { "waitFor": ".wk-done + .wk-done" },
+        { "waitFor": "#wk-remaining" }
+      ],
+      "alt": "A goblet squat log with two sets checked off, the previous session's reps, workout order and a rest timer.",
+      "caption": "Check off a set to start the rest timer. Add time, skip ahead or undo the last set."
+    },
+    {
+      "name": "phone",
+      "width": 390,
+      "height": 844,
+      "ready": ".wk-current",
+      "steps": [
+        { "click": ".wk-current [data-key='kg']" },
+        { "waitFor": "#modal[open] #wk-pad-rest" }
+      ],
+      "alt": "Setbook's phone layout with a large numeric keypad for adjusting the next set's weight during a rest.",
+      "caption": "On your phone, tap the weight or rep count to adjust the next set without losing sight of the timer."
+    }
+  ]
+}
