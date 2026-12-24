@@ -3736,15 +3736,80 @@
             "sha256": "24efa1884f0952aff6a7eae9a0db920ff1268f4fa1a04e1f03afd744f9818efe",
             "bytes": 423798
           }
+        ],
+        "0.5.0": [
+          {
+            "path": "/mini-apps/cove/setbook/0.5.0/today-52e440c11dae.webp",
+            "width": 2800,
+            "height": 1980,
+            "alt": "The Today screen shows a dumbbell lifter, the day's exercises, weekly totals and shortcuts to voice logging and the local coach.",
+            "caption": "Start today's workout or check the weight you used last time.",
+            "sha256": "52e440c11dae9127c3375d67d6932541a0734c96ad083c348b96718ec89314c1",
+            "bytes": 503178
+          },
+          {
+            "path": "/mini-apps/cove/setbook/0.5.0/motion-95941628812e.webp",
+            "width": 780,
+            "height": 1688,
+            "alt": "A side view of a goblet squat with a playback slider, muscle diagram and equipment details.",
+            "caption": "Pause a movement, drag through a rep or switch to a front view.",
+            "sha256": "95941628812e0bd762392d1f92252c65fd3711cd2efca65b6a74c2d588986b1a",
+            "bytes": 115024
+          },
+          {
+            "path": "/mini-apps/cove/setbook/0.5.0/voice-eb099b46dbf3.webp",
+            "width": 780,
+            "height": 1688,
+            "alt": "The local coach previews a 60 kg bench press for eight reps with 90 seconds of rest.",
+            "caption": "Say or type a set, then check the numbers before confirming.",
+            "sha256": "eb099b46dbf3d1129ff77e748dd463d0a0c78a8f754ff8f4cb2d90629e0bd8ae",
+            "bytes": 58562
+          },
+          {
+            "path": "/mini-apps/cove/setbook/0.5.0/progress-99aaef00a3ad.webp",
+            "width": 2800,
+            "height": 1980,
+            "alt": "The Progress dashboard shows twelve record events, 75 percent plan completion and a four-week training volume chart.",
+            "caption": "Compare four weeks of training and open the workouts behind your records.",
+            "sha256": "99aaef00a3ad581b06b79da2d5d62072f74d0a3d3b7a9848348a88911a48ff4f",
+            "bytes": 353660
+          },
+          {
+            "path": "/mini-apps/cove/setbook/0.5.0/adapt-d81ca56f1529.webp",
+            "width": 780,
+            "height": 1688,
+            "alt": "A 12-minute dumbbell workout request with an estimated duration and proposed set counts.",
+            "caption": "Fit a session to the time and equipment you have while keeping your saved plan.",
+            "sha256": "d81ca56f1529dd417ad848d19c97699d26829ee0316e43f8521521b0372ae776",
+            "bytes": 82168
+          },
+          {
+            "path": "/mini-apps/cove/setbook/0.5.0/portraits-722550b5fe66.webp",
+            "width": 780,
+            "height": 1688,
+            "alt": "The poster picker offers automatic rotation and eight illustrations of six athletes.",
+            "caption": "Pick your favorite illustration or let it change with the day and workout.",
+            "sha256": "722550b5fe665146bcdfac683f7b32b61a26e3648544d17de4a7950c56792b83",
+            "bytes": 169636
+          },
+          {
+            "path": "/mini-apps/cove/setbook/0.5.0/report-b94c9cb66ae2.webp",
+            "width": 780,
+            "height": 1688,
+            "alt": "A monthly training poster with active days, records, sets, minutes and training volume.",
+            "caption": "Save a month or year of training as a PNG poster.",
+            "sha256": "b94c9cb66ae23ea3866f29c670b779906bf6d6d353701f00dc43842dca257b36",
+            "bytes": 89612
+          }
         ]
       },
       "cover": {
-        "path": "/mini-apps/cove/setbook/0.2.2/cover-fdd51827ae94.webp",
+        "path": "/mini-apps/cove/setbook/0.5.0/cover-1be84e49d4d9.webp",
         "width": 1920,
         "height": 1080,
-        "alt": "An athlete in a blue singlet lifts a dumbbell beside the red Setbook logo on a yellow sunburst.",
-        "sha256": "fdd51827ae944bdc5c6d14e2fb45cc5e59d1246d5ae8d9bb7bed2428344cb7b2",
-        "bytes": 668462
+        "alt": "A runner and a kettlebell lifter flank the red Setbook logo against a yellow sunburst.",
+        "sha256": "1be84e49d4d9aa807777d281bb908fcdd0ffe21fbeb7e49a9848c0cbf83ec724",
+        "bytes": 529884
       }
     }
   }

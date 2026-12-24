@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
-const pkg = new URL('../apps/cove/setbook/versions/0.2.2/package/', import.meta.url);
+const pkg = new URL('../apps/cove/setbook/versions/0.5.0/package/', import.meta.url);
 const data = new Map();
 const ctx = vm.createContext({
   TextEncoder,

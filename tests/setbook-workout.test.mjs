@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { createContext, runInContext } from 'node:vm';
 
-const base = new URL('../apps/cove/setbook/versions/0.2.2/package/', import.meta.url);
+const base = new URL('../apps/cove/setbook/versions/0.5.0/package/', import.meta.url);
 const source = (name) => readFileSync(new URL(name, base), 'utf8');
 const startup = JSON.parse(source('cove-startup.json'));
 

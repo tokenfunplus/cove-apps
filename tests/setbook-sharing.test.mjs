@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createContext, runInContext } from 'node:vm';
 
-const dir = new URL('../apps/cove/setbook/versions/0.2.2/package/', import.meta.url);
+const dir = new URL('../apps/cove/setbook/versions/0.5.0/package/', import.meta.url);
 const load = (ctx, name) => runInContext(readFileSync(new URL(name, dir), 'utf8'), ctx, { filename: name });
 const set = (reps, kg) => ({ done: true, kind: 'work', reps, kg, rpe: 7 });
 const fixture = () => ({

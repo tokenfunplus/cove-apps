@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Setbook</title>
+<style>
+  body { margin: 0; overflow: hidden; background: #ffcf35; }
+  main { position: relative; aspect-ratio: 16/9; width: 100vw; overflow: hidden;
+    background: repeating-conic-gradient(from 6deg at 50% 51%, #fff3b5a6 0deg 8deg, transparent 8deg 20deg); }
+  main::before { content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle, #e34c25 20%, transparent 22%) 50%/0.85vw 0.85vw;
+    mask-image: radial-gradient(ellipse, transparent 30%, #0009); }
+  main::after { content: ""; position: absolute; inset: 85% -10% -30%; background: #194fa9;
+    box-shadow: 0 -0.55vw #fff8dd, 0 -1.4vw #db3023, 0 -2vw #fff8dd, 0 -2.3vw #162844;
+    transform: rotate(-6deg); }
+  img { position: absolute; z-index: 1; }
+  .runner, .lift { bottom: -3%; width: 56%; filter: drop-shadow(0.5vw 0.5vw 0px #ffeec0); }
+  .runner { left: -11%; transform: scaleX(-1); }
+  .lift { right: -11%; }
+  .title { width: 55%; top: 33%; left: 22.5%; transform: rotate(-5deg); filter: drop-shadow(0 0.5vw 0 #182840); }
+</style>
+<main>
+  <img class="runner" alt="Runner" src="../package/sprint.webp">
+  <img class="lift" alt="Kettlebell lifter" src="../package/strength.webp">
+  <img class="title" alt="Setbook" src="../package/name.png">
+</main>
+</html>
