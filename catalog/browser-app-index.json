@@ -6205,6 +6205,77 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "ripple",
+        "version": "1.1.0",
+        "min_host_version": "0.1.0-beta.28",
+        "name": "Ripple · 一池漆",
+        "description": "Swirl floating lacquer, lift a seasonal keepsake or make two fans from a pair of names. Discover a verse in every print.",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "files.save",
+          "chat.attach"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "suggestFor": [
+            "Marble a silk fan with floating lacquer.",
+            "Make a pair of matching marbled phone wallpapers.",
+            "用一池漆做一把漆扇。",
+            "和朋友一起做一对流金漆扇。"
+          ]
+        },
+        "actions": [
+          {
+            "name": "prints.list",
+            "description": "Choose recent lacquer prints to discuss",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "prints.list",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Selected print title, object, palette and optional starting bath recipe."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.28",
+      "category": "Creativity",
+      "artwork": "ripple",
+      "features": [
+        "Drop, comb and swirl floating lacquer, then turn your piece as it dips and watch it rise through the water",
+        "Mix a palette from two nicknames and take turns on one device to reveal twin fans, a shared verse and two wallpapers",
+        "Try a new palette with each of the 24 solar terms and discover seasonal fans, bookmarks, hairpins, lanterns and phone cases",
+        "Keep a week of daily verses inspired by your own colors and patterns or try the same three pigments as everyone else",
+        "Sign a numbered print, save a portrait poster and replay your process. Use the offline companion to turn replay files into videos."
+      ],
+      "sections": [
+        "Lacquer studio",
+        "Twin fans",
+        "Daily draw",
+        "Print collection"
+      ],
+      "download_url": "/apps/cove/ripple/1.1.0.coveapp",
+      "digest": "5f97b162fd1a6bfacd508aa3aed1ffd6afc85cca0654d8e41611c1262c44f0b6",
+      "source_digest": "779709babd94fe77b362d86c758d883bf43e8c28b22fa983afc509fcdc439ed4",
+      "bytes": 278152,
+      "package_blob_path": "mini-app-packages/cove/ripple/1.1.0/5f97b162fd1a6bfacd508aa3aed1ffd6afc85cca0654d8e41611c1262c44f0b6/1.1.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "personal",
         "app": "room-404",
         "name": "Room 404",
@@ -8222,6 +8293,9 @@
       "cove/recipe-prep": [
         "cooking",
         "tasks-planning"
+      ],
+      "cove/ripple": [
+        "design-illustration"
       ],
       "cove/rowfold": [
         "research-tools",

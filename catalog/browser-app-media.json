@@ -3438,6 +3438,92 @@
         "sha256": "0831fb29b83b77f6b0cbf2088c6a003b7dfc879b2441bf4f94be5f31918759cd",
         "bytes": 586966
       }
+    },
+    "cove/ripple": {
+      "screenshots": {
+        "1.1.0": [
+          {
+            "path": "/mini-apps/cove/ripple/1.1.0/workshop-26d8d039c0cd.webp",
+            "width": 2560,
+            "height": 1440,
+            "alt": "Jade, ivory and vermilion pigments curling around gold in the Ripple workshop, with five color wells, two blank fans and the Swirl tool selected.",
+            "caption": "Drop pigment into the bath, then comb the surface or draw a curl.",
+            "sha256": "26d8d039c0cdb6088cf40ef8d80df11ffc708f6a596bfade5c81d7bee3d5228d",
+            "bytes": 424178
+          },
+          {
+            "path": "/mini-apps/cove/ripple/1.1.0/two-names-52578439082b.webp",
+            "width": 2560,
+            "height": 1440,
+            "alt": "A live palette and a pair of fans in the two-name color mixer.",
+            "caption": "Mix a palette from two nicknames and decide whether to add the names as seals.",
+            "sha256": "52578439082be914a206ba7f8b1bab60604f45f200a39efe235ee3d795338685",
+            "bytes": 143806
+          },
+          {
+            "path": "/mini-apps/cove/ripple/1.1.0/dip-d38125ab3d11.webp",
+            "width": 2560,
+            "height": 1440,
+            "alt": "The second fan partway under the surface, with its scalloped guide, turn marker and a line tracking the water level.",
+            "caption": "Position the second fan over the same bath and turn it as it dips.",
+            "sha256": "d38125ab3d11b44c9e687006fce72020239ed33364587854f5a93e2113e5e051",
+            "bytes": 379620
+          },
+          {
+            "path": "/mini-apps/cove/ripple/1.1.0/twin-fans-b8f6b98df3ae.webp",
+            "width": 2560,
+            "height": 1440,
+            "alt": "Pine & Tide, two bamboo fans with different jade and gold swirls, red seals and silk tassels.",
+            "caption": "Compare both prints, add your seals or turn either pattern into a wallpaper.",
+            "sha256": "b8f6b98df3aec0d405cb9ef2c09620d1864cbf47fdcd869713cc58963e0efa6d",
+            "bytes": 338984
+          },
+          {
+            "path": "/mini-apps/cove/ripple/1.1.0/story-917ee5f3aa65.webp",
+            "width": 2560,
+            "height": 1440,
+            "alt": "The print story shows a personal verse, two motif readings and a numbered inscription.",
+            "caption": "Find the colors and lines that connect two prints.",
+            "sha256": "917ee5f3aa65690760da08fd8165b1ad29cab06de8be0f4e3d8ae3060591541a",
+            "bytes": 63630
+          },
+          {
+            "path": "/mini-apps/cove/ripple/1.1.0/collection-fe2bd78f3f3a.webp",
+            "width": 2560,
+            "height": 1440,
+            "alt": "Six collected designs in different colors, including twin fans, a lantern, a hairpin, a phone case, a bookmark and a single fan.",
+            "caption": "Collect your favorite designs and reopen them to try another dip.",
+            "sha256": "fe2bd78f3f3a06eb32a3ff065096770a505be512a0213f77a0a98f7312487b5c",
+            "bytes": 371322
+          },
+          {
+            "path": "/mini-apps/cove/ripple/1.1.0/ink-poster-bd6d5ad42a97.webp",
+            "width": 2560,
+            "height": 1440,
+            "alt": "The Ember Moon lantern mounted on a dark poster with a marbled border, five pigment swatches and the date.",
+            "caption": "Frame a finished piece on paper or ink and save it as a poster.",
+            "sha256": "bd6d5ad42a9749f0b32367076d1e0e87c2448bded3961b45685730c146e7817b",
+            "bytes": 136832
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/ripple/1.1.0/cover-a6ed70cf0df0.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "Two scalloped silk fans with crossed tasselled handles, one marbled jade and gold with a lotus clasp, the other rose and ivory with a crabapple blossom.",
+        "sha256": "a6ed70cf0df05eec73d905d86d583fbe9f5bb43de46551f8957d586cef87f09c",
+        "bytes": 2414856
+      },
+      "videos": {
+        "1.1.0": {
+          "path": "/mini-apps/cove/ripple/1.1.0/pine-and-tide-803e687377a9.mp4",
+          "alt": "Gold ripples through a pool of jade and vermilion. Two round silk fans pick up different sections of the same pattern.",
+          "caption": "Watch Pine & Tide take shape, from the first drop to the final seals.",
+          "sha256": "803e687377a9c4f8aff00e0d8e496278e77f38d39e470c1cfa377983c878cf8d",
+          "bytes": 6492255
+        }
+      }
     }
   }
 }
