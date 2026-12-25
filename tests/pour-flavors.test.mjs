@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import "../apps/cove/pour/versions/0.4.2/package/flavors.js";
+import "../apps/cove/pour/versions/1.0.0/package/flavors.js";
 
 const { read } = globalThis.PourFlavors;
 const empty = { tastes: [], issues: [] };

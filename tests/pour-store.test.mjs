@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const source = (name) =>
-  readFileSync(new URL("../apps/cove/pour/versions/0.4.2/package/" + name, import.meta.url), "utf8");
+  readFileSync(new URL("../apps/cove/pour/versions/1.0.0/package/" + name, import.meta.url), "utf8");
 const brew = {
   id: "cup",
   name: "Morning",

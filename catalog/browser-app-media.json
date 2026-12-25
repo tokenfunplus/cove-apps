@@ -3668,6 +3668,62 @@
             "sha256": "dbc987f15d0c2b56f37da4f4da4affae1a49911caf1e46968c10fa7c56eefaf3",
             "bytes": 1208312
           }
+        ],
+        "1.0.0": [
+          {
+            "path": "/mini-apps/cove/pour/1.0.0/morning-6bfdb0306a99.webp",
+            "width": 2720,
+            "height": 1852,
+            "alt": "A barista pours coffee at sunrise next to the Classic V60 recipe and its three cumulative pour targets.",
+            "caption": "Start with a recommendation or repeat the highest-rated cup from this bag.",
+            "sha256": "6bfdb0306a9929eac87bbad9e1f9f545464b7e9dbc9ebe10ec7355bd62de6084",
+            "bytes": 807002
+          },
+          {
+            "path": "/mini-apps/cove/pour/1.0.0/timer-3c09b741422e.webp",
+            "width": 860,
+            "height": 1852,
+            "alt": "The second V60 pour shows an animated spiral, a target of 125 g and a 95 g addition on the phone layout.",
+            "caption": "Follow the cumulative weight on your scale and lock the timer against accidental taps.",
+            "sha256": "3c09b741422ea2c2b3d2bd415358b84141a835d2846d8da69812925b7a82dd2b",
+            "bytes": 181172
+          },
+          {
+            "path": "/mini-apps/cove/pour/1.0.0/experiment-9a5c19d8ef34.webp",
+            "width": 1860,
+            "height": 3140,
+            "alt": "Three V60 brews at different temperatures share a pour schedule and have distinct six-axis tasting profiles.",
+            "caption": "Compare three cups side by side and save the recipe you liked best.",
+            "sha256": "9a5c19d8ef34883d85b5fb4e56e0105e8f6ae1983358528660e8aa97ce77c31c",
+            "bytes": 215690
+          },
+          {
+            "path": "/mini-apps/cove/pour/1.0.0/bags-b3e462367760.webp",
+            "width": 2752,
+            "height": 2100,
+            "alt": "Coffee bags from Ethiopia, Colombia and Kenya show roast dates, estimated cups remaining and the best brewing parameters.",
+            "caption": "Check what is running low and mark beans you would buy again.",
+            "sha256": "b3e46236776020d65c9fa188ec7ed27309c6475e69cdfa4964dec465dd09ef8a",
+            "bytes": 874852
+          },
+          {
+            "path": "/mini-apps/cove/pour/1.0.0/lesson-c3af9caf908e.webp",
+            "width": 860,
+            "height": 1888,
+            "alt": "The 4:6 lesson visualizes the first two pours and the remaining three pours for a sweeter cup.",
+            "caption": "Adjust the first two pours and see how the rest of the water is divided.",
+            "sha256": "c3af9caf908eba0e0313086f62fddd1697c4495c1550715fa3f081d8e2d45531",
+            "bytes": 109678
+          },
+          {
+            "path": "/mini-apps/cove/pour/1.0.0/month-46ca05e1d12b.webp",
+            "width": 1980,
+            "height": 2580,
+            "alt": "The monthly report shows daily brewing activity, coffee used, average bean cost and favorite origins.",
+            "caption": "Look back at your month or year in coffee and save a poster.",
+            "sha256": "46ca05e1d12bdc41bdd8fe2788f469468c6f294be074dd699b453ff596517ec5",
+            "bytes": 275502
+          }
         ]
       },
       "cover": {

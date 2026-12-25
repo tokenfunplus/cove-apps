@@ -18,7 +18,7 @@ for (const name of [
   "recommend-view",
   "palate-view",
 ]) {
-  const source = new URL("../apps/cove/pour/versions/0.4.2/package/" + name + ".js", import.meta.url);
+  const source = new URL("../apps/cove/pour/versions/1.0.0/package/" + name + ".js", import.meta.url);
   runInNewContext(readFileSync(source, "utf8"), app, { filename: name + ".js" });
 }
 const { originScene } = app.PourRecommend;

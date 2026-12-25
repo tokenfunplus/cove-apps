@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import "../apps/cove/pour/versions/0.4.2/package/core.js";
-import "../apps/cove/pour/versions/0.4.2/package/methods.js";
-import "../apps/cove/pour/versions/0.4.2/package/flavors.js";
-import "../apps/cove/pour/versions/0.4.2/package/palate.js";
-import "../apps/cove/pour/versions/0.4.2/package/recommend.js";
+import "../apps/cove/pour/versions/1.0.0/package/core.js";
+import "../apps/cove/pour/versions/1.0.0/package/methods.js";
+import "../apps/cove/pour/versions/1.0.0/package/flavors.js";
+import "../apps/cove/pour/versions/1.0.0/package/palate.js";
+import "../apps/cove/pour/versions/1.0.0/package/recommend.js";
 
 const { presets, validate, scaleStages } = globalThis.PourCore;
 const { recipes, observed, kasuya } = globalThis.PourMethods;

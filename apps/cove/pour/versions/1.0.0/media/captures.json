@@ -1,0 +1,43 @@
+{
+  "publisher": "cove",
+  "app": "pour",
+  "version": "1.0.0",
+  "shots": [
+    {
+      "name": "morning",
+      "path": "morning.webp",
+      "alt": "A barista pours coffee at sunrise next to the Classic V60 recipe and its three cumulative pour targets.",
+      "caption": "Start with a recommendation or repeat the highest-rated cup from this bag."
+    },
+    {
+      "name": "timer",
+      "path": "timer.webp",
+      "alt": "The second V60 pour shows an animated spiral, a target of 125 g and a 95 g addition on the phone layout.",
+      "caption": "Follow the cumulative weight on your scale and lock the timer against accidental taps."
+    },
+    {
+      "name": "experiment",
+      "path": "experiment.webp",
+      "alt": "Three V60 brews at different temperatures share a pour schedule and have distinct six-axis tasting profiles.",
+      "caption": "Compare three cups side by side and save the recipe you liked best."
+    },
+    {
+      "name": "bags",
+      "path": "bags.webp",
+      "alt": "Coffee bags from Ethiopia, Colombia and Kenya show roast dates, estimated cups remaining and the best brewing parameters.",
+      "caption": "Check what is running low and mark beans you would buy again."
+    },
+    {
+      "name": "lesson",
+      "path": "lesson.webp",
+      "alt": "The 4:6 lesson visualizes the first two pours and the remaining three pours for a sweeter cup.",
+      "caption": "Adjust the first two pours and see how the rest of the water is divided."
+    },
+    {
+      "name": "month",
+      "path": "month.webp",
+      "alt": "The monthly report shows daily brewing activity, coffee used, average bean cost and favorite origins.",
+      "caption": "Look back at your month or year in coffee and save a poster."
+    }
+  ]
+}

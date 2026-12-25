@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import "../apps/cove/pour/versions/0.4.2/package/core.js";
+import "../apps/cove/pour/versions/1.0.0/package/core.js";
 
 const { presets, brewers, validate, scaleStages, spreadStages, fmtTime, parseTime, parseNote } =
   globalThis.PourCore;
