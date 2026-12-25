@@ -1,0 +1,17 @@
+{
+  "channel": "stable",
+  "host_version": "0.1.0-beta.28",
+  "category": "Reading & research",
+  "artwork": "lumi",
+  "features": [
+    "Bring in a text file, a browser selection or text recognized from a photo or PDF. Search the reading and return to your last passage.",
+    "Adjust type, spacing and contrast. Follow one paragraph at a time or listen with a device voice. Continuous reading needs your approval.",
+    "Select a difficult sentence and ask a Cove model to explain it beside the original. Keep the explanation as a margin note if it helps.",
+    "Save excerpts, export the reading with notes or choose exactly which passage, neighboring text and note to add to a Chat draft."
+  ],
+  "sections": [
+    "Reading controls",
+    "Margin notes",
+    "Selected passages"
+  ]
+}

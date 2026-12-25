@@ -1,0 +1,23 @@
+:root { color-scheme:light; --paper:#faf7ef; --ink:#183234; --accent:#b43c1c; --rule:#d6d4c8 }
+:root[data-cove-theme=dark] { color-scheme:dark; --paper:#152325; --ink:#f8eeda; --accent:#ff936a; --rule:#405051 }
+body { margin:0; background:color-mix(in srgb, var(--paper) 94%, var(--cove-bg,white)); color:var(--ink) }
+main { height:100dvh; display:flex; flex-direction:column }
+#print { flex:0 0 clamp(48px,25dvh,100px); background:center 21% / cover url('coast.webp') }
+.ribbon { margin:0 clamp(12px,4vw,26px); height:48px; display:flex; align-items:center; gap:5px; border-bottom:1px solid var(--rule); flex:none }
+#edition { font:600 12px -apple-system,sans-serif; color:var(--accent); letter-spacing:.025em; margin-right:auto }
+button { padding:0 5px; min-width:30px; height:30px; border:0; background:transparent; color:inherit; font:24px Georgia,serif; cursor:pointer; border-radius:5px }
+button:hover, button[aria-pressed=true] { color:var(--accent); background:color-mix(in srgb, var(--rule) 40%, transparent) }
+button:focus-visible, blockquote:focus-visible { outline:2px solid var(--accent); outline-offset:-2px }
+#cardType { font:17px Georgia,serif }
+#pager:not([hidden]) { display:flex; align-items:center }
+#position { font:italic 13px Georgia; font-variant-numeric:tabular-nums; white-space:nowrap }
+blockquote { flex:1; min-height:0; overflow:auto; padding:14px clamp(16px,5vw,30px) 22px; margin:0; font:18px/1.6 Georgia,"Songti SC",serif; overflow-wrap:anywhere; white-space:pre-wrap }
+blockquote.large { font-size:22px }
+@media(max-height:190px){#print{display:none}.ribbon{height:38px}}
+
+@media(min-width:520px) and (min-height:220px) {
+  main { display:grid; grid-template-columns:34% minmax(0,1fr); grid-template-rows:49px minmax(0,1fr) }
+  #print { grid-row:1 / span 2; background-position:80% center }
+  .ribbon { margin:0 20px }
+  blockquote { padding-inline:20px }
+}

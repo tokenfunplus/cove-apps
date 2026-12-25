@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pitch</title>
+  <script src="/cove-sdk.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="inline.css">
+  <script src="music.js" defer></script>
+  <script src="results.js" defer></script>
+  <script src="inline.js" defer></script>
+  <link rel="stylesheet" href="cove-controls.css">
+    <script src="cove-controls.js" defer></script>
+  </head>
+<body>
+  <main id="card">
+    <header>
+      <h1><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Pitch</h1>
+      <nav hidden><button id="previous" type="button">‹</button><span id="position"></span><button id="next" type="button">›</button></nav>
+      <span id="range">C4 – C5</span>
+    </header>
+    <article hidden>
+      <div class="display">
+        <div id="summary" aria-live="polite">
+          <span id="kind"></span>
+          <h2 id="card-score"></h2>
+          <span id="qualifier"></span>
+        </div>
+        <div id="sequence"></div>
+        <p id="hint"></p>
+      </div>
+      <section id="mistakes" hidden>
+        <div class="legend">
+          <h3 id="mistakes-title"></h3>
+          <span id="pair-label"></span>
+        </div>
+        <div id="pairs"></div>
+      </section>
+    </article>
+    <p id="error" role="status" hidden></p>
+  </main>
+</body>
+</html>

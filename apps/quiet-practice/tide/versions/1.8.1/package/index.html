@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tide</title>
+<link rel="stylesheet" href="cove-controls.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="/cove-sdk.js"></script>
+<script defer src="common.js"></script>
+<script defer src="locale.js"></script>
+<script defer src="visual.js"></script>
+<script defer src="music.js"></script>
+<script defer src="speech.js"></script>
+<script defer src="guide.js"></script>
+<script defer src="practice.js"></script>
+<script defer src="store.js"></script>
+<script defer src="journal.js"></script>
+<script defer src="controls.js"></script>
+<script defer src="app.js"></script>
+<script defer src="cove-controls.js"></script>
+</head>
+<body>
+<canvas id="land" aria-hidden="true"></canvas>
+<p id="loading" role="status">Opening Tide…</p>
+<main id="app" hidden>
+  <header id="top">
+    <div class="brand"><span data-icon="wave"></span>Tide</div>
+    <nav id="scenes" data-label="scene"></nav>
+    <div class="actions">
+      <button id="journal" data-open="journal" data-label="journal"><span data-icon="journal"></span><span data-copy="journal"></span></button>
+      <button id="settings" data-open="settings" data-icon="settings" data-label="settings"></button>
+      <button data-expand data-icon="expand" id="expand" data-label="expand" hidden></button>
+    </div>
+  </header>
+  <section id="home" data-label="practice">
+    <button id="dial" data-open="rhythm" data-label="changeTime">
+      <span id="duration-face"></span><span id="pattern-face"></span>
+    </button>
+    <div class="home-controls">
+      <button id="retry-home" hidden data-copy="retry"></button>
+      <div class="primary-row">
+        <button id="eyes" class="round" data-icon="eyes" data-label="cues"></button>
+        <button class="cta" id="start"><span data-icon="play"></span><span data-copy="start"></span></button>
+        <button id="mute" class="round" data-label="mute"></button>
+      </div>
+      <nav class="dock" data-label="settings">
+        <button data-open="rhythm"><span data-icon="rhythm"></span><span data-copy="rhythm"></span></button>
+        <button data-open="sounds"><span data-icon="sounds"></span><span data-copy="sounds"></span></button>
+        <button data-open="landscape"><span data-icon="landscape"></span><span data-copy="landscape"></span></button>
+        <button data-open="guidance"><span data-icon="guidance"></span><span data-copy="guidance"></span></button>
+      </nav>
+    </div>
+  </section>
+  <section id="practice" data-label="practice" hidden>
+    <div class="practice-top fade">
+      <span id="scene-title"></span>
+      <div class="actions">
+        <button id="live-voice"></button>
+        <button id="live-mute"></button>
+        <button id="live-sounds" data-open="sounds" data-label="sounds" data-icon="sounds"></button>
+        <button id="live-landscape" data-open="landscape" data-label="landscape" data-icon="landscape"></button>
+      </div>
+    </div>
+    <p id="phase" aria-live="polite"></p>
+    <p id="guide"></p>
+    <div class="run-controls">
+      <button id="generating" hidden data-copy="aiWorking"></button>
+      <div id="remaining-time">
+        <p id="time" role="timer" data-label="remaining"></p>
+        <progress id="progress" max="1" value="0" data-label="progress"></progress>
+      </div>
+      <div class="primary-row fade">
+        <button class="cta" id="toggle"></button>
+        <button class="round" id="end" data-label="end" data-icon="end"></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <header class="sheet-head"><h1 id="sheet-title"></h1><button id="close" data-label="close" data-icon="close"></button></header>
+  <div id="body">
+    <section id="rhythm-panel" hidden>
+      <div class="between"><h2 data-copy="duration"></h2><output id="minutes" for="duration"></output></div>
+      <div id="quick-times" class="choices"></div>
+      <input type="range" id="duration" min="1" max="60" data-label="duration">
+      <h2 data-copy="pattern"></h2>
+      <div id="patterns" class="choices column"></div>
+    </section>
+    <section id="landscape-panel" hidden>
+      <div id="landscapes" class="choices tiles"></div>
+      <div data-switch="power"></div>
+      <div data-switch="immersive"></div>
+      <p class="hint" data-copy="immersiveHelp"></p>
+      <div data-switch="timer"></div>
+    </section>
+    <section id="sounds-panel" hidden>
+      <div data-switch="muted" data-text="mute"></div>
+      <div data-switch="cues"></div>
+      <p class="hint" data-copy="cueHelp"></p>
+      <div data-range="cueVolume"></div>
+      <div class="field"><label for="track" data-copy="music"></label><select id="track"></select></div>
+      <p class="hint" data-copy="shuffleHelp"></p>
+      <div data-range="music" data-text="musicVolume"></div>
+      <h2 data-copy="mix"></h2>
+      <div id="layers"></div>
+      <button class="wide" id="preview-mix"></button>
+      <p class="hint" data-copy="credits"></p>
+    </section>
+    <section id="guidance-panel" hidden>
+      <h2 data-copy="frequency"></h2>
+      <div id="frequencies" class="choices"></div>
+      <div id="guide-details">
+        <h2 data-copy="intent"></h2>
+        <div class="choices twins" id="intentions"></div>
+        <div data-switch="ai"></div>
+        <p class="hint" id="ai-help"></p>
+        <div id="note-field">
+          <label for="note" data-copy="note"></label>
+          <textarea maxlength="240" rows="3" id="note"></textarea>
+        </div>
+        <div data-switch="voice"></div>
+        <p class="hint" id="phone-voice" hidden data-copy="phoneVoice"></p>
+        <p class="hint" id="voice-help"></p>
+        <div id="voice-options">
+          <div class="field"><label for="tts-model" data-copy="ttsModel"></label><select id="tts-model"></select></div>
+          <div class="field"><label for="tts-voice" data-copy="ttsVoice"></label><select id="tts-voice"></select></div>
+          <div data-range="rate" data-text="ttsRate"></div>
+          <button id="preview-voice" class="wide" data-copy="previewVoice"></button>
+        </div>
+      </div>
+    </section>
+    <section id="settings-panel" hidden>
+      <div class="field"><label for="language" data-copy="language"></label>
+        <select id="language"><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="en" lang="en">English</option></select>
+      </div>
+      <div id="shortcuts"></div>
+      <button class="wide" data-copy="resetScene" id="reset-scene"></button>
+      <p class="hint">Tide 1.8.0</p>
+    </section>
+    <section id="journal-panel" hidden>
+      <div class="between"><button id="previous" data-label="previous" data-icon="previous"></button><strong id="month"></strong><button id="next" data-label="next" data-icon="next"></button></div>
+      <div id="stats"></div>
+      <div id="calendar"></div>
+      <p class="hint" id="favorite"></p><div id="mood-summary"></div>
+      <div id="reflection" hidden>
+        <button id="reflect" class="wide" data-copy="reflect"></button>
+        <p class="hint" data-copy="private"></p>
+        <p id="review" role="status"></p>
+      </div>
+      <h2 id="day"></h2>
+      <ul id="log"></ul>
+      <div id="export-area" hidden><button id="export" class="wide" data-copy="export"></button><p class="hint" data-copy="recentHelp"></p></div>
+    </section>
+    <section id="complete-panel" hidden>
+      <div data-icon="daily" class="flower"></div>
+      <p id="summary"></p><p class="hint" id="saved" role="status"></p>
+      <button class="wide" id="retry" data-copy="retry" hidden></button>
+      <div id="check-in" hidden>
+        <h2 data-copy="mood"></h2><p class="hint" data-copy="optional"></p>
+        <div class="moods choices" id="moods"></div>
+      </div>
+      <button class="wide" id="done" data-copy="done"></button>
+    </section>
+    <p id="sheet-status" role="status"></p>
+  </div>
+</dialog>
+<p id="status" role="status"></p>
+</body>
+</html>

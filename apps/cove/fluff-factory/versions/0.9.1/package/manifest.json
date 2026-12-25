@@ -1,0 +1,13 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "fluff-factory",
+  "name": "Fluff Factory",
+  "version": "0.9.1",
+  "min_host_version": "0.1.0-beta.16",
+  "description": "Turn a doodle into a 3D plush. Open blind boxes, groom your collection, and try to catch three friends in five grabs. Make keepsake cards for each adventure.",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "views": { "page": "index.html", "panel": "index.html" },
+  "capabilities": ["files.save"]
+}

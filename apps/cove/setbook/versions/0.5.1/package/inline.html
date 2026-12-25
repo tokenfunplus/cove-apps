@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Setbook</title>
+    <link rel="stylesheet" href="inline.css" />
+    <link rel="stylesheet" href="cove-controls.css">
+    <script src="cove-controls.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img alt="Setbook" src="name.png" width="112" />
+        <div><button id="unit" hidden>kg</button><button id="lang">中文</button></div>
+      </header>
+      <section id="entry" hidden>
+        <div class="heading">
+          <time></time>
+          <div id="pager" hidden>
+            <button id="prev">‹</button><span id="count"></span><button id="next">›</button>
+          </div>
+        </div>
+        <h1></h1>
+        <div id="figures"></div>
+        <div id="exercises" tabindex="0"></div>
+        <footer><small id="saved"></small><button id="open" hidden></button></footer>
+      </section>
+      <p role="status" id="message">…</p>
+    </main>
+    <script src="/cove-sdk.js"></script>
+    <script src="inline.js"></script>
+  </body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cozy Cove</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="journey.css" />
+    <link rel="stylesheet" href="travel-art.css" />
+    <link rel="stylesheet" href="life.css" />
+    <link rel="stylesheet" href="decor.css" />
+    <link rel="stylesheet" href="trade.css" />
+    <link rel="stylesheet" href="tides.css" />
+    <link rel="stylesheet" href="hud.css" />
+    <script src="/cove-sdk.js"></script>
+  <link rel="stylesheet" href="cove-controls.css">
+</head>
+  <body>
+    <main id="game" aria-label="Cozy Cove">
+      <canvas
+        id="island"
+        tabindex="0"
+        aria-label="Your island. Tap to walk or interact. Drag to orbit. Use the action bar for keyboard play."
+      ></canvas>
+      <div id="marks" aria-hidden="true"></div>
+      <button id="dismissHud" tabindex="-1" aria-hidden="true" hidden></button>
+      <header>
+        <div id="dayBar" class="paper">
+          <button id="date" data-do="log" title="Open today's log"></button>
+          <button id="wallet" data-do="market" title="Open bag and market"></button>
+        </div>
+        <div class="shortcuts">
+          <button id="worldMap" class="paper" data-do="map"><span id="location"></span></button>
+          <button id="scraps" data-local class="paper" data-do="tide:book"></button>
+          <button
+            id="menuToggle"
+            data-local
+            class="paper"
+            aria-expanded="false"
+            aria-controls="quickMenu"
+          ></button>
+        </div>
+      </header>
+      <section id="quickMenu" class="paper" hidden>
+        <div class="destinations">
+          <button id="boardwalk" data-local data-do="life:pier"></button>
+          <button id="courier" data-local data-do="life:trips"></button>
+          <button id="community" data-local data-do="life:calendar"></button>
+          <button
+            id="kit"
+            data-do="kit"
+            title="Explorer’s pack and lighthouse repairs"
+            aria-label="Explorer’s pack"
+          ></button>
+          <button id="journal" data-local data-do="log"></button>
+          <button
+            id="book"
+            data-do="book"
+            title="Field book and help"
+            aria-label="Field book and help"
+          ></button>
+        </div>
+        <div class="settings">
+          <div id="camera" role="group" aria-label="Camera controls"></div>
+          <button id="language" data-local data-do="language" lang="zh-Hans">中</button>
+          <button id="audio" data-do="sound"></button>
+          <button id="hideHud" data-local></button>
+        </div>
+      </section>
+      <button id="restoreHud" data-local hidden></button>
+      <div id="regions" aria-label="Choose a destination" hidden></div>
+      <button id="mapExit" class="panel" data-do="map" hidden>Back to the game</button>
+      <div id="tip" hidden></div>
+      <button id="visitor" data-local data-do="life:visit" hidden></button>
+      <button id="guide" data-do="plot3" hidden></button>
+      <footer id="dock">
+        <aside id="today" class="paper" data-local hidden>
+          <button id="routeAction" data-do="next"></button>
+          <button id="toolToggle" aria-controls="tray" aria-expanded="false"></button>
+        </aside>
+        <div id="tray" class="paper">
+          <section id="tend" data-local hidden></section>
+          <nav aria-label="Island actions" id="actions"></nav>
+        </div>
+      </footer>
+      <section id="pier" data-local hidden>
+        <div class="pierTop">
+          <button id="pierBack" class="panel" data-do="life:home"></button>
+          <button id="pierTitle" class="panel" data-do="life:guide"></button>
+          <span id="pierCash" class="panel"></span>
+        </div>
+        <div id="lots"></div>
+        <div class="pierBottom">
+          <p id="pierHint"></p>
+          <div class="panel">
+            <button id="pierInfo" data-do="life:guide"></button>
+            <button class="primary" id="pierTrade" data-do="life:menu"></button>
+          </div>
+        </div>
+      </section>
+      <section id="cinema" data-local hidden></section>
+      <div id="toast" role="status" hidden></div>
+      <section id="fishing" class="panel" hidden aria-label="Fishing"></section>
+      <dialog aria-labelledby="title"><div id="sheet"></div></dialog>
+      <div id="transition" hidden></div>
+      <div id="load" role="status"><strong>Cozy Cove</strong><span>Opening your island…</span></div>
+    </main>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

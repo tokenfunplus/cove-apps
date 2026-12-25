@@ -1,0 +1,25 @@
+#music-controls {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 7px 12px;
+  margin: 12px 0 16px;
+  padding: 10px 0;
+  border-block: 1px solid var(--edge);
+}
+#music-controls button { font-size: 13px; padding: 6px 9px; }
+#music-controls button[aria-pressed="true"] { color: var(--gold); }
+#music-controls > small { line-height: 1.35; overflow-wrap: anywhere; }
+#music-controls label {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(60px, 140px) 4ch;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--muted);
+}
+#music-volume { min-width: 0; width: 100%; margin: 0; height: 24px; accent-color: var(--gold); }
+#music-volume:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+#music-controls output { font-variant-numeric: tabular-nums; }
+#music-controls small[role="status"] { grid-column: 1 / -1; color: var(--gold); }

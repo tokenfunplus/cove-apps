@@ -1,0 +1,303 @@
+:root {
+  --bg: #f5f1ed;
+  --paper: #fff9ef;
+  --ink: #262b43;
+  --muted: #696473;
+  --line: #cec4bd;
+  --accent: #a33727;
+  --cta: #313955;
+  --oncta: #fff7e7;
+  --focus: #b95037;
+  --danger: #aa382d;
+}
+html[data-cove-theme="dark"] {
+  --bg: #191c2b;
+  --paper: #25293d;
+  --ink: #fff4df;
+  --muted: #ccc3cc;
+  --line: #535268;
+  --accent: #f69c81;
+  --cta: #e4c7ab;
+  --oncta: #2a2734;
+  --focus: #ffad92;
+  --danger: #f09c91;
+}
+.mark {
+  border-radius: 50%;
+  background: #b4442e;
+  color: white;
+}
+.ticket {
+  display: grid;
+  grid-template-columns: 0.94fr 1.06fr;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+.scene {
+  position: relative;
+  isolation: isolate;
+  min-height: 332px;
+}
+.scene img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 43% 53%;
+}
+.scene-title {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 45px 24px 16px;
+  background: linear-gradient(transparent, #101729d9);
+  color: #fff2d6;
+}
+.scene-title span {
+  font:
+    600 clamp(30px, 3vw, 48px) / 1.05 "Hiragino Mincho ProN",
+    "Songti SC",
+    serif;
+  letter-spacing: 0.11em;
+}
+.scene-title p {
+  font:
+    italic 15px Georgia,
+    serif;
+  margin-top: 5px;
+}
+.practice {
+  padding: clamp(20px, 3vw, 42px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  border-left: 2px dashed var(--line);
+  min-width: 0;
+}
+.practice .strip {
+  margin: 0;
+}
+.guide {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.practice h1 {
+  font:
+    500 clamp(24px, 3.8vw, 55px) / 1.15 "Hiragino Mincho ProN",
+    Georgia,
+    "Songti SC",
+    serif;
+  letter-spacing: -0.025em;
+  margin: 0.24em 0;
+}
+.practice #face {
+  height: 195px;
+  overflow: auto;
+  align-content: center;
+  padding: 12px 2px;
+  overflow-wrap: anywhere;
+}
+.practice #face:focus-visible {
+  outline: 2px solid var(--focus);
+}
+#answer-face {
+  color: var(--accent);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.rail {
+  display: flex;
+  gap: 8px;
+  align-items: end;
+  border-top: 1px dashed var(--line);
+  padding-top: 13px;
+  min-height: 52px;
+}
+.rail button {
+  min-height: 36px;
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.search input {
+  height: 32px;
+}
+.candidate {
+  padding: 12px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+}
+.inline .saved-body {
+  background: var(--paper);
+  padding: 8px 12px;
+  border-left: 4px solid var(--accent);
+}
+.inline .saved-body h2 {
+  font-family: "Hiragino Mincho ProN", Georgia, serif;
+}
+.inline .saved-body p {
+  color: var(--accent);
+}
+@media (max-width: 650px) {
+  .ticket {
+    grid-template-columns: 1fr;
+  }
+  .scene {
+    min-height: 0;
+    height: clamp(104px, 30vw, 178px);
+  }
+  .scene img {
+    object-position: 47% 62%;
+  }
+  .scene-title {
+    padding: 20px 14px 10px;
+  }
+  .scene-title span {
+    font-size: 24px;
+  }
+  .scene-title p {
+    font-size: 12px;
+    margin: 0;
+  }
+  .practice {
+    border-left: 0;
+    border-top: 2px dashed var(--line);
+    padding: 15px;
+  }
+  .practice #face {
+    height: 151px;
+  }
+  .practice h1 {
+    font-size: 1.8rem;
+  }
+  .search {
+    flex: 1 1 110px;
+  }
+  .search input {
+    flex: 1;
+    width: 0;
+  }
+  .rail button {
+    flex: 1;
+  }
+  .titleline .actions {
+    gap: 5px;
+  }
+}
+.snapshot {
+  display: grid;
+  grid-template-columns: clamp(55px, 16%, 115px) minmax(0, 1fr);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.snapshot > img {
+  width: 100%;
+  height: 100%;
+  min-height: 100px;
+  object-fit: cover;
+}
+.inline .saved-body {
+  border: 0;
+  padding: 10px;
+  min-height: 112px;
+}
+.inline .saved-body h2 {
+  line-height: 1.2;
+}
+.inline .cardnav {
+  min-height: 32px;
+}
+
+html[data-cove-surface="panel"] .scene {
+  height: 95px;
+  min-height: 0;
+}
+html[data-cove-surface="panel"] .practice {
+  padding: 12px;
+}
+html[data-cove-surface="panel"] #face {
+  height: 150px;
+}
+
+.inline main {
+  max-width: 880px;
+  padding: 15px;
+}
+.inline .cardnav {
+  margin: 10px 0;
+}
+.inline .snapshot {
+  grid-template-columns: clamp(100px, 29%, 240px) minmax(0, 1fr);
+  border-radius: 6px;
+}
+.inline .snapshot > img {
+  height: 211px;
+  min-height: 0;
+}
+.inline .saved-body {
+  height: 211px;
+  max-height: none;
+  padding: clamp(14px, 3vw, 27px);
+  align-content: center;
+}
+.inline .saved-body h2 {
+  font-size: clamp(21px, 4.8vw, 36px);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+.inline .saved-body #body {
+  font-size: clamp(15px, 2.5vw, 19px);
+}
+.inline .saved-body .companion {
+  font:
+    italic 0.93rem/1.4 Georgia,
+    "Songti SC",
+    serif;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.inline .companion:empty {
+  display: none;
+}
+.inline .saved-body .muted {
+  display: block;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 420px) {
+  .inline main {
+    padding: 10px;
+  }
+  .inline .snapshot {
+    grid-template-columns: clamp(55px, 20%, 90px) minmax(0, 1fr);
+  }
+  .inline .saved-body {
+    padding: 11px;
+  }
+  .inline .brand {
+    font-size: 13px;
+  }
+}
+.search > span {
+  flex: none;
+  white-space: nowrap;
+}
+
+#share-dialog .tabs {
+  gap: 3px;
+}
+#share-help {
+  color: var(--accent);
+}
+.source-caption {
+  color: var(--muted);
+  border-left: 2px solid var(--accent);
+  padding-left: 9px;
+  font-size: 0.85rem;
+}

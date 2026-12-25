@@ -1,0 +1,12 @@
+{
+  "channel": "stable",
+  "host_version": "0.1.0-beta.18",
+  "category": "Utilities",
+  "artwork": "diff",
+  "features": [
+    "Search changes in text, code and tables, and compare CSV records by their first column",
+    "Save review decisions, restore earlier drafts and check the result against either input before export",
+    "Review edits beside Chat and revisit the exact excerpts attached to a conversation"
+  ],
+  "sections": ["Find changes", "Review edits", "Check the result", "Saved selection"]
+}

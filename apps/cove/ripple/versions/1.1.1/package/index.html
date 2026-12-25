@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>一池漆 · Ripple</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="/cove-sdk.js"></script>
+    <link rel="stylesheet" href="cove-controls.css">
+    <script src="cove-controls.js" defer></script>
+  </head>
+  <body>
+    <svg id="shade" viewBox="0 0 440 250" aria-hidden="true">
+      <path
+        d="M372 -15 Q315 29 191 55 L45 95 L186 50 L294 18 L350 -15Z M181 53 Q131 45 28 176 Q145 104 181 53 M209 46 Q180 74 176 187 Q220 94 209 46 M256 32 Q277 50 322 125 Q326 59 256 32 M291 26 Q313 27 433 76 Q373 21 291 26 M107 76 Q57 86 30 112 Q100 109 107 76 M205 43 Q147 7 64 42 Q143 42 205 43 M247 32 Q240 71 241 113 Q269 65 247 32Z"
+      />
+    </svg>
+    <main>
+      <header>
+        <div class="brand">
+          <svg class="seal" viewBox="0 0 44 44">
+            <rect x="1" y="1" width="42" height="42" rx="7" fill="currentColor" />
+            <g fill="none" stroke="#fff7e5" stroke-width="2.1" stroke-linecap="round">
+              <path
+                d="M4 22Q11 16 20 20T39 18 M4 28 Q11 22 20 26T39 24 M4 34 Q11 28 20 32T39 30 M17 15Q24 8 34 12Q31 17 26 16"
+              />
+            </g>
+          </svg>
+          <h1 data-i="name"></h1>
+          <small data-i="tag"></small>
+          <button id="season" data-t="seasons" data-icon="petal"><span></span></button>
+          <button id="serial" hidden data-t="story"></button>
+        </div>
+
+        <nav>
+          <label id="framing" hidden
+            ><span data-i="scale"></span
+            ><input
+              id="scale"
+              type="range"
+              min="38"
+              max="96"
+              step="1"
+              value="82"
+              data-t="scale"
+            /><output for="scale" id="scaleValue">82%</output></label
+          >
+          <button id="remount" hidden class="outlined" data-icon="switch" data-i="remount"></button>
+          <button hidden id="duet" data-icon="hearts" data-t="romance">
+            <span data-i="romance"></span>
+          </button>
+          <button id="twin" data-i="pair" class="outlined"></button>
+          <button id="today" data-t="luck">
+            <span class="swatches"></span><span data-i="luck"></span
+            ><span class="mini-luck" data-i="shortLuck"></span>
+          </button>
+          <button id="gallery" data-t="gallery" data-icon="gallery">
+            <span data-i="gallery"></span>
+          </button>
+          <button id="sound" data-icon="audio" data-t="audio"></button>
+          <button id="help" data-icon="info" data-t="help"></button>
+        </nav>
+      </header>
+      <article id="studio">
+        <div class="palette">
+          <div id="wellWrapper" style="display: contents">
+            <div id="colors" style="display: contents"></div>
+            <button id="more" data-t="palette">+</button>
+          </div>
+        </div>
+        <div class="frame">
+          <div class="water">
+            <canvas
+              id="pool"
+              tabindex="0"
+              width="960"
+              height="640"
+              data-t="pool"
+              role="application"
+            ></canvas
+            ><canvas id="mask"></canvas>
+          </div>
+        </div>
+
+        <aside>
+          <button id="blank" data-t="objects"><canvas width="460" height="644"></canvas></button>
+          <button id="choose" class="outlined" data-trail="down"></button>
+        </aside>
+        <div id="message" role="status"></div>
+      </article>
+      <section id="art" hidden>
+        <div class="caption">
+          <button id="label" data-trail="pencil"></button>
+          <button id="insight" data-t="story"><span></span></button>
+        </div>
+        <div class="artwork">
+          <canvas id="reveal" data-t="gleam"></canvas><button id="skip" hidden data-i="skip"></button>
+        </div>
+        <div class="seg" id="variant"></div>
+      </section>
+      <section id="galleryView" hidden>
+        <div class="between">
+          <button data-i="studio" data-icon="left" id="leave"></button>
+          <h2 data-i="gallery"></h2>
+          <span id="count" class="sm"></span>
+        </div>
+        <div id="shelf"></div>
+      </section>
+      <footer id="footPaint">
+        <div class="flex">
+          <button data-icon="undo" data-t="undo" id="undo"></button
+          ><button data-icon="redo" data-t="redo" id="redo"></button
+          ><button data-icon="clear" data-t="clear" id="clear"></button>
+        </div>
+        <div class="tools">
+          <button data-icon="drop" data-i="drop" id="drop"></button
+          ><button data-icon="comb" data-i="comb" id="comb"></button
+          ><button data-icon="swirl" data-i="swirl" id="swirl"></button>
+        </div>
+        <div class="flex">
+          <button id="kind" class="outlined" data-trail="down"></button
+          ><button class="button" data-i="dip" data-trail="arrow" id="dip"></button>
+        </div>
+      </footer>
+      <footer id="footDip" hidden>
+        <button id="back" data-icon="left" data-i="back"></button
+        ><button id="grip"><i id="progress"></i><span data-i="grip"></span></button>
+        <div class="flex">
+          <button id="restart" data-icon="undo" data-t="restart" hidden></button
+          ><span id="dip-info" class="sm"></span>
+        </div>
+      </footer>
+
+      <footer id="footResults" hidden>
+        <div class="flex">
+          <button id="edit" data-icon="left"></button
+          ><button id="redoDip" data-icon="undo" data-t="redoDip"></button
+          ><button id="remove" data-icon="trash" data-t="remove"></button>
+        </div>
+        <div class="flex middle">
+          <button id="sign" data-icon="stamp" data-i="sign"></button
+          ><button id="replay" data-icon="play" data-i="replay"></button
+          ><button id="share" data-icon="share" data-i="share" hidden></button>
+        </div>
+        <div class="flex">
+          <button id="collect" class="outlined" data-icon="heart"></button
+          ><button id="save" class="button" data-i="save" data-trail="save"></button>
+        </div>
+      </footer>
+      <footer id="galleryFoot" hidden>
+        <button id="prev" data-icon="left" data-i="prev"></button
+        ><span class="sm" id="pageNumber"></span
+        ><button id="next" data-i="next" data-trail="arrow"></button>
+      </footer>
+    </main>
+    <button id="conflict" hidden data-i="conflict"></button>
+    <div id="toast" role="status"></div>
+    <dialog id="pop" aria-labelledby="heading">
+      <div class="between">
+        <h2 id="heading"></h2>
+        <button id="close" data-icon="close" data-t="close"></button>
+      </div>
+      <div id="contents"></div>
+    </dialog>
+    <script src="labels.js"></script>
+    <script src="store.js"></script>
+    <script src="lacquer.js"></script>
+    <script src="objects.js"></script>
+    <script src="recipe.js"></script>
+    <script src="print.js"></script>
+    <script src="optics.js"></script>
+    <script src="lift.js"></script>
+    <script src="calendar.js"></script>
+    <script src="impressions.js"></script>
+    <script src="replay.js"></script>
+    <script src="poster.js"></script>
+    <script src="studio.js"></script>
+    <script src="rituals.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

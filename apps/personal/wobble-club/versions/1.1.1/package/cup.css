@@ -1,0 +1,168 @@
+/* Event tickets, control feedback and the cup scorecard. */
+#hud button.eventTitle{
+  background:var(--lemon) var(--grain);font:400 2.48cqw/1.2 var(--big);
+  min-width:16.4cqw;padding:.04em .78em .15em;gap:.42em;
+  clip-path:polygon(0 3%,100% 0,96% 50%,100% 95%,1% 100%,4% 50%);box-shadow:none;
+}
+:lang(zh-CN) #hud button.eventTitle{font:900 2cqw/1.5 system-ui}
+#hud .eventTitle i{width:.3em;height:.3em;box-shadow:.4em 0,0 .4em,.4em .4em;background:currentColor;font-size:.7em;margin:0 .4em .26em 0}
+#hud button.skew.cupTab{background:var(--ink) var(--grain);color:var(--paper);rotate:1.8deg}
+#hud button.cupTab svg,#press .scoreCard h2 svg,#press .rounds [data-act=cup] svg{color:var(--ink);background:var(--lemon);border-radius:50%;padding:.1em}
+#hud button.skew{white-space:nowrap}
+#hud .pad{position:relative}
+#hud .pad.charging:before,#hud .pad.charging:after{
+  content:"";position:absolute;top:-.08em;height:.1em;border-radius:10px;pointer-events:none;
+  width:52%;left:24%;background:var(--ink);box-shadow:0 0 0 .034em var(--paper)
+}
+#hud .pad.charging:after{background:var(--lemon);box-shadow:none;transform:scaleX(var(--charge,0));transform-origin:left}
+#hud .pad.release:after{background:#62f3a2}
+#hud .pad.release kbd{background:#67f7a1}
+#arena #hud .pad.late kbd{background:#ff835f;color:var(--ink)}
+#hud .pad.release span{color:#0c5132}
+#sheet .trait{margin:16px 0 0;font:700 14px/1.45 system-ui;color:#1f4381}
+#sheet .assign{margin-top:10px}
+#sheet[data-page=events]{width:min(94vw,940px);padding:25px}
+.program{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+#sheet .program button{display:grid;gap:8px;padding:6px 6px 12px;background:#fffaf0;min-width:0;font-size:clamp(20px,2.4vw,30px)}
+#sheet .program button[aria-pressed=true]{background:var(--lemon)}
+.program canvas{width:100%;border-radius:4px}
+#track{position:absolute;top:.67cqw;left:30%;width:48%;filter:drop-shadow(0 .15cqw .16cqw #64292040)}
+.cupRace .meter{display:none}
+.cupRace #callout{top:7.85cqw}
+#press .controls{gap:12px}
+.mediaActions{display:flex;gap:11px;grid-column:1/-1}
+#press .mediaActions button{flex:1;padding:.48em .2em;font-size:20px;white-space:nowrap}
+:lang(zh-CN) #press .mediaActions button{font-size:16px}
+#press button.movie{background:var(--ink);color:var(--paper);grid-column:1/-1}
+.cupStage{
+  display:flex;align-items:center;justify-content:center;min-height:100%;gap:4vw;
+  padding:20px 10px;font:600 16px/1.4 system-ui;color:var(--ink)
+}
+.scoreCard{
+  display:grid;gap:13px;position:relative;rotate:-.65deg;
+  padding:30px;width:min(94vw,660px);background:var(--paper) var(--grain)
+}
+#press .scoreCard .circle{position:absolute;z-index:1;top:23px;left:22px;rotate:-6deg}
+.scoreCard h2{
+  display:flex;gap:.25em;justify-content:center;align-items:center;margin:0 auto;
+  font:400 52px/.96 var(--big);text-transform:uppercase;color:var(--red);rotate:-2deg
+}
+:lang(zh-CN) .scoreCard h2{font:900 35px/1.2 system-ui}
+.details{font-size:14px;letter-spacing:.02em}
+.route{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch;margin:0;padding:0;gap:5px}
+.route li{display:flex;gap:.36em;align-items:center;justify-content:center;background:#f3ddbb;padding:.37em .3em;list-style:none;
+  font:400 25px/1.08 var(--big);text-transform:uppercase;border-radius:4px}
+.route b,.entrant b{font:400 22px/1.16 var(--big);color:var(--paper);background:var(--ink);padding:0 .28em;border-radius:4px;rotate:-3deg}
+.route .live{background:var(--lemon)}
+.route .over{background:#c2e7d4}
+.route .over b{font:900 14px/1.42 system-ui}
+:lang(zh-CN) .route li{font:800 16px/1.4 system-ui}
+.entrants{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:4px}
+.entrant{--slot:var(--lemon);position:relative;padding:6px 5px 11px;border:2px solid var(--ink);border-radius:9px;background:linear-gradient(165deg,var(--slot) 0%,#fff8ed 89%)}
+.entrant.slot1{--slot:#a7b2ff}
+.entrant.slot2{--slot:#ff9eae}
+.entrant.slot3{--slot:#6cd0bf}
+.entrant b{position:absolute;left:6px;top:6px;font-size:19px}
+.entrant canvas{width:100%;display:block}
+.entrant strong,.entrant small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.entrant strong{font:900 20px/1.25 system-ui}
+.entrant small{font-size:12px;margin-top:3px}
+.entrants.sorted{grid-template-columns:1fr;gap:7px}
+.sorted .entrant{display:flex;align-items:center;gap:11px;border:0;text-align:left;padding:3px 16px 3px 12px;background:linear-gradient(105deg,var(--slot) 0 14%,#fffbef 14.2%);box-shadow:0 2px 2px #a7644133}
+.sorted .entrant b{position:static;flex:none}
+.sorted .entrant em{font:400 32px/1 var(--big);min-width:22px}
+.sorted .entrant canvas{width:63px;flex:none}
+.sorted .entrant div{flex:1;min-width:0}
+.sorted .tally{font:400 33px/1 var(--big);min-width:76px;text-align:right}
+:lang(zh-CN) .sorted .tally{font:900 21px/1 system-ui}
+.gain{font:900 15px system-ui;color:#20634a}
+.scoreCard p{font-size:15px;margin:2px 0;line-height:1.45}
+.cupActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#press .cupActions button{background-color:var(--lemon);min-height:42px;padding:.33em}
+#press .cupActions button.primary{background-color:var(--red);grid-column:1/-1;font-size:32px}
+:lang(zh-CN) #press .cupActions button.primary{font-size:21px;line-height:1.35}
+.finals .scoreCard{width:min(47vw,560px)}
+.souvenir{display:grid;justify-items:center;gap:12px}
+.souvenir label{display:flex;align-items:center;gap:7px;min-height:36px;padding:5px 14px;background:var(--paper);border-radius:7px;font:800 15px system-ui;cursor:pointer}
+#cupNames{width:20px;height:20px;accent-color:var(--ink);margin:0}
+.souvenir canvas{display:block;width:min(43vw,calc((100dvh - 102px)*.833));rotate:1.4deg;filter:var(--shadow)}
+.party{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.party i{position:absolute;top:-20px;width:9px;height:21px;background:#ec3635;animation:rainDown 2s ease-in forwards}
+.party i:nth-child(2n){background:var(--lemon);height:13px}
+.party i:nth-child(3n){background:#5b81eb}
+.party i:nth-child(5n){background:#31b395}
+@keyframes rainDown{to{translate:40px 110vh;rotate:790deg}}
+@media(max-aspect-ratio:6/5) {
+  #hud button.eventTitle,:lang(zh-CN) #hud button.eventTitle{font-size:5.1cqw;line-height:1.45;min-width:42cqw}
+  #hud .pad.charging:before,#hud .pad.charging:after{top:.24em;height:.14em}
+  #track{top:calc(50% - 49cqw);width:90%;left:5%}
+  .cupRace #callout{top:calc(50% + 31cqw)}
+}
+@media(min-aspect-ratio:1/2) and (max-aspect-ratio:6/5) {
+  #hud button.eventTitle,:lang(zh-CN) #hud button.eventTitle{font-size:3.1cqw;min-width:27cqw}
+  #track{top:calc(50% - 46cqw)}
+}
+@media(max-aspect-ratio:3/5) {
+  .lobby .menu{width:96%;gap:3cqw}
+  .lobby #hud .menu button.skew:not(.primary){width:30%;font-size:5.35cqw;padding-inline:.12em}
+  :lang(zh-CN) .lobby #hud .menu button.skew:not(.primary){font-size:4.08cqw}
+}
+@media(min-aspect-ratio:3/5) and (max-aspect-ratio:6/5){
+  .lobby #hud .menu button.skew:not(.primary){min-width:19cqw;font-size:3.6cqw;padding-inline:.4em}
+  .lobby #hud .menu button.primary.skew{min-width:25cqw;font-size:4.8cqw}
+  :lang(zh-CN) .lobby #hud .menu button.skew:not(.primary){font-size:3.1cqw}
+  :lang(zh-CN) .lobby #hud .menu button.primary.skew{font-size:3.95cqw}
+  #track{top:calc(50% - 43cqw);width:78%;left:11%}
+}
+@media(min-aspect-ratio:4/5) and (max-aspect-ratio:6/5){
+  #track{top:calc(50% - 33cqw);width:58%;left:21%}
+  .cupRace #callout{top:calc(50% - 24cqw);font-size:2.8cqw}
+}
+@media(max-width:820px){
+  .program{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cupStage{flex-direction:column;gap:18px}
+  .cupStage .scoreCard,.cupStage.finals .scoreCard{width:min(96vw,595px);rotate:0deg}
+  .souvenir canvas{width:min(94vw,550px);rotate:0deg}
+}
+@media(max-width:700px),(max-aspect-ratio:1/1){
+  #press .controls{gap:10px}
+}
+@media(max-width:540px){
+  #sheet[data-page=events]{padding:24px 16px}
+  #sheet .program button,:lang(zh-CN) #sheet .program button{font-size:16px}
+  .scoreCard{padding:23px 18px;gap:12px}
+  .scoreCard h2{font-size:36px}
+  :lang(zh-CN) .scoreCard h2{font-size:24px}
+  #press .scoreCard button.circle{top:20px;left:15px;font-size:21px}
+  .route li{flex-direction:column;gap:5px;font-size:18px}
+  :lang(zh-CN) .route li{font-size:13px}
+  .route b{font-size:16px}
+  .entrants{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .entrant canvas{width:88px;margin:auto}
+  .entrant strong{font-size:16px}
+  .entrant small{font-size:11px}
+  .sorted .entrant{gap:5px;padding:4px 7px;background:linear-gradient(103deg,var(--slot) 0 18%,#fffbef 18.5%)}
+  .sorted .entrant b{font-size:15px}
+  .sorted .entrant em{font-size:27px;min-width:16px}
+  .sorted .entrant canvas{width:46px}
+  .sorted .tally{font-size:24px;min-width:49px}
+  :lang(zh-CN) .sorted .tally{font-size:16px}
+  .scoreCard p,.gain{font-size:13px}
+  .cupActions{gap:11px}
+  #press .cupActions button.primary{font-size:24px}
+  :lang(zh-CN) #press .cupActions button.primary{font-size:18px}
+}
+@media(max-height:630px) and (min-width:700px){
+  .scoreCard{padding:20px;gap:9px}
+  .sorted .entrant canvas{width:46px}
+  .scoreCard h2{font-size:34px}
+  #press .controls{gap:8px}
+}
+@media(min-aspect-ratio:6/5) {
+  .meet:is([data-discipline=jump],[data-discipline=metro],[data-discipline=runway],[data-discipline=hotpot]) #callout{
+    top:10.1cqw;left:2.4cqw;translate:0;max-width:22cqw;
+    white-space:normal;line-height:1.25;text-align:center;font-size:1.65cqw
+  }
+}
+#arena.takeoff #callout{background:var(--lemon);color:var(--ink);font-weight:900}
+#arena.takeoff #hud button.pad.charging:not(.release) kbd{outline:.07em solid var(--paper)}

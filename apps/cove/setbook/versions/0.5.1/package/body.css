@@ -1,0 +1,323 @@
+.bd-page {
+  container: measurements / inline-size;
+}
+.bd-page .page-head,
+.pr-root .page-head {
+  margin-bottom: 8px;
+}
+.bd-page h2 {
+  font-size: 1.12rem;
+  letter-spacing: -0.025em;
+}
+.bd-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(285px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.bd-grid > * {
+  min-width: 0;
+}
+.bd-trends.panel {
+  padding: 26px;
+  scroll-margin-top: calc(var(--nav) + 16px);
+}
+.bd-labels {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.bd-labels .chip {
+  flex-shrink: 0;
+  overflow-wrap: anywhere;
+}
+.bd-reading {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin-top: 26px;
+}
+.bd-reading b {
+  font-size: clamp(2.5rem, 6cqi, 4.2rem);
+  color: var(--action);
+  font-family: var(--number);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.bd-reading span {
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+.bd-trends .pr-plot {
+  margin-top: 22px;
+}
+.bd-trends .pr-graph {
+  min-height: clamp(144px, 20cqi, 238px);
+}
+.bd-compare {
+  border-top: 1px solid var(--line);
+  margin-top: 22px;
+  padding-top: 18px;
+}
+.bd-means {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 8px;
+}
+.bd-means b {
+  display: block;
+  font-family: var(--number);
+  font-size: clamp(1.1rem, 2.5cqi, 1.6rem);
+  letter-spacing: -0.03em;
+  margin: 4px 0;
+}
+.bd-photos.panel {
+  background: var(--blue);
+  color: var(--paper);
+}
+.bd-photos .pr-caption {
+  margin: 16px 0;
+  color: var(--paper);
+}
+.bd-photos .between svg {
+  color: var(--navy);
+  background: var(--gold);
+  box-sizing: content-box;
+  padding: 7px;
+  border: 2px solid currentColor;
+  border-radius: 9px;
+  transform: rotate(5deg);
+}
+.bd-photos .btn:not(.primary) {
+  color: var(--ink);
+}
+.bd-last .pr-line:last-child {
+  padding-bottom: 0;
+}
+.bd-last h2,
+.bd-log h2 {
+  margin-bottom: 9px;
+}
+.bd-empty {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 16px;
+  padding: 52px 30px;
+}
+.bd-empty p {
+  max-width: 340px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.bd-icon {
+  width: 70px;
+  height: 70px;
+  color: var(--navy);
+  background: var(--accent);
+  display: grid;
+  place-items: center;
+  position: relative;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px var(--ink);
+  border-radius: 14px;
+  transform: rotate(-4deg);
+}
+.bd-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+#bd-editor {
+  container: bodyEditor / inline-size;
+}
+#bd-editor[data-saving] {
+  pointer-events: none;
+  opacity: 0.7;
+}
+#bd-editor label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  min-width: 0;
+}
+#bd-editor label span {
+  color: var(--action);
+  font-weight: 650;
+  margin-left: 2px;
+}
+#bd-editor input,
+#bd-editor textarea {
+  display: block;
+  margin-top: 5px;
+  font-size: 1rem;
+  font-weight: 450;
+  border-radius: 8px;
+  scroll-margin-block: 10px 84px;
+}
+.bd-fields input:invalid {
+  border-color: var(--red);
+}
+.bd-save-row {
+  position: sticky;
+  bottom: -9px;
+  z-index: 1;
+  background: var(--panel);
+  box-shadow: 0 24px 0 var(--panel);
+  border-top: 1.5px solid var(--ink);
+  padding: 10px 0 3px;
+}
+.bd-save-row .btn.primary {
+  flex: 1;
+  min-height: 45px;
+}
+.bd-save-row .btn.danger {
+  min-height: 43px;
+}
+.bd-fields label:first-child input {
+  border-color: var(--action);
+  font-weight: 700;
+}
+#bd-editor input[type='date'] {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+}
+.bd-custom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 0.8fr) auto;
+  align-items: end;
+  gap: 8px;
+  margin-bottom: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  scroll-margin-block: 12px 84px;
+}
+.bd-custom .icon-btn {
+  height: 44px;
+}
+.bd-picture {
+  max-width: 100%;
+  max-height: 48vh;
+  object-fit: contain;
+  border-radius: 12px;
+  display: block;
+  margin: 0 auto;
+}
+#bd-photo:not(:empty) {
+  margin-bottom: 14px;
+}
+#bd-comparison {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 12px;
+}
+.bd-frame {
+  display: grid;
+  gap: 9px;
+  text-align: center;
+  align-content: start;
+}
+.bd-frame [data-frame] {
+  height: clamp(160px, 56vw, 45vh);
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--soft);
+  color: var(--muted);
+}
+.bd-frame .bd-picture {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+}
+.bd-frame .between {
+  gap: 3px;
+  font-size: 0.84rem;
+}
+.bd-frame .pr-wrap {
+  justify-content: center;
+  gap: 4px;
+}
+@container measurements (max-width:710px) {
+  .bd-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bd-page .panel {
+    padding: 17px;
+  }
+  .bd-empty.panel {
+    padding: 34px 18px;
+  }
+  .bd-means {
+    gap: 7px;
+  }
+  .bd-means b {
+    font-size: 1rem;
+  }
+}
+@container bodyEditor (max-width:380px) {
+  .bd-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .bd-custom {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+  .bd-custom label:first-child {
+    grid-column: 1/-1;
+  }
+  #bd-editor input,
+  #bd-editor textarea {
+    font-size: 16px;
+  }
+  #bd-editor [data-action='bd-add-field'] {
+    width: 100%;
+    min-height: 42px;
+  }
+}
+
+.bd-page h2 {
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+:root:not([data-theme='dark']) .bd-reading b {
+  text-shadow: 2px 2px var(--gold);
+}
+
+.bd-reading span {
+  font-weight: 800;
+}
+
+.bd-means > div + div {
+  border-left: 1px solid var(--line);
+  padding-left: clamp(5px, 1cqi, 12px);
+}
+
+.bd-icon::before,
+.bd-icon::after {
+  content: '';
+  position: absolute;
+  width: 38px;
+  height: 5px;
+  background: var(--action);
+  box-shadow:
+    0 -8px var(--red),
+    0 8px var(--gold);
+  transform: skewX(-16deg);
+  right: calc(100% + 14px);
+}
+
+.bd-icon::after {
+  right: auto;
+  left: calc(100% + 14px);
+}

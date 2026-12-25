@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script src="/cove-sdk.js"></script>
+  <title>PageSkiff · PDF</title>
+  <link rel="stylesheet" href="desk.css">
+  <link rel="stylesheet" href="cove-controls.css">
+  <script src="compat.js" defer></script>
+  <script src="pdf-lib.min.js" defer></script>
+  <script src="jszip.min.js" defer></script>
+  <script src="pdf.worker.js" defer></script>
+  <script src="pdf.js" defer></script>
+  <script src="fonts0.js" defer></script>
+  <script src="fonts1.js" defer></script>
+  <script src="fonts2.js" defer></script>
+  <script src="fonts3.js" defer></script>
+  <script src="samples.js" defer></script>
+  <script src="languages.js" defer></script>
+  <script src="labels.js" defer></script>
+  <script src="engine.js" defer></script>
+  <script src="workflow.js" defer></script>
+  <script src="marks.js" defer></script>
+  <script src="reading.js" defer></script>
+  <script src="desk.js" defer></script>
+  <script src="cove-controls.js" defer></script>
+</head>
+<body>
+<div id="desk">
+  <header>
+    <button id="menu" class="mobile" aria-label="Open sidebar" aria-expanded="false" aria-controls="sidebar" data-icon="menu"></button>
+    <div class="brand">
+      <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" fill="#116454" rx="11"/>
+        <path fill="#fff9e9" d="M19 6v17H7zM5 25h30l-6 7H12z"/>
+        <path fill="#94d5bd" d="M21.5 11 33 23H21.5z"/>
+        <path fill="#ffc07c" d="M12 32h17l6-7z"/>
+      </svg>PageSkiff
+    </div>
+    <span class="descriptor">PDF</span>
+    <span class="grow"></span>
+    <label class="language" data-icon="globe"><select id="language" aria-label="Language" title="Language"></select></label>
+    <button class="framed" data-icon="tools" id="tools" aria-label="All tools"><span>All tools</span><kbd id="shortcut">⌘ K</kbd></button>
+    <button id="add" class="framed" data-icon="insert" title="Add files" aria-label="Add files"><span>Add files</span></button>
+    <button class="primary" data-icon="save" id="export">Export</button>
+  </header>
+  <section id="area">
+    <aside id="sidebar">
+      <nav aria-label="Workspace">
+        <button id="all" data-icon="grid">All pages<b></b></button>
+        <button id="picked" data-icon="selected">Selected<b></b></button>
+      </nav>
+      <div class="sources"><h3>Source files</h3><span id="demoTag">Sample</span></div>
+      <div id="files"></div>
+      <div class="sources"><h3>Tools</h3></div>
+      <div id="categories"></div>
+      <div class="grow"></div>
+      <button id="reset" data-icon="restart">Clear workspace</button>
+      <button id="help" data-icon="key">Quick guide</button>
+    </aside>
+    <div id="shield"></div>
+    <main>
+      <section id="landing">
+        <div id="dropzone">
+          <div class="covers"><img id="cover1" alt=""><img id="cover2" alt=""></div>
+          <h1>Drop files here</h1>
+          <p>PDF · JPEG · PNG</p>
+          <button class="primary" data-icon="insert" id="pick">Choose files</button>
+          <button id="sample">Try sample files</button>
+          <p id="private">Files stay here until you choose to share.</p>
+        </div>
+        <div id="quick"></div>
+        <div id="importBox" hidden><strong>Receive a file from Cove</strong><span id="receipt"></span></div>
+      </section>
+      <div id="head">
+        <div class="heading"><h1>All pages</h1><span id="total"></span></div>
+        <div class="viewSwitch">
+          <button id="cards" data-icon="grid" title="Grid view" aria-label="Grid view"></button>
+          <button id="rows" data-icon="list" title="List view" aria-label="List view"></button>
+        </div>
+        <label id="searchBox" data-icon="search"><input id="search" type="search" placeholder="Find text in pages" aria-label="Find text in pages"><kbd>/</kbd><button id="endSearch" hidden data-icon="x" aria-label="Clear search"></button></label>
+      </div>
+      <div id="bar">
+        <label id="selectLabel"><input type="checkbox" id="selectAll" aria-label="Select all visible pages"><span id="selectName">Select all</span></label>
+        <button id="range" aria-label="Select odd or even pages" title="Select odd or even pages" data-icon="chevron"></button>
+        <i></i>
+        <button id="merge" title="Merge PDFs" aria-label="Merge PDFs" data-icon="stack"><span>Merge</span></button>
+        <button id="split" title="Split PDF" aria-label="Split PDF" data-icon="split"><span>Split</span></button>
+        <button id="extract" title="Extract pages" aria-label="Extract pages" data-icon="extract"><span>Extract</span></button>
+        <button id="move" title="Move to position" aria-label="Move" data-icon="move"><span>Move</span></button>
+        <button id="insert" title="Insert blank page" aria-label="Insert blank page" data-icon="insert"><span>Insert blank</span></button>
+        <button id="remove" title="Remove from workspace" aria-label="Remove" data-icon="trash"><span>Remove</span></button>
+        <span class="grow"></span>
+        <button id="undo" title="Undo" aria-label="Undo" data-icon="undo"></button>
+        <button id="redo" title="Redo" aria-label="Redo" data-icon="redo"></button>
+      </div>
+      <div id="scroll" aria-label="Workspace">
+        <div id="grid"></div>
+        <div id="none" hidden><h2></h2><p></p><button id="back" class="framed">Show all pages</button></div>
+      </div>
+      <footer>
+        <span id="status" role="status"></span><span id="hint"></span>
+        <div id="selection" hidden>
+          <button id="clear" data-icon="x" aria-label="Clear selection" title="Clear selection"></button>
+          <button id="reviewSelected"></button>
+          <button id="draft" data-icon="chat">Cove draft</button>
+        </div>
+      </footer>
+    </main>
+  </section>
+</div>
+<input hidden multiple id="input" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/jpeg,image/png">
+<div id="feedback" hidden><span role="status"></span><button id="reverse"></button></div>
+<dialog aria-labelledby="title">
+  <div class="dialogHeader"><h2 id="title"></h2><button id="close" aria-label="Close" data-icon="x"></button></div>
+  <div id="body"></div>
+  <div id="actions"></div>
+</dialog>
+</body>
+</html>

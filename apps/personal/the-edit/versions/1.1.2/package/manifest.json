@@ -1,0 +1,18 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "personal",
+  "app": "the-edit",
+  "name": "The Edit",
+  "description": "Explore 12 editorial stories, arrange 72 pieces and personal cutouts, style for the weather and plan your week.",
+  "version": "1.1.2",
+  "min_host_version": "0.1.0-beta.26",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "images.removeBackground"
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html"
+  }
+}

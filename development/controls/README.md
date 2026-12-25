@@ -15,3 +15,9 @@ node tests/diff-surfaces.mjs
 ```
 
 The first check covers dynamic controls, form reset, disabled options, keyboard navigation, file selection and modal behavior in five locales. The second opens the latest stable version of each App and inspects its initial surface. Pass App slugs as arguments to restrict the check. App-specific suites cover further workflows.
+
+## Release checks
+
+Keep system widgets out of all visible App surfaces, including inline cards, phone layouts and dynamically generated sheets. Use form fields for values and keyboard semantics. Present pickers with the App's own menu or a Cove trigger. Draw range tracks, thumbs, checks, radios and disclosures with the appropriate preset. Use hidden file inputs behind a styled action and leave the system file chooser to the host. Retain native modal focus containment with a themed surface and backdrop.
+
+The stable catalog test checks offline dependencies. The browser checks also exercise plan and meal editors, language and clearance pickers, receipt and screening dates, color selection, export size and multi-item inline cards. Run them on the new versions before publishing.

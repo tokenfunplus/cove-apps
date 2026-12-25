@@ -1,0 +1,23 @@
+{
+  "format": "cove.startup/1",
+  "steps": [
+    [
+      {
+        "sql": "CREATE TABLE collections(id TEXT PRIMARY KEY, title TEXT NOT NULL, body TEXT NOT NULL, revision INTEGER NOT NULL, updated INTEGER NOT NULL)",
+        "params": []
+      }
+    ],
+    [
+      {
+        "sql": "CREATE TABLE drafts(id TEXT PRIMARY KEY, title TEXT NOT NULL, body TEXT NOT NULL, updated INTEGER NOT NULL)",
+        "params": []
+      }
+    ],
+    [
+      {
+        "sql": "CREATE TABLE preferences(id TEXT PRIMARY KEY, value TEXT NOT NULL)",
+        "params": []
+      }
+    ]
+  ]
+}

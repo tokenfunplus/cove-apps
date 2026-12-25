@@ -1,0 +1,45 @@
+{
+  "format": "cove.startup/1",
+  "steps": [
+    [
+      {
+        "sql": "CREATE TABLE preferences(id INTEGER PRIMARY KEY CHECK(id = 1), pattern TEXT NOT NULL, minutes INTEGER NOT NULL)"
+      },
+      {
+        "sql": "CREATE TABLE practice(id TEXT PRIMARY KEY, finished INTEGER NOT NULL, pattern TEXT NOT NULL, minutes INTEGER NOT NULL)"
+      }
+    ],
+    [
+      {
+        "sql": "CREATE TABLE voice_preferences(id INTEGER PRIMARY KEY CHECK(id = 1), role TEXT NOT NULL, rate REAL NOT NULL)"
+      }
+    ],
+    [
+      {
+        "sql": "CREATE TABLE narration_preferences(id INTEGER PRIMARY KEY CHECK(id = 1), language TEXT NOT NULL, voices TEXT NOT NULL)"
+      }
+    ],
+    [
+      {
+        "sql": "ALTER TABLE narration_preferences ADD COLUMN rate REAL NOT NULL DEFAULT 0.8"
+      }
+    ],
+    [
+      {
+        "sql": "ALTER TABLE practice ADD COLUMN scene TEXT"
+      },
+      {
+        "sql": "ALTER TABLE practice ADD COLUMN theme TEXT"
+      },
+      {
+        "sql": "ALTER TABLE practice ADD COLUMN mood TEXT"
+      },
+      {
+        "sql": "CREATE INDEX practice_by_date ON practice(finished, id)"
+      },
+      {
+        "sql": "CREATE TABLE settings(id INTEGER PRIMARY KEY CHECK(id = 1), data TEXT NOT NULL)"
+      }
+    ]
+  ]
+}

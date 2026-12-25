@@ -1,0 +1,18 @@
+{
+  "format": "cove.startup/1",
+  "steps": [
+    [
+      {
+        "sql": "CREATE TABLE ripple_works(id TEXT PRIMARY KEY, title TEXT NOT NULL, created INTEGER NOT NULL, kind TEXT NOT NULL, pair INTEGER NOT NULL, body TEXT NOT NULL, preview TEXT)"
+      },
+      {
+        "sql": "CREATE TABLE ripple_draft(id INTEGER PRIMARY KEY, body TEXT NOT NULL)"
+      }
+    ],
+    [
+      {
+        "sql": "CREATE TABLE ripple_days(day TEXT PRIMARY KEY, seed INTEGER NOT NULL, slip TEXT)"
+      }
+    ]
+  ]
+}

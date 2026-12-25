@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Wobble Post</title>
+<link rel="stylesheet" href="club.css">
+<script src="/cove-sdk.js"></script>
+  <link rel="stylesheet" href="cove-controls.css">
+    <script src="cove-controls.js" defer></script>
+  </head><body class="inline">
+<div id="card" class="stock" hidden>
+<h1>The Wobble Post</h1>
+<select aria-label="Issue"></select>
+<img alt="Selected issue">
+<p></p>
+<button id="flip"></button>
+<button id="open" class="primary"></button>
+</div>
+<script>
+(async()=>{
+  await cove.ready
+  const $=s=>document.querySelector(s), zh=navigator.language.startsWith('zh')
+  const select=$('select'), image=$('img'), flip=$('#flip'), open=$('#open')
+  const items=cove.ui.getContext().snapshot?.items||[]
+  let index=0
+  function draw() {
+    const item=items[select.selectedIndex]
+    const views=item?.previews||[]
+    const url=views[index]?.image||item?.thumbnail||''
+    image.hidden=!/^data:image\/(webp|png);base64,/.test(url)
+    if(!image.hidden)image.src=url
+    flip.hidden=views.length<2
+    if(!flip.hidden)flip.textContent=views[1-index].label
+    $('p').textContent=item?.content||(zh?'暂无战报':'No results saved.')
+    open.textContent=zh?'在侧栏打开':'Open in panel'
+  }
+  items.forEach(item=>select.add(new Option(item.label)))
+  select.hidden=!items.length
+  select.onchange=()=>{index=0;draw()}
+  flip.onclick=()=>{index=1-index;draw()}
+  open.onclick=async()=>{
+    const id=items[select.selectedIndex]?.label.match(/^#(\d+)/)?.[1]
+    try {
+      if(id&&cove.supports('ui.openPanelWithDraft'))await cove.ui.openPanelWithDraft('Wobble #'+id)
+      else await cove.ui.openPanel()
+    } catch { $('p').textContent=zh?'请从应用列表打开':'Open Wobble Club from Apps.' }
+  }
+  draw()
+  $('#card').hidden=false
+  if(cove.supports('ui.setInlineHeight')) {
+    new ResizeObserver(()=>cove.ui.setInlineHeight(Math.ceil($('#card').offsetHeight)+8).catch(()=>{})).observe($('#card'))
+  }
+})()
+</script></body></html>

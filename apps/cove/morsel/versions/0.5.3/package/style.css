@@ -1,0 +1,1075 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --bg: #f5f6f1;
+  --card: #fff;
+  --edge: #dfe5db;
+  --ink: #172f27;
+  --sub: #566961;
+  --green: #15503f;
+  --pale: #eaf2e6;
+  --action: #fff;
+  --danger: #a33524;
+  color-scheme: light;
+  overscroll-behavior-x: none;
+  touch-action: pan-y pinch-zoom;
+}
+:root[data-cove-theme="dark"] {
+  --bg: #111d18;
+  --card: #1c2c25;
+  --edge: #35493e;
+  --ink: #eff6eb;
+  --sub: #b5c8bd;
+  --green: #cbef9e;
+  --pale: #304938;
+  --action: #133326;
+  --danger: #ffa99c;
+  color-scheme: dark;
+}
+body {
+  font:
+    14px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    system-ui,
+    sans-serif;
+  margin: 0;
+  overscroll-behavior-x: none;
+  background: var(--bg);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+main,
+.inner {
+  max-width: 1120px;
+  padding: clamp(12px, 3vw, 32px);
+  margin: auto;
+}
+header {
+  background: var(--card);
+  border-bottom: 1px solid var(--edge);
+}
+.inner,
+.row,
+.actions,
+nav,
+.logo,
+.energy,
+.hero,
+.tick,
+.chips,
+.entry,
+.meal {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.inner,
+.row,
+.hero {
+  justify-content: space-between;
+}
+.inner {
+  padding-block: 14px;
+}
+.logo {
+  font-size: 23px;
+  letter-spacing: -1px;
+}
+.logo img {
+  width: 37px;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  border-radius: 10px;
+  border: 1px solid var(--edge);
+  background: var(--card);
+  color: var(--ink);
+  min-width: 0;
+}
+button {
+  padding: 9px 14px;
+  cursor: pointer;
+  font-weight: 580;
+  font-size: 13px;
+}
+button:hover:not(:disabled) {
+  border-color: var(--green);
+}
+:focus-visible {
+  outline: 3px solid #8bbf78;
+  outline-offset: 2px;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+button.primary {
+  background: var(--green);
+  color: var(--action);
+  border-color: transparent;
+}
+button.soft,
+.active {
+  background: var(--pale);
+  color: var(--green);
+  border-color: transparent;
+}
+.danger,
+#issue {
+  color: var(--danger);
+}
+nav {
+  gap: 3px;
+}
+nav button,
+.link,
+.close {
+  border: 0;
+  background: transparent;
+  color: var(--sub);
+}
+nav button:hover,
+.link:hover,
+.close:hover,
+.meal:hover {
+  background: var(--pale);
+}
+.arrow,
+.close {
+  font-size: 21px;
+  line-height: 1.1;
+  padding: 8px 13px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(24px, 4vw, 34px);
+  letter-spacing: -1.2px;
+}
+h2 {
+  font-size: 20px;
+  letter-spacing: -0.5px;
+}
+h3 {
+  font-size: 16px;
+  margin-top: 15px;
+}
+.heading {
+  margin-bottom: 18px;
+}
+.sub,
+small,
+label,
+summary {
+  font-size: 13px;
+  color: var(--sub);
+}
+.sub {
+  display: block;
+}
+small {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 650;
+}
+p.sub {
+  margin: 8px 0 13px;
+}
+.card,
+.ingredient,
+.hero,
+.week,
+details {
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  background: var(--card);
+  padding: clamp(14px, 2.4vw, 25px);
+  min-width: 0;
+}
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  padding: 5px;
+  margin-bottom: 16px;
+}
+.week button {
+  background: none;
+  border-color: transparent;
+  color: var(--sub);
+  font-size: 12px;
+  padding: 6px 0;
+  position: relative;
+}
+.week b {
+  display: block;
+  color: var(--ink);
+  font-size: 17px;
+}
+.week .picked {
+  background: var(--pale);
+  color: var(--green);
+}
+.logged i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: var(--green);
+  border-radius: 50%;
+  bottom: 3px;
+  left: 48%;
+}
+.hero {
+  background: #123f33;
+  color: #f6fff1;
+  border: 0;
+  margin-block: 16px;
+  gap: 22px;
+  padding: clamp(18px, 3vw, 32px);
+}
+.hero small {
+  color: #c5daca;
+}
+.hero h2 {
+  font-size: 26px;
+}
+.energy {
+  gap: 22px;
+  color: #e5eee6;
+}
+.ring {
+  background: conic-gradient(#d8f895 var(--percent), #ffffff24 0);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: clamp(108px, 15vw, 166px);
+  aspect-ratio: 1;
+}
+.ring > div {
+  background: #123f33;
+  border-radius: 50%;
+  width: 86%;
+  aspect-ratio: 1;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-size: 12px;
+}
+.ring b {
+  font-size: clamp(23px, 3.2vw, 36px);
+  letter-spacing: -1px;
+  color: white;
+}
+.macros {
+  display: grid;
+  flex: 1;
+  gap: 13px;
+  max-width: 490px;
+  min-width: 210px;
+}
+.track {
+  height: 7px;
+  border-radius: 9px;
+  background: #ffffff27;
+  margin-top: 5px;
+  overflow: hidden;
+}
+.track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+.tone0 {
+  background: #d7f797;
+}
+.tone1 {
+  background: #ffcd84;
+}
+.tone2 {
+  background: #c8baff;
+}
+.ghost {
+  background: transparent;
+  color: #fff;
+  padding: 4px 9px;
+  margin-top: 6px;
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+  align-items: start;
+}
+.entry,
+.meal {
+  flex-wrap: nowrap;
+  text-align: left;
+  gap: 10px;
+  min-width: 0;
+}
+.entry {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.entry:last-child {
+  border: 0;
+}
+.meal {
+  border: none;
+  background: transparent;
+  flex: 1;
+  padding: 6px 0;
+  font-weight: 400;
+}
+.meal strong {
+  white-space: nowrap;
+}
+.text {
+  flex: 1;
+  min-width: 0;
+}
+.text b {
+  font-size: 15px;
+}
+.text .sub {
+  font-size: 12px;
+  margin-top: 4px;
+}
+.empty {
+  margin-top: 14px;
+  padding: 26px 10px;
+  border: 1px dashed var(--edge);
+  text-align: center;
+  color: var(--sub);
+  border-radius: 12px;
+}
+label {
+  display: block;
+  min-width: 0;
+  font-weight: 550;
+  margin-top: 10px;
+}
+input,
+textarea,
+select {
+  display: block;
+  padding: 10px;
+  width: 100%;
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: 5px;
+}
+textarea {
+  min-height: 74px;
+  resize: vertical;
+}
+.tick {
+  flex-wrap: nowrap;
+  margin: 12px 0;
+}
+.tick input {
+  width: 17px;
+  flex: none;
+  margin: 0;
+}
+dialog {
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 21px;
+  padding: clamp(14px, 3vw, 26px);
+  width: min(580px, 96vw);
+  max-width: 96vw;
+  max-height: 95dvh;
+  touch-action: pan-y pinch-zoom;
+  overscroll-behavior: contain;
+}
+#foodPortion:not([hidden]) {display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center; gap: 6px; margin-bottom: 6px}
+#foodPortion button {min-height: 44px; padding: 0; color: var(--green); font-size: 22px}
+#portionCount {text-align: center; font-size: 16px; line-height: 1.3; color: var(--green)}
+.estimateBox {margin: 6px 0; overflow-wrap: anywhere}
+.foodForm[data-estimate] .estimateBox {padding: 9px 12px; border-radius: 12px; background: var(--pale)}
+#foodEstimate {white-space: pre-line; line-height: 1.45; margin: 0}
+.foodForm[data-estimate] #foodEstimate::first-line {font-weight: 700; color: var(--green)}
+#foodEstimateAction {margin-top: 5px; padding: 6px 10px; min-height: 34px; font-size: 13px; color: var(--green)}
+.foodForm .sub {margin: 6px 0 2px}
+.foodForm details {margin: 10px 0; padding: 0 12px}
+.foodForm summary {padding: 13px 0; font-size: 14px}
+.foodForm details[open] {padding-bottom: 12px}
+.foodForm details details {padding: 0; margin: 8px 0 0; border-top: 1px solid var(--edge); border-radius: 0}
+.foodForm details details[open] {padding-bottom: 0}
+.foodForm input {font-size: 16px; min-height: 44px}
+.foodForm details label {margin-top: 2px}
+dialog::backdrop {
+  background: #091e1b66;
+  backdrop-filter: blur(3px);
+}
+dialog > .actions:last-child {
+  margin-top: 15px;
+}
+dialog > .actions:last-child .primary {
+  flex: 1;
+}
+details,
+.ingredient {
+  padding: 14px;
+  background: var(--bg);
+  margin-block: 12px;
+  border-radius: 13px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--green);
+}
+.grid,
+.pair,
+.four {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pair {
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+}
+.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.subtotal {
+  background: var(--pale);
+  padding: 14px;
+  border-radius: 12px;
+  margin-top: 16px;
+}
+.subtotal b {
+  font-size: 20px;
+}
+#status {
+  pointer-events: none;
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 18px;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 12px;
+  z-index: 20;
+  max-width: 90%;
+}
+#issue:not(:empty) {
+  margin: 12px 0;
+  font-weight: 550;
+}
+.wide {
+  width: 100%;
+  text-align: left;
+  margin-top: 9px;
+}
+.heading label,
+.heading input {
+  margin: 0;
+}
+.heading input {
+  max-width: 150px;
+}
+@media (max-width: 840px) {
+  nav {
+    order: 3;
+    flex: 1 0 100%;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    min-width: 0;
+  }
+  nav button {
+    padding: 8px;
+  }
+  .columns {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .macros {
+    min-width: 0;
+    max-width: none;
+  }
+  .energy {
+    justify-content: space-evenly;
+    gap: 10px;
+  }
+  .energy h2 {
+    font-size: 20px;
+  }
+  .entry {
+    flex-wrap: wrap;
+  }
+  .meal {
+    flex-basis: 100%;
+  }
+  .entry > button.soft {
+    padding: 5px 10px;
+  }
+  .inner {
+    gap: 12px;
+  }
+  .inner button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .logo {
+    font-size: 20px;
+  }
+  .logo img {
+    width: 30px;
+  }
+}
+@media (max-width: 420px) {
+  .four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .inner nav button {
+    font-size: 11px;
+    padding: 8px 4px;
+  }
+  .logo {
+    gap: 6px;
+  }
+  .card {
+    padding: 12px;
+  }
+  .hero {
+    padding: 14px;
+  }
+  .week button {
+    font-size: 10px;
+  }
+  .week b {
+    font-size: 14px;
+  }
+  .inner .actions {
+    gap: 5px;
+  }
+  button {
+    padding-inline: 10px;
+  }
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  column-gap: 18px;
+}
+.facts .row {
+  border-bottom: 1px solid var(--edge);
+  padding: 7px 0;
+}
+#foodRows .entry {
+  flex-wrap: nowrap;
+}
+#foodRows .meal {
+  flex-basis: 0;
+}
+.star[aria-busy] {
+  opacity: 0.5;
+  background: var(--pale);
+}
+.star {
+  font-size: 20px;
+  border: 0;
+  padding: 5px 9px;
+  color: var(--green);
+}
+.chips {
+  margin: 12px 0;
+}
+.entry .meal {
+  overflow-wrap: anywhere;
+}
+button {
+  max-width: 100%;
+}
+.snapshot {
+  display: block;
+  max-width: 100%;
+  max-height: 330px;
+  border-radius: 14px;
+  margin: 10px 0;
+}
+.badge {
+  background: var(--pale);
+  padding: 4px;
+  border-radius: 6px;
+  color: var(--green);
+  font-size: 11px;
+}
+textarea {
+  margin-bottom: 10px;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.stat {
+  padding: 10px 0;
+}
+.stat b {
+  font-size: 21px;
+  letter-spacing: -0.6px;
+}
+.plot {
+  display: flex;
+  gap: 1px;
+  align-items: end;
+  height: 180px;
+  background: repeating-linear-gradient(
+    to top,
+    var(--edge) 0 1px,
+    transparent 1px 45px
+  );
+  margin: 16px 0;
+}
+.plot button {
+  height: 100%;
+  flex: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: end;
+}
+.plot i {
+  background: var(--green);
+  width: 100%;
+  max-width: 45px;
+  margin: auto auto 0;
+  border-radius: 6px 6px 0 0;
+}
+.plot button:hover {
+  background: var(--pale);
+}
+.heat {
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 4px;
+}
+.heat button {
+  background: var(--pale);
+  padding: 0;
+  aspect-ratio: 1;
+  border-radius: 4px;
+}
+.heat .marked {
+  background: var(--green);
+}
+.sr {
+  position: absolute;
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+}
+@media (max-width: 590px) {
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  .stat b {
+    font-size: 18px;
+  }
+  .stat {
+    padding: 4px 0;
+  }
+}
+
+.phoneCard {margin: 12px 0; background: var(--pale)}
+.phoneCard .row + .row {margin-top: 10px}
+.camera {position:relative; display:block; text-align:center; margin:12px 0; background:var(--green); color:var(--action); padding:14px; border-radius:16px; overflow:hidden}
+.camera input {position:absolute; inset:0; opacity:0; width:100%; height:100%; cursor:pointer}
+.camera:focus-within {outline:2px solid var(--green); outline-offset:3px}
+@media (max-width: 520px) {
+  input, textarea, select {font-size:16px}
+  button {min-height:42px}
+}
+.quickLog {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 8px}
+.quickLog button {padding:9px 4px;min-height:46px}
+.phoneCard details {margin:8px 0;font-size:13px}
+.portionPreview:not(:empty) {display:block;margin:8px 0 0;color:var(--green);font-size:13px;line-height:1.45;font-weight:600}
+.mealThumb .snapshot {max-height:132px;width:100%;object-fit:contain;margin-bottom:8px}
+
+/* The host already names the active app. Keep navigation in thumb reach. */
+.phone {
+  --tabs: 62px;
+  padding-bottom: var(--tabs);
+  scroll-padding-bottom: var(--tabs);
+}
+.phone .inner {padding-block: 8px}
+.phone .logo {margin:0; font-size:23px; letter-spacing:-.7px}
+.phone .inner button {min-height:44px}
+.phone .inner nav {
+  position:fixed;
+  inset:auto 0 0;
+  height:var(--tabs);
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:2px;
+  padding:4px 7px;
+  z-index:10;
+  border-top:1px solid var(--edge);
+  background:var(--card);
+}
+.phone .inner nav button {
+  height:100%;
+  padding:2px;
+  display:grid;
+  justify-items:center;
+  align-content:center;
+  gap:3px;
+  font-size:11px;
+}
+.phone nav svg {
+  width:20px;height:20px;fill:none;stroke:currentColor;
+  stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;
+  pointer-events:none;
+}
+.phone nav .active {color:var(--green);background:var(--pale)}
+.phone #status {bottom:calc(var(--tabs) + 8px);width:max-content;padding:8px 14px}
+.phone main {padding-top:8px}
+.phone .heading {margin-bottom:9px}
+.phone .heading > .actions {width:100%;gap:6px}
+.phone .heading label:has(#dayPicker) {flex:1;min-width:0}
+.phone input[type="date"] {-webkit-appearance:none;appearance:none;box-sizing:border-box;min-width:0;max-width:100%;min-height:44px}
+.phone #dayPicker {padding:7px}
+.phone .week {margin-bottom:10px}
+.phone .phoneCard {padding:10px 12px;margin:10px 0}
+.phone .quickLog {margin:7px 0}
+.phone .phoneCard p.sub {margin:0;font-size:12px}
+.phone #connectionNotice {background:#fff1cb;color:#683c12;border-radius:10px;padding:8px 10px}
+.phone .photoCapture .snapshot {max-height:min(30dvh,240px)}
+.phone .reviewHead {display:flex;align-items:center;gap:12px;margin:8px 0}
+.phone .reviewHead .mealThumb {width:28%}
+.phone .reviewHead .snapshot {height:70px;object-fit:contain;margin:0;border-radius:10px}
+.phone .reviewHead label {flex:1;margin:0}
+.phone .description {display:flex;gap:7px;align-items:center;margin:10px 0}
+.phone .description textarea {margin:0;min-height:58px;max-height:25dvh;padding:6px;line-height:1.35}
+.phone .description .actions {flex:0 0 83px}
+.phone .description button {padding:5px;width:100%}
+.phone #suggest .ingredient {padding:10px;margin:7px 0}
+.phone #suggest .ingredient > label {margin-top:0}
+.phone #suggest .tick {font-size:12px}
+.phone .reviewActions, .phone #sheet:has(.photoCapture) > .actions:last-child {
+  position:sticky;bottom:-1px;z-index:1;
+  display:flex;gap:7px;
+  background:var(--card);padding-block:9px;
+  border-top:1px solid var(--edge);
+}
+.phone .reviewActions button {padding:9px;min-height:46px}
+.phone .reviewActions .primary {flex:1}
+@media(max-height:480px) {
+  .phone {--tabs:46px}
+  .phone .inner nav button {min-height:36px}
+  .phone .inner nav svg {display:none}
+  .phone .reviewActions, .phone #sheet:has(.photoCapture) > .actions:last-child {position:static}
+}
+.phone select {min-height:44px}
+.phone button {touch-action:manipulation}
+.phone .reviewHead select, .phone #matchRows select {
+  appearance:none;
+  min-height:44px;
+  padding-inline:9px 26px;
+  background-image:linear-gradient(45deg,transparent 50%,var(--sub) 50%),linear-gradient(135deg,var(--sub) 50%,transparent 50%);
+  background-position:calc(100% - 15px) center,calc(100% - 10px) center;
+  background-size:5px 5px;
+  background-repeat:no-repeat;
+}
+.phone #suggest .ingredient > label, .phone #suggest .pair label {margin-top:4px}
+.phone #matchNote:empty {display:none}
+.phone #sheet:has(.reviewActions) > .actions:last-child {display:none}
+.phone .matchSearch {display:flex;gap:6px;align-items:end}
+.phone .matchSearch label {flex:1;margin-top:0}
+.phone .matchSearch button {min-width:46px;min-height:44px;padding-inline:6px}
+.phone .omitted .pair, .phone .omitted .servingChoices {display:none}
+.phone .omitted input {text-decoration:line-through}
+.phone .servingChoices:not(:empty) {display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.phone .servingChoices button {min-height:38px;font-size:12px;padding:6px 8px}
+
+/* Photo capture and meal review on the paired phone. */
+.phone .laterPhoto {padding:0;min-height:38px;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.phone .libraryPhoto {background:var(--pale);color:var(--green)}
+.phone .photoCapture .snapshot {margin-inline:auto}
+.phone .photoCapture:not(:has(.snapshot)) + #issue + .actions {display:none}
+.phone .photoCapture[aria-busy] :is(label,p,button),
+.phone #sheet:has(.photoCapture[aria-busy]) > .actions:last-child {display:none}
+.phone #photoState:not(:empty) {text-align:center;color:var(--green);font-weight:600;padding:12px 0}
+.phone #photoState:not(:empty)::before {
+  content:"";display:inline-block;vertical-align:-3px;margin-right:8px;
+  width:14px;height:14px;border:2px solid var(--edge);border-top-color:currentColor;border-radius:50%;
+}
+.phone .caption {border:0;background:transparent;padding:0;margin:5px 0;font-size:13px}
+.phone .caption summary {padding-block:6px}
+.phone #sheet:has(#reviewPhoto) {padding:14px;scroll-padding-bottom:82px}
+.phone #reviewPhoto {background:var(--bg);border-radius:14px;overflow:hidden}
+.phone #reviewPhoto img {height:82px;object-fit:cover}
+.phone #reviewPhoto + label {font-size:13px;color:var(--sub)}
+.phone #reviewPhoto + label select {font-weight:600}
+.phone #sheet:has(#reviewPhoto) #suggest > .sub {font-size:13px;margin:4px 0}
+.phone #suggest .foodCard {border:1px solid var(--edge);border-radius:18px;padding:12px;margin-block:10px}
+.foodTitle,.foodTools,.portionLine {display:flex;justify-content:space-between;align-items:center;gap:8px}
+.foodTitle {font-size:18px;line-height:1.25}
+.foodTitle b {font-size:16px;color:var(--green);white-space:nowrap}
+.foodTools button {padding:2px 0;min-height:36px;color:var(--green)}
+.foodTools button:last-child {color:var(--sub);min-width:44px}
+.foodEdit {padding-bottom:10px}
+.foodEdit label {margin-top:3px}
+.foodCard .portionLine {align-items:end;justify-content:start}
+.foodCard .portionLine label {flex:0 0 76px;margin:0;font-size:12px;color:var(--sub)}
+.foodCard .portionLine input {min-height:44px;font-weight:650;margin-top:3px}
+.phone .foodCard .servingChoices:not(:empty) {margin:0;flex:1}
+.phone .foodCard .servingChoices button {
+  flex:1 1 72px;min-height:44px;line-height:1.25;padding:5px;
+  background:var(--card);border-color:var(--edge);font-weight:600
+}
+.phone .foodCard .servingChoices [aria-pressed="true"] {background:var(--pale);border-color:var(--green)}
+.foodCard .portionPreview:has(span) {display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-top:1px solid var(--edge);padding-top:9px;margin-top:13px}
+.foodCard .portionPreview span {font-size:12px;color:var(--sub);font-weight:500}
+.foodCard .portionPreview b {display:block;color:var(--ink);font-size:15px}
+.foodCard.omitted .portionLine,.foodCard.omitted .foodEdit {display:none}
+.foodCard.omitted strong {text-decoration:line-through;color:var(--sub)}
+.phone #sheet:has(#reviewPhoto) .reviewActions {bottom:-14px;padding-bottom:12px;box-shadow:0 16px 0 var(--card)}
+.phone .mealPicture {padding:0;flex:none;overflow:hidden;border-radius:11px}
+.phone .mealPicture .snapshot {width:54px;height:54px;object-fit:cover;margin:0;border-radius:0}
+.phone #status:has(strong) {
+  width:min(360px,90%);padding:11px 14px;background:#123f33;color:#daeddf;
+  border:1px solid #ffffff36;border-radius:18px;box-shadow:0 6px 22px #071e1a35;font-size:13px;
+}
+.phone #status strong {display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:15px;color:white}
+.phone #status .snapshot {float:left;object-fit:cover;width:46px;height:46px;margin:0 12px 0 0;border-radius:11px}
+@media (prefers-reduced-motion:no-preference) {
+  .phone #photoState:not(:empty)::before {animation:analyzing .9s linear infinite}
+  .phone #status:has(strong) {animation:mealSaved .24s ease-out}
+  .phone .energyUpdated {animation:energyPulse .8s ease-out}
+}
+@keyframes analyzing {to {transform:rotate(360deg)}}
+@keyframes showReview {from {opacity:0;transform:translateY(8px)}}
+@keyframes mealSaved {from {opacity:0;transform:translate(-50%,12px)}}
+@keyframes energyPulse {35% {box-shadow:0 0 0 6px #d8f89545;transform:scale(1.045)}}
+
+.phone .inner nav {grid-template-columns:repeat(3,minmax(0,1fr))}
+.phone .inner nav button {font-size:12px}
+.phone .quickLog {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
+.phone .quickLog .primary {grid-column:1/-1;font-size:17px;min-height:54px}
+.phone .menuList {display:grid;gap:8px}
+.phone .menuList button {text-align:left;min-height:48px;padding-inline:14px}
+.phone .foodCard .adjust,.phone .mealOptions {border:0;background:transparent;padding:0;margin:0}
+.phone .adjust summary,.phone .mealOptions summary {color:var(--green);font-size:14px;min-height:44px;padding:12px 0}
+.phone .foodCard .adjust:not([open]) {margin-bottom:-8px}
+.phone .syncReady {width:100%;min-height:48px;margin-bottom:12px}
+
+.phone .reviewActions {flex-wrap:wrap;align-items:center}
+.phone #saveHint:empty {display:none}
+.phone #saveHint {width:100%;font-size:13px;color:var(--sub)}
+.phone #suggest .foodCard {padding:0;overflow:hidden;margin:6px 0;border-radius:14px}
+.phone .foodCard .adjust {margin:0;padding:0 12px}
+.phone .foodCard .adjust:not([open]) {margin:0}
+.phone .foodCard .adjust summary {list-style:none;position:relative;padding:11px 19px 10px 0}
+.phone .adjust summary::-webkit-details-marker {display:none}
+.phone .adjust > summary::after {content:"›";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:21px;color:var(--sub)}
+.phone .adjust[open] > summary::after {transform:translateY(-50%) rotate(90deg)}
+.phone .foodTitle {font-size:16px;color:var(--ink)}
+.phone .foodTitle strong {min-width:0;overflow-wrap:anywhere}
+.phone .foodTitle b {font-size:15px}
+.phone .weightLabel {display:block;color:var(--sub);font-weight:500;font-size:13px;margin-top:3px}
+.phone .portionSteps:not(:empty) {display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:10px;font-size:13px}
+.phone .portionSteps button {width:44px;height:44px;font-size:19px}
+.phone .foodCard.omitted .portionSteps {display:none}
+.phone .adjust[open] {padding-bottom:12px}
+.phone #sheet:has(.reviewActions) .caption {margin:0}
+.phone #sheet:has(.reviewActions) .caption > summary {padding:6px 0}
+.phone .reviewHead .mealThumb {max-width:74px}
+.phone #reviewPhoto img {height:68px}
+.phone .foodTools button {min-height:44px}
+.phone .recipeInfo details {font-size:13px}
+.phone #matchRows .foodEdit select {min-width:0;width:100%}
+
+.viewingSaved #bar, .viewingSaved #main {display:none}
+#savedSelection {padding:14px; overflow-wrap:anywhere}
+#savedSelection p {white-space:pre-wrap}
+.instant {
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:28px 32px;margin:14px 0 18px;border-radius:24px;
+  background:linear-gradient(110deg,#f5edcf,#fbe1ac);
+  border:1px solid #ead8aa;color:#153d30;
+}
+.instant img {position:absolute;z-index:-1;right:3%;top:-11%;height:125%;width:auto;filter:drop-shadow(0 12px 12px #76431729)}
+.instant small {font-weight:720;letter-spacing:.13em;font-size:11px}
+.instant h2 {font-family:Georgia,serif;font-size:clamp(28px,3.3vw,44px);line-height:1.1;letter-spacing:-.04em;margin:6px 0 19px}
+.instant>div {width:60%;max-width:575px}
+.quickInput {display:flex;gap:4px;align-items:center;background:var(--card);border-radius:15px;border:1px solid #132a2026;padding:5px}
+.quickInput input {flex:1;width:0;min-width:0;border:0;background:transparent;padding:10px;font-size:16px}
+.quickInput button {min-height:44px}
+.quickInput:focus-within {box-shadow:0 0 0 3px #62834880}
+.instant .quickLog {display:flex;gap:8px;margin:12px 0 0}
+.instant .quickLog button {display:flex;align-items:center;gap:6px;justify-content:center;flex:auto;min-height:42px;padding:7px 10px;font-size:14px;border-color:transparent}
+.instant .quickLog button:not(.primary) {color:inherit;background:#fff9}
+.instant .quickLog button:hover {border-color:currentColor}
+.instant svg {width:18px;height:18px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-width:1.9;stroke-linejoin:round}
+.instant [data-a=otherLog] svg {stroke-width:3.7}
+:root[data-cove-theme=dark] .instant {background:linear-gradient(115deg,#263f30,#584526);color:#f5efdc;border-color:#705636}
+:root[data-cove-theme=dark] .instant button:not(.primary) {background:#142a22}
+body:not(.phone) #status strong {display:block}
+body:not(.phone) #status img {max-width:52px;max-height:52px;float:left;margin-right:8px}
+.panel .heading {margin-bottom:8px}
+.panel .instant {margin-top:4px}
+.panel .columns {display:block}
+.panel .columns>* {margin-bottom:12px}
+@media(max-width:800px) {
+  .instant {padding:20px}
+  .instant>div {width:68%}
+  .instant img {right:-3%;top:5%;height:auto;width:34%}
+}
+@media(max-width:655px) {
+  .instant {padding:15px 12px;margin:8px 0 12px;border-radius:19px}
+  .instant>div {width:100%}
+  .instant .instantCopy {width:63%;min-height:91px}
+  .instant h2 {font-size:clamp(26px,7.2vw,34px);margin:5px 0 12px}
+  .instant img {width:126px;max-width:41%;top:0;right:1%}
+  .instant small {font-size:10px;letter-spacing:.08em}
+  .instant .quickLog {gap:5px;margin-top:8px}
+  .instant .quickLog button {flex:1;flex-direction:column;min-height:52px;gap:3px;padding:6px 1px;font-size:12px}
+  .quickInput input {padding:6px}
+  .quickInput button {padding-inline:10px}
+  .panel .week {display:none}
+}
+@media(prefers-reduced-motion:no-preference) {
+  button {transition:background-color .15s,border-color .15s,transform .12s}
+  button:active:not(:disabled) {transform:scale(.98)}
+  .energyUpdated {animation:energyPulse .8s ease-out}
+  dialog[open] {animation:showReview .17s ease-out}
+}
+button.switchLang {padding-inline:9px;min-width:42px}
+@media(max-width:400px) {
+  .inner .actions {gap:4px}
+  .phone .logo {font-size:20px}
+  .inner .actions button {font-size:12px;padding:6px}
+  .inner .logo img {width:27px}
+  .inner .logo {font-size:18px;gap:4px}
+  .inner {gap:5px}
+}
+.inlineView main {padding:12px 14px}
+.inlineView small {font-size:13px;color:var(--sub);font-weight:650}
+.inlineView #toggle {padding:4px 8px;min-height:32px}
+.snapshotDay {background:var(--pale);border-radius:16px;padding:14px;color:var(--green);margin:8px 0}
+.snapshotDay>strong {display:block;font-size:28px;letter-spacing:-1px}
+.snapshotGrid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.snapshotGrid div {font-size:12px;border-top:3px solid #59aa88;padding-top:5px}
+.snapshotGrid div:nth-child(2) {border-color:#dda444}
+.snapshotGrid div:last-child {border-color:#dc8270}
+.snapshotGrid b {display:block;font-size:16px}
+.inlineView details {margin:6px 0;padding:6px 10px}
+.inlineView summary {font-size:13px;padding-block:4px}
+.inlineView #open {color:var(--green)}
+.reviewDay {margin-bottom:10px;min-height:43px}
+body:not(.phone) .foodCard .adjust summary {cursor:pointer}
+.foodTitle {display:flex;gap:12px;justify-content:space-between}
+.reviewActions {display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.reviewActions .primary {flex:1;min-height:44px}
+.reviewHead img {max-height:120px}
+
+#mealStrip:not([hidden]) {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;background:var(--pale);border-radius:14px;padding:11px 5px;margin:10px 0;text-align:center}
+#mealStrip small,#mealStrip b,.waitingMeals small {display:block}
+#mealStrip small {font-size:11px;letter-spacing:0;text-transform:none}
+#mealStrip b {font-size:clamp(12px,3.5vw,17px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#mealStrip div:first-child b {color:var(--green)}
+.waitingMeals .row {margin:9px 0}
+.waitingMeals span {min-width:0;overflow-wrap:anywhere}
+.waitingMeals button {flex:none}
+.phone .foodForm[data-quick] #foodEstimate {font-size:12px}
+.phone #sheet:has(#quickSlot)>.actions:last-child,.phone #sheet:has(#items)>.actions:last-child {position:sticky;bottom:-12px;background:var(--card);padding:8px 0;z-index:2}
+.phone #sheet:has(#quickSlot)>.actions:last-child button,.phone .reviewActions button {font-size:14px;min-height:46px;padding:7px}
+.phone [data-a=keepMeal] {flex:0 1 auto}
+.phone [data-a=saveFood] {flex:1}
+.phone #saveHint:not(:empty) {flex-basis:100%}
+.phone #connectionNotice {position:sticky;top:0;padding:10px 12px;background:var(--pale);z-index:3}
+.phone :is(input,select,textarea,button) {scroll-margin-block:52px 88px}
+@media (max-height:400px){.phone #sheet:has(#quickSlot)>.actions:last-child,.phone #sheet:has(#items)>.actions:last-child {position:static}}
+
+.foodForm .rememberServing {display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}
+.rememberServing input[type=checkbox] {width:18px;height:18px;min-height:0;flex:none;accent-color:var(--green)}
+
+.usual {display:flex;align-items:center;gap:6px;margin:0 0 14px}
+.usual small {color:var(--sub);font-weight:600;max-width:25%}
+.usual button {min-width:0;max-width:55%;padding:8px 10px}
+.usual button span {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.hero .dailyFit {margin:12px 0 0;border-top:1px solid #ffffff40;padding:6px 0 0;color:inherit}
+.hero .dailyFit summary,.hero .dailyFit p {color:inherit;font-size:13px}
+
+#trial:not([hidden]) {display:grid;gap:8px;padding:12px 0}
+#trial p {margin:0;color:var(--sub)}
+#trial p:empty {display:none}
+#trial input {width:100%}
+
+.instant .lastPicture {position:absolute;top:50%;right:2%;transform:translateY(-50%);width:min(28%,180px);aspect-ratio:1;padding:0;overflow:hidden;border-radius:50%;border:4px solid var(--card)}
+.instant .lastPicture img,.phone .photoTile .mealPicture img,.photoTile .mealPicture img {position:static;transform:none;display:block;width:100%;height:100%;object-fit:cover;max-width:100%;max-height:none;margin:0}
+.timeline>div {display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(134px,100%),1fr))}
+.timeline .photoTile {display:flex;flex-direction:column;align-items:stretch;gap:6px;text-align:left;padding:6px;min-width:0}
+.photoTile b {overflow-wrap:anywhere}
+.photoTile small {font-size:11px;color:var(--sub)}
+.photoTile .mealPicture {display:grid;place-items:center;aspect-ratio:1;overflow:hidden;border-radius:10px;background:var(--pale)}
+@media(max-width:655px) {
+  .instant .lastPicture {width:min(31%,90px);top:8px;right:4%;transform:none}
+}
+
+.weeklyCard {background:var(--pale);margin:12px 0}
+.weekDays {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:10px 0}
+.weekDays button {padding:0;font-size:13px}
+.weekDays button span {position:absolute;clip-path:inset(100%);width:1px;height:1px}
+.weekDays button.marked {background:var(--green);color:var(--action)}
+.weeklyCard .row {margin:6px 0}
+.weeklyCard .row b {white-space:nowrap}
+
+:root[data-palette="coast"] {--green:#134e78;--pale:#deeff9;--bg:#f3f8fb;--edge:#d3e1eb;--ink:#152e41;--sub:#495f71}
+:root[data-palette="plum"] {--green:#773558;--pale:#f7e7ef;--bg:#faf6f7;--edge:#ead9e2;--ink:#391a2c;--sub:#754f64}
+:root[data-cove-theme=dark][data-palette="coast"] {--green:#a8dafb;--pale:#204865;--bg:#111b26;--edge:#2b4c65;--ink:#ecf7ff;--sub:#bfcedd;--card:#172f41;--action:#10293a}
+:root[data-cove-theme=dark][data-palette="plum"] {--green:#ffc4e2;--pale:#563248;--bg:#241722;--edge:#664258;--ink:#fff3f9;--sub:#e6c2da;--card:#372432;--action:#391a2c}
+:root[data-palette=coast] .instant {background:linear-gradient(115deg,var(--pale),var(--card));color:var(--ink);border-color:var(--edge)}
+:root[data-palette=plum] .instant {background:linear-gradient(115deg,var(--card),var(--pale));color:var(--ink);border-color:var(--edge)}
+:root[data-palette=plum] .hero {background:#682848}
+:root[data-palette=coast] .hero {background:#173e61}
+
+@media(min-height:480px) {
+  .panel #sheet:has(#quickSlot)>.actions:last-child {
+    position:sticky;bottom:-14px;z-index:2;background:var(--card);
+    padding:8px 0;gap:6px;border-top:1px solid var(--edge)
+  }
+  .panel #sheet:has(#quickSlot)>.actions:last-child button {min-height:44px;font-size:13px;padding:6px}
+  .panel .foodForm input,.panel .foodForm select {scroll-margin-bottom:100px}
+}
+.panel .foodForm[data-quick] #foodEstimate {font-size:12px}
+.panel .foodForm[data-quick] .rememberServing {font-size:13px}
+.panel .foodForm[data-quick] summary {padding-block:9px}
+
+.inlineView #open {font-size:13px;min-height:32px;padding:4px 8px}
+.inlineView .row {flex-wrap:wrap;gap:4px}
+#trial:not([hidden]) {padding-block:6px}
+@media(min-width:420px){
+  #trial:not([hidden]) {grid-template-columns:minmax(0,1fr) auto;align-items:end}
+  #trial label {margin:0;min-width:0}
+  #trial input,#tryMeal {min-height:44px}
+  #trialResult {grid-column:1/-1}
+}

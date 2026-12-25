@@ -1,0 +1,536 @@
+/* Printed atlas index, field game tickets and the souvenir postcard. */
+.play-ticket {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  margin-top: 13px;
+  border: 1px dashed #a78c64;
+  border-radius: 2px;
+  background: #f4e8c9;
+  color: #223f40;
+  padding: 7px 10px;
+  max-width: 100%;
+  box-shadow: 2px 2px #ad94663b;
+}
+.play-ticket:hover {
+  background: #faefcf;
+  color: #92391e;
+  box-shadow: 3px 4px #ad94663b;
+}
+.play-ticket strong,
+.play-ticket small {
+  display: block;
+}
+.play-ticket strong {
+  font: 700 16px/1.2 var(--serif);
+}
+.play-ticket small {
+  font: 10px/1.4 var(--sans);
+}
+.ticket-emblem {
+  font-size: 27px;
+  color: #a2442b;
+  border-right: 1px dashed #b29972;
+  padding-right: 9px;
+}
+.play-ticket i {
+  margin-left: auto;
+  font-style: normal;
+}
+.shelf-country,
+.return-link {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 12px;
+}
+.shelf-country {
+  padding: 8px 13px;
+  color: #28433d;
+  border-right: 1px solid #c9bfa5;
+}
+.shelf-country:hover {
+  background: #ede3cb;
+  color: #203d35;
+}
+.country-card {
+  position: relative;
+}
+.country-count {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  padding: 1px 5px;
+  background: #f7eed7;
+  color: #334e48;
+  border: 1px solid #a6977e;
+  font: 10px/1.5 var(--mono);
+}
+.compare-routes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.compare-intro {
+  font: italic 19px/1.3 var(--serif);
+  margin: 10px 0 13px;
+}
+.route-choice {
+  border: 1px solid #a69a80;
+  background: #f8eed7;
+  color: #1d3542;
+  overflow: hidden;
+  padding: 0;
+  text-align: left;
+  border-radius: 1px;
+  display: flex;
+  flex-direction: column;
+}
+.route-choice:hover {
+  background: #f0e1bd;
+  color: #203b44;
+}
+.route-choice .city-thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.65;
+  object-fit: cover;
+  border: 0;
+}
+.route-choice .edition-text {
+  margin: 12px 15px;
+  gap: 8px;
+}
+.route-choice strong {
+  font-size: clamp(20px, 2.3vw, 27px);
+}
+.route-line {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.travel-meta,
+.game-kicker,
+.game-imprint span {
+  font: 600 10px/1.45 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.souvenirs {
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+.souvenirs h3,
+.post-locked h3,
+.game-complete h3 {
+  font: 600 24px/1.1 var(--serif);
+  margin: 12px 0 8px;
+}
+.souvenirs p,
+.lock-line,
+.game-complete p,
+.post-locked p {
+  font-size: 13px;
+}
+.souvenirs .edition-tab {
+  display: inline-flex;
+  background: #f5ecd5;
+  border: 1px dashed #aa9977;
+  margin: 3px;
+}
+.stamp-caption {
+  display: block;
+  font-size: 10px;
+  margin: 7px 0 0;
+}
+.game-book {
+  container-type: inline-size;
+}
+.game-imprint {
+  display: grid;
+  gap: 4px;
+  padding: 12px 0 8px;
+}
+.game-imprint span,
+.game-kicker {
+  color: var(--accent);
+}
+.game-imprint b {
+  font: 500 clamp(22px, 3vw, 34px) / 1.13 var(--serif);
+}
+.game-tabs {
+  display: flex;
+  border-block: 1px solid var(--line);
+  gap: 0;
+  margin: 3px 0 12px;
+}
+.game-tabs button {
+  flex: 1;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 8px 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.game-tabs button[aria-pressed="true"] {
+  color: var(--accent);
+  box-shadow: inset 0 -3px var(--accent);
+  font-weight: 700;
+}
+.clue {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 3px;
+}
+.clue h3,
+.shuffle-title {
+  font: 500 clamp(17px, 2.2vw, 23px) / 1.24 var(--serif);
+  margin: 2px 0 9px;
+  grid-column: 1/-1;
+  grid-row: 2;
+}
+.clue .return-link {
+  grid-row: 1;
+  grid-column: 2;
+  padding: 2px;
+  color: var(--accent);
+}
+.clue-hint {
+  font-size: 12px;
+  grid-column: 1/-1;
+  margin-bottom: 6px;
+}
+.hunt-map {
+  width: 100%;
+  aspect-ratio: 2.45;
+  position: relative;
+  border: 3px double #8c8065;
+  background-color: #e5dcc0;
+  background-size: 100% 100%;
+  box-shadow: inset 0 0 14px #8b7b5030;
+}
+.hunt-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid #fff0c8;
+  background: #99391f;
+  color: white;
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  font: 700 15px Georgia;
+  box-shadow: 0 1px 5px #453b2a7a;
+}
+.hunt-pin:active,
+.hunt-pin:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: #79321e;
+  color: white;
+  z-index: 1;
+}
+.hunt-pin:disabled {
+  background: #284f4a;
+  color: white;
+  opacity: 1;
+}
+.hunt-credit {
+  font: 8px/1.3 var(--sans);
+  color: var(--muted);
+  display: block;
+  text-align: right;
+  margin: 2px 0 9px;
+}
+.hunt-legend,
+.stop-deck {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.hunt-choice,
+.hand-ticket,
+.placed-ticket {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: left;
+  font-size: 12px;
+  border-radius: 2px;
+  padding: 7px;
+  line-height: 1.3;
+}
+.hunt-choice {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.hunt-choice i,
+.order-track i {
+  font: bold 15px Georgia;
+  color: var(--accent);
+}
+.hunt-choice:disabled {
+  opacity: 0.65;
+}
+.game-action {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 650;
+  font-size: 13px;
+  padding: 7px 14px;
+}
+.game-action:disabled {
+  opacity: 0.45;
+}
+.game-kicker {
+  margin: 8px 0 4px;
+}
+.order-track {
+  margin: 12px 0;
+  display: grid;
+  gap: 4px;
+  border-left: 2px solid var(--accent);
+  padding-left: 9px;
+}
+.order-track > * {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 9px;
+  min-height: 32px;
+  line-height: 1.2;
+}
+.empty-slot {
+  border: 1px dashed var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+.placed-ticket,
+.hand-ticket {
+  background: var(--wash);
+  border: 1px solid var(--line);
+}
+.hand-ticket {
+  border-left: 3px double var(--accent);
+  font: 600 14px/1.25 var(--serif);
+}
+.placed-ticket.misplaced {
+  border: 2px solid var(--accent);
+}
+.stop-deck:not(:empty) {
+  margin: 0 0 12px;
+}
+.play-feedback:not(:empty) {
+  border-left: 3px solid var(--accent);
+  background: var(--wash);
+  padding: 6px 9px;
+  font-size: 12px;
+  margin-top: 9px;
+}
+.game-complete,
+.post-locked {
+  text-align: center;
+  padding: 20px 10px;
+  background: var(--wash);
+  border: 1px dashed var(--line);
+}
+.game-complete .return-link {
+  display: block;
+  margin: 8px auto 0;
+}
+.award-seal,
+.perforated {
+  display: inline-grid;
+  place-items: center;
+  font: italic 32px Georgia;
+  width: 64px;
+  height: 64px;
+  color: var(--accent);
+  border: 3px double var(--accent);
+  border-radius: 50%;
+  transform: rotate(-9deg);
+}
+.lock-line {
+  margin: 5px;
+  color: var(--muted);
+}
+.souvenir-card {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.77;
+  perspective: 950px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  color: #233c40;
+}
+.souvenir-card:hover,
+.souvenir-card:active {
+  background: transparent;
+  transform: none;
+  color: #233c40;
+}
+.post-faces,
+.post-front,
+.post-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  text-align: left;
+  flex-direction: column;
+}
+.post-faces {
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.22, 0.74, 0.25, 1);
+}
+.turned .post-faces {
+  transform: rotateY(180deg);
+}
+.post-front,
+.post-back {
+  backface-visibility: hidden;
+  border: 6px solid #ece1c4;
+  box-shadow: 0 2px 5px #49391540;
+  padding: 5%;
+  overflow: hidden;
+}
+.post-front {
+  background-size: cover;
+  background-position: center;
+  justify-content: flex-end;
+  color: #fff5db;
+}
+.post-front strong {
+  font: italic 600 clamp(24px, 8cqw, 54px) / 1.02 var(--serif);
+}
+.post-front small,
+.post-back small {
+  font: 600 10px var(--mono);
+  letter-spacing: 0.12em;
+}
+.post-front i {
+  position: absolute;
+  top: 8%;
+  right: 5%;
+  border: 3px double;
+  border-radius: 50%;
+  padding: 9px;
+  transform: rotate(10deg);
+  background: #f4e7c6;
+  color: #8a321d;
+}
+.post-back {
+  transform: rotateY(180deg);
+  background: #f6ebcf;
+  color: #273e3d;
+  justify-content: space-between;
+  border: 5px double #9e8460;
+}
+.post-back strong {
+  font: 600 clamp(17px, 6cqw, 36px) / 1.08 var(--serif);
+}
+.post-back span,
+.post-back em,
+.post-caption {
+  font-size: 12px;
+}
+.post-caption {
+  text-align: center;
+  color: var(--muted);
+  margin: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .route-choice {
+    animation: edition-arrives 0.38s ease-out both;
+  }
+  .route-choice:nth-child(2) {
+    animation-delay: 0.075s;
+  }
+  @keyframes edition-arrives {
+    from {
+      opacity: 0.2;
+      transform: perspective(750px) rotateY(-12deg) translateY(7px);
+    }
+  }
+  .award-seal,
+  .ink-feedback {
+    animation: seal-arrives 0.36s ease-out;
+  }
+  @keyframes seal-arrives {
+    from {
+      opacity: 0.25;
+      scale: 1.12;
+    }
+    70% {
+      scale: 0.98;
+    }
+  }
+}
+@media (max-width: 570px) {
+  .play-ticket {
+    margin-top: 6px;
+    padding: 3px 6px;
+    gap: 6px;
+  }
+  .play-ticket strong {
+    font-size: 13px;
+  }
+  .play-ticket small {
+    font-size: 9px;
+  }
+  .ticket-emblem {
+    font-size: 21px;
+  }
+  .shelf-country {
+    font-size: 10px;
+    padding: 5px 8px;
+  }
+  .shelf .edition-tab:nth-child(2) {
+    display: flex;
+  }
+  .shelf .edition-tab .city-thumb {
+    display: none;
+  }
+  .compare-routes {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .route-choice {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+  }
+  .route-choice .city-thumb {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .route-choice .edition-text {
+    margin: 8px;
+    gap: 4px;
+  }
+  .route-choice strong {
+    font-size: 18px;
+  }
+  .route-line,
+  .travel-meta {
+    font-size: 10px;
+  }
+  .hunt-map {
+    aspect-ratio: 1.9;
+  }
+  .hunt-pin {
+    height: 24px;
+    width: 24px;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .post-faces {
+    transition: none;
+  }
+}
