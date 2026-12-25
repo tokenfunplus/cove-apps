@@ -1,0 +1,72 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "pour",
+  "name": "Pour",
+  "description": "Choose a coffee, follow guided pours, compare experiments and save your tasting journal locally.",
+  "version": "1.0.2",
+  "min_host_version": "0.1.0-beta.28",
+  "entry": "index.html",
+  "icon": "icon.svg",
+  "capabilities": [
+    "chat.attach",
+    "files.save",
+    "ai.generate",
+    "speech.record",
+    "speech.transcribe",
+    "images.extractText",
+    "camera.capture",
+    "local.layout",
+    "speech.speak"
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html"
+  },
+  "actions": [
+    {
+      "name": "brews.recent",
+      "description": "Choose recent brews to review in Chat.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "brews.recent",
+    "fields": [
+      {
+        "name": "dose",
+        "description": "Dry ground coffee in grams."
+      },
+      {
+        "name": "water",
+        "description": "Water poured through the grounds in grams, excluding any water added directly to the cup."
+      },
+      {
+        "name": "yieldMl",
+        "description": "Measured coffee yield in mL before any dilution."
+      },
+      {
+        "name": "bypassMl",
+        "description": "Hot water added to the cup after removing the dripper, in mL."
+      },
+      {
+        "name": "temp",
+        "description": "Water temperature in degrees Celsius."
+      },
+      {
+        "name": "stages",
+        "description": "Each pour's start time and water added. The first pour can include a bloom."
+      },
+      {
+        "name": "notes",
+        "description": "Personal tasting impressions for this brew."
+      }
+    ]
+  }
+}
