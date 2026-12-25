@@ -1,0 +1,44 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "gather",
+  "name": "Gather",
+  "version": "1.1.0",
+  "description": "Arrange guests on an illustrated seating plan, compare layouts, tour the room in 3D and check people in from a paired phone.",
+  "min_host_version": "0.1.0-beta.29",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "files.open",
+    "files.save",
+    "chat.attach",
+    "ai.generate",
+    "local.table",
+    "images.extractText"
+  ],
+  "accepts": [{ "type": "cove.browser-table/1" }],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "accepts": ["text/plain"],
+    "suggestFor": ["Plan a wedding reception.", "Seat the families together.", "Review my guest list."]
+  },
+  "actions": [
+    {
+      "name": "plan.review",
+      "description": "Review attendance totals and table occupancy without guest names.",
+      "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "plan.review",
+    "fields": [
+      {
+        "name": "content",
+        "description": "Attendance counts and occupancy by table number, without guest names."
+      }
+    ]
+  }
+}

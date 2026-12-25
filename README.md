@@ -27,6 +27,11 @@ The `package/` folder is intentionally isolated from `package.json`,
 `apps/examples/pocket-tarot` is an unpublished development example: it has no
 `release.json`, catalog entry, or public archive.
 
+[Gather 1.1.0](development/gather/README.md) requires Cove beta.29. Compare
+seating plans, take a seat in the 3D venue and check guests in on a paired
+phone. Optional local document tools can read guest lists. Review anonymous
+table counts before preparing a host briefing with Cove.
+
 [Flick 1.5.0](development/flick/README.md) requires Cove beta.29. Animate
 five felt puppets or align photos from a Mac or paired phone. The storyboards
 and timing cards use text. Photos and audio stay out of Chat. Live reference

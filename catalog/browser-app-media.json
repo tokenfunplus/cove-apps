@@ -4021,6 +4021,74 @@
           "bytes": 2972725
         }
       }
+    },
+    "cove/gather": {
+      "screenshots": {
+        "1.1.0": [
+          {
+            "path": "/mini-apps/cove/gather/1.1.0/floor-9ce5e2c0b3b4.webp",
+            "width": 2880,
+            "height": 1800,
+            "alt": "A floral seating plan shows a head table, eight round tables and a dance floor next to the guest list.",
+            "caption": "Plan a garden reception for 56",
+            "sha256": "9ce5e2c0b3b420a4766909e856c2cebb9f7991fea74d4ade01fbbf48679b994a",
+            "bytes": 632694
+          },
+          {
+            "path": "/mini-apps/cove/gather/1.1.0/party-d91a5fc25691.webp",
+            "width": 2880,
+            "height": 1800,
+            "alt": "Gather highlights adjacent seats at Table 01 for Alice and Max Young.",
+            "caption": "Find two seats together",
+            "sha256": "d91a5fc256918a974b266fa99dcfc3035bab30857249633c9dc6403d5d640a77",
+            "bytes": 408818
+          },
+          {
+            "path": "/mini-apps/cove/gather/1.1.0/compare-bf53f683a265.webp",
+            "width": 2240,
+            "height": 1560,
+            "alt": "The proposed plan seats all 56 guests and lists four new assignments beside the map.",
+            "caption": "Review four changes before applying them",
+            "sha256": "bf53f683a26542d4c0453054ef0edeb4e23cfe90220b209097a99632366c0b96",
+            "bytes": 250946
+          },
+          {
+            "path": "/mini-apps/cove/gather/1.1.0/table-3949586c7ad9.webp",
+            "width": 2560,
+            "height": 1584,
+            "alt": "In daylight, eight name labels mark the chairs around Table 01 in the 3D garden.",
+            "caption": "See who sits next to whom",
+            "sha256": "3949586c7ad913f535f0c6f82db4909c4c3e94b3b69bc099d67387ff2d81f3d1",
+            "bytes": 332536
+          },
+          {
+            "path": "/mini-apps/cove/gather/1.1.0/evening-488a71b8b8ad.webp",
+            "width": 2560,
+            "height": 1584,
+            "alt": "The view from seat 1 at Table 01 looks past candles, flowers and glassware to the garden lights.",
+            "caption": "Take a seat after dark",
+            "sha256": "488a71b8b8ada84fc58a53552a5f378e9d46c221365eacfa742c29c9baf4351d",
+            "bytes": 310822
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/gather/1.1.0/cover-206d56b8988a.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": "Gather beside a round table set with roses and candles in a sunlit garden.",
+        "sha256": "206d56b8988ad29289f1b33ad3b29e26d18803c70c7ebeb8074b3c6cbc0cd43e",
+        "bytes": 430976
+      },
+      "videos": {
+        "1.1.0": {
+          "path": "/mini-apps/cove/gather/1.1.0/demo-51a73642955b.mp4",
+          "alt": "Gather seats guests, compares layouts, tours a table in 3D and checks in a guest.",
+          "caption": "From the guest list to check-in",
+          "sha256": "51a73642955b58488901cafad2a6f01fd4bfdab95b403a71a5afae331ff6096e",
+          "bytes": 2929139
+        }
+      }
     }
   }
 }

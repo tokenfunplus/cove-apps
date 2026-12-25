@@ -3789,6 +3789,88 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "gather",
+        "name": "Gather",
+        "version": "1.1.0",
+        "description": "Arrange guests on an illustrated seating plan, compare layouts, tour the room in 3D and check people in from a paired phone.",
+        "min_host_version": "0.1.0-beta.29",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "files.open",
+          "files.save",
+          "chat.attach",
+          "ai.generate",
+          "local.table",
+          "images.extractText"
+        ],
+        "accepts": [
+          {
+            "type": "cove.browser-table/1"
+          }
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Plan a wedding reception.",
+            "Seat the families together.",
+            "Review my guest list."
+          ]
+        },
+        "actions": [
+          {
+            "name": "plan.review",
+            "description": "Review attendance totals and table occupancy without guest names.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "plan.review",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Attendance counts and occupancy by table number, without guest names."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Productivity",
+      "artwork": "gather",
+      "features": [
+        "Bring in a guest list from a spreadsheet, a photo or a PDF. Check the names and meal notes before adding them.",
+        "Keep friends together, pin a seat and compare three arrangements. See who would move before applying a plan.",
+        "Pick a name at a table to see the room from that seat in daylight or by candlelight.",
+        "Check guests in on a paired phone and show each person a map to their seat."
+      ],
+      "sections": [
+        "Guest list",
+        "Floor plan",
+        "Seating rules",
+        "3D tour",
+        "Check-in"
+      ],
+      "download_url": "/apps/cove/gather/1.1.0.coveapp",
+      "digest": "86ecd12b4de1326f8e54904a715f8539da5f980c951e355d540db6b721dacfea",
+      "source_digest": "242a0f3a6f43929124e1a48b5d0198f0f7675fc91a90640863d681584586d73a",
+      "bytes": 1381996,
+      "package_blob_path": "mini-app-packages/cove/gather/1.1.0/86ecd12b4de1326f8e54904a715f8539da5f980c951e355d540db6b721dacfea/1.1.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "guilie",
         "name": "Rowmark · 归列",
         "description": "Turn signup screenshots into a roster, trace each field to its source, and share verified rows in Cove Chat.",
@@ -12080,6 +12162,10 @@
       ],
       "cove/flick": [
         "photo-video",
+        "design-illustration"
+      ],
+      "cove/gather": [
+        "tasks-planning",
         "design-illustration"
       ]
     }
