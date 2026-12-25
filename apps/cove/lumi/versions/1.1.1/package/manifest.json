@@ -1,0 +1,55 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "lumi",
+  "name": "Lumi",
+  "description": "Read an excerpt with a focus guide, local narration and adjustable type. Keep your place and discuss a selected passage.",
+  "version": "1.1.1",
+  "min_host_version": "0.1.0-beta.28",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "chat.attach",
+    "ai.generate",
+    "speech.speak",
+    "images.extractText",
+    "files.open",
+    "files.save"
+  ],
+  "accepts": [
+    {
+      "type": "cove.browser-selection/1"
+    }
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "accepts": ["text/plain"],
+    "suggestFor": [
+      "Help me read this passage one paragraph at a time.",
+      "Read this long article aloud."
+    ]
+  },
+  "actions": [
+    {
+      "name": "saved.review",
+      "description": "Choose a current passage or a marked excerpt from a saved reading",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "saved.review",
+    "fields": [
+      {
+        "name": "content",
+        "description": "Choose a current passage or a marked excerpt from a saved reading"
+      }
+    ]
+  }
+}

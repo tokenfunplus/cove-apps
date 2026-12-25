@@ -1,0 +1,28 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "fern-studio",
+  "app": "sprout",
+  "name": "Sprout",
+  "description": "An illustrated plant journal. Log waterings, fill in missed dates and share a plant’s schedule with Chat.",
+  "version": "1.3.1",
+  "min_host_version": "0.1.0-beta.21",
+  "entry": "index.html",
+  "views": { "page": "index.html", "panel": "index.html", "inline": "inline.html" },
+  "icon": "icon.png",
+  "capabilities": ["chat.attach"],
+  "actions": [{
+    "name": "plants.schedule",
+    "description": "Choose plants to share their watering schedules and recent history",
+    "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+  }],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "plants.schedule",
+    "fields": [
+      { "name": "plant", "description": "Plant nickname entered by the user." },
+      { "name": "intervalDays", "description": "Target spacing chosen by the user, in calendar days." },
+      { "name": "nextWatering", "description": "Planned date at the time of review." },
+      { "name": "recentWaterings", "description": "Up to seven recorded dates, newest first." }
+    ]
+  }
+}

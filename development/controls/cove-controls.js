@@ -277,7 +277,7 @@
   }
   function bind(model) {
     if (slots.has(model)) return slots.get(model).sync();
-    if (model.hidden || model.matches("select.tide-select") && document.querySelector('[data-tide-renderer="webgl"]')) return;
+    if (model.hidden) return;
     if (model.type==="range") {
       const sync=()=>{
         const lo=+(model.min||0),hi=+(model.max||100);
@@ -287,6 +287,7 @@
       slots.set(model,{sync});
       model.addEventListener("input",sync);
       observeProperty(model,"value",sync);
+      observeProperty(model,"valueAsNumber",sync);
       return sync();
     }
     if (model.list) {
@@ -322,7 +323,7 @@
     }
     if(kind==="choice")anchor.setAttribute("role","combobox");
     function toggle(){
-      if (model.disabled) return;
+      if (model.matches(":disabled") || model.hidden) return;
       if (active?.anchor===anchor) return dismiss(true);
       if (kind==="file") {model.click();return}
       anchor.focus({preventScroll:true});
@@ -335,7 +336,8 @@
       if (!model.isConnected) return;
       if (model.nextElementSibling!==anchor) model.after(anchor);
       if (anchor.hidden!==model.hidden) anchor.hidden=model.hidden;
-      if (anchor.disabled!==model.disabled) anchor.disabled=model.disabled;
+      const disabled=model.matches(":disabled");
+      if (anchor.disabled!==disabled) anchor.disabled=disabled;
       const option=kind==="choice"?model.selectedOptions[0]:null;
       let value=option?.label || option?.text || model.value;
       if (kind==="file") value=Array.from(model.files||[],f=>f.name).join(", ")||word(0);
@@ -346,7 +348,8 @@
       const label=translatedLabel(model);
       anchor.setAttribute("aria-label",kind==="choice"?label:label+" · "+value);
       if(model.hasAttribute("aria-describedby"))anchor.setAttribute("aria-describedby",model.getAttribute("aria-describedby"));
-      if (model.required) anchor.setAttribute("aria-required","true");
+      if (kind==="choice" && model.required) anchor.setAttribute("aria-required","true");
+      else anchor.removeAttribute("aria-required");
       if (active?.anchor===anchor && (model.hidden||model.disabled)) dismiss();
     }
     model.dataset.cvModel=kind;
@@ -378,7 +381,9 @@
     for(const record of records) {
       const el=record.target;
       if (record.type==="attributes") {
-        if (el===document.documentElement)document.querySelectorAll("[data-cv-model]").forEach(m=>dirty.add(m));
+        if (el.closest(".cv-choice,.cv-popup")) continue;
+        if (el.matches("fieldset") && record.attributeName==="disabled") el.querySelectorAll(selector).forEach(m=>dirty.add(m));
+        else if (el===document.documentElement)document.querySelectorAll("[data-cv-model]").forEach(m=>dirty.add(m));
         else if (slots.has(el))dirty.add(el);
         else if (el.matches(selector))bind(el);
         else if(el.closest("select"))dirty.add(el.closest("select"));
@@ -386,6 +391,12 @@
       }
       const select=el.closest?.("select");
       if(select)dirty.add(select);
+      // Keep triggers in sync when translations edit a text node in place.
+      if (record.type==="characterData") {
+        const parent=el.parentElement?.closest("select");
+        if(parent)dirty.add(parent);
+        continue;
+      }
       for(const node of record.removedNodes){
         if (node.nodeType===1 && !node.isConnected)slots.get(node)?.anchor?.remove();
       }
@@ -429,8 +440,8 @@
   function init(){
     enhance(document.documentElement);
     new MutationObserver(observe).observe(document.documentElement,{
-      subtree:true,childList:true,attributes:true,
-      attributeFilter:["disabled","hidden","value","selected","min","max","lang","label","list","required"]
+      subtree:true,childList:true,characterData:true,attributes:true,
+      attributeFilter:["disabled","hidden","value","selected","min","max","lang","label","list","required","aria-label","title","type"]
     });
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});

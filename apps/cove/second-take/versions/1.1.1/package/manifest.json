@@ -1,0 +1,57 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "second-take",
+  "name": "Second Take",
+  "description": "Practice a talk or interview. Compare timed takes, inspect pauses in approved audio and get feedback on specific lines.",
+  "version": "1.1.1",
+  "min_host_version": "0.1.0-beta.28",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "chat.attach",
+    "ai.generate",
+    "speech.record",
+    "speech.transcribe",
+    "local.segments",
+    "files.save",
+    "speech.speak"
+  ],
+  "accepts": [
+    {
+      "type": "cove.browser-selection/1"
+    }
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "accepts": ["text/plain"],
+    "suggestFor": [
+      "Help me rehearse my pitch.",
+      "Practice a job interview answer.",
+      "Turn this into a two minute talk."
+    ]
+  },
+  "actions": [
+    {
+      "name": "saved.review",
+      "description": "Review a saved rehearsal, transcript and measured delivery",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "saved.review",
+    "fields": [
+      {
+        "name": "content",
+        "description": "Review a saved rehearsal, transcript and measured delivery"
+      }
+    ]
+  }
+}

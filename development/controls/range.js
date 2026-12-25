@@ -12,10 +12,14 @@
       if (ranges.has(slider)) continue;
       ranges.add(slider);
       slider.addEventListener("input",()=>paint(slider));
-      const {get,set}=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value");
-      Object.defineProperty(slider,"value",{configurable:true,get,set(value){set.call(this,value);paint(this)}});
+      for (const name of ["value","valueAsNumber"]) {
+        if (Object.hasOwn(slider,name)) continue;
+        const {get,set}=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,name);
+        Object.defineProperty(slider,name,{configurable:true,get,set(value){set.call(this,value);paint(this)}});
+      }
     }
   }
+  document.addEventListener("reset",event=>setTimeout(()=>attach(event.target)));
   attach(document.documentElement);
   new MutationObserver(records=>{
     for(const record of records){

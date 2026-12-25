@@ -1,0 +1,41 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "setbook",
+  "name": "Setbook",
+  "description": "Preview movements, log sets by voice, review progress and adjust training locally.",
+  "version": "0.5.1",
+  "min_host_version": "0.1.0-beta.28",
+  "entry": "index.html",
+  "icon": "icon.svg",
+  "capabilities": [
+    "ai.generate",
+    "files.open",
+    "files.save",
+    "images.extractText",
+    "chat.attach",
+    "camera.capture",
+    "speech.record",
+    "speech.transcribe"
+  ],
+  "accepts": [{ "type": "cove.browser-selection/1" }, { "type": "cove.browser-table/1" }],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "accepts": ["text/plain"],
+    "suggestFor": [
+      "Turn this routine into a strength training plan.",
+      "Log a lifting workout.",
+      "把这个健身计划变成训练模板。"
+    ]
+  },
+  "actions": [
+    {
+      "name": "workouts.review",
+      "description": "Review completed workouts selected for local chat, without personal notes, meals or body measurements.",
+      "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+    }
+  ],
+  "assistant": { "guide": "agent.md", "contextAction": "workouts.review" }
+}

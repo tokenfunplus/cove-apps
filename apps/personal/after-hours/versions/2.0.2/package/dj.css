@@ -1,0 +1,125 @@
+/* Hand-set legends and illuminated controls on the receiver. */
+#app{--voice:0}
+nav{gap:.45cqw}
+.navKey{padding:.6cqw .72cqw;letter-spacing:0}
+.studioKey{color:#ffe2ac;background:#240c0859;box-shadow:inset 0 1px 2px #1b08088c,0 1px #ffdca23b}
+.portrait{display:block;flex:none;aspect-ratio:1;background-image:url(studio.webp);background-size:300% 200%;box-shadow:inset 0 0 0 1px #fff3;overflow:hidden}
+.djBadge{position:absolute;right:1.5%;bottom:calc(100% - .1em);display:flex;gap:10px;align-items:center;color:#ffeacb;background:linear-gradient(140deg,#3e292ee8,#170f1be8);padding:5px 13px 5px 5px;min-height:0;font-size:12px;text-align:left;border:1px solid #ffde9c69;border-bottom-width:0;box-shadow:inset 0 1px #ffffff29,0 -2px 14px #140f2880;backdrop-filter:blur(14px);border-radius:12px 12px 0 0}
+.djBadge small,.djBadge b{display:block}
+.djBadge small{color:#ffc582;font:600 9px/1.4 var(--display);letter-spacing:.11em}
+.djBadge b{font:600 13px/1.35 Georgia,"Songti SC",serif;letter-spacing:.06em}
+.djBadge svg{height:19px;width:19px;color:#ffc582;margin-left:4px}
+.djBadge .portrait{width:36px;border-radius:8px 6px 4px 4px}
+.djBadge:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(130deg,transparent 55%,#fff1 55.5%,transparent 80%)}
+.talking .indicator,.program .indicator{background:#f27750;color:#2d1412;box-shadow:0 0 calc((.3 + var(--voice))*15px) #ff7237}
+.talking .djBadge{border-color:#ffb77e;box-shadow:0 0 calc(6px + var(--voice)*25px) #ffa5569c}
+.talking .djBadge svg{color:#fff2b1;filter:drop-shadow(0 0 5px #ff9346)}
+#announcement{position:absolute;left:0;bottom:calc(100% + 8px);width:min(70%,480px);display:none;background:linear-gradient(118deg,#281620ef,#170d20da);backdrop-filter:blur(20px);border:1px solid #ffcd9385;border-radius:14px;box-shadow:0 10px 22px #180f2733;padding:5px;align-items:center;gap:5px}
+#announcement.show{display:flex;animation:arrive .5s both}
+#announcement .say{min-width:0;flex:1;text-align:left;font-size:14px;line-height:1.55;justify-content:flex-start;padding:3px;gap:12px}
+.say .portrait{width:51px;border-radius:10px}
+.say b{display:block;font:650 11px/1.4 var(--display);letter-spacing:.1em;color:#ffcb8b}
+.say span{max-height:17dvh;overflow:auto;overflow-wrap:anywhere}
+#announcement .tiny{border:none;background:none;width:28px;min-width:28px}
+.view #announcement{left:50%;translate:-50% 0;bottom:78px}
+.broadcastFlag{display:none;position:absolute;top:90px;right:3vw}
+.hasArticle .broadcastFlag{display:block}
+.incoming{background:#241921ee;color:#ffdcab;box-shadow:0 3px 16px #120b2380;border:1px solid #ffdcab80;border-radius:12px}
+.talking .glass:after{opacity:calc(.38 + var(--voice)*.62)}
+.glass:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(114deg,transparent 28%,#ffe4ab24 42%,#fff1 44%,transparent 60%) 160% 0 / 290% 100%}
+.lit .glass:before{animation:shine 22s 2s ease-in-out infinite}
+@keyframes shine{0%{background-position:160% 0}17%,100%{background-position:-60% 0}}
+.studio{width:min(534px,94vw);background:radial-gradient(ellipse at 10% 0%,#593439b5,transparent 60%),linear-gradient(150deg,#322331fb,#140f1dfc);border-color:#e5b98373}
+.studio h2{margin-bottom:14px}
+.idcard,.sheetTitle{display:flex;align-items:center;position:relative;gap:19px;background:linear-gradient(119deg,#ffddb5,#f1c993 76%,#e3b98b);padding:10px;border-radius:11px;box-shadow:0 5px 14px #15071955,inset 0 0 0 1px #fff7;overflow:hidden;color:#432021}
+.idcard:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(4deg,#55190205 0 1px,transparent 1px 3px),linear-gradient(115deg,transparent 55%,#fff3 55.4% 66%,#fff1 66.1% 68%,transparent 68.2%);pointer-events:none}
+.idcard .portrait{width:24%;border:3px solid #fff3d8;box-shadow:0 2px 4px #48242973;transform:rotate(-2deg)}
+.idcard small,.sheetTitle small{display:block;font:600 12px var(--display);letter-spacing:.075em;color:#723427}
+.idcard strong{display:block;font:italic bold 25px/1.46 Georgia,"Songti SC",serif;letter-spacing:.02em}
+.idcard span{font-size:14px}
+.bars{position:absolute;right:14px;top:13px;width:12%;height:18px;opacity:.62;background:repeating-linear-gradient(90deg,#361d12 0 1px,transparent 1px 3px,#361d12 3px 5px,transparent 5px 7px,#361d12 7px 10px,transparent 10px 11px)}
+.sheetTitle{margin-bottom:14px;gap:14px}.sheetTitle small{margin-bottom:5px}.sheetTitle .portrait{width:56px;border-radius:4px}
+.hosts,.modeList,.miniModes{display:flex;gap:7px}
+.hosts{margin:11px 0 14px}
+.hosts button,.dj-tabs button{font-size:14px;min-height:34px;padding:6px;white-space:normal;flex:1}
+.hosts .chosen{background:#ffca8730;color:#ffd399;border:1px solid #ffc7899e}
+.studio textarea{margin:0 0 10px;padding:12px 15px;display:block;resize:vertical;min-height:65px;line-height:1.56;width:100%;border:1px solid var(--rim);border-radius:12px;background:#140e1b91;color:var(--ink);font-size:15px}
+.studio textarea::placeholder{color:#debfa7a3}
+.studio .article{margin-bottom:14px}
+.studio .row{margin:0 0 12px}
+.studio .primary,.studio .soft,.quickMode{padding:10px}
+.dj-note{font-size:13px;margin:9px 1px 12px;line-height:1.6;color:#dfbfab}
+.dj-note:last-child{margin-bottom:0}
+.modeList{padding-top:14px;border-top:1px solid var(--rim);margin-top:18px}
+.quickMode{background:linear-gradient(135deg,#ffcc9921,#ffd6ac09);border:1px solid #f3bf8c4a;flex:1;gap:10px;border-radius:12px;color:#ffe1bb;font-weight:600;text-align:left}
+.quickMode svg{width:19px;opacity:.87}
+.quickMode small{display:block;font:12px/1.1 var(--display);font-weight:500;opacity:.78;padding-top:3px}
+.dj-select,.nowProgram,.miniMix{display:flex;align-items:center;justify-content:space-between;gap:9px;font-size:14px}
+.nowProgram{padding:0 0 12px}
+.studio select{max-width:70%;padding:8px 12px;border:1px solid var(--rim);background:#241825;color:var(--ink);border-radius:10px}
+.credit{font-weight:600;letter-spacing:.08em;font-size:13px;color:var(--warm);margin-top:12px}
+.queueStrip{display:flex;align-items:center;margin:10px 0 14px;gap:0}
+.queueStrip .sleeve{width:39px;height:39px;transform:rotate(-6deg);margin-right:-9px;border:1px solid #ffeba083}
+.queueStrip>span:not(.sleeve){flex:1;margin:0 8px 0 20px;font:italic 15px/1.4 Georgia,serif;color:var(--warm)}
+.cue{display:flex;align-items:flex-start;gap:12px}
+.cue time,.nowProgram time,#miniTime{color:#ffcd95;font:14px var(--display)}
+.cue time{padding-top:10px}
+.studio .cue textarea{font-size:14px;min-height:45px;padding:8px 11px}
+.studio .djGo{position:sticky;bottom:-26px;background:#1c1520f7;padding:12px 0;margin:0 0 -14px}
+.working{display:grid;justify-items:center;padding:24px 0;gap:24px}
+.working i{width:100px;border-radius:50%;animation:pulse 2.5s infinite}
+.isReading{box-shadow:inset 0 0 0 2px #ffb16d}
+#box [hidden]{display:none!important}
+#box button:hover{filter:brightness(1.15);box-shadow:inset 0 0 0 1px #ffd99b70}
+#box button:active{transform:scale(.97)}
+#box select:focus-visible{outline:2px solid #f8c289}
+@media(max-width:580px){
+ .studio{padding:17px}.idcard{gap:12px}.idcard small{font-size:10px}.idcard strong{font-size:21px}.idcard span{font-size:13px}.bars{display:none}
+ .quickMode{gap:5px;font-size:13px;padding:9px 5px}
+ .studio .row,.hosts,.dj-tabs{gap:5px}.dj-tabs button,.hosts button{font-size:13px;padding:5px 2px}
+ .studio .soft,.studio .primary{font-size:13px;padding:10px 7px}
+ .studio .djGo{bottom:-17px}
+ .dj-select select{font-size:13px}
+ .studio .setting{margin:14px 0}
+ .broadcastFlag{top:78px}
+}
+@media(max-aspect-ratio:1/1),(max-width:760px){
+ .djBadge{right:2%;font-size:11px;padding:4px 8px 4px 4px}.djBadge .portrait{width:31px}.djBadge b{font-size:12px}
+ .navKey{font-size:clamp(10px,2.95cqw,14px);padding:.3cqw}
+ .navKey span{white-space:nowrap;line-height:1.4}
+ #announcement{width:100%;bottom:calc(100% + 2px);z-index:2}
+ #announcement.show+.case .djBadge{visibility:hidden}
+ .say .portrait{width:39px}#announcement .say{font-size:13px;gap:7px}
+}
+@media(max-height:500px) and (min-aspect-ratio:1/1){.djBadge{display:none} #announcement .say span{max-height:11dvh} #announcement .portrait{display:none}}
+/* The panel has its own shorter receiver and transport. */
+#app.mini:not(.view) #table{width:min(95%,520px,88dvh);bottom:3.5dvh}
+.mini:not(.view) #vista{height:max(59dvh,60vw);width:max(100vw,105dvh)}
+.mini .glass,.mini .knob{display:none}
+.mini .fascia{display:flex;flex-direction:column;gap:3cqw;padding:2.6cqw}
+.mini .display{width:100%;height:23cqw}
+.mini .lower{display:grid;grid-template-columns:54fr 35fr}
+.mini .bank{grid-column:1/-1}
+.mini .miniControls{padding:1.6cqw 1.1cqw 0;color:var(--ink)}
+.miniMix{padding:2cqw 1cqw}
+.miniMix label{display:flex;align-items:center;gap:12px;width:72%;white-space:nowrap}
+.miniMix input{width:100%}
+.mini .quickMode{padding:2.1cqw .8cqw;border-color:#ffd1a459}
+.mini .quickMode svg{width:16px}
+.mini .quickMode small{font-size:11px}
+@media(max-width:360px){.navKey{font-size:9.7px}.quickMode svg{display:none}.djBadge small{font-size:8px}.djBadge b{font-size:11px}.tabs.dj-tabs{flex-wrap:nowrap}}
+@media(max-height:580px){.mini .miniControls{display:none}}
+@media(max-width:350px){.brand h1{font-size:28px;white-space:nowrap}.brand span{font-size:8px;letter-spacing:.15em}}
+@media(max-height:580px) and (min-height:470px) and (max-aspect-ratio:1/1){
+ .mini .miniControls{display:block}.mini .miniMix{display:none}.mini .quickMode{min-height:32px;padding:4px 2px}
+}
+@media(min-aspect-ratio:1/1){
+ #app.mini:not(.view) #table{width:min(73%,86dvh,630px)}
+ .mini .track{font-size:4.1cqw}.mini .station{font-size:3.05cqw}
+ .mini .indicator{font-size:2cqw}.mini .display{padding:2.1cqw;gap:2cqw}.mini .scrub{font-size:2.4cqw}
+ .mini .lower{gap:2cqw}.mini .bank,.mini .transport{height:8cqw}
+ .mini .preset{font-size:2.65cqw}.mini nav{gap:.2cqw}
+ .mini .navKey{flex:1;flex-direction:column;font-size:2.55cqw;height:10cqw;padding:0;gap:.4cqw}
+ .mini .navKey svg{width:4.6cqw;height:4.6cqw}
+ .mini #meter{height:5cqw}
+}

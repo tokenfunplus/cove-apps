@@ -1,0 +1,40 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "ripple",
+  "version": "1.1.1",
+  "min_host_version": "0.1.0-beta.28",
+  "name": "Ripple · 一池漆",
+  "description": "Swirl floating lacquer, lift a seasonal keepsake or make two fans from a pair of names. Discover a verse in every print.",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": ["files.save", "chat.attach"],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "suggestFor": [
+      "Marble a silk fan with floating lacquer.",
+      "Make a pair of matching marbled phone wallpapers.",
+      "用一池漆做一把漆扇。",
+      "和朋友一起做一对流金漆扇。"
+    ]
+  },
+  "actions": [
+    {
+      "name": "prints.list",
+      "description": "Choose recent lacquer prints to discuss",
+      "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "prints.list",
+    "fields": [
+      {
+        "name": "content",
+        "description": "Selected print title, object, palette and optional starting bath recipe."
+      }
+    ]
+  }
+}

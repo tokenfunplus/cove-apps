@@ -1,0 +1,1 @@
+{"format":"cove.startup/1","steps":[[{"sql":"CREATE TABLE items (key TEXT PRIMARY KEY, value TEXT NOT NULL, revision INTEGER NOT NULL)"}]]}

@@ -1,0 +1,387 @@
+"use strict";
+registerBayWords({
+  "Reconnect and approve editing for this app on your Mac before saving.": [
+    "请重新连接，并在 Mac 上允许编辑此应用后再保存。",
+    "다시 연결한 뒤 Mac에서 이 앱의 편집을 허용하고 저장하세요.",
+    "再接続し、Mac でこのアプリの編集を許可してから保存してください。",
+  ],
+  "Open the app in an editable view to save changes.": [
+    "请在可编辑视图中打开应用后再保存更改。",
+    "변경 내용을 저장하려면 편집 가능한 화면에서 앱을 여세요.",
+    "変更を保存するには編集可能な画面でアプリを開いてください。",
+  ],
+  "Check the microphone and allow access in System Settings, then try again.": [
+    "请检查麦克风，在「系统设置」中允许访问后重试。",
+    "마이크를 확인하고 시스템 설정에서 접근을 허용한 뒤 다시 시도하세요.",
+    "マイクを確認し、システム設定でアクセスを許可してからやり直してください。",
+  ],
+  "No speech was detected. Move closer to the microphone or enter your transcript.":
+    [
+      "未检测到语音。请靠近麦克风或直接输入文字。",
+      "음성이 감지되지 않았어요. 마이크에 가까이 가거나 텍스트를 입력하세요.",
+      "音声を検出できませんでした。マイクに近づくか、テキストを入力してください。",
+    ],
+  "Install the required model in Cove on your Mac, then try again.": [
+    "请在 Mac 上的 Cove 中安装所需模型后重试。",
+    "Mac의 Cove에서 필요한 모델을 설치한 뒤 다시 시도하세요.",
+    "Mac の Cove に必要なモデルをインストールしてからやり直してください。",
+  ],
+  "file export": ["导出文件", "파일 내보내기", "ファイルの書き出し"],
+  "file import": ["导入文件", "파일 가져오기", "ファイルの読み込み"],
+  "model access": ["访问模型", "모델 접근", "モデルへのアクセス"],
+  "microphone recording": ["麦克风录音", "마이크 녹음", "マイク録音"],
+  transcription: ["语音转文字", "음성 텍스트 변환", "文字起こし"],
+  "reading aloud": ["朗读", "소리 내어 읽기", "読み上げ"],
+  "sharing with Chat": ["分享到聊天", "채팅에 공유", "チャットへの共有"],
+  "text extraction": ["提取文字", "텍스트 추출", "テキスト抽出"],
+  "camera access": ["访问相机", "카메라 접근", "カメラへのアクセス"],
+  "image export": ["导出图片", "이미지 내보내기", "画像の書き出し"],
+  "Enable {0} in Cove → My apps → App settings, then try again.": [
+    "请在 Cove → 我的应用 → 应用设置 中开启「{0}」后重试。",
+    "Cove → 내 앱 → 앱 설정에서 ‘{0}’ 권한을 허용한 뒤 다시 시도하세요.",
+    "Cove → マイアプリ → アプリ設定で「{0}」を許可してからやり直してください。",
+  ],
+  "Access was denied. Enable this permission in Cove → My apps → App settings, then try again.":
+    [
+      "访问被拒绝。请在 Cove → 我的应用 → 应用设置 中开启此权限后重试。",
+      "접근이 거부되었어요. Cove → 내 앱 → 앱 설정에서 권한을 허용한 뒤 다시 시도하세요.",
+      "アクセスが拒否されました。Cove → マイアプリ → アプリ設定で権限を許可してからやり直してください。",
+    ],
+  "This copy is full. Back up your work and remove old records before trying again.":
+    [
+      "此副本的空间已满。请备份并删除旧记录后重试。",
+      "이 사본의 저장 공간이 가득 찼어요. 작업을 백업하고 이전 기록을 삭제한 뒤 다시 시도하세요.",
+      "このコピーの空き容量がありません。作業をバックアップし、古い記録を削除してからやり直してください。",
+    ],
+  "Could not complete the request. Check your input and try again.": [
+    "无法完成请求。请检查输入后重试。",
+    "요청을 완료할 수 없어요. 입력 내용을 확인하고 다시 시도하세요.",
+    "処理を完了できませんでした。入力内容を確認してやり直してください。",
+  ],
+  Save: ["保存", "저장", "保存"],
+  Close: ["关闭", "닫기", "閉じる"],
+  "This record is too large. Try a smaller selection.": [
+    "记录过大，请缩小选择范围。",
+    "기록이 너무 커요. 선택 범위를 줄여 보세요.",
+    "記録が大きすぎます。選択範囲を小さくしてください。",
+  ],
+  "This record changed in another view. Reopen it before saving.": [
+    "这条记录已在其他窗口更改。请重新打开后再保存。",
+    "다른 화면에서 기록이 변경되었어요. 다시 열어 저장하세요.",
+    "別の画面で記録が変更されました。開き直してから保存してください。",
+  ],
+  "Open this record before deleting it.": [
+    "请先打开这条记录再删除。",
+    "기록을 먼저 연 뒤 삭제하세요.",
+    "記録を開いてから削除してください。",
+  ],
+  "This record changed. Reopen it first.": [
+    "这条记录已更改，请重新打开。",
+    "기록이 변경되었어요. 다시 여세요.",
+    "記録が変更されました。開き直してください。",
+  ],
+  "This draft changed in another view. Reopen it before editing.": [
+    "这份草稿已在其他窗口更改。请重新打开后再编辑。",
+    "다른 화면에서 초안이 변경되었어요. 다시 열어 편집하세요.",
+    "別の画面で下書きが変更されました。開き直してから編集してください。",
+  ],
+  "This draft is too large to save. Try a smaller selection.": [
+    "草稿过大，无法保存。请缩小选择范围。",
+    "초안이 너무 커서 저장할 수 없어요. 선택 범위를 줄여 보세요.",
+    "下書きが大きすぎて保存できません。選択範囲を小さくしてください。",
+  ],
+  "Open @ in Cove Chat and choose this app to review saved records.": [
+    "在 Cove 聊天中输入 @ 并选择此应用，即可查看已保存的记录。",
+    "Cove 채팅에서 @를 입력하고 이 앱을 선택하면 저장한 기록을 볼 수 있어요.",
+    "Cove のチャットで @ を入力し、このアプリを選ぶと保存済みの記録を確認できます。",
+  ],
+  "Choose a shorter excerpt for Chat.": [
+    "请选择更短的片段发送到聊天。",
+    "채팅에 보낼 내용을 더 짧게 선택하세요.",
+    "チャットに送る範囲を短くしてください。",
+  ],
+  "Enable Add to Chat in Cove to use this feature.": [
+    "请先在 Cove 中开启「添加到聊天」。",
+    "Cove에서 ‘채팅에 추가’를 먼저 허용하세요.",
+    "Cove で「チャットに追加」を許可してください。",
+  ],
+  "Added to your Cove draft for review.": [
+    "已添加到 Cove 聊天草稿，请确认。",
+    "Cove 채팅 초안에 추가했어요. 내용을 확인하세요.",
+    "Cove のチャットの下書きに追加しました。内容をご確認ください。",
+  ],
+  "Choose where to process the text below.": [
+    "请选择处理以下文本的位置。",
+    "아래 텍스트를 처리할 위치를 선택하세요.",
+    "次のテキストを処理する場所を選んでください。",
+  ],
+  "Review model input": [
+    "查看模型输入",
+    "모델 입력 확인",
+    "モデルへの入力を確認",
+  ],
+  "Run on this Mac": ["在本机运行", "이 Mac에서 실행", "この Mac で実行"],
+  "Use Cove model · may use cloud": [
+    "使用 Cove 模型 · 可能使用云端",
+    "Cove 모델 사용 · 클라우드 사용 가능",
+    "Cove モデルを使用・クラウド処理の場合あり",
+  ],
+  "Enable model access in Cove and choose a model first.": [
+    "请先在 Cove 中允许访问模型并选择一个模型。",
+    "먼저 Cove에서 모델 접근을 허용하고 모델을 선택하세요.",
+    "先に Cove でモデルへのアクセスを許可し、モデルを選んでください。",
+  ],
+  "Preparing a suggestion…": [
+    "正在生成建议…",
+    "제안 준비 중…",
+    "提案を作成中…",
+  ],
+  Cancel: ["取消", "취소", "キャンセル"],
+  "The model returned no text. Try a smaller selection.": [
+    "模型未返回文字。请缩小选择范围再试。",
+    "모델이 텍스트를 반환하지 않았어요. 선택 범위를 줄여 보세요.",
+    "モデルがテキストを返しませんでした。選択範囲を小さくしてお試しください。",
+  ],
+  "Try again": ["重试", "다시 시도", "再試行"],
+  "Review the model suggestion": [
+    "查看模型建议",
+    "모델 제안 검토",
+    "モデルの提案を確認",
+  ],
+  "Saved clips · {0}": [
+    "已存摘录 · {0}",
+    "저장한 발췌문 · {0}",
+    "保存したクリップ · {0}",
+  ],
+  "Saved browser clips": [
+    "已保存的网页摘录",
+    "저장한 웹 발췌문",
+    "保存したウェブクリップ",
+  ],
+  Previous: ["上一页", "이전", "前へ"],
+  Next: ["下一页", "다음", "次へ"],
+  Back: ["返回", "뒤로", "戻る"],
+  "Remove clip": ["删除摘录", "발췌문 삭제", "クリップを削除"],
+  "Use this clip": ["使用此摘录", "이 발췌문 사용", "このクリップを使用"],
+  "Remove saved clip?": [
+    "删除已保存的摘录？",
+    "저장한 발췌문을 삭제할까요?",
+    "保存したクリップを削除しますか？",
+  ],
+  "This removes the excerpt from the inbox. Your other records stay intact.": [
+    "此操作将从收件箱中删除该摘录，其他记录不受影响。",
+    "받은 편지함에서 이 발췌문만 삭제해요. 다른 기록은 그대로 유지됩니다.",
+    "このクリップを受信箱から削除します。他の記録には影響しません。",
+  ],
+  "Review browser clip": [
+    "查看网页摘录",
+    "웹 발췌문 확인",
+    "ウェブクリップを確認",
+  ],
+  "Keep this excerpt in this copy’s Saved clips. You can use or remove it later.":
+    [
+      "将摘录存入此副本的「已存摘录」，以后可以使用或删除。",
+      "이 사본의 ‘저장한 발췌문’에 보관해 두면 나중에 사용하거나 삭제할 수 있어요.",
+      "このコピーの「保存したクリップ」に保管します。後から使用または削除できます。",
+    ],
+  "Save & continue": ["保存并继续", "저장 후 계속", "保存して続ける"],
+  "Could not verify this clip. Select it again in Ask Cove.": [
+    "无法验证摘录。请在 Ask Cove 中重新选择。",
+    "발췌문을 확인할 수 없어요. Ask Cove에서 다시 선택하세요.",
+    "クリップを確認できませんでした。Ask Cove で選び直してください。",
+  ],
+  "The selection changed. Open Saved clips to continue.": [
+    "所选内容已变更。请打开「已存摘录」继续。",
+    "선택 내용이 바뀌었어요. ‘저장한 발췌문’을 열어 계속하세요.",
+    "選択内容が変更されました。「保存したクリップ」を開いて続けてください。",
+  ],
+  "Clip saved. Try again to confirm delivery, or reopen it from Saved clips.": [
+    "摘录已保存。可重试以确认接收，或从「已存摘录」重新打开。",
+    "발췌문을 저장했어요. 수신 확인을 다시 시도하거나 ‘저장한 발췌문’에서 다시 여세요.",
+    "クリップを保存しました。受け取り確認をやり直すか、「保存したクリップ」から開き直してください。",
+  ],
+  "This clip was removed. Select the text again to make a new copy.": [
+    "此摘录已删除。请重新选择文字以创建新的摘录。",
+    "이 발췌문은 삭제되었어요. 텍스트를 다시 선택해 새로 저장하세요.",
+    "このクリップは削除されました。テキストを選び直すと新しいコピーを作成できます。",
+  ],
+  "Read only · Connect and approve editing on your Mac to save.": [
+    "只读 · 请连接 Mac 并允许编辑后再保存。",
+    "읽기 전용 · 저장하려면 Mac에 연결하고 편집을 허용하세요.",
+    "読み取り専用・保存するには Mac に接続し、編集を許可してください。",
+  ],
+  "Read only · Open an editable copy to save changes.": [
+    "只读 · 请打开可编辑副本后再保存更改。",
+    "읽기 전용 · 변경 내용을 저장하려면 편집 가능한 사본을 여세요.",
+    "読み取り専用・変更を保存するには編集可能なコピーを開いてください。",
+  ],
+  "Review incoming selection": [
+    "查看收到的内容",
+    "받은 내용 확인",
+    "受け取った内容を確認",
+  ],
+  "Save a layout": ["保存布局", "배치 저장", "レイアウトを保存"],
+  "Layout name": ["布局名称", "배치 이름", "レイアウト名"],
+  "Create a separate snapshot to compare or attach in Chat. The working draft stays private.":
+    [
+      "另存一份快照，方便比较或附加到聊天。当前草稿保持私密。",
+      "비교하거나 채팅에 첨부할 수 있도록 별도로 저장해요. 작업 중인 초안은 비공개로 유지돼요.",
+      "比較したりチャットに添付したりできるよう、別のコピーを保存します。作業中の下書きは非公開のままです。",
+    ],
+  "Saved to Layouts.": [
+    "已存入「布局」。",
+    "배치 목록에 저장했어요.",
+    "レイアウト一覧に保存しました。",
+  ],
+  "Compare with draft": ["与草稿比较", "초안과 비교", "下書きと比較"],
+  "Saved layouts": ["已保存的布局", "저장한 배치", "保存したレイアウト"],
+  Delete: ["删除", "삭제", "削除"],
+  "Save a layout to keep the current arrangement, move a few pieces, then compare the two.":
+    [
+      "保存当前布局，调整家具位置后即可比较两个方案。",
+      "현재 배치를 저장하고 가구를 옮긴 뒤 두 배치를 비교해 보세요.",
+      "現在のレイアウトを保存して家具を動かすと、前後の配置を比較できます。",
+    ],
+  "Browse sample layouts": [
+    "浏览户型样例",
+    "예시 평면도 보기",
+    "間取りのサンプルを見る",
+  ],
+  "Layout no longer available. Reopen Layouts.": [
+    "此布局已不可用，请重新打开「布局」。",
+    "배치를 사용할 수 없어요. 배치 목록을 다시 여세요.",
+    "このレイアウトは利用できません。一覧を開き直してください。",
+  ],
+  "Compare layouts": ["比较布局", "배치 비교", "レイアウトを比較"],
+  "Saved layout": ["已保存的布局", "저장한 배치", "保存したレイアウト"],
+  "Open as draft": ["打开为草稿", "초안으로 열기", "下書きとして開く"],
+  "Layout no longer available.": [
+    "此布局已不可用。",
+    "배치를 사용할 수 없어요.",
+    "このレイアウトは利用できません。",
+  ],
+  "Delete layout?": [
+    "删除布局？",
+    "배치를 삭제할까요?",
+    "レイアウトを削除しますか？",
+  ],
+  "{0} will be removed. The open draft and earlier Chat cards stay intact.": [
+    "将删除「{0}」。当前草稿和先前的聊天卡片不受影响。",
+    "‘{0}’ 배치를 삭제해요. 열려 있는 초안과 이전 채팅 카드는 그대로 유지됩니다.",
+    "「{0}」を削除します。開いている下書きや過去のチャットカードには影響しません。",
+  ],
+  "Switch view": ["切换视图", "보기 전환", "表示を切り替え"],
+  Overlay: ["叠加", "겹쳐 보기", "重ねて表示"],
+  "Undo restores your draft.": [
+    "撤销即可恢复草稿。",
+    "실행 취소로 초안을 복원할 수 있어요.",
+    "取り消すと下書きに戻せます。",
+  ],
+  "Read only": ["只读", "읽기 전용", "読み取り専用"],
+  "3D": ["3D", "3D", "3D"],
+  "Side by side": ["并排", "나란히 보기", "並べて表示"],
+  "B · Preview": ["B · 预览", "B · 미리보기", "B · プレビュー"],
+  "A · Draft": ["A · 草稿", "A · 초안", "A · 下書き"],
+  "Reveal the draft on the left": [
+    "在左侧显示草稿",
+    "왼쪽에 초안 표시",
+    "左側に下書きを表示",
+  ],
+  "{0} × {1} cm · {2} pieces": [
+    "{0} × {1} 厘米 · {2} 件家具",
+    "{0} × {1}cm · 가구 {2}개",
+    "{0} × {1} cm・家具 {2} 点",
+  ],
+  "Room tools": ["房间工具", "방 도구", "部屋のツール"],
+  "Interior walls": ["室内隔墙", "내벽", "間仕切り壁"],
+  "Paste product measurements": [
+    "粘贴商品尺寸",
+    "제품 치수 붙여넣기",
+    "製品の寸法を貼り付ける",
+  ],
+  "Add measurements to Chat draft": [
+    "将尺寸添加到聊天草稿",
+    "채팅 초안에 치수 추가",
+    "チャットの下書きに寸法を追加",
+  ],
+  "Export layout · JSON without plan image": [
+    "导出布局 · JSON 不含底图",
+    "배치 내보내기 · 도면 이미지 제외 JSON",
+    "レイアウトを書き出す・図面画像なしの JSON",
+  ],
+  "Save current view · PNG": [
+    "保存当前视图 · PNG",
+    "현재 보기 저장 · PNG",
+    "現在の表示を保存・PNG",
+  ],
+  "Open layout file": [
+    "打开布局文件",
+    "배치 파일 열기",
+    "レイアウトファイルを開く",
+  ],
+  "Drag to arrange. Arrow keys nudge a focused piece by 1 cm, Shift by 10 cm. Select the dimensions to edit them. R rotates and D toggles distances. Drag empty space when zoomed in.":
+    [
+      "拖动家具调整布局。选中家具后，按方向键移动 1 厘米，按住 Shift 移动 10 厘米。点击尺寸即可编辑。按 R 旋转，按 D 显示或隐藏间距。放大后可拖动空白处平移。",
+      "가구를 끌어 배치하세요. 선택한 가구는 방향키로 1cm씩, Shift와 함께 누르면 10cm씩 움직여요. 치수를 눌러 수정하세요. R로 회전하고 D로 간격 표시를 켜거나 끌 수 있어요. 확대한 뒤 빈 곳을 끌면 화면이 이동해요.",
+      "ドラッグで配置を調整します。選択した家具は矢印キーで 1 cm、Shift を押しながらなら 10 cm ずつ移動できます。寸法を選ぶと編集できます。R で回転、D で間隔の表示を切り替えます。拡大中は空白部分をドラッグして移動できます。",
+    ],
+  "Choose a valid Bay JSON file. The open room is unchanged.": [
+    "请选择有效的 Bay JSON 文件。当前房间未更改。",
+    "올바른 Bay JSON 파일을 선택하세요. 현재 방은 변경되지 않았어요.",
+    "有効な Bay JSON ファイルを選んでください。開いている部屋に変更はありません。",
+  ],
+  "Import layout": ["导入布局", "배치 가져오기", "レイアウトを読み込む"],
+  "Use file": ["使用文件", "파일 사용", "このファイルを使用"],
+  Isometric: ["轴测图", "등각도", "アイソメ図"],
+  "Product measurements": ["商品尺寸", "제품 치수", "製品の寸法"],
+  "Paste a product listing": [
+    "粘贴商品信息",
+    "제품 정보 붙여넣기",
+    "製品情報を貼り付ける",
+  ],
+  "Width 140 cm, depth 72 cm": ["140 × 72 cm", "140 × 72 cm", "140 × 72 cm"],
+  "You can also send highlighted dimensions from Ask Cove in your browser.": [
+    "也可以在浏览器中选中尺寸，通过 Ask Cove 发送。",
+    "브라우저에서 치수를 선택하고 Ask Cove를 통해 보낼 수도 있어요.",
+    "ブラウザで寸法を選択し、Ask Cove から送ることもできます。",
+  ],
+  "Review size": ["确认尺寸", "크기 확인", "サイズを確認"],
+  "Saved Chat selection": [
+    "聊天中的已存布局",
+    "채팅에 저장한 배치",
+    "チャットに保存したレイアウト",
+  ],
+  "{0} issues": ["{0} 处冲突", "충돌 {0}건", "干渉 {0} 件"],
+  "clear footprint": ["无冲突", "겹침 없음", "干渉なし"],
+  "Save a layout to choose it in Chat.": [
+    "先保存布局，即可在聊天中选择。",
+    "배치를 저장하면 채팅에서 선택할 수 있어요.",
+    "レイアウトを保存するとチャットで選べます。",
+  ],
+  "Place at least one piece first.": [
+    "请先放置至少一件家具。",
+    "먼저 가구를 하나 이상 배치하세요.",
+    "先に家具を 1 点以上配置してください。",
+  ],
+  "Rearrange this room": ["重新布局", "방 배치 바꾸기", "部屋を模様替え"],
+  "What would you like to change?": [
+    "想调整哪些地方？",
+    "무엇을 바꾸고 싶으세요?",
+    "どこを変えたいですか？",
+  ],
+  "Move the chair near the window.": [
+    "把椅子移到窗边。",
+    "의자를 창가로 옮겨 주세요.",
+    "椅子を窓の近くに移動してください。",
+  ],
+  "Only room measurements, furniture types and your request go into the model prompt. You can review them before running.":
+    [
+      "仅向模型发送房间尺寸、家具类型和你的要求。运行前可查看具体内容。",
+      "방 치수, 가구 종류, 요청 사항만 모델에 전달돼요. 실행 전에 내용을 확인할 수 있어요.",
+      "部屋の寸法、家具の種類、ご要望だけがモデルに送られます。実行前に内容を確認できます。",
+    ],
+  "Choose model": ["选择模型", "모델 선택", "モデルを選択"],
+  "Review layout": ["查看布局", "배치 검토", "レイアウトを確認"],
+  "Proposed layout": ["建议布局", "추천 배치", "提案されたレイアウト"],
+  "Use arrangement": ["应用布局", "배치 적용", "この配置を使う"],
+});

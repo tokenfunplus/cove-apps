@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sprout</title>
+  <script src="/cove-sdk.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="inline.css">
+  <script type="module" src="inline.js"></script>
+  <link rel="stylesheet" href="cove-controls.css">
+  </head>
+<body>
+  <main id="snapshot">
+    <p id="loading" role="status">Opening saved schedule…</p>
+    <article hidden>
+      <div id="card-hero">
+        <img id="card-art" alt="">
+        <div>
+          <small id="as-of"></small>
+          <h2 id="card-name"></h2>
+          <p id="card-interval"></p>
+          <strong id="card-due"></strong>
+        </div>
+      </div>
+      <div id="recent">
+        <h3 data-zh="最近浇水">Recent waterings</h3>
+        <div id="card-history"></div>
+      </div>
+      <div id="card-actions">
+        <div id="pages">
+          <button class="round" type="button" id="previous-card" aria-label="Previous plant" data-attr="aria-label" data-zh="上一盆">‹</button>
+          <span id="counter" aria-live="polite"></span>
+          <button class="round" type="button" id="next-card" aria-label="Next plant" data-attr="aria-label" data-zh="下一盆">›</button>
+        </div>
+        <button id="live" type="button" data-zh="打开花园" hidden>Open garden</button>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

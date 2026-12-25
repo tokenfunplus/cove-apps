@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 204" fill="none">
+<defs>
+  <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#6cb8a0"/><stop offset="1" stop-color="#184f46"/></linearGradient>
+  <linearGradient id="sky" x2="0.75" y2=".6"><stop stop-color="#124940" stop-opacity="0"/><stop offset="1" stop-color="#348779"/></linearGradient>
+  <path id="hill" d="M0 223 Q64 214 98 173 T178 155 Q220 164 274 108 T381 75 Q423 95 480 39"/>
+</defs>
+<mask id="fade"><linearGradient id="edges"><stop stop-color="white" stop-opacity="0"/><stop offset=".33" stop-color="white"/><stop offset=".86" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient><rect width="480" height="204" fill="url(#edges)"/></mask>
+<g mask="url(#fade)"><path fill="url(#sky)" d="M0 0H480V204H0z"/>
+<circle cx="343" cy="80" r="51" fill="#ffb77d"/>
+<path fill="url(#mist)" d="m41 204 145-125 56 46 74-59 78 35 86-68v171"/>
+<path fill="#186251" d="m0 204 115-29 115-94 44 45 81-29 23 5 102-82v184"/>
+<path fill="#0d443d" d="m0 204 169-35 79-57 62 37 170-89v144"/>
+<path fill="#0a3a34" d="M0 204q127-25 218-35t135-28q42-22 127-35v98"/>
+<g stroke="#a5e2bd" stroke-opacity=".33">
+  <use href="#hill" y="-35"/>
+  <use href="#hill" y="-27"/>
+  <use href="#hill" y="-19"/>
+  <use href="#hill" y="-11"/>
+  <use href="#hill" y="-3"/>
+  <use href="#hill" y="5"/>
+  <use href="#hill" y="13"/>
+  <use href="#hill" y="21"/>
+  <use href="#hill" y="29"/>
+  <use href="#hill" y="37"/>
+  <use href="#hill" y="45"/>
+  <use href="#hill" y="53"/>
+  <use href="#hill" y="61"/>
+  <use href="#hill" y="69"/>
+  <use href="#hill" y="77"/>
+</g>
+<path stroke="#ddf69b" stroke-width="2.5" stroke-linejoin="round" d="m38 183 110-64 70 18 58-57 55 20 83-67"/>
+<g fill="#ddf69b" stroke="#124239" stroke-width="3">
+<circle cx="148" cy="119" r="5"/><circle cx="218" cy="137" r="5"/><circle cx="276" cy="80" r="5"/><circle cx="331" cy="100" r="5"/><circle cx="414" cy="33" r="7"/>
+</g>
+</g>
+</svg>

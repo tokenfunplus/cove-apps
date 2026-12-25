@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ripple</title>
+    <script src="/cove-sdk.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f9f2e6;
+        color: #30251a;
+        font:
+          14px/1.45 system-ui,
+          sans-serif;
+      }
+      :root[data-cove-theme='dark'] body {
+        background: #28221d;
+        color: #faebd5;
+      }
+      main {
+        display: grid;
+        padding: 12px;
+        gap: 10px;
+        min-width: 0;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      header,
+      footer,
+      nav,
+      #art {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      header {
+        border-bottom: 1px solid #b3896b66;
+        padding-bottom: 8px;
+      }
+      h1 {
+        margin: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font:
+          600 19px Georgia,
+          'Songti SC',
+          serif;
+      }
+      small {
+        opacity: 0.8;
+      }
+      #art {
+        justify-content: center;
+        border-radius: 9px;
+        overflow: hidden;
+        background: #f6eddd;
+        gap: 0;
+      }
+      img {
+        min-width: 0;
+        max-width: 100%;
+        width: 100%;
+        height: auto;
+        max-height: 300px;
+        object-fit: contain;
+      }
+      nav {
+        justify-content: center;
+      }
+      button {
+        font: inherit;
+        min-height: 34px;
+        border-radius: 20px;
+        padding: 6px 12px;
+        border: 1px solid #bb997966;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+      }
+      button[aria-pressed='true'],
+      #use {
+        background: #972f18;
+        color: #fff;
+      }
+      button:focus-visible {
+        outline: 2px solid #d79349;
+      }
+      footer {
+        flex-wrap: wrap;
+      }
+      #pigments {
+        display: flex;
+        gap: 4px;
+      }
+      i {
+        height: 21px;
+        width: 21px;
+        border-radius: 50%;
+        border: 1px solid #a7906340;
+      }
+      select {
+        color: inherit;
+        background: transparent;
+        padding: 7px;
+        border: 1px solid #ba865473;
+        border-radius: 5px;
+        max-width: 100%;
+      }
+      p {
+        margin: 0;
+      }
+      [hidden],
+      :is(p, nav, #art):empty {
+        display: none;
+      }
+    </style>
+    <link rel="stylesheet" href="cove-controls.css">
+    <script src="cove-controls.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <select id="select" aria-label="Print"></select>
+      <header>
+        <h1></h1>
+        <small>Ripple</small>
+      </header>
+      <div id="art"></div>
+      <nav></nav>
+      <footer>
+        <div id="pigments"></div>
+        <button id="use" hidden></button>
+      </footer>
+      <p role="status"></p>
+    </main>
+    <script src="recipe.js"></script>
+    <script src="inline.js"></script>
+  </body>
+</html>

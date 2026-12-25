@@ -1,0 +1,61 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "calca",
+  "name": "Calca",
+  "description": "Turn a description into editable calculations, compare up to three plans and bring the results to Chat.",
+  "version": "0.7.1",
+  "min_host_version": "0.1.0-beta.18",
+  "entry": "index.html",
+  "icon": "icon.svg",
+  "capabilities": [
+    "chat.attach",
+    "ai.generate",
+    "files.open",
+    "files.save"
+  ],
+  "actions": [
+    {
+      "name": "sheets.current",
+      "description": "Review the current sheet or select plans from the open comparison",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sheets.prepare",
+      "description": "Open an editable comparison prompt",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1
+          }
+        },
+        "required": [
+          "description"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "sheets.current",
+    "fields": [
+      {
+        "name": "content",
+        "description": "A saved calculation sheet with its formulas and rounded results."
+      }
+    ]
+  },
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html"
+  }
+}

@@ -6,10 +6,30 @@
 }
 html body :is(button, input, textarea) { -webkit-appearance: none; appearance: none }
 html body :is(input, textarea) { caret-color: currentColor }
-html body input:is([type="search"],[type="number"]) { appearance: textfield }
+/* Keep field semantics and app-specific layouts, never draw system chrome. */
+html body input:is([type="search"],[type="number"]) {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  font-variant-numeric: tabular-nums;
+}
+html body input::-webkit-search-decoration,
+html body input::-webkit-search-results-button,
+html body input::-webkit-search-results-decoration,
 html body input::-webkit-search-cancel-button,
 html body input::-webkit-inner-spin-button,
-html body input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0 }
+html body input::-webkit-outer-spin-button { -webkit-appearance: none !important; margin: 0; display: none }
+/* Preserve the modal focus trap and top layer. The app owns the panel and backdrop. */
+:where(dialog) {
+  appearance: none;
+  padding: 1.25rem;
+  color: inherit;
+  background: var(--surface, Canvas);
+  border: 1px solid var(--cv-line);
+  border-radius: 1rem;
+  box-shadow: 0 16px 60px #07142630;
+  max-width: calc(100% - 2rem);
+}
+:where(dialog)::backdrop { background: rgb(9 17 25 / .46) }
 html body :is(button, input, textarea, summary):focus-visible {
   outline: 2px solid var(--cv-brand);
   outline-offset: 3px;
@@ -47,7 +67,7 @@ html body input[type="radio"]::before { background: var(--cv-check,white); borde
 html body input[type="checkbox"]:indeterminate::before { opacity: 1; width: 9px; height: 2px; border: 0; background: var(--cv-check,white); transform: none }
 html body input:disabled { cursor: default; opacity: .55 }
 html body input[type="range"]:not([hidden]) {
-  -webkit-appearance: none; appearance: none;
+  -webkit-appearance: none !important; appearance: none !important;
   border: none; box-shadow: none; border-radius: 8px; cursor: pointer; padding: 0;
   height: 26px; min-height: 24px; color: inherit; min-width: 0;
   background: linear-gradient(to right, var(--cv-brand) var(--cv-pct,0%),var(--cv-line) var(--cv-pct,0%)) center / 100% 5px no-repeat;
@@ -71,7 +91,7 @@ html body progress:indeterminate { background: linear-gradient(100deg,transparen
   html body progress:indeterminate { animation: cv-shift 1.25s ease-in-out infinite alternate }
   @keyframes cv-shift { from {background-position:0 0} to {background-position:100% 0} }
 }
-html body details > summary { list-style: none; cursor: pointer }
+html body details > summary { list-style: none !important; cursor: pointer; -webkit-appearance: none; appearance: none }
 html body details > summary::-webkit-details-marker { display: none }
 html body details > summary::marker { content: "" }
 html body details > summary::before {
@@ -80,7 +100,8 @@ html body details > summary::before {
   margin-inline:2px 9px;
 }
 html body details[open] > summary::before { transform:translateY(-2px) rotate(45deg) }
-html body [data-cv-model] { display: none !important }
+/* Hide pickers before enhancement, including nodes inserted during startup. */
+html body :is(select,input[type="date"],input[type="time"],input[type="color"],[data-cv-model]) { display: none !important }
 html body button.cv-choice {
   display: inline-flex; justify-content: space-between; align-items: center; box-sizing: border-box;
   position: relative; inset: auto; flex: 0 1 auto; gap: 9px; margin: 0;
