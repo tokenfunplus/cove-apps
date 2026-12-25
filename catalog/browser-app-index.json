@@ -5308,6 +5308,102 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "pour",
+        "name": "Pour",
+        "description": "Choose a coffee, follow guided pours, compare experiments and save your tasting journal locally.",
+        "version": "1.0.2",
+        "min_host_version": "0.1.0-beta.28",
+        "entry": "index.html",
+        "icon": "icon.svg",
+        "capabilities": [
+          "chat.attach",
+          "files.save",
+          "ai.generate",
+          "speech.record",
+          "speech.transcribe",
+          "images.extractText",
+          "camera.capture",
+          "local.layout",
+          "speech.speak"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        },
+        "actions": [
+          {
+            "name": "brews.recent",
+            "description": "Choose recent brews to review in Chat.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "brews.recent",
+          "fields": [
+            {
+              "name": "dose",
+              "description": "Dry ground coffee in grams."
+            },
+            {
+              "name": "water",
+              "description": "Water poured through the grounds in grams, excluding any water added directly to the cup."
+            },
+            {
+              "name": "yieldMl",
+              "description": "Measured coffee yield in mL before any dilution."
+            },
+            {
+              "name": "bypassMl",
+              "description": "Hot water added to the cup after removing the dripper, in mL."
+            },
+            {
+              "name": "temp",
+              "description": "Water temperature in degrees Celsius."
+            },
+            {
+              "name": "stages",
+              "description": "Each pour's start time and water added. The first pour can include a bloom."
+            },
+            {
+              "name": "notes",
+              "description": "Personal tasting impressions for this brew."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.28",
+      "category": "Lifestyle",
+      "artwork": "pour",
+      "features": [
+        "Follow each pour with a live scale target and optional spoken cues. Resume the timer on a paired phone.",
+        "Read a bag label, track the beans left and dictate tasting notes while your coffee cools.",
+        "Change one variable across three cups. Compare pour curves and flavor profiles, then save your favorite recipe.",
+        "Explore 85 coffee guide entries in English, Simplified Chinese and Japanese. Bookmark a topic or try a brewing exercise."
+      ],
+      "sections": [
+        "Brew",
+        "Recipes",
+        "Journal",
+        "Beans",
+        "Learn"
+      ],
+      "download_url": "/apps/cove/pour/1.0.2.coveapp",
+      "digest": "3ca43e2143208df276f6665d60f112db168a70489ca27104d73dc0d2241ad5ca",
+      "source_digest": "4dd4d3d7994c00288ea59afebfe42bfc68220fe9adf8a6a1f01417852675c1ec",
+      "bytes": 6963940,
+      "package_blob_path": "mini-app-packages/cove/pour/1.0.2/3ca43e2143208df276f6665d60f112db168a70489ca27104d73dc0d2241ad5ca/1.0.2.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "product-image-studio",
         "name": "Product Image Studio",
         "description": "Turn product photos and verified details into listing copy and image alt text.",
