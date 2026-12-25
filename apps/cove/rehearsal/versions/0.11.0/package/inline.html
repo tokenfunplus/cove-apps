@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rehearsal · Saved practice</title>
+  <link rel="stylesheet" href="inline.css">
+  <link rel="stylesheet" href="stills.css">
+  <link rel="stylesheet" href="cove-controls.css">
+  <script src="/cove-sdk.js"></script>
+</head>
+<body>
+  <main id="saved">
+    <header>
+      <strong>
+        <svg viewBox="0 0 40 27" aria-hidden="true"><path d="M0 13.5 21 0l-5.1 27zm17 0L39 0l-5.4 27z"/></svg>
+        Rehearsal
+      </strong>
+      <nav id="pages" hidden>
+        <button id="previous" type="button" aria-label="Previous card">←</button>
+        <span id="position"></span>
+        <button id="next" type="button" aria-label="Next card">→</button>
+      </nav>
+      <button id="language" type="button">中文</button>
+    </header>
+    <div id="scene" hidden>
+      <div id="shot" hidden aria-hidden="true"></div>
+      <section>
+        <div id="title"></div>
+        <h1 id="question"></h1>
+      </section>
+    </div>
+    <section id="answer" hidden>
+      <div id="label"></div>
+      <p id="line"></p>
+    </section>
+    <div id="controls" hidden>
+      <button id="reveal" type="button" aria-controls="answer" aria-expanded="false">Show saved reply</button>
+      <button id="transfer" type="button" hidden>Try in panel</button>
+    </div>
+    <p id="message" role="status">Opening saved practice…</p>
+  </main>
+  <script src="scenes.js"></script>
+  <script src="card.js"></script>
+  <script src="inline.js"></script>
+  <script defer src="cove-controls.js"></script>
+</body>
+</html>
