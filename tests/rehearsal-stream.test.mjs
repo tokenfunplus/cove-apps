@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import "../apps/cove/rehearsal/versions/0.11.0/package/dialogue.js";
-import "../apps/cove/rehearsal/versions/0.11.0/package/scenes.js";
-import "../apps/cove/rehearsal/versions/0.11.0/package/voice.js";
-import "../apps/cove/rehearsal/versions/0.11.0/package/ai.js";
-import "../apps/cove/rehearsal/versions/0.11.0/package/call.js";
+import "../apps/cove/rehearsal/versions/0.12.0/package/dialogue.js";
+import "../apps/cove/rehearsal/versions/0.12.0/package/scenes.js";
+import "../apps/cove/rehearsal/versions/0.12.0/package/voice.js";
+import "../apps/cove/rehearsal/versions/0.12.0/package/ai.js";
+import "../apps/cove/rehearsal/versions/0.12.0/package/call.js";
 
 const { RehearsalVoice: V, RehearsalAI: AI, RehearsalScenes: S, RehearsalCall: C } = globalThis;
 const hotel = S.start("hotel", "zh");

@@ -3,12 +3,12 @@ import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
 import vm from "node:vm";
-import "../apps/cove/rehearsal/versions/0.11.0/package/card.js";
-import "../apps/cove/rehearsal/versions/0.11.0/package/store.js";
-import "../apps/cove/rehearsal/versions/0.11.0/package/scenes.js";
+import "../apps/cove/rehearsal/versions/0.12.0/package/card.js";
+import "../apps/cove/rehearsal/versions/0.12.0/package/store.js";
+import "../apps/cove/rehearsal/versions/0.12.0/package/scenes.js";
 
 const file = (name) =>
-  readFileSync(new URL("../apps/cove/rehearsal/versions/0.11.0/package/" + name, import.meta.url), "utf8");
+  readFileSync(new URL("../apps/cove/rehearsal/versions/0.12.0/package/" + name, import.meta.url), "utf8");
 const { RehearsalStore: Store, RehearsalCard: Card } = globalThis;
 const example = {
   language: "en",

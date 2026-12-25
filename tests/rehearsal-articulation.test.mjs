@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import "../apps/cove/rehearsal/versions/0.11.0/package/articulation.js";
+import "../apps/cove/rehearsal/versions/0.12.0/package/articulation.js";
 const create = globalThis.RehearsalArticulation.create;
 const closed = { open: 0, round: 0, wide: 0 };
 
