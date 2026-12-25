@@ -1,0 +1,29 @@
+{
+  "format": "cove.startup/1",
+  "steps": [
+    [
+      {
+        "sql": "CREATE TABLE cabinet(id INTEGER PRIMARY KEY, body TEXT NOT NULL, revision INTEGER NOT NULL)",
+        "params": []
+      }
+    ],
+    [
+      {
+        "sql": "CREATE TABLE foley (id TEXT NOT NULL, part INTEGER NOT NULL, data TEXT NOT NULL, PRIMARY KEY(id,part))",
+        "params": []
+      },
+      {
+        "sql": "CREATE TABLE cuts (slot INTEGER PRIMARY KEY, stamp INTEGER NOT NULL, data TEXT NOT NULL)",
+        "params": []
+      },
+      {
+        "sql": "CREATE TABLE pickups (photo TEXT PRIMARY KEY, stamp INTEGER NOT NULL)",
+        "params": []
+      },
+      {
+        "sql": "CREATE TABLE controls (id INTEGER PRIMARY KEY, lang TEXT NOT NULL)",
+        "params": []
+      }
+    ]
+  ]
+}

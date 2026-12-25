@@ -3944,6 +3944,83 @@
           }
         ]
       }
+    },
+    "cove/flick": {
+      "screenshots": {
+        "1.5.0": [
+          {
+            "path": "/mini-apps/cove/flick/1.5.0/timeline-c8b11fd2e9bd.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A fox looks up at a butterfly above a strip of numbered frames in the Flick studio.",
+            "caption": "Find the frame where the fox looks up",
+            "sha256": "c8b11fd2e9bde2ebeedcc18b8e02da2723d5df42e9037e080eb64ab3dac5a080",
+            "bytes": 642194
+          },
+          {
+            "path": "/mini-apps/cove/flick/1.5.0/puppets-56717473e133.webp",
+            "width": 2560,
+            "height": 1584,
+            "alt": "Five felt puppets, two fox pose sheets and two paper sets in the stage picker.",
+            "caption": "Choose a cast and a miniature set",
+            "sha256": "56717473e1335611e6d919481c9b6fa655235eaf024317b58c9a9c7011cd6001",
+            "bytes": 244326
+          },
+          {
+            "path": "/mini-apps/cove/flick/1.5.0/pose-5319d3e9ce69.webp",
+            "width": 2560,
+            "height": 1584,
+            "alt": "A fox in a meadow beside controls for the head, ears, tail and other joints.",
+            "caption": "Turn an ear or lift a paw",
+            "sha256": "5319d3e9ce69c9a0ba7dd4a3dbbb042ff5886ca5cbeba4bdd345e683176563d1",
+            "bytes": 173880
+          },
+          {
+            "path": "/mini-apps/cove/flick/1.5.0/moonlight-877515e691d0.webp",
+            "width": 2560,
+            "height": 1584,
+            "alt": "The meadow at night with a draggable light and fireflies around the fox.",
+            "caption": "Light the meadow for a night shoot",
+            "sha256": "877515e691d0b2a00321af1b4fd12b3309a3b1954f19c219f6d3104ac45bb0fd",
+            "bytes": 153140
+          },
+          {
+            "path": "/mini-apps/cove/flick/1.5.0/window-ede6840b5bdb.webp",
+            "width": 2560,
+            "height": 1584,
+            "alt": "An orange cat jumps over a ball of yarn by the window in Five little visitors.",
+            "caption": "Time the cat’s leap",
+            "sha256": "ede6840b5bdb3072947688060e411864386ada491e3a8ddc7a1b54a19622c4ca",
+            "bytes": 325074
+          },
+          {
+            "path": "/mini-apps/cove/flick/1.5.0/mix-f744aec31a00.webp",
+            "width": 2560,
+            "height": 1584,
+            "alt": "Waveforms for wind, rustling and footsteps with trim, volume and repeat controls.",
+            "caption": "Mix the rustle of leaves with footsteps",
+            "sha256": "f744aec31a00c6f87887162c2adb045405d8fb5849ccb206131df9dea6164031",
+            "bytes": 108490
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/flick/1.5.0/cover-65528015d026.webp",
+        "width": 1920,
+        "height": 1080,
+        "alt": "Flick stop-motion studio with a scarfed fox, a butterfly and a strip of four felt friends.",
+        "sha256": "65528015d02628773793246b10ef4b7b98368c7c7df261a2cc684ec1182a8e0d",
+        "bytes": 263296
+      },
+      "videos": {
+        "1.5.0": {
+          "path": "/mini-apps/cove/flick/1.5.0/demo-bb15cf63f1e3.mp4",
+          "alt": "Flick brings a felt fox to life, edits a strip of frames and mixes sounds for a short film.",
+          "caption": "From the first pose to a finished film",
+          "sha256": "bb15cf63f1e3cbb1e573b85068224ea697d953b43aa061432abfed1f168600c8",
+          "bytes": 2972725
+        }
+      }
     }
   }
 }

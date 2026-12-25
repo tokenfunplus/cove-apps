@@ -3003,6 +3003,83 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "flick",
+        "name": "Flick",
+        "description": "Direct felt puppets, align your photographs, score a stop-motion film and plan each shot with Cove.",
+        "version": "1.5.0",
+        "min_host_version": "0.1.0-beta.29",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "camera.capture",
+          "files.save",
+          "local.orient",
+          "chat.attach",
+          "ai.generate",
+          "files.open"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Plan a stop-motion film.",
+            "Turn this idea into a shot list.",
+            "Animate a paper rocket."
+          ]
+        },
+        "actions": [
+          {
+            "name": "reel.review",
+            "description": "Choose a shot list and its current frame timings for Chat. No photographs.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "reel.review",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Shot directions, titles and timing in exposure ticks. No photo data."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Creativity",
+      "artwork": "flick",
+      "features": [
+        "Pose five felt puppets, draw a path for a leap and move the light across a miniature set.",
+        "Photograph a scene on your Mac or a paired phone. Line up each shot against the last frame before adding it to the reel.",
+        "Plan shots with Cove and compare two cuts in Flick. Only the shot notes, titles and timing go to Chat.",
+        "Drag a frame to hold a glance, layer footsteps and narration, then export a film with sound."
+      ],
+      "sections": [
+        "Puppets",
+        "Camera",
+        "Timeline",
+        "Sound",
+        "Reels"
+      ],
+      "download_url": "/apps/cove/flick/1.5.0.coveapp",
+      "digest": "628827af86f9d7ae43a9238ad43ddfa8e14938db05dae0133ae11a27510019df",
+      "source_digest": "b70e8eaa9a68e81cb5e6f15c441c0083394af53e2deee574ddeff15eb5298f43",
+      "bytes": 10889530,
+      "package_blob_path": "mini-app-packages/cove/flick/1.5.0/628827af86f9d7ae43a9238ad43ddfa8e14938db05dae0133ae11a27510019df/1.5.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "fluff-factory",
         "name": "Fluff Factory",
         "version": "0.9.0",
@@ -12000,6 +12077,10 @@
       "cove/bay": [
         "design-illustration",
         "tasks-planning"
+      ],
+      "cove/flick": [
+        "photo-video",
+        "design-illustration"
       ]
     }
   }
