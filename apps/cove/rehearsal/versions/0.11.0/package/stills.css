@@ -1,0 +1,77 @@
+/* Original scenes use three stacked takes of the same actor. */
+.hotel {
+  --frame: url("hotel.jpg");
+}
+.deadline {
+  --frame: url("deadline.jpg");
+}
+.pos1 {
+  --pos: 50%;
+}
+.pos2 {
+  --pos: 100%;
+}
+/* Each strip holds five roles, with matching rows across camera angles.
+   Inset each frame a little so scaling doesn't expose an adjacent row. */
+:is(.interview, .raise, .scope, .presentation, .teamwork) {
+  --wide: url("studio-wide.jpg");
+  --close: url("studio-close.jpg");
+  --detail: url("studio-detail.jpg");
+}
+:is(.refund, .repair, .rebook, .roommate, .apology) {
+  --wide: url("city-wide.jpg");
+  --close: url("city-close.jpg");
+  --detail: url("city-detail.jpg");
+}
+:is(.interview, .raise, .scope, .presentation, .teamwork, .refund, .repair, .rebook, .roommate, .apology) {
+  --ratio: 3.41;
+  --frame: var(--wide);
+  &.pos1 {
+    --frame: var(--close);
+  }
+  &.pos2 {
+    --frame: var(--detail);
+  }
+}
+.interview, .refund {
+  --pos: 0.27%;
+}
+.raise, .repair {
+  --pos: 25.13%;
+}
+.scope, .rebook {
+  --pos: 50%;
+}
+.presentation, .roommate {
+  --pos: 74.87%;
+}
+.teamwork, .apology {
+  --pos: 99.73%;
+}
+/* Match the cut to the action. The interviewer takes notes and the
+   clerk tests the headphones while listening, before looking up to reply. */
+.receiver :is(.interview, .refund, .raise, .teamwork, .scope) {
+  &.pos1 {
+    --frame: var(--detail);
+  }
+  &.pos2 {
+    --frame: var(--wide);
+  }
+  &.pos0 {
+    --frame: var(--close);
+  }
+}
+.receiver :is(.rebook, .roommate, .apology) {
+  &.pos1 {
+    --frame: var(--wide);
+  }
+  &.pos0 {
+    --frame: var(--close);
+  }
+}
+.receiver .rebook.pos0 {
+  --frame: var(--detail);
+}
+.receiver .rebook.pos2 {
+  --frame: var(--close);
+}
