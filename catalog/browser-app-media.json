@@ -3876,6 +3876,74 @@
         "sha256": "1be84e49d4d9aa807777d281bb908fcdd0ffe21fbeb7e49a9848c0cbf83ec724",
         "bytes": 529884
       }
+    },
+    "cove/rehearsal": {
+      "cover": {
+        "path": "/mini-apps/cove/rehearsal/0.11.0/cover-ad75acf5b6ff.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "Rehearsal film poster with two people in conversation and a yellow title",
+        "sha256": "ad75acf5b6ffccc023367d7af72bf5bd1e7fe2b7e7ff0b1a1cba36f557a25ad5",
+        "bytes": 428416
+      },
+      "screenshots": {
+        "0.11.0": [
+          {
+            "path": "/mini-apps/cove/rehearsal/0.11.0/call-2a21a31b8316.webp",
+            "width": 1408,
+            "height": 792,
+            "alt": "A ticket agent faces the camera in a Chinese video preview with subtitles.",
+            "caption": "Preview the opening line before you turn on your microphone.",
+            "sha256": "2a21a31b8316d6ee4dfdeff8288fc8827a9d9e72b95075e3f3dff33477500fca",
+            "bytes": 25438
+          },
+          {
+            "path": "/mini-apps/cove/rehearsal/0.11.0/scenes-eca1dbb2b44c.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "Twelve illustrated scenes grouped by work, daily life, study and relationships.",
+            "caption": "Pick a conversation to practise, from asking for a raise to apologising to a friend.",
+            "sha256": "eca1dbb2b44c6983b7fdffb343acc7907b99f698cd7f2e24d9538d4b0a0df2fb",
+            "bytes": 103676
+          },
+          {
+            "path": "/mini-apps/cove/rehearsal/0.11.0/rebook-26ea4796ab3f.webp",
+            "width": 1280,
+            "height": 920,
+            "alt": "Two replies in Chinese to a ticket agent offering a later train.",
+            "caption": "Your train was cancelled. How would you ask for a way to arrive by three?",
+            "sha256": "26ea4796ab3fa01b59559f8950475549a73610d680192b003434afaf25cdb6df",
+            "bytes": 49798
+          },
+          {
+            "path": "/mini-apps/cove/rehearsal/0.11.0/hotel-43bc6a868d2c.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "A hotel receptionist offers a quieter room for an extra $40 per night.",
+            "caption": "Try asking for a quieter room in English while keeping the same rate.",
+            "sha256": "43bc6a868d2cd12280f32a35a094d6d516b67c9c9129885685f13cb98adec0b2",
+            "bytes": 47144
+          },
+          {
+            "path": "/mini-apps/cove/rehearsal/0.11.0/interview-a325013207a6.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "An interviewer asks why you want to move from customer support to product design.",
+            "caption": "Practise explaining a career change with an example from your last job.",
+            "sha256": "a325013207a6342dd92a23688dda4defdd2cef17464315a46be9c18b544a985b",
+            "bytes": 48316
+          },
+          {
+            "path": "/mini-apps/cove/rehearsal/0.11.0/compare-08ac39fddb0d.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "Two interview answers and the follow-up question each one prompted.",
+            "caption": "Compare how the interviewer responds and keep the line that sounds like you.",
+            "sha256": "08ac39fddb0d454bce031889b780a655f9019499036bb69dd27ecba3f5de5c61",
+            "bytes": 52750
+          }
+        ]
+      }
     }
   }
 }
