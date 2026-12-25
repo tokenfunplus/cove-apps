@@ -1,13 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { statSync } from "node:fs";
-import "../apps/cove/rehearsal/versions/0.11.0/package/dialogue.js";
-import "../apps/cove/rehearsal/versions/0.11.0/package/scenes.js";
-import "../apps/cove/rehearsal/versions/0.11.0/package/cast.js";
-import "../apps/cove/rehearsal/versions/0.11.0/package/articulation.js";
-import "../apps/cove/rehearsal/versions/0.11.0/package/rig.js";
-import "../apps/cove/rehearsal/versions/0.11.0/package/avatar.js";
-import "../apps/cove/rehearsal/versions/0.11.0/package/ui.js";
+import "../apps/cove/rehearsal/versions/0.12.0/package/dialogue.js";
+import "../apps/cove/rehearsal/versions/0.12.0/package/scenes.js";
+import "../apps/cove/rehearsal/versions/0.12.0/package/cast.js";
+import "../apps/cove/rehearsal/versions/0.12.0/package/articulation.js";
+import "../apps/cove/rehearsal/versions/0.12.0/package/rig.js";
+import "../apps/cove/rehearsal/versions/0.12.0/package/avatar.js";
+import "../apps/cove/rehearsal/versions/0.12.0/package/ui.js";
 
 const cast = RehearsalCast.actors;
 test("every scene has a different camera portrait and an articulated face with a closed rest pose", () => {
@@ -17,7 +17,7 @@ test("every scene has a different camera portrait and an articulated face with a
     const rig = RehearsalRig.create(id);
     tiles.add(rig.file + rig.tile);
     assert.ok(
-      statSync(new URL("../apps/cove/rehearsal/versions/0.11.0/package/" + rig.file, import.meta.url)).size >
+      statSync(new URL("../apps/cove/rehearsal/versions/0.12.0/package/" + rig.file, import.meta.url)).size >
         1000,
     );
     const at = (v, id) => v.slice(id * rig.stride, id * rig.stride + 3);

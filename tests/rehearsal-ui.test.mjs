@@ -1,13 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import "../apps/cove/rehearsal/versions/0.11.0/package/dialogue.js";
-import "../apps/cove/rehearsal/versions/0.11.0/package/scenes.js";
-import "../apps/cove/rehearsal/versions/0.11.0/package/ui.js";
+import "../apps/cove/rehearsal/versions/0.12.0/package/dialogue.js";
+import "../apps/cove/rehearsal/versions/0.12.0/package/scenes.js";
+import "../apps/cove/rehearsal/versions/0.12.0/package/ui.js";
 
 const D = globalThis.RehearsalDialogue;
 const S = globalThis.RehearsalScenes;
-const root = new URL("../apps/cove/rehearsal/versions/0.11.0/package/", import.meta.url);
+const root = new URL("../apps/cove/rehearsal/versions/0.12.0/package/", import.meta.url);
 const read = (file) => readFileSync(new URL(file, root), "utf8");
 const fixture = (session) => ({
   session,

@@ -8663,6 +8663,87 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "rehearsal",
+        "name": "Rehearsal",
+        "description": "Practice difficult conversations face to face with local AI. Choose from 12 scenes, hear spoken replies and try a different answer to the same question.",
+        "version": "0.12.0",
+        "min_host_version": "0.1.0-beta.28",
+        "entry": "index.html",
+        "icon": "icon.svg",
+        "capabilities": [
+          "ai.generate",
+          "speech.record",
+          "speech.speak",
+          "images.extractText",
+          "chat.attach"
+        ],
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Rehearse a difficult conversation with me.",
+            "Can we practice how I should respond to this message?",
+            "Help me negotiate a deadline.",
+            "帮我演练一下这段对话。"
+          ]
+        },
+        "actions": [
+          {
+            "name": "lines.review",
+            "description": "Choose saved practice questions and replies for review.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "lines.review",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A question and a chosen reply"
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.28",
+      "category": "Education",
+      "artwork": "rehearsal",
+      "features": [
+        "Practice a salary conversation, a difficult apology or a last-minute change of plans in English or Mandarin.",
+        "Choose from 12 scenes or build a private rehearsal from your own notes. Check what the other person knows before you begin.",
+        "Speak with a simulated conversation partner using compatible local Cove models, or try two written replies to the same question.",
+        "Compare how the conversation changes and save the line you want to use."
+      ],
+      "sections": [
+        "Scenes",
+        "Practice",
+        "Compare",
+        "Saved"
+      ],
+      "download_url": "/apps/cove/rehearsal/0.12.0.coveapp",
+      "digest": "4cc3c1b88361be9b30b22febf550829e907743d5099230e107c12722b94eed0a",
+      "source_digest": "bc5a7386aa31845e72de3995837ed5f2ac5f60065bf5dab469ed096137f1f397",
+      "bytes": 4480495,
+      "package_blob_path": "mini-app-packages/cove/rehearsal/0.12.0/4cc3c1b88361be9b30b22febf550829e907743d5099230e107c12722b94eed0a/0.12.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "ripple",
         "version": "1.1.0",
         "min_host_version": "0.1.0-beta.28",

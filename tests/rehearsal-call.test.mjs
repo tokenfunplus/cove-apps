@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { setImmediate as tick } from "node:timers/promises";
-import "../apps/cove/rehearsal/versions/0.11.0/package/dialogue.js";
-import "../apps/cove/rehearsal/versions/0.11.0/package/scenes.js";
-import "../apps/cove/rehearsal/versions/0.11.0/package/voice.js";
-import "../apps/cove/rehearsal/versions/0.11.0/package/call.js";
-import "../apps/cove/rehearsal/versions/0.11.0/package/ui.js";
+import "../apps/cove/rehearsal/versions/0.12.0/package/dialogue.js";
+import "../apps/cove/rehearsal/versions/0.12.0/package/scenes.js";
+import "../apps/cove/rehearsal/versions/0.12.0/package/voice.js";
+import "../apps/cove/rehearsal/versions/0.12.0/package/call.js";
+import "../apps/cove/rehearsal/versions/0.12.0/package/ui.js";
 
 const D = globalThis.RehearsalDialogue;
 const initial = RehearsalScenes.start("hotel", "zh");
@@ -320,4 +320,213 @@ test("the call screen escapes both sides of the transcript and exposes one persi
   assert.match(scene, /&lt;img&gt;/);
   assert.match(scene, /&lt;script&gt;/);
   assert.doesNotMatch(scene, /data-action="listen"/);
+});
+
+function recoveryFixture({ activated = true, check = async () => "OK" } = {}) {
+  const steps = [],
+    events = [],
+    recordings = [],
+    answers = [],
+    readings = [];
+  const wait = (list, event) => {
+    events.push(event);
+    const p = Promise.withResolvers();
+    list.push(p);
+    return p.promise;
+  };
+  const voice = {
+    state: { canCall: true, autoplay: true },
+    record: (language, mode) => wait(recordings, mode),
+    read: (line) => wait(readings, "play " + line),
+    endCall: async () => events.push("closed"),
+    cancel: async () => events.push("cancel"),
+  };
+  const ai = {
+    available: () => true,
+    checkLocal: async () => {
+      events.push("check");
+      return check();
+    },
+    callReply: (_, id, text, mode) => wait(answers, [id, text, mode]),
+    cancel: async () => events.push("cancel"),
+  };
+  let visible = true;
+  const call = RehearsalCall.practice(
+    voice,
+    ai,
+    (s) => steps.push(s),
+    () => visible,
+    () => activated,
+  );
+  return {
+    call,
+    steps,
+    events,
+    recordings,
+    answers,
+    readings,
+    voice,
+    hide: () => {
+      visible = false;
+    },
+  };
+}
+const issue = (code) => Object.assign(new Error(code), { code });
+
+test("preflight failures stay on screen without capturing or sending a turn", async () => {
+  for (const code of ["grant", "selection", "model", "busy"]) {
+    let fail = true;
+    const { call, steps, events } = recoveryFixture({
+      check: async () => {
+        if (fail) throw issue(code);
+      },
+    });
+    const done = call.start(initial);
+    await tick();
+    assert.deepEqual(events, ["check"]);
+    assert.equal(steps.at(-1).code, code);
+    assert.equal(call.active, true);
+    call.recover("switch");
+    assert.deepEqual(events, ["check"]);
+    fail = false;
+    void call.recover("retry");
+    await tick();
+    assert.deepEqual(events, ["check", "check", "call"]);
+    call.end();
+    assert.equal((await done).turns, 0);
+  }
+});
+test("a cold check requires a fresh click and a stale success never starts recording", async () => {
+  const { call, steps, events } = recoveryFixture({ activated: false });
+  const done = call.start(initial);
+  await tick();
+  assert.equal(steps.at(-1).code, "ready");
+  assert.deepEqual(events, ["check"]);
+  void call.recover("retry");
+  assert.equal(events.at(-1), "call");
+  call.end();
+  await done;
+  const pending = Promise.withResolvers();
+  const f = recoveryFixture({ check: () => pending.promise });
+  const stopped = f.call.start(initial);
+  f.call.end();
+  await stopped;
+  pending.resolve("OK");
+  await tick();
+  assert.deepEqual(f.events, ["check", "cancel"]);
+});
+test("silence, repeated decode misses and microphone errors release capture without exiting", async () => {
+  for (const code of [
+    "no_transcript",
+    "no_speech",
+    "microphone_unavailable",
+    "record_failed",
+    "model_required",
+  ]) {
+    const { call, steps, events, recordings } = recoveryFixture();
+    const done = call.start(initial);
+    await tick();
+    for (let i = 0; i < (code === "no_transcript" ? 3 : 1); i++) {
+      recordings.shift().reject(issue(code));
+      await tick();
+    }
+    assert.equal(events.at(-1), "closed");
+    assert.equal(steps.at(-1).code, code);
+    assert.equal(call.active, true);
+    void call.recover("retry");
+    await tick();
+    assert.equal(events.at(-1), "call");
+    call.end();
+    assert.equal((await done).turns, 0);
+  }
+});
+test("pending text is editable and model switching never sends or records by itself", async () => {
+  const { call, steps, events, answers, recordings } = recoveryFixture();
+  const done = call.start(initial);
+  await tick();
+  recordings.shift().resolve("first draft");
+  await tick();
+  answers.shift().reject(issue("model"));
+  await tick();
+  assert.equal(steps.at(-1).pending, "first draft");
+  const prior = events.length;
+  call.edit("corrected draft");
+  call.recover("switch");
+  assert.equal(steps.at(-1).pending, "corrected draft");
+  assert.equal(events.length, prior);
+  void call.recover("send");
+  void call.recover("send");
+  assert.deepEqual(events.slice(prior), [["q0", "corrected draft", "configured"]]);
+  answers.shift().reject(issue("cancelled"));
+  await tick();
+  assert.equal(steps.at(-1).pending, "corrected draft");
+  call.recover("switch");
+  void call.recover("send");
+  assert.deepEqual(events.at(-1), ["q0", "corrected draft", "local"]);
+  answers.shift().resolve("What time?");
+  await tick();
+  assert.equal(steps.at(-1).code, "reply");
+  assert.equal(steps.at(-1).pending, "");
+  assert.equal(recordings.length, 0);
+  call.end();
+  assert.equal((await done).turns, 1);
+});
+test("playback retry reuses the answer, then speech resumes from the next question", async () => {
+  const { call, steps, events, answers, recordings, readings } = recoveryFixture();
+  const done = call.start(initial);
+  await tick();
+  recordings.shift().resolve("check again");
+  await tick();
+  answers.shift().resolve("What time?");
+  await tick();
+  readings.shift().reject(issue("playback_failed"));
+  await tick();
+  assert.equal(steps.at(-1).code, "playback_failed");
+  assert.equal(events.at(-1), "closed");
+  void call.recover("replay");
+  assert.equal(events.at(-1), "play What time?");
+  readings.shift().resolve();
+  await tick();
+  assert.equal(steps.at(-1).turns, 1);
+  void call.recover("retry");
+  recordings.shift().resolve("at ten");
+  await tick();
+  assert.deepEqual(events.at(-1), ["q1", "at ten", "local"]);
+  answers.shift().resolve("Tomorrow?");
+  await tick();
+  readings.shift().resolve();
+  await tick();
+  assert.equal(events.at(-1), "continue");
+  assert.equal(steps.at(-1).turns, 2);
+  call.end();
+  assert.equal((await done).turns, 2);
+});
+test("hanging up during text recovery preserves the draft and ignores a late answer", async () => {
+  const { call, answers, recordings } = recoveryFixture();
+  const done = call.start(initial);
+  await tick();
+  recordings.shift().reject(issue("no_speech"));
+  await tick();
+  call.recover("edit");
+  call.edit("keep me");
+  void call.recover("send");
+  call.end();
+  const result = await done;
+  answers.shift().resolve("late");
+  await tick();
+  assert.equal(result.turns, 0);
+  assert.equal(result.pending, "keep me");
+  assert.equal(call.active, false);
+});
+test("the recovery panel escapes input and makes external routing explicit", () => {
+  const ui = RehearsalUI.create({ session: initial, lang: "en" });
+  const markup = ui.callRecovery({
+    session: initial,
+    mode: "configured",
+    pending: "</textarea><img src=x>",
+    code: "model",
+  });
+  assert.doesNotMatch(markup, /<img/);
+  assert.match(markup, /may be external/);
+  assert.match(markup, /Use local AI/);
 });
