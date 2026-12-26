@@ -4201,6 +4201,87 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "hourwire",
+        "name": "Hourwire",
+        "description": "Turn a message into a world clock, adjust the dial to compare meeting times and draft an invitation.",
+        "version": "0.6.1",
+        "min_host_version": "0.1.0-beta.23",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach",
+          "ai.generate"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "suggestFor": [
+            "Find three meeting times across time zones next week.",
+            "Convert the time in this message to my local time.",
+            "帮上海、伦敦和纽约的同事找三个合适的会议时间。",
+            "把这条消息里的时间换算成我当地的时间。"
+          ],
+          "accepts": [
+            "text/plain"
+          ]
+        },
+        "actions": [
+          {
+            "name": "call.preview",
+            "description": "Review the proposed start and end in each city",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "call.preview",
+          "fields": [
+            {
+              "name": "duration",
+              "description": "Elapsed call length in minutes."
+            },
+            {
+              "name": "anchor",
+              "description": "Zero-based index of the reference city."
+            },
+            {
+              "name": "cities",
+              "description": "Each city has an IANA zone and saved local start and end with UTC offsets."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Productivity",
+      "artwork": "hourwire",
+      "features": [
+        "Paste a message to convert a time or find up to three meeting options. Use local commands or ask your Cove model.",
+        "Turn the dial to see daylight change across up to four cities. Check who would start early or finish late as you move.",
+        "Compare proposed times against each city's preferred hours, including calls that cross midnight or a daylight saving change.",
+        "Review a time card or add an invitation to your Cove draft. You choose what to send."
+      ],
+      "sections": [
+        "World clock",
+        "Ask Hourwire",
+        "Planner",
+        "Draft invite"
+      ],
+      "download_url": "/apps/cove/hourwire/0.6.1.coveapp",
+      "digest": "98d9a926dd5b87dd8916bf09d598f9b02ffbb154bfa423d116332c1532cbc90d",
+      "source_digest": "cd101e760f2c84f088609bf1d434bcf1d11d957a2c64da6277511bec670e601d",
+      "bytes": 22621423,
+      "package_blob_path": "mini-app-packages/cove/hourwire/0.6.1/98d9a926dd5b87dd8916bf09d598f9b02ffbb154bfa423d116332c1532cbc90d/0.6.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "inkproof",
         "version": "1.0.0",
         "name": "Inkproof",
@@ -13091,6 +13172,10 @@
       "cove/spring-journal": [
         "notes-journals",
         "writing"
+      ],
+      "cove/hourwire": [
+        "tasks-planning",
+        "focus-time"
       ]
     }
   }

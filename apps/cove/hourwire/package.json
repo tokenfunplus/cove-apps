@@ -1,0 +1,9 @@
+{
+  "name": "@cove-apps/hourwire",
+  "version": "0.6.1",
+  "private": true,
+  "scripts": {
+    "test": "node --test ../../../tests/hourwire-*.test.mjs",
+    "test:browser": "node ../../../tests/hourwire-surfaces.mjs && node ../../../tests/hourwire-planner.mjs && node ../../../tests/hourwire-timeline.mjs && node ../../../tests/hourwire-landmarks.mjs && node ../../../tests/hourwire-motion.mjs && node ../../../tests/hourwire-lights.mjs && node ../../../tests/hourwire-guide.mjs"
+  }
+}
