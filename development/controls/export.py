@@ -52,6 +52,26 @@ html body :is(.nut-field,.pl-fields,label) > button.cv-choice {width:100%; min-w
 html body .pr-load button.cv-choice {min-height:32px; padding:5px 9px}
 html body button.cv-choice[data-kind=file] {margin-block-end:8px}
 """
+extra["pigeon-post"] = """
+:root {--cv-brand:#96372c;--cv-line:#946744;--cv-wash:#fff1d6}
+html body button.cv-choice,
+html body button.cv-choice:hover:enabled {
+  background:linear-gradient(#fff4d9b8,#ffffef80),#fff6e4 url(assets/cream.webp) center / 125% 150%;
+  border:1.5px solid #946744; border-radius:11px 9px 12px 10px; padding:9px;
+  box-shadow:inset 1px 2px 3px #6e442854,0 1px #fff3d8; color:#40291b;
+}
+html body .cv-popup, html body .cv-popup[data-dark] {
+  background:#f9e3bf url(assets/cream.webp) center / 130% 165%;
+  border:2px solid #895336; color:#40291b; font:600 15px/1.4 var(--type);
+  --cv-ink:#792e24; --cv-hi:#bb814b45;
+  box-shadow:inset 0 1px 3px #fff5cc,0 3px 0 #56311c,0 6px 14px #3f211379;
+}
+html body input[type=checkbox]:not([hidden]) {width:22px; height:22px}
+@media (forced-colors:none) {
+  /* The three preferences use sliding clay knobs instead of check marks. */
+  #preferences input[type=checkbox] {display:block}
+  #preferences input[type=checkbox]::before {border:0; opacity:1; transform:none}
+}"""
 extra["ripple"] = """
 html body button.cv-choice[data-kind=color] {flex:none; padding:4px; width:46px}
 html body button.cv-choice[data-kind=color] .cv-value {display:none}
@@ -78,6 +98,7 @@ presets = {
     "second-take": "crdw",
     "orrery": "r",
     "pitch": "r",
+    "pigeon-post": "cw",
     "blackwood-express": "r",
     "room-404": "r",
     "sprout": "c",

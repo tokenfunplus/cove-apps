@@ -1,0 +1,203 @@
+/* Keep the tail readable at every width, including the progress slip. */
+.photoName, .item strong.photoName {
+  display:flex;min-width:0;white-space:nowrap;
+}
+.photoName > :first-child {overflow:hidden;text-overflow:ellipsis}
+.photoName > :last-child {flex:none}
+
+/* The aside borrows the filename slot. The two photos and controls stay put. */
+#modal[open][data-panel=proof] {display:flex;flex-direction:column}
+#modal[data-panel=proof] header {position:relative}
+#modal[data-panel=proof] h2 {display:flex;align-items:baseline;gap:12px}
+#modal[data-panel=proof] h2 small {
+  flex:none;font:700 14px/1.4 system-ui,sans-serif;letter-spacing:0;color:#705033
+}
+#modal header:has(#proofAside:not([hidden])) h2 {opacity:0}
+#proofAside {
+  position:absolute;inset:0 57px 0 0;pointer-events:none;overflow:hidden;
+  display:flex;align-items:center;gap:6px;padding-right:8px;
+  border-radius:12px 15px 12px 10px;
+  background:linear-gradient(#2f190cc9,#402718c9),url(assets/wood.webp) center 60%/cover;
+  box-shadow:inset 0 1px 4px #1e1006a8,0 1px #fff9e0;
+  color:#ffefcd;text-shadow:0 2px 1px #281306;
+  font:900 clamp(15px,2.6vw,22px)/1.2 Georgia,"Kaiti SC",STKaiti,KaiTi,serif;
+}
+#proofAside img {width:111px;flex:none;margin:-1px -20px -41px -19px;filter:drop-shadow(1px 1px 1px #24120596)}
+#proofAside span {flex:1;text-align:center;text-wrap:balance}
+@media(max-width:540px) {
+  #modal[data-panel=proof] h2 {display:block;font-size:18px}
+  #modal[data-panel=proof] h2 small {display:block;font-size:13px}
+  #proofAside {gap:2px;padding-right:5px}
+  #proofAside img {width:90px;margin:-1px -17px -34px -16px}
+  #proofAside:lang(en) {font-size:14px}
+}
+#proof:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  gap: 14px;
+  container-type: inline-size;
+}
+#proof .imageLabels,
+#proof .proofActions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+#proof .imageLabels {
+  position: relative;
+  align-items: flex-start;
+  justify-content: space-between;
+  line-height: 1.25;
+  font-size: 16px;
+  font-weight: 750;
+}
+#proof .imageLabels > div { min-width: 0; flex: 1 }
+#proof .imageLabels > div:last-child { text-align: right }
+#proof .imageLabels:has(.converted)::before {
+  content: "→";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  color: #48614c;
+}
+#proof .imageLabels b {
+  background: #eed4ac;
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-size: .94em;
+}
+#proof .imageLabels .converted b { background: #d2dfc6; color: #314930 }
+#proof .imageLabels small {
+  display: block;
+  margin-top: 3px;
+  font: 550 13px/1.4 system-ui, sans-serif;
+  color: #614836;
+  font-variant-numeric: tabular-nums;
+}
+#proof .imageLabels small span { white-space: nowrap }
+#proof .imageLabels small span::before { content: "· " }
+#proof #loupe {
+  --divider: 50%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 72px;
+  height: min(61dvh, 88cqw, 540px);
+  border-radius: 12px;
+  background: repeating-conic-gradient(#786956 0 25%, #807260 0 50%) 0 0 / 24px 24px;
+  box-shadow: 0 1px 0 #fff9df, 0 -1px 0 #683b277a;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: ew-resize;
+}
+#proof #loupe::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 2px 5px #291a0f66, inset 0 0 0 1px #4d2c1644;
+  pointer-events: none;
+}
+#proof #loupe[data-message]::after {
+  content: attr(data-message);
+  display: grid;
+  place-items: center;
+  color: #fff3d6;
+  text-shadow: 0 1px 2px #2d1e12;
+}
+#proof #loupe[data-message] > * { visibility: hidden }
+#proof #loupe.zoomed { cursor: grab }
+#proof #loupe.panning { cursor: grabbing }
+#proof #paper,
+#proof #paper img {
+  position: absolute;
+  pointer-events: none;
+}
+#proof #paper img {
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+}
+#proof #before { clip-path: inset(0 calc(100% - var(--cut)) 0 0) }
+#proof #after { clip-path: inset(0 0 0 var(--cut)) }
+#proof #seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--divider);
+  width: 2px;
+  transform: translateX(-50%);
+  background: #fff6dc;
+  box-shadow: 0 0 3px #231405e6;
+}
+#proof #seam::before {
+  content: "";
+  position: absolute;
+  inset: 0 -21px;
+  cursor: ew-resize;
+}
+#proof #seam::after {
+  content: "‹ ›";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding-bottom: 3px;
+  border: 1px solid #7c542e;
+  border-radius: 48% 51% 49% 53%;
+  color: #50341d;
+  background: #fae5b8 url(assets/cream.webp) center/210% 104%;
+  box-shadow: inset 0 -3px 2px #8b531b55, inset 0 2px 2px #fff8dc, 0 2px 5px #22140875;
+  font: bold 21px/1 Georgia, serif;
+  cursor: ew-resize;
+}
+#proof #split {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+#proof #loupe:has(#split:focus-visible) #seam::after,
+#proof #loupe:focus-visible {
+  outline: 3px solid #265b52;
+  outline-offset: 2px;
+}
+#proof #prev { margin-right: auto }
+#proof #prev svg { transform: rotate(180deg) }
+#proof #next { margin-left: auto }
+@container (max-width: 394px) {
+  #proof .imageLabels { font-size: 14px }
+  #proof .imageLabels small { font-size: 12px }
+  #proof .imageLabels small span { display: block }
+  #proof .imageLabels small span::before { content: none }
+  #proof .proofActions { gap: 6px }
+  #proof .proofActions .clay { padding-inline: 10px; font-size: 14px }
+}
+@container (max-width: 305px) {
+  #proof .proofActions { gap: 4px }
+  #proof .proofActions .knob { width: 44px; padding-inline: 0 }
+  #proof .proofActions .clay { padding-inline: 6px; font-size: 12.5px }
+}
+@media (max-height: 500px) {
+  #proof:not([hidden]) { gap: 8px }
+}
+@media (max-height: 460px) {
+  #proof .imageLabels { font-size: 14px }
+  #proof .imageLabels small { font-size: 12px }
+}

@@ -5063,6 +5063,83 @@
           "bytes": 19815277
         }
       }
+    },
+    "cove/pigeon-post": {
+      "screenshots": {
+        "0.1.13": [
+          {
+            "path": "/mini-apps/cove/pigeon-post/0.1.13/special-delivery-47fb90d480f6.webp",
+            "width": 1920,
+            "height": 1080,
+            "alt": "Gugu jumps above a parcel on the scale. The receipt shows how much smaller the photos are.",
+            "caption": "Big batch? Gugu puts his whole weight into it.",
+            "sha256": "47fb90d480f6e3243552c929879f1898f778dbd2c28f0a4f57fa44e78e923ef7",
+            "bytes": 439630
+          },
+          {
+            "path": "/mini-apps/cove/pigeon-post/0.1.13/three-oclock-3023f3fcaca6.webp",
+            "width": 1920,
+            "height": 1080,
+            "alt": "A yellow radio sits by the post office window as Gugu checks the clock.",
+            "caption": "“Oh, is it only three?”",
+            "sha256": "3023f3fcaca69608b74e8d8cbdfc015cd7c86cdf2d0783e06faceb4a52bb4d5f",
+            "bytes": 533096
+          },
+          {
+            "path": "/mini-apps/cove/pigeon-post/0.1.13/size-limit-eabe0a17c862.webp",
+            "width": 1920,
+            "height": 1080,
+            "alt": "The target size panel offers presets and a custom limit for each photo.",
+            "caption": "A 500 KB upload limit? Set it here.",
+            "sha256": "eabe0a17c8620382773888aacf346909ac27ca58559e8956cffe0ef13ef03f9d",
+            "bytes": 193248
+          },
+          {
+            "path": "/mini-apps/cove/pigeon-post/0.1.13/look-closer-a88556198cf6.webp",
+            "width": 1920,
+            "height": 1080,
+            "alt": "The comparison slider reveals the original on the left and the compressed copy on the right.",
+            "caption": "Slide across the photo. Zoom in on the details.",
+            "sha256": "a88556198cf69e17d1c23c508a0d692d44244181abc914cc7cdf2d2733b227c4",
+            "bytes": 275256
+          },
+          {
+            "path": "/mini-apps/cove/pigeon-post/0.1.13/packing-slip-c56a7e0bc8b8.webp",
+            "width": 1920,
+            "height": 1080,
+            "alt": "A packing slip shows photo previews, file sizes and a checkbox for each copy.",
+            "caption": "Pick the photos to save together in a ZIP.",
+            "sha256": "c56a7e0bc8b8dcc30b7a123927193a96bd568c676ed4fd75b6c50dec5b28f8c7",
+            "bytes": 197348
+          },
+          {
+            "path": "/mini-apps/cove/pigeon-post/0.1.13/closing-time-b0feb56bb49e.webp",
+            "width": 1920,
+            "height": 1080,
+            "alt": "The shutters come down and a red Closed sign hangs in the post office window.",
+            "caption": "Ring the bell if you have one more. He’ll be thrilled.",
+            "sha256": "b0feb56bb49e492f0d0350f3adec55ce8cb6d93f12451233390875cd3b4d1057",
+            "bytes": 434866
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/pigeon-post/0.1.13/pigeon-post-72b5ed6de40b.webp",
+        "width": 1701,
+        "height": 925,
+        "alt": "Gugu, a sleepy clay pigeon in a postal cap, presses a bundle of photos under the Pigeon Post sign.",
+        "sha256": "72b5ed6de40b90a9d4fff094cef48af60038de53b09c0d3f0047059794840097",
+        "bytes": 533816
+      },
+      "videos": {
+        "0.1.13": {
+          "path": "/mini-apps/cove/pigeon-post/0.1.13/one-last-batch-f3098634404a.mp4",
+          "alt": "Gugu presses a parcel of photos, checks the results and closes the post office for the day.",
+          "caption": "One last batch before closing time.",
+          "sha256": "f3098634404a3650964b534577730793b81cb9ad79f8184b4753cba4d5c49e0d",
+          "bytes": 11111963
+        }
+      }
     }
   }
 }
