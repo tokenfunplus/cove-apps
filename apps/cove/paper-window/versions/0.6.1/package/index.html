@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Paper Window</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="cove-controls.css" />
+    <script src="/cove-sdk.js"></script>
+    <script defer src="scenes.js"></script>
+    <script defer src="art/sheets.js"></script>
+    <script defer src="motion.js"></script>
+    <script defer src="renderer.js"></script>
+    <script defer src="timer.js"></script>
+    <script defer src="sound.js"></script>
+    <script defer src="store.js"></script>
+    <script defer src="activity.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="cove-controls.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arch" viewBox="0 0 24 24">
+        <path d="M2 22V12a10 10 0 0 1 20 0v10ZM12 2v20M2 12h20" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M5 3a1 1 0 0 1 1.5-.9l15 9a1 1 0 0 1 0 1.8l-15 9A1 1 0 0 1 5 21Z"
+        />
+      </symbol>
+      <symbol id="bars" viewBox="0 0 24 24">
+        <path d="M7 4v16M17 4v16" stroke-width="5" stroke-linecap="butt" />
+      </symbol>
+      <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6" /></symbol>
+      <symbol id="enterScreen" viewBox="0 0 24 24">
+        <path d="M9 4H4v5M15 4h5v5M20 15v5h-5M9 20H4v-5" />
+      </symbol>
+      <symbol id="leaveScreen" viewBox="0 0 24 24">
+        <path d="M4 9h5V4M15 4v5h5M20 15h-5v5M9 20v-5H4" />
+      </symbol>
+      <symbol id="volumeOn" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-5v16l-5-5H3ZM16 8q3.5 4 0 8M19 5q6 7 0 14" />
+      </symbol>
+      <symbol id="volumeOff" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-5v16l-5-5H3ZM16 9l6 6M22 9l-6 6" />
+      </symbol>
+    </svg>
+    <main id="book" inert>
+      <section id="window" aria-label="Break timer" aria-busy="true">
+        <div id="layers" aria-hidden="true">
+          <div class="type" id="work">
+            <h2 id="heading">Focus time</h2>
+            <div id="time">20:00</div>
+          </div>
+          <div class="type" id="rest">
+            <h2>Look away</h2>
+            <div id="restTime"></div>
+          </div>
+          <div class="type" id="welcome"><strong>Welcome back</strong></div>
+        </div>
+        <header id="brand">
+          <h1>
+            <svg aria-hidden="true"><use href="#arch" /></svg>Paper Window
+          </h1>
+          <button id="settings" aria-label="Settings" title="Settings" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                stroke="none"
+                fill-rule="evenodd"
+                d="m10 1.6 4 .1.7 2.5 2.2 1.1 2.5-.9 2 3.6-1.8 1.9.1 2.6 2.2 1.7-1.4 3.8-2.7-.2-1.9 1.6-.2 2.5-4 .8-1.3-2.3-2.5-.7-2.3 1.3L3 18l1.2-2.4-.9-2.4L1 12l.7-4 2.6-.3L6 5.9l-.4-2.6 3.2-1.4L10 4Zm2 5.9a4.5 4.5 0 1 0 0 9 4.5 4.5 0 1 0 0-9Z"
+              />
+            </svg>
+          </button>
+        </header>
+        <div id="shade" aria-hidden="true"></div>
+        <div id="transport">
+          <button id="start" class="paper">
+            <svg aria-hidden="true"><use href="#play" /></svg>Start focus
+          </button>
+          <button id="pause" hidden>
+            <svg aria-hidden="true"><use href="#bars" /></svg><span>Pause</span>
+          </button>
+          <span id="edge" aria-hidden="true"></span>
+          <button id="break">Take a break</button>
+        </div>
+        <span id="spokenTime" class="sr" role="timer"></span>
+        <span id="announcement" class="sr" role="status"></span>
+      </section>
+      <footer>
+        <button id="scenePicker" aria-haspopup="dialog" title="Choose a scene">
+          <img alt="" id="thumbnail" width="52" height="35" />
+          <span id="sceneName"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </button>
+        <div class="tools">
+          <button id="skip" aria-label="End break" title="End break" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16l11-8zM19 4v16" /></svg
+            ><span>End break</span>
+          </button>
+          <button id="reset" aria-label="Stop focus and reset" title="Stop focus and reset" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.4 8.4 0 1 1 1.7 8" /></svg>
+          </button>
+          <button id="mute" aria-label="Mute">
+            <svg aria-hidden="true"><use href="#volumeOn" /></svg>
+          </button>
+          <button id="expand" aria-label="Expand panel" title="Expand panel" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" />
+            </svg>
+          </button>
+        </div>
+        <div class="stats"><span id="schedule"></span><span id="today"></span></div>
+      </footer>
+      <div id="tray" hidden></div>
+      <button id="activate" hidden>Enable sound for this window</button>
+      <p id="reminder" role="status">Keep Paper Window open for break reminders.</p>
+    </main>
+    <p id="notice" role="status">Opening Paper Window…</p>
+    <dialog id="preferences" aria-labelledby="prefTitle">
+      <header>
+        <h2 id="prefTitle">Settings</h2>
+        <span class="interval"></span>
+        <button aria-label="Close settings" data-close>
+          <svg aria-hidden="true"><use href="#cross" /></svg>
+        </button>
+      </header>
+      <div class="pane">
+        <div class="lengths">
+          <label>Focus length<select id="focusMinutes"></select></label>
+          <label>Break length<select id="breakSeconds"></select></label>
+        </div>
+        <p id="timingNote"></p>
+        <hr />
+        <label>Look away mode<input type="checkbox" id="quietView" aria-describedby="quietNote" /></label>
+        <p id="quietNote">Let the scene settle and dim after it opens.</p>
+        <label>Rotate after each focus cycle<input type="checkbox" id="rotate" /></label>
+        <button id="pickFavorites" aria-haspopup="dialog">Choose favorites <span id="selection"></span></button>
+        <hr />
+        <label>Music during breaks<input type="checkbox" id="music" /></label>
+        <label>Paper &amp; ambient sounds<input type="checkbox" id="ambience" /></label>
+        <label>Chime when a break ends<input type="checkbox" id="returnCue" /></label>
+        <label>Volume <input type="range" min="0" max="100" id="volume" /><output for="volume" id="level"></output></label>
+        <hr />
+        <p id="desktopNote"></p>
+      </div>
+      <div class="actions">
+        <button id="stopSession" hidden>Stop timer</button>
+        <button class="done" data-close>Done</button>
+      </div>
+    </dialog>
+    <dialog id="favoritesDialog" aria-labelledby="favoritesTitle">
+      <header>
+        <h2 id="favoritesTitle">Favorites</h2>
+        <span class="interval"></span>
+        <button aria-label="Close favorites" data-close>
+          <svg aria-hidden="true"><use href="#cross" /></svg>
+        </button>
+      </header>
+      <div class="pane">
+        <p id="rotationHint"></p>
+        <div id="favoritesList"></div>
+      </div>
+      <div class="actions">
+        <button id="clearFavorites">Use all scenes</button>
+        <button class="done" data-close>Done</button>
+      </div>
+    </dialog>
+    <dialog id="gallery" aria-labelledby="sceneTitle">
+      <header>
+        <h2 id="sceneTitle">Scenes</h2>
+        <span class="interval"></span>
+        <button aria-label="Close scenes" data-close>
+          <svg aria-hidden="true"><use href="#cross" /></svg>
+        </button>
+      </header>
+      <div id="choices"></div>
+    </dialog>
+  </body>
+</html>
