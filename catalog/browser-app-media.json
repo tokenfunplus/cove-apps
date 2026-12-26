@@ -5218,74 +5218,6 @@
         }
       }
     },
-    "cove/shoal": {
-      "screenshots": {
-        "1.3.0": [
-          {
-            "path": "/mini-apps/cove/shoal/1.3.0/wreck-f605cad5d22c.webp",
-            "width": 2160,
-            "height": 1215,
-            "alt": "An emperor angelfish and cardinalfish swim above a wreck beside a palette of aquarium decorations.",
-            "caption": "Build a reef around a shipwreck",
-            "sha256": "f605cad5d22c51d4b2b443ea4bd2677caad49876e23a3fcd28c33687ab3ec8c6",
-            "bytes": 541932
-          },
-          {
-            "path": "/mini-apps/cove/shoal/1.3.0/habitats-325c53833ca4.webp",
-            "width": 2160,
-            "height": 1215,
-            "alt": "The gallery previews a shipwreck, a moon jelly nursery, a lily creek and a submerged courtyard.",
-            "caption": "Choose from 16 underwater habitats",
-            "sha256": "325c53833ca4c6ee2e57364ba81800ad5f407679ad54266053f15efa48493222",
-            "bytes": 225810
-          },
-          {
-            "path": "/mini-apps/cove/shoal/1.3.0/lilies-d8cbbdb666b5.webp",
-            "width": 2160,
-            "height": 1215,
-            "alt": "Blue and orange rainbowfish swim among pink water lilies in a planted freshwater tank.",
-            "caption": "See what lives beneath the water lilies",
-            "sha256": "d8cbbdb666b5d452b57e5da459453deca78d3066972ec2f4c02602d8467bbba3",
-            "bytes": 483106
-          },
-          {
-            "path": "/mini-apps/cove/shoal/1.3.0/seahorse-55406f71473c.webp",
-            "width": 2160,
-            "height": 1215,
-            "alt": "The 3D viewer shows a golden seahorse with a ridged body and a curled tail.",
-            "caption": "Turn a seahorse to see its tiny fins",
-            "sha256": "55406f71473ca93775a5b33f93fca34e694b4cae8f46d1922cdf6bba9b474d9a",
-            "bytes": 74542
-          },
-          {
-            "path": "/mini-apps/cove/shoal/1.3.0/moon-f2d749d7a7be.webp",
-            "width": 2160,
-            "height": 1215,
-            "alt": "Five translucent moon jellies float above the rocks beside the tank lighting controls.",
-            "caption": "Set the lights for a midnight drift",
-            "sha256": "f2d749d7a7be6c99938d290d7d69c2377385518fc7b84da16b51d21583e977b0",
-            "bytes": 347322
-          }
-        ]
-      },
-      "cover": {
-        "path": "/mini-apps/cove/shoal/1.3.0/cover-eaacc5c892be.webp",
-        "width": 1800,
-        "height": 975,
-        "alt": "Shoal above a sunlit coral reef with a striped emperor angelfish.",
-        "sha256": "eaacc5c892be0952079fe4be81d80b24d79d33a0bdb75625bebd61b6ab27043a",
-        "bytes": 244748
-      },
-      "videos": {
-        "1.3.0": {
-          "path": "/mini-apps/cove/shoal/1.3.0/demo-83b01f316c86.mp4",
-          "alt": "Explore Wreck bay, study a seahorse in 3D and watch moon jellies drift in the dark.",
-          "caption": "From a sunken ship to a moonlit aquarium",
-          "sha256": "83b01f316c8614b80affecbc5267c678168982eccfaacd2aff3c6524d7b85f29",
-          "bytes": 2810255
-        }
-      }
-    },
     "cove/encore": {
       "screenshots": {
         "1.3.0": [
@@ -5351,6 +5283,74 @@
           "caption": "From a bakery window to the breakfast table",
           "sha256": "52c08d82810c3f4ebd75d10308d9c783b7ec63d53a22b63fbb762b6586cc55fe",
           "bytes": 2692630
+        }
+      }
+    },
+    "cove/shoal": {
+      "screenshots": {
+        "1.4.0": [
+          {
+            "path": "/mini-apps/cove/shoal/1.4.0/wreck-47c13060b858.webp",
+            "width": 2160,
+            "height": 1215,
+            "alt": "An emperor angelfish and cardinalfish swim above a wreck beside a palette of aquarium decorations.",
+            "caption": "Build a reef around a shipwreck",
+            "sha256": "47c13060b858f8403c4697b871686e6a5681a5923d4b7ff462ff9765727358bf",
+            "bytes": 539410
+          },
+          {
+            "path": "/mini-apps/cove/shoal/1.4.0/habitats-2ea02ebf27a7.webp",
+            "width": 2160,
+            "height": 1215,
+            "alt": "The gallery previews a shipwreck, a moon jelly nursery, a lily creek and a submerged courtyard.",
+            "caption": "Choose from 16 underwater habitats",
+            "sha256": "2ea02ebf27a70c649ea8db9eba6ec19d75d80ac561a2f26d27eda5cfb2e805a9",
+            "bytes": 226132
+          },
+          {
+            "path": "/mini-apps/cove/shoal/1.4.0/dive-e260b12b7b6e.webp",
+            "width": 2160,
+            "height": 1215,
+            "alt": "An underwater view of the reef with controls for looking ahead, taking a photo and switching fish.",
+            "caption": "See the reef through a fish’s eyes",
+            "sha256": "e260b12b7b6edfc3276fe24c4fb42ef7b5cb506553504ab51752bebe2875324e",
+            "bytes": 494376
+          },
+          {
+            "path": "/mini-apps/cove/shoal/1.4.0/seahorse-f05cd84fe950.webp",
+            "width": 2160,
+            "height": 1215,
+            "alt": "The 3D viewer shows a golden seahorse with a ridged body and a curled tail.",
+            "caption": "Turn a seahorse to see its tiny fins",
+            "sha256": "f05cd84fe950deecf851335e9ec5138032dcf6d53dac0d8e03c9e454ee32dead",
+            "bytes": 76626
+          },
+          {
+            "path": "/mini-apps/cove/shoal/1.4.0/moon-3d3706fde6b0.webp",
+            "width": 2160,
+            "height": 1215,
+            "alt": "Five translucent moon jellies float above the rocks beside the tank lighting controls.",
+            "caption": "Set the lights for a midnight drift",
+            "sha256": "3d3706fde6b047bb72f6092dc58bc08acc7b4fbcb6d7fe6276224509dc46a6b2",
+            "bytes": 332898
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/shoal/1.4.0/cover-7a94b9cd2cf8.webp",
+        "width": 1800,
+        "height": 975,
+        "alt": "Shoal above a sunlit coral reef with a striped emperor angelfish.",
+        "sha256": "7a94b9cd2cf88a95c37d473a5b22899380e65cdcbc6754d41305ee83fb5f36b7",
+        "bytes": 244750
+      },
+      "videos": {
+        "1.4.0": {
+          "path": "/mini-apps/cove/shoal/1.4.0/demo-8dc5fdca991b.mp4",
+          "alt": "Choose a fish, swim past a shipwreck, study a seahorse and watch moon jellies drift in the dark.",
+          "caption": "Swim through a reef from a fish’s point of view",
+          "sha256": "8dc5fdca991bbf7f960b524dc75dd376e85dc22dfbd0893f028f7144e0c34a06",
+          "bytes": 2805086
         }
       }
     }

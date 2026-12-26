@@ -461,6 +461,8 @@ window.Drifters = (() => {
       second = surface(),
       jelly = kind === "jelly";
     const clock = { value: new T.Vector2() };
+    // Use the seahorse's eye line or a drift point under the jelly's bell.
+    group.userData.eye = kind === "seahorse" ? new T.Vector3(0.029, 0.344, 0) : new T.Vector3(0, 0.19, 0);
     group.userData.drifter = { clock, phase: rnd() * tau, rate: 0.91 + 0.18 * rnd() };
     if (jelly) moon(first, second, rnd);
     else horse(first, second, rnd);

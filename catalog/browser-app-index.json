@@ -11133,8 +11133,8 @@
         },
         "app": "shoal",
         "name": "Shoal",
-        "description": "Design and collect underwater gardens, explore sixteen habitats and study twenty-four aquatic species in a rotating 3D viewer.",
-        "version": "1.3.0",
+        "description": "Swim through a 3D aquarium from a fish’s point of view. Design sixteen underwater habitats and meet twenty-four species.",
+        "version": "1.4.0",
         "capabilities": [
           "files.save",
           "chat.attach",
@@ -11148,6 +11148,7 @@
       "category": "Creativity",
       "artwork": "shoal",
       "features": [
+        "Tap Dive in and choose a fish to see the tank through its eyes. Drag to look around, switch fish, pause or tap to hide the controls.",
         "Start with a sunken ship or a lily creek. Arrange 27 plants, rocks and ornaments across 16 aquarium layouts.",
         "Follow a shoal through the reef or rotate one of 24 species to study a seahorse’s tiny fins and a moon jelly’s translucent bell.",
         "Try 12 lighting presets or watch a full day pass in 90 seconds. Adjust the depth of the scenery beyond the glass.",
@@ -11160,11 +11161,11 @@
         "Care log",
         "My aquariums"
       ],
-      "download_url": "/apps/cove/shoal/1.3.0.coveapp",
-      "digest": "2495d7f10b2cea6d31ffc8c68b996677ef2ff240bd7aeeab30878b4d25b754f5",
-      "source_digest": "75c9d5a0ee77eabc01473cb60d1cfa35feceab3a3e550019aa60d32e6d19c3e1",
-      "bytes": 14634578,
-      "package_blob_path": "mini-app-packages/cove/shoal/1.3.0/2495d7f10b2cea6d31ffc8c68b996677ef2ff240bd7aeeab30878b4d25b754f5/1.3.0.coveapp"
+      "download_url": "/apps/cove/shoal/1.4.0.coveapp",
+      "digest": "cff19447881ef0faee9719b41f495b730276ed4b27497e7c3858a0ce72a91055",
+      "source_digest": "5e95d11a42a5a419fec4003dae64d3e33e5f76f744ebf13d301246f45fd0d864",
+      "bytes": 14646900,
+      "package_blob_path": "mini-app-packages/cove/shoal/1.4.0/cff19447881ef0faee9719b41f495b730276ed4b27497e7c3858a0ce72a91055/1.4.0.coveapp"
     },
     {
       "manifest": {

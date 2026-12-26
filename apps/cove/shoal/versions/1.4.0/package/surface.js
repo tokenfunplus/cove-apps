@@ -120,7 +120,8 @@ window.Meniscus = function (scene, camera, renderer) {
   };
   mat.addEventListener("dispose", () => uniforms.band.value?.dispose());
   scene.add(surface);
-  return (seconds, light) => {
+  return (seconds, light, inside) => {
+    surface.visible = !inside;
     uniforms.phase.value = seconds;
     uniforms.daylight.value = Number(light) || 0;
   };

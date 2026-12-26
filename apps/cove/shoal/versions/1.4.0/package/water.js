@@ -50,6 +50,24 @@ const Pool = () => {
     refreshContacts = true;
   });
   const lens = Optics(renderer, scene, cam, sun, U);
+  const setInterior = InteriorWater(scene, cam, U);
+  const banks = DiveBanks(scene, height);
+  const dive = DiveRig(
+    cam,
+    glass,
+    objects,
+    () => shoal,
+    () => target,
+    (old) => {
+      const saved = { target, offset, targetY, focus };
+      target = old?.target ?? null;
+      offset = old?.offset ?? 0;
+      targetY = old?.targetY ?? 2.45;
+      focus = old?.focus ?? 0;
+      lastStill = "";
+      return saved;
+    },
+  );
   function plane(geo, fs, vs = "", extra = {}) {
     const mat = new T.ShaderMaterial({
       uniforms: U,
@@ -149,7 +167,7 @@ const Pool = () => {
         .replace(
           "#include <fog_fragment>",
           `#include <fog_fragment>
-       gl_FragColor.a=1.-smoothstep(3.3,8.4,-glassPosition.z);
+       gl_FragColor.a=inside>.5 ? 1.-smoothstep(3.0,6.75,length(cameraPosition.xz-glassPosition.xz)) : 1.-smoothstep(3.3,8.4,-glassPosition.z);
        `,
         )
         .replace(
@@ -162,6 +180,7 @@ const Pool = () => {
       float grit=sandNoise(gravel*61.)*.57+sandNoise(gravel*24.)*.23+clump*.2;
       float local=1.-smoothstep(1.3,6.,abs(gravel.x))*.43;
       local*=1.-.80*smoothstep(.0,3.6,-gravel.y);
+      if(inside>.5)local=mix(local,.6+.26*clump,smoothstep(1.8,4.9,length(gravel)));
       float shadow=texture2D(aoSheet,gravel/vec2(16.,8.)+.5).r;
       float shade=texture2D(movingShade,gravel/vec2(16.,8.)+.5).r;
       diffuseColor.rgb*=shade*mix(.13,1.,shadow)*local*(.72+grit*.50+ripple*.105)*vec3(1.06,.97,1.02);
@@ -520,6 +539,7 @@ const Pool = () => {
     }
   }
   function sync(s) {
+    banks.clear();
     lastShade = -1;
     refreshContacts = true;
     lens.dirty();
@@ -545,6 +565,7 @@ const Pool = () => {
     }
     const key = JSON.stringify(s.fish);
     if (inventory !== key) {
+      if (dive.active) dive.exit();
       inventory = key;
       target = null;
       shoal.forEach((f) => freeTree(f.m));
@@ -654,6 +675,7 @@ const Pool = () => {
     }
     if (Math.abs(p.x - mid) > lim) goal.x = -(p.x - mid) * 1.8;
     goal.clampLength(0, 1.54);
+    if (f === dive.fish) dive.steer(f, goal, dt, lim);
     v.lerp(goal, 1 - Math.exp(-dt * 3.35));
     p.addScaledVector(v, dt);
     p.y = clamp(p.y, 0.71, 4.39);
@@ -688,8 +710,10 @@ const Pool = () => {
     if (!state || inspectorFish) return;
     // Retain the last frame while paused. Lighting, context restoration, layout
     // and editing invalidate the cached glass without restarting animation.
-    if (paused && !target && focus === 0 && !refreshContacts) {
+    if (paused && (!dive.active || dive.still) && !target && focus === 0 && !refreshContacts) {
       const key = [
+        dive.active,
+        dive.fish?.m.id,
         selected,
         scaling,
         zen,
@@ -719,7 +743,8 @@ const Pool = () => {
         renderer.setPixelRatio(Math.min(renderer.getPixelRatio(), 1.45));
       }
     }
-    const delta = paused ? 0 : dt;
+    const inside = !!dive.fish;
+    const delta = paused ? 0 : dt * (inside ? 0.78 : 1);
     time += delta;
     U.time.value = time;
     if (state.cycle) daylight(state);
@@ -729,8 +754,23 @@ const Pool = () => {
     if (!zen) target = null;
     focus += ((target ? 1 : 0) - focus) * (reduced ? 1 : 1 - Math.exp(-dt * 3.6));
     if (focus < 0.001 && !target) focus = 0;
-    const d = clamp(9.8 / Math.min(1, aspect * 1.65), 8, 11.5) / (zen ? 1 + focus * 0.78 : scaling);
-    span = d * 0.65 * aspect;
+    let d = clamp(9.8 / Math.min(1, aspect * 1.65), 8, 11.5) / (zen ? 1 + focus * 0.78 : scaling);
+    if (dive.picking) {
+      let left = Infinity,
+        right = -Infinity;
+      for (const f of shoal) {
+        left = Math.min(left, f.m.position.x - f.len * 0.49);
+        right = Math.max(right, f.m.position.x + f.len * 0.49);
+      }
+      offset = (left + right) * 0.5;
+      d = clamp((right - left) / (0.615 * aspect) + 1.16, d, 17.8);
+    } else if (inside) offset = 0;
+    span = inside ? width : d * 0.65 * aspect;
+    const fov = inside ? clamp(90 - 16 * (aspect - 0.55), 62, 94) : 36;
+    if (cam.fov !== fov) {
+      cam.fov = fov;
+      cam.updateProjectionMatrix();
+    }
     if (target) offset += (target.m.position.x - offset) * (1 - Math.exp(-dt * 5.4));
     if (target) targetY = target.m.position.y;
     const aimY = 2.45 + (targetY - 2.55) * focus;
@@ -739,8 +779,10 @@ const Pool = () => {
       clamp(offset * 0.018, -0.105, 0.105),
       clamp((aimY - 2.45) * 0.022, -0.04, 0.04),
     );
-    cam.position.set(offset, aimY + d * 0.145, d);
-    cam.lookAt(offset, aimY, 0);
+    if (!inside) {
+      cam.position.set(offset, aimY + d * 0.145, d);
+      cam.lookAt(offset, aimY, 0);
+    }
     if (refreshContacts) occlude();
     for (const o of objects.values()) Flora.animate(o, time);
     ring.visible = !!objects.get(selected) && !zen;
@@ -767,6 +809,10 @@ const Pool = () => {
       }
     }
     if (delta) for (let f of shoal) drift(f, delta);
+    if (inside) dive.camera(dt);
+    setInterior(inside);
+    banks.show(inside, width, state.theme, objects, reef);
+    sky.visible = veil.visible = dust.visible = !inside;
     if (time - lastShade >= 0.073) shadeFish();
     dust.position.set(0.25 * sin(time * 0.39), 0.42 * cos(time * 0.25), 0);
     bob.visible = state.air;
@@ -781,16 +827,18 @@ const Pool = () => {
           y,
           -0.18 + cos(j) * 0.42,
         );
-        temp.rotation.set(0, 0, 0);
+        if (inside) temp.quaternion.copy(cam.quaternion);
+        else temp.rotation.set(0, 0, 0);
         temp.scale.setScalar(0.027 + 0.077 * (0.5 + 0.5 * sin(j * 7)));
         temp.updateMatrix();
         bob.setMatrixAt(j, temp.matrix);
       }
       bob.instanceMatrix.needsUpdate = true;
     }
-    scene.fog.near = d - 1.4;
-    scene.fog.far = d + (state.backdrop ? 5.9 : 7.1);
-    lens.draw(time, glassLight, d, focus);
+    scene.fog.near = inside ? 1.3 : d - 1.4;
+    scene.fog.far = inside ? 8.4 : d + (state.backdrop ? 5.9 : 7.1);
+    lens.draw(time, glassLight, d, focus, inside);
+    if (dive.picking) dive.mark();
   }
   const raycaster = new T.Raycaster();
   const unproject = (e, z = 0) => {
@@ -799,6 +847,7 @@ const Pool = () => {
   };
   glass.onpointerdown = (e) => {
     if (drag || busy || dragging !== null) return;
+    if (dive.active) return dive.start(e);
     let p = unproject(e),
       o = raycaster.intersectObjects([...objects.values()], true)[0]?.object;
     while (o && !o.userData.id) o = o.parent;
@@ -815,6 +864,7 @@ const Pool = () => {
     glass.setPointerCapture(e.pointerId);
   };
   glass.onpointermove = (e) => {
+    if (dive.active) return dive.move(e);
     if (!drag || !glass.hasPointerCapture(e.pointerId)) return;
     if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
     if (!drag.moved) {
@@ -842,12 +892,15 @@ const Pool = () => {
         width * 0.45,
       );
   };
-  glass.onlostpointercapture = () => {
+  glass.onpointerup = glass.onpointercancel = dive.end;
+  glass.onlostpointercapture = (e) => {
+    if (dive.active) return dive.end(e);
     if (!drag) return;
     if (!drag.moved) {
       if (zen) {
         const was = target;
         follow(drag.uv);
+        hud();
         if (!target && !was) feedAt(drag.p);
       } else if (drag.id) choose(drag.id);
       else if (selected) choose(null);
@@ -862,6 +915,7 @@ const Pool = () => {
     setMode,
     locate,
     glass,
+    dive,
     tracking: () => target?.kind,
     projectFish: () => shoal.map((f) => f.m.position.clone().project(cam)),
     center: () => (2 * offset) / width,

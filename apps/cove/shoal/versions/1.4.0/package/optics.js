@@ -49,9 +49,10 @@ function Optics(renderer, scene, camera, sun, U) {
   U.energy = { value: 1 };
   U.airlight = { value: 0.8 };
   U.scatter = { value: 0.12 };
+  U.inside = { value: 0 };
   // Share a single projection between the floor, animals, and plants.
   const helpers = `
-  uniform sampler2D waveMap; uniform vec3 tankTint;
+  uniform sampler2D waveMap; uniform vec3 tankTint;uniform float inside;
   uniform float causticStrength;uniform vec2 sunSlope;
   float focusLight(vec3 wp) {
     vec2 q=(wp.xz+wp.y*sunSlope)*.215;
@@ -66,6 +67,7 @@ function Optics(renderer, scene, camera, sun, U) {
     mat.onBeforeCompile = function (sh, rdr) {
       parent.call(mat, sh, rdr);
       sh.uniforms.waveMap = U.waveMap;
+      sh.uniforms.inside = U.inside;
       sh.uniforms.sunSlope = U.sunSlope;
       sh.uniforms.causticStrength = U.energy;
       sh.uniforms.tankTint = U.deep;
@@ -82,6 +84,13 @@ function Optics(renderer, scene, camera, sun, U) {
           "#include <opaque_fragment>",
           `
      vec3 wp=glassPosition;
+     if(inside>.5){
+       float proximity=length(glassPosition-cameraPosition);
+       if(proximity<.5){
+         float stipple=fract(52.982*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))));
+         if(smoothstep(.21,.50,proximity)<stipple+.00001)discard;
+       }
+     }
      float glow=focusLight(wp);
      float upward=clamp(dot(normal,normalize(vec3(-.4,1.,.26)))*.86+.29,.0,1.);
      float poolAO=smoothstep(-.1,1.06,wp.y);
@@ -123,6 +132,7 @@ function Optics(renderer, scene, camera, sun, U) {
     samples: Math.min(2, renderer.capabilities.maxSamples),
   });
   const finalU = {
+    inside: U.inside,
     buffer: { value: image.texture },
     zBuffer: { value: depthTexture },
     pixel: { value: new T.Vector2(1, 1) },
@@ -144,7 +154,7 @@ function Optics(renderer, scene, camera, sun, U) {
       fragmentShader: `
     varying vec2 v;
     uniform sampler2D buffer, zBuffer;
-    uniform float fieldDepth,targetDepth,scatter,dim;
+    uniform float fieldDepth,targetDepth,scatter,dim,inside;
     uniform vec2 pixel;
     uniform vec3 waterColor,depths;
     float depth(vec2 p){return 5./(50.-49.9*texture2D(zBuffer,p).x);}
@@ -171,11 +181,11 @@ function Optics(renderer, scene, camera, sun, U) {
       float dof=smoothstep(.2,3.55,abs(d-targetDepth));
       float core=smoothstep(.19,.58,max(base.g,base.b));
       vec3 col=mix(base,soft,.065+.73*dof*(1.-.84*core));
-      col*=max(.56,1.-occlusion*.078);
+      col*=max(.56,1.-occlusion*.078*(inside>.5 ? 1.-smoothstep(4.,6.3,d) : 1.));
       float mist=clamp(scatter*max(0.,d-fieldDepth+1.)*.53,0.,.66);
       // Match the fog to the transparent edge of the bed at any viewing height.
       vec3 haze=waterColor*(.18+.22*v.y);
-      float density=1.-smoothstep(3.8,8.2,d-fieldDepth);
+      float density=inside>.5 ? 1.-smoothstep(3.0,6.4,d) : 1.-smoothstep(3.8,8.2,d-fieldDepth);
       float glimmer=smoothstep(.09,.43,max(col.r,max(col.g,col.b))-max(depths.r,max(depths.g,depths.b))*.86);
       col=mix(col,haze,mist*density*(1.-glimmer));
       col+=max(soft-.54,0.)*.14;
@@ -201,7 +211,7 @@ function Optics(renderer, scene, camera, sun, U) {
   finish.add(lens);
   let tick = -1,
     size = new T.Vector2();
-  function draw(time, glassLight, d, focus) {
+  function draw(time, glassLight, d, focus, inside = false) {
     renderer.getDrawingBufferSize(size);
     if (image.width !== size.x || image.height !== size.y) {
       image.setSize(size.x, size.y);
@@ -213,12 +223,13 @@ function Optics(renderer, scene, camera, sun, U) {
       tick = time;
     }
     U.sunSlope.value.set(-sun.position.x / sun.position.y, -sun.position.z / sun.position.y);
-    finalU.fieldDepth.value = d;
-    finalU.targetDepth.value = d - 0.32 - focus * 0.58;
+    U.inside.value = Number(inside);
+    finalU.fieldDepth.value = inside ? 1.85 : d;
+    finalU.targetDepth.value = inside ? 2.25 : d - 0.32 - focus * 0.58;
     renderer.setRenderTarget(image);
     renderer.render(scene, camera);
     renderer.setRenderTarget(null);
-    waterline(time, glassLight);
+    waterline(time, glassLight, inside);
     renderer.render(finish, camera2);
   }
   return { lightSurface, dirty, draw };

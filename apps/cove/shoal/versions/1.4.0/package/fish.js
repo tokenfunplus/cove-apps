@@ -2287,10 +2287,14 @@ window.Swimmers = (() => {
       group.add(mesh);
       return mesh;
     }
-    if (k === "ray") return makeRay(group, clock);
+    if (k === "ray") {
+      group.userData.eye = new T.Vector3(0.383, 0.048, 0);
+      return makeRay(group, clock);
+    }
     const b = batch(),
       end = p.body[p.body.length - 1][0];
     const [x, y, r] = p.eye;
+    group.userData.eye = new T.Vector3((500 - x) / 1000, y / 1000, 0);
     const height = Math.max(...p.body.map((r) => r[1]));
     const bump = (d) => Math.exp(-d * d);
     const rings = 28;

@@ -420,9 +420,15 @@ function hud() {
       txt("{0} · Change light", tr(state.cycle ? "Day cycle" : lights[state.light])),
     ) + tool("watch", "Maximize", "Observe"),
   );
+  if (pool.dive.active) {
+    $("#hud").innerHTML = pool.dive.overlay();
+    return;
+  }
   $("#hud").innerHTML = zen
-    ? tool("watch", "Minimize2", "Return to editing", "exit")
+    ? tool("watch", "Minimize2", "Return to editing", "exit") +
+      btn("dive", pool.tracking() ? "Fish view" : "Dive in", "Mask", "enterTank fromWatch")
     : '<div class="glass">' +
+      btn("dive", "Dive in", "Mask", "enterTank") +
       btn("feed", "Feed", "Fish") +
       tool("zoom", "ZoomIn", "Cycle zoom") +
       tool("photo", "Camera", "Save picture") +
@@ -514,6 +520,7 @@ function review() {
   );
 }
 async function act(a, [k, v]) {
+  if (a.startsWith("dive") || a === "ride") return pool.dive.action(a, k);
   if (a === "section") {
     fishSection = k;
     drawPanel(true);
@@ -768,7 +775,7 @@ async function act(a, [k, v]) {
   closeModal();
 }
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && zen) run("watch");
+  if (e.key === "Escape" && zen && !pool?.dive.active && !e.defaultPrevented) run("watch");
 });
 start();
 

@@ -566,3 +566,28 @@ for (const [key, [zh, ja, ko]] of Object.entries(pelagicText).slice(0, 6))
       ko + " · 탭하여 따라가기 종료",
     ],
   });
+addTranslations({
+  "Dive in": ["入缸", "水中へ", "입수"],
+  "Leave the water": ["退出鱼缸", "水槽から出る", "수조에서 나가기"],
+  "Whose eyes?": ["选一条鱼，和它一起游", "どの子と泳ぐ？", "누구와 함께 헤엄칠까요?"],
+  "Tap a swimmer in the water or choose below.": [
+    "直接点水里的鱼，或从下方选择。",
+    "水槽の生き物をタップするか、下の一覧から選べます。",
+    "수조 속 생물을 누르거나 아래에서 선택하세요.",
+  ],
+  "Fish view": ["鱼的视角", "魚の目線", "물고기 시점"],
+  "Choose another swimmer": ["重新选择", "選び直す", "다시 선택"],
+  "Previous swimmer": ["上一条", "前の生き物", "이전 생물"],
+  "Next swimmer": ["下一条", "次の生き物", "다음 생물"],
+  "Look ahead": ["回到正前方", "正面を向く", "정면 보기"],
+  "Drag to look around · Tap to hide controls": [
+    "拖动环顾 · 轻点隐藏或显示控件",
+    "ドラッグで見回す · タップで操作表示を切り替え",
+    "드래그로 둘러보기 · 탭으로 메뉴 숨기기",
+  ],
+  "Add a swimmer in Fish to start a dive.": [
+    "先到「鱼群」添加一条鱼，就能入缸同游了。",
+    "まず「魚」で生き物を追加してください。",
+    "먼저 물고기 탭에서 생물을 추가하세요.",
+  ],
+});
