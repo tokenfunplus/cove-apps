@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import '../apps/signal-arcade/roarcast/versions/0.6.1/package/engine.js';
-import '../apps/signal-arcade/roarcast/versions/0.6.1/package/locale.js';
-import '../apps/signal-arcade/roarcast/versions/0.6.1/package/playbyplay.js';
-import '../apps/signal-arcade/roarcast/versions/0.6.1/package/sideline.js';
+import '../apps/signal-arcade/roarcast/versions/1.4.0/package/engine.js';
+import '../apps/signal-arcade/roarcast/versions/1.4.0/package/locale.js';
+import '../apps/signal-arcade/roarcast/versions/1.4.0/package/playbyplay.js';
+import '../apps/signal-arcade/roarcast/versions/1.4.0/package/sideline.js';
 
 const lang = {en:/[a-z]/i, zh:/\p{Script=Han}/u, ja:/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, ko:/\p{Script=Hangul}/u};
 function check(line){

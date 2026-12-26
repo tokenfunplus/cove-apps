@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saved interview excerpts</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cove-controls.css">
+  <script src="/cove-sdk.js"></script>
+  <script type="module" src="inline.js"></script>
+</head>
+<body class="snapshot">
+  <main>
+    <div class="tools">
+      <input id="find-excerpt" type="search" maxlength="120" aria-label="Find in saved excerpts" placeholder="Find in saved excerpts" disabled>
+      <nav aria-label="Saved excerpts">
+        <button id="back" aria-label="Previous excerpt" disabled>←</button>
+        <small id="position" aria-live="polite"></small>
+        <button id="forward" aria-label="Next excerpt" disabled>→</button>
+      </nav>
+    </div>
+    <article>
+      <h2 id="label"></h2>
+      <div id="content" tabindex="0">Loading reviewed excerpts…</div>
+    </article>
+  </main>
+</body>
+</html>

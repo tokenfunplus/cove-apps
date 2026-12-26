@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interview Notes</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="/cove-sdk.js"></script>
+  <script type="module" src="app.js"></script>
+  <link rel="stylesheet" href="cove-controls.css">
+</head>
+<body>
+  <header class="sidebar">
+    <h1>
+      <svg class="brand" viewBox="0 0 44 40" width="42" height="40" aria-hidden="true">
+        <path fill="#628aff" d="M0 20C0 9 8 2 19 2v9c-5 .5-8 4-8 8h8v17H0z"/>
+        <path fill="#fff" d="M23 20C23 9 31 2 42 2v9c-5 .5-8 4-8 8h8v17H23z"/>
+      </svg>
+      <span>Interview <i>Notes</i></span>
+    </h1>
+    <nav aria-label="Interviews">
+      <button id="new" data-action disabled>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>New<span>interview</span>
+      </button>
+      <button id="library" data-action disabled>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>Search library
+      </button>
+    </nav>
+    <div class="source-group">
+      <h2 class="kicker">Import</h2>
+        <div class="tools sources">
+          <button id="import-source" data-action disabled data-method="files.open">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h8l4 4v12H4zM11 2v5h5M7 11h6m-6 3h4"/></svg>Import text
+          </button>
+          <button id="transcribe" data-action disabled data-method="speech.transcribe">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 9a6 6 0 0 0 12 0m-6 6v3M7 18h6M7 5a3 3 0 0 1 6 0v4a3 3 0 0 1-6 0z"/></svg>Transcribe audio
+          </button>
+          <button id="timed" data-action disabled data-method="local.segments" title="Transcribe with approximate timecodes using Silero VAD and a speech model">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 6v5l3 2"/></svg>Audio + timestamps
+          </button>
+        </div>
+
+    </div>
+    <section class="recent">
+      <h2 class="kicker">Recent interviews</h2>
+      <div id="recent"></div>
+    </section>
+    <div class="foot">
+      <svg class="desk" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="232" height="152" viewBox="0 0 232 152" fill="none">
+        <defs>
+          <pattern id="strokes" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(31)">
+            <path d="M0 0v4" stroke="#87ACFF" stroke-width="1.2"/>
+          </pattern>
+          <linearGradient id="cover" x1="0" y1="0" x2="0.9" y2="1">
+            <stop stop-color="#2950B6"/><stop offset="1" stop-color="#274086"/>
+          </linearGradient>
+        </defs>
+        <circle cx="128" cy="79" r="61" fill="url(#strokes)" opacity=".44"/>
+        <path d="M19 131h197" stroke="#435682"/>
+        <g transform="rotate(10 114 74)">
+          <rect x="79" y="20" width="81" height="102" rx="4" fill="#1A2E5F" stroke="#83A8FF"/>
+          <path d="M92 42h54m-54 8h54m-54 8h34" stroke="#83A8FF" stroke-linecap="round"/>
+        </g>
+        <g transform="rotate(-8 103 78)">
+          <rect x="64" y="23" width="79" height="102" rx="4" fill="#142857" stroke="#729AFF"/>
+          <rect x="65" y="21" width="76" height="101" rx="4" fill="#98B7FF"/>
+          <rect x="64" y="17" width="79" height="102" rx="4" fill="url(#cover)" stroke="#89ABFF"/>
+          <path d="M76 17v102M139 119v4M130 17v102" stroke="#7AA3FF"/>
+          <path d="M130 17v102" stroke="#152958" stroke-width="4"/>
+          <path d="M86 83h34m-34 6h25" stroke="#87ACFF" stroke-width="2"/>
+          <path d="M89 64q0-12 12-12v5q-5 0-5 6h5v9H89zm15 0q0-12 12-12v5q-5 0-5 6h5v9h-12z" fill="#DCE6FF"/>
+          <g stroke="#B3CCFF" stroke-width="2" stroke-linecap="round">
+            <path d="M60 29h9m-9 12h9m-9 12h9m-9 12h9m-9 12h9m-9 12h9m-9 12h9m-9 12h9"/>
+          </g>
+        </g>
+        <g transform="rotate(28 165 84)">
+          <path d="M160 33h10v89l-5 14-5-14z" fill="#FBBD5B" stroke="#101C37" stroke-width="1.6"/>
+          <path d="M160 42h10m-10 4h10m-7 0v76m-4 0h12" stroke="#614218"/>
+          <path d="M160 31q0-3 3-3h4q3 0 3 3v8h-10z" fill="#FB8982"/>
+          <path d="M160 122h10l-5 14z" fill="#FFE4BE"/>
+          <path d="M163 130h4l-2 6z" fill="#101C37"/>
+        </g>
+        <path d="M39 52v12m-6-6h12m123-35v8m-4-4h8m22 71v10m-5-5h10" stroke="#84A5F3" stroke-linecap="round"/>
+      </svg>
+      <button id="shortcuts" data-action disabled>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="4" width="18" height="12" rx="2"/><path d="M5 8h.1M8 8h.1M11 8h.1M14 8h.1M6 12h8"/></svg>
+        Keyboard shortcuts
+      </button>
+    </div>
+  </header>
+  <main>
+    <div class="bar">
+      <div class="state"><span id="state">New interview</span>
+        <p id="status" role="status" aria-live="polite">Opening your library…</p>
+      </div>
+      <button id="export" data-action disabled data-method="files.save" aria-label="Download interview Markdown" title="Download interview Markdown">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg><span>Export</span>
+      </button>
+          <button id="share" data-action disabled data-method="chat.addToDraft">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14v11H9l-6 4zM7 8.5h6"/></svg>Review for Chat
+          </button>
+
+      <button id="save" class="primary" data-action disabled>Save</button>
+    </div>
+    <p id="access" role="status" hidden></p>
+    <aside id="incoming" hidden>
+      <strong id="origin"></strong><p id="excerpt"></p>
+      <div class="tools">
+        <button id="use" data-action disabled>Use as transcript</button>
+        <button id="dismiss" data-action disabled>Dismiss</button>
+      </div>
+    </aside>
+    <div class="workspace">
+      <section class="paper">
+        <div class="document-title">
+          <label for="title" class="kicker">Interview</label>
+          <small id="words"></small>
+          <button id="focus-reader" data-action disabled aria-pressed="false" title="Focus on transcript">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5"/></svg><span>Focus</span>
+          </button>
+          <textarea id="title" rows="1" data-editor disabled placeholder="Untitled interview" maxlength="120" autocomplete="off"></textarea>
+        </div>
+        <div id="turn-map" hidden>
+          <div id="turn-track" role="group" aria-label="Jump to a turn in the transcript"></div>
+          <div id="turn-key"></div>
+        </div>
+        <div class="transcript-tools">
+          <div class="switch" role="group" aria-label="Transcript mode">
+            <button id="read" aria-pressed="false" data-action disabled>Read</button>
+            <button id="edit" aria-pressed="true" data-action disabled>Edit</button>
+          </div>
+        <div class="find">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
+          <input id="query" type="search" data-editor disabled placeholder="Find in transcript" aria-label="Find in transcript" maxlength="120">
+          <small id="match" aria-live="polite"></small>
+          <button id="prev" data-action disabled aria-label="Previous match">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 12 5-5 5 5"/></svg>
+          </button>
+          <button id="next" data-action disabled aria-label="Next match">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+          </button>
+        </div>
+        </div>
+        <h2 class="visually-hidden">Transcript</h2>
+        <div class="starter">
+          <h3>Start with a conversation</h3>
+          <p>Paste the text below or bring in a recording.</p>
+          <div class="tools">
+            <button data-action disabled data-open="transcribe" data-method="speech.transcribe" class="primary">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8v4M6 5v10M10 2v16M14 5v10M18 8v4"/></svg>
+              Transcribe audio
+            </button>
+            <button data-action disabled data-open="import-source" data-method="files.open">Import text</button>
+          </div>
+        </div>
+        <textarea id="transcript" data-editor disabled aria-label="Interview transcript" maxlength="24000" placeholder="Paste or type your transcript here…"></textarea>
+        <div id="reader" hidden tabindex="0" role="region" aria-label="Transcript reader"></div>
+
+        <div class="tools clip-tools">
+          <small id="count"></small>
+          <button id="pick-action" data-action disabled title="Make an action from selected text">+ Action</button>
+          <button id="pick-quote" data-action disabled>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5H3v6h4l-3 5m13-11h-5v6h4l-3 5"/></svg>Clip selection
+          </button>
+        </div>
+        <button id="example" data-action disabled>
+          <span><small class="kicker">Explore an example</small>The morning shift at Juniper</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+        </button>
+      </section>
+      <aside class="rail" aria-label="Notebook">
+        <section class="quotes">
+          <div class="heading">
+            <h2>Quotes</h2><span id="total">0</span>
+          </div>
+          <div id="quotes"></div>
+        </section>
+        <section id="follow-ups" hidden>
+          <div class="heading">
+            <h2>Action items</h2><small id="action-count"></small>
+            <button id="add-action" data-action disabled aria-label="Add an action">+ Add</button>
+          </div>
+          <div id="actions"></div>
+        </section>
+        <section class="notes">
+          <div class="heading">
+            <h2>Field notes</h2>
+            <button id="edit-notes" data-action hidden disabled>Edit</button>
+            <button id="summarize" class="tint" data-action disabled data-method="ai.generate">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m9 3 2 6 6 2-6 2-2 5-2-5-6-2zM16 1v5m-2.5-2.5h5"/></svg>Draft notes
+            </button>
+          </div>
+          <label class="local" data-method="ai.generateLocal"><input type="checkbox" id="local" checked data-editor disabled> On-device model only</label>
+          <button type="button" id="cancel-ai" hidden>Cancel AI</button>
+          <div id="note-view" hidden></div>
+          <textarea id="notes" aria-label="Field notes" data-editor disabled maxlength="7000" placeholder="Record a finding or an open question…"></textarea>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <dialog id="speaker-dialog" aria-labelledby="speaker-heading">
+    <div class="heading">
+      <h2 id="speaker-heading">Rename speaker</h2>
+      <button data-close>Cancel</button>
+    </div>
+    <div role="group" id="speaker-form">
+      <label>Speaker name<input id="speaker-name" maxlength="35" autocomplete="off" required autofocus></label>
+      <p id="speaker-change"></p>
+      <button id="rename-speaker" class="primary" type="button">Rename</button>
+    </div>
+  </dialog>
+  <dialog id="action-dialog" aria-labelledby="action-heading">
+    <div class="heading">
+      <h2 id="action-heading">New action</h2>
+      <button data-close>Cancel</button>
+    </div>
+    <div role="group" id="action-form">
+      <div id="action-source" hidden>
+        <strong id="source-origin"></strong><p id="source-words"></p>
+        <button type="button" id="unlink">Unlink passage</button>
+      </div>
+      <label>Action<textarea id="action-title" maxlength="500" rows="3" required autofocus></textarea></label>
+      <div class="assignment">
+        <label>Owner<input id="action-owner" maxlength="80" placeholder="Unassigned"></label>
+        <label>Due<input id="action-due" maxlength="80" placeholder="No deadline"></label>
+      </div>
+      <div class="tools">
+        <button id="delete-action" type="button" hidden>Remove</button>
+        <button id="apply-action" class="primary" type="button">Confirm action</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="shortcut-dialog" aria-labelledby="shortcut-heading">
+    <div class="heading">
+      <h2 id="shortcut-heading">Keyboard shortcuts</h2>
+      <button data-close>Close</button>
+    </div>
+    <dl>
+      <dt>Save interview</dt><dd>⌘ S</dd>
+      <dt>Find in transcript</dt><dd>⌘ F</dd>
+      <dt>Search library</dt><dd>⌘ K</dd>
+      <dt>Clip selected text</dt><dd>⌘ Enter</dd>
+    </dl>
+  </dialog>
+  <dialog id="library-dialog" aria-labelledby="library-heading">
+    <div class="heading">
+      <h2 id="library-heading">Interview library</h2>
+      <button data-close>Close</button>
+    </div>
+    <div id="filter-form" role="search" class="tools">
+      <input id="filter" maxlength="120" type="search" placeholder="Search by title" aria-label="Search by title" autofocus>
+      <button type="button" id="search-library" class="tint" data-action disabled>Search</button>
+    </div>
+    <div id="saved"></div>
+    <button id="more" hidden>Load more</button>
+  </dialog>
+  <dialog id="share-dialog" aria-labelledby="share-heading">
+    <div class="heading"><h2 id="share-heading">Chat draft</h2><button data-close>Close</button></div>
+    <p>Review the exact text to add. You can edit the draft in Cove before sending.</p>
+    <div id="share-fields" role="group" aria-label="Choose content for Chat">
+      <label><input id="include-notes" type="checkbox">Field notes</label>
+      <label><input id="include-actions" type="checkbox">Action items</label>
+      <label><input id="include-quotes" type="checkbox">Quotes</label>
+      <label><input id="include-transcript" type="checkbox">Transcript excerpt</label>
+    </div>
+    <pre id="preview"></pre>
+    <p id="share-limit" hidden>Only the first part fits in this draft. Uncheck a section to make room.</p>
+    <button id="send" class="primary" data-action disabled data-method="chat.addToDraft">Add to Chat draft</button>
+  </dialog>
+</body>
+</html>

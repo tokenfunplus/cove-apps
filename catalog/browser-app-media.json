@@ -113,12 +113,12 @@
     },
     "cove/receipt-ledger": {
       "cover": {
-        "path": "/mini-apps/cove/receipt-ledger/0.1.0/cover-8bcace626309.webp",
-        "width": 1200,
-        "height": 675,
-        "alt": "A paper receipt clipped to a green ledger",
-        "sha256": "8bcace626309f428103ffb62f35a18ac0cf5ddc6aa95edf79b786695282a263e",
-        "bytes": 45128
+        "path": "/mini-apps/cove/receipt-ledger/0.5.0/cover-dd10b32c8089.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "A curled receipt with the total marked in orange and three gold coins.",
+        "sha256": "dd10b32c80899898bf601b7d6c7e278f60cb56e0fd3cf4bb4071024dcdffa0b7",
+        "bytes": 109956
       },
       "screenshots": {
         "0.1.0": [
@@ -180,17 +180,64 @@
             "sha256": "0c3e7820d89fd392cc34f8687ef08e57c1954d83e3bc8061953ea2237bbd966c",
             "bytes": 60820
           }
+        ],
+        "0.5.0": [
+          {
+            "path": "/mini-apps/cove/receipt-ledger/0.5.0/source-f4eb3307872e.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "The receipt text highlights the same $35.40 total as the entry.",
+            "caption": "Check the amount against the original text before you save.",
+            "sha256": "f4eb3307872ebb499f6fb513e64204138b7203ec03168c7c08a51cd5a4979176",
+            "bytes": 80282
+          },
+          {
+            "path": "/mini-apps/cove/receipt-ledger/0.5.0/photo-a42abf61262a.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "A Willow Market receipt open at full size over the ledger.",
+            "caption": "Open a photo from the inbox to check each item before filing it.",
+            "sha256": "a42abf61262aff154ee5735f0292fb3ee355801d4fdb704b9865e262018e2c03",
+            "bytes": 95260
+          },
+          {
+            "path": "/mini-apps/cove/receipt-ledger/0.5.0/ledger-3ae02a3f76ad.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "A ledger with separate US dollar and euro totals and six receipts.",
+            "caption": "Select a currency to see how spending breaks down by category.",
+            "sha256": "3ae02a3f76ada0e3374b24ae136982d938cb5c363ae30c97040702410150d9c2",
+            "bytes": 73690
+          },
+          {
+            "path": "/mini-apps/cove/receipt-ledger/0.5.0/monthly-ba8b6f10e64a.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "A two-month purchase chart beside a new receipt.",
+            "caption": "Compare monthly spending and refunds within one currency.",
+            "sha256": "ba8b6f10e64a2eae7facf05dcb6eb67c21a0ccc4687e6fd79183fb2bdf4dc842",
+            "bytes": 75918
+          },
+          {
+            "path": "/mini-apps/cove/receipt-ledger/0.5.0/filtered-b9dfc89b82f9.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "An Eastline Rail fare and refund leave a net cost of €19.90.",
+            "caption": "Find a merchant and export just the matching receipts.",
+            "sha256": "b9dfc89b82f9b27a41328bd3cb2d62cd4eaa8652a675d71751406260cf224fab",
+            "bytes": 67172
+          }
         ]
       }
     },
     "cove/product-image-studio": {
       "cover": {
-        "path": "/mini-apps/cove/product-image-studio/0.1.0/cover-bcf7b0c23a0e.webp",
-        "width": 1200,
-        "height": 675,
-        "alt": "A cobalt mug on a terracotta photography backdrop",
-        "sha256": "bcf7b0c23a0eb0ef534664e795bdb2cbace5c9a8e9eeda63c897bce7b9606a8c",
-        "bytes": 37814
+        "path": "/mini-apps/cove/product-image-studio/0.4.0/cover-2d244d4c90da.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "An amber bottle floats between a transparent grid and a purple studio backdrop.",
+        "sha256": "2d244d4c90dad122bf61023e14e1e179454cd44f0ef09f2fad5994125194fcf5",
+        "bytes": 207454
       },
       "screenshots": {
         "0.1.0": [
@@ -232,17 +279,64 @@
             "sha256": "7ba3bef6bf830df20fd2aa4bc1906b5990a7590fbfd8c931b1d3f8614e678b73",
             "bytes": 17456
           }
+        ],
+        "0.4.0": [
+          {
+            "path": "/mini-apps/cove/product-image-studio/0.4.0/collection-b2b6fa0c8d52.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "A wide shot of three bath oil bottles with warm sunset lighting.",
+            "caption": "Frame a gift set for a wide banner and export it as a PNG.",
+            "sha256": "b2b6fa0c8d528897db3476526f7d92ba622122c84cc16cf4f398fe6928299558",
+            "bytes": 93426
+          },
+          {
+            "path": "/mini-apps/cove/product-image-studio/0.4.0/comparison-584341a86a0a.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "A split view compares a bottle on transparent and dark studio backgrounds.",
+            "caption": "Drag the divider to compare the original photo and the edited scene.",
+            "sha256": "584341a86a0add5b272b6084c39b8cecf3992bfe6eaaebd6c2c2de470ec88e11",
+            "bytes": 95496
+          },
+          {
+            "path": "/mini-apps/cove/product-image-studio/0.4.0/studio-835e33b9650c.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "An amber bottle on a sunlit backdrop with framing and lighting controls.",
+            "caption": "Choose the lighting and frame the product for a square, portrait or wide image.",
+            "sha256": "835e33b9650c66951eb9791b902e42182b48839199ceac2ecfdcbcf00e7b4f4e",
+            "bytes": 81710
+          },
+          {
+            "path": "/mini-apps/cove/product-image-studio/0.4.0/projects-cf66020a29c8.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "A rose bath oil bottle beside four saved projects with style previews.",
+            "caption": "Reopen a saved project or reuse its style on the next photo.",
+            "sha256": "cf66020a29c8adc98467ba62d6b0157856a1a828a213e5d5bb5bdfa80c190b2d",
+            "bytes": 90794
+          },
+          {
+            "path": "/mini-apps/cove/product-image-studio/0.4.0/listing-4b5c1ca20ea2.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "Product details, an amber bottle and editable listing copy.",
+            "caption": "Check the title, description and alternative text against the product.",
+            "sha256": "4b5c1ca20ea25d83cef26cff0097a77478c4b3711e1de942c251df57034bb856",
+            "bytes": 69234
+          }
         ]
       }
     },
     "cove/interview-notes": {
       "cover": {
-        "path": "/mini-apps/cove/interview-notes/0.1.0/cover-8c0da0135688.webp",
-        "width": 1200,
-        "height": 675,
-        "alt": "A field recorder, headphones and notebook on a blue desk",
-        "sha256": "8c0da0135688a4ea5bd69afc0481e1ddc9ee0a2f928d868c2b62462843df0816",
-        "bytes": 88520
+        "path": "/mini-apps/cove/interview-notes/0.4.0/cover-bc1dd076ff2b.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "A silver microphone beside blue quotation marks on a yellow background.",
+        "sha256": "bc1dd076ff2bce33021105852dffb1985a8672226a31f98c3dc74d3f378a9894",
+        "bytes": 226112
       },
       "screenshots": {
         "0.1.0": [
@@ -284,17 +378,64 @@
             "sha256": "c313713e27736f8f28013923c5a8fb45124f9cd1e8072a08b7fa32041c478307",
             "bytes": 6916
           }
+        ],
+        "0.4.0": [
+          {
+            "path": "/mini-apps/cove/interview-notes/0.4.0/search-0c5ea97f216b.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "A search match and two highlighted quotes in a four-person interview.",
+            "caption": "Search the transcript and see who said what.",
+            "sha256": "0c5ea97f216b53c95e8b2f6cd931c2ebad1030e299dbcef4b15e32d03b354ec7",
+            "bytes": 112310
+          },
+          {
+            "path": "/mini-apps/cove/interview-notes/0.4.0/reading-84e8a7f74e60.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "A focused transcript with a speaker timeline and a highlighted passage.",
+            "caption": "Hide the sidebars to concentrate on the conversation.",
+            "sha256": "84e8a7f74e60c2d9c382ee5e59c76af594bb8cc699ae5810c96ac099e3511dd0",
+            "bytes": 67420
+          },
+          {
+            "path": "/mini-apps/cove/interview-notes/0.4.0/interview-e54c136dc001.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "A bakery interview with a highlighted quote and an action to review.",
+            "caption": "Follow a quote back to the exact words in the transcript.",
+            "sha256": "e54c136dc00122d522777be6fc97b0890a4ea088f7d88f80aa2f0be1ef1d37d7",
+            "bytes": 108710
+          },
+          {
+            "path": "/mini-apps/cove/interview-notes/0.4.0/review-5fae417b77cf.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "An action review with a source sentence, owner and due date.",
+            "caption": "Check the original commitment before confirming the next step.",
+            "sha256": "5fae417b77cf3e62a1d6b613fa7e8c35c3fa425492f652ef35f49df22b57754f",
+            "bytes": 83594
+          },
+          {
+            "path": "/mini-apps/cove/interview-notes/0.4.0/chat-draft-e6d02172331e.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "A Chat draft preview with one action item and one quote selected.",
+            "caption": "Choose which parts to add to a Chat draft and review the exact wording.",
+            "sha256": "e6d02172331e97dda918a5ecee3f34afb8c38fc8eb49648b96f37b0d2eddfa5a",
+            "bytes": 92674
+          }
         ]
       }
     },
     "cove/recipe-prep": {
       "cover": {
-        "path": "/mini-apps/cove/recipe-prep/0.1.0/cover-42bbf959014f.webp",
-        "width": 1200,
-        "height": 675,
-        "alt": "Lemons, dill, orzo and peas laid out for cooking",
-        "sha256": "42bbf959014fddc95df21e5d80cba1e0aa275323d55e7ca9d966b2041854bc79",
-        "bytes": 105526
+        "path": "/mini-apps/cove/recipe-prep/0.3.0/cover-fa4096d2709f.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "A fork twirls spaghetti with cherry tomatoes and fresh basil.",
+        "sha256": "fa4096d2709f89d16dda4116fb05036942a268f4bf2b32b63b62ef9089cfcf81",
+        "bytes": 280940
       },
       "screenshots": {
         "0.1.0": [
@@ -315,6 +456,53 @@
             "caption": "Check the scaled ingredients and select a cooking step to hear it aloud.",
             "sha256": "e4dad4fa50fb9a4f9878b2431fe52960e2b128ed0bdb0f2d39bc7d9cca4e81aa",
             "bytes": 20454
+          }
+        ],
+        "0.3.0": [
+          {
+            "path": "/mini-apps/cove/recipe-prep/0.3.0/recipe-43d968b5836e.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "A two-serving cherry tomato pasta recipe with an illustrated tomato.",
+            "caption": "Adjust servings and keep the ingredients beside the method.",
+            "sha256": "43d968b5836e59fc86912bb7b58fbf33c3c18dabde617e628e8bc3fef977781f",
+            "bytes": 137128
+          },
+          {
+            "path": "/mini-apps/cove/recipe-prep/0.3.0/week-c1619d5d5f61.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "Basil white beans scaled to four servings on Friday’s meal plan.",
+            "caption": "Choose a day and adjust the recipe for everyone at the table.",
+            "sha256": "c1619d5d5f611fe09078b80c3a46776b5a64f4fb89b075aaad81632b79ec1f9b",
+            "bytes": 134522
+          },
+          {
+            "path": "/mini-apps/cove/recipe-prep/0.3.0/shopping-3a680d70042c.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "A shopping list for three meals with three of eight items checked.",
+            "caption": "Combine the week’s ingredients and check them off as you shop.",
+            "sha256": "3a680d70042c66d2cce94bbb0771875d4a0fa17543d134afc158ad082bd5acb6",
+            "bytes": 69046
+          },
+          {
+            "path": "/mini-apps/cove/recipe-prep/0.3.0/cooking-7245ab8ad2b6.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "The second cooking step with a five-minute visual timer.",
+            "caption": "Follow one step at a time and listen to it on your device.",
+            "sha256": "7245ab8ad2b6f1ffa10f2734122effb535100f2ab37263a32d64f24b4fb8414d",
+            "bytes": 68798
+          },
+          {
+            "path": "/mini-apps/cove/recipe-prep/0.3.0/import-5d225d1740e2.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "A pasted recipe for basil white beans in the recipe editor.",
+            "caption": "Paste a recipe and fill in the ingredients and steps on your Mac.",
+            "sha256": "5d225d1740e2683c73cd5df4c7cc04c3c2b3e273ebacfc673ad79b75dc303e94",
+            "bytes": 84796
           }
         ]
       }
@@ -5044,15 +5232,62 @@
             "sha256": "16df004c2a6479c46c887c0e09e697a2e16deb1dce6bef7d640d55e042a0fe56",
             "bytes": 578942
           }
+        ],
+        "1.4.0": [
+          {
+            "path": "/mini-apps/signal-arcade/roarcast/1.4.0/opening-combo-dc6a770b8430.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "Riptide faces Octoflux and Volt over a sunset skyline, with Phoenix and Cinder Fist queued in the first round.",
+            "caption": "Play a Show before a Hit to land a stronger punch. Reverse the order to boost the Show instead.",
+            "sha256": "dc6a770b84302b5bfc1f7cdbae01d599fdda603f37d823b1596cb19351b13bfb",
+            "bytes": 607256
+          },
+          {
+            "path": "/mini-apps/signal-arcade/roarcast/1.4.0/last-blaze-1801d9862f0e.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "The Last Blaze pack displays Fire Fang, Cinder Fist, Phoenix and Magma Guard with their bonuses in gold.",
+            "caption": "Try all 16 cards across four packs. Start a beat at six HP or less and Phoenix heals four instead of two.",
+            "sha256": "1801d9862f0ee17f61022e9c38d18da33c8138b34be54c28d76911eadf69ecc6",
+            "bytes": 432152
+          },
+          {
+            "path": "/mini-apps/signal-arcade/roarcast/1.4.0/starfall-38d34de656d0.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "Octoflux launches a golden Quasar as Volt fires Arc Bolt and Riptide uses Low Tide.",
+            "caption": "All three monsters reveal their moves together. Start off camera to power up Starfall cards like Quasar.",
+            "sha256": "38d34de656d0b46f1161a1985495a87d0bf52821f0c51b8876fcdc98e94270a5",
+            "bytes": 546696
+          },
+          {
+            "path": "/mini-apps/signal-arcade/roarcast/1.4.0/storm-surge-f99ba2ebb0cb.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "A yellow Storm Surge burst spans the arena as King Kelvin finishes Twin Coil and Jump Start.",
+            "caption": "Close a combo with a Storm Circuit card to trigger its bonus. Jump Start earns a second star.",
+            "sha256": "f99ba2ebb0cb198dc64e0ccf08e058c5b2354c8e0a3ba555c5b76d5390b9396f",
+            "bytes": 560492
+          },
+          {
+            "path": "/mini-apps/signal-arcade/roarcast/1.4.0/crater-city-f5efac29bce5.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "Volt shouts “Lights out!” after stealing the camera from Caldera in Crater City. Overdrive stands beside the volcanic boss.",
+            "caption": "Open with Ice Lance to trigger Deep Freeze. At the end of Doom Tour, take down Caldera by round six.",
+            "sha256": "f5efac29bce58536351e75d2159253f3d31f346683c83bcded246443b8d58c5d",
+            "bytes": 572160
+          }
         ]
       },
       "cover": {
-        "path": "/mini-apps/signal-arcade/roarcast/0.6.1/cover-ja-852a06d8e15b.webp",
+        "path": "/mini-apps/signal-arcade/roarcast/1.4.0/deep-freeze-ja-901568661f5a.webp",
         "width": 1840,
         "height": 1000,
-        "alt": "ROARCAST in Japanese. Three monsters face off over the sunset skyline as Riptide queues a punch and a shield for a combo.",
-        "sha256": "852a06d8e15ba78c8b9b05330d6e3ba49c0fc2b3f5b13a50e5a797e15626edba",
-        "bytes": 845532
+        "alt": "Roarcast in Japanese. Volt faces Riptide and Octoflux with Frostbite and Glacier queued over the city skyline.",
+        "sha256": "901568661f5a5d77a4ddbf9c17a6a452b21114d694d0beb17549ca0133b928f6",
+        "bytes": 705536
       },
       "videos": {
         "0.6.1": {
@@ -5061,6 +5296,13 @@
           "caption": "Watch the full match with Japanese commentary, from the opening combo to the double knockout and replay.",
           "sha256": "f34b40bce8173a53384140b26f836e7155746b4f644bf1349d349a4bb86a73ab",
           "bytes": 19815277
+        },
+        "1.4.0": {
+          "path": "/mini-apps/signal-arcade/roarcast/1.4.0/elements-ja-5147dc9bbd3b.mp4",
+          "alt": "A Japanese gameplay demo previews four card packs, equips Deep Freeze and follows Volt through the opening round in Arcade.",
+          "caption": "Try all four elements, then watch Volt open with Frostbite and follow up with Glacier. Recorded in Japanese with local narration.",
+          "sha256": "5147dc9bbd3b97ce1744c41cc25e52170db12de9a35da4a8b3c8b55ecdcf941e",
+          "bytes": 17306384
         }
       }
     },
@@ -5215,6 +5457,201 @@
           "caption": "Watch a change of plans go from the group chat to a ticket you can share.",
           "sha256": "fe38a1ff0dbe3e1c1ecd5ce1066b987f9a1a00da0bb0c3fc2f0950877d107ec6",
           "bytes": 3923410
+        }
+      }
+    },
+    "cove/rowfold": {
+      "screenshots": {
+        "0.11.0": [
+          {
+            "path": "/mini-apps/cove/rowfold/0.11.0/ranking-4d74fc627178.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "Six books ranked by price, shipping and rating.",
+            "caption": "See which factors put a book ahead of the runner-up.",
+            "sha256": "4d74fc62717883cfc1fceeb27789e738169523a45f6c9a971c9d0561c0939a68",
+            "bytes": 78914
+          },
+          {
+            "path": "/mini-apps/cove/rowfold/0.11.0/shortlist-0118597592e4.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "Three books compared with shipping included.",
+            "caption": "Compare the delivered price and show only the differences.",
+            "sha256": "0118597592e49aaed9003ba6923c79bcf3deb889b66b1f5a954c28468b0ac0e9",
+            "bytes": 65822
+          },
+          {
+            "path": "/mini-apps/cove/rowfold/0.11.0/score-breakdown-a37261c9e003.webp",
+            "width": 1412,
+            "height": 1116,
+            "alt": "Three starred books and a score breakdown showing a 16-point lead for The Atlas of Trees.",
+            "caption": "See how free shipping and a higher rating put the pricier book ahead.",
+            "sha256": "a37261c9e0032e2479545b65c5425e4b387c46ae8506b394fa74ae1c39ba911a",
+            "bytes": 101042
+          },
+          {
+            "path": "/mini-apps/cove/rowfold/0.11.0/scenarios-c492f3873cae.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "Three alternative rankings for the same six books.",
+            "caption": "Try prioritizing price, shipping or rating before applying a change.",
+            "sha256": "c492f3873cae93ac82f8173e0c70a72b9aa5f461df178aa478e1a1084596d825",
+            "bytes": 79356
+          },
+          {
+            "path": "/mini-apps/cove/rowfold/0.11.0/book-list-bc0963cbb45b.webp",
+            "width": 1238,
+            "height": 741,
+            "alt": "Rowfold opens with a three-book shortlist and options to paste, open or scan a list.",
+            "caption": "Try the sample books, paste your own list or scan a price sheet.",
+            "sha256": "bc0963cbb45bb43801a5938eafa0b2ae1a67df1c014fa36d6885a7dfa3f06421",
+            "bytes": 47412
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/rowfold/0.11.0/cover-9099c13c747d.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "A yellow checkmark card rises above two stacks of green cards.",
+        "sha256": "9099c13c747da01c0951c0e1289b3f321d6f8b5219dab93c623b7fb015d7a185",
+        "bytes": 298000
+      }
+    },
+    "cove/shoal": {
+      "screenshots": {
+        "1.4.0": [
+          {
+            "path": "/mini-apps/cove/shoal/1.4.0/wreck-47c13060b858.webp",
+            "width": 2160,
+            "height": 1215,
+            "alt": "An emperor angelfish and cardinalfish swim above a wreck beside a palette of aquarium decorations.",
+            "caption": "Build a reef around a shipwreck",
+            "sha256": "47c13060b858f8403c4697b871686e6a5681a5923d4b7ff462ff9765727358bf",
+            "bytes": 539410
+          },
+          {
+            "path": "/mini-apps/cove/shoal/1.4.0/habitats-2ea02ebf27a7.webp",
+            "width": 2160,
+            "height": 1215,
+            "alt": "The gallery previews a shipwreck, a moon jelly nursery, a lily creek and a submerged courtyard.",
+            "caption": "Choose from 16 underwater habitats",
+            "sha256": "2ea02ebf27a70c649ea8db9eba6ec19d75d80ac561a2f26d27eda5cfb2e805a9",
+            "bytes": 226132
+          },
+          {
+            "path": "/mini-apps/cove/shoal/1.4.0/dive-e260b12b7b6e.webp",
+            "width": 2160,
+            "height": 1215,
+            "alt": "An underwater view of the reef with controls for looking ahead, taking a photo and switching fish.",
+            "caption": "See the reef through a fish’s eyes",
+            "sha256": "e260b12b7b6edfc3276fe24c4fb42ef7b5cb506553504ab51752bebe2875324e",
+            "bytes": 494376
+          },
+          {
+            "path": "/mini-apps/cove/shoal/1.4.0/seahorse-f05cd84fe950.webp",
+            "width": 2160,
+            "height": 1215,
+            "alt": "The 3D viewer shows a golden seahorse with a ridged body and a curled tail.",
+            "caption": "Turn a seahorse to see its tiny fins",
+            "sha256": "f05cd84fe950deecf851335e9ec5138032dcf6d53dac0d8e03c9e454ee32dead",
+            "bytes": 76626
+          },
+          {
+            "path": "/mini-apps/cove/shoal/1.4.0/moon-3d3706fde6b0.webp",
+            "width": 2160,
+            "height": 1215,
+            "alt": "Five translucent moon jellies float above the rocks beside the tank lighting controls.",
+            "caption": "Set the lights for a midnight drift",
+            "sha256": "3d3706fde6b047bb72f6092dc58bc08acc7b4fbcb6d7fe6276224509dc46a6b2",
+            "bytes": 332898
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/shoal/1.4.0/cover-7a94b9cd2cf8.webp",
+        "width": 1800,
+        "height": 975,
+        "alt": "Shoal above a sunlit coral reef with a striped emperor angelfish.",
+        "sha256": "7a94b9cd2cf88a95c37d473a5b22899380e65cdcbc6754d41305ee83fb5f36b7",
+        "bytes": 244750
+      },
+      "videos": {
+        "1.4.0": {
+          "path": "/mini-apps/cove/shoal/1.4.0/demo-8dc5fdca991b.mp4",
+          "alt": "Choose a fish, swim past a shipwreck, study a seahorse and watch moon jellies drift in the dark.",
+          "caption": "Swim through a reef from a fish’s point of view",
+          "sha256": "8dc5fdca991bbf7f960b524dc75dd376e85dc22dfbd0893f028f7144e0c34a06",
+          "bytes": 2805086
+        }
+      }
+    },
+    "cove/encore": {
+      "screenshots": {
+        "1.3.0": [
+          {
+            "path": "/mini-apps/cove/encore/1.3.0/street-c4276fd73d0c.webp",
+            "width": 1840,
+            "height": 1035,
+            "alt": "The lights are on at Little Ember beside a visit note about butter-roasted squash.",
+            "caption": "Walk the miniature street at dusk",
+            "sha256": "c4276fd73d0c6191797a597c472013d389a33f80ec0f4829f3223cd256096459",
+            "bytes": 289652
+          },
+          {
+            "path": "/mini-apps/cove/encore/1.3.0/specials-9bac2ea0f711.webp",
+            "width": 1840,
+            "height": 1035,
+            "alt": "The specials menu shows steamed dumplings, blueberry pancakes, a berry parfait and steak with rosemary.",
+            "caption": "Browse the second dish from each shop",
+            "sha256": "9bac2ea0f7119272671afd5be4b3f21b5b427e4371aa3bbf202fe7ad4c3ef84b",
+            "bytes": 158352
+          },
+          {
+            "path": "/mini-apps/cove/encore/1.3.0/pancakes-8996185126cc.webp",
+            "width": 1840,
+            "height": 1035,
+            "alt": "A stack of pancakes on red gingham with six table surfaces and six lighting presets.",
+            "caption": "Set the table for blueberry pancakes",
+            "sha256": "8996185126ccb80cdc65aed0d0abf29733f92934030c2601e7c015b3b1d9bbde",
+            "bytes": 130896
+          },
+          {
+            "path": "/mini-apps/cove/encore/1.3.0/passport-e14ea58a80b0.webp",
+            "width": 1840,
+            "height": 1035,
+            "alt": "The sample passport shows twelve illustrated stamps, visit counts and spending.",
+            "caption": "Collect a stamp for every style of restaurant",
+            "sha256": "e14ea58a80b0c0d5e2c63372b793863a3e476f371384a2a8980504252d7c4a9f",
+            "bytes": 128422
+          },
+          {
+            "path": "/mini-apps/cove/encore/1.3.0/friends-5c10f60134a5.webp",
+            "width": 1840,
+            "height": 1035,
+            "alt": "The Friends face-off compares Little Ember and Steam House on the sample street.",
+            "caption": "Pick a favorite for dinner with friends",
+            "sha256": "5c10f60134a5d0dd0104c300d380e00771fec21a1771bb49edfb3891acd533eb",
+            "bytes": 296014
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/encore/1.3.0/cover-943b6ef55c9b.webp",
+        "width": 1800,
+        "height": 975,
+        "alt": "The Encore title above a miniature street of glowing restaurants at dusk.",
+        "sha256": "943b6ef55c9be284a4fc31220c1fa196b4af447f7b51741604d76fc942a7624b",
+        "bytes": 247630
+      },
+      "videos": {
+        "1.3.0": {
+          "path": "/mini-apps/cove/encore/1.3.0/demo-52c08d82810c.mp4",
+          "alt": "Walk to Field Day, turn a plate of blueberry pancakes, adjust the light and open the sample passport.",
+          "caption": "From a bakery window to the breakfast table",
+          "sha256": "52c08d82810c3f4ebd75d10308d9c783b7ec63d53a22b63fbb762b6586cc55fe",
+          "bytes": 2692630
         }
       }
     },

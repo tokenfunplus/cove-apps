@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import '../apps/signal-arcade/roarcast/versions/0.6.1/package/engine.js';
+import '../apps/signal-arcade/roarcast/versions/1.4.0/package/engine.js';
 
 const { start, combo, cards, play, preview, choose, rank } = globalThis.Roar;
 const seats = [0, 1, 2];

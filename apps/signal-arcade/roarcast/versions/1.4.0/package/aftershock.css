@@ -1,0 +1,159 @@
+/* A cover printed in lava orange with cold ink for the supporting bouts. */
+:root{--deckart:url(volley.webp)}
+#game[data-city="0"] #sky,.pan.city-0{background:url(cities.webp) 50% .45% / var(--city-width,100%) 304% no-repeat}
+#game[data-city="1"] #sky,.pan.city-1{background:url(cities.webp) 50% 50% / var(--city-width,100%) 304% no-repeat}
+#game[data-city="2"] #sky,.pan.city-2{background:url(cities.webp) 50% 99.5% / var(--city-width,100%) 304% no-repeat}
+#game[data-city="3"] #sky,.pan.city-3{background:url(cataclysm.webp) 50% .6% / var(--city-width,100%) 203% no-repeat}
+#game[data-city="4"] #sky,.pan.city-4{background:url(cataclysm.webp) 50% 99% / var(--city-width,100%) 203% no-repeat}
+#game[data-city]:not([data-city=""]) #sky{--city-width:max(100%,min(280vw,171svh))}
+#game[data-city]:not([data-city=""]) #sky:after{content:"";position:absolute;inset:0;background:linear-gradient(#100c2550,transparent 28%,#100c251a 54%,#0e042599 99%)}
+#league .tempest{--tone:#ff5724}
+#league .tempest:before{background:url(cataclysm.webp) 52% 99.6% / max(100%,232cqh) 204% no-repeat}
+#league .tempest:after{background:var(--paper),linear-gradient(129deg,#ffe33842,transparent 50%,#fb272c)}
+#league .tempest .portrait{filter:drop-shadow(-.21em .15em #fff4bc) drop-shadow(.2em .25em #350922)}
+#league .tempest .poster h2{color:#fff0ae}
+#league .tempest .poster h2:lang(en){font-size:min(13.6cqw,13.7cqh)}
+#league .tempest .poster .chip{color:#fffad5;background:#da1947}
+#league .program.arcade:before{background:linear-gradient(116deg,#38ffbe66,transparent 76%),url(cataclysm.webp) 48% 0%/auto 204%}
+#league .classics{gap:.64em}
+#league .legacy{font-size:1.03em;padding:.6em 1.12em;white-space:nowrap}
+#league .legacy[data-act="gallery"]{color:#ffe375}
+#league .minihero strong:lang(en){font-size:min(13.7cqw,21cqh)}
+#league .bio:has(.evolution){gap:clamp(6px,1.05svh,18px);padding:2svh 4.5%}
+#league .evolution{width:100%}
+#league .evolution h3{font-size:.94em;margin:0 0 .26em}
+#league .paths,#league .trade-row{display:flex;gap:.4em;align-items:stretch}
+#league .path{flex:1;min-width:0;border:.16em solid #09081d;padding:.54em .42em .65em;background:linear-gradient(116deg,#3b366c,#212043);box-shadow:inset 0 0 0 1.5px #625b8d,0 .19em #09061c;transform:skew(-4deg);line-height:1.16}
+#league .path b{display:block;color:white;font:900 1.04em var(--anvil)}
+#league .path small{display:block;color:#ccddff;font-weight:720;font-size:.78em;line-height:1.2;margin-top:.2em}
+#league .path[aria-pressed=true]{background:linear-gradient(147deg,#fffac0,#ffe63f 30%,#ffc02b 76%,#ff9d27 77%);box-shadow:inset 0 0 0 2px #fff9a7,0 .19em #110515}
+#league .path[aria-pressed=true] :is(b,small){color:#120c24}
+#league .path:disabled{opacity:.64}
+#league .kit{display:block;margin:.75em 0 0;color:white}
+#league .kit b{color:var(--tone)}
+#league .route-title{display:flex;justify-content:space-between;align-items:center;gap:.5em;font-size:1.4em;transform:skew(-8deg);padding:.3em .36em .17em}
+#league .route-title span{color:var(--sun);font-weight:900}
+#league .destinations,#league .drills,#league .tactic{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
+#league .destinations{min-height:clamp(270px,45svh,650px)}
+#league .venue,#league .pick-tile,#league .drill,#league .pit{overflow:hidden;isolation:isolate;position:relative;min-width:0;padding:0;text-align:left;border:var(--rim) solid var(--night);box-shadow:0 .3em var(--night),0 0 0 1px #ffffff3d;background:#19112d;color:white}
+#league .venue,#league .pick-tile,#league .drill{display:flex;align-items:end;container-type:size;--tone:#ffce23}
+#league .pan{position:absolute;inset:0;--city-width:max(100%,331cqh);z-index:-3}
+#league .venue:before,#league .pick-tile:before,#league .drill:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--paper),linear-gradient(132deg,transparent 38%,#160c28c7)}
+#league .venue .portrait,#league .pick-tile .portrait,#league .drill .portrait{position:absolute;width:min(88cqw,84cqh);top:2%;right:3%;filter:drop-shadow(-.19em .1em white) drop-shadow(.11em .13em var(--night));z-index:-1}
+#league .venue:nth-child(2) .portrait{transform:scaleX(-1);right:15%}
+#league :is(.venue,.pick-tile,.drill)>span{width:100%;padding:1.1em 5% 1.42em;position:relative;line-height:1.35}
+#league :is(.venue,.pick-tile,.drill)>span:before{content:"";position:absolute;inset:0 -7% -52%;transform:rotate(-4deg);background:linear-gradient(125deg,#301d46,#0c071b 73%);border-top:.35em solid var(--tone);z-index:-1}
+#league :is(.venue,.pick-tile,.drill) b{display:block;font:900 min(10cqw,10cqh)/1.04 var(--anvil);text-transform:uppercase;transform:rotate(-3deg) skew(-9deg);color:white;paint-order:stroke fill;-webkit-text-stroke:.09em var(--night);text-shadow:.06em .08em var(--night),.08em .13em var(--tone)}
+#league :is(.venue,.pick-tile,.drill) small{display:block;font-size:1.15em;margin-top:1em;font-weight:680;text-wrap:pretty}
+#league .pit{display:flex;flex-direction:column;gap:.8em;align-items:flex-start;justify-content:center;font-size:1.24em;padding:4% 6%;background:linear-gradient(135deg,#30265b,#171132)}
+#league .pit h3{color:var(--sun);font-size:1.85em}
+#league .pit .upgrade{flex:none;width:100%;padding:.6em .94em}
+#league .tactic{min-height:clamp(260px,52svh,710px)}
+#league .tactic:has(:only-child){grid-template-columns:minmax(0,46em);justify-content:center}
+#league .pick-tile,#league .drill{--tone:inherit;background:var(--tone) url(print.webp) center /cover;background-blend-mode:luminosity}
+#league .pick-tile:nth-child(2){background-color:#ff7196;--tone:#ff7196}
+#league .pick-tile .portrait{width:min(97cqw,86cqh);top:-3%;right:5%}
+#league .pick-tile b{font-size:min(7.8cqw,7.3cqh)}
+#league .pick-tile em{display:inline-block;font:900 1.4em var(--anvil);text-transform:uppercase;transform:rotate(-4deg);color:var(--night);background:var(--tone);border:3px solid var(--night);padding:.1em .6em;margin:-1.68em 0 .4em}
+#league .trade{align-items:stretch}
+#league .trade-row{flex-wrap:wrap}
+#league .trade-row .path{flex:1 1 17%}
+#league .drills{grid-template-columns:repeat(3,minmax(0,1fr));min-height:440px}
+#league .drill .portrait{width:min(66cqw,92cqh);top:-5%}
+#league .drill b{font-size:min(7.45cqw,10cqh)}
+#league .drill small{font-size:.96em;margin-top:.64em}
+#league .drill>span{padding:.58em 4% .72em}
+#league .tabs{flex-wrap:wrap}
+#ribbon button[data-act=mic],#ribbon button[data-act=trade]{background:linear-gradient(152deg,#fffaba,#53ffe0 56%,#22dbde 57%);color:#13062a}
+#ribbon .hot-call{color:#69ffde;font-weight:850}
+.move[style*="--panel"] .tile,.tile[style*="--panel"],.slot[style*="--panel"] .icon{background:var(--deckart) var(--pos) / 402% 402% no-repeat}
+.move[style*="--panel"] strong:lang(en){font-size:13.1cqw}
+.move[style*="--panel"] small{font-size:8.35cqw}
+.move:is([data-move=jab],[data-move=pulse]) small{font-size:8.55cqw;white-space:normal;text-align:center;line-height:1.07}
+@media(hover:hover){
+ #league button:is(.venue,.drill,.pick-tile,.path):hover{border-color:var(--sun)}
+ #league button:is(.venue,.drill,.pick-tile):hover .portrait{scale:1.08;rotate:2deg}
+}
+@media(prefers-reduced-motion:no-preference){
+ #league :is(.destinations,.tactic,.drills){animation:league-ink .2s ease-out}
+ #league .tempest:before{animation:lava-hot 5s ease-in-out infinite alternate}
+ #league .tempest .portrait{animation:breathe-in 3.5s ease-in-out infinite}
+ #league .pick-tile:nth-child(2){animation:league-ink .3s ease-out}
+}
+@keyframes lava-hot{to{filter:saturate(1.3) brightness(1.12);transform:scale(1.06)}}
+@keyframes breathe-in{50%{translate:-50% -1.8%}}
+@media(max-height:560px) and (orientation:landscape){
+ #league .legacy{padding:.32em .69em;font-size:.93em}
+ #league .tactic,#league .destinations{min-height:205px}
+ #league .pit{font-size:1em;gap:.5em}
+ #league .bio:has(.evolution){font-size:.92em;gap:4px;padding:6px 4%}
+ #league .bio:has(.evolution) h2{font-size:24px}
+ #league .route-title{font-size:1.1em;padding:0 .4em}
+ #league .drills{min-height:275px}
+ #league .pick-tile b,#league .drill b{font-size:1.24em}
+ #league :is(.drill,.pick-tile,.venue) small{font-size:.95em}
+ #league .pit h3{font-size:1.38em}
+ #league .pit .upgrade{padding:.29em .68em}
+}
+@media (max-aspect-ratio:11/10),(max-width:700px) and (min-height:561px){
+ #league .tempest .portrait{animation:none}
+ #league .tempest .poster h2:lang(en){font-size:min(9.5cqw,16.8cqh)}
+ #league .classics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #league .classics:before,#league .classics:after{display:none}
+ #league .legacy{font-size:clamp(12px,3.35vw,21px);padding:.54em .21em}
+ #league .resume{grid-column:span 2}
+ #league .bio:has(.evolution){font-size:1em;padding:1.5svh 4.6%;gap:7px}
+ #league .roster{gap:.25em}
+ #league[data-screen=book] .roster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:clamp(130px,18svh,275px)}
+ #league .minihero strong:lang(en){font-size:clamp(10px,14.5cqw,22px);white-space:normal;line-height:.95}
+ #league .league-id h2{font-size:clamp(16px,4.8vw,35px)}
+ #league .leg{padding:.48em .38em}
+ #league .leg b{font-size:.94em}
+ #league .path{padding:.53em .15em}
+ #league .path b{font-size:.92em}
+ #league .path small{font-size:.8em}
+ #league .route-title{font-size:1.1em}
+ #league .destinations,#league .tactic,#league .drills{grid-template-columns:minmax(0,1fr)}
+ #league .destinations:not(.locked),#league .tactic{grid-template-rows:1fr 1fr;min-height:415px}
+ #league .tactic:has(:only-child){grid-template-rows:1fr;min-height:240px}
+ #league .locked{grid-template-rows:minmax(200px,1fr) auto}
+ #league .pit{font-size:1em;gap:.6em}
+ #league .pit h3{font-size:1.36em}
+ #league .drills{grid-template-rows:repeat(6,minmax(113px,1fr));min-height:0}
+ #league .drill .portrait{width:min(40cqw,110cqh);right:-1%}
+ #league .drill>span{width:70%;padding:1.3em 0 1.3em 5%}
+ #league .drill>span:before{inset:-7em 0 -7em -4em;transform:rotate(9deg);border-right:.25em solid var(--tone)}
+ #league .drill b{font-size:clamp(15px,min(5cqw,18cqh),29px)}
+ #league .drill small{font-size:.9em}
+ #league :is(.venue,.pick-tile) small{font-size:1em;margin-top:.6em}
+ #league :is(.venue,.pick-tile) b{font-size:min(7cqw,10cqh)}
+ #league :is(.venue,.pick-tile)>span{padding:1em 4% .81em}
+ #league .pick-tile em{font-size:1em}
+ #league .trade-row .path{flex:1 1 29%}
+ #league .guide{font-size:1em;margin:0}
+}
+@media(max-width:720px){
+ #ribbon:not([hidden]){padding-inline:1.6%;gap:1.1vw}
+ #ribbon button{padding-inline:.5em}
+ #ribbon>div{min-width:0;line-height:1.12;overflow-wrap:anywhere}
+ #ribbon>div:has(strong):has(span+span) span{display:none}
+ #ribbon:has([data-act=mic],[data-act=trade])>div:not(:has(strong,.hot-call)){display:none}
+ #ribbon button[data-act=info]{white-space:normal}
+}
+#league .is-frame .is-when{position:absolute;inset:0;display:flex;align-items:flex-start;clip-path:none;background:none;padding:0;border:0;color:#110920}
+#league .is-when span{background:#ffdd42;padding:.5em 1.15em .6em .58em;clip-path:polygon(0 0,100% 0,91% 100%,0 100%);font-size:max(10px,4.65cqw)}
+#league .is-when:is(:hover,:focus-visible) span{background:#73ffec}
+#league .is-frame:has(.is-when:focus-visible){outline:3px solid #7bfdfb;outline-offset:1px}
+#league .is-frame :is(.is-mark,.is-bang){pointer-events:none}
+#league .versus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:.53em}
+#league .opponent{display:grid;position:relative;overflow:hidden;isolation:isolate;background:var(--paper),linear-gradient(157deg,var(--tone),#22163b 85%);border:3px solid var(--night);box-shadow:0 .18em var(--night)}
+#league .opponent .portrait{width:100%;height:clamp(75px,min(19vw,23svh),260px);position:relative;left:50%;translate:-50% 0;width:auto;filter:drop-shadow(-.09em .08em white)}
+#league .opponent span{background:linear-gradient(#130d26c9,#130d26 23%);transform:skewY(-4deg);margin:-1.5em -1em -.56em;padding:.38em 1.35em .94em}
+#league .opponent b{font:900 1.14em var(--anvil);text-transform:uppercase}
+#league .opponent small{display:block;color:var(--tone);font-size:.84em;font-weight:770}
+@media(max-width:650px),(max-height:560px){
+ #league .opponent .portrait{height:clamp(78px,15svh,128px)}
+ #league .opponent span{font-size:.92em}
+ #league .locked .venue .city-notes{font-size:.95em}
+ #league .locked .pit{gap:.48em;padding-block:.72em}
+}

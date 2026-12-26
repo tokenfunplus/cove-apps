@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 580 415">
+  <defs>
+    <filter id="ink" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".14" numOctaves="3" seed="5" result="texture"/>
+      <feDisplacementMap in="SourceGraphic" in2="texture" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(44)">
+      <path d="M1 0v5" stroke="#742518" stroke-width="1.6"/>
+    </pattern>
+    <pattern id="checker" width="42" height="42" patternUnits="userSpaceOnUse" patternTransform="rotate(8) skewX(-50)">
+      <rect width="42" height="42" fill="#efd69c"/><path d="M0 0h21v42H0ZM0 0h42v21H0Z" fill="#5c7a48" opacity=".65"/><rect width="21" height="21" fill="#2d5533"/>
+    </pattern>
+  </defs>
+  <g filter="url(#ink)">
+    <path d="M24 329 246 244 564 301 350 396Z" fill="url(#checker)"/>
+    <path d="M97 326Q226 373 481 327" fill="url(#hatch)"/>
+    <g transform="rotate(-7 288 184)">
+      <path d="M144 224Q-2 206 41 144Q72 115 139 160M454 161Q550 121 551 173Q568 229 445 221" fill="none" stroke="#91361d" stroke-width="24"/>
+      <path d="M144 221Q-2 201 41 140Q72 111 139 156M454 157Q550 117 551 169Q568 225 445 217" fill="none" stroke="#de4820" stroke-width="17"/>
+      <path d="M90 137Q111 313 176 326Q288 358 419 320Q471 299 492 137Z" fill="#d94024"/>
+      <path d="M320 196Q416 193 492 137Q471 299 419 320Q304 354 168 322Q277 328 320 196" fill="url(#hatch)"/>
+      <path d="M98 161Q138 190 312 190Q142 193 114 185Q112 239 151 298Q87 234 98 161" fill="#f5733d"/>
+      <ellipse cx="290" cy="138" rx="212" ry="57" fill="#88291d"/>
+      <path d="M80 141Q108 18 297 35Q464 35 504 143Q288 225 80 141" fill="#ed522b"/>
+      <path d="M211 38Q438 6 504 143Q426 171 268 173Q424 116 211 38" fill="url(#hatch)"/>
+      <ellipse cx="294" cy="61" rx="72" ry="18" fill="#9b311d"/>
+      <path d="M258 60 235 24Q286 0 351 25L329 63Q297 80 258 60" fill="#303d2e"/>
+      <ellipse cx="293" cy="25" rx="58" ry="13" fill="#587044"/>
+      <g fill="none" stroke="#ffe0a5" stroke-width="5">
+        <path d="M127 114Q168 59 232 59M150 119Q182 86 211 84M85 131Q223 203 489 141M126 230Q132 251 145 264"/>
+        <path d="M122 198Q298 240 465 200M133 231Q302 269 459 231" stroke-width="4"/>
+        <path d="M130 216Q151 192 179 218T229 227T279 231T329 233T379 231T429 224T458 213"/>
+      </g>
+    </g>
+  </g>
+</svg>
