@@ -1,0 +1,60 @@
+/* Keep the original condensed numerals and metal controls. Use a full
+   weight CJK face for headings and labels rather than faux-condensed text. */
+html:lang(zh) {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --type: Anton, Impact, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+}
+html:lang(zh) .header h1 span {
+  font-weight: 950;
+  line-height: 1.12;
+  letter-spacing: 0.045em;
+  transform: skew(-10deg);
+  -webkit-text-stroke: 0.035em currentColor;
+}
+html:lang(zh) #heading {
+  font-size: clamp(22px, 3vw, 34px);
+  letter-spacing: 0.025em;
+  font-weight: 900;
+  transform: skew(-6deg);
+}
+html:lang(zh) #stationLabel {
+  letter-spacing: 0.1em;
+}
+html:lang(zh) #status b {
+  font-weight: 850;
+}
+html:lang(zh) #issue > span {
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+html:lang(zh) .dispenser.textOnly::after {
+  content: '仅分享文字';
+  white-space: nowrap;
+  font-weight: 800;
+}
+html:lang(zh) .marquee,
+html:lang(zh) .action,
+html:lang(zh) .readout strong,
+html:lang(zh) .caption,
+html:lang(zh) .choice,
+html:lang(zh) .filters button {
+  font-weight: 800;
+}
+html:lang(zh) :is(.hint,p,blockquote) {
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+html:lang(zh) .filters button {
+  padding-inline: 0.6em;
+}
+@media (max-width: 500px) {
+  html:lang(zh) #heading {
+    font-size: clamp(19px, 5vw, 25px);
+  }
+  html:lang(zh) #issue > span {
+    letter-spacing: 0;
+  }
+  html:lang(zh) .action {
+    padding-inline: 0.65em;
+  }
+}

@@ -5140,6 +5140,83 @@
           "bytes": 11111963
         }
       }
+    },
+    "cove/rendezvous": {
+      "screenshots": {
+        "0.6.3": [
+          {
+            "path": "/mini-apps/cove/rendezvous/0.6.3/station-c1d66886f6e3.webp",
+            "alt": "A red ticket machine displays a Starlight Concert ticket for a 19:30 meetup at South Gate.",
+            "caption": "South Gate at 19:30. The show still starts at 20:00.",
+            "width": 1920,
+            "height": 1080,
+            "sha256": "c1d66886f6e36b65d8ef930704dde9060808a09cec664553e91ed970acda63f6",
+            "bytes": 618900
+          },
+          {
+            "path": "/mini-apps/cove/rendezvous/0.6.3/notice-5032f770e1cf.webp",
+            "alt": "The message box contains the original Starlight Concert invitation followed by a change of time and gate.",
+            "caption": "Paste the invitation and the follow-up in order.",
+            "width": 1440,
+            "height": 810,
+            "sha256": "5032f770e1cff3d7df76a2a3256660a0f6146f6a75e81150904e31df501db1ec",
+            "bytes": 198294
+          },
+          {
+            "path": "/mini-apps/cove/rendezvous/0.6.3/changes-e0ed45c00f73.webp",
+            "alt": "A review screen compares 19:00 at East Gate with 19:30 at South Gate. The show still starts at 20:00.",
+            "caption": "See both changes before printing a new ticket.",
+            "width": 1440,
+            "height": 810,
+            "sha256": "e0ed45c00f73f19f072e4bc5f8b5d74898aaf4e602c77785243ff142565b3f59",
+            "bytes": 136930
+          },
+          {
+            "path": "/mini-apps/cove/rendezvous/0.6.3/ticket-6c089197906d.webp",
+            "alt": "The sharing panel shows the updated ticket and a short message with the new plan.",
+            "caption": "Share the whole ticket or copy just what changed.",
+            "width": 1440,
+            "height": 810,
+            "sha256": "6c089197906d67a69416a0a728c25170544e6d02507d492b739865e753c9a425",
+            "bytes": 230938
+          },
+          {
+            "path": "/mini-apps/cove/rendezvous/0.6.3/history-bdebf8927b92.webp",
+            "alt": "The ticket wallet holds illustrated tickets for several outings.",
+            "caption": "Find your next meetup among the tickets you’ve saved.",
+            "width": 1440,
+            "height": 810,
+            "sha256": "bdebf8927b92e4335446bd0676699c72e5558d2f509305a71f8479d391a5b0c2",
+            "bytes": 184970
+          },
+          {
+            "path": "/mini-apps/cove/rendezvous/0.6.3/music-6ef316ef36c5.webp",
+            "alt": "Simplified Chinese settings show the “Last Train” music controls and a separate switch for mechanical sounds.",
+            "caption": "Keep the clicks, play some City Pop or enjoy the quiet.",
+            "width": 1440,
+            "height": 810,
+            "sha256": "6ef316ef36c587b6b5e4b93facfa11c94537209152658a73701319c7f6459d2f",
+            "bytes": 210244
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/rendezvous/0.6.3/cover-f6a4ef5418f6.webp",
+        "alt": "On a rainy platform, a dark-haired woman in headphones watches a red machine print a cream ticket marked 19:30 with a train illustration.",
+        "width": 1672,
+        "height": 941,
+        "sha256": "f6a4ef5418f603eb30dd382bb1b493ae1c475eb3491c373b649fdb4384d35c83",
+        "bytes": 596628
+      },
+      "videos": {
+        "0.6.3": {
+          "path": "/mini-apps/cove/rendezvous/0.6.3/south-gate-fe38a1ff0dbe.mp4",
+          "alt": "A Starlight Concert ticket changes from 19:00 at East Gate to 19:30 at South Gate. The sharing panel opens with the revised ticket.",
+          "caption": "Watch a change of plans go from the group chat to a ticket you can share.",
+          "sha256": "fe38a1ff0dbe3e1c1ecd5ce1066b987f9a1a00da0bb0c3fc2f0950877d107ec6",
+          "bytes": 3923410
+        }
+      }
     }
   }
 }

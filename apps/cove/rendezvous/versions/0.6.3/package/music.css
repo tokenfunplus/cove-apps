@@ -1,0 +1,93 @@
+#music { position: relative; }
+#music[aria-pressed="true"] {
+  background: #120d0bcc;
+  color: #ffd690;
+  box-shadow: inset 0 0 0 1px #ffc16c82;
+}
+#music[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  width: 5px;
+  height: 5px;
+  background: #ffb043;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #ff9000;
+}
+#drawer .tuner {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 14px;
+  border: 2px solid #0d0c0b;
+  border-radius: 8px;
+  background: var(--noise), linear-gradient(160deg, #2a2521, #141313);
+  box-shadow: inset 0 3px 7px #000b, 0 1px #fbd9aa45;
+  color: #ffdda8;
+}
+#playMusic {
+  flex: none;
+  width: 48px;
+  height: 46px;
+  background: linear-gradient(#ffefc6, #d79b4a);
+  border-radius: 6px;
+  box-shadow: inset 0 2px #fff3d4, 0 3px #6d4224, 0 5px 3px #050302;
+  border: 2px solid #1a130e;
+}
+#playMusic:active, #playMusic[aria-pressed="true"] {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px #ffdc89, 0 1px #64371b;
+  background: linear-gradient(#ffca67, #f69238);
+}
+#playMusic i {
+  width: 16px;
+  height: 18px;
+  background: #231a10;
+  clip-path: polygon(12% 0,100% 50%,12% 100%);
+}
+#playMusic[aria-pressed="true"] i {
+  clip-path: none;
+  background: linear-gradient(90deg, #231a10 34%, transparent 34% 66%, #231a10 66%);
+}
+#drawer .tuning { flex: 1; min-width: 0; }
+#drawer .tuning label { display: block; font-size: 16px; font-weight: 700; color: #ffe2a6; }
+#drawer .tuning div { display: flex; align-items: center; gap: 10px; }
+#musicValue { font: bold 14px Menlo, monospace; min-width: 4ch; text-align: right; }
+#drawer .tuner #musicLevel {
+  min-width: 0;
+  flex: 1;
+  appearance: none;
+  cursor: pointer;
+  background: transparent;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+}
+#musicLevel::-webkit-slider-runnable-track {
+  height: 7px;
+  border-radius: 4px;
+  box-shadow: 0 1px #785840;
+  background: linear-gradient(90deg,#ffb348 var(--cv-pct),#0a0808 var(--cv-pct));
+}
+#musicLevel::-webkit-slider-thumb {
+  appearance: none;
+  height: 22px;
+  width: 15px;
+  margin-top: -8px;
+  border: 1px solid #251b13;
+  border-radius: 3px;
+  background: linear-gradient(90deg,#ede0c8 39%,#ba2a0f 39% 60%,#ede0c8 60%);
+  box-shadow: 0 2px 2px #000;
+}
+@media (max-width: 355px) {
+  #drawer .tuner { gap: 9px; padding: 10px; }
+  #drawer .tuning label { font-size: 14px; }
+  #playMusic { width: 39px; height: 39px; }
+}
+@media (max-width: 390px) {
+  .header #history { font-size: 0; }
+  .header #history svg { width: 17px; height: 17px; }
+}
