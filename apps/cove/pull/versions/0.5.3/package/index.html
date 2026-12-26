@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PULL</title>
+  <script src="/cove-sdk.js"></script>
+  <link rel="preload" as="image" href="assets/covers.png">
+  <link rel="stylesheet" href="pull.css">
+  <script defer src="selection.js"></script>
+  <script defer src="scene.js"></script>
+  <script defer src="cells.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="pull.js"></script>
+</head>
+<body data-mode="loading">
+  <main id="home" aria-labelledby="welcome">
+    <img class="wordmark" src="assets/pull.svg" alt="PULL" draggable="false">
+    <svg class="line-art" aria-hidden="true" viewBox="0 0 1000 560" preserveAspectRatio="none">
+      <path d="M92 390Q350 160 646 327Q357 174 92 390M92 390Q348 250 646 327Q369 270 92 390" fill="#ffed35"/>
+      <path d="M92 390Q316 219 646 327" fill="none" stroke="#fffbe1" stroke-width="2"/>
+      <path d="M589 304l4 11 10 3-10 3-4 10-3-10-11-3 11-3z" fill="#fffbe1"/>
+    </svg>
+    <i class="landing-ring" aria-hidden="true"></i>
+    <section class="intro">
+      <div class="edition">Cove Mini App</div>
+      <h1 id="welcome">One task.<br>One window.</h1>
+      <p class="lead">Pull related tabs into a temporary Chrome window. Put them back when you finish.</p>
+      <div id="setupGuide" hidden>
+        <h2>Continue in Chrome</h2>
+        <ol>
+          <li>Open <strong>Ask Cove</strong> from the Chrome toolbar. Pair with this Mac if prompted.</li>
+          <li>Choose <strong>Apps → PULL → Connect tabs</strong>.</li>
+        </ol>
+      </div>
+      <div id="panelGuide" hidden>
+        <h2>Check your Ask Cove extension</h2>
+        <p class="note">This side panel can’t manage tabs. Check the Chrome Web Store for an Ask Cove update that supports tab management. After updating, reopen Ask Cove and choose <strong>Apps → PULL</strong>.</p>
+      </div>
+      <div id="hostGuide" hidden>
+        <h2>Check the connected Mac</h2>
+        <p class="note">This copy of Cove lacks tab management. Pair Ask Cove with a compatible copy on your Mac, then reopen PULL.</p>
+      </div>
+      <button id="chromeSetup" class="launch" hidden><span>Set up Chrome</span><b aria-hidden="true">↗</b></button>
+      <div id="connectGuide" hidden>
+        <button id="connectTabs" class="launch"><span>Connect tabs</span><b aria-hidden="true">↗</b></button>
+        <p class="note">Review this window’s tab titles and sites in Ask Cove. You approve each move.</p>
+      </div>
+      <p id="homeStatus" role="status" aria-live="polite">Opening PULL in Cove…</p>
+    </section>
+  </main>
+  <main id="stage" aria-label="PULL tab picker" hidden>
+    <svg id="threads" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div id="curtain" inert aria-hidden="true" hidden>
+      <canvas id="motion"></canvas><canvas id="silk" hidden></canvas>
+    </div>
+    <header>
+      <img src="assets/pull.svg" alt="PULL" draggable="false">
+      <button id="openCount" title="Browse tabs" aria-label="Browse tabs"></button>
+    </header>
+    <nav aria-label="Tools">
+      <button id="refresh" aria-label="Refresh tabs" title="Refresh tabs">↻</button>
+      <button id="undoEdit" aria-label="Undo selection change" title="Undo selection change (⌘/Ctrl Z)" hidden>
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path id="back" d="M12 6 5 13 12 20 M6 13H19Q28 13 28 21V26"/>
+          <use href="#back"/>
+        </svg>
+      </button>
+      <button id="redoEdit" aria-label="Redo selection change" title="Redo selection change (⌘/Ctrl Shift Z)" hidden>
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path id="forward" d="M20 6 27 13 20 20 M26 13H13Q4 13 4 21V26"/>
+          <use href="#forward"/>
+        </svg>
+      </button>
+      <button id="find" title="Search tabs (/)" aria-label="Search tabs" hidden>
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path id="lens" d="M19 19 28 28M22 13A9 9 0 1 1 4 13A9 9 0 1 1 22 13Z"/>
+          <use href="#lens"/>
+        </svg>
+      </button>
+      <button id="help" aria-label="How PULL works" title="How PULL works (?)">?</button>
+      <button id="cancel" aria-label="Back to PULL home" title="Back to PULL home (Esc)">×</button>
+    </nav>
+    <section id="cards" aria-label="Selected tabs"></section>
+    <div id="rail" role="group" aria-label="Add another tab" hidden></div>
+    <aside id="details" hidden>
+      <small></small><b dir="auto"></b><span></span>
+    </aside>
+    <div id="pager" role="group" aria-label="Selection pages" hidden>
+      <button id="prevPage" title="Previous page (Page Up)" aria-label="Previous page">←</button>
+      <span id="pageRange" aria-live="polite"></span>
+      <button id="nextPage" title="Next page (Page Down)" aria-label="Next page">→</button>
+    </div>
+    <div id="grip" role="slider" aria-label="Drag left or right to adjust the selection" aria-valuemin="0" tabindex="0" hidden>
+      <span></span>
+      <output></output>
+    </div>
+    <div id="empty" hidden>
+      <h1></h1>
+      <p></p>
+      <button class="solid" id="emptyAction"></button>
+    </div>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <footer>
+      <div id="controls">
+        <button id="browse" title="Review tabs (Space)" aria-haspopup="dialog">
+          <b id="count">0</b> <span id="noun">selected</span>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 4H20M4 12H20M4 20H20" stroke="currentColor" stroke-width="3"/></svg>
+        </button>
+        <button id="adjust" title="Adjust selection with arrow keys">Drag to adjust</button>
+        <button id="dismiss" hidden>Keep separate</button>
+      </div>
+      <button id="action" disabled><span>Pull into new window</span><b aria-hidden="true">↗</b></button>
+    </footer>
+  </main>
+  <dialog id="library" aria-labelledby="libraryTitle">
+    <div class="heading">
+      <h2 id="libraryTitle">Edit selection</h2>
+      <button class="close" aria-label="Close list">×</button>
+    </div>
+    <div id="swapTitle" hidden></div>
+    <input id="search" type="search" autocomplete="off" placeholder="Search by title or site" aria-label="Search by title or site">
+    <div class="line">
+      <span id="available"></span>
+      <button id="filterSelected" aria-pressed="false">Selected only</button>
+      <button id="reset">Use suggestions</button>
+    </div>
+    <div id="choices"></div>
+    <div class="bottom"><strong id="summary"></strong><button class="solid" id="done">Done</button></div>
+  </dialog>
+  <dialog id="instructions" aria-labelledby="howTitle">
+    <div class="heading"><h2 id="howTitle">How to pull</h2><button class="close" aria-label="Close help">×</button></div>
+    <p><strong>Connect tabs.</strong> Open PULL in the Apps section of Ask Cove in Chrome. Review access to this window’s tab titles and sites. Click ↻ to refresh after a change. Refreshing resets your selection to new suggestions.</p>
+    <p><strong>Drag the ring.</strong> Move right to add tabs or left to remove them. Use ← and → for one at a time. A card’s × sets that tab aside. Press ⌘/Ctrl Z to undo a change.</p>
+    <p><strong>Pick the pages.</strong> Click a cover to replace a tab. Press / to search or Space to review the list. Page Up and Page Down show more cards.</p>
+    <p><strong>Review in Ask Cove.</strong> Press Enter to request a move. Esc during the animation cancels it. To return your tabs, choose Return tabs here or Review return in Ask Cove in either window. Check the current titles and sites before confirming. Keep separate leaves both windows as they are and clears the return.</p>
+    <p class="note">Pinned, audible, grouped, split, private and loading tabs stay put. Covers are illustrations. PULL gets no page content or screenshots.</p>
+  </dialog>
+</body>
+</html>

@@ -477,6 +477,8 @@ test("Reading Inbox schedules local days and rejects unsafe saved references", (
 
 test("unpublished packages use their pinned minimum host ahead of the preview CLI", async (t) => {
   const root = await fixture(t);
+  // The published beta.18 fixture must be newer than this simulated preview.
+  await writeFile(join(root, "contracts/preview/contract.json"), JSON.stringify({ host_version: "0.1.0-beta.17" }));
   const relative = "apps/bookshelf/reading-inbox/versions/3.2.2";
   await cp(new URL(relative, project), join(root, relative), { recursive: true });
   const log = join(root, "checked");
