@@ -1,0 +1,37 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "pausefold",
+  "name": "Pausefold",
+  "version": "0.9.2",
+  "min_host_version": "0.1.0-beta.29",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "description": "Fit a voice recording to a time limit by trimming long pauses. Keep the pause before a punchline and listen back at your original pace.",
+  "capabilities": ["files.save", "local.denoise", "chat.attach", "local.segments", "ai.generate"],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "suggestFor": [
+      "Review filler words and repeated phrases in a voice memo.",
+      "Fit a voice recording into one minute.",
+      "Shorten long pauses in my recording.",
+      "Clean up a voice memo without speeding it up."
+    ]
+  },
+  "actions": [
+    {
+      "name": "timing.review",
+      "description": "Review the current edit's timing without sharing the recording or its filename.",
+      "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "timing.review",
+    "fields": [
+      { "name": "content", "description": "Source duration and sample rate, time limit, cap and eligible pause lengths. Protected pauses are excluded from the list." }
+    ]
+  }
+}

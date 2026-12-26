@@ -1,0 +1,33 @@
+/* Keep keyboard and pointer interaction native in both the editor and inline view. */
+input:is([type="number"], [type="radio"], [type="range"]) {
+  -webkit-appearance: none;
+  appearance: none;
+  font-variant-numeric: tabular-nums;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="range"] {
+  background: linear-gradient(var(--line), var(--line)) center / 100% 3px no-repeat;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  background: var(--track);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--track);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+input[type="range"]:disabled { opacity: .5; }
+@media (forced-colors: active) {
+  input[type="range"] { appearance: auto; }
+}

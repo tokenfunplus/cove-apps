@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Pausefold</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="cove-controls.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="/cove-sdk.js"></script>
+  <script defer src="locale.js"></script>
+  <script defer src="zh-editor.js"></script>
+  <script defer src="zh-speech.js"></script>
+  <script defer src="settings.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="host.js"></script>
+  <script defer src="demo.js"></script>
+  <script defer src="fallback.js"></script>
+  <script defer src="membrane.js"></script>
+  <script defer src="lens.js"></script>
+  <script defer src="scenes.js"></script>
+  <script defer src="dormant.js"></script>
+  <script defer src="sensing.js"></script>
+  <script defer src="aberration.js"></script>
+  <script defer src="rebirth.js"></script>
+  <script defer src="awareness.js"></script>
+  <script defer src="wave.js"></script>
+  <script defer src="sample.js"></script>
+  <script defer src="disfluency.js"></script>
+  <script defer src="speech.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main id="editor" aria-label="Pausefold audio editor">
+    <header>
+      <h1>PAUSEFOLD</h1>
+      <div class="source">
+        <button id="file" aria-expanded="false" aria-controls="files" title="Choose a recording">
+          <i data-icon="folder"></i><span id="openLabel">Open recording</span><span id="filename">Voice intro.wav</span><span class="demo" id="sample">Demo</span><i data-icon="down"></i>
+        </button>
+        <button id="words" aria-haspopup="dialog" aria-label="Words. Review fillers and repetitions" title="Review fillers and repeated phrases">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9v6m4-10v14m5-11v8m5-10v8m4-5v4M13 19h8"/></svg>
+          <span>Words</span><small hidden></small>
+        </button>
+        <section id="files" class="menu" hidden aria-label="Recording">
+          <button id="open"><i data-icon="folder"></i>Open recording</button>
+          <p id="fileNote"></p>
+          <button id="openClean" hidden><i data-icon="wave"></i><span>Open &amp; clean<small>Pauses, fillers and repeats · On device</small></span></button>
+          <button id="denoise" hidden><i data-icon="filter"></i><span>Open and denoise<small>Mono · 16 kHz · Up to 5 min, 16 MiB</small></span></button>
+          <button id="example"><i data-icon="wave"></i>Try the demo</button>
+        </section>
+      </div>
+      <div class="modes" role="group" aria-label="Pacing">
+        <button id="natural" aria-pressed="false" title="Leave up to 0.68 s and keep pauses containing possible sounds">Natural</button>
+        <button id="tight" aria-pressed="false" title="Leave up to 0.32 s for brisk speech">Tight</button>
+        <button id="limit" aria-pressed="true" title="Set a duration limit" aria-haspopup="dialog"><i id="limitIcon" data-icon="check"></i><span id="deadline">Fit · 60 s</span><i data-icon="edit"></i></button>
+      </div>
+      <div class="tools">
+        <button id="actions" aria-expanded="false" aria-controls="options" aria-label="Save and more" title="Save and more"><i data-icon="download"></i><span>Save</span><i data-icon="down"></i></button>
+        <button id="openSettings" aria-label="Settings" title="Settings · Language" aria-haspopup="dialog" aria-controls="settings">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.95 2h4.1l.78 2.7 2.16 1.25 2.73-.68 2.02 3.5-1.92 2.04v2.38l1.92 2.04-2.02 3.5-2.73-.68-2.16 1.25-.78 2.7h-4.1l-.78-2.7-2.16-1.25-2.73.68-2.02-3.5 1.92-2.04v-2.38L2.26 8.77l2.02-3.5 2.73.68 2.16-1.25Z"/><circle cx="12" cy="12" r="3.45"/></svg>
+        </button>
+        <section class="menu" id="options" hidden aria-label="Edit options">
+          <button id="save"><i data-icon="download"></i><span><span id="saveLabel">Save WAV</span><small id="saveFormat"></small></span></button>
+          <button id="video" hidden><i data-icon="video"></i>Save waveform video</button>
+          <p id="exportNote" hidden></p>
+          <button id="share" hidden><i data-icon="share"></i>Review in Chat</button>
+          <button id="reset"><i data-icon="reset"></i>Reset edit</button>
+          <button id="motion" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l3-8 4 16 4-13 3 5h3"/></svg><span>Live motion</span><small>On</small></button>
+          <button id="help"><i data-icon="info"></i>How to use</button>
+        </section>
+      </div>
+    </header>
+    <section class="times" aria-label="Compare recordings">
+      <button id="original" aria-pressed="false" title="Listen to the original"><span>Original</span><strong id="before">01:12</strong></button>
+      <i data-icon="arrow"></i>
+      <button id="edited" aria-pressed="true" title="Listen to the edit"><span>Edited</span><strong id="after" aria-live="polite">01:00</strong></button>
+    </section>
+    <nav id="sceneNav" aria-label="Live scenes">
+      <button id="editPauses" title="Return to pause adjustment"><i data-icon="filter"></i>Edit pauses</button>
+      <button id="scenePick" aria-controls="sceneList" aria-expanded="false" title="Choose a live scene">
+        <span id="sceneNo">01</span><span id="sceneName">Dormant</span><i data-icon="down"></i>
+      </button>
+      <div id="sceneList" class="menu" role="group" aria-label="Choose a live scene" hidden></div>
+      <button id="playAll" title="Watch all six scenes without changing the recording" aria-pressed="false"><i data-icon="play"></i><span>Play all</span></button>
+    </nav>
+    <section id="instrument" data-scene="1" aria-label="Pause adjustment">
+      <canvas id="art" aria-hidden="true"></canvas>
+      <div id="measure">
+        <button id="amount" title="Enter a precise pause cap" aria-haspopup="dialog"><span>Cap for all unlocked pauses</span><strong id="cap">0.40 s</strong></button>
+        <div id="ruler"></div>
+        <div id="thumb" role="slider" tabindex="0" aria-label="Cap for all unlocked pauses in milliseconds" aria-valuemin="200">
+          <i data-icon="back"></i><b></b>
+        </div>
+      </div>
+      <div id="gapTools" role="group" aria-label="Review pauses">
+        <button id="prev" aria-label="Previous pause" title="Previous pause"><i data-icon="left"></i></button>
+        <button id="audition" title="Listen across this pause"><i data-icon="listen"></i><span id="gapIndex"></span></button>
+        <button id="next" aria-label="Next pause" title="Next pause"><i data-icon="right"></i></button>
+        <button id="protect" aria-label="Keep this pause" title="Keep this pause" aria-pressed="false"><i data-icon="openlock"></i></button>
+      </div>
+      <span id="kept" hidden></span>
+      <output id="passage" hidden></output>
+      <p id="empty" hidden>No long pauses found</p>
+    </section>
+    <section id="overview" aria-label="Recording overview">
+      <canvas id="track" tabindex="0" role="slider" aria-label="Playback position" aria-valuemin="0"></canvas>
+      <output id="elapsed" hidden></output>
+    </section>
+    <footer>
+      <button id="review" aria-pressed="false" title="Listen to the changed transitions in sequence"><i data-icon="listen"></i><span>Review cuts</span></button>
+      <div class="hint"><span id="hint"></span></div>
+      <button id="undo" title="Undo (Command or Control Z)"><i data-icon="undo"></i>Undo</button>
+      <button id="preview" class="primary"><i data-icon="play"></i><span>Preview</span></button>
+    </footer>
+    <div id="notice" role="status" hidden></div>
+    <div id="busy" hidden><div><p id="progress"></p><button id="cancel" hidden>Cancel</button></div></div>
+  </main>
+  <dialog id="settings" aria-labelledby="settingsTitle">
+    <div class="prefHead">
+      <h2 id="settingsTitle">Settings</h2>
+      <button type="button" id="closeSettings" aria-label="Close settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
+      </button>
+    </div>
+    <div class="prefBody">
+      <fieldset><legend>Interface language</legend>
+        <div class="choices">
+          <label><input type="radio" name="language" value="auto"><span>System</span></label>
+          <label><input type="radio" name="language" value="zh"><span lang="zh-CN">简体中文</span></label>
+          <label><input type="radio" name="language" value="en"><span lang="en">English</span></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Live motion</legend>
+        <div class="choices">
+          <label><input type="radio" name="motion" value="auto"><span>System</span></label>
+          <label><input type="radio" name="motion" value="on"><span>On</span></label>
+          <label><input type="radio" name="motion" value="off"><span>Off</span></label>
+        </div>
+      </fieldset>
+      <fieldset id="responseGroup" aria-describedby="responseNote"><legend>Respond to pointer &amp; touch</legend>
+        <div class="choices">
+          <label><input type="radio" name="response" value="on"><span>On</span></label>
+          <label><input type="radio" name="response" value="off"><span>Off</span></label>
+        </div>
+        <p id="responseNote">Linger over the tissue, then move quickly away.</p>
+      </fieldset>
+      <fieldset id="transitionGroup"><legend>Scene transitions</legend>
+        <div class="choices">
+          <label><input type="radio" name="transition" value="immersive"><span>Immersive</span></label>
+          <label><input type="radio" name="transition" value="soft"><span>Soft</span></label>
+          <label><input type="radio" name="transition" value="cut"><span>Cut</span></label>
+        </div>
+        <p id="transitionNote"></p>
+      </fieldset>
+      <fieldset><legend>Pauses on import</legend>
+        <div class="choices">
+          <label><input type="radio" name="pacing" value="original"><span>Keep all</span></label>
+          <label><input type="radio" name="pacing" value="natural"><span>Natural</span></label>
+          <label><input type="radio" name="pacing" value="tight"><span>Tight</span></label>
+        </div>
+        <p id="paceNote"></p>
+      </fieldset>
+      <p id="temporary" role="status" hidden>Settings last until this window closes.</p>
+    </div>
+    <div class="prefFoot">
+      <button id="defaults">Reset settings</button>
+      <button id="doneSettings" class="primary">Done</button>
+    </div>
+  </dialog>
+  <dialog id="speech" aria-labelledby="wordTitle">
+    <div class="wordHeader">
+      <div><h2 id="wordTitle">Speech cleanup</h2><span id="wordFile"></span></div>
+      <button id="wordClose" aria-label="Close without applying">×</button>
+    </div>
+    <div id="wordBody">
+      <div id="draftStats" hidden>
+        <div class="projection">
+          <div><small>Original</small><span id="sourceDuration"></span></div>
+          <i data-icon="arrow"></i>
+          <div><small>Draft</small><strong id="draftDuration"></strong></div>
+        </div>
+        <div id="found"></div>
+      </div>
+      <p id="intro">Find hesitations and repeated starts. Compare each cut with the original before applying it.</p>
+      <div id="wordTools">
+        <button id="scanSpeech" class="primary">Analyze on Mac</button>
+        <button id="trySpeech">Try Mandarin sample</button>
+        <button id="loadSpeech">Timed transcript</button>
+        <button id="contextSpeech" hidden>Check context locally</button>
+      </div>
+      <div id="transcriptBox" hidden>
+        <label for="transcript">Paste word timings from this recording. Use JSON with start and end in seconds, SRT or WebVTT. Sentence cues stay intact.</label>
+        <textarea id="transcript" spellcheck="false" aria-label="Timed transcript" placeholder='[{"start":0.16,"end":0.41,"text":"um"}]'></textarea>
+        <button id="parseSpeech">Read timings</button>
+      </div>
+      <p id="speechStatus" role="status"></p>
+      <div id="wordFilter" hidden>
+        <button id="listenFirst" aria-pressed="false"></button>
+        <button id="suggested">Select suggestions</button>
+        <button id="clearWords">Clear selection</button>
+      </div>
+      <div id="candidates"></div>
+    </div>
+    <div class="wordFooter">
+      <div id="difference" aria-live="polite"></div>
+      <button id="playDraft" hidden aria-pressed="false">▷ Play draft</button>
+      <button id="cancelSpeech" hidden>Stop</button>
+      <button id="applySpeech" class="primary" disabled>Apply cuts</button>
+    </div>
+  </dialog>
+  <dialog id="dialog" aria-labelledby="title">
+    <div>
+      <h2 id="title"></h2>
+      <p id="description"></p>
+      <label id="field"><span></span><input id="input" type="number" inputmode="decimal" required></label>
+      <div id="durations" hidden role="group" aria-label="Common time limits">
+        <button data-seconds="30">30 s</button><button data-seconds="60">1 min</button>
+        <button data-seconds="90">90 s</button><button data-seconds="180">3 min</button>
+      </div>
+      <div class="buttons">
+        <button id="dismiss" type="button">Cancel</button>
+        <button id="accept" class="primary" type="button">Apply</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

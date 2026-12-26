@@ -7520,6 +7520,81 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "pausefold",
+        "name": "Pausefold",
+        "version": "0.9.2",
+        "min_host_version": "0.1.0-beta.29",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "description": "Fit a voice recording to a time limit by trimming long pauses. Keep the pause before a punchline and listen back at your original pace.",
+        "capabilities": [
+          "files.save",
+          "local.denoise",
+          "chat.attach",
+          "local.segments",
+          "ai.generate"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "suggestFor": [
+            "Review filler words and repeated phrases in a voice memo.",
+            "Fit a voice recording into one minute.",
+            "Shorten long pauses in my recording.",
+            "Clean up a voice memo without speeding it up."
+          ]
+        },
+        "actions": [
+          {
+            "name": "timing.review",
+            "description": "Review the current edit's timing without sharing the recording or its filename.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "timing.review",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Source duration and sample rate, time limit, cap and eligible pause lengths. Protected pauses are excluded from the list."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Creativity",
+      "artwork": "pausefold",
+      "features": [
+        "Set a time limit or drag the two halves of a pause together. Your speaking speed stays the same.",
+        "Lock a deliberate pause and fit the rest of the take around it.",
+        "Use a timed transcript to flag repeated starts and filler words. Hear both versions before applying a cut.",
+        "Jump between edits to check each join and undo any change.",
+        "Export a waveform video with the edited voice track and six reactive scenes on a compatible Mac. WAV export requires a newer Cove with audio file support."
+      ],
+      "sections": [
+        "Pause editor",
+        "Time limit",
+        "Speech review",
+        "Playback",
+        "Waveform video"
+      ],
+      "download_url": "/apps/cove/pausefold/0.9.2.coveapp",
+      "digest": "b47c3f941b03a4702a049da9ad1050f2af643eb83575ada8e4920ac0ad184544",
+      "source_digest": "59986a5d96aadf1ec73d238a9257d25816ceba965498f0e8a1cad6897b7a9541",
+      "bytes": 3506212,
+      "package_blob_path": "mini-app-packages/cove/pausefold/0.9.2/b47c3f941b03a4702a049da9ad1050f2af643eb83575ada8e4920ac0ad184544/0.9.2.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "fieldwork",
         "app": "petal-press",
         "name": "Petal Press",
@@ -13069,6 +13144,10 @@
       ],
       "cove/pass-it": [
         "files-conversion"
+      ],
+      "cove/pausefold": [
+        "music-audio",
+        "photo-video"
       ],
       "cove/pour": [
         "cooking",

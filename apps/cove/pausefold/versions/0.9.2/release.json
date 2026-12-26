@@ -1,0 +1,20 @@
+{
+  "channel": "stable",
+  "host_version": "0.1.0-beta.29",
+  "category": "Creativity",
+  "artwork": "pausefold",
+  "features": [
+    "Set a time limit or drag the two halves of a pause together. Your speaking speed stays the same.",
+    "Lock a deliberate pause and fit the rest of the take around it.",
+    "Use a timed transcript to flag repeated starts and filler words. Hear both versions before applying a cut.",
+    "Jump between edits to check each join and undo any change.",
+    "Export a waveform video with the edited voice track and six reactive scenes on a compatible Mac. WAV export requires a newer Cove with audio file support."
+  ],
+  "sections": [
+    "Pause editor",
+    "Time limit",
+    "Speech review",
+    "Playback",
+    "Waveform video"
+  ]
+}

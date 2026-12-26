@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pausefold · Timing</title>
+  <link rel="stylesheet" href="cove-controls.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f4f8ff;
+      --quiet: #aec4d8;
+      --surface: #031222;
+      --accent: #ffca7d;
+      --track: #81c7ef;
+      --line: #3e5569;
+    }
+    :root[data-cove-theme="light"] {
+      color-scheme: light;
+      --ink: #061a31;
+      --quiet: #365470;
+      --surface: #f3f9ff;
+      --accent: #8b4905;
+      --track: #0a5795;
+      --line: #a1b7ca;
+    }
+    * { box-sizing: border-box; }
+    body, p { margin: 0; }
+    body {
+      background: var(--surface);
+      color: var(--ink);
+      font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    main { padding: 16px; }
+    p, small { color: var(--quiet); font-size: 13px; overflow-wrap: anywhere; }
+    strong { font-size: 15px; }
+    header {
+      margin: -16px -16px 12px;
+      padding: 14px 16px;
+      color: #f4f8ff;
+      background: #01040a;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+    #specimen {
+      position: absolute;
+      top: -20%;
+      right: 0;
+      width: 82%;
+      height: 140%;
+      z-index: -1;
+      mask-image: linear-gradient(90deg, transparent 5%, #0003 40%, black 74%);
+    }
+    header p { color: #e5f1ff; max-width: 65%; font-size: 12px; }
+    .heading { display: flex; align-items: center; justify-content: space-between; margin: -7px -5px 3px 0; }
+    h1 { font: 800 25px/1 "DIN Condensed", Impact, "Arial Narrow", sans-serif; letter-spacing: -.035em; margin: 0; }
+    #language {
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px;
+      color: #ecf7ff; background: #010812c4; font-size: 13px; border-color: #94aac666;
+      min-height: 36px;
+    }
+    .times, label, footer { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .times { margin: 6px 0; }
+    #duration { font-weight: 650; font-size: clamp(24px, 8vw, 36px); letter-spacing: -.04em; }
+    #result { color: var(--accent); }
+    label { justify-content: space-between; }
+    input { width: 100%; margin: 0; height: 36px; accent-color: var(--track); cursor: ew-resize; }
+    footer { margin-top: 12px; }
+    button {
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 8px 14px;
+      font: inherit;
+      font-weight: 550;
+      background: transparent;
+      border-radius: 99px;
+      min-height: 42px;
+      cursor: pointer;
+    }
+    #continue { margin-left: auto; color: var(--surface); background: var(--ink); border-color: transparent; }
+    button:disabled { opacity: .54; cursor: default; }
+    button:hover:enabled { box-shadow: 0 0 0 2px var(--line); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    #error:not(:empty) { margin-top: 10px; }
+  </style>
+  <script src="/cove-sdk.js" defer></script>
+  <script defer src="locale.js"></script>
+  <script src="audio.js" defer></script>
+  <script src="host.js" defer></script>
+  <script src="fallback.js" defer></script>
+  <script src="inline.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <canvas id="specimen" width="560" height="180" aria-hidden="true"></canvas>
+      <div class="heading">
+        <h1>PAUSEFOLD</h1>
+        <button id="language" type="button">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+            <circle cx="10" cy="10" r="8"/><ellipse cx="10" cy="10" rx="3.4" ry="8"/><path d="M2 10h16"/>
+          </svg>
+          <span></span>
+        </button>
+      </div>
+      <p id="saved">Opening saved timing…</p>
+    </header>
+    <section hidden id="trial">
+      <div aria-live="polite">
+        <div class="times"><output id="duration" for="cap"></output><span id="result"></span></div>
+      </div>
+      <div id="adjust">
+        <label for="cap">Try a pause cap <strong id="value"></strong></label>
+        <input id="cap" type="range" min="200" step="1">
+      </div>
+      <small id="hint">Timing only. The recording stays private.</small>
+      <footer>
+        <button type="button" id="reset">Reset</button>
+        <button type="button" id="continue" hidden>Use in panel</button>
+      </footer>
+    </section>
+    <p role="status" id="error"></p>
+  </main>
+</body>
+</html>
