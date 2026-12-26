@@ -5713,6 +5713,65 @@
           "bytes": 9992872
         }
       }
+    },
+    "cove/cutaway": {
+      "screenshots": {
+        "1.1.0": [
+          {
+            "path": "/mini-apps/cove/cutaway/1.1.0/workshop-d738dda4c501.webp",
+            "width": 2400,
+            "height": 1350,
+            "alt": "Six shapes sit beside a walnut frame in the desktop workshop.",
+            "caption": "Choose a piece and find its opening.",
+            "sha256": "d738dda4c50106f331326643013e80498a0556205463932ff85ade711d335d98",
+            "bytes": 778426
+          },
+          {
+            "path": "/mini-apps/cove/cutaway/1.1.0/inspection-b45c50badb9c.webp",
+            "width": 2400,
+            "height": 1350,
+            "alt": "The narrow layout and both sides of an orange starfish. A maker's stamp and its number are engraved on the wood.",
+            "caption": "Tilt the piece and flip it over.",
+            "sha256": "b45c50badb9c8d4cc0c1eab8b253d69cd9607dbfc4735949424ddd10e470559e",
+            "bytes": 682204
+          },
+          {
+            "path": "/mini-apps/cove/cutaway/1.1.0/chat-and-cuts-51ca469f0684.webp",
+            "width": 2400,
+            "height": 1350,
+            "alt": "The live panel and saved progress card for Otter Cove, with a preview of a classic 24-piece seaside puzzle.",
+            "caption": "Reopen the board from Chat or cut another picture.",
+            "sha256": "51ca469f06840e0fc6a9a7b548c7ade99b7e08ca0704f145f25e4c5e753056ef",
+            "bytes": 667258
+          },
+          {
+            "path": "/mini-apps/cove/cutaway/1.1.0/finished-a3e0b51f5516.webp",
+            "width": 2400,
+            "height": 1350,
+            "alt": "The completed Lemon Coast board in dark mode, a medal and a PNG export button.",
+            "caption": "Save the artwork, with or without its cuts.",
+            "sha256": "a3e0b51f55161d038c2aab060845de2b9ad40f483fec5dfb94650b48ad17f01e",
+            "bytes": 546232
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/cutaway/1.1.0/cover-3a6c364772a7.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": "A sea otter in turquoise water, with wooden starfish and scallop pieces on blue felt next to a Cutaway wordmark.",
+        "sha256": "3a6c364772a73361c5795ca1a6cf3c23c86295b887e80e18b490ed95fa745058",
+        "bytes": 389102
+      },
+      "videos": {
+        "1.1.0": {
+          "path": "/mini-apps/cove/cutaway/1.1.0/demo-5b26dde56294.mp4",
+          "alt": "Watch a wooden piece lift from the tray and settle into place in the Cutaway workshop.",
+          "caption": "From the felt tray to the finished puzzle",
+          "sha256": "5b26dde56294951abe6b48aa7b07e3870dcee341d359ad3947dc5bf5435dfa25",
+          "bytes": 2645647
+        }
+      }
     }
   }
 }

@@ -1761,6 +1761,82 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "min_host_version": "0.1.0-beta.29",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Turn a photo into a wooden puzzle.",
+            "Help me plan a new illustrated jigsaw."
+          ]
+        },
+        "actions": [
+          {
+            "name": "studio.review",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "description": "Review the current edition, cut, piece count, progress and hints. Excludes private images, names and prompts."
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "studio.review",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Review the current edition, cut, piece count, progress and hints. Excludes private images, names and prompts."
+            }
+          ]
+        },
+        "app": "cutaway",
+        "version": "1.1.0",
+        "name": "Cutaway",
+        "description": "Make wooden puzzles from art prints, photos or pictures you create with Cove. Fit carved animals into a board or solve a full jigsaw.",
+        "capabilities": [
+          "files.save",
+          "chat.attach",
+          "camera.capture",
+          "images.generate",
+          "local.orient"
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Entertainment",
+      "artwork": "cutaway",
+      "features": [
+        "Fit a wooden starfish into Otter Cove. Each of the six studio prints has its own set of hand-placed openings.",
+        "Start with six shapes or try up to 80 interlocking pieces. Turn on rotation, filter the tray or pinch to zoom in.",
+        "Tilt a piece in daylight, amber light or moonlight. Flip it over to find its number and the maker’s stamp.",
+        "Turn a photo into a puzzle or create a new picture with a compatible local image model on your Mac.",
+        "Pick up a saved board, export a PNG or share your progress and hint count in Cove Chat. Your picture stays private."
+      ],
+      "sections": [
+        "Art library",
+        "Piece tray",
+        "Inspect a piece",
+        "Make a puzzle",
+        "Your puzzles"
+      ],
+      "download_url": "/apps/cove/cutaway/1.1.0.coveapp",
+      "digest": "ceb861ea493284f1b3a15c5dfe041605e035387a4180f2ac3e717be5f3342467",
+      "source_digest": "b40e80cb065871f79ae3c4b7bd8c86ffb089d3dee491771d222ffd0511032139",
+      "bytes": 7469292,
+      "package_blob_path": "mini-app-packages/cove/cutaway/1.1.0/ceb861ea493284f1b3a15c5dfe041605e035387a4180f2ac3e717be5f3342467/1.1.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "dayflow",
         "name": "Dayflow",
         "version": "0.1.7",
@@ -14219,6 +14295,10 @@
       "cove/pull": [
         "focus-time",
         "personal-organization"
+      ],
+      "cove/cutaway": [
+        "puzzles-trivia",
+        "design-illustration"
       ]
     }
   }

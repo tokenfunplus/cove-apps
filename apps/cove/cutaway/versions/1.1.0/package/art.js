@@ -1,0 +1,1 @@
+const ART=["art/01.webp","art/02.webp","art/03.webp","art/04.webp","art/05.webp","art/06.webp"], MARK="mark.svg", MAPLE="assets/maple.webp", MIGRATION=[[{"sql":"CREATE TABLE studio(id INTEGER PRIMARY KEY, body TEXT NOT NULL, revision INTEGER NOT NULL)","params":[]}]];
