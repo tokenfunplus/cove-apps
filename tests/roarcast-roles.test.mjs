@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import '../apps/signal-arcade/roarcast/versions/0.6.1/package/engine.js';
-import '../apps/signal-arcade/roarcast/versions/0.6.1/package/locale.js';
-import '../apps/signal-arcade/roarcast/versions/0.6.1/package/rival.js';
+import '../apps/signal-arcade/roarcast/versions/1.4.0/package/engine.js';
+import '../apps/signal-arcade/roarcast/versions/1.4.0/package/locale.js';
+import '../apps/signal-arcade/roarcast/versions/1.4.0/package/rival.js';
 
 const ids = ['lion', 'octo-2', 'mic'];
 function fixture(generate, cancel = () => {}) {

@@ -1,0 +1,68 @@
+/* In-arena controls share the thick outlines and tilted labels of the deck. */
+#home{position:relative;display:block;background:none;border:0;padding:0;pointer-events:auto}
+#home span{position:absolute;right:4%;bottom:-4%;transform:rotate(-4deg) skew(-8deg);background:#110e28;border:2px solid #fff1aa;color:#ffdf49;padding:.22em .65em;box-shadow:0 2px 0 2px #0b0718;border-radius:5px;font:1000 clamp(10px,1vw,18px)/1.1 system-ui;letter-spacing:.02em}
+#home:hover span{background:#ffe251;color:#16112f}
+#game:is(.playing,.thinking,[data-replaying]) #home{pointer-events:none}
+#game:is(.playing,.thinking,[data-replaying]) #home span{visibility:hidden}
+#ribbon:not([hidden]){position:relative;isolation:isolate;display:flex;align-items:center;gap:1.6vw;justify-content:center;min-height:clamp(34px,4.8svh,58px);padding:.28em 3.2%;background:repeating-linear-gradient(-55deg,#fff0 0 9px,#6471ba13 9px 14px),linear-gradient(110deg,#170c32,#21144d 52%,#19142e);border-top:3px solid #08061c;box-shadow:inset 0 2px #a060fd59;font:800 clamp(12px,min(1.15vw,1.66svh),21px)/1.16 system-ui}
+#ribbon>div{flex:1;display:flex;justify-content:space-evenly;align-items:center;gap:1em;color:#fff}
+#ribbon b{margin-right:.2em;color:#ffba50}
+#ribbon span:last-child b{color:#e999ff}
+#ribbon strong{color:#fff3a5}
+#ribbon button{border:2px solid #0c0620;border-radius:.45em;transform:skew(-7deg);box-shadow:inset 0 0 0 2px #fffb,0 2px #06031e;padding:.4em 1em;background:linear-gradient(165deg,#a4ffff,#44d4ff 62%,#36b1ed 63%);color:#0d0d2d;font:1000 1em/1.1 system-ui}
+#ribbon button:last-child{background:linear-gradient(165deg,#fffec7,#ffdf51 60%,#ffba20 61%)}
+#ribbon button:hover{filter:brightness(1.22);scale:1.04}
+#ribbon button:active{translate:0 2px}
+#ribbon[inert] button{opacity:.8}
+#game[data-belt] .fighter:first-child .plate:before{background:linear-gradient(120deg,#ffe671,#e39525 18%,#fff6ba 28%,#faab13 34%,#fff5c3 85%,#ffab12)}
+#game[data-belt] .fighter:first-child .plate .seat{background:linear-gradient(#fff671,#ffa921);box-shadow:0 0 0 .13em #fff,0 0 0 .26em #794322}
+#game[data-belt] .fighter:first-child .plate .seat:before{content:'★ ';color:#73240c}
+#game[data-rage=yes] .fighter[data-index="1"]{--accent:#ff411f}
+#game[data-rage=yes] #ribbon{background:repeating-linear-gradient(-55deg,#fff0 0 10px,#ffdd3716 10px 16px),linear-gradient(98deg,#360821,#9c1d21 40%,#440623)}
+#game[data-rage=yes] #arena{box-shadow:inset 0 0 48px #d51619}
+#game .slot.fixed{opacity:1;filter:saturate(.62)}
+#game .slot.fixed .number{font-size:0}
+#game .slot.fixed .number:before{content:'';width:12px;height:11px;background:var(--gold);border-radius:2px;box-shadow:0 1px 2px #050616}
+#game .slot.fixed .number:after{content:'';margin-top:-19px;position:absolute;width:8px;height:9px;border:2px solid var(--gold);border-radius:5px}
+#game .move.fixed{opacity:.8}
+.move[style*="--sig"] .tile,.tile[style*="--sig"],.slot[style*="--sig"] .icon{background:var(--sig) 33.333% 50%/400% 300% no-repeat,radial-gradient(ellipse at center,#fff27a,transparent 65%),repeating-conic-gradient(from 18deg,var(--edge) 0 7deg,var(--base) 7deg 16deg)}
+.move[style*="--sig"]{--lean:4deg;--lift:1%;box-shadow:0 0 0 2px #fff0b5,0 0 0 5px #160924,0 9px 1px #421025,0 0 27px 6px #fffd57}
+.move[style*="--sig"] .inner{outline:1.5px solid #ffea73}
+.move[style*="--sig"] em:before{content:'★ '}
+.move[style*="--sig"] strong:lang(en){font-size:13.4cqw}
+.move[style*="--sig"] small:lang(en){font-size:8.25cqw}
+#hand:has(>:nth-child(6)) .move:nth-child(5){--lean:2.5deg;--lift:2%}
+@media(prefers-reduced-motion:no-preference){
+ #game[data-rage=yes] .fighter[data-index="1"] .plate{animation:overdrive-glow .52s infinite alternate}
+ @keyframes overdrive-glow{to{filter:drop-shadow(0 -3px 10px #ff2f01) brightness(1.28)}}
+}
+@media(min-width:761px) and (max-height:875px){
+ #game:has(#ribbon:not([hidden])){grid-template-rows:minmax(238px,1fr) auto}
+ #desk:has(#ribbon:not([hidden])) #hand{width:min(88vw,101svh);margin-block:3.2svh 3.4svh}
+}
+@media(max-width:760px){
+ #home span{font-size:clamp(8px,2.2vw,11px);border-width:1px}
+ #ribbon:not([hidden]){font-size:clamp(10px,2.42vw,13px);gap:1.65vw;min-height:41px;padding:.44em 2.2%}
+ #ribbon button{padding:.61em .65em;white-space:nowrap}
+ #ribbon>div{gap:2px;display:grid;grid-template-columns:1fr;justify-items:start}
+ #ribbon strong{font-size:.95em}
+ #game:has(#ribbon:not([hidden])) #hint{font-size:clamp(10px,2.55vw,13px)}
+ #game:has(#ribbon:not([hidden])) #action:lang(en){font-size:clamp(12px,3.05vw,17px)}
+ #game:has(#ribbon:not([hidden])) #call{font-size:clamp(13px,3.5vw,20px)}
+ #game:has(#ribbon:not([hidden])) #tip{white-space:normal;overflow-wrap:anywhere}
+ #game:has(#ribbon:not([hidden])){grid-template-rows:minmax(203px,1fr) auto}
+}
+@media(max-width:580px) and (min-height:566px){
+ #desk:has(#ribbon:not([hidden])) #hand{width:min(94vw,46svh);margin-block:2.1svh 1.7svh;row-gap:1.5svh}
+ #hand:has(>:nth-child(6)) .move:nth-child(n+4){--lift:0%;--lean:0deg}
+}
+@media(min-width:520px) and (max-height:565px){
+ #game:has(#ribbon:not([hidden])){grid-template-rows:minmax(130px,1fr) auto}
+ #home span{font-size:8px;bottom:-12%;border-width:1px}
+ #ribbon:not([hidden]){min-height:24px;font-size:clamp(9px,1.32vw,12px);padding:.1em 2.5%;border-width:1px}
+ #ribbon>div{display:flex;gap:.5em}
+ #ribbon button{padding:.25em .65em}
+ #desk:has(#ribbon:not([hidden])) #hand{width:min(82vw,103svh);margin-block:9px}
+ #game:has(#ribbon:not([hidden])) #hint{font-size:9px}
+ #game:has(#ribbon:not([hidden])) #call{font-size:13px}
+}

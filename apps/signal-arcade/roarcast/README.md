@@ -1,6 +1,23 @@
 # Roarcast
 
-In this four-language card game, Riptide, King Kelvin and Octoflux compete for one live camera. Play two cards in order. Whoever holds the camera hits both rivals and earns a star, but both rivals can hit back. Get 12 stars, survive the last knockout or lead after eight rounds.
+Roarcast is a four-language monster card game. In Arcade, three monsters fight for one live camera. The monster on air hits both rivals and earns a star, but both can hit back. Collect 12 stars, survive the last knockout or lead after eight rounds. Use **Back up & update** on the existing installed copy to keep your settings and model roles.
+
+## Card packs in 1.4
+
+From **Card packs**, tap one of 16 cards to see and hear its move. Equip a pack in Arcade or when starting a Doom Tour. Each monster gets a different pack. The first hand includes one Hit and one Show from that pack. An active bonus lights up the arena. Reduced motion keeps a visible cue.
+
+| Pack | Bonus condition |
+| --- | --- |
+| Storm Circuit | Close a Hit and Show combo in either order. |
+| Deep Freeze | Play on the first beat. |
+| Starfall | Start the beat off camera. |
+| Last Blaze | Start the beat with six HP or less. |
+
+Check the preview again after the opening beat. A camera steal or a heal can change the bonus. For example, Phoenix heals four HP when Last Blaze is active. Healing above six can cost you the bonus on the next card. A saved Doom Tour retains its original pack even when you change the Arcade setup.
+
+## League
+
+Choose one of five fighters and evolve their deck in Arcade. Call your shot before scouting to earn cover stamps. In Doom Tour, pick a route, claim upgrades and take on Caldera. In Rewind, solve one-round challenges or revisit a close loss. The Daily puzzle uses the local calendar. Practice leaves the match record intact.
 
 ## Try a round
 
@@ -20,4 +37,4 @@ Each living opponent receives four legal options for its own hand and the public
 
 Choose English, Simplified Chinese, Japanese or Korean in the arena. The speaker opens the studio and stops an active reading. Choose **Ringside** for extra calls during play or **Highlights** for the main reveals. **Captions only** turns off commentary audio. The Mandarin arena mix includes locally rendered MeloTTS clips. Live speech uses Cove permissions and available local voices. Voice grit is available on recorded lines and on compatible hosts. Game settings and review panels never require speech.
 
-Run `node --test tests/roarcast-*.test.mjs` from the repository root to check the engine, role prompts, commentary and audio processing.
+Run `node --test tests/roarcast-*.test.mjs` from the repository root to check the engine, elemental bonuses, routes, puzzles, role prompts, commentary and audio processing.
