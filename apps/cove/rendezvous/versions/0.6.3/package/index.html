@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Rendezvous</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="station.css">
+  <link rel="stylesheet" href="cove-controls.css">
+  <script src="/cove-sdk.js"></script>
+</head>
+<body>
+  <main id="machine">
+    <header id="platform">
+      <div class="sky" aria-hidden="true"><div class="train"></div><div class="signals"></div></div>
+      <div class="passenger" aria-hidden="true"></div>
+      <div class="header">
+        <h1><svg viewBox="0 0 74 52"><path d="M0 0H21L45 26 21 52H0L24 26ZM29 0H50L74 26 50 52H29L53 26Z"/></svg><span>Rendezvous</span></h1>
+        <nav aria-label="Station">
+          <button id="new" title="New ticket" aria-label="New ticket" data-icon="plus"><span>New</span></button>
+          <button id="music" aria-label="Play Last Train" aria-pressed="false" translate="no" data-icon="music"></button>
+          <button id="sound" aria-label="Mechanical sounds" title="Mechanical sounds" data-icon="mute"></button>
+          <button id="options" title="Settings" aria-label="Settings" data-icon="sliders"></button>
+          <button id="history" title="Ticket history" data-icon="history">History</button>
+        </nav>
+      </div>
+    </header>
+    <section id="arrival" aria-label="Quick start" hidden translate="no"></section>
+    <div class="hardware">
+      <section class="metal deck" aria-label="Ticket console">
+        <div class="fascia">
+          <button id="scan" class="key" hidden translate="no"><span></span></button>
+          <button class="key" id="add" title="Create a new ticket from a notice"><span data-icon="plus">Paste notice</span></button>
+          <button class="key" id="update" title="Update this ticket from another message" hidden><span>Update</span></button>
+          <button id="schedule" class="key" hidden translate="no"><span></span></button>
+          <button id="status" title="Review notices and changes"><i aria-hidden="true"></i><b>Preview</b></button>
+          <div class="vents" aria-hidden="true"></div>
+        </div>
+        <div class="display">
+          <div class="displayTop">
+            <button id="notice" title="Review sources"><span></span></button>
+            <button id="edit" aria-label="Edit ticket" title="Edit ticket" data-icon="edit"></button>
+          </div>
+          <div class="slots">
+            <button id="timeRow" class="slot" title="Edit meeting time"></button>
+            <button id="placeRow" class="slot" title="Edit meeting point"></button>
+          </div>
+        </div>
+        <div class="keys">
+          <button id="undo" class="key" title="Undo last change" aria-label="Undo last change"><span data-icon="undo"></span></button>
+          <button id="issue" class="key cream"><span data-icon="ticket">Issue ticket</span></button>
+        </div>
+      </section>
+      <aside class="metal printer" aria-label="Ticket preview">
+        <div class="mouth"><div class="outlet"></div></div>
+        <div class="paperWell">
+          <button id="proof" title="Enlarge ticket"><canvas id="ticket" width="600" height="831"></canvas></button>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <dialog id="drawer" aria-labelledby="heading">
+    <div class="lid"><div class="sky" aria-hidden="true"></div><div class="portrait" aria-hidden="true"></div><div class="marquee"><span id="stationLabel"></span><h2 id="heading" tabindex="-1"></h2></div><button data-act="close" data-icon="close" title="Close" aria-label="Close"></button></div>
+    <div class="trim" aria-hidden="true"><i class="bolt"></i><i class="bolt"></i></div>
+    <div id="view"></div>
+    <div id="actions"></div>
+  </dialog>
+  <div id="message" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="main.js"></script>
+  <script defer src="cove-controls.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "rendezvous",
+  "name": "Rendezvous",
+  "version": "0.6.3",
+  "min_host_version": "0.1.0-beta.29",
+  "description": "“Half an hour later. South Gate.” Plans changed again? Turn the group chat into one ticket with the time, the meeting spot and what to bring.",
+  "entry": "index.html",
+  "icon": "assets/icon.png",
+  "capabilities": ["ai.generate", "images.extractText", "files.save", "chat.attach"],
+  "accepts": [{"type": "cove.browser-selection/1"}],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "accepts": ["text/plain"],
+    "suggestFor": [
+      "Turn this invitation into a meeting ticket.",
+      "Update our plan with the new time and place.",
+      "Make a shareable ticket for this event."
+    ]
+  },
+  "actions": [{
+    "name": "tickets.list",
+    "description": "Choose recent tickets to review in Chat. Original messages stay private.",
+    "inputSchema": {"type": "object", "properties": {}, "additionalProperties": false}
+  }, {
+    "name": "tickets.scan",
+    "description": "Issue one ticket from a screenshot sent in Chat. Save only the public ticket fields.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "text": {"type": "string", "minLength": 1, "maxLength": 12000},
+        "requestId": {"type": "string", "minLength": 36, "maxLength": 36}
+      },
+      "required": ["text", "requestId"],
+      "additionalProperties": false
+    }
+  }],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "tickets.list",
+    "fields": [
+      {"name": "label", "description": "Ticket title and cancellation status."},
+      {"name": "detail", "description": "Meeting date, time, place and saved edition."},
+      {"name": "content", "description": "Public ticket details and edition reference. Original notices stay in the app."}
+    ]
+  }
+}

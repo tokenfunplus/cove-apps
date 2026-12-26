@@ -9654,6 +9654,119 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "rendezvous",
+        "name": "Rendezvous",
+        "version": "0.6.3",
+        "min_host_version": "0.1.0-beta.29",
+        "description": "“Half an hour later. South Gate.” Plans changed again? Turn the group chat into one ticket with the time, the meeting spot and what to bring.",
+        "entry": "index.html",
+        "icon": "assets/icon.png",
+        "capabilities": [
+          "ai.generate",
+          "images.extractText",
+          "files.save",
+          "chat.attach"
+        ],
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Turn this invitation into a meeting ticket.",
+            "Update our plan with the new time and place.",
+            "Make a shareable ticket for this event."
+          ]
+        },
+        "actions": [
+          {
+            "name": "tickets.list",
+            "description": "Choose recent tickets to review in Chat. Original messages stay private.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "tickets.scan",
+            "description": "Issue one ticket from a screenshot sent in Chat. Save only the public ticket fields.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12000
+                },
+                "requestId": {
+                  "type": "string",
+                  "minLength": 36,
+                  "maxLength": 36
+                }
+              },
+              "required": [
+                "text",
+                "requestId"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "tickets.list",
+          "fields": [
+            {
+              "name": "label",
+              "description": "Ticket title and cancellation status."
+            },
+            {
+              "name": "detail",
+              "description": "Meeting date, time, place and saved edition."
+            },
+            {
+              "name": "content",
+              "description": "Public ticket details and edition reference. Original notices stay in the app."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Productivity",
+      "artwork": "rendezvous",
+      "features": [
+        "Paste the chat, or choose a screenshot in Cove. If you enable local OCR, Rendezvous gets only the text you approve.",
+        "Meet at 19:30 for a 20:00 show. Keep both times on the ticket and compare editions when plans change.",
+        "Save the ticket as an image, copy just the changes or review the ticket before adding it to a Cove Chat draft.",
+        "Choose how early to get a reminder. Export the .ics.txt file, remove the final .txt and open the .ics file in your calendar.",
+        "Play “Last Train” for a little City Pop while you print. The machine’s clicks have their own switch. The app supports English and Simplified Chinese."
+      ],
+      "sections": [
+        "Ticket machine",
+        "Change board",
+        "Share a ticket",
+        "Ticket wallet",
+        "Music and sounds"
+      ],
+      "download_url": "/apps/cove/rendezvous/0.6.3.coveapp",
+      "digest": "e2251a1af8c47ee99d9f915b39ac472e20b807d0e8609af5564fb67b9b0ddb1e",
+      "source_digest": "71dcdcf42ba529b7648b0b6a6e65e72f3e430952a87873e8bfe8b1304b72f272",
+      "bytes": 10740146,
+      "package_blob_path": "mini-app-packages/cove/rendezvous/0.6.3/e2251a1af8c47ee99d9f915b39ac472e20b807d0e8609af5564fb67b9b0ddb1e/0.6.3.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "ripple",
         "version": "1.1.0",
         "min_host_version": "0.1.0-beta.28",
@@ -13443,6 +13556,10 @@
       "signal-arcade/roarcast": [
         "strategy-games",
         "casual-games"
+      ],
+      "cove/rendezvous": [
+        "tasks-planning",
+        "personal-organization"
       ]
     }
   }
