@@ -7737,6 +7737,45 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "paper-window",
+        "name": "Paper Window",
+        "version": "0.6.1",
+        "min_host_version": "0.1.0-beta.29",
+        "description": "Take breaks with ten unfolding felt landscapes and music. Keep this foreground edition open for reminders.",
+        "icon": "icon.png",
+        "entry": "index.html",
+        "capabilities": [],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Productivity",
+      "artwork": "paper-window",
+      "features": [
+        "Set a focus timer or take a single break. Keep Paper Window open for reminders.",
+        "Watch ten felt landscapes unfold layer by layer. Pick a favorite or rotate through a few.",
+        "Let the scene dim while you look away. A gentle chime can tell you when to return.",
+        "Mix each scene’s music with paper and ambient sounds, or enjoy the view in silence."
+      ],
+      "sections": [
+        "Focus time",
+        "Scenes",
+        "Favorites",
+        "Settings"
+      ],
+      "download_url": "/apps/cove/paper-window/0.6.1.coveapp",
+      "digest": "4d0743bf6cbd3e4a207bf33b9a869d9350aee2704a2478d5633b4b006c444fd2",
+      "source_digest": "8a27934526a52dbbc4c2f139ab8fbb486820b35f322d766977a037def7488f32",
+      "bytes": 10534511,
+      "package_blob_path": "mini-app-packages/cove/paper-window/0.6.1/4d0743bf6cbd3e4a207bf33b9a869d9350aee2704a2478d5633b4b006c444fd2/0.6.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "pass-it",
         "name": "PASS IT!",
         "version": "0.1.2",
@@ -14446,6 +14485,10 @@
       "cove/cutaway": [
         "puzzles-trivia",
         "design-illustration"
+      ],
+      "cove/paper-window": [
+        "focus-time",
+        "habits-wellbeing"
       ]
     }
   }

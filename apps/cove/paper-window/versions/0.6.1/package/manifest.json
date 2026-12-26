@@ -1,0 +1,16 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "paper-window",
+  "name": "Paper Window",
+  "version": "0.6.1",
+  "min_host_version": "0.1.0-beta.29",
+  "description": "Take breaks with ten unfolding felt landscapes and music. Keep this foreground edition open for reminders.",
+  "icon": "icon.png",
+  "entry": "index.html",
+  "capabilities": [],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html"
+  }
+}
