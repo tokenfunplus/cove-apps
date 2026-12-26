@@ -1,0 +1,139 @@
+.hw-invite {
+  --gutter: clamp(14px, 4vw, 24px);
+  width: min(490px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100% - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--sheet);
+  padding: 0;
+  color: var(--fg);
+  box-shadow: 4px 5px var(--coral), 5px 6px 0 1px var(--ink), 0 20px 64px #09072566;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font: 15px/1.4 Arial, system-ui, sans-serif;
+  text-align: left;
+}
+.hw-invite::backdrop { background: #08071f99; }
+.hw-invite :where(p, h2, ul) { margin: 0; }
+.hw-invite [hidden], .hw-invite :where(p, .hw-invite-date):empty { display: none; }
+.hw-invite :where(button, textarea) {
+  font: inherit;
+  border: none;
+  color: inherit;
+  background: none;
+}
+.hw-invite button {
+  font-weight: 700;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.hw-invite button:disabled { opacity: .58; cursor: default; }
+.hw-invite button:focus-visible, .hw-invite textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.hw-invite button:not(:disabled):hover { color: var(--ink); background: var(--mint); }
+.hw-invite-titlebar, .hw-invite-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.hw-invite-titlebar {
+  position: sticky;
+  top: 0;
+  padding: 10px 12px 10px var(--gutter);
+  color: var(--paper);
+  background: var(--ink);
+  z-index: 1;
+}
+.hw-invite-titlebar h2 {
+  font: italic 900 24px/1.2 Arial, sans-serif;
+  letter-spacing: -.6px;
+}
+.hw-invite-titlebar h2::before {
+  content: "";
+  display: inline-block;
+  height: .8em;
+  width: .28em;
+  margin-right: .45em;
+  transform: skew(-14deg);
+  background: var(--coral);
+  box-shadow: 4px 0 var(--mint);
+}
+.hw-invite .hw-invite-close { width: 44px; font: 400 26px/1 Arial, sans-serif; }
+.hw-invite .hw-invite-close:focus-visible { outline-color: var(--mint); }
+.hw-invite-body { padding: 12px var(--gutter) var(--gutter); }
+.hw-invite-toolbar { margin-bottom: 9px; font-weight: 700; font-size: 14px; }
+.hw-invite-language { display: flex; gap: 2px; }
+.hw-invite-language button { min-width: 44px; padding: 0 9px; font-size: 13px; }
+.hw-invite-language [aria-pressed=true] { color: var(--on-action); background: var(--action); }
+.hw-invite-ticket {
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.hw-invite textarea {
+  display: block;
+  padding: 12px 14px;
+  margin: 0;
+  width: 100%;
+  min-height: 72px;
+  max-height: 35vh;
+  resize: vertical;
+  line-height: 1.5;
+  font-size: 16px;
+  border-radius: 8px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.hw-invite-times {
+  border-top: 1px dashed var(--line);
+  padding: 12px 14px 6px;
+  font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--fg) 4%, transparent);
+}
+.hw-invite-date { font-weight: 700; color: var(--muted); margin-bottom: 4px; font-size: 13px; }
+.hw-invite-times ul { padding: 0; }
+.hw-invite-times li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+.hw-invite-times li:first-child { border: 0; }
+.hw-invite-times strong { overflow-wrap: anywhere; }
+.hw-invite-times small { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+.hw-invite-times span { margin-left: auto; text-align: right; font-weight: 700; text-wrap: balance; }
+.hw-invite-status, .hw-invite-warning {
+  margin-top: 12px;
+  line-height: 1.5;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.hw-invite-warning { border-left: 3px solid var(--coral); padding-left: 10px; }
+.hw-invite-preview {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.hw-invite-preview span { flex: 1 1 155px; }
+.hw-invite-preview .hw-invite-refresh { color: var(--on-action); background: var(--action); }
+.hw-invite .hw-invite-manual { margin-top: 12px; border: 1px solid var(--line); }
+.hw-invite-actions { display: flex; gap: 8px; margin-top: 16px; }
+.hw-invite-actions button { border: 1px solid var(--line); }
+.hw-invite-actions .hw-invite-primary { flex: 1; background: var(--action); color: var(--on-action); }
+.hw-invite .hw-invite-review { margin-top: 6px; width: 100%; font-size: 14px; color: var(--accent); }
+@media (max-width: 390px) {
+  .hw-invite-times { padding: 9px 10px 4px; }
+  .hw-invite-times li { font-size: 14px; }
+  .hw-invite-actions button { padding-inline: 9px; font-size: 14px; }
+}
