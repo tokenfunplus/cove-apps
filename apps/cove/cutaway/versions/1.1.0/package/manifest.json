@@ -1,0 +1,51 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "min_host_version": "0.1.0-beta.29",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "accepts": [
+      "text/plain"
+    ],
+    "suggestFor": [
+      "Turn a photo into a wooden puzzle.",
+      "Help me plan a new illustrated jigsaw."
+    ]
+  },
+  "actions": [
+    {
+      "name": "studio.review",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "description": "Review the current edition, cut, piece count, progress and hints. Excludes private images, names and prompts."
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "studio.review",
+    "fields": [
+      {
+        "name": "content",
+        "description": "Review the current edition, cut, piece count, progress and hints. Excludes private images, names and prompts."
+      }
+    ]
+  },
+  "app": "cutaway",
+  "version": "1.1.0",
+  "name": "Cutaway",
+  "description": "Make wooden puzzles from art prints, photos or pictures you create with Cove. Fit carved animals into a board or solve a full jigsaw.",
+  "capabilities": [
+    "files.save",
+    "chat.attach",
+    "camera.capture",
+    "images.generate",
+    "local.orient"
+  ]
+}
