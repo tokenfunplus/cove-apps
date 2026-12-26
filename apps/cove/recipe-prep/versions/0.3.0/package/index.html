@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe Prep</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cove-controls.css">
+<script src="/cove-sdk.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M4 8h16l1 13H3z M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="pot" viewBox="0 0 24 24"><path d="M4 10h16v7q0 4-4 4H8q-4 0-4-4zM1 13h3m16 0h3M3 7l17-3M9 5V3l5-1v2"/></symbol>
+  <symbol id="edit-icon" viewBox="0 0 24 24"><path d="M4 15 16 3l5 5-12 12-6 1z M14 5l5 5"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M13 4l8 8-8 8"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v14m-5-5 5 5 5-5M3 16v5h18v-5"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-5 4zM8 11h8m-4-4v8"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><path d="M10 2h4m-2 0v3M4 5l2 2m12 0 2-2M12 9v5l4 1"/><circle cx="12" cy="14" r="8"/></symbol>
+  <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+  <symbol id="sprig" viewBox="0 0 44 24"><path d="M1 15q25-2 36 0" stroke="currentColor" stroke-width="1.6" fill="none"/><path fill="currentColor" d="M13 14Q2 15 0 5q12 2 13 9m10 0Q12 11 12 2q10 2 11 12m9 0Q21 9 23 0q10 7 9 14m-2 0Q35 5 44 6q-3 9-14 8m-1 0q-9 1-12 10 10 0 12-10m-12 0Q6 14 5 22q7 0 12-8"/></symbol>
+</svg>
+<main>
+  <aside aria-label="Cookbook">
+    <div class="mast">
+      <h1>Recipe <em>Prep</em></h1>
+      <button id="new" data-action disabled><svg aria-hidden="true"><use href="#plus"/></svg>New recipe</button>
+    </div>
+    <h2>My cookbook</h2>
+    <button id="picker" aria-expanded="false" aria-controls="saved" data-action disabled><svg aria-hidden="true"><use href="#book"/></svg>My cookbook</button>
+    <div id="saved"></div>
+    <span id="review-saved" hidden><button id="review" data-action data-method="ui.reviewContext" disabled hidden><svg aria-hidden="true"><use href="#chat"/></svg>Review in Chat</button></span>
+    <img class="engraving" alt="" src="herbs.svg">
+  </aside>
+  <div class="desk">
+    <header>
+      <nav aria-label="Workspace">
+        <button id="recipe-nav" data-offline data-action disabled><svg aria-hidden="true"><use href="#book"/></svg>Recipe</button>
+        <button id="cook-nav" data-action disabled><svg aria-hidden="true"><use href="#pot"/></svg>Cook</button>
+        <button id="shop-nav" data-action disabled><svg aria-hidden="true"><use href="#bag"/></svg>Shopping <span id="remaining" hidden></span></button>
+      </nav>
+      <div class="tools" id="recipe-tools" hidden>
+        <button id="edit" data-action disabled><svg aria-hidden="true"><use href="#edit-icon"/></svg>Edit</button>
+        <button id="send" data-action disabled data-method="chat.addToDraft"><svg aria-hidden="true"><use href="#chat"/></svg>Add to Chat draft</button>
+        <button id="export" data-action disabled data-method="files.save"><svg aria-hidden="true"><use href="#download"/></svg>Download recipe</button>
+      </div>
+    </header>
+    <p class="status" id="status" role="status" aria-live="polite">Opening your cookbook…</p>
+    <div id="incoming" hidden><span id="origin"></span><button id="receive" data-action disabled>Review text</button></div>
+    <button id="timer-jump" class="primary" hidden></button>
+    <div id="timer-tray" hidden>
+      <p class="eyebrow">Kitchen timers</p>
+      <div id="timers"></div>
+      <p class="hint">Visual timers only. Keep Recipe Prep open and visible.</p>
+      <p id="timer-alert" role="alert"></p>
+    </div>
+    <article id="sheet" hidden>
+      <section id="editor" hidden>
+        <div class="row"><h2 id="edit-heading">New recipe</h2><button id="cancel" data-action disabled>Cancel</button></div>
+        <details id="import">
+          <summary>Paste or import a recipe</summary>
+          <div id="page-import" hidden>
+            <div class="url-row">
+              <label>Recipe web address<input id="url" data-editor disabled type="url" placeholder="https://…" autocomplete="off" maxlength="2048"></label>
+              <button id="read-page" data-action disabled data-method="web.readPage">Read page</button>
+            </div>
+            <p class="hint" id="source-info">Review the public address in Cove. Your Mac will request the page after approval.</p>
+          </div>
+          <label>Source text<textarea id="source" data-editor maxlength="13000" rows="5" disabled placeholder="Paste a recipe here or import a text file."></textarea></label>
+          <div class="tools">
+            <button id="import-source" data-action disabled data-method="files.open">Import text</button>
+            <button id="extract" data-action disabled data-method="ai.generateLocal">Fill on device</button>
+            <button id="cancel-ai" hidden>Cancel AI</button>
+          </div>
+          <p class="hint">Check the text before filling. AI uses an on-device model only. You can also enter the recipe below.</p>
+        </details>
+        <div class="editor-data"><div class="fields">
+          <label>Recipe name<input id="title" data-editor maxlength="120" disabled></label>
+          <label>Base servings<input id="servings" data-editor maxlength="4" inputmode="numeric" value="2" disabled></label>
+        </div>
+        <div class="prep"><label>Ingredients<textarea id="ingredients" data-editor maxlength="8500" rows="5" disabled placeholder="Oats | 1/2 | cup&#10;Milk | 200 | ml&#10;Salt"></textarea></label>
+        <p class="hint">One per line, in the order name | amount | unit. Use just a name for “as needed”.</p></div>
+        <label>Method<textarea id="steps" data-editor maxlength="8500" rows="5" disabled placeholder="Write one step per line."></textarea></label>
+        <div class="tools"><button id="save" data-action data-write disabled class="primary">Save recipe</button><button id="preview" data-action disabled>Preview prep</button></div></div>
+      </section>
+      <section id="recipe" hidden>
+        <div class="hero">
+          <div class="lead">
+            <div class="eyebrow"><svg aria-hidden="true"><use href="#sprig"/></svg><span id="kind"></span></div>
+            <h2 id="name"></h2>
+            <div class="tools portions">
+              <label for="target-servings" id="yield-label">Servings</label>
+              <div class="stepper">
+                <button id="fewer" data-action disabled aria-label="One fewer serving">−</button>
+                <input id="target-servings" data-editor aria-label="Servings to prepare" maxlength="4" inputmode="numeric" disabled>
+                <button id="more" data-action disabled aria-label="One more serving">+</button>
+              </div>
+              <button id="restore-yield" data-action disabled hidden></button>
+            </div>
+            <div class="tools actions">
+              <button id="cook" class="primary" data-action disabled><span id="start-label">Start cooking</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+              <button id="basket" data-action data-write disabled><svg aria-hidden="true"><use href="#bag"/></svg><span id="basket-caption">Add to shopping</span></button>
+              <button id="save-preview" data-action data-write disabled>Save recipe</button>
+            </div>
+          </div>
+          <img id="art" alt="" src="tomatoes.svg">
+        </div>
+        <div id="planner" aria-label="Weekly meal plan" role="group">
+          <div class="week-bar">
+            <div class="week-title">
+              <h3>Meal plan</h3>
+              <div class="dates">
+                <button id="past-week" aria-label="Previous week" data-action disabled>‹</button>
+                <span id="range"></span>
+                <button id="future-week" aria-label="Next week" data-action disabled>›</button>
+              </div>
+            </div>
+            <div id="week-days"></div>
+            <p id="pick-hint">Pick a day to plan this meal.</p>
+            <button id="shop-week" data-action data-write disabled hidden><svg aria-hidden="true"><use href="#bag"/></svg>Shop week</button>
+          </div>
+          <div id="day-info" hidden>
+            <div><p class="eyebrow" id="day-name"></p><p id="day-meal"></p></div>
+            <div class="tools">
+              <button id="open-meal" data-action disabled>Open recipe</button>
+              <button id="clear-day" data-action data-write disabled>Remove</button>
+              <button id="plan-day" data-action data-write class="primary" disabled>Plan meal</button>
+            </div>
+          </div>
+        </div>
+        <div class="spread">
+          <div><h3>Ingredients <span id="ingredient-count"></span></h3><ul id="scaled"></ul></div>
+          <div><h3>Method <span id="step-total"></span></h3><p class="hint" data-scaling hidden></p><ol id="cooking-steps"></ol></div>
+        </div>
+      </section>
+      <section id="cooking" hidden>
+        <div class="row kitchen-title">
+          <p id="cook-title"></p>
+          <button id="close-cook" data-offline data-action disabled>Back to recipe</button>
+        </div>
+        <div class="kitchen">
+          <div class="cookbook">
+            <div class="row step-heading">
+              <h2 id="step-count"></h2>
+              <span id="cook-yield"></span>
+            </div>
+            <progress id="progress" aria-label="Cooking progress"></progress>
+            <p id="instruction" aria-live="polite"></p>
+            <p class="hint" data-scaling hidden></p>
+            <div id="mentions" hidden>
+              <p class="eyebrow">Mentioned here · full recipe amounts</p>
+              <ul id="step-food"></ul>
+            </div>
+            <div class="tools" id="speech">
+              <button id="speak-step" data-action disabled data-method="speech.speak"><svg aria-hidden="true"><use href="#speaker"/></svg>Read step</button>
+              <button id="auto-read" aria-pressed="false" data-action data-method="speech.setAutoplay" disabled>Auto-read</button>
+              <div id="voice" class="tools" role="group" aria-label="Reading language">
+                <button id="english" aria-label="English" data-voice="en-US" aria-pressed="true" data-action disabled>EN</button>
+                <button id="japanese" aria-label="Japanese" data-voice="ja-JP" aria-pressed="false" data-action disabled>JA</button>
+                <button id="chinese" aria-label="Chinese" data-voice="zh-CN" aria-pressed="false" data-action disabled>ZH</button>
+              </div>
+            </div>
+          </div>
+          <div class="station">
+            <div class="timer-pad">
+              <img alt="" src="pot.svg">
+              <div class="eyebrow"><svg aria-hidden="true"><use href="#clock"/></svg>Step timer</div>
+              <div class="timer-set">
+                <label><input id="minutes" data-editor disabled maxlength="3" inputmode="numeric" aria-label="Minutes" value="5">min</label>
+                <span>:</span>
+                <label><input id="seconds" data-editor disabled maxlength="2" inputmode="numeric" aria-label="Seconds" value="00">sec</label>
+                <button id="start-timer" data-offline data-action disabled>Start</button>
+              </div>
+              <p class="hint" id="timer-origin"></p>
+            </div>
+            <details id="pantry"><summary id="ingredient-summary"></summary><ul id="cook-ingredients"></ul></details>
+          </div>
+          <div class="row turn"><button id="previous" data-offline data-action disabled>Previous</button><button id="next" data-offline data-action disabled class="primary">Next step</button></div>
+        </div>
+      </section>
+      <section id="shopping-list" hidden>
+        <p class="eyebrow">From your cookbook</p>
+        <h2>Shopping list</h2>
+        <p id="basket-empty">Open a recipe, choose your servings and add it to shopping.</p>
+        <div id="selected-recipes" class="tools"></div>
+        <div id="checklist">
+          <p id="checked" aria-live="polite"></p>
+          <progress id="shopping-progress" aria-label="Shopping progress"></progress>
+          <ul id="shopping"></ul>
+          <div class="tools foot">
+            <button id="export-shopping" data-action disabled data-method="files.save">Download list</button>
+            <button id="send-shopping" data-action disabled data-method="chat.addToDraft">Add to Chat draft</button>
+            <button id="reset" data-action data-write disabled>Uncheck all</button>
+          </div>
+        </div>
+      </section>
+    </article>
+  </div>
+</main>
+<dialog id="discard" aria-labelledby="discard-title">
+  <div>
+    <h3 id="discard-title">Replace unsaved work?</h3>
+    <p id="discard-message"></p>
+    <div class="tools foot"><button value="keep" autofocus>Keep editing</button><button value="discard">Discard changes</button></div>
+  </div>
+</dialog>
+</body>
+</html>

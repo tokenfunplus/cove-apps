@@ -4,17 +4,17 @@ import assert from "node:assert/strict";
 import { selectionTable, storedTable, extensionRows, revisits, mapColumns, repeatedPrices, suggestColumn, priceHistory, readRecord, distinctHeaders, renameColumns, parse, merge, validate, csv, reference, snapshot, sharedState, browserTable, planAppend, planUpdate } from "../apps/cove/rowfold/versions/0.9.3/package/table.js";
 import { comparisonRules, mixedRatings, metrics, rank, contributions } from "../apps/cove/rowfold/versions/0.9.3/package/metrics.js";
 
-test("one release offers reviewed tables without requiring a newer manifest parser", async () => {
+test("the latest release keeps reviewed tables and supports local scans", async () => {
   const root = new URL("../apps/cove/rowfold/",import.meta.url);
   const json = async path => JSON.parse(await readFile(new URL(path,root),"utf8"));
   const {version} = await json("package.json");
   const pkg = "versions/"+version+"/package/";
   const manifest = await json(pkg+"manifest.json");
   assert.equal(manifest.version,version);
-  assert.equal(manifest.min_host_version,"0.1.0-beta.26");
+  assert.equal(manifest.min_host_version,"0.1.0-beta.28");
   assert.deepEqual(manifest.accepts,[{type:"cove.browser-selection/1"}]);
   assert.deepEqual(await json(pkg+"cove-optional-inputs.json"),["cove.browser-table/1"]);
-  assert.deepEqual(manifest.capabilities,["files.open","files.save","chat.attach"]);
+  assert.deepEqual(manifest.capabilities,["files.open","files.save","chat.attach","local.table","images.extractText"]);
 });
 
 const file = {

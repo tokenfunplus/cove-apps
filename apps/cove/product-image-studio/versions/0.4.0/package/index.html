@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Image Studio</title>
+<link rel="stylesheet" href="style.css">
+<script src="/cove-sdk.js"></script>
+<script type="module" src="app.js"></script>
+<link rel="stylesheet" href="cove-controls.css">
+<script defer src="cove-controls.js"></script>
+</head>
+<body>
+<header>
+  <h1>
+    <svg viewBox="0 0 36 36" class="mark" aria-hidden="true">
+      <path d="M18 1a17 17 0 1 0 0 34 17 17 0 1 0 0-34ZM11 18l3.5-6h7l3.5 6-3.5 6h-7Z" fill="currentColor" fill-rule="evenodd" stroke="none"/>
+      <path d="M14.5 12h20M21.5 12l10 17M25 18 15 35M21.5 24H1M14.5 24 4.5 7M11 18 21 1" stroke="var(--surface)" stroke-width="1.8"/>
+    </svg>
+    Product Image Studio
+  </h1>
+  <nav aria-label="Workspace">
+    <button type="button" id="image-tab" data-action disabled aria-pressed="true" aria-controls="image">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 19 5-5 3 3 5-6 4 5"/></svg>Edit image
+    </button>
+    <button type="button" id="listing-tab" data-action disabled aria-pressed="false" aria-controls="listing">
+      <svg viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10L13 3v7h7M8 14h8m-8 3h6"/></svg>Listing copy
+    </button>
+  </nav>
+  <div class="row">
+    <button id="recent" aria-label="Projects and listings" title="Projects and listings" class="quiet" type="button" data-action disabled aria-controls="library" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><path d="M3 5v5h5M3 10a9 9 0 1 1 2 8m7-11v5l3 2"/></svg><span>Projects</span>
+    </button>
+    <button id="new" aria-label="New project" title="New project" type="button" data-action disabled><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>New</span></button>
+    <button id="camera" class="quiet" type="button" aria-label="Take photo" title="Take photo" data-action data-method="camera.capture" disabled hidden>
+      <svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>
+    </button>
+    <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+    <button id="upload" aria-label="Choose photo" title="Choose photo" type="button" data-action disabled>
+      <svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
+      Choose photo
+    </button>
+    <button id="save-project" data-action disabled data-method="media.put" type="button" data-write aria-label="Save project" title="Save project">
+      <svg viewBox="0 0 24 24"><path d="M4 3h12l5 5v13H3V3zM8 3v6h8V3M7 21v-7h10v7"/></svg>Save project
+    </button>
+  </div>
+  <section id="library" hidden>
+    <div class="row"><h2>Projects and listings</h2><button class="quiet" id="close">Close</button></div>
+    <div id="saved"></div>
+    <div class="row" id="paging" hidden><button id="previous" type="button">Previous</button><button id="next" type="button">Next</button></div>
+  </section>
+</header>
+<dialog id="project-dialog" aria-labelledby="project-heading">
+  <h2 id="project-heading">Save on this Mac</h2>
+  <label>Project name<input maxlength="120" id="project-name" autofocus required></label>
+  <p>Keep the editable photo layers (up to 2048 px), thumbnail, styling and listing copy in this app.</p>
+  <p>Database backups omit photos. Keep your source files and export finished images separately.</p>
+  <p id="copy-warning" hidden>Some layers did not load. Save a separate copy to keep the original project intact.</p>
+  <label id="new-copy"><input type="checkbox" id="make-copy"> Save as a separate project</label>
+  <div class="row">
+    <button type="button" id="cancel-project">Cancel</button>
+    <button type="button" id="confirm-project" class="primary" data-action data-write disabled>Save project</button>
+  </div>
+</dialog>
+<main>
+  <section id="palette" aria-label="Backdrop">
+    <h2>Studio looks</h2>
+    <div id="scenes" role="group" aria-label="Light and backdrop presets"></div>
+    <h2>Backdrop</h2>
+    <output id="tone" class="sr"></output>
+    <div id="swatches" role="group" aria-label="Background color">
+      <label id="custom-label" title="Custom color">
+        <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 15l10-10 4 4L9 19H5zm7-8 5 5M5 19l-2 2"/></svg></span>
+        <input type="color" value="#d9cef5" id="custom" data-editor disabled aria-label="Custom color">
+        Custom
+      </label>
+    </div>
+  </section>
+  <section class="workbench" aria-label="Product photo">
+    <div class="tools">
+      <span class="file">
+        <svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 5-6 4 5"/></svg>
+        <span id="filename">Choose a photo</span>
+        <span id="sample">Sample</span>
+      </span>
+      <button type="button" id="remove-background" data-action disabled data-method="images.removeBackground">
+        <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8l12 12M8 16 20 4"/></svg>
+        <span>Remove background</span>
+      </button>
+      <span id="cutout-file-option" hidden>
+        <button type="button" id="cutout-file" data-action disabled data-method="images.removeBackground"
+          title="Choose a PNG or JPEG for automatic background removal with BiRefNet Lite">Cut out a file</button>
+      </span>
+
+    </div>
+    <div id="stage">
+      <div class="preview">
+        <canvas id="photo" width="1600" height="1600" aria-label="Product composition"></canvas>
+        <div id="comparison" hidden>
+          <canvas id="before" aria-hidden="true"></canvas>
+          <span id="before-label">Original</span><span>Edited</span>
+          <i aria-hidden="true"></i>
+          <input id="divider" type="range" aria-label="Show original on left" min="0" max="100" value="50" data-editor disabled>
+        </div>
+        <div id="guides" aria-hidden="true" hidden></div>
+      </div>
+      <button id="empty-image" type="button" hidden data-action disabled>Choose a product photo</button>
+    </div>
+    <div class="caption">
+      <div class="history">
+        <button id="undo" class="quiet" type="button" title="Undo styling" aria-label="Undo styling" data-action disabled><svg viewBox="0 0 24 24"><path d="M3 10h11a6 6 0 0 1 0 12h-3M9 4l-6 6 6 6"/></svg></button>
+        <button id="redo" class="quiet" type="button" title="Redo styling" aria-label="Redo styling" data-action disabled><svg viewBox="0 0 24 24"><path d="M21 10H10a6 6 0 0 0 0 12h3m2-18 6 6-6 6"/></svg></button>
+      </div>
+      <button id="compare" type="button" data-action hidden disabled aria-pressed="false" aria-controls="comparison" title="Drag to compare with the unstyled photo"><svg viewBox="0 0 24 24"><path d="M12 2v20M8 4H3v16h5m8 0h5V4h-5M6 12h12m-3-3 3 3-3 3M9 9l-3 3 3 3"/></svg>Compare</button>
+      <button id="grid" type="button" data-action disabled aria-pressed="false" aria-controls="guides" title="Toggle rule of thirds">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18m6-18v18M3 9h18M3 15h18"/></svg>
+        Guides
+      </button>
+      <span id="move">Drag or use the arrow keys to move</span>
+      <p id="status" role="status" aria-live="polite"></p>
+      <span id="dimensions"></span>
+    </div>
+  </section>
+  <aside>
+    <section id="image" aria-label="Photo settings">
+      <div class="group">
+        <h2><svg viewBox="0 0 24 24"><path d="M3 9V4h5M3 15v5h5M21 9V4h-5m5 11v5h-5"/><rect x="7" y="8" width="10" height="8" rx="1"/></svg>Frame</h2>
+        <div id="shapes" role="group" aria-label="Output size">
+          <button type="button" data-action disabled data-shape="square" aria-pressed="true"><i></i>Square<span>1:1</span></button>
+          <button type="button" data-action disabled data-shape="portrait" aria-pressed="false"><i></i>Portrait<span>4:5</span></button>
+          <button type="button" data-action disabled data-shape="wide" aria-pressed="false"><i></i>Wide<span>16:9</span></button>
+        </div>
+      </div>
+      <div class="group">
+        <div class="row">
+          <h2><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3m-6 14 3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3"/></svg>Placement</h2>
+          <button id="reset" data-action disabled type="button" class="quiet"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>Reset</button>
+        </div>
+        <div class="position">
+          <template id="anchor-icons">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+          </template>
+          <div id="anchors" role="group" aria-label="Quick positions"></div>
+          <div class="coordinates">
+            <label>Horizontal<span><input id="offset-x" type="number" min="-48" max="48" step="1" data-editor disabled>%</span></label>
+            <label>Vertical<span><input id="offset-y" type="number" min="-48" max="48" step="1" data-editor disabled>%</span></label>
+          </div>
+        </div>
+        <div class="slider">
+          <label for="scale">Scale <output id="scale-value"></output></label>
+          <input type="range" min="20" max="200" value="82" id="scale" data-editor disabled>
+        </div>
+      </div>
+      <div class="group">
+        <h2><svg viewBox="0 0 24 24"><path d="M12 2v2m0 16v2m10-10h-2M4 12H2m3-7 1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/><circle cx="12" cy="12" r="5"/></svg>Lighting</h2>
+        <label class="switch"><span id="light-label">Studio light</span><input id="light" type="checkbox" checked data-editor disabled></label>
+        <div class="slider">
+          <label for="shadow">Shadow <output id="shadow-value"></output></label>
+          <input type="range" min="0" max="100" value="30" id="shadow" data-editor disabled>
+        </div>
+      </div>
+      <div class="group exports">
+        <button type="button" class="primary" id="export-image" data-action data-method="media.export" disabled>
+          <svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+          Export PNG
+        </button>
+        <button type="button" class="quiet" id="export-all" data-action data-method="media.export" disabled><svg viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg> Export all sizes (.zip)</button>
+        <p class="hint" id="temporary">Unsaved image. Save a project to keep editing later.</p>
+        <p class="hint" id="export-hint" data-requires="media.export" hidden>Open the installed app on your Mac to export photos.</p>
+      </div>
+    </section>
+    <section id="listing" hidden>
+      <div class="group">
+        <h2><svg viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg>Product details</h2>
+        <label>Product name<input id="title" data-editor maxlength="120" disabled></label>
+        <label>Verified facts<textarea id="facts" data-editor maxlength="3600" rows="3" placeholder="Size, color, materials…" disabled></textarea></label>
+        <label>Image notes<textarea id="observation" data-editor maxlength="3600" rows="2" disabled></textarea></label>
+        <div class="row">
+          <button type="button" id="describe-image" data-action disabled data-method="images.recognize">Describe photo</button>
+          <button type="button" id="check-color" data-action disabled data-method="images.recognize">Check color</button>
+        </div>
+        <label class="switch" id="review-notes" hidden>
+          <input type="checkbox" id="use-notes" data-editor disabled>Use these reviewed notes in the draft
+        </label>
+        <p class="hint" id="review-hint" hidden>Verify colors and label text first. Image descriptions can be wrong.</p>
+        <label class="switch" id="local-option" hidden>On-device drafting only<input id="local-only" type="checkbox" data-editor disabled></label>
+        <button type="button" id="draft" data-action disabled data-method="ai.generate">Draft listing copy</button>
+        <button type="button" id="cancel-ai" hidden>Cancel AI</button>
+      </div>
+      <div class="group">
+        <h2><svg viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10L13 3v7h7M8 14h8m-8 3h6"/></svg>Review copy</h2>
+        <label>Listing title<input id="listing-title" data-editor maxlength="180" disabled></label>
+        <label>Image alt text<textarea id="alt" data-editor maxlength="250" rows="2" disabled></textarea></label>
+        <label>Description<textarea id="description" data-editor maxlength="4500" rows="4" disabled></textarea></label>
+        <button type="button" id="save" data-action disabled class="primary">Save text only</button>
+        <p class="hint">Choose Save project to keep photo edits with this listing.</p>
+        <div class="row">
+          <button type="button" id="send" data-action disabled data-method="chat.addToDraft">Add to Chat draft</button>
+          <button type="button" id="export" data-action disabled data-method="files.save">Markdown</button>
+        </div>
+      </div>
+    </section>
+  </aside>
+</main>
+</body>
+</html>

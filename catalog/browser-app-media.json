@@ -180,6 +180,26 @@
             "sha256": "0c3e7820d89fd392cc34f8687ef08e57c1954d83e3bc8061953ea2237bbd966c",
             "bytes": 60820
           }
+        ],
+        "0.5.0": [
+          {
+            "path": "/mini-apps/cove/receipt-ledger/0.5.0/ledger-3ae02a3f76ad.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "A ledger with separate US dollar and euro totals and six receipts.",
+            "caption": "Select a currency to see how spending breaks down by category.",
+            "sha256": "3ae02a3f76ada0e3374b24ae136982d938cb5c363ae30c97040702410150d9c2",
+            "bytes": 73690
+          },
+          {
+            "path": "/mini-apps/cove/receipt-ledger/0.5.0/monthly-ba8b6f10e64a.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "A two-month purchase chart beside a new receipt.",
+            "caption": "Compare monthly spending and refunds within one currency.",
+            "sha256": "ba8b6f10e64a2eae7facf05dcb6eb67c21a0ccc4687e6fd79183fb2bdf4dc842",
+            "bytes": 75918
+          }
         ]
       }
     },
@@ -231,6 +251,35 @@
             "caption": "Edit the title, alt text and description before exporting the listing.",
             "sha256": "7ba3bef6bf830df20fd2aa4bc1906b5990a7590fbfd8c931b1d3f8614e678b73",
             "bytes": 17456
+          }
+        ],
+        "0.4.0": [
+          {
+            "path": "/mini-apps/cove/product-image-studio/0.4.0/studio-835e33b9650c.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "An amber bottle on a sunlit backdrop with framing and lighting controls.",
+            "caption": "Choose the lighting and frame the product for a square, portrait or wide image.",
+            "sha256": "835e33b9650c66951eb9791b902e42182b48839199ceac2ecfdcbcf00e7b4f4e",
+            "bytes": 81710
+          },
+          {
+            "path": "/mini-apps/cove/product-image-studio/0.4.0/comparison-584341a86a0a.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "A split view compares a bottle on transparent and dark studio backgrounds.",
+            "caption": "Drag the divider to compare the original photo and the edited scene.",
+            "sha256": "584341a86a0add5b272b6084c39b8cecf3992bfe6eaaebd6c2c2de470ec88e11",
+            "bytes": 95496
+          },
+          {
+            "path": "/mini-apps/cove/product-image-studio/0.4.0/listing-4b5c1ca20ea2.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "Product details, an amber bottle and editable listing copy.",
+            "caption": "Check the title, description and alternative text against the product.",
+            "sha256": "4b5c1ca20ea25d83cef26cff0097a77478c4b3711e1de942c251df57034bb856",
+            "bytes": 69234
           }
         ]
       }
@@ -284,6 +333,35 @@
             "sha256": "c313713e27736f8f28013923c5a8fb45124f9cd1e8072a08b7fa32041c478307",
             "bytes": 6916
           }
+        ],
+        "0.4.0": [
+          {
+            "path": "/mini-apps/cove/interview-notes/0.4.0/interview-e54c136dc001.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "A bakery interview with a highlighted quote and an action to review.",
+            "caption": "Follow a quote back to the exact words in the transcript.",
+            "sha256": "e54c136dc00122d522777be6fc97b0890a4ea088f7d88f80aa2f0be1ef1d37d7",
+            "bytes": 108710
+          },
+          {
+            "path": "/mini-apps/cove/interview-notes/0.4.0/reading-84e8a7f74e60.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "A focused transcript with a speaker timeline and a highlighted passage.",
+            "caption": "Hide the sidebars to concentrate on the conversation.",
+            "sha256": "84e8a7f74e60c2d9c382ee5e59c76af594bb8cc699ae5810c96ac099e3511dd0",
+            "bytes": 67420
+          },
+          {
+            "path": "/mini-apps/cove/interview-notes/0.4.0/review-5fae417b77cf.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "An action review with a source sentence, owner and due date.",
+            "caption": "Check the original commitment before confirming the next step.",
+            "sha256": "5fae417b77cf3e62a1d6b613fa7e8c35c3fa425492f652ef35f49df22b57754f",
+            "bytes": 83594
+          }
         ]
       }
     },
@@ -315,6 +393,26 @@
             "caption": "Check the scaled ingredients and select a cooking step to hear it aloud.",
             "sha256": "e4dad4fa50fb9a4f9878b2431fe52960e2b128ed0bdb0f2d39bc7d9cca4e81aa",
             "bytes": 20454
+          }
+        ],
+        "0.3.0": [
+          {
+            "path": "/mini-apps/cove/recipe-prep/0.3.0/recipe-43d968b5836e.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "A two-serving cherry tomato pasta recipe with an illustrated tomato.",
+            "caption": "Adjust servings and keep the ingredients beside the method.",
+            "sha256": "43d968b5836e59fc86912bb7b58fbf33c3c18dabde617e628e8bc3fef977781f",
+            "bytes": 137128
+          },
+          {
+            "path": "/mini-apps/cove/recipe-prep/0.3.0/cooking-7245ab8ad2b6.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "The second cooking step with a five-minute visual timer.",
+            "caption": "Follow one step at a time and listen to it on your device.",
+            "sha256": "7245ab8ad2b6f1ffa10f2734122effb535100f2ab37263a32d64f24b4fb8414d",
+            "bytes": 68798
           }
         ]
       }
@@ -5272,72 +5370,37 @@
         }
       }
     },
-    "cove/encore": {
+    "cove/rowfold": {
       "screenshots": {
-        "1.3.0": [
+        "0.11.0": [
           {
-            "path": "/mini-apps/cove/encore/1.3.0/street-c4276fd73d0c.webp",
-            "width": 1840,
-            "height": 1035,
-            "alt": "The lights are on at Little Ember beside a visit note about butter-roasted squash.",
-            "caption": "Walk the miniature street at dusk",
-            "sha256": "c4276fd73d0c6191797a597c472013d389a33f80ec0f4829f3223cd256096459",
-            "bytes": 289652
+            "path": "/mini-apps/cove/rowfold/0.11.0/ranking-4d74fc627178.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "Six books ranked by price, shipping and rating.",
+            "caption": "See which factors put a book ahead of the runner-up.",
+            "sha256": "4d74fc62717883cfc1fceeb27789e738169523a45f6c9a971c9d0561c0939a68",
+            "bytes": 78914
           },
           {
-            "path": "/mini-apps/cove/encore/1.3.0/specials-9bac2ea0f711.webp",
-            "width": 1840,
-            "height": 1035,
-            "alt": "The specials menu shows steamed dumplings, blueberry pancakes, a berry parfait and steak with rosemary.",
-            "caption": "Browse the second dish from each shop",
-            "sha256": "9bac2ea0f7119272671afd5be4b3f21b5b427e4371aa3bbf202fe7ad4c3ef84b",
-            "bytes": 158352
+            "path": "/mini-apps/cove/rowfold/0.11.0/shortlist-0118597592e4.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "Three books compared with shipping included.",
+            "caption": "Compare the delivered price and show only the differences.",
+            "sha256": "0118597592e49aaed9003ba6923c79bcf3deb889b66b1f5a954c28468b0ac0e9",
+            "bytes": 65822
           },
           {
-            "path": "/mini-apps/cove/encore/1.3.0/pancakes-8996185126cc.webp",
-            "width": 1840,
-            "height": 1035,
-            "alt": "A stack of pancakes on red gingham with six table surfaces and six lighting presets.",
-            "caption": "Set the table for blueberry pancakes",
-            "sha256": "8996185126ccb80cdc65aed0d0abf29733f92934030c2601e7c015b3b1d9bbde",
-            "bytes": 130896
-          },
-          {
-            "path": "/mini-apps/cove/encore/1.3.0/passport-e14ea58a80b0.webp",
-            "width": 1840,
-            "height": 1035,
-            "alt": "The sample passport shows twelve illustrated stamps, visit counts and spending.",
-            "caption": "Collect a stamp for every style of restaurant",
-            "sha256": "e14ea58a80b0c0d5e2c63372b793863a3e476f371384a2a8980504252d7c4a9f",
-            "bytes": 128422
-          },
-          {
-            "path": "/mini-apps/cove/encore/1.3.0/friends-5c10f60134a5.webp",
-            "width": 1840,
-            "height": 1035,
-            "alt": "The Friends face-off compares Little Ember and Steam House on the sample street.",
-            "caption": "Pick a favorite for dinner with friends",
-            "sha256": "5c10f60134a5d0dd0104c300d380e00771fec21a1771bb49edfb3891acd533eb",
-            "bytes": 296014
+            "path": "/mini-apps/cove/rowfold/0.11.0/scenarios-c492f3873cae.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "Three alternative rankings for the same six books.",
+            "caption": "Try prioritizing price, shipping or rating before applying a change.",
+            "sha256": "c492f3873cae93ac82f8173e0c70a72b9aa5f461df178aa478e1a1084596d825",
+            "bytes": 79356
           }
         ]
-      },
-      "cover": {
-        "path": "/mini-apps/cove/encore/1.3.0/cover-943b6ef55c9b.webp",
-        "width": 1800,
-        "height": 975,
-        "alt": "The Encore title above a miniature street of glowing restaurants at dusk.",
-        "sha256": "943b6ef55c9be284a4fc31220c1fa196b4af447f7b51741604d76fc942a7624b",
-        "bytes": 247630
-      },
-      "videos": {
-        "1.3.0": {
-          "path": "/mini-apps/cove/encore/1.3.0/demo-52c08d82810c.mp4",
-          "alt": "Walk to Field Day, turn a plate of blueberry pancakes, adjust the light and open the sample passport.",
-          "caption": "From a bakery window to the breakfast table",
-          "sha256": "52c08d82810c3f4ebd75d10308d9c783b7ec63d53a22b63fbb762b6586cc55fe",
-          "bytes": 2692630
-        }
       }
     },
     "cove/shoal": {
@@ -5405,6 +5468,74 @@
           "caption": "Swim through a reef from a fish’s point of view",
           "sha256": "8dc5fdca991bbf7f960b524dc75dd376e85dc22dfbd0893f028f7144e0c34a06",
           "bytes": 2805086
+        }
+      }
+    },
+    "cove/encore": {
+      "screenshots": {
+        "1.3.0": [
+          {
+            "path": "/mini-apps/cove/encore/1.3.0/street-c4276fd73d0c.webp",
+            "width": 1840,
+            "height": 1035,
+            "alt": "The lights are on at Little Ember beside a visit note about butter-roasted squash.",
+            "caption": "Walk the miniature street at dusk",
+            "sha256": "c4276fd73d0c6191797a597c472013d389a33f80ec0f4829f3223cd256096459",
+            "bytes": 289652
+          },
+          {
+            "path": "/mini-apps/cove/encore/1.3.0/specials-9bac2ea0f711.webp",
+            "width": 1840,
+            "height": 1035,
+            "alt": "The specials menu shows steamed dumplings, blueberry pancakes, a berry parfait and steak with rosemary.",
+            "caption": "Browse the second dish from each shop",
+            "sha256": "9bac2ea0f7119272671afd5be4b3f21b5b427e4371aa3bbf202fe7ad4c3ef84b",
+            "bytes": 158352
+          },
+          {
+            "path": "/mini-apps/cove/encore/1.3.0/pancakes-8996185126cc.webp",
+            "width": 1840,
+            "height": 1035,
+            "alt": "A stack of pancakes on red gingham with six table surfaces and six lighting presets.",
+            "caption": "Set the table for blueberry pancakes",
+            "sha256": "8996185126ccb80cdc65aed0d0abf29733f92934030c2601e7c015b3b1d9bbde",
+            "bytes": 130896
+          },
+          {
+            "path": "/mini-apps/cove/encore/1.3.0/passport-e14ea58a80b0.webp",
+            "width": 1840,
+            "height": 1035,
+            "alt": "The sample passport shows twelve illustrated stamps, visit counts and spending.",
+            "caption": "Collect a stamp for every style of restaurant",
+            "sha256": "e14ea58a80b0c0d5e2c63372b793863a3e476f371384a2a8980504252d7c4a9f",
+            "bytes": 128422
+          },
+          {
+            "path": "/mini-apps/cove/encore/1.3.0/friends-5c10f60134a5.webp",
+            "width": 1840,
+            "height": 1035,
+            "alt": "The Friends face-off compares Little Ember and Steam House on the sample street.",
+            "caption": "Pick a favorite for dinner with friends",
+            "sha256": "5c10f60134a5d0dd0104c300d380e00771fec21a1771bb49edfb3891acd533eb",
+            "bytes": 296014
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/encore/1.3.0/cover-943b6ef55c9b.webp",
+        "width": 1800,
+        "height": 975,
+        "alt": "The Encore title above a miniature street of glowing restaurants at dusk.",
+        "sha256": "943b6ef55c9be284a4fc31220c1fa196b4af447f7b51741604d76fc942a7624b",
+        "bytes": 247630
+      },
+      "videos": {
+        "1.3.0": {
+          "path": "/mini-apps/cove/encore/1.3.0/demo-52c08d82810c.mp4",
+          "alt": "Walk to Field Day, turn a plate of blueberry pancakes, adjust the light and open the sample passport.",
+          "caption": "From a bakery window to the breakfast table",
+          "sha256": "52c08d82810c3f4ebd75d10308d9c783b7ec63d53a22b63fbb762b6586cc55fe",
+          "bytes": 2692630
         }
       }
     }

@@ -1,0 +1,344 @@
+:root {
+  color-scheme: light;
+  --paper:#fcf6e6; --ink:#262a1e; --muted:#716958; --line:#d8c7aa; --print:#aa2d1a;
+  --green:#31583c; --light:#fffbf1; --wash:#f2e8ce; --stroke:#bcab8c; --surface:var(--paper);
+  --cover:#9f291f; --cream:#fff0cc; --accent:var(--print); --tomato:#b52d19;
+  --serif:Georgia,"Songti SC",serif;
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+:root[data-cove-theme="dark"] {
+  color-scheme:dark;
+  --paper:#26231e; --ink:#fff2d7; --muted:#cac1ac; --line:#584d3f; --print:#ff9576;
+  --green:#b8d7a3; --light:#342f27; --wash:#3a3329; --stroke:#8d7c62; --cover:#76251f;
+  --tomato:#b62f1d;
+}
+* {box-sizing:border-box}
+[hidden],.symbols {display:none!important}
+body {margin:0; background:var(--paper); color:var(--ink); overflow-wrap:anywhere}
+h1,h2,h3,p,ul,ol {margin:0; padding:0}
+h1,h2,h3,#instruction {font:italic bold 2.1rem/1.15 var(--serif); letter-spacing:-.045em; text-wrap:balance}
+ul,ol {list-style:none}
+button,input,textarea {font:inherit; color:inherit; min-width:0}
+button {
+  display:inline-flex; align-items:center; justify-content:center; gap:.55rem; max-width:100%; min-height:2.8rem;
+  font-size:.94rem; font-weight:560; line-height:1.2; cursor:pointer; background:transparent;
+  border:1px solid var(--stroke); border-radius:2rem; padding:.6rem 1.1rem;
+  transition:background .14s, border-color .14s;
+}
+button svg {width:1.26rem; height:1.26rem; stroke:currentColor; stroke-linejoin:round; stroke-linecap:round; stroke-width:1.75; fill:none; flex:none}
+button:hover:enabled {color:var(--print); border-color:var(--print); background:var(--wash)}
+button.primary {color:#fffaf0; background:var(--tomato); border-color:var(--tomato)}
+button.primary:hover:enabled {background:#922319; border-color:#922319; color:white}
+button:disabled {opacity:.55; cursor:default}
+.row,.tools,nav,header,#incoming {display:flex; flex-wrap:wrap; gap:.75rem; align-items:center}
+.row,header,#incoming {justify-content:space-between}
+main {display:grid; grid-template-columns:clamp(14.3rem,19vw,18rem) minmax(0,1fr); min-height:100vh}
+aside {
+  min-width:0; display:flex; flex-direction:column; color:var(--cream); background:var(--cover);
+  padding:2.5rem clamp(1rem,1.8vw,2rem) 0; --cv-brand:var(--cream);
+  box-shadow:inset -1px 0 #59200c66;
+}
+h1 {font-size:clamp(2.18rem,2.95vw,2.8rem); text-align:center; letter-spacing:-.07em; white-space:nowrap}
+h1 em {font-weight:400}
+#new {background:var(--cream); color:#7b2115; width:100%; margin:1.8rem 0 2.6rem; font-weight:650}
+#new:hover:enabled {background:#fffdf4}
+aside h2,.eyebrow {font:700 .73rem/1.4 -apple-system,BlinkMacSystemFont,sans-serif; letter-spacing:.15em; text-transform:uppercase}
+aside h2 {display:flex; gap:1rem; align-items:center; margin-bottom:.9rem; color:#ffe3b2}
+aside h2:after {content:""; height:1px; flex:1; background:currentColor; opacity:.6}
+#picker {display:none}
+#saved {display:grid; grid-template-columns:minmax(0,1fr)}
+#saved button,#review,#picker {border:none; color:inherit; border-radius:0}
+#saved button {
+  position:relative; display:block; width:100%; padding:1rem .25rem 1rem 1.15rem;
+  text-align:left; border-bottom:1px solid #ffdfa337; font:1.18rem/1.25 var(--serif); overflow-wrap:anywhere;
+}
+#saved small {display:block; margin-top:.35rem; font:400 .77rem/1.5 -apple-system,BlinkMacSystemFont,sans-serif; color:#ffddb0}
+#saved button[aria-current="true"] {color:white; font-weight:bold}
+#saved button[aria-current="true"]::before {content:""; transform:rotate(45deg); width:.47rem; height:.47rem; background:var(--cream); position:absolute; left:.05rem; top:1.54rem}
+#review {padding:0 .1rem; margin:1.2rem 0 .5rem; font-size:.9rem}
+aside :is(button,#saved button,#review,#picker):hover:enabled {background:#ffdda417; color:white}
+.engraving {width:100%; max-width:17rem; display:block; align-self:center; margin-top:auto; padding-top:2rem; opacity:.76}
+.desk {min-width:0; width:100%; max-width:83rem; margin-inline:auto; padding-inline:clamp(1.4rem,4.1vw,4.5rem); padding-bottom:2.7rem}
+header {min-height:5rem; border-bottom:1px solid var(--stroke); gap:.85rem; padding:.78rem 0}
+header button {border:none; padding:.25rem .32rem; border-radius:0; min-height:2.5rem; font-size:.92rem}
+nav {gap:clamp(.6rem,1.4vw,1.6rem)}
+nav button {position:relative; font-size:1rem; font-weight:600}
+nav button[aria-pressed="true"] {color:var(--print)}
+nav button[aria-pressed="true"]:after {content:""; position:absolute; height:3px; background:currentColor; bottom:-1.25rem; left:0; right:0}
+header button:hover:enabled {background:none; color:var(--print)}
+#recipe-tools {gap:.6rem; color:var(--muted)}
+#recipe-tools button {font-size:.86rem}
+#recipe-tools svg {width:1.13rem; height:1.13rem}
+#remaining {background:var(--green); color:var(--paper); padding:.12rem .34rem; border-radius:2rem; font:650 .74rem/1.15 system-ui}
+.status:not(:empty),#incoming {padding:.7rem 1rem; background:var(--wash); border-left:3px solid var(--green); color:var(--green); font-size:.91rem; margin-top:1rem}
+.status[data-error="true"] {color:var(--print); border-color:var(--print)}
+.hero {display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); gap:1rem; align-items:center; padding:clamp(1.65rem,2.15vw,2.5rem) 0}
+.eyebrow {display:flex; gap:.6rem; align-items:center; color:var(--print)}
+.eyebrow svg {width:2.15rem; height:1.15rem}
+#name {
+  font-size:clamp(3.1rem,5.35vw,5.7rem); line-height:.99; margin:1rem 0 1.6rem; padding-right:.07em;
+  font-kerning:normal; letter-spacing:-.059em;
+}
+#art {width:100%; height:auto; display:block; transform:rotate(-3deg)}
+.portions {gap:.9rem}
+#yield-label {font-weight:600; font-size:1.04rem}
+.stepper {display:inline-flex; border:1px solid var(--stroke); border-radius:3rem; align-items:center; padding:3px; background:var(--light)}
+.stepper button,.stepper input {min-height:2.1rem; width:2.1rem; padding:0; color:var(--print); font-size:1.3rem; border:0; text-align:center; background:none}
+.stepper input {width:3.3rem; font-size:1.15rem; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums}
+#restore-yield {text-decoration:underline; text-underline-offset:.24rem; color:var(--print); border:none; font-size:.87rem; padding:.5rem 0}
+.actions {margin-top:1.25rem; gap:.62rem}
+.actions button {min-height:3.04rem; padding-inline:1.26rem}
+#basket {border-color:var(--ink)}
+#basket:hover {border-color:var(--print)}
+.spread {
+  display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.42fr);
+  gap:clamp(2rem,5vw,5rem); position:relative; border-top:4px double var(--print);
+  padding:1.18rem 0 1rem; border-bottom:1px solid var(--stroke);
+}
+.spread::before {content:""; width:.6rem; height:.6rem; position:absolute; left:50%; top:-.52rem; background:var(--print); transform:rotate(45deg); border:1px solid var(--paper); outline:4px solid var(--paper)}
+h3 {font-size:clamp(1.75rem,2.48vw,2.56rem); color:var(--print); margin-bottom:.58rem}
+h3 span {font:500 .86rem/1.1 -apple-system,BlinkMacSystemFont,sans-serif; vertical-align:super; color:var(--print); letter-spacing:0; margin-left:.08rem}
+ul li {display:flex; gap:.7rem; align-items:baseline; padding:.52rem 0; font-size:1.04rem}
+ul li span {min-width:0; order:0}
+ul li strong {min-width:0; order:2; color:var(--green); text-align:right; font-weight:630; max-width:52%; font-variant-numeric:tabular-nums}
+:is(#scaled,#cook-ingredients) li:before {content:""; flex:1; min-width:.45rem; order:1; border-bottom:2px dotted var(--stroke); margin-bottom:.28em; align-self:flex-end}
+ol {counter-reset:step}
+ol button {
+  border:0; background:none; text-align:left; border-radius:.35rem; font:1.14rem/1.52 var(--serif);
+  padding:.36rem 0 .72rem; gap:1.1rem; align-items:baseline; justify-content:flex-start; width:100%;
+}
+ol button:before {counter-increment:step; content:counter(step,decimal-leading-zero); font:italic 1.6rem/1 var(--serif); color:var(--print); width:2rem; flex:none; white-space:nowrap}
+ol button:hover:enabled {background:none}
+.hint {font-size:.89rem; line-height:1.55; color:var(--muted); margin-top:.55rem}
+[data-scaling] {margin-bottom:.7rem}
+section:not(#recipe) {padding-top:clamp(1.5rem,3.2vw,3rem)}
+section:not(#recipe) h2 {font-size:clamp(2rem,4.2vw,4.8rem); text-wrap:pretty}
+section:not(#recipe) .eyebrow {margin-bottom:.9rem}
+details {margin:1.6rem 0; padding:1.25rem 1.4rem; background:var(--wash); border:1px solid var(--line)}
+summary {font-size:1rem; color:var(--green); font-weight:650}
+#editor label {display:grid; gap:.55rem; min-width:0; font:italic bold 1.28rem/1.3 var(--serif); color:var(--print)}
+#editor input,#editor textarea {min-width:0; width:100%; resize:vertical; font:1.05rem/1.6 system-ui; border:1px solid var(--stroke); padding:.68rem .87rem; background:var(--light); border-radius:.3rem; color:var(--ink)}
+#editor details .tools,#editor details label {margin-top:1rem}
+#editor details textarea {height:7rem}
+#extract {background:var(--green); color:var(--paper)}
+.editor-data,.fields {display:grid; align-items:start; gap:1.4rem; grid-template-columns:repeat(2,minmax(0,1fr))}
+.fields {grid-template-columns:minmax(0,1fr) 10.75rem}
+.editor-data .tools,.fields {grid-column:1/-1}
+progress {width:100%; margin-top:1rem}
+#instruction {font-size:clamp(2.15rem,3.4vw,3.7rem); font-weight:400; line-height:1.2; padding:2rem 0; text-wrap:pretty}
+#voice {gap:.21rem}
+#voice button {padding:.4rem .65rem; font-size:.9rem; border-color:transparent}
+#voice button[aria-pressed="true"] {background:var(--wash); color:var(--green)}
+.turn {margin:1.6rem 0; border-top:3px double var(--print); padding-top:1.4rem}
+.turn button {padding:.88rem 1.32rem; font-size:1rem}
+#selected-recipes {margin:1.3rem 0 2rem}
+#basket-empty {margin:1.6rem 0}
+#selected-recipes button {background:var(--wash); color:var(--green); border-color:var(--line)}
+#selected-recipes button::after {content:"×"; font-size:1.2rem}
+#shopping {margin-top:1rem}
+#shopping li {padding:0}
+#shopping button {display:flex; width:100%; border:none; border-bottom:1px solid var(--line); border-radius:0; text-align:left; padding:1rem .25rem; font-size:1.11rem; gap:.9rem; font-weight:400}
+#shopping button span {flex:1}
+#shopping button:before {content:""; display:grid; place-content:center; border:1.5px solid var(--muted); width:1.38rem; height:1.38rem; border-radius:50%; flex:none}
+#shopping [aria-checked=true]:before {content:"✓"; color:var(--paper); background:var(--green); border-color:var(--green)}
+#shopping [aria-checked=true] span {text-decoration:line-through; color:var(--muted)}
+#checked {color:var(--green); font-weight:620}
+.foot {margin-top:1.5rem}
+@media(max-width:1100px) {
+  .desk {padding-inline:2rem}
+  #recipe-tools {gap:.25rem}
+  #recipe-tools button {font-size:.82rem}
+  nav {gap:.6rem}
+  .actions button {padding-inline:.9rem}
+  .spread {gap:2rem}
+}
+@media(max-width:980px) {
+  main {display:block}
+  aside {display:flex; flex-flow:row wrap; gap:.75rem; align-items:center; padding:.95rem 1.5rem}
+  .mast {display:contents}
+  h1 {font-size:2rem; margin-right:auto}
+  aside h2,.engraving,#saved {display:none}
+  #new {width:auto; order:3; margin:0}
+  #picker {display:inline-flex}
+  #picker::after {content:""; width:.38rem; height:.38rem; border-bottom:1.5px solid; border-right:1.5px solid; transform:rotate(45deg); margin-left:.25rem}
+  #picker[aria-expanded="true"]::after {transform:rotate(225deg)}
+  #picker[aria-expanded="true"] + #saved {display:grid; order:4; width:100%; margin-bottom:.5rem}
+  #review {margin:0}
+  #name {font-size:clamp(3rem,6.6vw,4rem)}
+}
+@media(max-width:740px) {
+  header {padding:.35rem 0; justify-content:center; gap:.1rem}
+  nav {width:100%; justify-content:space-between; border-bottom:1px solid var(--line)}
+  nav button {flex:auto; height:3rem}
+  nav button[aria-pressed="true"]:after {bottom:-1px}
+  .desk {padding-inline:1.25rem}
+  .hero {padding:1.7rem 0; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+  #name {font-size:clamp(2.45rem,7vw,3.4rem)}
+  #recipe-tools {width:100%; justify-content:space-between}
+  .spread,.editor-data {grid-template-columns:minmax(0,1fr)}
+  .spread {gap:1.7rem}
+  .actions {grid-column:1/-1; margin-top:.4rem}
+  .lead {display:contents}
+  .hero .eyebrow {grid-area:1 / 1}
+  #name {grid-area:2 / 1; margin:0}
+  #art {grid-area:1 / 2 / span 2}
+  .portions {grid-column:1/-1; margin-top:.5rem}
+  .editor-data {gap:1rem}
+  .mast {display:flex; justify-content:space-between; width:100%; gap:.5rem; align-items:center}
+  aside {padding:.8rem 1.15rem .3rem; gap:0}
+  #picker {padding:0; margin-right:auto}
+}
+@media(max-width:480px) {
+  .desk {padding-inline:1rem}
+  h1 {font-size:1.8rem}
+  #new {padding:.52rem .77rem; min-height:2.42rem}
+  nav {gap:.25rem}
+  nav button {font-size:.9rem; gap:.32rem; padding:.15rem}
+  nav button svg {width:1rem}
+  #recipe-tools button {font-size:.77rem; gap:.23rem; padding:.12rem 0}
+  #recipe-tools button svg {display:none}
+  .hero {gap:.95rem .35rem}
+  #name {font-size:2.13rem}
+  .eyebrow {letter-spacing:.08em; font-size:.68rem}
+  .eyebrow svg {width:1.3rem}
+  #art {width:106%; margin-left:-4%}
+  .actions {gap:.4rem}
+  .actions button {padding-inline:.74rem; font-size:.87rem; gap:.4rem; flex:auto}
+  .actions button svg {width:1.05rem}
+  .fields {grid-template-columns:1fr}
+  details {padding:.9rem}
+  .spread {padding-top:1.35rem}
+  .portions {gap:.65rem}
+  #yield-label {font-size:.95rem}
+  .stepper input {width:2.8rem}
+  #voice button {padding-inline:.45rem}
+}
+@media(max-width:365px) {
+  .actions button svg {display:none}
+  .actions button {padding-inline:.54rem}
+  #name {font-size:1.95rem}
+  .eyebrow svg {display:none}
+}
+@media(prefers-reduced-motion:reduce){button {transition:none}}
+
+/* A week folded into the recipe page. */
+.url-row {display:flex; gap:1rem; align-items:flex-end; flex-wrap:wrap}
+.url-row label {flex:1 1 15rem}
+.url-row button {min-height:3rem}
+#planner {border-top:1px solid var(--line); padding:1rem 0}
+.week-bar {display:flex; flex-wrap:wrap; gap:clamp(.5rem,1.5vw,2rem); align-items:center}
+.week-title {text-align:center}
+.week-title h3 {color:var(--green); margin-bottom:.06rem; font-size:1.56rem}
+.dates {display:flex; gap:.1rem; align-items:center; justify-content:center}
+.dates button {font:1.35rem/1 var(--serif); padding:0 0 .2rem; border:0; min-height:1.65rem; min-width:1.65rem; color:var(--green)}
+#range {font-size:.76rem; font-weight:560; color:var(--muted)}
+#week-days {display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); flex:1 1 18rem; gap:.18rem}
+#week-days button {display:flex; position:relative; flex-direction:column; gap:.2rem; border:0; border-radius:.4rem; padding:.4rem .15rem; font:1.44rem/1 var(--serif); font-variant-numeric:lining-nums}
+#week-days button small {font:600 .73rem/1.1 system-ui; color:var(--muted)}
+#week-days button[aria-current=date] {color:var(--print); background:var(--wash); font-weight:bold}
+#week-days [data-planned=true]::after {content:""; border-radius:100%; background:var(--green); position:absolute; bottom:-.28rem; width:.42rem; height:.42rem}
+#week-days button[aria-pressed=true] {background:var(--green); color:var(--paper)}
+#week-days button[aria-pressed=true] small {color:inherit}
+#pick-hint {font:italic 1.03rem/1.36 var(--serif); max-width:9.7rem; color:var(--muted); text-align:center; text-wrap:balance}
+#shop-week {color:var(--green); border-color:var(--green)}
+#day-info {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; margin-top:1.25rem; padding:1rem; background:var(--wash)}
+#day-meal {font:1.32rem/1.32 var(--serif); margin-top:.25rem}
+#day-info .tools {gap:.5rem}
+
+/* Kitchen spread. */
+body[data-view="cooking"] main {display:block; border-top:.75rem solid var(--cover)}
+body[data-view="cooking"] aside {display:none}
+body[data-view="cooking"] header {min-height:4rem; justify-content:center}
+body[data-view="cooking"] nav button[aria-pressed="true"]:after {bottom:-.8rem}
+#sheet #cooking {padding-top:1.5rem}
+.kitchen-title {border-bottom:4px double var(--print); padding-bottom:1.2rem; gap:.6rem}
+#cook-title {font:italic bold clamp(1.4rem,2.5vw,2.4rem)/1.2 var(--serif); letter-spacing:-.045em}
+.kitchen {display:grid; grid-template-columns:minmax(0,1fr) minmax(19rem,30%); column-gap:clamp(2rem,5vw,6rem); align-items:start; padding-top:2rem}
+.station {grid-area:1 / 2 / 3}
+#sheet #step-count {font-size:clamp(1.8rem,3.4vw,3.4rem); color:var(--print)}
+#cook-yield {color:var(--green); font-weight:600}
+#instruction {font-size:clamp(2rem,3.55vw,3.45rem); min-height:4.9em; display:flex; align-items:center; line-height:1.26; padding:1.45rem .1em 1.45rem 0; letter-spacing:-.033em}
+#mentions {margin-block:.75rem 1.35rem}
+#mentions .eyebrow {margin-bottom:.55rem; color:var(--green); font-size:.7rem}
+#step-food {display:flex; gap:.5rem; flex-wrap:wrap}
+#step-food li {background:var(--wash); border-radius:.25rem; padding:.45rem .68rem; font-size:.94rem}
+#step-food strong {max-width:none}
+#step-food li {max-width:100%}
+#speech {margin-top:1.6rem; gap:.45rem}
+#speech button {padding-inline:.88rem}
+#auto-read::before {content:""; width:.54rem; height:.54rem; border:1px solid; border-radius:50%}
+#auto-read[aria-pressed=true] {background:var(--green); border-color:var(--green); color:var(--paper)}
+#auto-read[aria-pressed=true]::before {background:currentColor}
+#voice {gap:0}
+#voice button {font-size:.82rem; padding-inline:.58rem; font-weight:650}
+.turn {align-self:end; margin:1.7rem 0 0; padding-top:1.3rem}
+.turn button {min-height:3.85rem; min-width:min(42%,12rem); font-size:1.18rem}
+#next {margin-left:auto}
+.timer-pad {position:relative; padding:1.45rem; border:1px solid var(--line); outline:1px solid var(--line); outline-offset:-.37rem; background:var(--light)}
+.timer-pad img {position:absolute; top:.25rem; right:1rem; width:5.4rem}
+#sheet .timer-pad .eyebrow {margin-bottom:1.65rem; font-size:.8rem}
+.timer-pad svg {stroke:currentColor; fill:none; stroke-width:1.65; width:1.42rem; height:1.42rem}
+.timer-set {display:flex; align-items:center; gap:.33rem}
+.timer-set label {display:flex; white-space:nowrap; min-width:0; align-items:center; flex:1; gap:.18rem; font-size:.8rem; color:var(--muted)}
+.timer-set input {width:100%; max-width:4rem; background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:.25rem; text-align:center; line-height:1.62; font-size:1.42rem; font-weight:600; font-variant-numeric:tabular-nums; padding:.2rem 0}
+#start-timer {margin-left:.32rem; padding-inline:1rem; background:var(--green); color:var(--paper); border-color:var(--green)}
+#start-timer:hover:enabled {opacity:.84}
+.timer-pad .hint {font-size:.8rem; margin-top:.75rem}
+#pantry {border:0; background:none; padding:0; margin:1.5rem 0 0}
+#pantry summary {font:italic bold 1.42rem/1.4 var(--serif); margin-bottom:.48rem}
+#timer-jump {position:fixed; top:.75rem; right:.75rem; z-index:3; box-shadow:0 3px 15px #3517083b}
+#timer-tray {border-bottom:1px solid var(--line); padding:1rem 0}
+#timers {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr)); gap:.6rem; margin-top:.46rem}
+.timer {display:flex; gap:.65rem; background:var(--wash); border-left:3px solid var(--green); align-items:center; padding:.4rem .82rem; flex-wrap:wrap}
+.timer span {flex:1 1 8rem}
+.timer strong {font-size:1.48rem; color:var(--green); font-variant-numeric:tabular-nums}
+.timer button {padding:.38rem .6rem; min-height:2.4rem}
+.timer[data-done=true] {border-color:var(--print)}
+.timer[data-done=true] strong {color:var(--print)}
+#timer-alert {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+@media(max-width:840px) {
+  .kitchen {display:flex; flex-direction:column; align-items:stretch; padding-top:1.4rem}
+  .turn {order:1; align-self:stretch; position:sticky; bottom:0; z-index:1; background:var(--paper); margin-top:1.15rem; padding:.75rem 0}
+  .station {order:2; margin-top:1rem}
+  #pantry {margin-top:1rem}
+  #speech {margin-top:1.25rem}
+  #instruction {min-height:0; font-size:clamp(1.82rem,5.9vw,2.8rem)}
+}
+@media(max-width:740px) {
+  #planner {padding:.9rem 0}
+  .week-title {display:flex; gap:.5rem; justify-content:space-between; align-items:center; flex:1 1 100%}
+  .week-title h3 {font-size:1.44rem}
+  .dates {gap:.3rem}
+  .dates button {min-width:2.1rem; min-height:2rem; font-size:1.7rem}
+  #week-days {flex:1 1 100%}
+  #week-days button {font-size:1.23rem}
+  #pick-hint {font-size:.96rem; max-width:none; flex:1 1 100%; margin-top:.2rem}
+  #shop-week {margin:.32rem auto 0}
+  body[data-view="cooking"] header {min-height:0; padding:0; border:0}
+  body[data-view="cooking"] nav button[aria-pressed="true"]:after {bottom:-1px}
+  #sheet #cooking {padding-top:.9rem}
+  .kitchen-title {padding-bottom:.84rem}
+  #cook-title {flex:1 1 9rem; font-size:1.34rem}
+  #close-cook {padding-inline:.7rem; font-size:.82rem}
+  .kitchen {padding-top:1rem}
+  #cook-yield {font-size:.85rem}
+  #sheet #step-count {font-size:1.8rem}
+  #instruction {padding-block:1rem}
+  #mentions {margin:.25rem 0 1rem}
+  #speech {gap:.36rem}
+  #speech button {font-size:.83rem; padding-inline:.78rem}
+  #voice button {padding-inline:.55rem; font-size:.77rem}
+  .turn button {font-size:1.1rem; padding-inline:1rem; min-width:45%; min-height:3.5rem}
+  .timer-pad {padding:1.2rem}
+  #step-food li {font-size:.84rem}
+}
+
+@media(min-width:841px) and (max-height:960px) {
+  body:has(#timer-tray:not([hidden])) .kitchen {padding-top:1.15rem}
+  body:has(#timer-tray:not([hidden])) #instruction {min-height:0; padding-block:1.1rem; font-size:clamp(1.75rem,3vw,2.95rem)}
+  body:has(#timer-tray:not([hidden])) .turn {padding-top:1rem; margin-top:1rem}
+  body:has(#timer-tray:not([hidden])) #speech {margin-top:.6rem}
+  body:has(#timer-tray:not([hidden])) .kitchen-title {padding-bottom:.8rem}
+  body:has(#timer-tray:not([hidden])) #sheet #cooking {padding-top:.85rem}
+  body:has(#timer-tray:not([hidden])) #mentions {margin-block:.55rem}
+}

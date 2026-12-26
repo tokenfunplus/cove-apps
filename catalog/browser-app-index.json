@@ -5163,6 +5163,79 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "interview-notes",
+        "name": "Interview Notes",
+        "description": "Read and clip exact passages, review timed transcripts, draft notes on device and track source-linked actions.",
+        "version": "0.4.0",
+        "min_host_version": "0.1.0-beta.28",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "files.save",
+          "files.open",
+          "speech.transcribe",
+          "local.segments"
+        ],
+        "actions": [
+          {
+            "name": "entries.recent",
+            "description": "Choose recent interview notes records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "entries.recent",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A bounded excerpt of a reviewed saved entry."
+            }
+          ]
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "suggestFor": [
+            "Organize this interview transcript into research notes.",
+            "Find key quotes from this interview."
+          ],
+          "accepts": [
+            "text/plain"
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Productivity",
+      "artwork": "interview-notes",
+      "features": [
+        "Import a transcript or transcribe a recording locally, then read by speaker.",
+        "Check excerpts against the original wording before confirming an action, owner or due date.",
+        "Export Markdown or choose which notes and quotes to share with Chat."
+      ],
+      "sections": [
+        "Transcript reader",
+        "Quotes and actions",
+        "Share excerpts"
+      ],
+      "download_url": "/apps/cove/interview-notes/0.4.0.coveapp",
+      "digest": "82ed338e6cac21634fbc0e1d8d47478d3127de7d4961a81cb9210d45be52a91c",
+      "source_digest": "a657e950de98a426cc5864f1978fc55b835045d52c57a1035e268f08c417e38a",
+      "bytes": 68586,
+      "package_blob_path": "mini-app-packages/cove/interview-notes/0.4.0/82ed338e6cac21634fbc0e1d8d47478d3127de7d4961a81cb9210d45be52a91c/0.4.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "japanese-review-book",
         "name": "Japanese Review Book",
         "description": "Turn study material into your own questions, review what is due, and keep your progress on this Mac.",
@@ -8616,6 +8689,78 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "product-image-studio",
+        "name": "Product Image Studio",
+        "description": "Style product photos, save editable projects and draft listings from verified details.",
+        "version": "0.4.0",
+        "min_host_version": "0.1.0-beta.28",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "camera.capture",
+          "chat.attach",
+          "files.save",
+          "images.removeBackground",
+          "images.recognize",
+          "local.cutout"
+        ],
+        "actions": [
+          {
+            "name": "entries.recent",
+            "description": "Choose recent product image studio records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "entries.recent",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A bounded excerpt of a reviewed saved entry."
+            }
+          ]
+        },
+        "views": {
+          "panel": "index.html",
+          "suggestFor": [
+            "Prepare product photos for an online store",
+            "Draft a product listing from these details"
+          ],
+          "accepts": [
+            "text/plain"
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Creativity",
+      "artwork": "product-image-studio",
+      "features": [
+        "Frame a product photo, remove its background and compare the edit with the original.",
+        "Save a local project to reopen photos, layout and copy together. Export images separately from database backups.",
+        "Draft a listing from verified product facts and export three image sizes."
+      ],
+      "sections": [
+        "Photo studio",
+        "Saved projects",
+        "Listing copy"
+      ],
+      "download_url": "/apps/cove/product-image-studio/0.4.0.coveapp",
+      "digest": "fff3658aa558629878149b60765c9b818b5a3466798bff6547f08e256903fc06",
+      "source_digest": "ba7a00ada4c176fdc5ad7c1abe90536154788790346b2d97c15de2b7c198509d",
+      "bytes": 70184,
+      "package_blob_path": "mini-app-packages/cove/product-image-studio/0.4.0/fff3658aa558629878149b60765c9b818b5a3466798bff6547f08e256903fc06/0.4.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "bookshelf",
         "app": "reading-inbox",
         "name": "Reading Inbox",
@@ -9451,6 +9596,121 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "receipt-ledger",
+        "name": "Receipt Ledger",
+        "description": "Scan and review receipts, track monthly totals per currency and export filtered expenses.",
+        "version": "0.5.0",
+        "min_host_version": "0.1.0-beta.28",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "files.save",
+          "files.open",
+          "images.extractText",
+          "camera.capture"
+        ],
+        "actions": [
+          {
+            "name": "entries.recent",
+            "description": "Choose recent receipt ledger records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "receipt.add",
+            "description": "Save a reviewed receipt",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "merchant": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "minLength": 1
+                },
+                "date": {
+                  "type": "string",
+                  "maxLength": 10,
+                  "minLength": 1
+                },
+                "amount": {
+                  "type": "string",
+                  "maxLength": 16,
+                  "minLength": 1
+                },
+                "currency": {
+                  "type": "string",
+                  "maxLength": 3,
+                  "minLength": 1
+                },
+                "category": {
+                  "type": "string",
+                  "maxLength": 70
+                },
+                "notes": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "required": [
+                "merchant",
+                "date",
+                "amount",
+                "currency"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "entries.recent",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A bounded excerpt of a reviewed saved entry."
+            }
+          ]
+        },
+        "views": {
+          "panel": "index.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Record an expense from this receipt.",
+            "Log a refund in my receipt ledger."
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Personal finance",
+      "artwork": "receipt-ledger",
+      "features": [
+        "Check a scanned receipt against its text and choose whether to keep the source on your Mac.",
+        "Attach a photo or save it to the inbox for later review.",
+        "Review purchases and refunds by currency, then export filtered receipts as CSV."
+      ],
+      "sections": [
+        "Review a receipt",
+        "Photo inbox",
+        "Monthly spending"
+      ],
+      "download_url": "/apps/cove/receipt-ledger/0.5.0.coveapp",
+      "digest": "b90af17679298846698c2603898764bf94a934fcbf309613726902fe93e7d5fb",
+      "source_digest": "ce198903ef34db747f3ecdf14dfedfca2c60aa5a882f8593ac01d8283999380f",
+      "bytes": 71730,
+      "package_blob_path": "mini-app-packages/cove/receipt-ledger/0.5.0/b90af17679298846698c2603898764bf94a934fcbf309613726902fe93e7d5fb/0.5.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "recipe-prep",
         "name": "Recipe Prep",
         "description": "Scale recipes, combine shopping lists, and hear the cooking step you select.",
@@ -9564,6 +9824,83 @@
       "source_digest": "0ec48d0de795917278b8b8abe46ed4c4d84da0b09d93d6c246ae985d5a80277d",
       "bytes": 46002,
       "package_blob_path": "mini-app-packages/cove/recipe-prep/0.1.1/7455d3e4d5ca10c10d8638fd1fd648a6ae11ebe9154ea837278e3a0b5ec585b9/0.1.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "recipe-prep",
+        "name": "Recipe Prep",
+        "description": "Plan meals, combine shopping lists and follow scaled recipes with kitchen timers and optional step narration.",
+        "version": "0.3.0",
+        "min_host_version": "0.1.0-beta.29",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "files.save",
+          "files.open",
+          "speech.speak",
+          "web.readPage"
+        ],
+        "actions": [
+          {
+            "name": "entries.recent",
+            "description": "Choose recent recipe prep records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "entries.recent",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A bounded excerpt of a reviewed saved entry."
+            }
+          ]
+        },
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ],
+        "views": {
+          "panel": "index.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Scale this recipe for six people.",
+            "Combine these ingredients into a shopping list.",
+            "Walk me through the recipe one step at a time."
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Lifestyle",
+      "artwork": "recipe-prep",
+      "features": [
+        "Paste a recipe or review the text of a public recipe page before importing it.",
+        "Plan meals for the week and combine matching ingredients in one shopping list.",
+        "Resume the last step with scaled servings, optional narration and visual timers. Keep the app open for timer alerts."
+      ],
+      "sections": [
+        "Recipe book",
+        "Weekly meal plan",
+        "Cooking mode"
+      ],
+      "download_url": "/apps/cove/recipe-prep/0.3.0.coveapp",
+      "digest": "9395ceb1de675a1270cfd69002b8b768f6be08fa9c75b5dca04c61e175f2f3dd",
+      "source_digest": "bbeb88d4f18ebde9cad049b291bcc7fcbc38b840336216db1d91c70d4f6f86d0",
+      "bytes": 71776,
+      "package_blob_path": "mini-app-packages/cove/recipe-prep/0.3.0/9395ceb1de675a1270cfd69002b8b768f6be08fa9c75b5dca04c61e175f2f3dd/0.3.0.coveapp"
     },
     {
       "manifest": {
@@ -10370,6 +10707,84 @@
       "source_digest": "0e74a387a7368907b9b6ff5b4428bcd80ae9e66299ab7acf4d19fcbb91c0cb5f",
       "bytes": 90779,
       "package_blob_path": "mini-app-packages/cove/rowfold/0.9.5/34cfaadc60bd54e3f09f6cca302c40c15a403144b9efc32ce530b2af74649f1f/0.9.5.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "rowfold",
+        "name": "Rowfold",
+        "description": "Rank web lists, Chat tables and scanned price sheets. Weigh trade-offs, check changes and share selected rows.",
+        "version": "0.11.0",
+        "min_host_version": "0.1.0-beta.28",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "files.open",
+          "files.save",
+          "chat.attach",
+          "local.table",
+          "images.extractText"
+        ],
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Compare these offers by price and rating.",
+            "Rank this list and make a shortlist.",
+            "比较这些选项的价格和评分。"
+          ]
+        },
+        "actions": [
+          {
+            "name": "tables.review",
+            "description": "Choose rows from the open comparison to discuss",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "tables.review",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A row of original values with its headers and source."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Productivity",
+      "artwork": "rowfold",
+      "features": [
+        "Import a list from Chat, open a CSV or TSV file, or review a scanned price sheet.",
+        "Compare up to three options side by side and check the price with shipping included.",
+        "Save weights and limits as scenarios to see how your top pick changes."
+      ],
+      "sections": [
+        "Import a table",
+        "Compare the shortlist",
+        "Save scenarios"
+      ],
+      "download_url": "/apps/cove/rowfold/0.11.0.coveapp",
+      "digest": "5cc0bbc179f43c0f5da6476507b9a3e2bbd05e4d5fb0978c1c77c2b9414786e7",
+      "source_digest": "62fe68b0a40fa1d26a85321c3029fe04ad595d6742caa2a85fd57ff03f7436a3",
+      "bytes": 105412,
+      "package_blob_path": "mini-app-packages/cove/rowfold/0.11.0/5cc0bbc179f43c0f5da6476507b9a3e2bbd05e4d5fb0978c1c77c2b9414786e7/0.11.0.coveapp"
     },
     {
       "manifest": {
