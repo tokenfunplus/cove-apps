@@ -4714,6 +4714,83 @@
           "bytes": 11313175
         }
       }
+    },
+    "cove/spring-journal": {
+      "screenshots": {
+        "0.3.1": [
+          {
+            "path": "/mini-apps/cove/spring-journal/0.3.1/meadow-fed6b1887ebf.webp",
+            "width": 1830,
+            "height": 1134,
+            "alt": "A Chinese journal open to a spring meadow, three illustrated entries and an April calendar.",
+            "caption": "A spring meadow opens onto recent entries and a calendar of the days you wrote.",
+            "sha256": "fed6b1887ebf4a9494fdcd1600e15d5736a17b871944f3b077c981442c14fbe0",
+            "bytes": 268360
+          },
+          {
+            "path": "/mini-apps/cove/spring-journal/0.3.1/album-07965cb56fd6.webp",
+            "width": 1461,
+            "height": 1365,
+            "alt": "Eight illustrated diary pages in a paper album, from a red kite to a folded letter.",
+            "caption": "Open an illustration in the album to read the story behind it.",
+            "sha256": "07965cb56fd6fa587e38c6c68d6bd31f56af288ad52813080f9d283473a26a89",
+            "bytes": 207572
+          },
+          {
+            "path": "/mini-apps/cove/spring-journal/0.3.1/search-a7e200fac7c6.webp",
+            "width": 1314,
+            "height": 1122,
+            "alt": "Two entries about Mia in April, each with a Happy stamp, a date and a short story.",
+            "caption": "Combine a name, month and mood to find the days you remember.",
+            "sha256": "a7e200fac7c62c82ef7ed05247d50cd5ca8864ec8b4d69465867077a293d9b06",
+            "bytes": 104840
+          },
+          {
+            "path": "/mini-apps/cove/spring-journal/0.3.1/yearbook-ceb4160db44a.webp",
+            "width": 1800,
+            "height": 1131,
+            "alt": "A yearbook with a peach blossom illustration, April anniversary, entry counts and a text export button.",
+            "caption": "Revisit this day in an earlier year or turn through a yearbook one page at a time.",
+            "sha256": "ceb4160db44a4107db1794a061d159bcafb39b837f1495591d1b633492af0eb6",
+            "bytes": 131234
+          },
+          {
+            "path": "/mini-apps/cove/spring-journal/0.3.1/kite-223ac74809ba.webp",
+            "width": 630,
+            "height": 1542,
+            "alt": "A ruled diary page about flying a kite, with a red kite illustration and stamps for excitement and wind.",
+            "caption": "Add a mood, the weather and a small illustration to a journal entry.",
+            "sha256": "223ac74809baeb6a8a46069d8eb6f2203a280a5e3757e7ffad62032caaf6bb86",
+            "bytes": 108232
+          },
+          {
+            "path": "/mini-apps/cove/spring-journal/0.3.1/journal-45d9f0a565dc.webp",
+            "width": 630,
+            "height": 1629,
+            "alt": "The English Spring Journal home page with a meadow cover and illustrated entries for April.",
+            "caption": "Start a new page or reopen a recent entry in Chinese or English.",
+            "sha256": "45d9f0a565dcd3e49b3cd3ca96c4004f1e205c62be9f9b270934d1a90b738b73",
+            "bytes": 214962
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/spring-journal/0.3.1/spring-journal-1950db00a660.webp",
+        "width": 1586,
+        "height": 992,
+        "alt": "A girl with an open diary watches a red kite over a spring meadow.",
+        "sha256": "1950db00a6601ae31594d4feeb6012af22b86b4c49b565cc6c8f1c4e7c65bc2c",
+        "bytes": 783528
+      },
+      "videos": {
+        "0.3.1": {
+          "path": "/mini-apps/cove/spring-journal/0.3.1/spring-journal-5cc637053372.mp4",
+          "alt": "A silent tour of Spring Journal showing the meadow cover, a red kite diary page, the illustrated album and local search.",
+          "caption": "Follow a red kite from one diary page to the illustrated album, then find a day by name and month.",
+          "sha256": "5cc637053372966b6b650758f196027d6dbefb8beefa711a34d9e0adfcdaedb5",
+          "bytes": 19334881
+        }
+      }
     }
   }
 }
