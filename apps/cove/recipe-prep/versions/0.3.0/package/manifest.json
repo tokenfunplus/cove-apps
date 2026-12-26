@@ -1,0 +1,56 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "recipe-prep",
+  "name": "Recipe Prep",
+  "description": "Plan meals, combine shopping lists and follow scaled recipes with kitchen timers and optional step narration.",
+  "version": "0.3.0",
+  "min_host_version": "0.1.0-beta.29",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "ai.generate",
+    "chat.attach",
+    "files.save",
+    "files.open",
+    "speech.speak",
+    "web.readPage"
+  ],
+  "actions": [
+    {
+      "name": "entries.recent",
+      "description": "Choose recent recipe prep records",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "entries.recent",
+    "fields": [
+      {
+        "name": "content",
+        "description": "A bounded excerpt of a reviewed saved entry."
+      }
+    ]
+  },
+  "accepts": [
+    {
+      "type": "cove.browser-selection/1"
+    }
+  ],
+  "views": {
+    "panel": "index.html",
+    "accepts": [
+      "text/plain"
+    ],
+    "suggestFor": [
+      "Scale this recipe for six people.",
+      "Combine these ingredients into a shopping list.",
+      "Walk me through the recipe one step at a time."
+    ]
+  }
+}

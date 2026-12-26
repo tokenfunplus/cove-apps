@@ -1,0 +1,57 @@
+/* Cove controls. Preserve application layout and the editing semantics of text fields. */
+:root {
+  --cv-brand: var(--accent, #167765);
+  --cv-line: color-mix(in srgb, currentColor 22%, transparent);
+  --cv-wash: color-mix(in srgb, currentColor 7%, transparent);
+}
+html body :is(button, input, textarea) { -webkit-appearance: none; appearance: none }
+html body :is(input, textarea) { caret-color: currentColor }
+/* Keep field semantics and app-specific layouts, never draw system chrome. */
+html body input:is([type="search"],[type="number"]) {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  font-variant-numeric: tabular-nums;
+}
+html body input::-webkit-search-decoration,
+html body input::-webkit-search-results-button,
+html body input::-webkit-search-results-decoration,
+html body input::-webkit-search-cancel-button,
+html body input::-webkit-inner-spin-button,
+html body input::-webkit-outer-spin-button { -webkit-appearance: none !important; margin: 0; display: none }
+/* Preserve the modal focus trap and top layer. The app owns the panel and backdrop. */
+:where(dialog) {
+  appearance: none;
+  padding: 1.25rem;
+  color: inherit;
+  background: var(--surface, Canvas);
+  border: 1px solid var(--cv-line);
+  border-radius: 1rem;
+  box-shadow: 0 16px 60px #07142630;
+  max-width: calc(100% - 2rem);
+}
+:where(dialog)::backdrop { background: rgb(9 17 25 / .46) }
+html body :is(button, input, textarea, summary):focus-visible {
+  outline: 2px solid var(--cv-brand);
+  outline-offset: 3px;
+}
+html body progress {
+  appearance: none; -webkit-appearance: none; border: none; border-radius: 12px;
+  overflow: hidden; background: var(--cv-wash); color: var(--cv-brand); height: 7px;
+}
+html body progress::-webkit-progress-bar { background: transparent }
+html body progress::-webkit-progress-value { background: var(--cv-brand); border-radius: 9px }
+html body progress::-moz-progress-bar { background: var(--cv-brand); border-radius: 9px }
+html body progress:indeterminate { background: linear-gradient(100deg,transparent,var(--cv-brand),transparent) center / 50% 100% no-repeat,var(--cv-wash) }
+@media(prefers-reduced-motion:no-preference) {
+  html body progress:indeterminate { animation: cv-shift 1.25s ease-in-out infinite alternate }
+  @keyframes cv-shift { from {background-position:0 0} to {background-position:100% 0} }
+}
+html body details > summary { list-style: none !important; cursor: pointer; -webkit-appearance: none; appearance: none }
+html body details > summary::-webkit-details-marker { display: none }
+html body details > summary::marker { content: "" }
+html body details > summary::before {
+  display:inline-block; content:""; flex:none; height:6px; width:6px;
+  border-right:1.6px solid; border-bottom:1.6px solid; transform:translateY(-1px) rotate(-45deg);
+  margin-inline:2px 9px;
+}
+html body details[open] > summary::before { transform:translateY(-2px) rotate(45deg) }

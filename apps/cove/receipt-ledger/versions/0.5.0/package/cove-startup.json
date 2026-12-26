@@ -1,0 +1,29 @@
+{
+  "format": "cove.startup/1",
+  "steps": [
+    [
+      {
+        "sql": "CREATE TABLE entries (id TEXT PRIMARY KEY, title TEXT NOT NULL, body TEXT NOT NULL, excerpt TEXT NOT NULL, saved_at TEXT NOT NULL, revision INTEGER NOT NULL)",
+        "params": []
+      },
+      {
+        "sql": "CREATE INDEX entries_saved ON entries (saved_at DESC, id DESC)",
+        "params": []
+      }
+    ],
+    [
+      {
+        "sql": "ALTER TABLE entries ADD COLUMN source_text TEXT",
+        "params": []
+      },
+      {
+        "sql": "ALTER TABLE entries ADD COLUMN photo_id TEXT",
+        "params": []
+      },
+      {
+        "sql": "CREATE TABLE inbox (photo_id TEXT PRIMARY KEY, added TEXT NOT NULL)",
+        "params": []
+      }
+    ]
+  ]
+}
