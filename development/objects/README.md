@@ -2,6 +2,14 @@
 
 Four independent browser apps for Cove 0.1.0-beta.29 and later. Each review build uses its own versioned folder, database and local media library. No service changes or external endpoints are required. All models, fonts, illustrations and materials are local. Keep the bundled third-party licenses with redistributions.
 
+## 1.4 field walks and roadbooks
+
+Wilding and Pitstop add optional fields to the existing local workspace. Neither needs a new permission or a schema migration. Kiln and Offcut stay on 1.3.0.
+
+- Wilding keeps the first six specimen numbers and both sets of pin coordinates. Eighteen extra prints appear in old and new cabinets. Only edits, hidden print IDs and completed matches need storage. Removing a print hides it in the cabinet. Guided walks use the original artwork independently. A prompt can start a personal note without making the sample an observation. An optional local prompt variation uses only the printed exercise.
+- Pitstop opens demo records separately from personal ones. The collection thumbnails depict the stock vehicles. Start a clean copy to keep the chosen body and finish with an empty ledger. Costs per 100 km use the distance between the smallest and largest readings in the selected period. The estimate is unavailable without two distinct readings. Totals keep each vehicle's currency. Service ideas leave mileage and dates blank.
+- Roadbook templates are fictional. Dots reflect checked stops, and the line follows the uninterrupted sequence from the first stop. There is no location tracking. Checking in does not change costs or odometer readings. Editing the list resets its check-ins. Local packing ideas use vehicle type, distance and stop count. Route names, stops and notes stay out of model prompts and the shared summary.
+
 ## 1.3 materials and presentation
 
 Existing projects open in place with the same permissions and storage schema. New slip patterns and habitat marks are optional fields. Each studio still runs locally with the bundled materials. [Artwork and generation prompts](Art.md) document the five new images.
@@ -64,7 +72,7 @@ The profile study uses an optional local vision result and a fixed reference hei
 
 ## Wilding
 
-The six printed illustrations are examples, excluded from personal annual counts. Filter by type, color, month or search text, compare two records and switch to the journal. Open a specimen to drag a loupe, tap to mark a feature or print a location-free plate. Blue morpho and Luna moth open articulated 3D wing studies. Its geometry is illustrative. See [the original plate prompt](wilding/prompt.md).
+The 24 printed illustrations are examples, excluded from personal annual counts. Filter by type, color, month or search text, compare two records and switch to the journal. Open a specimen to drag a loupe, tap to mark a feature or print a location-free plate. Blue morpho and Luna moth open articulated 3D wing studies. Its geometry is illustrative. See [the original plate prompt](wilding/prompt.md).
 
 The camera, clipboard, cutout and dictation actions populate a pending record. A name suggested by vision is tentative. Review it before use. The image is stored only on Save. Deleting a record leaves its photo in the private library for undo. Index export contains private metadata and references, without the underlying photos. Keep it private. Annual reflection uses personal counts only.
 
@@ -98,7 +106,8 @@ export O="$(mktemp -d)"
 for id in kiln wilding pitstop offcut
 do
   node development/objects/build.cjs "$id"
-  package="apps/cove/$id/versions/1.3.0/package"
+  version=$(node -p "require('./apps/cove/$id/package.json').version")
+  package="apps/cove/$id/versions/$version/package"
   coveapp validate "$package"
   coveapp pack "$package" "$O/$id.coveapp"
   node tests/objects-installed.mjs "$O/$id.coveapp" "$id"
@@ -109,6 +118,8 @@ do
   MOVIE=1 node tests/objects.cjs "$name" review
 done
 node tests/objects-bridge.cjs
+node tests/wilding-walks.cjs
+node tests/pitstop-fleet.cjs
 ```
 
 The builder embeds WebP assets into local scripts and style sheets. Rebuilding an app uses the checked-in assets directly. Run the following optional generators from the repository root to change the procedural textures. Wing generation also uses @napi-rs/canvas. Regenerate the kiln form strip after building its standalone preview with the new textures. Rebuild the affected packages after refreshing artwork.
@@ -118,11 +129,12 @@ node development/objects/kiln/bake-glazes.cjs
 node development/objects/build.cjs kiln
 node development/objects/kiln/miniatures.cjs
 node development/objects/wilding/wing-textures.cjs
+node development/objects/pitstop/render-portraits.cjs
 node development/objects/offcut/timber.cjs rift
 node development/objects/offcut/timber.cjs crown
 ```
 
-Set UPGRADE_FROM to the corresponding 1.2.0 archive for an in-place upgrade check. PREVIOUS_VERSION and APP_VERSION can override the expected versions. The touch suite uses Chromium device emulation and multi-contact events. It checks portrait widths of 320, 360, 375, 390 and 430 CSS pixels and landscape widths of 568, 667 and 844. Set PACKAGE_ROOT to a folder containing an unpacked directory named after each studio to run on the contents of the archives. It captures both themes, checks the initial button and slider sizes, and exercises editing and selection. Use a paired phone for hardware-specific checks such as keyboard occlusion and touch latency.
+Set UPGRADE_FROM to a 1.3.0 archive for Wilding or Pitstop and a 1.2.0 archive for Kiln or Offcut for an in-place upgrade check. PREVIOUS_VERSION and APP_VERSION can override the expected versions. The touch suite uses Chromium device emulation and multi-contact events. It checks portrait widths of 320, 360, 375, 390 and 430 CSS pixels and landscape widths of 568, 667 and 844. Set PACKAGE_ROOT to a folder containing an unpacked directory named after each studio to run on the contents of the archives. It captures both themes, checks the initial button and slider sizes, and exercises editing and selection. Use a paired phone for hardware-specific checks such as keyboard occlusion and touch latency.
 
 The installed tests exercise real package import, icon, SQL migration, state reload and stale revision recovery. Browser flows exercise editing and local exports. The bridge test uses simulated callbacks for a paired device, local models, camera, OCR, cutout, browser delivery, reviewed content and drafts. It does not exercise a physical phone, microphone, live browser extension or model inference.
 

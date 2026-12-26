@@ -59,20 +59,22 @@ const entries = [
     "06-12",
   ],
 ];
-const seed = () => ({
-  items: entries.map(([name, latin, place, note, kind, color, date], sample) => ({
-    id: "s" + sample,
-    name,
-    latin,
-    place,
-    note,
-    kind,
-    color,
-    date: "2025-" + date,
-    sample,
-    marks: [],
-    fav: false,
-  })),
+const seed = (allPrints = false) => ({
+  items: entries
+    .slice(0, allPrints ? entries.length : 6)
+    .map(([name, latin, place, note, kind, color, date], sample) => ({
+      id: "s" + sample,
+      name,
+      latin,
+      place,
+      note,
+      kind,
+      color,
+      date: "2025-" + date,
+      sample,
+      marks: [],
+      fav: false,
+    })),
 });
 const cache = new Map();
 async function getPhoto(id) {
@@ -112,7 +114,7 @@ function plate(item, natural = habitats) {
           '" style="background-position:' +
           (i % 3) * 50 +
           "% " +
-          (i < 3 ? 0 : 100) +
+          (i % 6 < 3 ? 0 : 100) +
           '%"'
         : "") +
     ">" +
@@ -125,7 +127,8 @@ function plate(item, natural = habitats) {
 function mount() {
   for (let el of all("[data-atlas]"))
     if (!el.style.backgroundImage)
-      el.style.backgroundImage = "url(" + (el.classList.contains("natural") ? habitatAtlas : atlas) + ")";
+      el.style.backgroundImage =
+        "url(" + artwork(Number(el.dataset.atlas), el.classList.contains("natural")) + ")";
   for (let el of all("[data-photo]"))
     getPhoto(el.dataset.photo)
       .then((src) => {
@@ -138,7 +141,7 @@ async function publishCard(item, natural = false) {
   let img = item.photo
     ? await imageOf(await getPhoto(item.photo))
     : item.sample != null
-      ? await imageOf(natural ? habitatAtlas : atlas)
+      ? await imageOf(artwork(item.sample, natural))
       : null;
   let c = drawCanvas(1200, 1530, (g) => {
     g.fillStyle = "#f6f1df";
@@ -163,10 +166,10 @@ async function publishCard(item, natural = false) {
         let i = item.sample;
         g.drawImage(
           img,
-          ((i % 3) * img.width) / 3,
-          (Math.floor(i / 3) * img.height) / 2,
-          img.width / 3,
-          img.height / 2 - (!natural && i === 2 ? 18 : 0),
+          ((i % 3) * img.width) / 3 + (i >= 6 ? 4 : 0),
+          (Math.floor((i % 6) / 3) * img.height) / 2 + (i >= 6 ? 4 : 0),
+          img.width / 3 - (i >= 6 ? 8 : 0),
+          img.height / 2 - (i >= 6 ? 8 : !natural && i === 2 ? 18 : 0),
           150,
           160,
           900,

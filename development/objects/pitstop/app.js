@@ -25,6 +25,7 @@ function seed() {
   v.km = 24860;
   v.budget = 2400;
   v.demo = true;
+  v.edition = 0;
   v.logs = [
     [0, 64.2, "Full tank", 24860, 41, 1],
     [2, 175, "Wheel alignment", 24600, 0, 8],
@@ -347,6 +348,8 @@ function render() {
   $("#meters").dataset.tone = nDue > 0 ? "due" : "clear";
   if (page === "overview")
     content =
+      fleetLinks() +
+      (v.demo ? sampleBar(v) : "") +
       '<div class="row between"><h3>Coming up</h3>' +
       tool("task", "Plus", "Add reminder") +
       "</div>" +
@@ -363,6 +366,7 @@ function render() {
       '<h3>Maintenance</h3><p class="muted">Based on the odometer and dates you enter. Reminders appear here when you open Pitstop.</p>' +
       btn("task", "Add reminder", "Plus") +
       tasks().map(job).join("") +
+      workshopShelf(v, false) +
       '<h3 class="section">Service history</h3>' +
       v.logs
         .filter((l) => [2, 3].includes(l.kind))
@@ -390,6 +394,7 @@ function render() {
           );
         })
         .join("") +
+      btn("balance", "Compare vehicles", "ChartNoAxesColumn", "costAccess") +
       btn("report", "Export transfer report", "FileDown") +
       q.map(line).join("");
   if (page === "build")
@@ -418,7 +423,8 @@ function render() {
         .join("") +
       (sum(v.plans) > v.budget
         ? '<p class="warn">Over plan by ' + cash(sum(v.plans) - v.budget) + "</p>"
-        : "");
+        : "") +
+      workshopShelf(v, true);
   $("aside").innerHTML =
     "<nav>" +
     ["Overview", "Costs", "Service", "Build"]
@@ -445,24 +451,40 @@ function save(fn) {
 }
 function garage() {
   modal(
-    "Choose a vehicle",
-    state.cars
-      .map((v) =>
-        btn(
-          "select:" + v.id,
-          '<i class="lamp" style="background:' +
-            paints[v.paint] +
-            '"></i>' +
-            esc(v.name) +
-            " · " +
-            distance(v.km) +
-            " km",
-          v.id === state.id ? "Check" : "",
-          v.id === state.id ? "on" : "",
-        ),
-      )
-      .join("") +
-      btn("create", "New vehicle", "Plus", "primary") +
+    "My garage",
+    '<div class="row wrap">' +
+      btn("create", "New vehicle", "Plus", "primary grow") +
+      btn("fleet", "Collection", "LayoutGrid") +
+      "</div>" +
+      [false, true]
+        .map((demo) => {
+          const cars = state.cars.filter((v) => !!v.demo === demo);
+          return cars.length
+            ? "<h4>" +
+                (demo ? "Opened demos" : "Personal vehicles") +
+                '</h4><div class="garageRows">' +
+                cars
+                  .map((v) =>
+                    btn(
+                      "select:" + v.id,
+                      '<i class="lamp" style="background:' +
+                        paints[v.paint] +
+                        '"></i><span class="grow"><b class="cut">' +
+                        esc(v.name) +
+                        "</b><small>" +
+                        models[bodyIndex(v)][1] +
+                        " · " +
+                        distance(v.km) +
+                        " km</small></span>",
+                      v.id === state.id ? "Check" : "",
+                      v.id === state.id ? "on" : "",
+                    ),
+                  )
+                  .join("") +
+                "</div>"
+            : "";
+        })
+        .join("") +
       btn("backup", "Export garage JSON", "Download"),
   );
 }
@@ -477,6 +499,24 @@ function custom() {
   modal(
     tmp.id ? "Vehicle settings" : "New vehicle",
     choices("type", types, tmp.type) +
+      (tmp.type === "Car"
+        ? '<div class="bodyChoices">' +
+          bodies
+            .map((_, i) =>
+              btn(
+                "body:" + i,
+                '<img alt="" src="' +
+                  portraits[i] +
+                  '"><span>' +
+                  ["Coupé", "Wagon", "Pickup", "Electric"][i] +
+                  "</span>",
+                "",
+                i === bodyIndex(tmp) ? "on" : "",
+              ),
+            )
+            .join("") +
+          "</div>"
+        : "") +
       field("title", "Vehicle name", tmp.name) +
       field("plate", "Display plate · optional", tmp.plate) +
       '<div class="pair">' +
@@ -567,10 +607,27 @@ function csv(c) {
   let s = String(c);
   return '"' + (/^[=+@\-\t\r]/.test(s) ? "'" : "") + s.replaceAll('"', '""') + '"';
 }
-async function act(a, [i]) {
+async function act(a, [i, j]) {
   let v = vehicle();
   if (a !== "turntable") stopTour();
   switch (a) {
+    case "fleet":
+    case "own":
+    case "demo":
+    case "body":
+    case "balance":
+    case "range":
+    case "explain":
+    case "trips":
+    case "visit":
+    case "example":
+    case "routeForm":
+    case "saveRoute":
+    case "itinerary":
+    case "dropTrip":
+    case "removeTrip":
+    case "tripIdeas":
+      return fleetAction(a, i, j);
     case "panorama":
       return setPanorama(!panoramic);
     case "turntable":
@@ -758,6 +815,9 @@ async function act(a, [i]) {
         else v.logs.unshift({ ...tmp, id: uid() });
       });
     }
+    case "suggestTask":
+      tmp = { title: workshop[bodyIndex(v)][0][+i], km: 0, date: "" };
+      return taskForm();
     case "tires":
     case "task":
     case "manual":
@@ -769,8 +829,12 @@ async function act(a, [i]) {
         },
       );
       return taskForm();
+    case "quotePart":
     case "plan":
-      tmp = clone(v.plans.find((t) => t.id === i) || {});
+      tmp =
+        a === "quotePart"
+          ? { title: workshop[bodyIndex(v)][1][+i] }
+          : clone(v.plans.find((t) => t.id === i) || {});
       return modal(
         "Upgrade plan",
         field("title", "Part or change", tmp.title) +
@@ -827,7 +891,9 @@ async function act(a, [i]) {
       return covePanel(
         (has("files.open") ? btn("open", "Read manual excerpt · TXT", "BookOpen") : "") +
           (has("images.extractText") ? btn("scan", "Read receipt or odometer", "ScanLine") : "") +
-          btn("compare", "Compare 30-day periods", "History"),
+          btn("compare", "Compare 30-day periods", "History") +
+          btn("balance", "Running costs", "ChartNoAxesColumn") +
+          btn("trips", "Roadbook", "Navigation"),
         "Compare the recorded costs. Suggest two workshop questions without inferring faults.",
       );
     case "extract":

@@ -4,10 +4,11 @@ const fs = require("node:fs"),
 const id = process.argv[2],
   dir = path.resolve(__dirname, "../../apps/cove/" + id),
   src = __dirname + "/" + id + "/",
-  version = "1.3.0",
+  previous = "1.3.0",
+  version = ["wilding", "pitstop"].includes(id) ? "1.4.0" : previous,
   p = dir + "/versions/" + version + "/package/",
   common = __dirname + "/common/",
-  lib = process.env.LIB || p;
+  lib = process.env.LIB || dir + "/versions/" + previous + "/package/";
 const { name, description, review, capabilities, suggest, art, extras = [], accepts } = require(
   src + "app.json",
 );
@@ -102,7 +103,8 @@ const head =
   name +
   '</title><link rel="stylesheet" href="style.css"><script src="/cove-sdk.js"></script></head><body>';
 const baseHead = head.replace("initial-scale=1", "initial-scale=1,viewport-fit=cover");
-const scripts = ["icons", "three", ...extras, "studio", "model", "app"];
+const extensions = { wilding: ["walks"], pitstop: ["fleet"] }[id] || [];
+const scripts = ["icons", "three", ...extras, "studio", "model", ...extensions, "app"];
 write(
   "index.html",
   baseHead +
@@ -128,7 +130,8 @@ write(
     "\n" +
     read(common + "phone.css") +
     "\n" +
-    read(src + "phone.css"),
+    read(src + "phone.css") +
+    extensions.map((name) => "\n" + read(src + name + ".css")).join(""),
 );
 write(
   "studio.js",
@@ -143,7 +146,7 @@ write(
     "\n" +
     read(common + "phone.js"),
 );
-for (let f of ["model.js", "app.js"]) {
+for (let f of ["model.js", ...extensions.map((name) => name + ".js"), "app.js"]) {
   let code = read(src + f);
   if (code.includes("__PLATE__"))
     code = code.replace("__PLATE__", fs.readFileSync(src + "plate.webp").toString("base64"));

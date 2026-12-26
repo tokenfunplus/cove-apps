@@ -1,0 +1,53 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "wilding",
+  "name": "Wilding",
+  "version": "1.4.0",
+  "description": "Explore 24 illustrated specimens on four field walks, match tiny details and keep a private nature journal.",
+  "min_host_version": "0.1.0-beta.29",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "files.save",
+    "chat.attach",
+    "ai.generate",
+    "camera.capture",
+    "local.cutout",
+    "speech.record",
+    "images.recognize"
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "accepts": [
+      "text/plain"
+    ],
+    "suggestFor": [
+      "Review a field observation.",
+      "What details should I look for on my next walk?"
+    ]
+  },
+  "actions": [
+    {
+      "name": "studio.review",
+      "description": "Review the observation title, category, year and month, color, mark count and sample indicator. Locations, photos and field notes stay out.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "studio.review",
+    "fields": [
+      {
+        "name": "content",
+        "description": "Review the observation title, category, year and month, color, mark count and sample indicator. Locations, photos and field notes stay out."
+      }
+    ]
+  }
+}

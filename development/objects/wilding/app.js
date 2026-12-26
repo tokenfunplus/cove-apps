@@ -15,8 +15,8 @@ let personal = false,
   compareKey = "",
   pt,
   voice = false;
-const find = (id) => state.items.find((x) => x.id === id),
-  current = () => find(selected) || state.items[0];
+const find = (id) => cabinet.find((x) => x.id === id),
+  current = () => find(selected) || cabinet[0];
 function summary() {
   let q = current();
   return q
@@ -34,8 +34,9 @@ function summary() {
     : "No selection";
 }
 function visible() {
-  return state.items.filter(
+  return cabinet.filter(
     (q) =>
+      (drawer < 0 || (q.sample != null && volume(q.sample) === drawer)) &&
       (!personal || q.sample == null) &&
       (!fav || q.fav) &&
       (filter < 0 || q.kind === filter) &&
@@ -67,6 +68,7 @@ compact.addEventListener("change", () => {
   if (state) render();
 });
 function render() {
+  browseIndex();
   const observe = btn("new", "Observe", "Plus", "primary");
   $("#top").innerHTML =
     albumMark() +
@@ -127,12 +129,13 @@ function render() {
         (find(compareKey) ? "Compare with " + esc(find(compareKey).name) : "Pick two specimens to compare") +
         "</div>"
       : "") +
+    (tab === "cabinet" && !personal ? routeRibbon() : "") +
     '<div id="tray"></div><div class="row between end"><span>' +
     list.length +
     " shown · " +
-    (state.items.length - count) +
+    (cabinet.length - count) +
     " illustrated samples</span>" +
-    btn("backup", "Export index", "Download", "ghost") +
+    btn("fullIndex", "Export index", "Download", "ghost") +
     "</div>";
   if (!list.length)
     $("#tray").innerHTML =
@@ -239,6 +242,19 @@ function detail(id) {
       " · " +
       when(q) +
       "</div>" +
+      (q.inspiredBy != null
+        ? '<div class="exercise"><h4>Inspired by</h4>' +
+          esc(entries[q.inspiredBy][0]) +
+          " · " +
+          esc(folios[volume(q.inspiredBy)][0]) +
+          "</div>"
+        : "") +
+      (q.sample != null
+        ? '<div class="exercise"><h4>On your next walk</h4>' +
+          clues[q.sample][3] +
+          btn("fieldnote:" + q.sample, "Start field note", "SquarePen", "ghost") +
+          "</div>"
+        : "") +
       marks
         .map(
           (m, j) =>
@@ -352,7 +368,13 @@ function editor() {
   const offset = $(".dialog [data-act=saveitem]") ? $(".dialog").scrollTop : 0;
   modal(
     form.id ? "Edit observation" : "New observation",
-    '<div class="row wrap tools">' +
+    (observationPrompt
+      ? '<div class="exercise"><h4>Field prompt</h4>' +
+        esc(observationPrompt) +
+        (has("ai.generateLocal") ? btn("prompt", "Another prompt", "Sparkles", "ghost") : "") +
+        "</div>"
+      : "") +
+      '<div class="row wrap tools">' +
       (form.image || form.photo || form.sample != null
         ? '<div class="thumb">' +
           (form.image ? '<img alt="Observation preview" src="' + form.image + '">' : plate(form)) +
@@ -420,6 +442,7 @@ function side(q) {
   );
 }
 function resetFilters() {
+  drawer = -1;
   personal = false;
   filter = color = month = -1;
   term = "";
@@ -427,6 +450,7 @@ function resetFilters() {
   compareKey = "";
 }
 function receive(t) {
+  resetFilters();
   term = t.slice(0, 120);
   render();
   run("filters");
@@ -483,14 +507,27 @@ function years() {
 async function act(a, [i]) {
   let q = current();
   switch (a) {
+    case "prompt":
+    case "walks":
+    case "walk":
+    case "drawer":
+    case "guess":
+    case "nextMatch":
+    case "replay":
+    case "fieldnote":
+      return walkAction(a, i);
     case "tab":
+      drawer = -1;
       if (phoneView()) window.scrollTo(0, 0);
       tab = i;
       break;
     case "type":
       filter = +i;
       break;
+    case "fullIndex":
+      return file("wilding-" + today() + ".json", JSON.stringify({ ...state, items: cabinet }, null, 2));
     case "personal":
+      drawer = -1;
       personal = !personal;
       break;
     case "fav":
@@ -571,13 +608,17 @@ async function act(a, [i]) {
     case "flutter":
       return flutter();
     case "like":
-      edit(() => (q.fav = !q.fav));
+      edit(() => {
+        q.fav = !q.fav;
+        retain(q);
+      });
       return detail(q.id);
     case "pin":
       if (!val("mark")) throw Error("Write a short note");
-      edit(() =>
-        q.marks.push({ ...pt, field: fieldMode && q.sample != null, note: val("mark").slice(0, 250) }),
-      );
+      edit(() => {
+        q.marks.push({ ...pt, field: fieldMode && q.sample != null, note: val("mark").slice(0, 250) });
+        retain(q);
+      });
       return detail(q.id);
     case "unpin":
       edit(() => q.marks.splice(+i, 1));
@@ -593,12 +634,16 @@ async function act(a, [i]) {
           btn("remove", "Remove", "Trash2", "primary"),
       );
     case "remove":
-      edit(() => state.items.splice(state.items.indexOf(q), 1));
+      edit(() => {
+        if (state.items.includes(q)) state.items.splice(state.items.indexOf(q), 1);
+        if (/^s\d+$/.test(q.id) && +q.id.slice(1) >= 6) (state.hiddenPrints ??= []).push(q.id);
+      });
       closeModal();
       notify("Removed · Undo to restore");
       break;
     case "new":
     case "edit":
+      observationPrompt = "";
       form = a === "new" ? { kind: 0, color: 0, date: today(), marks: [] } : clone(q);
       return editor();
     case "paste":
@@ -688,8 +733,7 @@ async function act(a, [i]) {
         selected = item.id;
         resetFilters();
         edit(() => {
-          if (find(item.id)) state.items[state.items.indexOf(find(item.id))] = item;
-          else state.items.unshift(item);
+          retain(item);
         });
         closeModal();
         detail(item.id);
@@ -715,8 +759,11 @@ async function act(a, [i]) {
     case "share":
     case "cove":
       return covePanel(
-        btn("stats", "Year in review", "CalendarDays") + btn("study", "3D wing study", "Box"),
-        "Suggest a short field exercise to observe this kind of specimen without disturbing it. Do not identify it definitively.",
+        btn("walks", "Field walks", "BookOpen") +
+          btn("stats", "Year in review", "CalendarDays") +
+          btn("study", "3D wing study", "Box"),
+        "Suggest a short field exercise without disturbing wildlife. Do not identify it definitively. " +
+          (q?.sample != null ? clues[q.sample][3] : ""),
       );
   }
   render();
