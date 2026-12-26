@@ -7663,6 +7663,53 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "pigeon-post",
+        "version": "0.1.13",
+        "min_host_version": "0.1.0-beta.28",
+        "name": "Pigeon Post",
+        "description": "Compress photos locally with Gugu the postal pigeon. Compare the results and save smaller copies individually or in a ZIP.",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "files.save"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "suggestFor": [
+            "Compress photos for an email attachment.",
+            "Make my image smaller for an upload."
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.28",
+      "category": "Creativity",
+      "artwork": "pigeon-post",
+      "features": [
+        "Drop in up to 36 JPEG, PNG or WebP images. Gugu gets to work on your device, even if he has to sit on the parcel twice.",
+        "Need a photo under 500 KB? Pick a limit for each file or leave the dial on Auto. You can see which photos still exceed the limit.",
+        "Slide between the original and the smaller copy. Zoom in to check fine details before you save.",
+        "Save one photo or select a batch for a ZIP. Your originals stay untouched.",
+        "Turn on the little yellow radio for “Only Three O’Clock?” and stay for the closing bell. Music and sound effects have separate switches."
+      ],
+      "sections": [
+        "Photo counter",
+        "Target size",
+        "Compare",
+        "Batch export",
+        "Post office radio"
+      ],
+      "download_url": "/apps/cove/pigeon-post/0.1.13.coveapp",
+      "digest": "a929765462b4c144d2f7f6c7b4d1b5636f25809d71e3c526b669dd5da21822ac",
+      "source_digest": "f48ef808dacbff80f868791e0813bba2d388a0860e6292f62cc6c0fd30fc92fb",
+      "bytes": 10935434,
+      "package_blob_path": "mini-app-packages/cove/pigeon-post/0.1.13/a929765462b4c144d2f7f6c7b4d1b5636f25809d71e3c526b669dd5da21822ac/0.1.13.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "personal",
         "app": "pika-roll",
         "name": "Pika Roll",
@@ -13187,6 +13234,9 @@
       ],
       "cove/pausefold": [
         "music-audio",
+        "photo-video"
+      ],
+      "cove/pigeon-post": [
         "photo-video"
       ],
       "cove/pour": [

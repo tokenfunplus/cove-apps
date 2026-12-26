@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Pigeon Post · Photo Compressor</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="post.css">
+  <link rel="stylesheet" href="proof.css">
+  <link rel="stylesheet" href="cove-controls.css">
+  <link rel="preload" as="image" href="assets/gugu/1.webp">
+  <script>
+    if (/^\/(?:browser-)?app-assets\//.test(location.pathname) || window.covePhonePort) {
+      const sdk = document.createElement("script");
+      sdk.src = "/cove-sdk.js";
+      sdk.async = false;
+      document.head.append(sdk);
+    }
+  </script>
+  <script defer src="compress.js"></script>
+  <script defer src="host.js"></script>
+  <script defer src="preferences.js"></script>
+  <script defer src="radio.js"></script>
+  <script defer src="bell.js"></script>
+  <script defer src="theatre.js"></script>
+  <script defer src="proof.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="cove-controls.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-fold" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="15.8" cy="9" r="1.3" fill="currentColor" stroke="none"/><path d="m3 16 5.4-5.3 8.8 9M14 16l2.8-2.8 4 4"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.5 4 10 2h4l.5 2 2.1 1.2 2.1-.5 2.1 3.5-1.5 1.7V14l1.5 1.8-2.1 3.5-2.1-.5-2.1 1.2-.5 2h-4l-.5-2-2.1-1.2-2.1.5-2.1-3.5L4.7 14V9.9L3.2 8.2l2.1-3.5 2.1.5z"/><circle cx="12" cy="12" r="3.4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-view" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 6v8"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></symbol>
+  </svg>
+  <main id="app">
+    <h1 class="sr">Pigeon Post · Photo Compressor</h1>
+    <input type="file" id="files" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden>
+    <div id="theatre" data-scene="street">
+      <div class="set" id="street">
+        <picture><source srcset="assets/portrait.webp" media="(max-aspect-ratio: 1/1)"><img class="back" src="assets/street.webp" alt="Pigeon Post. A red postbox outside Gugu's clay post office."></picture>
+        <img id="cards" src="assets/cards.webp" alt="">
+        <button class="hot" id="postbox" data-add aria-label="Add photos"></button>
+        <button class="hot" id="radio" aria-label="Radio music" aria-pressed="false" title="Turn on the radio">
+          <img src="assets/radio.webp" alt="" width="392" height="238">
+          <span aria-hidden="true"></span>
+        </button>
+        <button class="hot" id="bell" aria-label="Ring the post office bell"></button>
+        <button class="hot" id="cuckoo" aria-label="Wake the clock bird"><img src="assets/clock0.webp" alt=""></button>
+        <button class="hot" id="streetDial" data-target aria-label="Change target size"></button>
+        <button class="hot" id="miniScale" data-save disabled aria-label="Save photos"></button><span id="emptyWeight">0 MB</span>
+        <button class="hot" id="closed" aria-label="Reopen post office" hidden><img alt="Closed" src="assets/closed.webp"></button>
+      </div>
+      <div class="set" id="inspection" hidden>
+        <div class="bench">
+          <img class="back" src="assets/inspection.webp" alt="Gugu inspects the photos under a magnifying glass.">
+          <div class="prints"><img alt=""><img alt=""></div>
+          <img id="handoff" src="assets/parcel/2.webp" alt="" hidden>
+          <button class="hot" id="inspectSave" data-list aria-label="Details"></button>
+        </div>
+      </div>
+      <div class="set" id="basement" hidden>
+        <div class="bench">
+          <img class="back" src="assets/basement.webp" alt="The wrapping machine sends parcels to the counter on trolley 39.">
+          <span id="packingCount"></span><img id="bundle" src="assets/parcel/0.webp" alt="">
+        </div>
+      </div>
+      <div class="set" id="arrival" hidden>
+        <div class="bench">
+          <img class="back" src="assets/arrival.webp" alt="Trolley 39 delivers a parcel.">
+          <span id="incoming"></span>
+        </div>
+      </div>
+      <div class="set" id="desk" hidden>
+        <picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/portrait-press.webp"><img class="back" src="assets/desk.webp" alt="Gugu's parcel scale and compression dial."></picture>
+        <div id="dial"><span id="needle"></span></div>
+        <button class="hot" id="deskDial" data-target aria-label="Change target size"><span id="dialText">Auto</span></button>
+        <div id="parcelShadow"></div><img src="assets/parcel/0.webp" id="parcel" alt="">
+        <img src="assets/parcel/tag.webp" id="tag" alt="" hidden>
+        <div id="seatShadow" hidden></div>
+        <button class="hot" id="callMouse" aria-label="Call the mouse apprentice" hidden></button>
+        <button class="hot" id="again" aria-label="Replay Gugu's jump with the mouse apprentice" hidden><span>Replay with the mouse</span></button>
+        <div id="thumbnails"><img alt="" hidden><img alt="" hidden><img alt="" hidden></div>
+        <button class="hot" id="tray" data-add aria-label="Add photos"></button>
+        <button class="hot" id="readout" data-list><span id="qty"></span><span id="weight"></span></button>
+        <button class="hot" id="deskSave" data-save aria-label="Save photos"></button>
+      </div>
+      <div class="set" id="pickup" hidden>
+        <picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/portrait-pickup.webp"><img class="back" src="assets/pickup.webp" alt="Pickup window just two steps from the postbox."></picture>
+        <button class="hot" id="returnBox" data-add aria-label="Add photos"></button>
+        <button class="hot" id="pickupBell" aria-label="Ring the pickup bell"></button>
+        <div id="dispatch" aria-hidden="true">
+          <img class="back" src="assets/dispatch/rail.webp" alt="">
+        </div>
+        <button class="hot" id="trolley" data-list aria-label="View photos"><img src="assets/truck.webp" alt=""></button>
+        <img id="sealPress" src="assets/dispatch/0.webp" alt="">
+        <button class="hot" id="window" aria-label="Visit Gugu at the counter"><img src="assets/idle/1.webp" alt=""></button>
+      </div>
+      <button class="hot" id="gugu" aria-label="Say hello to Gugu"><img src="assets/gugu/1.webp" alt=""></button>
+      <button id="pet" type="button" aria-label="Greet the visitor" hidden><img id="guest" alt=""></button>
+      <div id="caption" lang="zh-Hans" hidden></div>
+      <aside id="pressSlip" aria-labelledby="slipTitle" hidden>
+        <div><strong id="slipTitle"></strong><button id="hideSlip" aria-label="Hide progress"><svg><use href="#i-close"/></svg></button></div>
+        <div id="slipRows" tabindex="0" aria-label="Photo progress"></div>
+      </aside>
+      <div id="notice" role="status" hidden><span></span><button class="textButton" id="undo" hidden></button></div>
+    </div>
+    <div id="worktop">
+      <button data-add class="invitation" id="invite">
+        <svg><use href="#i-photo"/></svg><span><strong>Drop photos here</strong><small>JPG · PNG · WebP</small></span>
+      </button>
+      <div id="summary" hidden>
+        <button class="knob" data-add id="addMore" aria-label="Add photos" title="Add photos"><svg><use href="#i-plus"/></svg><span hidden>New batch</span></button>
+        <button data-list id="receipt" aria-label="View photos">
+          <img id="thumbnail" alt="" hidden>
+          <span class="receiptCopy">
+            <strong id="receiptTitle"><span id="receiptCount"></span><span id="receiptSavings"></span></strong>
+            <small id="receiptDetail"></small>
+            <small id="receiptLink">View details</small>
+            <small id="receiptShort"></small>
+          </span>
+          <b id="postmark" hidden></b>
+          <svg><use href="#i-arrow"/></svg>
+        </button>
+      </div>
+      <div class="tools">
+        <button class="clay" id="target" data-target aria-haspopup="dialog"><span>Target</span> <b>Auto</b><svg><use href="#i-fold"/></svg></button>
+        <button class="clay" id="compare" hidden><svg><use href="#i-view"/></svg>Compare</button>
+        <button class="clay" id="cancel" hidden>Cancel</button>
+        <button class="clay red" id="save" data-save hidden><svg><use href="#i-down"/></svg><span>Save photos</span></button>
+      </div>
+      <div class="options">
+        <button class="knob" id="sound" title="Mute" aria-label="Mute"><svg><use href="#i-sound"/></svg></button>
+        <button class="knob" id="settings" title="Settings" aria-label="Settings"><svg><use href="#i-settings"/></svg></button>
+      </div>
+      <progress id="progress" value="0" max="1" aria-label="Compressing photos" hidden></progress>
+    </div>
+    <div class="sr" id="live" role="status"></div>
+    <div id="drop" hidden><span>Drop photos here</span></div>
+  </main>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <header>
+      <h2 id="modalTitle"></h2>
+      <div id="proofAside" role="status" hidden><img alt=""><span></span></div>
+      <button class="knob" aria-label="Close" id="close"><svg><use href="#i-close"/></svg></button>
+    </header>
+    <section id="targetPanel" hidden>
+      <p id="targetHelp">Choose a maximum size for each photo.</p>
+      <label id="retargetSaved" hidden><input type="checkbox" id="includeSaved"> Recompress saved photos</label>
+      <div id="presets"></div>
+      <form id="exact">
+        <label for="amount">Custom limit</label>
+        <div class="inline"><input type="number" inputmode="decimal" step="any" min="0.001" required id="amount" placeholder="Size"><select aria-label="Unit" id="units"><option>MB</option><option>KB</option></select>
+          <button class="clay red">Apply</button></div>
+        <p id="limitError" role="alert"></p>
+      </form>
+      <p>Compression may reduce color detail or dimensions. Opaque PNGs may become JPEGs. JPEGs and PNGs under a chosen limit stay unchanged. Originals stay on your device.</p>
+    </section>
+    <section id="preferences" hidden>
+      <label>Sound effects<input type="checkbox" id="effects"></label>
+      <label class="station"><img src="assets/radio.webp" width="58" height="35" alt="">
+        <span>Music<small>Only Three O’Clock?</small></span><input type="checkbox" id="music" aria-label="Music">
+      </label>
+      <label>Subtitles<select id="subtitles"><option value="zh" lang="zh">中文</option><option value="en">English</option><option value="off">Off</option></select></label>
+      <label>Reduce motion<input type="checkbox" id="reduce"></label>
+      <p>Photos stay on this device. Choose up to 36 at once. Save a single photo or download a batch as a ZIP.</p>
+      <p>Tap the parcel tag at the counter to meet the mouse. After closing, tap the clock for another farewell or ring the bell to reopen.</p>
+      <button class="clay" id="offDuty">Finish shift</button>
+    </section>
+    <section id="batch" hidden>
+      <div id="selection">
+        <label><input type="checkbox" id="selectAll" aria-label="Select all photos"><span id="selectionCount"></span></label>
+        <button class="textButton" id="unsaved">Select unsaved</button>
+      </div>
+      <p class="problem" id="batchWarning" hidden></p>
+      <div id="rows"></div>
+      <div id="listActions"><button class="textButton" id="clear">New batch</button><button class="clay" id="retry">Retry failed</button><button class="clay red" id="saveList">Save selected</button></div>
+    </section>
+    <section id="parts" hidden>
+      <p id="partsNote"></p>
+      <div id="partRows"></div>
+    </section>
+    <section id="aboveLimit" hidden>
+      <p id="limitNote"></p>
+      <div class="inline"><button class="clay" id="reviewLimit">Details</button><button class="clay red" id="override">Save anyway</button></div>
+    </section>
+    <section id="finish" hidden>
+      <p id="finishNote"></p>
+      <div class="inline"><button class="clay" id="reviewBatch">Review photos</button><button class="textButton" id="discard">Discard &amp; finish</button></div>
+    </section>
+    <section id="proof" hidden>
+      <div class="imageLabels"><div>Original<small id="beforeData"></small></div><div>Compressed<small id="afterData"></small></div></div>
+      <div id="loupe"><div id="paper"><img id="after" alt="Compressed"><img id="before" alt="Original"></div><div id="seam"></div><input id="split" type="range" min="0" max="100" value="50" aria-label="Reveal original photo"></div>
+      <div class="proofActions">
+        <button class="knob" id="prev" aria-label="Previous photo"><svg><use href="#i-arrow"/></svg></button>
+        <button class="clay" id="zoom">Zoom in</button>
+        <button class="clay red" id="oneSave">Save photo</button>
+        <button class="knob" id="next" aria-label="Next photo"><svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </section>
+    <p id="dialogError" role="alert" hidden></p>
+  </dialog>
+</body>
+</html>
