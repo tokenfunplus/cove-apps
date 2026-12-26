@@ -1,0 +1,47 @@
+module.exports = async ({ page, get, ev, click, wait, type, shot, resize, drag, assert }) => {
+  await shot("", 1260);
+  await click("light");
+  await drag("canvas", 0.2, 0.5, 100, 15);
+  await shot("-dusk");
+  await click("light");
+  await click("light");
+  await click("home");
+  let orig = await ev("summary()");
+  await drag("canvas", 0.596, 0.48, 41, 0);
+  await wait(150);
+  assert.notEqual(await ev("summary()"), orig);
+  await click("undo");
+  assert.equal(await ev("summary()"), orig);
+  await click("redo");
+  await click("shape:3");
+  await click("mode:glaze");
+  await click("glaze:1");
+  await drag("[data-range=dip]", 0.48, 0.5, 38, 0);
+  await click("mode:brush");
+  await drag("canvas", 0.47, 0.51, 38, 11);
+  assert.ok(await ev("state.p.strokes.length>1"));
+  await click("fire");
+  await page.waitForSelector('[data-act="load:0"]', { timeout: 12000 });
+  await shot("-shelf");
+  await click("load:0");
+  await wait(420);
+  await page.reload();
+  await page.waitForSelector("canvas");
+  assert.equal(await ev("state.shelf.length"), 1);
+  await shot("-cup");
+  await click("export");
+  const d = page.waitForEvent("download");
+  await click("obj");
+  assert.match((await d).suggestedFilename(), /obj/);
+  await click("close");
+  if (process.env.MOVIE) {
+    await click("export");
+    const video = page.waitForEvent("download", { timeout: 30000 });
+    await click("movie");
+    const result = await video;
+    await result.saveAs(process.env.O + "/Spin." + result.suggestedFilename().split(".").at(-1));
+  }
+  await resize(375);
+  await shot("-small", 375);
+  assert(await ev("document.documentElement.scrollWidth<=innerWidth"));
+};

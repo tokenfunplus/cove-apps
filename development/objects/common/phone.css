@@ -1,0 +1,209 @@
+@media (max-width: 740px), (max-width: 990px) and (max-height: 520px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-block: 66px 82px;
+  }
+  body {
+    --sat: env(safe-area-inset-top, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
+    --sal: env(safe-area-inset-left, 0px);
+    --sar: env(safe-area-inset-right, 0px);
+    padding-inline: var(--sal) var(--sar);
+    padding-bottom: var(--sab);
+    overflow-x: clip;
+  }
+  body.hasSheet {
+    overflow: hidden;
+  }
+  body #top {
+    padding-top: var(--sat);
+    gap: 3px;
+    padding-inline: 12px;
+    height: calc(58px + var(--sat));
+  }
+  body .btn {
+    min-height: 44px;
+    min-width: 44px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body .btn:active {
+    transform: scale(0.964);
+    filter: brightness(0.91);
+  }
+  body #top .btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  #save:not(.attention) {
+    display: none;
+  }
+  body #top #save.attention {
+    display: flex;
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--sab) + 8px);
+    transform: translateX(-50%);
+    font-size: 13px;
+    z-index: 16;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 8px 18px;
+    border-radius: 24px;
+  }
+  .shade {
+    inset: var(--visual-y, 0px) 0 auto;
+    height: var(--visual-height, 100dvh);
+    padding: calc(var(--sat) + 10px) var(--sar) 0 var(--sal);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overscroll-behavior: none;
+  }
+  .shade .dialog {
+    position: relative;
+    background: var(--panel);
+    border: 0;
+    border-radius: 24px 24px 0 0;
+    width: min(100%, 580px);
+    max-height: 100%;
+    padding: 0 18px calc(18px + var(--sab));
+    gap: 15px;
+    scroll-padding: 80px 0 88px;
+    overscroll-behavior: contain;
+    animation: sheet-up 0.22s ease-out;
+  }
+  .dialog > .row:first-child {
+    position: sticky;
+    top: 0;
+    padding: 16px 0 8px;
+    min-height: 66px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    z-index: 5;
+    gap: 6px;
+  }
+  .dialog > .row:first-child:before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: calc(50% - 17px);
+    width: 34px;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--line);
+  }
+  .dialog > .row:first-child h2 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    line-height: 1.13;
+    letter-spacing: -0.018em;
+  }
+  .dialog [data-act="close"] {
+    border-radius: 50%;
+    background: var(--faint);
+    border: none;
+    flex-shrink: 0;
+  }
+  .dialog .edit {
+    font-size: 16px;
+    min-height: 46px;
+    max-height: 130px;
+    border-radius: 12px;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  .dialog .multi {
+    min-height: 86px;
+  }
+  .dialog .field {
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .dialog > .btn.primary:last-child,
+  .dialog > .row:last-child:has(> .primary) {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    box-shadow:
+      0 10px 0 2px var(--panel),
+      0 -6px 9px var(--panel);
+  }
+  .dialog > .row:last-child:has(> .primary) {
+    background: var(--panel);
+    padding-top: 5px;
+  }
+  .slide [data-range] {
+    touch-action: pan-y;
+    height: 44px;
+  }
+  .slide [data-range] i {
+    height: 4px;
+  }
+  .slide [data-range] i:after {
+    width: 18px;
+    height: 18px;
+  }
+  .slide [data-range]:active i:after {
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+  body #notice:not(:empty) {
+    top: calc(var(--visual-y, 0px) + var(--sat) + 8px);
+    bottom: auto;
+    max-width: calc(100vw - 32px);
+    padding: 10px 16px;
+    text-align: center;
+  }
+  .dialog .pair {
+    gap: 12px;
+  }
+}
+@media (max-height: 450px) and (orientation: landscape) {
+  .shade {
+    padding: 4px;
+  }
+  .shade .dialog {
+    border-radius: 16px;
+    max-width: 760px;
+  }
+  .dialog > .row:first-child {
+    min-height: 48px;
+    padding: 4px 0;
+  }
+  .dialog > .row:first-child:before {
+    display: none;
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(34px);
+    opacity: 0.6;
+  }
+}
+@media (max-width: 740px), (max-width: 990px) and (max-height: 520px) {
+  .dialog > .btn.primary:last-child,
+  .dialog > .row:last-child:has(> .primary) {
+    box-shadow:
+      0 18px 0 4px var(--panel),
+      0 0 0 5px var(--panel),
+      0 -9px 12px var(--panel);
+  }
+  .dialog > .row:first-child {
+    box-shadow: 0 -12px 0 var(--panel);
+  }
+  body #top:has(#save.attention) {
+    height: calc(94px + var(--sat));
+    padding-bottom: 36px;
+    position: relative;
+  }
+  body #top #save.attention {
+    position: absolute;
+    bottom: 0;
+    min-height: 36px;
+    max-width: 100%;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    text-decoration: underline;
+  }
+}

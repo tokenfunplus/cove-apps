@@ -5685,6 +5685,81 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "kiln",
+        "name": "Kiln",
+        "version": "1.3.0",
+        "description": "Shape clay by hand on a 3D wheel, brush and fire glazes, then collect your pottery and export its profile.",
+        "min_host_version": "0.1.0-beta.29",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "files.save",
+          "chat.attach",
+          "ai.generate",
+          "images.recognize",
+          "camera.capture"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Review this ceramic silhouette.",
+            "Suggest a pottery glaze."
+          ]
+        },
+        "actions": [
+          {
+            "name": "studio.review",
+            "description": "Review the current vessel dimensions, shape profile and surface recipe.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "studio.review",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Review the current vessel dimensions, shape profile and surface recipe."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Creativity",
+      "artwork": "kiln",
+      "features": [
+        "Drag the clay on a spinning 3D wheel or adjust ten points along the profile, from foot to lip.",
+        "Dip the vessel in one of six glazes. Change the gloss, brush on a design or wrap a pattern around the clay.",
+        "Simulate a firing and keep the result on your shelf. Open a copy to try another finish without changing the original.",
+        "Export a portrait, a turntable movie or an OBJ mesh. Ask Cove for feedback on the shape and glaze."
+      ],
+      "sections": [
+        "Wheel",
+        "Glazes",
+        "Brush",
+        "Gallery",
+        "Shelf"
+      ],
+      "download_url": "/apps/cove/kiln/1.3.0.coveapp",
+      "digest": "9a840903bc81006fa8c1c5d98805b4d47f901c6e46c58c5814ea327d16f673ee",
+      "source_digest": "d13bb1f2d870032ed6a0c122588f8c4b3221a576a37c2eb8dc3df21606068a78",
+      "bytes": 6260686,
+      "package_blob_path": "mini-app-packages/cove/kiln/1.3.0/9a840903bc81006fa8c1c5d98805b4d47f901c6e46c58c5814ea327d16f673ee/1.3.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "personal",
         "app": "kissa-25",
         "version": "1.0.0",
@@ -6810,6 +6885,87 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "offcut",
+        "name": "Offcut",
+        "version": "1.3.0",
+        "description": "Design parametric furniture with wood-grain surfaces, explode the parts, nest panels with kerf and export a workshop PDF.",
+        "min_host_version": "0.1.0-beta.29",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "files.save",
+          "chat.attach",
+          "ai.generate",
+          "files.open",
+          "images.recognize",
+          "local.table"
+        ],
+        "accepts": [
+          {
+            "type": "cove.browser-table/1"
+          }
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Check my furniture cut list.",
+            "Help reduce waste in this shelving design."
+          ]
+        },
+        "actions": [
+          {
+            "name": "studio.review",
+            "description": "Review dimensions, material, planned quantities, stock utilization and estimated sheet cost for the current design.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "studio.review",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Review dimensions, material, planned quantities, stock utilization and estimated sheet cost for the current design."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Creativity",
+      "artwork": "offcut",
+      "features": [
+        "Start with a console, bookcase, side table or shelf. Adjust the dimensions and watch the 3D design change.",
+        "Try different woods in a sunroom or loft. Open the doors, pull the assembly apart and turn a single panel over to inspect its fittings.",
+        "Lay out panels on stock and leftover sheets. Account for grain direction and saw kerf, then select a panel to find it in the assembly.",
+        "Review a price table from the browser with Cove, estimate sheet costs and export a workshop PDF or a CSV cut list."
+      ],
+      "sections": [
+        "Design",
+        "Materials",
+        "Assembly",
+        "Cut list",
+        "Sheet layout"
+      ],
+      "download_url": "/apps/cove/offcut/1.3.0.coveapp",
+      "digest": "328fb24d7bb485fce7bf741a6aab0befb28bc881d2321f2dd424528bd8f8afc2",
+      "source_digest": "1b118d7537c55bd72d8bfc1e67d7f0adb48f24c4fb2e2014bf41d8e67540301c",
+      "bytes": 3070306,
+      "package_blob_path": "mini-app-packages/cove/offcut/1.3.0/328fb24d7bb485fce7bf741a6aab0befb28bc881d2321f2dd424528bd8f8afc2/1.3.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "orrery",
         "version": "1.0.0",
         "name": "Orrery",
@@ -7363,6 +7519,82 @@
       "source_digest": "a22098270ffc99649786453ebbe0bcfe08c5e096c24f516b5ce8f9e30105f310",
       "bytes": 54781,
       "package_blob_path": "mini-app-packages/ear-studio/pitch/1.3.1/7dd120db6146d092466471260c8c5a2880e26aafe094ad721c50ae130c14292b/1.3.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "pitstop",
+        "name": "Pitstop",
+        "version": "1.3.0",
+        "description": "Build a personal 3D garage, track fuel, charging and workshop costs and plan service by date or distance.",
+        "min_host_version": "0.1.0-beta.29",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "files.save",
+          "chat.attach",
+          "ai.generate",
+          "camera.capture",
+          "images.extractText",
+          "files.open"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Help me review my vehicle costs.",
+            "Prepare questions for the workshop."
+          ]
+        },
+        "actions": [
+          {
+            "name": "studio.review",
+            "description": "Review aggregate expenses by type, mileage and open service counts for one vehicle. Plates, receipts, custom titles and notes stay private.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "studio.review",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Review aggregate expenses by type, mileage and open service counts for one vehicle. Plates, receipts, custom titles and notes stay private."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Lifestyle",
+      "artwork": "pitstop",
+      "features": [
+        "Choose a car, motorcycle or bicycle. Change the paint, switch on the night lights and rotate the model in the showroom.",
+        "Record fuel, charging, parts and workshop bills. Scan a receipt with local text recognition and check the figures before saving.",
+        "Set service reminders by date or distance. Tap a wheel to start a tire reminder.",
+        "Compare spending by category and keep planned upgrades separate from paid bills. Ask Cove to review the totals without sharing receipts or plates."
+      ],
+      "sections": [
+        "Garage",
+        "Showroom",
+        "Costs",
+        "Service",
+        "Upgrades"
+      ],
+      "download_url": "/apps/cove/pitstop/1.3.0.coveapp",
+      "digest": "690c453f9eb79314f3dcaee825913f0755816271b51c5f349c4b0924af5edad2",
+      "source_digest": "2dcb7735e7476b843c5327fb5dde8b1629086f4e48e3001e7135b386914ed82a",
+      "bytes": 591305,
+      "package_blob_path": "mini-app-packages/cove/pitstop/1.3.0/690c453f9eb79314f3dcaee825913f0755816271b51c5f349c4b0924af5edad2/1.3.0.coveapp"
     },
     {
       "manifest": {
@@ -11094,6 +11326,83 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "wilding",
+        "name": "Wilding",
+        "version": "1.3.0",
+        "description": "Keep a private field collection, pin observations to illustrated plates and study details under a loupe.",
+        "min_host_version": "0.1.0-beta.29",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "files.save",
+          "chat.attach",
+          "ai.generate",
+          "camera.capture",
+          "local.cutout",
+          "speech.record",
+          "images.recognize"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Review a field observation.",
+            "What details should I look for on my next walk?"
+          ]
+        },
+        "actions": [
+          {
+            "name": "studio.review",
+            "description": "Share only the selected observation title, month, category and colors. Locations, images and field notes stay out.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "studio.review",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Share only the selected observation title, month, category and colors. Locations, images and field notes stay out."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Reading & research",
+      "artwork": "wilding",
+      "features": [
+        "Start with six illustrated specimens or add a photo and field notes from your own walk.",
+        "Move the loupe across a wing or leaf, pin a note to a detail and compare two observations side by side.",
+        "Turn a blue morpho or a Luna moth in 3D. Adjust the wing angle and move the light to see the scales change color.",
+        "Review the year using just your own observations. The summary for Cove leaves out photos, locations and field notes."
+      ],
+      "sections": [
+        "Cabinet",
+        "Field journal",
+        "Loupe",
+        "Wing study",
+        "Year in review"
+      ],
+      "download_url": "/apps/cove/wilding/1.3.0.coveapp",
+      "digest": "f55c9282405bec26bd3f26778098fba3385f2ded08ff3829f9cf9e342d9d3558",
+      "source_digest": "a6c22be95038f983245e6c0bac594fc4ff182ddbe1d4cbdb1ad0384ab10f0bbc",
+      "bytes": 3744868,
+      "package_blob_path": "mini-app-packages/cove/wilding/1.3.0/f55c9282405bec26bd3f26778098fba3385f2ded08ff3829f9cf9e342d9d3558/1.3.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "personal",
         "app": "wobble-club",
         "name": "Wobble Club",
@@ -12167,6 +12476,23 @@
       "cove/gather": [
         "tasks-planning",
         "design-illustration"
+      ],
+      "cove/kiln": [
+        "design-illustration"
+      ],
+      "cove/wilding": [
+        "research-tools",
+        "notes-journals",
+        "study-review"
+      ],
+      "cove/pitstop": [
+        "personal-finance",
+        "personal-organization"
+      ],
+      "cove/offcut": [
+        "design-illustration",
+        "calculators",
+        "tasks-planning"
       ]
     }
   }
