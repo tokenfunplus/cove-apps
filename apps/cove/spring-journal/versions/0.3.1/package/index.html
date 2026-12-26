@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>春日手记 · Spring Journal</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="journal.css">
+<link rel="stylesheet" href="memories.css">
+<link rel="stylesheet" href="backup.css">
+<link rel="stylesheet" href="lookup.css">
+<link rel="stylesheet" href="cove-controls.css">
+<script src="/cove-sdk.js"></script>
+<script type="module" src="app.js"></script>
+<script defer src="cove-controls.js"></script>
+</head>
+<body>
+<div id="book">
+  <main id="page" tabindex="-1" aria-live="off"><p class="opening">春日手记</p></main>
+  <nav id="tabs"></nav>
+</div>
+<input type="file" hidden multiple id="file" accept="image/jpeg,image/png,image/webp">
+<dialog id="sheet" aria-labelledby="dialog-heading"></dialog>
+<dialog id="curtain"></dialog>
+<aside id="notice" role="status" hidden></aside>
+</body>
+</html>

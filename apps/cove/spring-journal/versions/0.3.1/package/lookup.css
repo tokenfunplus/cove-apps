@@ -1,0 +1,14 @@
+.lookup{max-width:740px;margin:auto;padding-bottom:40px}
+.lookup .art{width:48px;height:48px}
+.lookup h3,.look-summary{margin:24px 0 12px;color:var(--red)}
+.prompts button{display:flex;justify-content:space-between;width:100%;min-height:52px;text-align:left;border-bottom:1px solid var(--rule);font:19px var(--pen);color:var(--ink)}
+.look-summary{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;overflow-wrap:anywhere}
+.look-note{font:15px/1.65 var(--serif);color:var(--muted);margin:24px 0}
+.match{display:flex;align-items:flex-start;gap:14px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.match input{flex:none;width:20px;height:20px;accent-color:var(--red)}
+.match button{display:grid;grid-template-columns:1fr;justify-items:start;text-align:left;flex:1;overflow-wrap:anywhere}
+.match strong{font-size:19px}
+.match span{white-space:pre-wrap;font:18px/1.55 var(--pen)}
+.look-review{position:sticky;bottom:0;background:var(--paper);padding:14px 0;text-align:center}
+.look-copy{overflow-wrap:anywhere;white-space:pre-wrap;font:17px/1.6 var(--pen);max-height:42dvh;overflow:auto;border-block:1px solid var(--rule);padding:10px 0}
+.look-open{display:flex;align-items:center;gap:6px}

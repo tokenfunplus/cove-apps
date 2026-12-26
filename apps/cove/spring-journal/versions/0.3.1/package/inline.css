@@ -1,0 +1,42 @@
+:root {
+  --cv-brand:var(--red);
+  --paper:#fff7e8; --ink:#31271d; --red:#a62d1d; --muted:#71614e;
+  --rule:#889b8866; --green:#587445;
+}
+:root[data-cove-theme=dark] {
+  color-scheme:dark;
+  --paper:#24221e; --ink:#f6ead4; --red:#ff9a81; --muted:#c5b69d;
+  --rule:#8ea18e59; --green:#a2bb80;
+}
+* { box-sizing:border-box }
+[hidden], output:empty { display:none }
+body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.5 Georgia,"Songti SC",serif }
+main { padding:12px clamp(14px,5vw,26px); overflow-wrap:anywhere }
+header,footer { display:flex; align-items:center; justify-content:space-between; gap:8px }
+header { border-bottom:3px double var(--red); padding-bottom:7px; color:var(--red) }
+header div { display:flex; align-items:baseline; flex-wrap:wrap; column-gap:12px }
+strong { font:700 19px/1.4 "Kaiti SC",STKaiti,Georgia,serif }
+time,output { color:var(--muted); font-size:14px }
+svg { color:var(--green); flex:none }
+h1 { margin:10px 0 0; font:600 21px/1.4 "Kaiti SC",STKaiti,Georgia,serif; white-space:pre-wrap; max-height:90px; overflow:auto }
+p {
+  margin:6px 0 0; font:17px/30px "Kaiti SC",STKaiti,Georgia,serif;
+  background:repeating-linear-gradient(transparent 0 29px,var(--rule) 29px 30px) local;
+  white-space:pre-wrap; max-height:180px; overflow:hidden;
+}
+p.expanded { max-height:330px; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin }
+button {
+  padding:8px 1px; min-height:36px; cursor:pointer;
+  font:600 14px/1.4 system-ui,sans-serif; color:var(--red); background:none; border:none
+}
+button:hover { text-decoration:underline }
+button:focus-visible,p:focus-visible { outline:2px solid var(--red); outline-offset:2px }
+#open { margin-inline-start:auto }
+nav {
+  display:flex; align-items:center; justify-content:space-between; gap:4px;
+  font-size:14px; color:var(--muted); border-bottom:1px solid var(--rule);
+  font-variant-numeric:tabular-nums;
+}
+nav button { min-height:40px; padding-inline:4px }
+nav button:disabled { color:var(--muted); opacity:.65; cursor:default; text-decoration:none }
+nav:not([hidden]) + article p.expanded { max-height:270px }

@@ -11174,6 +11174,99 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "spring-journal",
+        "name": "春日手记 · Spring Journal",
+        "description": "Keep a private illustrated journal with local search, independent drafts, albums, yearbooks and backups. Review dated excerpts before adding them to Chat.",
+        "version": "0.3.1",
+        "min_host_version": "0.1.0-beta.16",
+        "entry": "index.html",
+        "icon": "icon.svg",
+        "capabilities": [
+          "chat.attach",
+          "files.save"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html"
+        },
+        "actions": [
+          {
+            "name": "journal.review",
+            "description": "Review the saved text entry explicitly selected for Chat.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "journal.search",
+            "description": "Search saved entries on this device by date, words, mood or weather. Review text before sharing.",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "query"
+              ],
+              "properties": {
+                "query": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512,
+                  "description": "A question or keywords"
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "brief": {
+                  "type": "boolean",
+                  "description": "Use shorter excerpts"
+                }
+              }
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "journal.review",
+          "fields": [
+            {
+              "name": "body",
+              "description": "Selected dated text or marked excerpts with optional title and stamps. No photos."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.16",
+      "category": "Productivity",
+      "artwork": "spring-journal",
+      "features": [
+        "Write on lined paper, add photos or illustrations, and mark the day’s mood and weather.",
+        "Find a memory by name, month and mood. Try “Happy days with Mia in April” or search in Chinese.",
+        "Review the matching entries and add only the excerpts you choose to a Chat draft on supported versions of Cove.",
+        "Open an illustration in the album, turn through a yearbook or revisit this day in an earlier year.",
+        "Keep separate drafts, export a text edition or save a local backup with photos."
+      ],
+      "sections": [
+        "Journal",
+        "Album",
+        "Search",
+        "Memories",
+        "Backup & restore"
+      ],
+      "download_url": "/apps/cove/spring-journal/0.3.1.coveapp",
+      "digest": "dd0ffff1f8aa68b458ce59508b1b8e6cff09d03431d91ac5c85e9fc1adc7f83a",
+      "source_digest": "13618a62d29b6060e6c708fd6a529bf02a9934999f9fd2e442334ac167dd3a5d",
+      "bytes": 4473769,
+      "package_blob_path": "mini-app-packages/cove/spring-journal/0.3.1/dd0ffff1f8aa68b458ce59508b1b8e6cff09d03431d91ac5c85e9fc1adc7f83a/0.3.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "fern-studio",
         "app": "sprout",
         "name": "Sprout",
@@ -12994,6 +13087,10 @@
       "fieldwork/same-angle": [
         "photo-video",
         "personal-organization"
+      ],
+      "cove/spring-journal": [
+        "notes-journals",
+        "writing"
       ]
     }
   }

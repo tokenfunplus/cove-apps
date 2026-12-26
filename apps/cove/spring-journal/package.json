@@ -1,0 +1,9 @@
+{
+  "name": "@cove-apps/spring-journal",
+  "version": "0.3.1",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test ../../../tests/spring-journal-*.test.mjs"
+  }
+}
