@@ -4537,6 +4537,124 @@
         "sha256": "2e50d063ae9a1ae9a29150cf7f71a41d78cfb31f6e9765a3a38b554a7e53ca39",
         "bytes": 296180
       }
+    },
+    "fieldwork/petal-press": {
+      "screenshots": {
+        "1.6.0": [
+          {
+            "path": "/mini-apps/fieldwork/petal-press/1.6.0/print-84f1924ea816.webp",
+            "width": 390,
+            "height": 844,
+            "alt": "The Moonrise print shows first flowers on March 29 and full bloom on April 4, 2024.",
+            "caption": "Tokyo in bloom",
+            "sha256": "84f1924ea8165f600e1c4365535e6d26598e6fa014c3214d33fa10a96ff299d4",
+            "bytes": 226688
+          },
+          {
+            "path": "/mini-apps/fieldwork/petal-press/1.6.0/seasons-40258353ef6d.webp",
+            "width": 390,
+            "height": 844,
+            "alt": "A chart compares the dates of first flowering and full bloom in Tokyo from 2016 to 2025.",
+            "caption": "Ten springs at one station",
+            "sha256": "40258353ef6dd4dddbb4c6b6cb882ffb5d93d0cb166e1c47d971eb015e98a2be",
+            "bytes": 115456
+          },
+          {
+            "path": "/mini-apps/fieldwork/petal-press/1.6.0/visit-5f1a1a0f8079.webp",
+            "width": 390,
+            "height": 844,
+            "alt": "A visit sheet offers four illustrated stages, a photo and space for a field note.",
+            "caption": "Record a visit",
+            "sha256": "5f1a1a0f8079d202b30dc45655abde69fa793248fe6ec9608f1df21f9f2face5",
+            "bytes": 117308
+          },
+          {
+            "path": "/mini-apps/fieldwork/petal-press/1.6.0/journal-519f36116f34.webp",
+            "width": 390,
+            "height": 844,
+            "alt": "Two observations of the same cherry tree appear six days apart in the journal.",
+            "caption": "Follow one tree",
+            "sha256": "519f36116f34e38f50aeafb668a3b998d61984ae9bcebbb8015e5c5672e8f710",
+            "bytes": 148036
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/fieldwork/petal-press/1.6.0/cover-1e32764a3831.webp",
+        "width": 1402,
+        "height": 1122,
+        "alt": "Pink cherry blossoms over a moonlit canal with light reflected from a wooden house.",
+        "sha256": "1e32764a38313f54a40b64b51eaabb4cf53e3266b93971dd1a92012fb6be59d8",
+        "bytes": 251324
+      },
+      "videos": {
+        "1.6.0": {
+          "path": "/mini-apps/fieldwork/petal-press/1.6.0/demo-862d6fe186ba.mp4",
+          "alt": "A phone walkthrough in Chinese opens the flowering chart, chooses a year and records a tree visit.",
+          "caption": "From the almanac to a field note",
+          "sha256": "862d6fe186ba52250c797202284ae75950863fac497b35683a82f32170dcbf00",
+          "bytes": 3625111
+        }
+      }
+    },
+    "fieldwork/same-angle": {
+      "screenshots": {
+        "1.6.0": [
+          {
+            "path": "/mini-apps/fieldwork/same-angle/1.6.0/compare-d272d06ade9f.webp",
+            "width": 390,
+            "height": 844,
+            "alt": "A divider splits two views of a sample kitchen where a potted herb has disappeared.",
+            "caption": "Slide to see what changed",
+            "sha256": "d272d06ade9f60ed520313f265222c4d4db7dba806fd9cd6f459ec49848f8b41",
+            "bytes": 181184
+          },
+          {
+            "path": "/mini-apps/fieldwork/same-angle/1.6.0/room-8467553778e1.webp",
+            "width": 390,
+            "height": 844,
+            "alt": "The room list flags a tile, a cabinet and a countertop for another look.",
+            "caption": "Find the gaps",
+            "sha256": "8467553778e13b3747438526c74581743617f635cac68ebdcf27e7db82ce6673",
+            "bytes": 67560
+          },
+          {
+            "path": "/mini-apps/fieldwork/same-angle/1.6.0/review-7d4784741c95.webp",
+            "width": 390,
+            "height": 844,
+            "alt": "Matching rings on two photos show the shelf before and after the pot was removed.",
+            "caption": "Check a detail in both photos",
+            "sha256": "7d4784741c95e7e0059f9641561dfa1dfd5a14698ab460dd2c9e1e7faa339921",
+            "bytes": 88998
+          },
+          {
+            "path": "/mini-apps/fieldwork/same-angle/1.6.0/export-621433ed80e6.webp",
+            "width": 390,
+            "height": 844,
+            "alt": "A filmstrip previews the room above the PDF report and ZIP export options.",
+            "caption": "Keep the report and originals separate",
+            "sha256": "621433ed80e6d0c8d6c85019794a46c7b01fa79c645ed1b43d9e71445caefa12",
+            "bytes": 69204
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/fieldwork/same-angle/1.6.0/cover-b123c68cd5a6.webp",
+        "width": 1448,
+        "height": 1086,
+        "alt": "Sunlight falls across a wooden kitchen with a small herb pot and a dark kettle.",
+        "sha256": "b123c68cd5a6998c7f66317ffeec4d72c05609929936102a0b0cab0e21ebcd50",
+        "bytes": 366898
+      },
+      "videos": {
+        "1.6.0": {
+          "path": "/mini-apps/fieldwork/same-angle/1.6.0/demo-a16a22ddb341.mp4",
+          "alt": "A phone walkthrough in Chinese checks the room list, marks a detail and reviews two photos.",
+          "caption": "Compare two visits to a kitchen",
+          "sha256": "a16a22ddb3419299e2dff3c613abadc7518d3e0f584319eae1b94e18d5897a2c",
+          "bytes": 3206459
+        }
+      }
     }
   }
 }

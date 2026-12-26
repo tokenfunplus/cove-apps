@@ -1,0 +1,561 @@
+/* A hand-bound seasonal folio. */
+html.paired{--serif:Georgia,'Times New Roman',serif;--gutter:clamp(16px,5.4vw,32px);--dockH:calc(69px + env(safe-area-inset-bottom,0px))}
+html.paired:not([data-cove-theme=dark]){--bg:#faf6ed;--paper:#fffcf5;--ink:#213c35;--ink2:#59665c;--accent:#244c42;--rust:#ad432d;--edge:#ded7c8}
+.paired body{background-image:repeating-linear-gradient(102deg,#aa947509 0 1px,transparent 1px 3px),repeating-linear-gradient(173deg,#a8997706 0 1px,transparent 1px 4px)}
+.paired body main#app{padding-inline:var(--gutter);max-width:575px}
+.paired main#app>header{margin:0}
+.paired .spread{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.paired .press{position:relative;top:auto}
+.folioHead{min-height:clamp(57px,9.5dvh,86px);flex-wrap:nowrap;margin-right:-10px;gap:2px}
+.stationName,.folioYear,.almanacLink,.paired .pick{border:none;border-radius:0;background:transparent;box-shadow:none!important;padding:0;min-height:46px}
+.stationName{min-width:0;gap:9px;font:normal clamp(24px,7.3vw,32px)/1 var(--serif);letter-spacing:-.036em}
+.stationName span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stationName svg:last-child{color:var(--ink2)}
+.seal{width:27px;height:27px;transform:rotate(-12deg);color:var(--rust)}
+.yearWheel{display:flex;align-items:center;flex:none}
+.yearWheel .square,.paired .pager .square{min-width:42px;min-height:44px;padding:9px;border-radius:50%}
+.yearWheel svg{width:19px;height:19px}
+.folioYear{flex-direction:column;font:normal 21px/1 var(--serif);gap:6px;letter-spacing:.02em}
+.rhythm{display:flex;gap:2px}.rhythm i{width:3px;height:3px;border-radius:3px;background:color-mix(in srgb,var(--ink) 22%,transparent)}
+.rhythm .now{width:8px;background:var(--rust)}
+.paired .mount{isolation:isolate;border-radius:1px;width:min(calc(100% - 10px),clamp(215px,calc(80dvh - 235px),422px));margin:10px auto 22px;padding:5px;background:#fffcf1;box-shadow:0 1px 2px #51403123,1px 11px 20px -8px #6948284a;transform:rotate(-1.25deg)}
+.paired .mount:before,.paired .mount:after{content:"";position:absolute;inset:0;z-index:-2;transform:rotate(3.45deg);background:#eee3ce;border:1px solid #dccaad;box-shadow:0 3px 7px #67482f25}
+.paired .mount:after{transform:none;z-index:-1;background:#fffdf5;box-shadow:0 3px 8px #56371927;border-color:#6d51231c}
+.paired .mount canvas{box-shadow:none;cursor:zoom-in}
+.paired .prints{border:0!important;gap:2px;padding:2px 0 13px;flex-wrap:nowrap}
+.paired .prints .row{flex-wrap:nowrap;gap:0}
+.paired .prints .palette{margin-left:-6px}
+.paired .prints .ink{width:clamp(39px,11.2vw,50px);height:46px}
+.paired .ink span{width:29px;height:29px;border-width:3px}
+.paired .ink[aria-pressed=true] span{box-shadow:0 0 0 1.5px var(--accent);transform:scale(1.08)}
+.paired .palette small{display:block;font:italic 16px/1 var(--serif);color:var(--ink)}
+.paired .prints .primary{border-radius:30px;font-size:14px;padding:12px 18px;min-height:44px}
+.paired #printNotice:empty{display:none}
+.almanacLink{width:100%;border-top:1px solid var(--edge);text-align:left;justify-content:space-between;padding:15px 0 9px;font:normal clamp(20px,5.95vw,27px)/1.15 var(--serif);letter-spacing:-.03em}
+.almanacLink small{display:block;font:560 10.5px/1.5 Geist,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.115em;margin-bottom:4px}
+.almanacLink i{color:var(--rust)}
+.turn{border-radius:50%;border:1px solid var(--edge);width:38px;height:38px;display:grid;place-items:center}
+.paired .printWindow{width:100%;max-height:calc(100dvh - 158px);overflow:auto;overscroll-behavior:contain}
+.paired .closer .largePrint{width:205%;max-width:none}
+.paired .archive{padding-top:14px;gap:10px}
+.paired .archive .eyebrow{color:var(--rust);letter-spacing:.11em}
+.paired .archive h1{font-size:clamp(26px,7vw,34px)}
+.paired .archive .compareTools{order:0}.paired .chartline:not(.axis){min-height:45px;font-size:14px}
+.paired .chart .summary{display:flex;top:-1px;padding:4px 0 6px;border-top:1px solid var(--edge)}
+.paired .summary .link,.paired .source .link,.paired .panel .link{min-height:42px;font-size:13px}
+.paired .journalView{display:grid;grid-template-columns:100%;padding-top:10px}
+.paired .journalView .press{display:grid;grid-template-columns:95px 1fr;align-items:center;gap:6px 18px;border-block:1px solid var(--edge);margin:12px 0}
+.paired .journalView .panel{display:contents}
+.paired .journalView .panel>:nth-child(-n+2){order:-1}
+.paired .journalView h1{font-size:32px;line-height:1.15}
+.paired .seasons{margin-top:9px}
+.paired .journalView .mount{width:92px;margin:16px 0;padding:2px}
+.paired .journalView .prints{flex-direction:column;align-items:flex-start;gap:9px;padding:0}
+.paired .journalView #printNotice{grid-column:1/-1}
+.paired .visits{margin:12px 0}.paired .visit{border:0;background:transparent;border-bottom:1px solid var(--edge);padding:7px 0;border-radius:0}
+.paired .visitmain{padding:6px 0}.paired .tick{height:25px;width:25px}
+.paired .visitmain b{font:normal 18px/1.1 var(--serif)}
+.paired .visitmain p{font-size:13px}
+.paired .guide{margin:4px 0}.paired .stations fw-action,.paired #stage fw-action{min-height:46px}
+.paired #stage fw-action,.paired .stations fw-action{padding:10px 8px}
+.paired .sheet .sfoot fw-action.primary{border-radius:26px}
+.paired #picture{padding:0;border:0}
+.paired #picture [data-a=capture]{min-height:44px;background:var(--tint);border:0;color:var(--accent);border-radius:24px}
+.paired .empty{margin:4vh auto;gap:14px}
+.paired .empty img{width:min(65vw,36dvh)}
+@media(max-height:690px){
+ .paired .mount{margin-block:6px 15px}
+ .paired .press .prints{padding-bottom:7px}
+ .almanacLink{padding-top:10px}
+}
+@media(max-width:374px){
+ .paired .palette small{display:none}
+ .paired .prints .row:last-child .primary{font-size:13px;padding:10px 12px}
+ .stationName{font-size:22px;gap:5px}.seal{width:22px}.folioYear{font-size:19px}.yearWheel .square{padding:7px;min-width:38px}
+ .paired .journalView .press{gap:10px}.paired .journalView .prints .row:last-child .primary{padding:8px}
+ .paired .compareTools .seg fw-action{padding:7px}
+ .paired #stage fw-action{font-size:12px;gap:5px}
+}
+
+
+.paired .mount .proof{inset:5px auto auto 5px;width:calc(100% - 10px);box-shadow:none;pointer-events:none}
+.paired .journalView .mount .proof{inset:2px auto auto 2px;width:calc(100% - 4px)}
+.paired .almanacLink{padding-top:clamp(14px,2.55dvh,25px)}
+.paired .turn{width:auto;height:auto;font:550 13px/1.3 Geist,system-ui,sans-serif;display:flex;gap:6px;align-items:center;letter-spacing:0;color:var(--rust);border:none;flex:none}
+.paired .journalView .eyebrow{color:var(--rust);letter-spacing:.12em}
+.paired .journalView .editPrint{gap:6px;padding-inline:0 6px;color:var(--ink)}
+.paired .journalView .primary{padding:10px 14px;font-size:13px}
+.paired .journalView .guide{font-size:14px}
+.paired .sheet:has(.largePrint){max-width:580px}
+.paired .sheet .shead h2{font-weight:400}
+.paired .chartline:not(.selected):hover{background:transparent}
+.paired #stage .chosen svg{color:var(--rust)}
+.paired .stations fw-action b{font:normal 19px/1.4 var(--serif);display:block}
+.paired .stations fw-action{border:none;border-bottom:1px solid var(--edge);border-radius:0}
+.paired .stations small{display:block;margin-top:3px;font-size:12px}
+@media(max-width:365px){
+ .paired .journalView .editPrint{font-size:0;gap:0;min-width:38px}
+ .paired .journalView .press{grid-template-columns:90px 1fr}
+ .paired .turn{font-size:12px;gap:3px}
+}
+@media(max-width:345px){
+ .paired .almanacLink small{font-size:9.5px}
+ .paired .almanacLink{font-size:19px}
+ .paired .draft{height:78px;width:78px}
+ .paired .archive .pager{margin-right:0;gap:0}
+ .paired .archive .pager .square{min-width:44px}
+}
+@media(min-width:741px){.paired .summary{display:flex}.paired .pager{display:inline-flex}}
+
+
+/* Seasonal index, journal and lettering desk. */
+.paired .chart .seasonCard{display:flex;align-items:center;gap:13px;padding:10px 6px;margin:2px 0 8px;border-block:1px solid var(--edge);flex-wrap:nowrap}
+.seasonCard .miniature{position:relative;width:43px;flex:none;padding:2px;background:#fffbef;box-shadow:0 1px 5px #40210e38;transform:rotate(-4deg)}
+.miniature canvas{box-shadow:none}
+.paired .seasonCard div[aria-live]{flex:1;min-width:0}
+.paired .seasonCard div b{font:normal 20px/1.15 var(--serif);letter-spacing:-.025em}
+.seasonCard div small{display:block;margin-top:3px;font-weight:490}
+.paired .seasonCard .link{color:var(--rust);white-space:nowrap}
+.paired .archive .compareTools{margin-top:3px}
+.paired .compareTools .seg{gap:1px;background:color-mix(in srgb,var(--mount) 80%,transparent);border-radius:24px}
+.paired .compareTools .seg fw-action{border-radius:23px;min-height:39px}
+.paired .compareTools .seg .on{background:var(--accent);color:var(--on);box-shadow:none}
+.paired .archive .pager b{font-weight:400;font-size:20px}
+.paired .chartline{padding-inline:9px}
+.paired .chartline .track{height:1px}
+.paired .track>span{border-radius:4px}
+.paired .chartline.selected{border-radius:0;box-shadow:inset 2px 0 var(--rust)}
+.paired .chartline:not(.axis) b{font-weight:500}
+.paired .chartline:not(.axis):not(.normal,.regional *) b{font:normal 17px/1 var(--serif)}
+.paired #sheet .shead h2{font-size:27px;letter-spacing:-.038em}
+.paired #sheet .shead h2:has(+fw-action){margin:0}
+.paired #sheet:has(.botanicalSteps,.stationNote,.liveProof) .shead h2{display:flex;align-items:center;gap:10px}
+.paired #sheet:has(.botanicalSteps,.stationNote,.liveProof) .shead .seal{height:24px;width:24px;flex:none}
+.paired .stationNote{color:var(--ink2);font-size:12px;line-height:1.75}
+.stationNote span{display:block;color:var(--rust);font-weight:600;letter-spacing:.125em;font-size:11px;text-transform:uppercase}
+.paired .stationIndex fw-action{background:none;border:none;width:100%;gap:13px;min-height:51px;justify-content:space-between;border-top:1px solid var(--edge);border-radius:0;padding:8px 4px;text-align:left}
+.stationIndex fw-action>span{flex:1;display:flex;align-items:center;gap:8px}
+.stationIndex b{font:normal 21px/1.15 var(--serif);letter-spacing:-.025em}
+.stationIndex fw-action small{font-size:13px;font-weight:460}
+.paired .stationIndex .chosen{color:var(--rust);background:var(--wash);padding-inline:10px}
+.paired .stationIndex svg{color:var(--ink2)}
+.paired .stationIndex .chosen svg{color:var(--rust)}
+.paired .stationIndex .seal{width:20px;height:20px}
+.paired .myTrees fw-action{gap:12px;padding:16px 7px}
+.myTrees fw-action>span{display:block}
+.myTrees small{display:block;margin-top:6px}
+.paired .sheet .sbody .dateButton,.paired .sheet .sbody fw-edit{border-radius:10px;border-color:var(--edge);background:var(--bg)}
+.paired .sheet .sbody fw-edit:focus{border-color:var(--accent)}
+.paired .sheet #note{min-height:72px;font-size:16px;line-height:1.5}
+.paired .recent{flex-wrap:nowrap;overflow-x:auto;padding:5px 0;scrollbar-width:none}
+.paired .recent fw-action{max-width:76%;flex:none;min-height:40px;border-radius:25px;font-size:13px}
+.paired .botanicalSteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.paired #stage .botanicalSteps fw-action{min-width:0;flex-direction:column;align-items:center;font-size:12px;line-height:1.27;font-weight:515;gap:5px;padding:7px 2px 10px;border:1px solid transparent;background:transparent;border-radius:11px;text-wrap:balance}
+.paired #stage .botanicalSteps .chosen{color:var(--rust);border-color:color-mix(in srgb,var(--rust) 30%,transparent);background:var(--wash)}
+.botany{filter:drop-shadow(0 1px 1px #6e38211a)}
+.paired .photoSlot{display:flex;align-items:center;gap:11px}
+.paired .photoSlot>div{display:flex;align-items:center;gap:3px;flex:1;min-width:0;flex-wrap:wrap}
+.paired .photoSlot:has(.draft){padding-block:8px;border-block:1px solid var(--edge)}
+.paired .photoSlot .draft{width:80px;height:82px;object-fit:contain;border:4px solid var(--paper);border-radius:1px;box-shadow:0 1px 4px #34200b40;rotate:-2deg}
+.paired #picture .photoSlot [data-a=capture]{border-radius:25px;min-height:44px;padding:10px 15px;font-size:14px}
+.paired #picture .photoSlot:not(:has(.draft)) .addImage:only-child{flex:1;background:transparent;border:1px dashed color-mix(in srgb,var(--accent) 46%,transparent);border-radius:10px;min-height:53px}
+.paired .liveProof{display:grid;place-items:center;background:repeating-linear-gradient(72deg,#97865e09 0 1px,transparent 1px 3px),var(--bg);padding:17px;border-radius:12px}
+.liveProof canvas{height:clamp(190px,36dvh,346px);width:auto;max-width:100%;object-fit:contain;background:transparent}
+.wordsLine{position:relative}
+.wordsLine #wordCount{position:absolute;right:0;top:0;font-variant-numeric:tabular-nums}
+.tooLong{color:var(--red)}
+.paired #sheet .wordsLine #words{font:italic 19px/1.45 var(--serif)}
+.paired .sheet .fitMode .seg{width:100%;background:var(--bg);border:1px solid var(--edge);gap:3px}
+.paired .sheet .fitMode fw-action{font-size:13px;flex:1;min-height:43px;gap:6px;padding-inline:4px}
+.paired .sheet .fitMode .on{background:var(--accent);color:var(--on)}
+.paired .sheet:has(.largePrint) .sbody{padding:0!important}
+.paired .printWindow{max-height:calc(100dvh - 175px)}
+.paired .printWindow .largePrint{cursor:zoom-in;user-select:none;-webkit-user-drag:none}
+.paired .printWindow.closer .largePrint{cursor:zoom-out}
+.paired .datePage .chooseMonth,.paired .datePage h3{font:normal 22px/1.1 var(--serif)}
+.paired .datePage .days .primary,.paired .datePage .monthGrid .primary{background:var(--rust);color:var(--paper)}
+.paired .datePage .quickNow{background:var(--accent)}
+.paired .sfoot .primary{font-weight:530}
+.paired .ask h3{font:normal 25px/1.12 var(--serif)}
+.paired .sbody .seasons{gap:6px}
+@media(max-width:355px){
+ .paired .chart .seasonCard{gap:9px;padding-inline:0}.paired .seasonCard div b{font-size:17px}
+ .paired .seasonCard .link{font-size:12px}
+ .paired .stationIndex b{font-size:18px}.stationIndex fw-action small{font-size:12px}
+ .paired .stationIndex fw-action{gap:8px}
+ .paired #stage .botanicalSteps fw-action{font-size:11.5px}.paired .botanicalSteps{gap:2px}
+ .paired #picture .photoSlot [data-a=capture]{font-size:12px;padding-inline:8px}
+ .paired #sheet .shead h2{font-size:24px}
+ .paired .sheet .fitMode fw-action{font-size:12px}
+ .paired .photoSlot .draft{width:72px;height:76px}
+}
+@media(max-height:460px){.paired #sheet .shead h2{font-size:21px}.liveProof canvas{height:145px}}
+@media(prefers-reduced-motion:no-preference){
+ .paired .stationIndex fw-action{animation:stationIn .26s ease-out both}
+ .paired .stationIndex fw-action:nth-child(n+4){animation-delay:40ms}
+ .paired .stationIndex fw-action:nth-child(n+8){animation-delay:80ms}
+ .paired .photoSlot .draft{animation:attachPrint .27s cubic-bezier(.25,.76,.27,1)}
+ @keyframes stationIn{from{translate:0 7px;opacity:0}}
+ @keyframes attachPrint{from{rotate:-6deg;scale:.9;opacity:.5}}
+}
+
+
+.paired .archive .chart:not(.regional) .chartline{grid-template-columns:48px minmax(0,1fr) 31px;gap:7px}
+.paired .chartline b{white-space:nowrap}
+.paired .chartline.axis>.line>span{white-space:nowrap}
+.paired .chartline.axis>.line>span:nth-child(2){text-align:center}
+.paired .seasonCard .miniature{border:0;border-radius:0;display:block;min-height:44px}
+.paired .visitmain p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.paired .visit .square{min-width:44px;min-height:52px}
+.paired .visitDetail .line{font-size:13px;color:var(--rust);font-weight:525;gap:6px}
+.paired .visitDetail h2{font-size:31px;margin:6px 0 17px}
+.paired .visitDetail p{font:normal 19px/1.52 var(--serif);max-height:none;color:var(--ink);white-space:pre-wrap;margin:17px 0 7px}
+.paired .fullObservation,.paired .botanicalPlate{display:grid;place-items:center;background:var(--bg);min-height:132px;border:1px solid var(--edge);padding:6px}
+.paired .botanicalPlate svg{height:137px;width:119px}
+.paired .fullObservation img{width:100%;max-height:40dvh;object-fit:contain}
+.paired .detailPager{display:flex;align-items:center}
+.paired .detailPager fw-action.square{min-width:40px;min-height:44px;padding:7px;flex:0 0 40px}
+.paired .detailPager small{white-space:nowrap}
+.paired .liveProof{grid-template:1fr / 1fr}
+.paired .liveProof canvas,.paired .liveProof img{grid-area:1/1;height:clamp(190px,36dvh,346px);width:auto;max-width:100%;object-fit:contain;box-shadow:0 5px 14px #35241724}
+.paired .liveProof canvas:has(+img){opacity:0}
+.paired .proofTip{display:block;line-height:1.55}
+.paired .liveProof:has(canvas[data-ready=false]) img{opacity:.8}
+@media(max-width:360px){
+ .paired .chart:not(.regional) .axis .line span:nth-child(2){display:none}
+ .paired #sheet:has(.visitDetail) .sfoot{gap:4px}
+ .paired #sheet:has(.visitDetail) .sfoot .primary{min-width:100px;flex:1;font-size:13px;padding-inline:8px}
+ .paired .archive .chart.regional .chartline{grid-template-columns:76px minmax(0,1fr) 29px}
+ .paired .regional .chartline b{font-size:13px}
+}
+
+
+/* Bound prints and a first-flower comparison. */
+html.paired{--barPaper:var(--paper);--barEdge:var(--edge);--barShadow:0 -3px 16px #674b2508;--barOn:var(--rust);--barLight:var(--wash);--barLabel:var(--ink2);--ctaFill:var(--accent);--ctaInk:var(--on)}
+.paired .fwDock .right .primary{font-weight:530}
+.paired .fwDock .active .dockGlyph .knockout{stroke:var(--barLight)}
+.paired body:has(.archiveView){overflow-x:clip}
+.paired .archiveView .press{width:100%;align-self:stretch}
+.paired .folioHead{min-height:clamp(64px,9.8dvh,91px);gap:8px}
+.paired .stationName{font-size:clamp(23px,7.5vw,34px);gap:7px}
+.paired .stationName .seal{padding:3px;width:29px;height:29px;background:var(--rust);color:var(--bg);border-radius:7px;transform:rotate(-7deg);margin-right:3px}
+.paired .stationName .seal path{stroke:var(--bg);stroke-width:1px}
+.paired .yearWheel .square{min-width:44px;min-height:46px;padding:8px}
+.paired .folioYear{font-size:22px;gap:5px;padding-top:6px}
+.paired .rhythm{gap:2.5px}
+.paired .rhythm .now{width:9px}
+.paired .mount{transform:rotate(-1.45deg);box-shadow:0 1px 1px #47372618,0 5px 6px -3px #4f341d30,2px 14px 23px -11px #6948285a}
+.paired .archiveView .mount{width:min(calc(100% - 13px),clamp(205px,calc(71dvh - 190px),428px));margin-block:9px 23px}
+.paired .mount .enlarge{position:absolute;right:-11px;bottom:-10px;display:grid;place-items:center;background:transparent;color:#213c35;border:0;padding:0;min-width:46px;min-height:46px;border-radius:50%;box-shadow:none;z-index:2}
+.paired .mount .enlarge svg{width:36px;height:36px;background:#fffdf6;padding:10px;border-radius:50%;box-shadow:0 1px 4px #32231229,0 2px 10px #32231219}
+.paired .archiveView .prints .primary,.paired .archiveView .palette small{white-space:nowrap;flex-shrink:0}
+.paired .archiveView .prints .row{flex-shrink:0}
+.paired body:has(.read.connection) .archiveView .mount{width:min(calc(100% - 13px),clamp(191px,calc(71dvh - 248px),393px))}
+.paired .stationName.longCity{font-size:clamp(19px,6.1vw,29px)}
+.paired .mount .retiring{position:absolute;top:5px;left:5px;width:calc(100% - 10px);pointer-events:none;z-index:1}
+.paired .journalView .mount .retiring{top:2px;left:2px;width:calc(100% - 4px)}
+.paired .prints .ink{width:45px;height:46px}
+.paired .ink span{width:33px;height:33px;border:2px solid var(--bg);overflow:hidden;display:grid;place-items:center;background:var(--bg)}
+.paired .ink span svg{width:100%;height:100%}
+.paired .ink[aria-pressed=true] span{box-shadow:0 0 0 1.7px var(--accent)}
+.paired .palette small{font-size:17px;padding-left:6px}
+.paired .archiveView .palette small{display:block}
+.paired .archiveView .prints{padding:3px 0 16px}
+.paired .archiveView .prints .primary{margin:0;font-size:14px;min-height:46px}
+.paired .almanacLink{padding:17px 0 10px;gap:7px;line-height:1.18;font-size:clamp(24px,7.5vw,34px)}
+.paired .almanacLink small{margin:0 0 3px;font-size:11px;color:var(--ink2);letter-spacing:.12em}
+.paired .almanacLink em{display:block;margin-top:6px;font:440 12px/1.3 Geist,system-ui,sans-serif;letter-spacing:0;color:var(--ink2)}
+.paired .almanacLink .turn{font-size:12px;justify-content:end;gap:6px;margin-top:3px}
+.paired .almanacLink .trace{display:block;flex-shrink:0}
+.flowerTrace{display:block;width:clamp(94px,29vw,133px);color:var(--accent)}
+.paired .journalView h1{font-size:clamp(30px,9vw,39px);text-wrap:balance}
+.paired .journalView .press{background:color-mix(in srgb,var(--paper) 65%,transparent);margin:16px 0;padding:2px 9px;gap:8px 19px;border:1px solid var(--edge);border-radius:13px}
+.paired .journalView .mount{margin-inline:auto}
+.paired .journalView .prints .ink{width:44px}
+.paired .journalView .prints .palette{margin-left:-3px}
+.paired .journalView .visitmain .thumb .botany{width:42px;height:42px}
+.paired .journalView .visitmain[aria-pressed=true] .tick{background:var(--accent);color:var(--on);border-color:var(--accent)}
+@media(max-width:383px){
+ .paired .journalView .palette small{display:none}
+ .paired .journalView .press{gap:7px 10px;padding-inline:6px}
+}
+@media(max-width:388px){
+ .paired .folioHead{gap:3px;margin-right:-12px}
+ .paired .stationName{font-size:22px;gap:5px}
+ .paired .stationName .seal{width:24px;height:24px}
+ .paired .folioYear{font-size:19px}
+ .paired .yearWheel .square{min-width:44px}
+ .paired .prints .ink{width:44px}
+ .paired .archiveView .prints .primary{font-size:13px;padding-inline:12px}
+ .paired .archiveView .prints .palette small{font-size:15px;padding-left:3px}
+ .paired .archiveView .prints .row:last-child .primary{padding-inline:9px;gap:5px}
+ .paired .journalView .press{grid-template-columns:80px 1fr}
+ .paired .journalView .mount{width:78px}
+}
+@media(max-width:345px){
+ .paired .archiveView .prints .primary svg{display:none}
+ .paired .archiveView .prints .row:last-child .primary{padding-inline:10px;font-size:12px}
+ .paired .archiveView .prints .palette small{font-size:14px;padding-left:1px}
+ .paired .stationName.longCity{font-size:18px;gap:3px}
+}
+@media(max-height:660px){
+ .paired .folioHead{min-height:57px}
+ .paired .archiveView .mount{margin-block:5px 16px}
+ .paired .archiveView .prints{padding-bottom:9px}
+ .paired .almanacLink{padding-block:11px 7px;font-size:24px}
+ .paired .almanacLink em{font-size:11px;margin-top:3px}
+ .paired .almanacLink small{font-size:10.5px;margin-bottom:0}
+}
+
+
+/* A stitched folio with a vermilion seal and uncoated stock. */
+html.paired:not([data-cove-theme=dark]){--bg:#f5f1e7;--paper:#fdfaf3;--ink:#222f30;--ink2:#5d615b;--accent:#243d40;--edge:#d8d2c7;--wash:#f4e1d8;--rust:#a23725}
+.paired body{background-image:repeating-linear-gradient(83deg,#71501706 0 .8px,transparent 1px 4px),repeating-linear-gradient(163deg,#78552c07 0 1px,transparent 1px 3.7px)}
+.paired .stationName .seal{border-radius:5px;transform:rotate(-4deg);padding:4px;box-shadow:inset 0 0 0 1px var(--rust),inset 0 0 0 2px var(--bg)}
+.paired .folioHead{padding-inline:2px}
+.paired .stationName{font-size:clamp(24px,7.65vw,34px);letter-spacing:-.045em}
+.paired .archiveView .mount{transform:none;background:#fffcf3;box-shadow:1px 2px 3px #24160422,0 15px 22px -10px #4027154a;padding:3px}
+.paired .archiveView .mount:before{transform:rotate(1.8deg);background:#e6dcc7;border-color:#b69f743d}
+.paired .archiveView .mount:after{background:#fffdf5;border-color:#74582821}
+.paired .archiveView .mount .proof,.paired .archiveView .mount .retiring{inset:3px auto auto 3px;width:calc(100% - 6px)}
+.paired .prints .ink span{width:35px;height:35px;border-radius:6px;border:2px solid var(--bg);background:transparent}
+.paired .ink[aria-pressed=true] span{box-shadow:0 0 0 1.7px var(--rust);transform:scale(1.03)}
+.paired .archiveView .palette small{letter-spacing:-.02em}
+.paired .ink0 img{object-position:30% center}
+.paired .ink1 img{object-position:10% center}
+.paired .archiveView .prints .primary,.paired .journalView .prints .primary{border-radius:10px}
+.paired .archiveView .prints .primary{background:var(--accent)}
+.paired .almanacLink small{font-weight:575;font-size:10.5px;letter-spacing:.15em}
+.paired .almanacLink .turn{color:var(--rust)}
+html.paired{--barRound:8px;--ctaRound:10px}
+.paired .fwDock .right .primary{border:1px solid var(--accent);background:transparent;color:var(--accent);font-weight:570}
+.paired .empty img{width:min(70vw,37dvh);aspect-ratio:5/4;object-fit:cover}
+@media(max-width:374px){.paired .stationName{font-size:22px}}
+@media(max-width:345px){.paired .stationName.longCity{font-size:18px}}
+
+
+/* The almanac, journal and editing sheets share the printed folio's stock. */
+html.paired{--fibres:repeating-linear-gradient(83deg,#71501706 0 .8px,transparent 1px 4px),repeating-linear-gradient(163deg,#78552c07 0 1px,transparent 1px 3.7px)}
+.paired #shade,.paired #datePanel,.paired .ask{background:#211e1b61}
+.paired #sheet.sheet,.paired .datePage{border-radius:20px 20px 0 0;background-image:var(--fibres);box-shadow:0 -10px 46px #21180f29}
+.paired #sheet .shead,.paired #sheet .sfoot{background:var(--paper);background-image:var(--fibres)}
+.paired #sheet .shead{border-bottom:1px solid var(--edge);padding-block:16px 8px}
+.paired #sheet.scrolled .shead{box-shadow:0 3px 9px #3928180c}
+.paired #sheet .shead .square,.paired .datePage .square{min-width:44px;min-height:44px;background:none}
+.paired #sheet .shead h2,.paired .datePage h3,.seasonMast h1,.journalView .eyebrow{display:flex;align-items:center;gap:10px}
+.paired #sheet #sheetName .seal,.paired .seasonMast .seal,.paired .datePage h3 .seal,.paired .journalView .eyebrow .seal,.paired .firstLeaf .seal{width:25px;height:25px;flex:none;transform:rotate(-4deg);background:var(--rust);color:var(--paper);box-shadow:inset 0 0 0 1px var(--rust),inset 0 0 0 2px var(--paper);padding:4px;border-radius:4px}
+.paired #sheet .sfoot .primary,.paired .datePage .quickDates fw-action,.paired .ask fw-action,.paired .photoSlot .addImage,.paired #toast{border-radius:10px}
+.paired .ask>div{border-radius:17px;background-image:var(--fibres)}
+.paired .ask h3{font:400 25px/1.2 var(--serif)}
+.paired .ask fw-action.danger{background:#a23725}
+.paired #sheet .sbody{padding-top:16px}
+.paired .sheet .sbody .dateButton,.paired .sheet .sbody fw-edit{background:color-mix(in srgb,var(--bg) 65%,transparent);border-radius:7px}
+.paired .sheet .sbody fw-edit:focus{background-color:var(--paper);box-shadow:0 0 0 3px color-mix(in srgb,var(--rust) 9%,transparent);border-color:var(--rust)}
+.paired .sheet #note{background-image:repeating-linear-gradient(transparent 0 23px,var(--edge) 23px 24px);background-position:0 10px;line-height:24px}
+.paired .sheet .tapDate .dateButton:after{font:normal 17px/1.2 var(--serif)}
+.paired .dateWrap .dateButton svg{color:var(--rust)}
+.paired .datePage .days fw-action,.paired .datePage .monthGrid fw-action{font:normal 17px var(--serif);border-radius:7px;position:relative}
+.paired .datePage .days .primary,.paired .datePage .monthGrid .primary{border-color:var(--rust);box-shadow:inset 0 0 0 1px var(--paper)}
+.paired .datePage .days small:first-child,.paired .datePage .days small:nth-child(7){color:var(--rust)}
+.paired .datePage .recorded:before,.paired .calendarKey:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--rust);display:inline-block}
+.paired .datePage .recorded:before{position:absolute;bottom:4px}
+.paired .datePage .primary.recorded:before{background:currentColor}
+.paired .calendarKey{display:block;text-align:center;margin:0 auto 9px}
+.paired .calendarKey:before{margin:0 6px 2px 0}
+.paired .stationNote{line-height:1.55}
+.paired .stationNote span{margin-bottom:3px}
+.paired .seasonalIndex fw-action{display:grid;grid-template-columns:30% minmax(22px,1fr) auto 17px;gap:13px;min-height:49px;padding-inline:3px;font-variant-numeric:tabular-nums}
+.paired .seasonalIndex.yearIndex fw-action{grid-template-columns:48px 1fr auto 17px}
+.paired .seasonalIndex .chosen{box-shadow:inset 2px 0 var(--rust);padding-inline:8px 3px}
+.paired .seasonalIndex .period{height:1px;background:var(--edge);position:relative;display:block;margin-inline:3px}
+.period i{height:3px;min-width:4px;position:absolute;top:-1px;background:color-mix(in srgb,var(--rust) 55%,var(--paper))}
+.period i:before,.period i:after{content:"";height:5px;width:5px;border-radius:50%;background:var(--rust);position:absolute;top:-1px;left:-2px}
+.period i:after{left:auto;right:-2px}
+.paired .seasonalIndex b{font-size:clamp(17px,5vw,21px)}
+.paired .seasonalIndex small{font-size:12px;white-space:nowrap}
+.paired .seasonalIndex .seal{width:17px;height:17px}
+.paired .archive{gap:11px;padding-top:10px}
+.paired .seasonMast h1{font:400 clamp(27px,7.9vw,34px)/1.12 var(--serif);letter-spacing:-.035em}
+.paired .seasonMast .pick{font:400 20px var(--serif);gap:6px}
+.paired .archive .compareTools{margin:0;flex-wrap:nowrap}
+.paired .archive .compareTools .seg{padding:0;gap:13px;border-radius:0;background:none;flex-wrap:nowrap}
+.paired .archive .compareTools .seg fw-action{padding:0;white-space:nowrap;min-height:44px;border-radius:0;background:none;color:var(--ink2);position:relative;font-size:14px}
+.paired .archive .compareTools .seg .on{color:var(--rust);font-weight:610}
+.paired .archive .compareTools .seg .on:after{content:"";background:var(--rust);position:absolute;bottom:2px;left:0;right:0;height:2px}
+.paired .archive .pager{gap:0}
+.paired .archive .pager fw-action{min-width:44px;min-height:44px;gap:4px;padding:0;border:none;background:none}
+.paired .archive .pager b{font:400 21px var(--serif)}
+.paired .archive .yearButton svg{color:var(--ink2)}
+.paired .archive .chart .seasonCard{position:sticky;top:0;z-index:2;border:none;background:var(--paper);background-image:var(--fibres);padding:11px 13px;margin:0;box-shadow:0 1px 1px #5735191a,0 4px 12px #43281c0e,inset 0 0 0 1px var(--edge)}
+.paired .seasonCard .miniature{width:52px;transform:rotate(-3deg)}
+.paired .seasonCard .dateRange small{color:var(--rust);letter-spacing:.08em;font-size:11px;font-weight:610;text-transform:uppercase;margin:0 0 4px}
+.paired .seasonCard .dateRange b{font:normal clamp(18px,5.7vw,25px)/1.2 var(--serif)}
+.paired .seasonCard .link{color:var(--accent);padding:0;gap:3px;min-height:44px}
+.paired .chart .legend{margin:16px 0 6px}
+.paired .archive .chartline{scroll-margin-block:96px 80px}
+.paired .chartline.axis{border-top:1px solid var(--edge);min-height:35px;font-size:11px}
+.paired .chartline:not(.selected,.normal) .track>span{height:3px;top:-1px;background:color-mix(in srgb,var(--rust) 48%,var(--paper))}
+.paired .chartline:not(.selected,.normal) .track>span:before,.paired .chartline:not(.selected,.normal) .track>span:after{top:-3px;width:6px;height:6px;border-width:1.5px}
+.paired .archive .chartline.selected{border-radius:0;background:var(--wash)}
+.paired .archive .chartline.selected .track>span{background:var(--rust);height:5px}
+.paired .chartline .trail{pointer-events:none}
+.paired .archive .chart .lead{margin:13px 0 5px;font:italic 17px/1.42 var(--serif);color:var(--ink)}
+.paired .reading>div:has(.botany){border-bottom:1px solid var(--edge);display:flex;align-items:center;gap:16px;padding:12px 0}
+.paired .reading .botany{flex:none}
+.paired .reading b,.paired .reading h3{font:400 20px/1.2 var(--serif);letter-spacing:-.02em}
+.paired .reading .eyebrow,.paired .reading h3{color:var(--rust)}
+.paired .reading h3{margin-top:20px}
+.paired .reading p{font-size:14px;margin-top:8px;line-height:1.55}
+.paired .reading small{display:block;line-height:1.4;margin-top:3px;overflow-wrap:anywhere}
+.paired .reading .citation{font-size:13px;border-top:1px solid var(--edge);padding-top:9px;margin-top:10px}
+@media(max-width:366px){
+ .paired .archive .compareTools .seg{gap:10px}
+ .paired .archive .compareTools .seg fw-action{font-size:12px}
+ .paired .archive .yearButton b{font-size:18px}
+ .paired .seasonalIndex fw-action{gap:7px}
+ .paired .seasonalIndex small{font-size:11.5px}
+ .paired .archive .chart .seasonCard{padding-inline:9px}
+ .paired .seasonMast .pick{font-size:17px}
+ .paired .seasonCard .miniature{width:41px}
+ .paired .seasonCard .dateRange small{font-size:10px}
+ .paired .seasonCard .dateRange b{font-size:17px}
+ .paired .chart .legend small{font-size:11px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .paired .seasonCard .miniature canvas{animation:proofIn .28s ease-out}
+ .paired #sheet .sbody .chosen .seal{animation:stamped .32s ease-out}
+ .paired .calendarKey,.paired .fullObservation img{animation:proofIn .2s ease-out}
+ @keyframes proofIn{from{opacity:.2}to{opacity:1}}
+ @keyframes stamped{from{scale:1.32;opacity:0}65%{scale:.94;opacity:1}to{scale:1}}
+}
+
+.paired .firstLeaf{width:100%;justify-items:center;margin:clamp(18px,5dvh,64px) 0;gap:clamp(22px,4.7dvh,42px)}
+.paired .firstLeaf figure{margin:0;position:relative;width:min(78vw,40dvh);padding:7px 7px 0;background:#fffdf6;box-shadow:0 1px 3px #341e0b28,0 15px 32px -10px #34200d40;transform:rotate(-3deg)}
+.paired .firstLeaf figure img{display:block;width:100%;transform:none;border:none;box-shadow:none}
+.paired .firstLeaf figcaption{padding:10px 5px;display:flex;justify-content:space-between;align-items:center;font:italic 19px/1 var(--serif);color:#292a25}
+.paired .firstLeaf .seal{background:#a23725;color:#fffdf5;box-shadow:inset 0 0 0 1px #a23725,inset 0 0 0 2px #fffdf5}
+.paired .firstLeaf .stack{text-align:center;align-items:center;gap:12px;max-width:33ch}
+.paired .firstLeaf h1{font-size:clamp(28px,8vw,34px)}
+.paired .firstLeaf p{font-size:15px;line-height:1.55;text-wrap:pretty}
+.paired .firstLeaf .primary{margin-top:7px;min-height:47px;min-width:172px;border-radius:10px}
+.paired .firstLeaf .link{min-height:44px;font-size:13px;color:var(--rust)}
+.paired .journalView .eyebrow{font-size:10px;gap:7px}
+.paired .journalView .eyebrow .seal{width:21px;height:21px}
+.paired .journalView .press{background:var(--paper);background-image:var(--fibres);border-radius:3px;box-shadow:0 4px 10px #43281c0c}
+.paired .journalView .visitGap h3{font:400 19px/1.2 var(--serif);letter-spacing:-.025em}
+.paired .journalView .guide{margin-top:0;font-size:13px}
+.paired .journalView .visit{gap:0;background:none}
+.paired .journalView .visitmain .tick{font:normal 15px/1 var(--serif);width:22px;height:22px;border-radius:4px}
+.paired .journalView .visitmain[aria-pressed=true] .tick{background:var(--rust);color:var(--paper);border-color:var(--rust)}
+.paired .journalView .thumb{border-radius:1px;box-shadow:0 1px 4px #3322172b;border:3px solid #fffdf6;transform:rotate(-2deg);background:var(--paper)}
+.paired .journalView .thumb img{width:100%;height:100%;border-radius:0;object-fit:cover}
+.paired .journalView .visit:nth-child(even) .thumb{transform:rotate(2deg)}
+.paired .visitDetail .fullObservation,.paired .botanicalPlate{border:0;box-shadow:0 2px 6px #341e0d22;background:var(--paper);min-height:clamp(130px,29dvh,285px)}
+.paired .visitDetail .fullObservation img{max-height:38dvh}
+.paired .visitDetail p{padding:4px 0;line-height:31px;background:repeating-linear-gradient(transparent 0 30px,var(--edge) 30px 31px);background-position:0 4px}
+.paired .detailPager fw-action.square{min-width:44px;flex-basis:44px}
+@media(max-width:362px){
+ .paired .journalView .visitGap h3{font-size:17px}
+ .paired .journalView .visitGap .link{font-size:12px;gap:3px}
+ .paired .journalView .eyebrow{font-size:9px;gap:4px}
+ .paired .visitmain{gap:8px}
+ .paired .journalView .thumb{width:46px;height:46px}
+ .paired .journalView .visitmain b{font-size:17px}
+}
+@media(max-height:665px){
+ .paired .firstLeaf{gap:19px;margin:17px 0}
+ .paired .firstLeaf figure{width:min(63vw,33dvh)}
+ .paired .firstLeaf .stack{gap:7px}
+ .paired .firstLeaf p{font-size:14px}
+ .paired .firstLeaf figcaption{padding-block:6px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .paired .firstLeaf figure{animation:uncover .38s cubic-bezier(.16,.8,.26,1)}
+ .paired .journalView .visitmain:active .thumb{scale:.94}
+ .paired .journalView .thumb{transition:scale .18s}
+ @keyframes uncover{from{translate:0 10px;rotate:4deg;opacity:.2}}
+}
+
+/* Keep the time scale aligned even when dates have different character counts. */
+.paired .seasonalIndex fw-action{grid-template-columns:30% minmax(22px,1fr) 96px 17px;padding-inline:6px 3px;gap:9px}
+.paired .seasonalIndex.yearIndex fw-action{grid-template-columns:48px minmax(22px,1fr) 96px 17px}
+.paired .seasonalIndex fw-action small{text-align:right}
+.paired .seasonalIndex .chosen{padding-inline:6px 3px}
+.paired .calendar .line>b{font:normal 21px var(--serif)}
+.paired .stationName{margin-right:auto}
+.paired .folioHead{gap:1px}
+.paired .languageTool{color:var(--ink2);padding-inline:0}
+.paired .seasonMast,.paired .journalView .panel>.line:first-child{flex-wrap:nowrap;gap:4px;margin-right:-10px}
+.paired .seasonMast h1,.paired .journalView .eyebrow{margin-right:auto}
+.paired .journalView .pick{gap:4px;font-size:12px;flex:none}
+.paired .firstLeaf{position:relative;margin-top:12px}
+.paired .firstLeaf .languageTool{position:relative;justify-self:end;margin:-6px -10px -15px 0;z-index:1}
+.paired .firstLeaf .stack{max-width:min(100%,33ch)}
+.paired .journalView .editPrint{min-width:44px;min-height:44px}
+.paired .archive .compareTools .seg fw-action{min-width:44px}
+.paired .sheet .photoSlot fw-action{border-radius:9px}
+.paired .seasonCard .link{min-width:44px}
+.paired .archive .pager .yearButton{padding:0 3px}
+.paired .archive .chartline .track>.trail{opacity:.5}
+.paired .seasonMast .pick{font-size:clamp(16px,4.8vw,21px)}
+html.paired:is(:lang(zh),:lang(ja)){--serif:Georgia,var(--cjk)}
+html.paired:is(:lang(zh),:lang(ja)) :is(h1,h2,.stationName,.archive .dateRange b,.almanacLink){font-family:var(--serif);line-height:1.25;letter-spacing:.01em}
+html.paired:is(:lang(zh),:lang(ja)) .seasonCard .dateRange b{font-size:clamp(16px,4.9vw,21px)}
+html.paired:is(:lang(zh),:lang(ja)) .firstLeaf h1{font-size:clamp(23px,6.7vw,31px)}
+html.paired:is(:lang(zh),:lang(ja)) .seasonalIndex fw-action{gap:7px}
+html.paired:lang(es) .fwDock .right .primary{font-size:12px}
+html.paired:lang(es) .archiveView .prints .primary{padding-inline:10px}
+html.paired:lang(es) .archiveView .palette small{font-size:16px}
+html.paired:lang(es) .journalView .guide{margin-top:4px}
+html.paired:lang(es) .archive .compareTools .seg{gap:8px}
+html.paired:lang(es) .stationName.longCity{font-size:22px}
+html.paired:lang(es) .seasonCard .link{font-size:12px}
+.paired .journalView .visitGap{min-height:48px}
+@media(max-width:387px){
+ .paired .seasonalIndex fw-action{gap:6px;grid-template-columns:31% minmax(16px,1fr) 86px 17px}
+ .paired .seasonalIndex.yearIndex fw-action{grid-template-columns:43px minmax(22px,1fr) 86px 17px}
+ .paired .seasonalIndex fw-action small{font-size:11.5px}
+ .paired .seasonalIndex b{font-size:16px}
+ .paired .seasonalIndex .chosen b{letter-spacing:-.035em}
+ .paired .folioHead .stationName{font-size:21px}
+ .paired .folioHead .stationName.longCity{font-size:17px}
+ .paired .journalView .eyebrow{letter-spacing:.03em}
+ .paired .journalView .eyebrow .seal{display:none}
+ html.paired:lang(es) .archiveView .palette small{display:none}
+ html.paired:lang(es) .journalView .prints .primary{font-size:12px;padding-inline:8px}
+ html.paired:lang(es) .archive .compareTools .seg fw-action{font-size:12px}
+ html.paired:lang(es) .journalView .visitGap h3{font-size:16px}
+ html.paired:lang(es) .seasonMast h1{font-size:24px}
+}
+@media(max-width:356px){
+ .paired .stationName .seal{display:none}
+ .paired .stationName span{font-size:20px}
+ .paired .stationName.longCity span{font-size:17px}
+ .paired .yearWheel .folioYear{width:49px;font-size:18px;white-space:nowrap}
+ .paired .yearWheel .rhythm{gap:1px}
+ .paired .fwDock .right .primary{font-size:12px}
+ html.paired:lang(es) .fwDock .right .primary svg{display:none}
+ html.paired:lang(es) .seasonMast .seal{display:none}
+ html.paired:lang(es) .seasonCard .link svg{display:none}
+ html.paired:lang(es) .seasonCard .link{font-size:11px}
+ html.paired:lang(es) .legend small{font-size:10px}
+ html.paired:lang(es) .archive .pager .square{min-width:44px}
+}
+
+
+.paired .datePage :is(.monthGrid,.days),.paired .visitDetail{touch-action:pan-y pinch-zoom}
+.paired .folioYear{white-space:nowrap}
+.paired .firstLeaf h1{text-wrap:balance}
+.paired .journalView .panel>.line:first-child>.eyebrow{min-width:0;line-height:1.45}
+.paired .archive .chart .legend{flex-wrap:nowrap}
+@media(max-width:390px){html.paired:lang(es) .archive .chart .legend small{font-size:10.5px}}
+html:lang(es) .almanacLink em{font-size:11px}
+html:lang(es) .archive .legend small:first-child{max-width:68%}
+html:lang(es) .almanacLink .turn{font-size:12px}
+@media(max-width:354px){
+ html.paired:lang(es) .compareTools .seg{gap:6px}
+ .paired .archive .chart .legend{gap:3px}
+ .paired .seasonMast .pick{font-size:15px}
+ .paired .firstLeaf .stack{gap:5px}
+}
+

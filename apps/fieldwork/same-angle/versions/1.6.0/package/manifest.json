@@ -1,0 +1,45 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "fieldwork",
+  "app": "same-angle",
+  "name": "Same Angle",
+  "description": "Plan repeat room photos, align a later visit and export a dated room sheet with missing shots.",
+  "version": "1.6.0",
+  "min_host_version": "0.1.0-beta.28",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "camera.capture",
+    "files.save",
+    "chat.attach"
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "suggestFor": [
+      "Review my room photo notes.",
+      "Help me find gaps in my move-out photos."
+    ]
+  },
+  "actions": [
+    {
+      "name": "records.review",
+      "description": "Review one planned spot with observation dates, visible changes and outstanding photos.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "guide.md",
+    "contextAction": "records.review",
+    "fields": [
+      {
+        "name": "content",
+        "description": "Review one planned spot with observation dates, visible changes and outstanding photos."
+      }
+    ]
+  }
+}

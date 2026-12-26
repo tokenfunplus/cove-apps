@@ -1,0 +1,46 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "fieldwork",
+  "app": "petal-press",
+  "name": "Petal Press",
+  "description": "Keep dated tree visits, press a flower photo into a print and explore ten years of Japanese cherry observations.",
+  "version": "1.6.0",
+  "min_host_version": "0.1.0-beta.28",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "camera.capture",
+    "local.cutout",
+    "files.save",
+    "chat.attach"
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "suggestFor": [
+      "Compare visits to one tree.",
+      "Check historical cherry flowering dates in Japan."
+    ]
+  },
+  "actions": [
+    {
+      "name": "records.review",
+      "description": "Review tree nicknames, dated sightings and the gaps between recorded visits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "guide.md",
+    "contextAction": "records.review",
+    "fields": [
+      {
+        "name": "content",
+        "description": "Review tree nicknames, dated sightings and the gaps between recorded visits."
+      }
+    ]
+  }
+}
