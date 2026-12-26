@@ -1,0 +1,16 @@
+{
+  "channel": "stable",
+  "host_version": "0.1.0-beta.29",
+  "category": "Personal finance",
+  "artwork": "receipt-ledger",
+  "features": [
+    "Check a scanned receipt against its text and choose whether to keep the source on your Mac.",
+    "Attach a photo or save it to the inbox for later review.",
+    "Review purchases and refunds by currency, then export filtered receipts as CSV."
+  ],
+  "sections": [
+    "Review a receipt",
+    "Photo inbox",
+    "Monthly spending"
+  ]
+}

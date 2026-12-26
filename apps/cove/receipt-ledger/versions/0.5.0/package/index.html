@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Receipt Ledger</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="/cove-sdk.js"></script>
+  <script type="module" src="app.js"></script>
+<link rel="stylesheet" href="cove-controls.css">
+<script defer src="cove-controls.js"></script>
+</head>
+<body>
+<main data-pane="entry">
+  <header>
+    <svg class="stamp" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#352643"/><path d="M10 7h20v26l-5-3-5 3-5-3-5 3Z" fill="#ffd1ac"/><path d="M14 13h12m-12 5h8m-8 5h4" fill="none" stroke="#352643" stroke-width="2.3"/><circle cx="29" cy="25" r="7" fill="#ff8c68"/><path d="m26 25 2 2 4-4" stroke="#352643" fill="none" stroke-width="1.8"/></svg>
+    <h1>Receipt Ledger</h1>
+    <button id="export" data-action data-method="files.save" disabled hidden>Export CSV</button>
+    <button id="review" data-action data-method="ui.reviewContext" disabled hidden>Review for Chat</button>
+  </header>
+  <nav aria-label="Workspace">
+    <button id="show-entry" aria-pressed="true">Receipt</button>
+    <button id="show-list" aria-pressed="false">Ledger</button>
+  </nav>
+  <p id="connection" role="status"></p>
+  <p id="status" role="status"></p>
+  <div class="desk">
+    <section id="list">
+      <div class="bar">
+        <h2>Spending</h2>
+        <div class="modes" role="group" aria-label="Chart unit" hidden>
+          <button id="by-spend" aria-pressed="true" data-action>Amount</button>
+          <button id="by-count" aria-pressed="false" data-action>Count</button>
+        </div>
+        <button id="refresh" data-action aria-label="Refresh receipts" title="Refresh receipts" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5m5 0a8 8 0 1 0-2 5"/></svg>
+        </button>
+      </div>
+      <div id="overview" hidden>
+        <div class="summary"><small>Net by currency</small><div id="totals" aria-live="polite"></div></div>
+        <div id="split"><div id="ring" aria-hidden="true"></div><div id="breakdown"><small id="metric">Receipts by category</small><div id="legend"></div></div></div>
+        <details id="monthly">
+          <summary><span>Monthly activity · <b id="period-currency"></b></span><span id="paid"></span><span id="returned"></span></summary>
+          <div id="history"></div>
+          <p>Last six months with matching receipts. Purchases exclude refunds.</p>
+        </details>
+      </div>
+      <div id="waiting" hidden><strong></strong><button class="link" data-action id="next-photo">Review next photo →</button><button id="skip-photo" class="link" data-action data-write>Remove first</button></div>
+      <div class="bar list-header">
+        <h3 id="count">Receipts</h3>
+        <span>Newest date first</span>
+      </div>
+      <div id="filters" role="search">
+        <input type="search" id="search" aria-label="Search merchant, category or notes" placeholder="Search receipts" maxlength="120" data-editor disabled>
+        <select id="month" aria-label="Filter by month" data-editor disabled><option value="">All months</option></select>
+        <button id="filter" data-action disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>Filter</button>
+      </div>
+      <div id="scope" hidden><span></span><button class="link" id="reset" data-action>Clear filters</button></div>
+      <div id="saved"></div>
+      <div id="empty" hidden>
+        <svg viewBox="0 0 132 106" aria-hidden="true">
+          <g transform="rotate(-13 63 49)"><rect x="28" y="16" width="66" height="80" rx="5" fill="var(--tint)"/></g>
+          <g transform="rotate(9 72 52)">
+            <path d="M43 7h62v85l-8-6-8 6-8-6-8 6-8-6-8 6-7-6-7 6Z" fill="var(--paper)" stroke="var(--green)"/>
+            <path d="M55 23h22M55 36h37M55 46h25M55 56h37" stroke="var(--edge)" stroke-width="4"/>
+            <path d="M55 69h38" stroke="var(--green)" stroke-dasharray="3 3"/>
+          </g>
+          <circle cx="96" cy="72" r="16" fill="var(--green)"/><path d="m89 72 5 5 10-11" stroke="var(--paper)" fill="none" stroke-width="3"/>
+        </svg>
+        <h3>No receipts yet</h3><p>Save a receipt to see totals for each currency.</p>
+      </div>
+      <div class="bar" id="pages" hidden>
+        <button id="previous" data-action>Previous</button><span></span><button id="next" data-action>Next</button>
+      </div>
+    </section>
+    <section id="entry">
+      <div class="feed" aria-hidden="true"></div>
+      <div class="bar">
+        <h2 id="entry-title">New receipt</h2>
+        <button id="new" class="link" data-action disabled>Clear</button>
+      </div>
+      <div class="tools">
+        <button id="ocr" data-action data-method="images.extractText" hidden disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V4h5m8 0h5v4M3 16v4h5m8 0h5v-4M2 12h20"/></svg>Scan image or PDF
+        </button>
+        <button id="import-source" data-action data-method="files.open" hidden disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6l2 3h8a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1ZM3 11h18"/></svg>Import text</button>
+      </div>
+      <details id="capture">
+        <summary>Paste or review receipt text</summary>
+        <textarea aria-label="Receipt text" id="source" data-editor maxlength="12000" rows="5" disabled placeholder="Paste one receipt here"></textarea>
+        <div class="tools">
+          <button id="extract" data-action data-method="ai.generate" disabled hidden>Fill with AI</button>
+          <label id="local-mode" hidden><input id="local" type="checkbox" data-editor> On-device only</label>
+          <button id="cancel-ai" hidden>Cancel AI</button>
+        </div>
+        <label class="check"><input type="checkbox" id="keep" data-editor> Keep text with this receipt on Mac</label>
+        <p class="hint">Off by default. Text and attachments stay out of CSV and Chat.</p>
+      </details>
+      <div id="proof" hidden>
+        <div id="trace" hidden>
+          <div class="bar"><b id="trace-title"></b><button id="trace-all" class="link">View full text</button></div>
+          <div id="matches" aria-live="polite"></div>
+        </div>
+        <div class="bar" id="proof-buttons">
+          <input type="file" accept="image/png,image/jpeg" id="picture" hidden>
+          <button id="attach" class="link" data-action>+ Attach photo</button>
+          <button id="camera" class="link" data-action data-method="camera.capture" hidden>Take photo</button>
+          <button id="detach" class="link" data-action hidden>Detach</button>
+        </div>
+        <div id="photo" hidden>
+          <button id="preview" aria-label="Open full photo"><img alt="Receipt attachment"></button>
+          <p class="hint" id="photo-caption"></p>
+          <button id="queue" data-action data-write>Save to inbox</button>
+        </div>
+      </div>
+      <div class="rule"></div>
+      <div class="amounts">
+        <label>Total<input id="amount" data-editor maxlength="16" inputmode="decimal" placeholder="0.00" disabled></label>
+        <label>Currency<input id="currency" data-editor maxlength="3" placeholder="USD" disabled></label>
+      </div>
+      <p class="hint">Use a minus sign for refunds.</p>
+      <label>Merchant<input id="merchant" data-editor maxlength="120" placeholder="Store or business" disabled></label>
+      <div class="pair">
+        <label>Receipt date<input id="date" data-editor type="date" disabled></label>
+        <label>Category<input id="category" data-editor maxlength="70" placeholder="e.g. Travel" list="categories" disabled></label>
+      </div>
+      <datalist id="categories">
+        <option>Groceries</option><option>Dining</option><option>Travel</option><option>Books</option><option>Supplies</option><option>Services</option>
+      </datalist>
+      <label>Notes<textarea id="notes" data-editor maxlength="600" rows="2" placeholder="Optional" disabled></textarea></label>
+      <div class="tools">
+        <button id="save" class="primary" data-write data-action disabled>Save receipt</button>
+        <button id="send" data-action data-method="chat.addToDraft" hidden disabled>Add to Chat draft</button>
+      </div>
+    </section>
+  </div>
+  <dialog id="zoom" aria-label="Receipt photo">
+    <div class="close-photo"><button id="close-photo">Close</button></div>
+    <img alt="Receipt attachment">
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirm-heading">
+    <h2 id="confirm-heading"></h2>
+    <p></p>
+    <div class="tools"><button value="cancel" autofocus>Cancel</button><button value="yes" class="primary">Confirm</button></div>
+  </dialog>
+</main>
+</body>
+</html>

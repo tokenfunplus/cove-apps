@@ -1,0 +1,51 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "product-image-studio",
+  "name": "Product Image Studio",
+  "description": "Style product photos, save editable projects and draft listings from verified details.",
+  "version": "0.4.0",
+  "min_host_version": "0.1.0-beta.28",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "ai.generate",
+    "camera.capture",
+    "chat.attach",
+    "files.save",
+    "images.removeBackground",
+    "images.recognize",
+    "local.cutout"
+  ],
+  "actions": [
+    {
+      "name": "entries.recent",
+      "description": "Choose recent product image studio records",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "entries.recent",
+    "fields": [
+      {
+        "name": "content",
+        "description": "A bounded excerpt of a reviewed saved entry."
+      }
+    ]
+  },
+  "views": {
+    "panel": "index.html",
+    "suggestFor": [
+      "Prepare product photos for an online store",
+      "Draft a product listing from these details"
+    ],
+    "accepts": [
+      "text/plain"
+    ]
+  }
+}
