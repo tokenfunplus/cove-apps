@@ -1,0 +1,9 @@
+{
+  "name": "@cove-apps/pull",
+  "private": true,
+  "type": "module",
+  "version": "0.5.3",
+  "scripts": {
+    "test": "node --test ../../../tests/pull-*.test.mjs"
+  }
+}

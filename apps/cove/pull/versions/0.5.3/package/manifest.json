@@ -1,0 +1,13 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "pull",
+  "name": "PULL",
+  "description": "Gather related tabs in a temporary window and return them when done. Requires tab management in both Cove and Ask Cove for Chrome.",
+  "version": "0.5.3",
+  "min_host_version": "0.1.0-beta.30",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [],
+  "views": {"page": "index.html", "panel": "index.html"}
+}
