@@ -1,0 +1,11 @@
+{
+  "format": "cove.startup/1",
+  "steps": [
+    [
+      {
+        "sql": "CREATE TABLE receptions(id TEXT PRIMARY KEY, title TEXT NOT NULL, body TEXT NOT NULL, stamp INTEGER NOT NULL, revision INTEGER NOT NULL)",
+        "params": []
+      }
+    ]
+  ]
+}
