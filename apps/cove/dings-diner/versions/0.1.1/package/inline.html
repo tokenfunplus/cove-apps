@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ding’s Diner · Saved plan</title>
+  <link rel="stylesheet" href="inline.css">
+  <link rel="stylesheet" href="cove-controls.css">
+  <script src="/cove-sdk.js"></script>
+  <script defer src="core.js"></script>
+  <script defer src="store.js"></script>
+  <script defer src="inline.js"></script>
+  <script defer src="cove-controls.js"></script>
+</head>
+<body>
+  <main>
+    <article>
+      <div id="card" hidden>
+        <header>
+          <div>
+            <p id="original"></p>
+            <h1 aria-live="polite" aria-atomic="true"></h1>
+          </div>
+          <img src="bok.webp" alt="">
+        </header>
+        <ol></ol>
+        <div id="trial" hidden>
+          <span></span>
+          <button id="reset" type="button">Reset</button>
+        </div>
+        <footer>
+          <button id="earlier" type="button">−10 min</button>
+          <button id="later" type="button">+10 min</button>
+          <button id="panel" type="button" hidden>Continue in panel</button>
+        </footer>
+        <p id="local" hidden></p>
+      </div>
+      <p id="notice" role="status">Opening your saved plan…</p>
+    </article>
+  </main>
+</body>
+</html>
