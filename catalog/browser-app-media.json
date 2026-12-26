@@ -4859,6 +4859,74 @@
           "bytes": 10215215
         }
       }
+    },
+    "cove/pausefold": {
+      "screenshots": {
+        "0.9.2": [
+          {
+            "path": "/mini-apps/cove/pausefold/0.9.2/one-breath-0085ae48a69d.webp",
+            "width": 1920,
+            "height": 1200,
+            "alt": "A 72-second voice take fits one minute with a 0.40-second pause cap.",
+            "caption": "Give a 72-second take a one-minute slot.",
+            "sha256": "0085ae48a69d56ae666a69583eaf892114bea2538b9aa3ec2e207717bf354410",
+            "bytes": 391128
+          },
+          {
+            "path": "/mini-apps/cove/pausefold/0.9.2/protect-8e20024e81a2.webp",
+            "width": 1920,
+            "height": 1200,
+            "alt": "A locked pause keeps its original length as the other gaps shrink.",
+            "caption": "Keep the beat before the punchline.",
+            "sha256": "8e20024e81a28186ab71de3973cc37cb83dc994a153634f02bac539920950701",
+            "bytes": 357364
+          },
+          {
+            "path": "/mini-apps/cove/pausefold/0.9.2/words-8c61349b9716.webp",
+            "width": 1920,
+            "height": 1200,
+            "alt": "Highlighted phrases have separate controls for listening before and after a proposed cut.",
+            "caption": "Hear a repeated phrase both ways before deciding.",
+            "sha256": "8c61349b97165df8cbdb22e624b25af82ee0cae6f642b390811ccb4bbebcbb86",
+            "bytes": 260666
+          },
+          {
+            "path": "/mini-apps/cove/pausefold/0.9.2/listen-acffaee7e402.webp",
+            "width": 1920,
+            "height": 1200,
+            "alt": "A translucent amber core pulses above the waveform during playback.",
+            "caption": "Listen across the joins without replaying the whole take.",
+            "sha256": "acffaee7e402057c7e08d539210ed45f7f8d39373f61c14d3c96511472dc3811",
+            "bytes": 401992
+          },
+          {
+            "path": "/mini-apps/cove/pausefold/0.9.2/rebirth-0d8a41517bde.webp",
+            "width": 1920,
+            "height": 1200,
+            "alt": "A luminous spine of blue fins and warm amber beads forms above the final waveform.",
+            "caption": "Turn the finished voice track into a moving image.",
+            "sha256": "0d8a41517bded7599581554f0c865cc7277f3aede3cd241121041793c5136dcb",
+            "bytes": 306360
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/pausefold/0.9.2/pausefold-157d9f4a5f20.webp",
+        "width": 1701,
+        "height": 924,
+        "alt": "Two translucent blue sound waves meet at a single amber thread beneath the PAUSEFOLD name.",
+        "sha256": "157d9f4a5f20e10866845dc821d86a5cb124f074b0cfe617d144b2d7369bfb71",
+        "bytes": 313834
+      },
+      "videos": {
+        "0.9.2": {
+          "path": "/mini-apps/cove/pausefold/0.9.2/one-minute-14b8fe22e4bf.mp4",
+          "alt": "A minute-long voice edit in Pausefold, from the first pulse to the final waveform.",
+          "caption": "From 72 seconds to 60, at the speaker’s own pace.",
+          "sha256": "14b8fe22e4bf105a75a8ee62adaf0d778a2c67046e924ab3c560345862c02c06",
+          "bytes": 13708804
+        }
+      }
     }
   }
 }
