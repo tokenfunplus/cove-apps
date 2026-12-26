@@ -113,12 +113,12 @@
     },
     "cove/receipt-ledger": {
       "cover": {
-        "path": "/mini-apps/cove/receipt-ledger/0.1.0/cover-8bcace626309.webp",
-        "width": 1200,
-        "height": 675,
-        "alt": "A paper receipt clipped to a green ledger",
-        "sha256": "8bcace626309f428103ffb62f35a18ac0cf5ddc6aa95edf79b786695282a263e",
-        "bytes": 45128
+        "path": "/mini-apps/cove/receipt-ledger/0.5.0/cover-dd10b32c8089.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "A curled receipt with the total marked in orange and three gold coins.",
+        "sha256": "dd10b32c80899898bf601b7d6c7e278f60cb56e0fd3cf4bb4071024dcdffa0b7",
+        "bytes": 109956
       },
       "screenshots": {
         "0.1.0": [
@@ -183,6 +183,24 @@
         ],
         "0.5.0": [
           {
+            "path": "/mini-apps/cove/receipt-ledger/0.5.0/source-f4eb3307872e.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "The receipt text highlights the same $35.40 total as the entry.",
+            "caption": "Check the amount against the original text before you save.",
+            "sha256": "f4eb3307872ebb499f6fb513e64204138b7203ec03168c7c08a51cd5a4979176",
+            "bytes": 80282
+          },
+          {
+            "path": "/mini-apps/cove/receipt-ledger/0.5.0/photo-a42abf61262a.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "A Willow Market receipt open at full size over the ledger.",
+            "caption": "Open a photo from the inbox to check each item before filing it.",
+            "sha256": "a42abf61262aff154ee5735f0292fb3ee355801d4fdb704b9865e262018e2c03",
+            "bytes": 95260
+          },
+          {
             "path": "/mini-apps/cove/receipt-ledger/0.5.0/ledger-3ae02a3f76ad.webp",
             "width": 1238,
             "height": 871,
@@ -199,18 +217,27 @@
             "caption": "Compare monthly spending and refunds within one currency.",
             "sha256": "ba8b6f10e64a2eae7facf05dcb6eb67c21a0ccc4687e6fd79183fb2bdf4dc842",
             "bytes": 75918
+          },
+          {
+            "path": "/mini-apps/cove/receipt-ledger/0.5.0/filtered-b9dfc89b82f9.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "An Eastline Rail fare and refund leave a net cost of €19.90.",
+            "caption": "Find a merchant and export just the matching receipts.",
+            "sha256": "b9dfc89b82f9b27a41328bd3cb2d62cd4eaa8652a675d71751406260cf224fab",
+            "bytes": 67172
           }
         ]
       }
     },
     "cove/product-image-studio": {
       "cover": {
-        "path": "/mini-apps/cove/product-image-studio/0.1.0/cover-bcf7b0c23a0e.webp",
-        "width": 1200,
-        "height": 675,
-        "alt": "A cobalt mug on a terracotta photography backdrop",
-        "sha256": "bcf7b0c23a0eb0ef534664e795bdb2cbace5c9a8e9eeda63c897bce7b9606a8c",
-        "bytes": 37814
+        "path": "/mini-apps/cove/product-image-studio/0.4.0/cover-2d244d4c90da.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "An amber bottle floats between a transparent grid and a purple studio backdrop.",
+        "sha256": "2d244d4c90dad122bf61023e14e1e179454cd44f0ef09f2fad5994125194fcf5",
+        "bytes": 207454
       },
       "screenshots": {
         "0.1.0": [
@@ -255,13 +282,13 @@
         ],
         "0.4.0": [
           {
-            "path": "/mini-apps/cove/product-image-studio/0.4.0/studio-835e33b9650c.webp",
+            "path": "/mini-apps/cove/product-image-studio/0.4.0/collection-b2b6fa0c8d52.webp",
             "width": 1238,
             "height": 871,
-            "alt": "An amber bottle on a sunlit backdrop with framing and lighting controls.",
-            "caption": "Choose the lighting and frame the product for a square, portrait or wide image.",
-            "sha256": "835e33b9650c66951eb9791b902e42182b48839199ceac2ecfdcbcf00e7b4f4e",
-            "bytes": 81710
+            "alt": "A wide shot of three bath oil bottles with warm sunset lighting.",
+            "caption": "Frame a gift set for a wide banner and export it as a PNG.",
+            "sha256": "b2b6fa0c8d528897db3476526f7d92ba622122c84cc16cf4f398fe6928299558",
+            "bytes": 93426
           },
           {
             "path": "/mini-apps/cove/product-image-studio/0.4.0/comparison-584341a86a0a.webp",
@@ -271,6 +298,24 @@
             "caption": "Drag the divider to compare the original photo and the edited scene.",
             "sha256": "584341a86a0add5b272b6084c39b8cecf3992bfe6eaaebd6c2c2de470ec88e11",
             "bytes": 95496
+          },
+          {
+            "path": "/mini-apps/cove/product-image-studio/0.4.0/studio-835e33b9650c.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "An amber bottle on a sunlit backdrop with framing and lighting controls.",
+            "caption": "Choose the lighting and frame the product for a square, portrait or wide image.",
+            "sha256": "835e33b9650c66951eb9791b902e42182b48839199ceac2ecfdcbcf00e7b4f4e",
+            "bytes": 81710
+          },
+          {
+            "path": "/mini-apps/cove/product-image-studio/0.4.0/projects-cf66020a29c8.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "A rose bath oil bottle beside four saved projects with style previews.",
+            "caption": "Reopen a saved project or reuse its style on the next photo.",
+            "sha256": "cf66020a29c8adc98467ba62d6b0157856a1a828a213e5d5bb5bdfa80c190b2d",
+            "bytes": 90794
           },
           {
             "path": "/mini-apps/cove/product-image-studio/0.4.0/listing-4b5c1ca20ea2.webp",
@@ -286,12 +331,12 @@
     },
     "cove/interview-notes": {
       "cover": {
-        "path": "/mini-apps/cove/interview-notes/0.1.0/cover-8c0da0135688.webp",
-        "width": 1200,
-        "height": 675,
-        "alt": "A field recorder, headphones and notebook on a blue desk",
-        "sha256": "8c0da0135688a4ea5bd69afc0481e1ddc9ee0a2f928d868c2b62462843df0816",
-        "bytes": 88520
+        "path": "/mini-apps/cove/interview-notes/0.4.0/cover-bc1dd076ff2b.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "A silver microphone beside blue quotation marks on a yellow background.",
+        "sha256": "bc1dd076ff2bce33021105852dffb1985a8672226a31f98c3dc74d3f378a9894",
+        "bytes": 226112
       },
       "screenshots": {
         "0.1.0": [
@@ -336,13 +381,13 @@
         ],
         "0.4.0": [
           {
-            "path": "/mini-apps/cove/interview-notes/0.4.0/interview-e54c136dc001.webp",
+            "path": "/mini-apps/cove/interview-notes/0.4.0/search-0c5ea97f216b.webp",
             "width": 1238,
             "height": 871,
-            "alt": "A bakery interview with a highlighted quote and an action to review.",
-            "caption": "Follow a quote back to the exact words in the transcript.",
-            "sha256": "e54c136dc00122d522777be6fc97b0890a4ea088f7d88f80aa2f0be1ef1d37d7",
-            "bytes": 108710
+            "alt": "A search match and two highlighted quotes in a four-person interview.",
+            "caption": "Search the transcript and see who said what.",
+            "sha256": "0c5ea97f216b53c95e8b2f6cd931c2ebad1030e299dbcef4b15e32d03b354ec7",
+            "bytes": 112310
           },
           {
             "path": "/mini-apps/cove/interview-notes/0.4.0/reading-84e8a7f74e60.webp",
@@ -354,6 +399,15 @@
             "bytes": 67420
           },
           {
+            "path": "/mini-apps/cove/interview-notes/0.4.0/interview-e54c136dc001.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "A bakery interview with a highlighted quote and an action to review.",
+            "caption": "Follow a quote back to the exact words in the transcript.",
+            "sha256": "e54c136dc00122d522777be6fc97b0890a4ea088f7d88f80aa2f0be1ef1d37d7",
+            "bytes": 108710
+          },
+          {
             "path": "/mini-apps/cove/interview-notes/0.4.0/review-5fae417b77cf.webp",
             "width": 1238,
             "height": 871,
@@ -361,18 +415,27 @@
             "caption": "Check the original commitment before confirming the next step.",
             "sha256": "5fae417b77cf3e62a1d6b613fa7e8c35c3fa425492f652ef35f49df22b57754f",
             "bytes": 83594
+          },
+          {
+            "path": "/mini-apps/cove/interview-notes/0.4.0/chat-draft-e6d02172331e.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "A Chat draft preview with one action item and one quote selected.",
+            "caption": "Choose which parts to add to a Chat draft and review the exact wording.",
+            "sha256": "e6d02172331e97dda918a5ecee3f34afb8c38fc8eb49648b96f37b0d2eddfa5a",
+            "bytes": 92674
           }
         ]
       }
     },
     "cove/recipe-prep": {
       "cover": {
-        "path": "/mini-apps/cove/recipe-prep/0.1.0/cover-42bbf959014f.webp",
-        "width": 1200,
-        "height": 675,
-        "alt": "Lemons, dill, orzo and peas laid out for cooking",
-        "sha256": "42bbf959014fddc95df21e5d80cba1e0aa275323d55e7ca9d966b2041854bc79",
-        "bytes": 105526
+        "path": "/mini-apps/cove/recipe-prep/0.3.0/cover-fa4096d2709f.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "A fork twirls spaghetti with cherry tomatoes and fresh basil.",
+        "sha256": "fa4096d2709f89d16dda4116fb05036942a268f4bf2b32b63b62ef9089cfcf81",
+        "bytes": 280940
       },
       "screenshots": {
         "0.1.0": [
@@ -406,6 +469,24 @@
             "bytes": 137128
           },
           {
+            "path": "/mini-apps/cove/recipe-prep/0.3.0/week-c1619d5d5f61.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "Basil white beans scaled to four servings on Friday’s meal plan.",
+            "caption": "Choose a day and adjust the recipe for everyone at the table.",
+            "sha256": "c1619d5d5f611fe09078b80c3a46776b5a64f4fb89b075aaad81632b79ec1f9b",
+            "bytes": 134522
+          },
+          {
+            "path": "/mini-apps/cove/recipe-prep/0.3.0/shopping-3a680d70042c.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "A shopping list for three meals with three of eight items checked.",
+            "caption": "Combine the week’s ingredients and check them off as you shop.",
+            "sha256": "3a680d70042c66d2cce94bbb0771875d4a0fa17543d134afc158ad082bd5acb6",
+            "bytes": 69046
+          },
+          {
             "path": "/mini-apps/cove/recipe-prep/0.3.0/cooking-7245ab8ad2b6.webp",
             "width": 1238,
             "height": 871,
@@ -413,6 +494,15 @@
             "caption": "Follow one step at a time and listen to it on your device.",
             "sha256": "7245ab8ad2b6f1ffa10f2734122effb535100f2ab37263a32d64f24b4fb8414d",
             "bytes": 68798
+          },
+          {
+            "path": "/mini-apps/cove/recipe-prep/0.3.0/import-5d225d1740e2.webp",
+            "width": 1238,
+            "height": 871,
+            "alt": "A pasted recipe for basil white beans in the recipe editor.",
+            "caption": "Paste a recipe and fill in the ingredients and steps on your Mac.",
+            "sha256": "5d225d1740e2683c73cd5df4c7cc04c3c2b3e273ebacfc673ad79b75dc303e94",
+            "bytes": 84796
           }
         ]
       }
@@ -5392,6 +5482,15 @@
             "bytes": 65822
           },
           {
+            "path": "/mini-apps/cove/rowfold/0.11.0/score-breakdown-a37261c9e003.webp",
+            "width": 1412,
+            "height": 1116,
+            "alt": "Three starred books and a score breakdown showing a 16-point lead for The Atlas of Trees.",
+            "caption": "See how free shipping and a higher rating put the pricier book ahead.",
+            "sha256": "a37261c9e0032e2479545b65c5425e4b387c46ae8506b394fa74ae1c39ba911a",
+            "bytes": 101042
+          },
+          {
             "path": "/mini-apps/cove/rowfold/0.11.0/scenarios-c492f3873cae.webp",
             "width": 1238,
             "height": 871,
@@ -5399,8 +5498,25 @@
             "caption": "Try prioritizing price, shipping or rating before applying a change.",
             "sha256": "c492f3873cae93ac82f8173e0c70a72b9aa5f461df178aa478e1a1084596d825",
             "bytes": 79356
+          },
+          {
+            "path": "/mini-apps/cove/rowfold/0.11.0/book-list-bc0963cbb45b.webp",
+            "width": 1238,
+            "height": 741,
+            "alt": "Rowfold opens with a three-book shortlist and options to paste, open or scan a list.",
+            "caption": "Try the sample books, paste your own list or scan a price sheet.",
+            "sha256": "bc0963cbb45bb43801a5938eafa0b2ae1a67df1c014fa36d6885a7dfa3f06421",
+            "bytes": 47412
           }
         ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/rowfold/0.11.0/cover-9099c13c747d.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "A yellow checkmark card rises above two stacks of green cards.",
+        "sha256": "9099c13c747da01c0951c0e1289b3f321d6f8b5219dab93c623b7fb015d7a185",
+        "bytes": 298000
       }
     },
     "cove/shoal": {
