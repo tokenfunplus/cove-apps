@@ -1,0 +1,43 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "pass-it",
+  "name": "PASS IT!",
+  "version": "0.1.2",
+  "min_host_version": "0.1.0-beta.29",
+  "description": "Paste a link or note on your Mac and scan the QR code with your phone. Drop in a poster to find the right link.",
+  "icon": "assets/icon.png",
+  "entry": "index.html",
+  "capabilities": ["files.save", "chat.attach"],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "accepts": ["text/plain"],
+    "suggestFor": [
+      "Turn this link into a QR code for my phone.",
+      "Make a QR code from this text.",
+      "Read the QR code in a screenshot."
+    ]
+  },
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "stamp.review",
+    "fields": [
+      {"name": "label", "description": "The selected host or a short label for a text stamp."},
+      {"name": "detail", "description": "Payload type and UTF-8 byte length."},
+      {"name": "content", "description": "The complete text selected for this QR code, including any query and fragment."}
+    ]
+  },
+  "actions": [
+    {
+      "name": "stamp.review",
+      "description": "Review the selected QR contents in the open PASS IT! window.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ]
+}

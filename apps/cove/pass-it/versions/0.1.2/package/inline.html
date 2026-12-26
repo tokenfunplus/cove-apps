@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PASS IT! · Saved selection</title>
+  <link rel="stylesheet" href="cove-controls.css">
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="inline.css">
+  <script src="/cove-sdk.js"></script>
+  <script defer src="cove-controls.js"></script>
+  <script defer src="vendor/encode.js"></script>
+  <script defer src="qr.js"></script>
+  <script defer src="payload.js"></script>
+  <script defer src="bridge.js"></script>
+  <script defer src="ui.js"></script>
+  <script defer src="inline.js"></script>
+</head>
+<body>
+  <main id="card">
+    <div class="stamp">
+      <article class="ticket">
+        <div class="portrait" aria-hidden="true">
+          <svg viewBox="0 130 848 442" preserveAspectRatio="xMinYMid slice">
+            <image href="assets/send.webp" width="1586" height="992"/>
+            <g class="glint" fill="#fffbd8">
+              <path d="M712 193Q715 222 735 224Q715 228 712 255Q709 228 690 224Q709 222 712 193Z"/>
+              <path d="M215 227Q217 247 234 249Q217 252 215 269Q213 252 196 249Q213 247 215 227Z"/>
+            </g>
+          </svg>
+        </div>
+        <header class="brand">
+          <h1 class="wordmark"><span class="sr">PASS IT!</span></h1>
+          <i class="postmark" aria-hidden="true"></i>
+        </header>
+        <p id="fallback" data-t="emptyCard"></p>
+        <div id="content" hidden>
+          <nav id="pager" hidden><button id="previous" class="bare" data-label="previous">←</button><b id="index" aria-live="polite"></b><button id="next" class="bare" data-label="next">→</button></nav>
+          <button id="face" class="bare" data-label="enlarge"><canvas id="code" class="qr"></canvas><span id="zoomHint" hidden></span></button>
+          <b id="domain" dir="auto"></b>
+          <div class="row">
+            <button class="key" id="text" data-t="details"></button>
+            <button class="key primary" id="openPanel" hidden></button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+  <dialog class="sheet" id="dialog">
+    <header><h2 id="dialogTitle"></h2><button class="bare" id="close" data-label="close"><i data-icon="x"></i></button></header>
+    <div id="body"></div>
+  </dialog>
+  <div id="notice" role="status" hidden><span></span><button hidden></button></div>
+</body>
+</html>

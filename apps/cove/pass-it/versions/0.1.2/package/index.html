@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PASS IT!</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="cove-controls.css">
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="receive.css">
+  <link rel="stylesheet" href="machine.css">
+  <script src="/cove-sdk.js"></script>
+  <script defer src="cove-controls.js"></script>
+  <script defer src="vendor/encode.js"></script>
+  <script defer src="qr.js"></script>
+  <script defer src="payload.js"></script>
+  <script defer src="bridge.js"></script>
+  <script defer src="ui.js"></script>
+  <script defer src="receive.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<main class="frame">
+  <div id="machine" data-mode="send">
+    <header class="mast">
+      <h1 class="logo" aria-label="PASS IT!"></h1>
+      <nav class="switch" aria-label="Mode">
+        <button id="send" aria-pressed="true"><i data-icon="plane"></i><span data-t="send"></span></button>
+        <button id="receive" aria-pressed="false"><i data-icon="scan"></i><span data-t="receive"></span></button>
+      </nav>
+      <button id="more" class="bare" data-label="options" aria-haspopup="dialog"><i data-icon="gear"></i></button>
+    </header>
+    <div class="case">
+      <div class="illustration" aria-hidden="true">
+        <svg viewBox="0 0 862 480" preserveAspectRatio="none" class="courier">
+          <defs>
+            <image id="deliveryArt" width="1586" height="992" href="assets/send.webp"/>
+            <image id="inspectionArt" width="1585" height="992" href="assets/receive.webp"/>
+            <pattern id="printDots" width="14" height="14" patternUnits="userSpaceOnUse">
+              <circle cx="3.5" cy="3.5" r="2.5" fill="#e99500"/>
+              <circle cx="10.5" cy="10.5" r="2.5" fill="#e99500"/>
+            </pattern>
+            <pattern id="coatDots" width="8" height="8" patternUnits="userSpaceOnUse">
+              <path d="M0 0h8v8H0z" fill="#094bbc"/>
+              <path d="M0 1l6 6m-1-8l5 5M-1 5l4 4" stroke="#062365" stroke-width="2"/>
+            </pattern>
+            <path id="burst" d="M0 -39Q3 -4 29 0Q3 3 0 39Q-4 4 -29 0Q-4 -3 0 -39Z"/>
+            <clipPath id="scene">
+              <path d="M0 128H845V394Q782 502 663 576H43Q9 576 0 589Z"/>
+            </clipPath>
+            <clipPath id="foreground"><path d="M0 128H862V440L794 475L665 576H0Z"/></clipPath>
+            <clipPath id="jacket">
+              <path d="M0 399Q29 389 52 388Q90 357 145 390L172 376L199 318L286 412L319 462L378 508L384 579H0Z"/>
+            </clipPath>
+            <clipPath id="face">
+              <path d="M173 313L183 244L386 198L412 228Q450 218 430 264Q422 270 436 265L429 280L434 277L419 299Q419 311 407 331Q403 338 405 352Q406 369 397 383Q376 417 368 448L341 467Q310 469 274 448L225 400L225 378Q202 385 194 363L187 371Q171 348 173 313Z"/>
+            </clipPath>
+            <clipPath id="cap">
+              <path d="M111 279C116 216 226 110 337 109C386 108 435 127 427 166L410 199L411 207Q450 213 454 225Q460 242 432 254Q433 225 386 240Q357 268 331 253L264 264L237 260L187 323Q113 328 111 279Z"/>
+            </clipPath>
+            <clipPath id="sleeve">
+              <path d="M83 585L166 537L207 514L276 503Q312 473 341 462Q391 434 425 427Q444 412 456 413Q478 365 498 357Q506 353 525 357L527 321Q528 314 534 313L825 254Q833 253 834 261L856 423Q857 430 850 431L609 481Q605 500 589 505Q574 531 536 528Q519 544 491 540Q485 563 463 578L413 595Z"/>
+            </clipPath>
+            <clipPath id="magnifier">
+              <circle cx="461.7" cy="301" r="105.1"/>
+              <path d="M417 389L454 395L445 432L403 425Z"/>
+              <path d="M159 595L286 520L317 511L357 446Q364 433 379 430L414 418Q445 417 460 439Q473 461 452 478Q457 498 443 509Q445 531 430 537Q431 559 405 565L402 581L373 589Z"/>
+            </clipPath>
+            <clipPath id="eyeSocket"><path d="M371 321Q382 310 396 319L400 327Q385 336 371 326Z"/></clipPath>
+            <clipPath id="secondEye"><path d="M292 312Q316 294 332 318Q313 327 292 312"/></clipPath>
+            <clipPath id="lens"><circle cx="462" cy="301" r="85"/></clipPath>
+            <clipPath id="lensRim">
+              <path clip-rule="evenodd" d="M0 0H862V650H0Z M378 301a84 84 0 1 0 168 0a84 84 0 1 0 -168 0Z"/>
+            </clipPath>
+            <clipPath id="largeSocket"><path d="M403 333C427 293 478 289 475 329Q475 342 468 345Q435 342 403 334Z"/></clipPath>
+          </defs>
+          <g transform="translate(0 -109)">
+            <g clip-path="url(#scene)">
+              <path fill="#fff0c6" d="M0 120H855V589H0Z"/>
+              <path fill="#ffdb24" d="M351 336L-22 151V113ZM351 336L50 110H125ZM351 336L169 115H237ZM351 336L391 103H433ZM351 336L475 116H526ZM351 336L563 111H655ZM351 336L728 110H872ZM351 336L867 183V236ZM351 336L867 295V336ZM351 336L874 380V455ZM351 336L842 502L786 555ZM351 336L732 589H630ZM351 336L567 597H497ZM351 336L0 386V351ZM351 336L0 289V242Z"/>
+              <path fill="url(#printDots)" opacity=".48" d="M0 120H855V589H0Z"/>
+              <g fill="#0a0c19" stroke="#ffefcb" stroke-width="5" paint-order="stroke">
+                <path d="M-5 254Q36 225 127 213L116 222Q43 233 -5 254M20 267Q74 245 103 243L99 250ZM3 296Q64 269 99 267L94 275Z"/>
+                <path d="M-6 354Q47 330 141 334L115 340Q52 341 -6 354M4 376Q72 345 159 349L139 355Q82 353 4 376Z"/>
+              </g>
+              <g fill="#ffee62" stroke="#080b16" stroke-width="5" stroke-linejoin="round">
+                <g transform="translate(708 225)"><use id="starLeft" href="#burst"/></g>
+                <g transform="translate(778 184) scale(.83)"><use id="starRight" href="#burst"/></g>
+              </g>
+              <path d="M151 573L188 330L265 387L366 465L355 582Z" fill="#080a18"/>
+              <path d="M227 422L357 466L366 580H205Z" fill="url(#coatDots)"/>
+              <use href="#deliveryArt" clip-path="url(#jacket)"/>
+              <path d="M288 457L321 466L297 484Z" fill="#fff0d4"/>
+            </g>
+            <g id="head">
+              <path d="M148 288Q184 172 366 179Q411 202 422 244L392 251Q351 242 270 283L179 319Z" fill="#090c18"/>
+              <use href="#deliveryArt" clip-path="url(#face)"/>
+              <g id="capTip">
+                <use href="#deliveryArt" clip-path="url(#cap)"/>
+                <g id="badgeFlash" opacity="0" fill="white" transform="translate(358 141)">
+                  <use href="#burst" transform="scale(.52)"/>
+                </g>
+              </g>
+              <g id="peep">
+                <g clip-path="url(#secondEye)">
+                  <path fill="#fff6dc" d="M288 298h50v33h-50z"/>
+                  <g class="gaze"><circle cx="312" cy="313" r="9.5" fill="#084299" stroke="#0b0a15" stroke-width="2"/>
+                    <circle cx="312" cy="313" r="6.4" fill="#0b0913"/><circle cx="309" cy="310" r="2.5" fill="white"/>
+                  </g>
+                </g>
+                <path d="M290 313Q314 288 333 319Q314 299 290 313Z" fill="#100b13"/>
+              </g>
+              <g clip-path="url(#eyeSocket)">
+                <path d="M366 306h38v30h-38z" fill="#fff5d9"/>
+                <g class="gaze"><circle cx="385" cy="322.5" r="8.7" fill="#104892" stroke="#050910" stroke-width="2"/>
+                  <circle cx="385" cy="322.5" r="6.6" fill="#060813"/><circle cx="382.8" cy="319.7" r="2.35" fill="white"/>
+                </g>
+              </g>
+              <g id="eyelid">
+                <path d="M370 330Q368 311 391 309L402 315L399 333Z" fill="#ffb279"/>
+                <path d="M370 324Q385 332 400 325Q386 337 370 327Z" fill="#100b13"/>
+              </g>
+            </g>
+            <g clip-path="url(#foreground)">
+              <g id="reader">
+                <g clip-path="url(#magnifier)">
+                  <use href="#inspectionArt" clip-path="url(#lensRim)"/>
+                </g>
+                <g clip-path="url(#lens)">
+                  <circle cx="462" cy="301" r="85" fill="#c5e7ff" opacity=".41"/>
+                  <path d="M389 337L490 211L513 216L406 351ZM417 355L522 224L529 231L426 362Z" fill="white" opacity=".58"/>
+                  <g id="focusEye">
+                    <use href="#inspectionArt"/>
+                    <g clip-path="url(#largeSocket)">
+                      <path d="M399 292H481V350H399Z" fill="#fff5dc"/>
+                      <g id="lensEye">
+                        <ellipse cx="455" cy="331" rx="16" ry="18" fill="#08469e" stroke="#090a18" stroke-width="3"/>
+                        <ellipse cx="456" cy="332" rx="10.5" ry="12.3" fill="#070b15"/>
+                        <circle cx="451" cy="325" r="4.6" fill="#fff"/>
+                      </g>
+                    </g>
+                  </g>
+                  <path id="glint" d="M340 193H369L251 409H222Z M379 193H388L270 409H261Z" fill="#fff" opacity="0"/>
+                </g>
+              </g>
+              <g id="letter">
+                <use href="#deliveryArt" clip-path="url(#sleeve)"/>
+              </g>
+            </g>
+            <path d="M0 588Q7 577 42 577H658Q700 575 771 508L818 454" stroke="#071531" stroke-width="6" fill="none"/>
+            <path d="M0 590Q8 580 44 580H659Q705 578 774 510L819 456" stroke="#ffefca" stroke-width="3" fill="none"/>
+          </g>
+        </svg>
+      </div>
+      <div class="workbench">
+        <section class="station" id="outbox">
+          <div class="paper">
+            <div class="writing">
+              <label for="message" data-t="label"></label>
+              <button id="edit" class="bare" data-label="edit"><i data-icon="expand"></i></button>
+            </div>
+            <div class="input">
+              <textarea id="message" rows="1" autocomplete="off" autocapitalize="off" spellcheck="false" dir="auto" aria-describedby="warning"></textarea>
+              <button class="bare" id="clear" data-label="clear" hidden><i data-icon="x"></i></button>
+            </div>
+            <div class="tools">
+              <button id="paste" class="key"><i data-icon="clipboard"></i><span data-t="paste"></span><kbd>⌘ V</kbd></button>
+              <button id="choose" class="key" hidden></button>
+              <button class="key square" id="share" data-label="share" hidden><i data-icon="more"></i></button>
+            </div>
+            <div id="warning" hidden></div>
+          </div>
+        </section>
+        <section class="station" id="inbox" hidden>
+          <input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+          <button id="pick" class="drop">
+            <i data-icon="picture"></i><b data-t="drop"></b><span data-t="types"></span>
+          </button>
+          <div id="photo" hidden>
+            <div id="scanImage">
+              <div id="print">
+                <canvas id="preview"></canvas>
+                <div id="targets"></div>
+                <div id="sweep"></div>
+              </div>
+            </div>
+            <div id="scanResults" hidden>
+              <b id="scanCount"></b>
+              <div id="scanList" role="group"></div>
+            </div>
+            <div class="photoTools">
+              <button id="crop" class="key"><i data-icon="crop"></i><span data-t="crop"></span></button>
+              <button id="replace" class="key" data-t="another"></button>
+              <button id="cancelRead" class="key" data-t="cancel" hidden></button>
+              <button id="discard" class="key square" data-label="discard"><i data-icon="x"></i></button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <button id="lever" class="bare" data-label="lever">
+        <svg viewBox="0 0 154 400" aria-hidden="true" class="hardware">
+          <defs>
+            <linearGradient id="metal">
+              <stop stop-color="#344365"/><stop offset=".17" stop-color="#8994a3"/>
+              <stop offset=".32" stop-color="#fff3cf"/><stop offset=".47" stop-color="#f9f4ec"/>
+              <stop offset=".54" stop-color="#bfc0b7"/><stop offset=".82" stop-color="#7f889e"/>
+              <stop offset="1" stop-color="#293b64"/>
+            </linearGradient>
+            <linearGradient id="knob" x1="0" y1="0" x2=".65" y2="1">
+              <stop stop-color="#ff4e21"/><stop offset=".5" stop-color="#ed1710"/><stop offset="1" stop-color="#af0018"/>
+            </linearGradient>
+            <pattern id="inkDots" width="6" height="6" patternUnits="userSpaceOnUse">
+              <circle cx="1.5" cy="1.5" r="1.45"/><circle cx="4.5" cy="4.5" r="1.45"/>
+            </pattern>
+            <g id="bolt">
+              <circle r="8" fill="#fff7df" stroke="#0c0f21" stroke-width="3"/>
+              <path d="M-5 5L5 -5" stroke="#0c0f21" stroke-width="3"/>
+            </g>
+          </defs>
+          <path id="handleArrow" d="M61 7Q108 -1 144 44L152 27V75L111 58L127 52Q105 15 61 7" fill="#ffe011" stroke="#0c1b40" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="23" y="182" width="93" height="204" rx="45" fill="#071536"/>
+          <rect x="18" y="176" width="92" height="202" rx="44" fill="url(#metal)" stroke="#080c1d" stroke-width="6"/>
+          <rect x="22" y="181" width="82" height="190" rx="40" fill="none" stroke="#fffbe4" stroke-width="2"/>
+          <path d="M84 185Q108 194 108 226V331Q108 365 70 376Q89 362 88 322Z" fill="url(#inkDots)" opacity=".58"/>
+          <rect x="42" y="192" width="43" height="152" rx="21" fill="#080b18" stroke="#fff5df" stroke-width="3"/>
+          <path d="M45 320V214Q45 195 63 195" stroke="#344365" stroke-width="3" fill="none"/>
+          <g stroke="#080b18" stroke-width="2.5">
+            <path d="M25 236h12m-8 15h8m-12 15h12m-8 15h8m-12 15h12m-8 15h8m-12 15h12"/>
+          </g>
+          <use href="#bolt" x="33" y="210"/><use href="#bolt" x="94" y="210"/><use href="#bolt" x="64" y="360"/>
+          <g id="stick">
+            <rect x="49" y="92" width="29" height="178" rx="14" fill="url(#metal)" stroke="#080b18" stroke-width="5"/>
+            <path d="M51 136Q62 147 77 134V169L51 162Z" fill="#293453" opacity=".88"/>
+            <path d="M55 168V249" fill="none" stroke="#fff" stroke-width="2"/>
+            <circle cx="83" cy="102" r="58" fill="#06133f" opacity=".48"/>
+            <circle cx="82" cy="101" r="58" fill="url(#inkDots)" opacity=".75"/>
+            <circle cx="65" cy="86" r="57" fill="url(#knob)" stroke="#080b18" stroke-width="6"/>
+            <path d="M16 93Q6 40 61 35Q108 34 115 74Q98 42 64 42Q20 42 16 93" fill="#ffb97c"/>
+            <path d="M95 50C139 97 91 158 35 127Q95 130 95 50Z" fill="url(#inkDots)"/>
+            <path d="M111 93Q105 140 50 136" stroke="#630c22" fill="none" stroke-width="4"/>
+            <g id="handleGlare" fill="#fff9dc">
+              <ellipse cx="43" cy="62" rx="18" ry="8.7" transform="rotate(-38 43 62)"/>
+              <ellipse cx="25" cy="82" rx="4.4" ry="6.2"/>
+              <path d="M77 40Q91 41 103 58Q87 46 70 44Z"/>
+            </g>
+          </g>
+        </svg>
+        <i data-icon="bolt"></i>
+      </button>
+      <section class="press" aria-label="Result">
+        <span class="screw s1"></span><span class="screw s2"></span><span class="screw s3"></span><span class="screw s4"></span>
+        <div class="throat" aria-hidden="true"><span class="spool"><span id="rollers"></span></span><i></i><i></i></div>
+        <div class="sparks"></div>
+        <div class="track">
+          <div class="ticket" id="ticket">
+            <h2 class="headline" id="title"></h2>
+            <div id="idle" class="receipt">
+              <div class="postmark"></div>
+              <div class="rule"></div>
+              <p id="hint"></p>
+            </div>
+            <div id="printed" class="receipt" hidden>
+              <button id="qrArea" class="bare" data-label="enlarge"><canvas id="code" aria-hidden="true"></canvas><span id="dense" hidden></span></button>
+              <button id="caption" class="bare" data-label="details"><span></span></button>
+            </div>
+            <div id="decoded" class="receipt" hidden>
+              <div class="postmark"></div>
+              <b id="host"></b>
+              <div id="resultText" tabindex="0" dir="auto"></div>
+              <div id="receiveWarning" hidden></div>
+              <div class="rule"></div>
+              <div class="readActions">
+                <button id="selectLink" class="key"><i data-icon="clipboard"></i><span></span></button>
+                <button id="next" class="key" hidden></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="actions" id="sentActions">
+          <button id="save" class="key big"><i data-icon="download"></i><span data-t="save"></span></button>
+          <button id="enlarge" class="key square" data-label="enlarge"><i data-icon="expand"></i></button>
+          <button id="miniMore" class="key square" data-label="share"><i data-icon="more"></i></button>
+        </div>
+        <div class="actions" id="receivedActions" hidden>
+          <button id="draft" class="key big"><i data-icon="chat"></i><span></span></button>
+          <button id="receiveMore" class="key square" data-label="share"><i data-icon="more"></i></button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<dialog id="dialog" class="sheet">
+  <header><h2 id="dialogTitle"></h2><button class="bare" id="close" data-label="close"><i data-icon="x"></i></button></header>
+  <div id="body"></div>
+</dialog>
+<dialog id="replaceDialog" class="sheet" aria-labelledby="replaceTitle">
+  <header><h2 id="replaceTitle" data-t="replace"></h2></header>
+  <div id="incoming" dir="auto"></div>
+  <div class="confirmRow">
+    <button class="key" id="replaceCancel" autofocus data-t="cancel"></button>
+    <button class="key primary" id="replaceApply" data-t="use"></button>
+  </div>
+</dialog>
+<div id="notice" role="status" hidden><span></span><button hidden></button></div>
+<div class="sr" id="status" role="status"></div>
+</body>
+</html>

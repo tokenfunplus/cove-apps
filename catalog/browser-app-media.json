@@ -4655,6 +4655,65 @@
           "bytes": 3206459
         }
       }
+    },
+    "cove/pass-it": {
+      "screenshots": {
+        "0.1.2": [
+          {
+            "path": "/mini-apps/cove/pass-it/0.1.2/send-36fbbf0ec361.webp",
+            "width": 1430,
+            "height": 920,
+            "alt": "A blue ticket machine displays a QR code beside a link to the Cove Mini Apps collection.",
+            "caption": "Scan this ticket with your phone to open the Cove Mini Apps collection.",
+            "sha256": "36fbbf0ec361d5a2d8ccb5a6fea5c209ef989d1da8d058d3494db39ea53572e2",
+            "bytes": 397114
+          },
+          {
+            "path": "/mini-apps/cove/pass-it/0.1.2/invitation-ed50f24ec05b.webp",
+            "width": 1430,
+            "height": 920,
+            "alt": "A comic mail carrier examines a picnic invitation. The paper ticket shows the meeting time and place.",
+            "caption": "A friend sent an invitation as a picture. Read the code right on your Mac.",
+            "sha256": "ed50f24ec05bd24cfdd569e32cd74035b4d175eab4d7e10d3af4bf14b19f6a28",
+            "bytes": 446124
+          },
+          {
+            "path": "/mini-apps/cove/pass-it/0.1.2/posters-4ce5771c3804.webp",
+            "width": 1430,
+            "height": 920,
+            "alt": "The codes on a picnic poster are numbered. The selected one contains a link to the lake on a map.",
+            "caption": "Several codes on one poster? Match the numbered markers to the list and pick the map.",
+            "sha256": "4ce5771c3804e0ae0e56031a945e5c71c954633012d6cbbd554e9f40ba821a99",
+            "bytes": 451660
+          },
+          {
+            "path": "/mini-apps/cove/pass-it/0.1.2/conversation-67fd7da4817c.webp",
+            "width": 1440,
+            "height": 940,
+            "alt": "A saved PASS IT! card in Cove Chat and the selected map link open in the side panel.",
+            "caption": "Pick the map link on a saved Chat card. Only that link returns to the side panel.",
+            "sha256": "67fd7da4817c496bf49d1e08a8d94c90fcfe05568dfa3e2439d383578094b703",
+            "bytes": 248768
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/pass-it/0.1.2/special-delivery-00d123237c54.webp",
+        "width": 1700,
+        "height": 925,
+        "alt": "A winking mail carrier holds out a striped envelope with a heart in a QR motif under the red PASS IT! lettering.",
+        "sha256": "00d123237c54a19758612a96640f4b9a9762d8ee53c4790f3f268fb18563c293",
+        "bytes": 667918
+      },
+      "videos": {
+        "0.1.2": {
+          "path": "/mini-apps/cove/pass-it/0.1.2/picnic-post-37acae1ececc.mp4",
+          "alt": "The courier prints a QR code for a picnic note, then raises a magnifying glass to read the invitation.",
+          "caption": "Pull the lever to print a picnic note. Drop the invitation back in to read it.",
+          "sha256": "37acae1ececc934fdf0c387f760e9b7cc4ac75c2d6bafd0e2beea2d52f01f86c",
+          "bytes": 11313175
+        }
+      }
     }
   }
 }
