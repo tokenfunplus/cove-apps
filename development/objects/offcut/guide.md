@@ -1,0 +1,1 @@
+Treat dimensions as millimetres. These are geometric estimates, not verified construction instructions. Discuss grain, kerf, offcuts and layout alternatives, never certify structural safety or invent hardware dimensions.

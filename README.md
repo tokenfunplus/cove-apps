@@ -27,6 +27,11 @@ The `package/` folder is intentionally isolated from `package.json`,
 `apps/examples/pocket-tarot` is an unpublished development example: it has no
 `release.json`, catalog entry, or public archive.
 
+[Kiln, Wilding, Pitstop and Offcut 1.3.0](development/objects/README.md) require
+Cove beta.29. Shape pottery, keep a private field journal, track vehicle costs
+or plan furniture cuts. Each studio includes a 3D workspace, paired phone
+controls and a reviewed summary for Cove.
+
 [Gather 1.1.0](development/gather/README.md) requires Cove beta.29. Compare
 seating plans, take a seat in the 3D venue and check guests in on a paired
 phone. Optional local document tools can read guest lists. Review anonymous

@@ -1,0 +1,53 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "wilding",
+  "name": "Wilding",
+  "version": "1.3.0",
+  "description": "Keep a private field collection, pin observations to illustrated plates and study details under a loupe.",
+  "min_host_version": "0.1.0-beta.29",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "files.save",
+    "chat.attach",
+    "ai.generate",
+    "camera.capture",
+    "local.cutout",
+    "speech.record",
+    "images.recognize"
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "accepts": [
+      "text/plain"
+    ],
+    "suggestFor": [
+      "Review a field observation.",
+      "What details should I look for on my next walk?"
+    ]
+  },
+  "actions": [
+    {
+      "name": "studio.review",
+      "description": "Share only the selected observation title, month, category and colors. Locations, images and field notes stay out.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "studio.review",
+    "fields": [
+      {
+        "name": "content",
+        "description": "Share only the selected observation title, month, category and colors. Locations, images and field notes stay out."
+      }
+    ]
+  }
+}

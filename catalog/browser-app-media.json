@@ -4089,6 +4089,278 @@
           "bytes": 2929139
         }
       }
+    },
+    "cove/kiln": {
+      "screenshots": {
+        "1.3.0": [
+          {
+            "path": "/mini-apps/cove/kiln/1.3.0/shape-435f77bdc66a.webp",
+            "width": 2720,
+            "height": 1700,
+            "alt": "A turquoise vessel on Kiln’s wheel sits between six starter forms and the height, wall thickness and fluting controls.",
+            "caption": "Shape a vessel on the wheel",
+            "sha256": "435f77bdc66aa5c60b77737f824c7559992017de1df51b79461f3545689dc63b",
+            "bytes": 400222
+          },
+          {
+            "path": "/mini-apps/cove/kiln/1.3.0/glaze-380651802ee9.webp",
+            "width": 2720,
+            "height": 1700,
+            "alt": "An orange Shino glaze flows over the shoulder of a carafe, leaving the foot unglazed. The dip depth is set to 70 percent.",
+            "caption": "Adjust the glaze depth and gloss",
+            "sha256": "380651802ee952e057f646c15153e2693b106fa5d85ad8cc0e03d5f0e50cde3c",
+            "bytes": 359618
+          },
+          {
+            "path": "/mini-apps/cove/kiln/1.3.0/motif-d9fc61003d40.webp",
+            "width": 2720,
+            "height": 1700,
+            "alt": "The Brush panel shows a pale sprig border selected on an indigo vase, with three other border choices and four slip colors.",
+            "caption": "Wrap a sprig pattern around the clay",
+            "sha256": "d9fc61003d40482403ea9c92902498e7246f1dd9ffcddf7678e7e8b43c834c1a",
+            "bytes": 391140
+          },
+          {
+            "path": "/mini-apps/cove/kiln/1.3.0/gallery-54095960b9c3.webp",
+            "width": 2720,
+            "height": 1700,
+            "alt": "A fired indigo vase with a pale sprig pattern stands on a dark plinth above a label showing its name, glaze and dimensions.",
+            "caption": "Inspect the piece under gallery lights",
+            "sha256": "54095960b9c39880a3cd54489b9cc052181fa9fac0bb366a4f3484c6b59c312a",
+            "bytes": 164580
+          },
+          {
+            "path": "/mini-apps/cove/kiln/1.3.0/shelf-ac4e0e20f82a.webp",
+            "width": 2720,
+            "height": 1700,
+            "alt": "The shelf holds an indigo vase and a Shino bowl, each with its own Open copy action.",
+            "caption": "Reopen a fired edition",
+            "sha256": "ac4e0e20f82a7e84a35150df85be5214fe2a64d4b78586e087aa99febf41f288",
+            "bytes": 144534
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/kiln/1.3.0/cover-d0db4f87a04e.webp",
+        "width": 3200,
+        "height": 1800,
+        "alt": "Kiln beside a teal glazed vase on a wooden pottery wheel in a sunlit studio.",
+        "sha256": "d0db4f87a04ebfb813d450b1b477785b35112063b687b27d88c67146cde65b78",
+        "bytes": 400066
+      },
+      "videos": {
+        "1.3.0": {
+          "path": "/mini-apps/cove/kiln/1.3.0/demo-4198759a8e8d.mp4",
+          "alt": "Shape a vessel, adjust its indigo glaze, add a sprig border and fire a new edition. Open it again from the shelf for a closer look.",
+          "caption": "From the wheel to the shelf",
+          "sha256": "4198759a8e8d17cb75c087ffbba77e304188f7fb34f5999807fa6023fab44c0c",
+          "bytes": 2685218
+        }
+      }
+    },
+    "cove/offcut": {
+      "screenshots": {
+        "1.3.0": [
+          {
+            "path": "/mini-apps/cove/offcut/1.3.0/sunroom-06951cd5eded.webp",
+            "width": 2880,
+            "height": 1800,
+            "alt": "A slatted oak console in a sunlit room sits beside controls for dimensions, shelf levels and material.",
+            "caption": "Preview the console in daylight",
+            "sha256": "06951cd5eded8bc1f7f427a37cda585aa2c3b85f1d012497371ea3c3ccc38fbb",
+            "bytes": 378320
+          },
+          {
+            "path": "/mini-apps/cove/offcut/1.3.0/loft-251a4e4d2ad3.webp",
+            "width": 2880,
+            "height": 1800,
+            "alt": "The walnut console stands on a parquet floor under a warm brass lamp in the Loft preview.",
+            "caption": "Try walnut in the loft",
+            "sha256": "251a4e4d2ad39f9b2910fb12be588006e33e9fe4cb32476f8a111f2f60431eba",
+            "bytes": 333522
+          },
+          {
+            "path": "/mini-apps/cove/offcut/1.3.0/doors-13348a79ba80.webp",
+            "width": 2880,
+            "height": 1800,
+            "alt": "Both walnut doors swing open to reveal three bays, interior shelves and hinges.",
+            "caption": "Open the reeded doors",
+            "sha256": "13348a79ba80c2b4b3e8735e83458472d3a31d25c2d56f023e5ba8bb9e672f42",
+            "bytes": 356622
+          },
+          {
+            "path": "/mini-apps/cove/offcut/1.3.0/assembly-1883765592f6.webp",
+            "width": 2880,
+            "height": 1800,
+            "alt": "An exploded view highlights the top panel and its matching dimensions in the cut list.",
+            "caption": "Pull the assembly apart",
+            "sha256": "1883765592f67497b628d18c80bb6fe27c266c8b4064bf31314a4dfdbb2c2def",
+            "bytes": 187052
+          },
+          {
+            "path": "/mini-apps/cove/offcut/1.3.0/cuts-c8b431c680cd.webp",
+            "width": 2880,
+            "height": 1800,
+            "alt": "The selected top panel is marked 03 on the console and highlighted in orange on the second sheet.",
+            "caption": "Find each panel on the cutting plan",
+            "sha256": "c8b431c680cd5706f777dee15ff8eec20a93b67dd76f7bb3d2cdf016380256f4",
+            "bytes": 242278
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/offcut/1.3.0/cover-38995929a4f6.webp",
+        "width": 3200,
+        "height": 1800,
+        "alt": "Offcut beside an oak console with reeded doors in a sunlit room.",
+        "sha256": "38995929a4f65c00537acdd92ed963d351d6b8a8f82245d15d5570feed023797",
+        "bytes": 418182
+      },
+      "videos": {
+        "1.3.0": {
+          "path": "/mini-apps/cove/offcut/1.3.0/demo-ae72309dc2c1.mp4",
+          "alt": "Offcut changes the finish, opens the console doors, switches rooms and traces the top panel from an exploded assembly to the sheet layout.",
+          "caption": "From a room preview to a cutting plan",
+          "sha256": "ae72309dc2c16786a4a7542527329ef442f9b250c0e1265eaae997248545df6c",
+          "bytes": 2843274
+        }
+      }
+    },
+    "cove/wilding": {
+      "screenshots": {
+        "1.3.0": [
+          {
+            "path": "/mini-apps/cove/wilding/1.3.0/cabinet-7f0dbce5e29c.webp",
+            "width": 2880,
+            "height": 1800,
+            "alt": "Wilding’s specimen cabinet holds six illustrated samples, including a blue morpho, a kingfisher, a fern and a Luna moth.",
+            "caption": "Browse six illustrated habitats",
+            "sha256": "7f0dbce5e29c1a6456e8567b24799eacf2bb12a9f070df978fd994044db7eb78",
+            "bytes": 475302
+          },
+          {
+            "path": "/mini-apps/cove/wilding/1.3.0/loupe-570d10b13ae5.webp",
+            "width": 1944,
+            "height": 1215,
+            "alt": "A circular loupe reveals a blue morpho’s wing veins. A numbered pin on the opposite wing matches the note about its pale spots.",
+            "caption": "Magnify a detail and mark it",
+            "sha256": "570d10b13ae5699f1e61a0c7603b3758f790ece414dee2b055d631404d9300de",
+            "bytes": 146914
+          },
+          {
+            "path": "/mini-apps/cove/wilding/1.3.0/compare-55746034c956.webp",
+            "width": 1944,
+            "height": 1215,
+            "alt": "The blue morpho and Luna moth appear together with dates, sample locations and observation notes.",
+            "caption": "Compare two specimens side by side",
+            "sha256": "55746034c95620712f4dc7ad347fe381df37eab13cdfedd366150477365666b2",
+            "bytes": 218668
+          },
+          {
+            "path": "/mini-apps/cove/wilding/1.3.0/wing-2464f66d284a.webp",
+            "width": 1944,
+            "height": 1215,
+            "alt": "A 3D close-up shows blue scales, dark veins and pale spots on a morpho forewing, with controls for light and wing angle.",
+            "caption": "Tilt a blue morpho forewing",
+            "sha256": "2464f66d284ae711662f81faea21866d6496b7ba7ad3adccd98074f79dcf1865",
+            "bytes": 198642
+          },
+          {
+            "path": "/mini-apps/cove/wilding/1.3.0/moth-bb672e9bd742.webp",
+            "width": 1944,
+            "height": 1215,
+            "alt": "A magnified 3D view reveals the fine branches of a Luna moth’s antennae above its pale green wings.",
+            "caption": "Examine a Luna moth’s antennae",
+            "sha256": "bb672e9bd7423ddd3577c4a2bfd26b4f6302aa5616db33dbbaa22ed78d03994c",
+            "bytes": 204772
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/wilding/1.3.0/cover-aa6e1551faa6.webp",
+        "width": 3200,
+        "height": 1800,
+        "alt": "Wilding with a blue morpho butterfly and delicate gold leaves on dark green.",
+        "sha256": "aa6e1551faa650400dc8a78936b62755e6ca943acd63342ca79f93ee0877aec8",
+        "bytes": 497468
+      },
+      "videos": {
+        "1.3.0": {
+          "path": "/mini-apps/cove/wilding/1.3.0/demo-03f054b76104.mp4",
+          "alt": "Magnify a blue morpho, mark its pale wing spots, change the wing angle in 3D and examine a Luna moth’s antennae.",
+          "caption": "From the cabinet to a wing study",
+          "sha256": "03f054b761043c35dbf3a18af9c0544f6047cdc8781a8dea066605546690bd17",
+          "bytes": 2803477
+        }
+      }
+    },
+    "cove/pitstop": {
+      "screenshots": {
+        "1.3.0": [
+          {
+            "path": "/mini-apps/cove/pitstop/1.3.0/showroom-29f3e6b2f586.webp",
+            "width": 2880,
+            "height": 1800,
+            "alt": "An orange Vector GT sits on the turntable beside two upcoming reminders and four recent expenses.",
+            "caption": "Meet your car in 3D",
+            "sha256": "29f3e6b2f586953e8162d0abb17ab67c3066d6da68b726ef5a5390a30eeb39d1",
+            "bytes": 340970
+          },
+          {
+            "path": "/mini-apps/cove/pitstop/1.3.0/night-39881577a966.webp",
+            "width": 2880,
+            "height": 1800,
+            "alt": "A rear view of the sapphire coupe shows red tail lamps and blue reflections across the paint.",
+            "caption": "Inspect the paint under night lights",
+            "sha256": "39881577a966ab8510b8bd0782f4fcda84b1c48187e2850cb72d2cdde1da865b",
+            "bytes": 308708
+          },
+          {
+            "path": "/mini-apps/cove/pitstop/1.3.0/motorcycle-3307be794ad3.webp",
+            "width": 2880,
+            "height": 1800,
+            "alt": "A gold Brook 750 motorcycle appears in the garage with its own odometer and empty service queue.",
+            "caption": "Switch to a motorcycle",
+            "sha256": "3307be794ad37b7cc022edf254f6c182e4fd53df21809874cbe1823b989c5acb",
+            "bytes": 311742
+          },
+          {
+            "path": "/mini-apps/cove/pitstop/1.3.0/service-b84494981d8a.webp",
+            "width": 2880,
+            "height": 1800,
+            "alt": "The service panel lists a tire rotation and annual inspection above the history of work on a red Vector GT.",
+            "caption": "Check upcoming service",
+            "sha256": "b84494981d8ad99c8bd9fc222b9d50cb3621f50b0fb7aea8e45f27db340466a5",
+            "bytes": 335882
+          },
+          {
+            "path": "/mini-apps/cove/pitstop/1.3.0/costs-ab1328ace3b7.webp",
+            "width": 2880,
+            "height": 1800,
+            "alt": "A green coupe in profile sits beside fuel and service costs for the past 30 days.",
+            "caption": "See where the money went",
+            "sha256": "ab1328ace3b7d9cd126dbc5e66bcd999b3c5e8af416c7a8761b30d1b44833ed1",
+            "bytes": 294776
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/pitstop/1.3.0/cover-4f713106d03d.webp",
+        "width": 3200,
+        "height": 1800,
+        "alt": "Pitstop above an orange sports car on a turntable in a dark showroom.",
+        "sha256": "4f713106d03d15483e7d3e0e7be3bd094d5e394f484bdada5b4dfd524bc0c0b4",
+        "bytes": 414236
+      },
+      "videos": {
+        "1.3.0": {
+          "path": "/mini-apps/cove/pitstop/1.3.0/demo-1cb29fe12a15.mp4",
+          "alt": "Pitstop changes the paint and lighting, turns the car around, logs a tire rotation and shows the last 30 days of spending.",
+          "caption": "From a garage tour to a service log",
+          "sha256": "1cb29fe12a1547fb4b60c2abc795338de4c8883748194cee63c87625a1fe0fb0",
+          "bytes": 2684668
+        }
+      }
     }
   }
 }

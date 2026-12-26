@@ -1,0 +1,51 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "kiln",
+  "name": "Kiln",
+  "version": "1.3.0",
+  "description": "Shape clay by hand on a 3D wheel, brush and fire glazes, then collect your pottery and export its profile.",
+  "min_host_version": "0.1.0-beta.29",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "files.save",
+    "chat.attach",
+    "ai.generate",
+    "images.recognize",
+    "camera.capture"
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "accepts": [
+      "text/plain"
+    ],
+    "suggestFor": [
+      "Review this ceramic silhouette.",
+      "Suggest a pottery glaze."
+    ]
+  },
+  "actions": [
+    {
+      "name": "studio.review",
+      "description": "Review the current vessel dimensions, shape profile and surface recipe.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "studio.review",
+    "fields": [
+      {
+        "name": "content",
+        "description": "Review the current vessel dimensions, shape profile and surface recipe."
+      }
+    ]
+  }
+}

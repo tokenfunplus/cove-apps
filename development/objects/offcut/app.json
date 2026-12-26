@@ -1,0 +1,10 @@
+{
+  "name": "Offcut",
+  "description": "Design parametric furniture with wood-grain surfaces, explode the parts, nest panels with kerf and export a workshop PDF.",
+  "review": "Review dimensions, material, planned quantities, stock utilization and estimated sheet cost for the current design.",
+  "capabilities": ["files.open", "images.recognize", "local.table"],
+  "accepts": [{ "type": "cove.browser-table/1" }],
+  "extras": ["pdf"],
+  "suggest": ["Check my furniture cut list.", "Help reduce waste in this shelving design."],
+  "art": "<rect width=\"100\" height=\"100\" rx=\"20\" fill=\"#e9e9e3\"/><path d=\"M15 31L50 13L85 31L50 50Z\" fill=\"#c98442\"/><path d=\"M15 35L48 53V90L15 71Z\" fill=\"#8c522c\"/><path d=\"M85 35L52 53V90L85 71Z\" fill=\"#e5b171\"/><path d=\"M15 55L48 73M52 73L85 55\" stroke=\"#ecebe4\" stroke-width=\"4\"/>"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Kiln",
+  "description": "Shape clay by hand on a 3D wheel, brush and fire glazes, then collect your pottery and export its profile.",
+  "review": "Review the current vessel dimensions, shape profile and surface recipe.",
+  "capabilities": ["images.recognize", "camera.capture"],
+  "suggest": ["Review this ceramic silhouette.", "Suggest a pottery glaze."],
+  "art": "<rect width=\"100\" height=\"100\" rx=\"23\" fill=\"#a54928\"/><path fill=\"#fff1d8\" d=\"M33 19H67Q61 31 70 38Q92 58 64 79H36Q8 58 30 38Q39 31 33 19\"/><path fill=\"none\" stroke=\"#a54928\" stroke-width=\"3\" d=\"M15 48Q46 58 85 48M15 54Q46 64 85 54\"/><ellipse cx=\"50\" cy=\"19\" rx=\"16\" ry=\"2\" fill=\"#5e2616\"/>"
+}
