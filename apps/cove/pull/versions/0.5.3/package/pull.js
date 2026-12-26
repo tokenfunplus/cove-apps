@@ -170,6 +170,8 @@ function recovery(error, connecting) {
       return "Select Connect tabs, then allow tab access in the Chrome prompt.";
     case "tabs_hidden":
       return "Bring this Chrome window to the front and try again.";
+    case "tab_commit_unknown":
+      return "Chrome may have moved the tabs. Choose Connect tabs to check for a pending return.";
     case "tabs_storage":
       return "Ask Cove couldn’t save the return. The first tab is back in place. Try a smaller selection.";
     case "tabs_manual_return":

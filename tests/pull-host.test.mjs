@@ -261,3 +261,24 @@ test("connection recovery distinguishes the service, app session and Chrome perm
   await app.connectTabs.onclick();
   assert.match(app.homeStatus.textContent,/did not grant/);
 });
+
+test("a lost confirmation requires a new review and never replays the move", async () => {
+  let attempts = 0;
+  const app = await openApp({
+    list: () => snapshot(attempts ? "undo" : "pick"),
+    commit() {
+      attempts++;
+      throw Object.assign(Error("private-url"), {code:"tab_commit_unknown"});
+    },
+  });
+  await app.connectTabs.onclick();
+  await app.action.onclick();
+  assert.equal(app.stage.hidden, true);
+  assert.match(app.homeStatus.textContent, /Connect tabs.*pending return/);
+  assert.doesNotMatch(app.homeStatus.textContent, /cancelled|private-url/i);
+  await app.action.onclick();
+  await app.connectTabs.onclick();
+  assert.equal(app.stage.hidden, false);
+  assert.equal(app.action.firstElementChild.textContent, "Return tabs");
+  assert.equal(attempts, 1);
+});
