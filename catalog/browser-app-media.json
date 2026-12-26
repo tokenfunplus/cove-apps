@@ -5217,6 +5217,65 @@
           "bytes": 3923410
         }
       }
+    },
+    "cove/pull": {
+      "screenshots": {
+        "0.5.3": [
+          {
+            "path": "/mini-apps/cove/pull/0.5.3/selection-483e0045d98c.webp",
+            "width": 1600,
+            "height": 900,
+            "alt": "PULL shows three selected cards for a Kyoto map, a hotel and train times.",
+            "caption": "Planning one day in Kyoto? Pick the three tabs you need and leave the rest alone.",
+            "sha256": "483e0045d98ca4ca45ada2784a98e68ff95b863f672c6802bb890224f587973a",
+            "bytes": 283354
+          },
+          {
+            "path": "/mini-apps/cove/pull/0.5.3/review-move-5dd70d1feaca.webp",
+            "width": 1600,
+            "height": 900,
+            "alt": "Ask Cove lists the three selected tabs and asks whether to move them.",
+            "caption": "Review the titles and sites before moving the tabs to a new Chrome window.",
+            "sha256": "5dd70d1feaca11551787c842ff15bde362564027f630243b03e2eedfaa214d66",
+            "bytes": 241604
+          },
+          {
+            "path": "/mini-apps/cove/pull/0.5.3/ready-to-return-db7b66498b90.webp",
+            "width": 1600,
+            "height": 900,
+            "alt": "PULL shows three moved tabs with a return action.",
+            "caption": "Keep working in the same tabs. Start a return from Ask Cove in either window.",
+            "sha256": "db7b66498b905a1d9b4fcc0eedc87a8edd9d98172fb50a373f2b5071302b00ee",
+            "bytes": 280896
+          },
+          {
+            "path": "/mini-apps/cove/pull/0.5.3/review-changes-5208da6a630c.webp",
+            "width": 1600,
+            "height": 900,
+            "alt": "Ask Cove marks a changed page in the list of tabs to return.",
+            "caption": "A train search became a booking confirmation. Check the change before returning the tabs.",
+            "sha256": "5208da6a630c19e293901fa7c625657226c994df071b7dc92410eacc3616438e",
+            "bytes": 206252
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/pull/0.5.3/cover-a6ab2c7d5dc9.webp",
+        "width": 1700,
+        "height": 925,
+        "alt": "A purple hand pulls three illustrated browser tabs through a gold ring beside the yellow PULL logo.",
+        "sha256": "a6ab2c7d5dc9b8538b5192365153a5f0f667bc255e56774299ed6f0f6f09568f",
+        "bytes": 675148
+      },
+      "videos": {
+        "0.5.3": {
+          "path": "/mini-apps/cove/pull/0.5.3/demo-fb246642e56d.mp4",
+          "alt": "Three Kyoto tabs move to a temporary Chrome window and return to the original window.",
+          "caption": "One task. One window. Watch the Kyoto map, hotel and train times travel together.",
+          "sha256": "fb246642e56db51058f86c7caa9612ef6aa4e5b71658266a20a6b81fc8522243",
+          "bytes": 9992872
+        }
+      }
     }
   }
 }
