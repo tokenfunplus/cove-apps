@@ -1,0 +1,47 @@
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+:root{color-scheme:light;--page:#f6f6ef;--paper:#fff;--ink:#193c36;--edge:#d5dfd8;--muted:#516761;--action:#164c3d;--lime:#e6f78a}
+:root[data-cove-theme=dark]{color-scheme:dark;--page:#121c19;--paper:#1b2b25;--ink:#eff5ea;--edge:#394d46;--muted:#b1c3ba;--action:#265d4b}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:970px;margin:auto;padding:clamp(12px,3vw,32px)}
+header,.toolbar,.eyebrow,.axis{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+header{margin-bottom:20px}.brand{font-size:25px;letter-spacing:-1.2px}.tag{font-size:12px;margin-left:10px;color:var(--muted)}
+fieldset{min-width:0;padding:0;margin:0;border:0}
+button,input,select{max-width:100%;min-width:0;font:inherit;color:inherit;border:1px solid var(--edge);background:var(--paper);border-radius:9px;padding:9px 12px}
+button{cursor:pointer;font-size:13px;font-weight:600}
+button:hover{border-color:currentColor}
+button:disabled{cursor:default;opacity:.55}
+:focus-visible{outline:3px solid #ba7b24;outline-offset:3px}
+.hero{background:#133e36;color:#f6f8ee;padding:clamp(16px,4vw,34px);border-radius:19px}
+.eyebrow{font:600 11px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.3px;color:#c5ddd4;overflow-wrap:anywhere}
+h1{font-size:clamp(26px,4.7vw,44px);font-weight:560;line-height:1.1;letter-spacing:-.045em;margin:17px 0}
+h2,h3,p{margin:0}h2{font-size:18px;letter-spacing:-.03em}h3{font-size:16px;font-weight:620}
+.tabs{display:inline-flex;gap:3px;background:#0c3029;padding:4px;border-radius:10px}
+.tabs button{background:none;border:0;padding:7px 13px}
+.tabs [aria-pressed=true]{background:#f6f8ee;color:#143e37}
+.axis{margin:16px 0 6px;font-size:12px;color:#bfd9ce}.axis strong{font-size:17px;color:#fafcf5}
+.rail{height:26px;background:#31574f;border-radius:4px;overflow:hidden;display:flex}
+.fill{background:#e5fa8c}.rail.first .fill{background:#9cccc0}
+.hatch{background:repeating-linear-gradient(-45deg,#e6f993 0 4px,#386557 4px 8px)}
+#explain{margin-top:20px;color:#edf9bf;font-weight:570}#identity{font-size:12px;color:#d3e3dc;margin-top:5px}
+.toolbar{margin:22px 0 12px}article .toolbar{margin:0 0 14px}
+#entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+article{padding:16px;background:var(--paper);border:1px solid var(--edge);border-radius:15px;min-width:0}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+label{font-size:12px;color:var(--muted);font-weight:540}
+label input,select{color:var(--ink);width:100%;font-size:14px;font-weight:500;padding:9px 7px;margin-top:5px;height:41px;display:block}
+input[type=date]{max-width:100%;min-width:0}
+.span{grid-column:1/-1}.check{display:flex;align-items:center;gap:10px;margin:17px 0 5px;font-size:13px}
+.check input{width:17px;height:17px;flex:none;accent-color:var(--action);margin:0}
+.actions{justify-content:flex-start;margin:14px 0}.primary{background:var(--action);color:white}
+#review,#access,#status,.cells p,#history{font-size:13px;color:var(--muted)}
+#status:not(:empty){position:sticky;bottom:8px;border:1px solid var(--edge);border-radius:10px;padding:11px;background:var(--paper);margin-top:15px}
+#history{display:grid;gap:8px}#history button{width:100%;text-align:left;overflow-wrap:anywhere}
+.cells:not(:empty){margin-top:14px;padding-top:12px;border-top:1px solid var(--edge)}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:12px}
+td{padding:7px 2px;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}
+td input,td select{width:100%;padding:6px 4px;margin:0;font-size:12px;height:35px}
+td[data-match=true]{font-weight:bold;color:var(--ink);background:color-mix(in srgb,var(--lime) 20%,transparent)}
+@media(max-width:760px){#entries{grid-template-columns:1fr}}
+@media(max-width:370px){.tag{display:none}.fields{grid-template-columns:1fr}.eyebrow{letter-spacing:0}.axis{gap:3px}}
+textarea{display:block;width:100%;margin:6px 0 14px;border:1px solid var(--edge);border-radius:9px;padding:10px;color:var(--ink);background:var(--paper);font:14px/1.5 system-ui}

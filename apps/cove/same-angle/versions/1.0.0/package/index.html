@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Same Angle</title>
+  <script src="/cove-sdk.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="core.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<main>
+  <header class="row">
+    <h1><img src="icon.svg" width="40" height="40" alt="">Same Angle</h1>
+    <select id="room" aria-label="Room" disabled><option>Kitchen</option><option>Entry</option><option>Bathroom</option></select>
+    <button id="reload" disabled>Refresh</button>
+  </header>
+  <div id="status" role="status">Opening this copy…</div>
+  <fieldset disabled id="studio">
+    <div class="split">
+      <aside>
+        <div class="row"><h2>Room plan</h2><span id="progress"></span></div>
+        <progress max="6" id="meter" value="0" aria-label="Spots reviewed"></progress>
+        <div id="spots" aria-label="Planned spots"></div>
+        <select id="jump" aria-label="Select spot"></select>
+        <p id="remaining"></p>
+      </aside>
+      <section>
+        <div class="row"><label class="name">Spot name<input id="name" maxlength="62"></label>
+          <div id="index"></div></div>
+        <div id="view">
+          <svg id="sketch" viewBox="0 0 600 296" role="img" aria-label="Framing guide for two views of the same detail">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+              <g opacity=".3"><path d="M0 44h600M0 251h600M105 0v296M494 0v296" stroke-dasharray="6 6"/></g>
+              <path d="M65 72V32h42M493 32h42v40M65 224v40h42M493 264h42v-40" stroke="#ebbf79" stroke-width="4"/>
+              <g opacity=".86"><path d="M181 222V72h238v150H181Zm0-150-70-51m308 51 70-51M181 222l-70 44m308-44 70 44M300 111v74m-37-37h74"/>
+              <circle cx="300" cy="148" r="22"/></g>
+            </g>
+          </svg>
+          <img id="before" hidden alt="First visit">
+          <img id="after" hidden alt="Later visit">
+          <span id="divider" hidden></span>
+          <span id="empty">Start with the whole room</span>
+        </div>
+        <div id="compare" hidden>
+          <button id="first">First</button><input type="range" id="slider" aria-label="Compare first and later photos" value="50" min="0" max="100"><button id="last">Later</button>
+        </div>
+        <div class="pair">
+          <div><label>First visit<input type="date" id="date0"></label><button id="take0">Take first photo</button></div>
+          <div><label>Later visit<input type="date" id="date1"></label><button id="take1">Take later photo</button></div>
+        </div>
+        <p id="captureHint"></p>
+        <label class="check" id="verify" hidden><input type="checkbox" id="confirm"> I checked the visit dates.</label>
+        <label>Observation<textarea rows="2" maxlength="180" id="note" placeholder="Describe the exact spot, angle and what you see."></textarea></label>
+        <div class="row">
+          <select id="decision" aria-label="Comparison decision"><option value="">Choose a decision</option><option>Already visible</option><option>Changed</option><option>Unclear</option><option>Retake needed</option></select>
+          <button id="reset">Discard edits</button>
+          <button class="primary" id="save">Save to Mac</button>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <div class="row">
+        <h2>Saved room</h2>
+        <button id="sheet">Condition sheet PDF</button><button id="photos">Original photos ZIP</button>
+        <button id="chat">Review spot in Chat</button>
+      </div>
+      <p>Only saved records appear in exports. Back up the photos separately from your database. Chat can review one saved note and its dates without photographs.</p>
+    </footer>
+  </fieldset>
+</main>
+</body>
+</html>

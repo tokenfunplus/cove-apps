@@ -1,0 +1,10 @@
+{
+  "format": "cove.startup/1",
+  "steps": [
+    [
+      {
+        "sql": "CREATE TABLE spots (room TEXT NOT NULL, slot INTEGER NOT NULL, data TEXT NOT NULL, revision INTEGER NOT NULL, changed INTEGER NOT NULL, PRIMARY KEY(room,slot))"
+      }
+    ]
+  ]
+}

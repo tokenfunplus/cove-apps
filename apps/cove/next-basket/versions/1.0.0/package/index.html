@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Next Basket</title><script src="/cove-sdk.js"></script><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><div><img src="icon.png" width="42" height="42" alt=""><h1>Next Basket</h1></div><button id="sample">See example</button></header>
+<fieldset id="controls" disabled>
+  <div class="layout">
+    <section class="paper">
+      <div class="row"><small id="mode">Sample record</small><small id="count"></small></div>
+      <h2 id="headline"></h2>
+      <p id="explain"></p>
+      <div id="plot" role="group" aria-label="Select a week to record unused food"></div>
+      <div class="legend"><span>Baseline</span><span>After the change</span></div>
+      <p class="key">Hollow bars mean unknown. A printed 0 is measured.</p>
+      <div class="slip"><small>Next shopping trip</small><h3 id="decision"></h3>
+        <button id="slip" data-method="files.save" hidden>Export shopping slip</button>
+      </div>
+    </section>
+    <section class="editor">
+      <div class="row"><h2 id="week"></h2><button id="new">New record</button></div>
+      <p>Track one food you meant to eat. Weigh only the part that went unused.</p>
+      <label>Category<input id="category" maxlength="60" placeholder="Leafy greens"></label>
+      <div id="statusButtons" role="group" aria-label="Week status"></div>
+      <label>Weekly total · grams<input id="grams" maxlength="10" inputmode="decimal" placeholder="Enter measured grams"></label>
+      <label>Reason · optional<input id="reason" maxlength="100" placeholder="Bought too much"></label>
+      <div class="row"><button id="speech" data-method="speech.record" hidden>Dictate weight</button><span id="recording" role="status"></span></div>
+      <p id="transcript" hidden></p>
+      <label id="reference" hidden>From Chat · draft reference only<textarea id="handoff" rows="3" maxlength="12000"></textarea></label>
+      <label>One change to try<input id="trial" maxlength="140" placeholder="Buy one smaller bag"></label>
+      <p id="unlock"></p>
+      <label class="check"><input type="checkbox" id="changed">Household composition changed</label>
+      <p id="validation"></p>
+      <p id="access" hidden></p>
+      <div class="buttons">
+        <button id="save" class="primary">Save record</button>
+        <button id="csv" data-method="files.save" hidden>Export CSV</button>
+        <button id="share" data-method="ui.reviewContext" hidden>Review in Chat</button>
+      </div>
+    </section>
+  </div>
+  <section class="records"><div class="row"><h2>Recent records</h2><button id="refresh">Refresh</button></div><div id="list"></div></section>
+</fieldset>
+<p id="status" role="status">Opening your records…</p>
+</main>
+<script src="schema.js"></script><script src="basket.js"></script><script src="host.js"></script><script src="main.js"></script>
+</body></html>

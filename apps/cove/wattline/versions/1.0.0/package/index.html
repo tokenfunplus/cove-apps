@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Wattline</title>
+  <script src="/cove-sdk.js"></script><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><div><strong class="brand">Wattline</strong><span class="tag">Electricity</span></div><button id="example">Try example</button></header>
+  <fieldset id="controls" disabled>
+    <section class="hero">
+      <div class="eyebrow"><span id="mode">Example · Home</span><span>02 periods</span></div>
+      <h1 id="headline"></h1>
+      <div class="tabs" aria-label="Measurement"><button id="total">Entire bill</button><button id="daily">Per day</button></div>
+      <div id="bars"></div>
+      <p id="explain"></p><p id="identity"></p>
+    </section>
+    <div class="toolbar"><h2>Bill periods</h2><button id="clear">Start my own</button></div>
+    <label id="handoff" hidden>Text from Chat · reference only, excluded from saved records<textarea id="reference" rows="4" maxlength="12000"></textarea></label>
+    <div id="entries"></div>
+    <label class="check"><input id="confirmed" type="checkbox">I checked the dates, same meter, kWh and two actual consumption readings.</label>
+    <p id="review" role="status"></p>
+    <div class="toolbar actions">
+      <button id="save" class="primary">Save comparison</button>
+      <button id="export" data-method="files.save" hidden>Export CSV</button>
+      <button id="chat" data-method="ui.reviewContext" hidden>Review in Chat</button>
+    </div>
+    <p id="access" hidden></p>
+    <div class="toolbar"><h2>Recent comparisons</h2><button id="refresh">Refresh</button></div>
+    <div id="history"></div>
+  </fieldset>
+  <p id="status" role="status">Opening Wattline…</p>
+</main>
+<template id="bill">
+  <article>
+    <div class="toolbar"><h3></h3><button class="scan" data-method="local.table" hidden>Read table</button></div>
+    <div class="fields">
+      <label>Consumption · kWh<input name="usage" placeholder="0" inputmode="decimal" maxlength="14"></label>
+      <label>Billed days<input name="days" placeholder="30" inputmode="numeric" maxlength="4"></label>
+      <label>First day<input name="start" type="date"></label>
+      <label>Last day<input name="end" type="date"></label>
+      <label>Meter nickname<input name="meter" maxlength="40" placeholder="Home"></label>
+      <label>Reading<select name="reading"><option value="unknown">Unknown</option><option value="actual">Actual</option><option value="estimated">Estimated</option></select></label>
+      <label class="span">Value on bill<select name="kind"><option value="kwh">Period use in kWh</option><option value="cumulative">Cumulative meter reading</option><option value="other">Other units</option></select></label>
+    </div>
+    <div class="cells"></div>
+  </article>
+</template>
+<script src="schema.js"></script><script src="math.js"></script><script src="host.js"></script><script src="main.js"></script>
+</body></html>

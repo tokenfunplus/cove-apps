@@ -1,0 +1,16 @@
+{
+  "examples": [
+    {
+      "title": "Five extra days",
+      "text": "Try 280 kWh over 28 days, then 297 kWh over 33. Total use rose 6.1%, yet daily use fell from 10 to 9 kWh."
+    },
+    {
+      "title": "Starting at zero",
+      "text": "A first bill of 0 kWh and a later bill of 45 kWh over 30 days gives a change of 1.5 kWh per day. A percentage would be undefined."
+    },
+    {
+      "title": "Waiting for an actual read",
+      "text": "If a bill is marked estimated, compare the dates and look for an actual reading before drawing a conclusion."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "format": "cove.startup/1",
+  "steps": [
+    [
+      {
+        "sql": "CREATE TABLE clips (id TEXT PRIMARY KEY, title TEXT NOT NULL, sheet TEXT NOT NULL, revision INTEGER NOT NULL, changed INTEGER NOT NULL)"
+      }
+    ]
+  ]
+}
