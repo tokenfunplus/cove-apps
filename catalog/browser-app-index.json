@@ -3004,6 +3004,83 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "min_host_version": "0.1.0-beta.29",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Pick a restaurant for my next dinner.",
+            "What should I order again?"
+          ]
+        },
+        "actions": [
+          {
+            "name": "studio.review",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "description": "Review the selected sample dish and its table, light and camera settings, or up to five restaurant names, styles, dishes, visit counts and votes for the selected occasion. No receipts, photos, dates, amounts, companions or notes."
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "studio.review",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Review the selected sample dish and its table, light and camera settings, or up to five restaurant names, styles, dishes, visit counts and votes for the selected occasion. No receipts, photos, dates, amounts, companions or notes."
+            }
+          ]
+        },
+        "app": "encore",
+        "name": "Encore",
+        "description": "Walk a miniature street, photograph twenty-four 3D dishes in six lighting setups and explore a private flavor journal.",
+        "version": "1.3.0",
+        "capabilities": [
+          "files.save",
+          "chat.attach",
+          "ai.generate",
+          "camera.capture",
+          "images.extractText"
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Lifestyle",
+      "artwork": "encore",
+      "features": [
+        "Stroll past 12 miniature restaurants at dusk, in the rain or under festival lights. Each shop serves two sample dishes.",
+        "Turn a stack of blueberry pancakes toward the light. Choose from six surfaces and six lighting presets, then save the camera angle with the dish.",
+        "Keep your own visits separate from the sample street. Check details from a scanned receipt and add a photo or a flavor note.",
+        "Compare two restaurants at a time to pick a place for a date or a family lunch. Open your passport to revisit the month by flavor.",
+        "Ask Cove to suggest a restaurant from your shortlist or help light a sample dish. Review the text before sharing it."
+      ],
+      "sections": [
+        "Street",
+        "Places",
+        "3D table",
+        "Face-off",
+        "Picks",
+        "Passport"
+      ],
+      "download_url": "/apps/cove/encore/1.3.0.coveapp",
+      "digest": "0200a03a9e88aea3fd6163a8c45ad35d6930992fea2076db4b5fdb21d994f089",
+      "source_digest": "248f8606968a7c015fd022770b0980367d2ab5016a864d5c0547f9da55d35049",
+      "bytes": 17726892,
+      "package_blob_path": "mini-app-packages/cove/encore/1.3.0/0200a03a9e88aea3fd6163a8c45ad35d6930992fea2076db4b5fdb21d994f089/1.3.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "epoch-studio",
         "app": "epoch",
         "name": "Epoch",
@@ -11473,6 +11550,82 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "min_host_version": "0.1.0-beta.29",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Help me plan the planting in this aquarium.",
+            "Review my aquascape and suggest what to try next."
+          ]
+        },
+        "actions": [
+          {
+            "name": "studio.review",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "description": "Review habitat, dimensions, modeled stock, planting, light and maintenance counts. Excludes photos, journal text and equipment notes."
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "studio.review",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Review habitat, dimensions, modeled stock, planting, light and maintenance counts. Excludes photos, journal text and equipment notes."
+            }
+          ]
+        },
+        "app": "shoal",
+        "name": "Shoal",
+        "description": "Swim through a 3D aquarium from a fish’s point of view. Design sixteen underwater habitats and meet twenty-four species.",
+        "version": "1.4.0",
+        "capabilities": [
+          "files.save",
+          "chat.attach",
+          "ai.generate",
+          "camera.capture",
+          "images.recognize"
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Creativity",
+      "artwork": "shoal",
+      "features": [
+        "Tap Dive in and choose a fish to see the tank through its eyes. Drag to look around, switch fish, pause or tap to hide the controls.",
+        "Start with a sunken ship or a lily creek. Arrange 27 plants, rocks and ornaments across 16 aquarium layouts.",
+        "Follow a shoal through the reef or rotate one of 24 species to study a seahorse’s tiny fins and a moon jelly’s translucent bell.",
+        "Try 12 lighting presets or watch a full day pass in 90 seconds. Adjust the depth of the scenery beyond the glass.",
+        "Save up to ten tanks. Photograph a favorite view or ask Cove for layout ideas without sharing your care notes."
+      ],
+      "sections": [
+        "Aquascaping",
+        "Fish",
+        "Tank",
+        "Care log",
+        "My aquariums"
+      ],
+      "download_url": "/apps/cove/shoal/1.4.0.coveapp",
+      "digest": "cff19447881ef0faee9719b41f495b730276ed4b27497e7c3858a0ce72a91055",
+      "source_digest": "5e95d11a42a5a419fec4003dae64d3e33e5f76f744ebf13d301246f45fd0d864",
+      "bytes": 14646900,
+      "package_blob_path": "mini-app-packages/cove/shoal/1.4.0/cff19447881ef0faee9719b41f495b730276ed4b27497e7c3858a0ce72a91055/1.4.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "sizzle",
         "name": "Sizzle",
         "description": "Plan dinner from what you have, keep a photo cookbook, and cook several recipes together. Review the menu and shopping list in Chat.",
@@ -14015,6 +14168,15 @@
       "cove/rendezvous": [
         "tasks-planning",
         "personal-organization"
+      ],
+      "cove/shoal": [
+        "design-illustration",
+        "habits-wellbeing"
+      ],
+      "cove/encore": [
+        "travel",
+        "notes-journals",
+        "photo-video"
       ]
     }
   }

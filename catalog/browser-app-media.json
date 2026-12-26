@@ -5402,6 +5402,142 @@
           }
         ]
       }
+    },
+    "cove/shoal": {
+      "screenshots": {
+        "1.4.0": [
+          {
+            "path": "/mini-apps/cove/shoal/1.4.0/wreck-47c13060b858.webp",
+            "width": 2160,
+            "height": 1215,
+            "alt": "An emperor angelfish and cardinalfish swim above a wreck beside a palette of aquarium decorations.",
+            "caption": "Build a reef around a shipwreck",
+            "sha256": "47c13060b858f8403c4697b871686e6a5681a5923d4b7ff462ff9765727358bf",
+            "bytes": 539410
+          },
+          {
+            "path": "/mini-apps/cove/shoal/1.4.0/habitats-2ea02ebf27a7.webp",
+            "width": 2160,
+            "height": 1215,
+            "alt": "The gallery previews a shipwreck, a moon jelly nursery, a lily creek and a submerged courtyard.",
+            "caption": "Choose from 16 underwater habitats",
+            "sha256": "2ea02ebf27a70c649ea8db9eba6ec19d75d80ac561a2f26d27eda5cfb2e805a9",
+            "bytes": 226132
+          },
+          {
+            "path": "/mini-apps/cove/shoal/1.4.0/dive-e260b12b7b6e.webp",
+            "width": 2160,
+            "height": 1215,
+            "alt": "An underwater view of the reef with controls for looking ahead, taking a photo and switching fish.",
+            "caption": "See the reef through a fish’s eyes",
+            "sha256": "e260b12b7b6edfc3276fe24c4fb42ef7b5cb506553504ab51752bebe2875324e",
+            "bytes": 494376
+          },
+          {
+            "path": "/mini-apps/cove/shoal/1.4.0/seahorse-f05cd84fe950.webp",
+            "width": 2160,
+            "height": 1215,
+            "alt": "The 3D viewer shows a golden seahorse with a ridged body and a curled tail.",
+            "caption": "Turn a seahorse to see its tiny fins",
+            "sha256": "f05cd84fe950deecf851335e9ec5138032dcf6d53dac0d8e03c9e454ee32dead",
+            "bytes": 76626
+          },
+          {
+            "path": "/mini-apps/cove/shoal/1.4.0/moon-3d3706fde6b0.webp",
+            "width": 2160,
+            "height": 1215,
+            "alt": "Five translucent moon jellies float above the rocks beside the tank lighting controls.",
+            "caption": "Set the lights for a midnight drift",
+            "sha256": "3d3706fde6b047bb72f6092dc58bc08acc7b4fbcb6d7fe6276224509dc46a6b2",
+            "bytes": 332898
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/shoal/1.4.0/cover-7a94b9cd2cf8.webp",
+        "width": 1800,
+        "height": 975,
+        "alt": "Shoal above a sunlit coral reef with a striped emperor angelfish.",
+        "sha256": "7a94b9cd2cf88a95c37d473a5b22899380e65cdcbc6754d41305ee83fb5f36b7",
+        "bytes": 244750
+      },
+      "videos": {
+        "1.4.0": {
+          "path": "/mini-apps/cove/shoal/1.4.0/demo-8dc5fdca991b.mp4",
+          "alt": "Choose a fish, swim past a shipwreck, study a seahorse and watch moon jellies drift in the dark.",
+          "caption": "Swim through a reef from a fish’s point of view",
+          "sha256": "8dc5fdca991bbf7f960b524dc75dd376e85dc22dfbd0893f028f7144e0c34a06",
+          "bytes": 2805086
+        }
+      }
+    },
+    "cove/encore": {
+      "screenshots": {
+        "1.3.0": [
+          {
+            "path": "/mini-apps/cove/encore/1.3.0/street-c4276fd73d0c.webp",
+            "width": 1840,
+            "height": 1035,
+            "alt": "The lights are on at Little Ember beside a visit note about butter-roasted squash.",
+            "caption": "Walk the miniature street at dusk",
+            "sha256": "c4276fd73d0c6191797a597c472013d389a33f80ec0f4829f3223cd256096459",
+            "bytes": 289652
+          },
+          {
+            "path": "/mini-apps/cove/encore/1.3.0/specials-9bac2ea0f711.webp",
+            "width": 1840,
+            "height": 1035,
+            "alt": "The specials menu shows steamed dumplings, blueberry pancakes, a berry parfait and steak with rosemary.",
+            "caption": "Browse the second dish from each shop",
+            "sha256": "9bac2ea0f7119272671afd5be4b3f21b5b427e4371aa3bbf202fe7ad4c3ef84b",
+            "bytes": 158352
+          },
+          {
+            "path": "/mini-apps/cove/encore/1.3.0/pancakes-8996185126cc.webp",
+            "width": 1840,
+            "height": 1035,
+            "alt": "A stack of pancakes on red gingham with six table surfaces and six lighting presets.",
+            "caption": "Set the table for blueberry pancakes",
+            "sha256": "8996185126ccb80cdc65aed0d0abf29733f92934030c2601e7c015b3b1d9bbde",
+            "bytes": 130896
+          },
+          {
+            "path": "/mini-apps/cove/encore/1.3.0/passport-e14ea58a80b0.webp",
+            "width": 1840,
+            "height": 1035,
+            "alt": "The sample passport shows twelve illustrated stamps, visit counts and spending.",
+            "caption": "Collect a stamp for every style of restaurant",
+            "sha256": "e14ea58a80b0c0d5e2c63372b793863a3e476f371384a2a8980504252d7c4a9f",
+            "bytes": 128422
+          },
+          {
+            "path": "/mini-apps/cove/encore/1.3.0/friends-5c10f60134a5.webp",
+            "width": 1840,
+            "height": 1035,
+            "alt": "The Friends face-off compares Little Ember and Steam House on the sample street.",
+            "caption": "Pick a favorite for dinner with friends",
+            "sha256": "5c10f60134a5d0dd0104c300d380e00771fec21a1771bb49edfb3891acd533eb",
+            "bytes": 296014
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/encore/1.3.0/cover-943b6ef55c9b.webp",
+        "width": 1800,
+        "height": 975,
+        "alt": "The Encore title above a miniature street of glowing restaurants at dusk.",
+        "sha256": "943b6ef55c9be284a4fc31220c1fa196b4af447f7b51741604d76fc942a7624b",
+        "bytes": 247630
+      },
+      "videos": {
+        "1.3.0": {
+          "path": "/mini-apps/cove/encore/1.3.0/demo-52c08d82810c.mp4",
+          "alt": "Walk to Field Day, turn a plate of blueberry pancakes, adjust the light and open the sample passport.",
+          "caption": "From a bakery window to the breakfast table",
+          "sha256": "52c08d82810c3f4ebd75d10308d9c783b7ec63d53a22b63fbb762b6586cc55fe",
+          "bytes": 2692630
+        }
+      }
     }
   }
 }

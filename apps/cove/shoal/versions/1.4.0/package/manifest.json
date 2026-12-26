@@ -1,0 +1,51 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "min_host_version": "0.1.0-beta.29",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "accepts": [
+      "text/plain"
+    ],
+    "suggestFor": [
+      "Help me plan the planting in this aquarium.",
+      "Review my aquascape and suggest what to try next."
+    ]
+  },
+  "actions": [
+    {
+      "name": "studio.review",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "description": "Review habitat, dimensions, modeled stock, planting, light and maintenance counts. Excludes photos, journal text and equipment notes."
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "studio.review",
+    "fields": [
+      {
+        "name": "content",
+        "description": "Review habitat, dimensions, modeled stock, planting, light and maintenance counts. Excludes photos, journal text and equipment notes."
+      }
+    ]
+  },
+  "app": "shoal",
+  "name": "Shoal",
+  "description": "Swim through a 3D aquarium from a fish’s point of view. Design sixteen underwater habitats and meet twenty-four species.",
+  "version": "1.4.0",
+  "capabilities": [
+    "files.save",
+    "chat.attach",
+    "ai.generate",
+    "camera.capture",
+    "images.recognize"
+  ]
+}
