@@ -7,22 +7,29 @@ const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE 
 const root = new URL("../apps/cove/pull/", import.meta.url);
 const { version } = JSON.parse(readFileSync(new URL("package.json", root)));
 const index = new URL(`versions/${version}/package/index.html`, root);
-const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome" });
+const browser = await chromium.launch(process.env.COVE_BROWSER_BIN
+  ? { executablePath: process.env.COVE_BROWSER_BIN }
+  : { channel: process.env.BROWSER_CHANNEL || "chrome" });
 try {
   const page = await browser.newPage({ reducedMotion: "reduce" });
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.addInitScript(() => {
-    const tabs = Array.from({ length: Number(location.search.slice(1)) }, (_, i) =>
-      ({ id: String(i), host: "travel.test", title: "Travel " + i, reason: "Same site" }));
+    const picking = location.hash === "#pick";
+    let share = 0;
     window.cove = {
       ready: Promise.resolve(),
       supports: method => method.startsWith("browser.tabs."),
       ui: { getContext: () => ({ surface: "panel" }), onContextChange() {} },
       browser: { tabs: {
-        list: () => ({ ok: true, mode: "undo", token: "test", tabs, total: tabs.length,
-          selected: tabs.map(tab => tab.id), pulledCount: tabs.length,
-          conflict: "One page changed. Review its current site and title." }),
+        list() {
+          share++;
+          const tabs = Array.from({ length: Number(location.search.slice(1)) }, (_, i) =>
+            ({ id: share + "-" + i, host: "travel.test", title: "Travel " + (i + 1), reason: "Same site" }));
+          return { ok: true, mode: picking ? "pick" : "undo", token: "test-" + share, tabs, total: tabs.length,
+            selected: tabs.slice(0, picking ? 4 : tabs.length).map(tab => tab.id), pulledCount: tabs.length,
+            conflict: picking ? "" : "One page changed. Review its current site and title." };
+        },
         prepare() { throw new Error("Unexpected move request"); },
         commit() { throw new Error("Unexpected move"); },
       } },
@@ -50,8 +57,24 @@ try {
       assert.ok(layout.actionVisible && layout.horizontalOverflow <= 0, context);
     }
   }
+  await page.setViewportSize({ width: 336, height: 640 });
+  await page.goto(index.href + "?5#pick");
+  const chosen = () => page.locator("#cards .tab-title").allTextContents();
+  await page.locator("#connectTabs").click();
+  await page.getByRole("button", { name: "Deselect Travel 2" }).click();
+  await page.locator("#browse").click();
+  await page.getByRole("button", { name: "Use suggestions" }).click();
+  await page.locator("#choices button").filter({ hasText: "Travel 1" }).click();
+  await page.getByRole("button", { name: "Done" }).click();
+  await page.keyboard.press("ArrowRight");
+  assert.deepEqual(await chosen(), ["Travel 2", "Travel 3", "Travel 4", "Travel 5"]);
+  await page.getByRole("button", { name: "Refresh tabs and reset selection" }).click();
+  await page.locator("#notice").waitFor();
+  assert.match(await page.locator("#notice").textContent(), /Selection reset/);
+  assert.deepEqual(await chosen(), ["Travel 1", "Travel 2", "Travel 3", "Travel 4"]);
+  assert.equal(await page.locator("#undoEdit").isVisible(), false);
   assert.deepEqual(errors, []);
-  console.log("PULL layout passed for short and multi-page returns at six panel sizes.");
+  console.log("PULL passed six return layouts, selection reset, keyboard resizing and refresh.");
 } finally {
   await browser.close();
 }

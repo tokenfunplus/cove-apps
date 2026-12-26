@@ -225,6 +225,14 @@ async function run(ctx, host) {
   await delay(700);
   await capture(panel, "05-pending");
   console.log("Three tabs moved. One remained. Return record contains no page labels or links.");
+  await pages[2].bringToFront();
+  await frame.click("#action");
+  await visible(panel, accept);
+  assert.match(await panel.read('document.querySelector("#app-confirmation-detail").textContent'), /Train times/);
+  await capture(panel, "05-review-original");
+  await panel.click(cancel);
+  await visible(frame, "#action:enabled");
+  assert.equal(await windowCount(), 2);
   await pages[1].goto(sites[1] + "#details");
   await pages[3].goto(changed);
   await until(() => sw.evaluate(async () => (await chrome.tabs.query({})).every(t => t.status === "complete")), "settled");

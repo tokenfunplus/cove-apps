@@ -1,20 +1,29 @@
 {
   "format": "cove-app-author-kit/1",
-  "host_version": "0.1.0-beta.17",
-  "sdk_version": "1.5.0",
+  "host_version": "0.1.0-beta.30",
+  "sdk_version": "1.25.0",
   "channel": "preview",
-  "source_revision": "8fff7d55992e345367ecc86d91e52bb0b00fecd7",
+  "source_revision": "293802eee0a95c836bc2897933217db9b0f95228",
   "source_dirty": false,
   "files": {
-    "browser-authoring.md": "c3b916f7331a4a8d001d3debcc64492486e4b5b0c53af5de765262205b833f93",
-    "browser-app-manifest.schema.json": "1a6271ef25f9f9bc8548931ec2ae6a3ce21a4c1c730f414ed72eac6df0ff5492",
-    "examples/starter/manifest.json": "ad7313d0c5b64509ad73b74cebfe57366e33aede73f6051f7e08ea0b0bb8bded",
-    "examples/starter/index.html": "49899862183d48200984c2ce5ba1ad328a43d03a07171fbb71e8c936d818bb70",
+    "browser-authoring.md": "2b175923a516422deefed4569f4dd04dd33d1f54e877a563027f7f5badfc2e99",
+    "browser-app-manifest.schema.json": "22d23cd895679dce17e2fc4a5d39755111b5eb2adb3ca39358362fee4157d9e4",
+    "examples/starter/manifest.json": "a44ef12e74f12812152e9878f1bc7773fa64e0a301ce589f3135b9c20c0c6adc",
+    "examples/starter/index.html": "aa980caac7b451b5c50bba2da46a30fa9f4246d36a428f89d59a3034a0780fb1",
+    "examples/page-list/manifest.json": "73ac4b5b449a863b45937487f045f76814df57e956674e3e1fccd0a91dad171a",
+    "examples/page-list/index.html": "8dd17ee60ef5f2a2951ce204eefc56327c94bea842c24b98526eb7b300e272ec",
+    "examples/page-list/list.js": "778cef2afe6be93121f66fa3d3f507ac44f9f524e64036c79c3dc0e68e8ca831",
+    "examples/page-list/cove-optional-inputs.json": "5958633f2cbd1db31b405f45bbccbd1c60251806826a67d2e1f83e70d1f50e67",
+    "examples/local-studio/manifest.json": "d7d9d18e2e94c907d853a9cc1c5decd759bbc0327bf2d51c5bf32ff986f71cd0",
+    "examples/local-studio/index.html": "bb5fbe4a3a6a83f86ec1f0cb89fb4fe0c3a6baaf09aabd77ab941935a184d539",
     "examples/local-images/manifest.json": "253e0f81f4c2931500ced3a193c01ca28b15d2ebbe635b7663a3e260e02772d4",
     "examples/local-images/index.html": "38f74de01dee44945876e2c6ba701a00178b9d6e6a18b211209492baf2c5fe14",
-    "cove-sdk.d.ts": "c569e2233736856e340f72d6782bcaba657d3449255f15877b182ddced250c57",
+    "cove-sdk.d.ts": "59555f3771d242ba2ca1cacdbe0971afbf25ceaf8f462bd9f1be5152a67dfda9",
+    "images/browser-app-saved-proofs.png": "add2c72f439f6e6cf5c00f0138c4adf5ba31f9d5e1fbd84d7e02ec62e3a82dee",
+    "images/browser-app-saved-summary.png": "6dd10a91d1795fcf333162c850f4b97b4619b12166f8538924bcf22dd9efb00d",
+    "images/browser-app-interactive-comparison.png": "bf5a15ed3bb110f47ad2de20f256eb899d89f213e29f1a8bb438b382b602ebf8",
     "examples/starter/agent.md": "4e719f584b2145cd6ecefbe81cd5169613eb5676bc7924fe060b8027f958d7d4",
     "examples/starter/inline.html": "50ed850b38c9fe4c4e76922d16e378c1ba47d2a12a2c7dbe6c980e32f4577a67"
   },
-  "snapshot": "240cf432a301671fabfbdfdacc368509001ccb6f2d769c655984886ee62684ee"
+  "snapshot": "6c9303c3f7638005de1befac9b17a646708998d4bd42d5a7e88d049230be9f5e"
 }

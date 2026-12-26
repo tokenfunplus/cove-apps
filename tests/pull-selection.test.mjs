@@ -36,19 +36,20 @@ test("a replacement stays in its original slot and the dropped tab remains out",
   assert.equal(deck.start, 4);
 });
 
-test("manual removals survive refresh and reset restores all candidates", () => {
-  const deck = new TabSelection(tabs, ids(1, 2, 3, 4));
+test("Use suggestions clears earlier exclusions and keeps new removals through resizing", () => {
+  const suggestions = ids(1, 2, 3, 4);
+  const deck = new TabSelection(tabs.slice(0, 5), suggestions);
   deck.select(ids(1, 3, 4));
-  const next = new TabSelection(tabs.slice(1), deck.ids, deck.current);
-  assert.deepEqual([...next.ids], ids(3, 4));
-  next.resize(3);
-  assert.deepEqual([...next.ids], ids(3, 4, 5));
-  next.select(ids(2, 3, 4), true);
-  assert.deepEqual([...next.ids], ids(2, 3, 4));
-  next.travel();
-  assert.deepEqual([...next.ids], ids(3, 4, 5));
-  next.select([]);
-  assert.equal(next.forward.length, 0);
+  deck.select(ids(2, 3, 4), suggestions);
+  assert.equal(deck.limit, 4);
+  deck.resize(5);
+  assert.deepEqual([...deck.ids], ids(2, 3, 4, 5));
+  deck.travel();
+  assert.deepEqual([...deck.ids], ids(1, 3, 4));
+  deck.select(suggestions, suggestions);
+  deck.resize(5);
+  assert.deepEqual([...deck.ids], ids(1, 2, 3, 4, 5));
+  assert.equal(deck.forward.length, 0);
 });
 
 test("a no-op drag on an earlier page keeps the page and redo stack intact", () => {

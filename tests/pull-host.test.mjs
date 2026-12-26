@@ -123,6 +123,23 @@ test("the page, Chat panel, older Mac and unsupported Chrome extension have dist
   assert.equal(ready.panelGuide.hidden, true);
 });
 
+test("refresh resets the selection and submits only the latest share's handles", async () => {
+  let share = 0;
+  const app = await openApp({
+    list() {
+      const id = "handle-" + (++share);
+      return { ...snapshot("pick"), token: "share-" + share, tabs: [{ id, title: "Same page", host: "example.test" }], selected: [id] };
+    },
+  });
+  await app.connectTabs.onclick();
+  assert.equal(app.refresh.title, "Refresh tabs and reset selection");
+  await app.refresh.onclick();
+  assert.match(app.notice.textContent, /Selection reset/);
+  await app.action.onclick();
+  assert.deepEqual(app.calls[0], { action: "pull", token: "share-2", ids: ["handle-2"] });
+  assert.equal(app.refresh.title, "Refresh return");
+});
+
 test("pull and return use reviewed handles and one approval per move", async () => {
   const app = await openApp();
   await app.connectTabs.onclick();

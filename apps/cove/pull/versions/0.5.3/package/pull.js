@@ -4,7 +4,7 @@ let busy = false;
 let committing = false;
 let version = 0;
 let draft;
-let useDefaults = false;
+let resetSuggestions;
 let selectedOnly = false;
 let replaceId;
 let timer;
@@ -33,6 +33,9 @@ function draw() {
   document.body.dataset.mode = state.mode;
   $("openCount").textContent = restoring ? textCount(state.pulledCount ?? count,"pulled tab") : textCount(state.total,"open tab");
   $("openCount").disabled = !count;
+  const refreshLabel = restoring ? "Refresh return" : "Refresh tabs and reset selection";
+  $("refresh").title = refreshLabel;
+  $("refresh").setAttribute("aria-label", refreshLabel);
   $("count").textContent = restoring && state.pulledCount > n ? n + " of " + state.pulledCount : n;
   $("noun").textContent = restoring ? "ready to return" : "selected";
   $("browse").disabled = !count;
@@ -100,7 +103,7 @@ function pageBy(direction) {
 
 function clearSelection() {
   modal()?.close();
-  drag = draft = selection = state = replaceId = undefined;
+  drag = draft = selection = state = replaceId = resetSuggestions = undefined;
   document.body.classList.remove("dragging");
   scene.clear();
   $("choices").replaceChildren();
@@ -184,6 +187,7 @@ function recovery(error, connecting) {
 
 async function connect() {
   if (busy || !tabsAvailable || drag) return;
+  const refreshing = state?.mode === "pick";
   showHome("Review this window in Ask Cove.");
   const current = version;
   $("connectTabs").disabled = busy = true;
@@ -193,6 +197,8 @@ async function connect() {
     if (next?.permissionDenied) return showHome("Chrome did not grant access. Choose Connect tabs to try again.");
     if (next?.cancelled) return showHome("Cancelled. No tabs shared.");
     adopt(next);
+    if (refreshing && next.mode === "pick" && next.tabs.length)
+      message("Selection reset. Review the new suggestions before moving tabs.");
   } catch (error) {
     if (current === version) showHome(recovery(error, true));
   }
@@ -305,7 +311,7 @@ function openLibrary(replacing) {
   if (!state || busy || drag || !state.tabs.length) return;
   replaceId = replacing?.id;
   draft = new Set(selection.ids);
-  useDefaults = false;
+  resetSuggestions = undefined;
   selectedOnly = false;
   $("libraryTitle").textContent = replacing ? "Replace tab" : undo() ? "Pulled tabs" : "Edit selection";
   $("swapTitle").hidden = !replacing;
@@ -361,9 +367,13 @@ $("undoEdit").onclick = () => editHistory(false);
 $("redoEdit").onclick = () => editHistory(true);
 $("search").oninput = list;
 $("filterSelected").onclick = () => { selectedOnly = !selectedOnly; list(); };
-$("reset").onclick = () => { draft = new Set(state.selected); useDefaults = true; list(); };
+$("reset").onclick = () => {
+  resetSuggestions = state.selected;
+  draft = new Set(resetSuggestions);
+  list();
+};
 $("done").onclick = () => {
-  if (!undo() && replaceId == null) selection.select([...draft],useDefaults);
+  if (!undo() && replaceId == null) selection.select([...draft], resetSuggestions);
   library.close();
   draw();
 };

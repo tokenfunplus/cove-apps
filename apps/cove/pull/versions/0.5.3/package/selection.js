@@ -3,15 +3,15 @@
 class TabSelection {
   static perPage = 4;
 
-  constructor(tabs, selected, previous) {
+  constructor(tabs, selected) {
     this.available = new Set(tabs.map(tab => tab.id));
     this.back = [];
     this.forward = [];
-    const skipped = new Set((previous?.skipped || []).filter(id => this.available.has(id)));
-    const kept = selected.filter(id => this.available.has(id) && !skipped.has(id));
+    // Each share creates fresh handles. Never match pages across shares by title or site.
+    const kept = selected.filter(id => this.available.has(id));
     this.current = {
-      order: [...new Set([...kept, ...this.available])].filter(id => !skipped.has(id)),
-      skipped: [...skipped], size: kept.length, page: 0,
+      order: [...new Set([...kept, ...this.available])],
+      skipped: [], size: kept.length, page: 0,
     };
   }
   get ids() { return this.current.order.slice(0, this.current.size); }
@@ -37,11 +37,14 @@ class TabSelection {
     if (this.back.length > 24) this.back.shift();
     this.forward.length = 0;
   }
-  select(ids, reset = false) {
+  select(ids, suggestions) {
+    const reset = suggestions !== undefined;
     const chosen = new Set(ids);
     const before = this.current;
     if (!reset && ids.length === before.size && this.ids.every((id,i) => ids[i] === id)) return;
-    const skipped = reset ? [] : [...before.skipped, ...this.ids].filter(id => !chosen.has(id));
+    // Use suggestions resets old exclusions. Keep any removals made after that reset.
+    const baseline = reset ? suggestions : [...before.skipped, ...this.ids];
+    const skipped = baseline.filter(id => !chosen.has(id));
     const skip = new Set(skipped);
     const order = [...new Set([...ids, ...this.available])].filter(id => !skip.has(id));
     this.current = {order, skipped, size: ids.length, page: 0};
