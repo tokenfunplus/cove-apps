@@ -1,0 +1,51 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "min_host_version": "0.1.0-beta.29",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "accepts": [
+      "text/plain"
+    ],
+    "suggestFor": [
+      "Pick a restaurant for my next dinner.",
+      "What should I order again?"
+    ]
+  },
+  "actions": [
+    {
+      "name": "studio.review",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "description": "Review the selected sample dish and its table, light and camera settings, or up to five restaurant names, styles, dishes, visit counts and votes for the selected occasion. No receipts, photos, dates, amounts, companions or notes."
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "studio.review",
+    "fields": [
+      {
+        "name": "content",
+        "description": "Review the selected sample dish and its table, light and camera settings, or up to five restaurant names, styles, dishes, visit counts and votes for the selected occasion. No receipts, photos, dates, amounts, companions or notes."
+      }
+    ]
+  },
+  "app": "encore",
+  "name": "Encore",
+  "description": "Walk a miniature street, photograph twenty-four 3D dishes in six lighting setups and explore a private flavor journal.",
+  "version": "1.3.0",
+  "capabilities": [
+    "files.save",
+    "chat.attach",
+    "ai.generate",
+    "camera.capture",
+    "images.extractText"
+  ]
+}
