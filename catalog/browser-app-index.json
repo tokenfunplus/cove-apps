@@ -2287,6 +2287,96 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "dings-diner",
+        "name": "Ding’s Diner",
+        "description": "Dinner at seven? Time up to four dishes with a dancing bell, five jazz tunes and a kitchen timer that adapts as you cook.",
+        "version": "0.1.1",
+        "min_host_version": "0.1.0-beta.26",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Work out when to start each dish for dinner at seven.",
+            "Turn these dishes and cooking times into a dinner schedule.",
+            "我想七点开饭，帮我安排这几道菜的开火时间。",
+            "把这些菜和各自的烹饪时间排成做饭时间表。"
+          ]
+        },
+        "actions": [
+          {
+            "name": "meal.review",
+            "description": "Review the planned start times and equipment for the current meal.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "meal.review",
+          "fields": [
+            {
+              "name": "target",
+              "description": "The intended serving time with the local UTC offset."
+            },
+            {
+              "name": "dishes",
+              "description": "Dishes in ticket order, with estimated minutes, planned starts and equipment."
+            },
+            {
+              "name": "hands",
+              "description": "True when this dish occupies the cook for its full duration."
+            },
+            {
+              "name": "wait",
+              "description": "Preferred maximum wait in minutes before serving."
+            },
+            {
+              "name": "cleanup",
+              "description": "Minutes needed before reusing this station."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.26",
+      "category": "Lifestyle",
+      "artwork": "dings-diner",
+      "features": [
+        "Set dinner for seven. Ding works backward to fit up to four dishes around one cook, shared pans and cleanup time.",
+        "Mix and match 50 illustrated dishes, paste a menu or add your own with a cooking time.",
+        "Follow one big countdown. Give a dish another minute and see when the rest of dinner can reach the table.",
+        "Pick one of five jazz tracks and watch the cast change with your menu. Expect a little applause when dinner is ready.",
+        "Keep the diner open for timer sounds. Check each dish yourself, then save a favorite menu for next time."
+      ],
+      "sections": [
+        "Menu",
+        "Dinner plan",
+        "Cooking timers",
+        "Jukebox",
+        "Favorites"
+      ],
+      "download_url": "/apps/cove/dings-diner/0.1.1.coveapp",
+      "digest": "9bf888d977ebfd81ba125053c354b1f488bac839c0f1da272f0e44f6a7687b04",
+      "source_digest": "cf8778fee3a2647614cedf76c2c50eba93b5dfad90b2e9114473aa4b65316630",
+      "bytes": 7247299,
+      "package_blob_path": "mini-app-packages/cove/dings-diner/0.1.1/9bf888d977ebfd81ba125053c354b1f488bac839c0f1da272f0e44f6a7687b04/0.1.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "dosefolio",
         "name": "Dosefolio",
         "description": "A home medicine cabinet with a daily dose log, stock and expiry checks, and selected records you can bring into Chat.",
@@ -12929,6 +13019,10 @@
       "cove/diff": [
         "developer-tools",
         "writing"
+      ],
+      "cove/dings-diner": [
+        "cooking",
+        "tasks-planning"
       ],
       "cove/dosefolio": [
         "habits-wellbeing",

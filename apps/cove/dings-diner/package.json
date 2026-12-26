@@ -1,0 +1,12 @@
+{
+  "name": "@cove-apps/dings-diner",
+  "private": true,
+  "version": "0.1.1",
+  "scripts": {
+    "test": "node --test ../../../tests/dings-diner-*.test.mjs",
+    "test:preview": "node tests/preview.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.62.1"
+  }
+}
