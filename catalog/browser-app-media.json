@@ -5004,6 +5004,65 @@
           "bytes": 13708804
         }
       }
+    },
+    "signal-arcade/roarcast": {
+      "screenshots": {
+        "0.6.1": [
+          {
+            "path": "/mini-apps/signal-arcade/roarcast/0.6.1/showdown-da308893c762.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "Riptide has Mega Slam and Force Field queued. The combo boosts Force Field from three to four block per hit.",
+            "caption": "Pick two of five cards. Pair a Hit with a Show to boost your second move.",
+            "sha256": "da308893c76241647d6ca1591673eee09d44283e46690d647595e1648dc6243d",
+            "bytes": 645292
+          },
+          {
+            "path": "/mini-apps/signal-arcade/roarcast/0.6.1/impact-cfd5ec8a17a3.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "A comic ZAP erupts across King Kelvin as all three monsters take damage and Riptide steals the camera.",
+            "caption": "Everyone strikes at once. Land the biggest unblocked hit on the monster on air to steal the camera and earn a star.",
+            "sha256": "cfd5ec8a17a39d47df69c727d990ec88a40e594586a04914beb227155c4f3a60",
+            "bytes": 617958
+          },
+          {
+            "path": "/mini-apps/signal-arcade/roarcast/0.6.1/wild-cut-98accc30490b.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "The Wild Cut preview compares Force Field’s four block per hit with Shock Wave’s two attack and one star.",
+            "caption": "Check what you gain and which combo you lose before spending your one Wild Cut. Both rivals have already locked in their moves.",
+            "sha256": "98accc30490bb4732a5ee5acc5b27faa35b4ff9be9cb73ccd642fde3251725f0",
+            "bytes": 619320
+          },
+          {
+            "path": "/mini-apps/signal-arcade/roarcast/0.6.1/last-stand-16df004c2a64.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "Riptide recovers three health while Octoflux scores two stars. A battered King Kelvin has just three health left.",
+            "caption": "Healing lands before the hits. Stay alive and knock out both rivals on the same beat by round three to clear Double K.O.",
+            "sha256": "16df004c2a6479c46c887c0e09e697a2e16deb1dce6bef7d640d55e042a0fe56",
+            "bytes": 578942
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/signal-arcade/roarcast/0.6.1/cover-ja-852a06d8e15b.webp",
+        "width": 1840,
+        "height": 1000,
+        "alt": "ROARCAST in Japanese. Three monsters face off over the sunset skyline as Riptide queues a punch and a shield for a combo.",
+        "sha256": "852a06d8e15ba78c8b9b05330d6e3ba49c0fc2b3f5b13a50e5a797e15626edba",
+        "bytes": 845532
+      },
+      "videos": {
+        "0.6.1": {
+          "path": "/mini-apps/signal-arcade/roarcast/0.6.1/aftershock-ja-f34b40bce817.mp4",
+          "alt": "Riptide plays through the three-round Double K.O. challenge in Japanese, followed by a replay of the finish.",
+          "caption": "Watch the full match with Japanese commentary, from the opening combo to the double knockout and replay.",
+          "sha256": "f34b40bce8173a53384140b26f836e7155746b4f644bf1349d349a4bb86a73ab",
+          "bytes": 19815277
+        }
+      }
     }
   }
 }

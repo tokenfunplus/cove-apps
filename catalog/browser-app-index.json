@@ -9748,6 +9748,46 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "signal-arcade",
+        "app": "roarcast",
+        "version": "0.6.1",
+        "name": "Roarcast",
+        "description": "Battle two local rivals in a live monster card show. Steal the camera and hold it through the second reveal.",
+        "min_host_version": "0.1.0-beta.21",
+        "icon": "surge.webp",
+        "entry": "index.html",
+        "capabilities": [
+          "ai.generate",
+          "speech.speak"
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.21",
+      "category": "Entertainment",
+      "artwork": "roarcast",
+      "features": [
+        "Queue two cards as Riptide. Steal the camera with your opener and brace for both rivals on the second beat.",
+        "Mix a Hit and a Show for a stronger closer. Release a charged attack in the blue zone to scout both rivals before your one Wild Cut.",
+        "Play against two built-in rivals offline, or assign a Cove model role to each rival and an optional third role to the announcer.",
+        "Watch the skyline crumble and the fighters pick up scars. Play the three-round Double K.O. challenge and replay the finishing blow.",
+        "Choose English, Simplified Chinese, Japanese or Korean. Hear local commentary or switch to the recorded Mandarin arena mix."
+      ],
+      "sections": [
+        "Monster arena",
+        "Wild Cut",
+        "Double K.O.",
+        "Sound studio",
+        "Match history"
+      ],
+      "download_url": "/apps/signal-arcade/roarcast/0.6.1.coveapp",
+      "digest": "742845a74d59d3aaa3b89e98a427708cca9c7d10fe900f926a609f6f941a27a9",
+      "source_digest": "e3c7036fc9cc59f2ab1947570113b1f2345daf8abdf6896448e49ee66c969588",
+      "bytes": 10914889,
+      "package_blob_path": "mini-app-packages/signal-arcade/roarcast/0.6.1/742845a74d59d3aaa3b89e98a427708cca9c7d10fe900f926a609f6f941a27a9/0.6.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "personal",
         "app": "room-404",
         "name": "Room 404",
@@ -13349,6 +13389,10 @@
       "cove/hourwire": [
         "tasks-planning",
         "focus-time"
+      ],
+      "signal-arcade/roarcast": [
+        "strategy-games",
+        "casual-games"
       ]
     }
   }
