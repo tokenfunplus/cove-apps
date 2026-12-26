@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <title>Hourwire</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="datetime.css">
+  <link rel="stylesheet" href="picker.css">
+  <link rel="stylesheet" href="invite.css">
+  <link rel="stylesheet" href="planner.css">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="cove-controls.css">
+  <script src="/cove-sdk.js" defer></script>
+  <script src="cities.js" defer></script>
+  <script src="time.js" defer></script>
+  <script src="host.js" defer></script>
+  <script src="lights.js" defer></script>
+  <script src="sky.js" defer></script>
+  <script src="dial.js" defer></script>
+  <script src="datetime.js" defer></script>
+  <script src="picker.js" defer></script>
+  <script src="invite.js" defer></script>
+  <script src="plan-time.js" defer></script>
+  <script src="panorama.js" defer></script>
+  <script src="planner.js" defer></script>
+  <script src="intent.js" defer></script>
+  <script src="options.js" defer></script>
+  <script src="request.js" defer></script>
+  <script src="guide.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="cove-controls.js" defer></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-planner" viewBox="0 0 285 74">
+    <defs><path id="hp-letters" fill-rule="evenodd" d="M0 58V6H40L46 12V33L39 40H17V58Z M17 18V28H29L31 26V19L29 18Z
+      M49 58V5H64V58Z
+      M68 25L76 17H111V58H97L96 54L90 58H75L68 51Z M83 31V44L85 46H93L96 43V29H85Z
+      M115 58V17H129V21L136 17H151L157 23V58H142V31L140 29H133L130 32V58Z
+      M161 58V17H175V21L182 17H197L203 23V58H188V31L186 29H179L176 32V58Z
+      M207 25L215 17H242L249 24V41H222V46L224 48H232L235 45H249V51L242 58H214L207 51Z M222 33H234V29L232 27H225L222 29Z
+      M253 58V17H267V23L275 17H283V32H272L268 36V58Z"/></defs>
+    <g transform="translate(31 5) scale(.89 1) skewX(-27) skewY(-1.5)" stroke="#0d0c2b" stroke-linejoin="round" stroke-width="1.8">
+      <use href="#hp-letters" fill="#b42c77" y="10" x="2"/>
+      <use href="#hp-letters" fill="#ff4461" y="6" x="1"/>
+      <use href="#hp-letters" fill="#ffefd2"/>
+    </g>
+  </symbol>
+  <symbol id="i-plan" viewBox="0 0 32 32"><path d="M3 6h13m8 0h5M3 16h6m7 0h13M3 26h17m7 0h2M20 3v6M12 13v6M23 23v6" stroke-width="3.5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 32 32"><path d="M28 16H4m10-10L4 16l10 10"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 32 32"><path d="M4 5v10h10M5 14a12 12 0 1 1 3 11"/></symbol>
+  <symbol id="i-date" viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="23" rx="2"/><path d="M10 3v7M22 3v7M3 14h26"/></symbol>
+  <symbol id="i-small" viewBox="0 0 32 32"><path d="M7 12l9 9 9-9"/></symbol>
+  <symbol id="i-up" viewBox="0 0 32 32"><path d="M5 27L26 6M8 6h18v18"/></symbol>
+  <symbol id="i-turn" viewBox="0 0 32 32"><path d="M28 5v9h-9m9-1a12 12 0 1 0-2 10"/></symbol>
+  <symbol id="i-noon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12l2 2M4 20l2-2M18 6l2-2"/></symbol>
+  <symbol id="i-night" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 1A11 11 0 1 0 23 13A10 10 0 0 1 12 1M18 2Q18 7 14 7Q18 7 18 11Q18 7 22 7Q18 7 18 2"/></symbol>
+  <symbol id="i-low" viewBox="0 0 24 24"><path d="M1 16h22M6 20h12M6 16a6 6 0 1 1 12 0M12 3v3M4 7l2 2M20 7l-2 2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 32 32"><path d="M6 6l20 20M26 6L6 26"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M16 7v10l6 3"/></symbol>
+  <symbol id="i-link" viewBox="0 0 40 36">
+    <path d="M3 17a14 14 0 0 1 23-10M19 7h7V1M31 19a14 14 0 0 1-22 10M16 29H9v6" stroke-width="2.6"/>
+    <path stroke="none" fill="currentColor" d="M22 7Q19 17 29 18Q18 19 13 29Q16 19 6 18Q17 17 22 7M35 2Q34 7 40 8Q34 8 31 14Q32 8 27 8Q33 7 35 2"/>
+  </symbol>
+  <symbol id="i-plus" viewBox="0 0 32 32"><path d="M16 4v24M4 16h24"/></symbol>
+</svg>
+<main id="surface" aria-label="Hourwire">
+  <header>
+    <button id="groups" class="bare"><svg><use href="#i-left"/></svg></button>
+    <button id="brand" class="bare"><img src="art/wordmark.svg" alt="Hourwire"></button>
+    <button id="sample"></button>
+    <button id="ask" aria-expanded="false" aria-controls="conductor" aria-keyshortcuts="/"><svg><use href="#i-link"/></svg><span></span></button>
+    <div id="top">
+      <button id="planner" class="bare planner-open" aria-haspopup="dialog"><svg><use href="#i-plan"/></svg><span></span><svg class="advance"><use href="#i-up"/></svg><small hidden></small></button>
+      <button id="undo" class="bare"><svg><use href="#i-undo"/></svg><span>Undo</span></button>
+      <button id="date" class="bare"><svg><use href="#i-date"/></svg><span></span><svg class="chev"><use href="#i-small"/></svg></button>
+      <button id="add"><span><svg><use href="#i-plus"/></svg><b>Add city</b></span></button>
+    </div>
+  </header>
+  <div id="print" aria-hidden="true"></div>
+  <div id="hemisphere" aria-hidden="true"><canvas id="sky"></canvas></div>
+  <div id="clocks"></div>
+  <svg id="wires" viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div id="turn" tabindex="0" role="slider" aria-label="Tokyo time" aria-valuemin="0" aria-valuemax="1439" aria-valuenow="1260" aria-describedby="hint">
+    <canvas id="dial"></canvas>
+  </div>
+  <div id="nudge">
+    <button id="minus">−15 min</button>
+    <button id="plus">+15 min</button>
+  </div>
+  <footer>
+    <div class="legend">
+      <button id="reference"></button>
+      <div id="tip"><svg><use href="#i-turn"/></svg><span id="hint"></span></div>
+    </div>
+    <div id="plan">
+      <button id="mode"></button>
+      <button id="length"><svg><use href="#i-clock"/></svg><span></span></button>
+      <button id="fit"></button>
+    </div>
+    <div id="actions">
+      <button id="plannerCompact" class="bare planner-open" aria-haspopup="dialog"><svg><use href="#i-plan"/></svg><span></span><svg class="advance"><use href="#i-up"/></svg><small hidden></small></button>
+      <button id="invite"><span><b>Draft invite</b><svg><use href="#i-up"/></svg></span></button>
+    </div>
+  </footer>
+</main>
+<aside id="conductor" hidden aria-labelledby="guideTitle">
+  <div class="brief">
+    <div class="guideHead">
+      <svg aria-hidden="true"><use href="#i-link"/></svg><h2 id="guideTitle"></h2>
+      <button id="foldGuide"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div id="examples"></div>
+    <label for="request" class="sr" id="requestLabel"></label>
+    <textarea id="request" rows="3" maxlength="12000" spellcheck="false" aria-describedby="routing"></textarea>
+    <div class="guideRun">
+      <button id="runLocal" aria-keyshortcuts="Enter"></button><button id="runAI" aria-keyshortcuts="Meta+Enter Control+Enter"></button><button id="stopAI" hidden></button>
+    </div>
+    <div id="routing"></div>
+    <div id="guideNotice" role="status" hidden></div>
+    <section id="reviewAI" hidden aria-labelledby="reviewTitle">
+      <strong id="reviewTitle"></strong>
+      <p id="reviewSummary"></p>
+      <div><button id="editAI"></button><button id="acceptAI"></button></div>
+    </section>
+  </div>
+  <div class="dispatch">
+    <div class="dispatchHead">
+      <strong id="origin"></strong><span id="difference"></span>
+      <button id="returnTime" hidden><svg><use href="#i-undo"/></svg><span></span></button>
+    </div>
+    <div id="readback">
+      <span id="readDate"></span>
+      <div id="readWindow"></div>
+      <div id="movement" hidden></div>
+      <div id="assessment"></div>
+      <button id="repair" hidden></button>
+    </div>
+    <div id="otherTimes"></div>
+    <div id="pickHead"><b id="pickLabel"></b><button id="compareTrial"></button></div>
+    <div id="candidates"></div>
+    <div id="estimate"></div>
+    <div class="guideControls">
+      <button id="dropTrial"></button><button id="keepTrial"></button>
+    </div>
+    <button id="sendTrial"></button>
+  </div>
+</aside>
+<dialog id="sheet" aria-labelledby="title">
+  <div class="sheetHead"><h2 id="title"></h2><button id="close"><svg><use href="#i-close"/></svg></button></div>
+  <div id="contents"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<div class="sr" role="status" id="announce"></div>
+<noscript>Enable JavaScript to use Hourwire.</noscript>
+</body>
+</html>

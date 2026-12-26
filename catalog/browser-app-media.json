@@ -4860,6 +4860,83 @@
         }
       }
     },
+    "cove/hourwire": {
+      "screenshots": {
+        "0.6.1": [
+          {
+            "path": "/mini-apps/cove/hourwire/0.6.1/dial-b4969f1d631c.webp",
+            "width": 1594,
+            "height": 954,
+            "alt": "Dragging Tokyo from 17:30 to 19:00 puts New York at 06:00. The panel flags the early start and offers 21:00 in Tokyo.",
+            "caption": "Tokyo is ready at 7 pm. New York is still waking up. Turn the dial to find a better time.",
+            "sha256": "b4969f1d631ce8ed78a53a92b7405922a5600e58d9275f2a58b664fad900ccaa",
+            "bytes": 421598
+          },
+          {
+            "path": "/mini-apps/cove/hourwire/0.6.1/choices-fc05b118e0c4.webp",
+            "width": 1594,
+            "height": 954,
+            "alt": "Three 45-minute options for Shanghai, London and New York appear next to the city clocks.",
+            "caption": "Ask for 45 minutes next week. Use a local command or your Cove model to try up to three times.",
+            "sha256": "fc05b118e0c4a0c0c78db4c2b2a0507ad14be8b3ff69fca1c05c5218377e89fc",
+            "bytes": 418368
+          },
+          {
+            "path": "/mini-apps/cove/hourwire/0.6.1/planner-232709e2e10d.webp",
+            "width": 1594,
+            "height": 954,
+            "alt": "Three parallel daylight timelines show the same meeting at 21:15 in Shanghai, 13:15 in London and 08:15 in New York.",
+            "caption": "Slide the yellow line across the day to check the start and end of the call in each city.",
+            "sha256": "232709e2e10dc18a1d47f1ebd6297a51e6abb868f07550cc794343983fbd728a",
+            "bytes": 343336
+          },
+          {
+            "path": "/mini-apps/cove/hourwire/0.6.1/compare-d5fd62261e7c.webp",
+            "width": 1594,
+            "height": 954,
+            "alt": "A table compares options A, B and C across three cities. Shanghai's preferred hours have yet to be set.",
+            "caption": "Compare A, B and C across cities, then ask the group which time works.",
+            "sha256": "d5fd62261e7cb8b62d8feaa8b0395fb70e67723e3e499b82f8d46935f0f9d9b1",
+            "bytes": 193830
+          },
+          {
+            "path": "/mini-apps/cove/hourwire/0.6.1/draft-24ccb9119280.webp",
+            "width": 1594,
+            "height": 954,
+            "alt": "An editable 45-minute invitation lists the date and local start and end times, with controls for English and Chinese.",
+            "caption": "Write one invitation with a local time for every city. Copy it or add it to a Cove draft.",
+            "sha256": "24ccb9119280a969154b7e8827a0cb01ce30cb3ce8c0c8b9f3179ccf425508d0",
+            "bytes": 263518
+          },
+          {
+            "path": "/mini-apps/cove/hourwire/0.6.1/chat-c0246d305664.webp",
+            "width": 2688,
+            "height": 1880,
+            "alt": "A saved time card in Cove Chat and the Hourwire side panel both show the trial at 21:00 in Tokyo.",
+            "caption": "Try a 15-minute shift in a Chat card. Continue in Hourwire without changing the original proposal.",
+            "sha256": "c0246d305664cdca2056a07647a5576b2c5f10205a95368a06a56c01f66231e7",
+            "bytes": 411072
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/hourwire/0.6.1/world-clock-fdae0f1466bd.webp",
+        "width": 1774,
+        "height": 887,
+        "alt": "Sunrise in New York, daylight in London and a moonlit Tokyo meet at one yellow dial.",
+        "sha256": "fdae0f1466bd19aa0dc4e445e50c646396d446089c092b70c7856335585efb12",
+        "bytes": 591400
+      },
+      "videos": {
+        "0.6.1": {
+          "path": "/mini-apps/cove/hourwire/0.6.1/planning-c87989e55912.mp4",
+          "alt": "A turn of the dial sweeps three cities from day to night. Hourwire then finds three meeting options and compares them in Planner.",
+          "caption": "See the skylines change as you turn the dial, then follow a meeting request from three options to one shared time.",
+          "sha256": "c87989e5591295aad79ae0536155e8886ee664c2c17e8c478ecea27182dfd83d",
+          "bytes": 18824626
+        }
+      }
+    },
     "cove/pausefold": {
       "screenshots": {
         "0.9.2": [

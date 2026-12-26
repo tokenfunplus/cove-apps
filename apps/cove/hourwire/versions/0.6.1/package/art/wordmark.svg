@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 70">
+  <defs>
+    <path id="name" fill-rule="evenodd" d="M0 54V3H18V20H33V3H51V54H33V33H18V54Z
+      M54 24L63 14H87L94 21V45L84 54H61L54 47ZM69 27V41L71 43H78L80 41V27L78 25H71Z
+      M97 14H112V40L114 42H122V14H137V54H124L123 51L118 54H104L97 47Z
+      M140 54V14H154V19L161 14H170V28H160L155 32V54Z
+      M173 14H188V38L197 25V14H211V38L220 25V14H235V32L218 54H198V44L190 54H173Z
+      M238 14H253V54H238ZM238 3H253V11H238Z
+      M256 54V14H270V19L277 14H286V28H276L271 32V54Z
+      M287 24L297 14H321L328 21V37H302V42L304 44H311L314 41H328L316 54H294L287 47ZM302 29H314V25L312 23H305L302 25Z"/>
+  </defs>
+  <g transform="translate(32 6) skewX(-30) skewY(-1.5)" stroke="#0e0c2e" stroke-linejoin="round" stroke-width="1.8">
+    <use href="#name" y="10" fill="#130d35"/>
+    <use href="#name" y="8" x="2" fill="#b62467"/>
+    <use href="#name" y="5" x="1" fill="#ff4562"/>
+    <use href="#name" fill="#fff0d4"/>
+  </g>
+</svg>
