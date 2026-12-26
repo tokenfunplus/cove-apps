@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Furi Reader</title>
+    <link rel="stylesheet" href="reader.css" />
+    <link rel="stylesheet" href="cove-controls.css" />
+    <script src="/cove-sdk.js"></script>
+    <script defer src="books.js"></script>
+    <script defer src="openings.js"></script>
+    <script defer src="stories.js"></script>
+    <script defer src="daily.js"></script>
+    <script defer src="classics.js"></script>
+    <script defer src="study.js"></script>
+    <script defer src="folio.js"></script>
+    <script defer src="controls.js"></script>
+    <script defer src="icons.js"></script>
+    <script defer src="shelf.js"></script>
+    <script defer src="reader.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="wrap">
+        <button class="brand bare" id="home" aria-label="Furi Reader home">
+          <svg
+            width="41"
+            height="38"
+            viewBox="0 0 42 38"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="21" cy="14" r="11" fill="#ce503a" />
+            <path fill="var(--paper)" d="M1 9q11-1 20 10Q30 8 41 9v25H1Z" />
+            <path
+              fill="currentColor"
+              d="M4 11q10 0 16 10v13Q12 26 4 26ZM38 11q-10 0-16 10v13q8-8 16-8Z"
+            />
+            <path
+              stroke="currentColor"
+              stroke-width="2"
+              d="M1 16v14q8-1 16 4m24-18v14q-8-1-16 4"
+            /></svg
+          >Furi Reader
+        </button>
+        <nav aria-label="Workspace">
+          <button id="read-tab" data-icon="library" aria-current="page">
+            Library
+          </button>
+          <button id="book-tab" data-icon="note">
+            Notebook <span id="count"></span>
+          </button>
+          <button id="review-tab" data-icon="practice">Practice</button>
+        </nav>
+        <div class="tools head-tools">
+          <button
+            id="choose"
+            data-icon="plus"
+            aria-label="Add text"
+            aria-expanded="false"
+            aria-controls="chooser"
+          >
+            <span>Add text</span>
+          </button>
+          <button
+            id="theme"
+            class="bare"
+            aria-label="Switch to night mode"
+            data-icon="theme"
+          ></button>
+        </div>
+      </div>
+    </header>
+    <div id="status" role="status">Opening library…</div>
+    <main class="wrap">
+      <section class="paper" id="chooser" hidden>
+        <div class="between">
+          <h2>Add a passage</h2>
+          <button
+            id="close-chooser"
+            class="bare"
+            data-icon="close"
+            aria-label="Close"
+          ></button>
+        </div>
+        <label for="source"
+          >Paste Japanese text or open a file, up to 2,400 characters.</label
+        >
+        <textarea id="source" rows="5" lang="ja" maxlength="2400"></textarea>
+        <div class="tools">
+          <button id="use-text" class="primary" data-icon="book">
+            Read this text</button
+          ><button id="import" hidden>Import text file</button>
+        </div>
+      </section>
+      <section id="library" hidden>
+        <section class="hero" aria-label="Featured classic">
+          <img src="art/roofs.webp" alt="" aria-hidden="true" />
+          <i class="petal"></i><i class="petal"></i><i class="petal"></i>
+          <div class="hero-copy">
+            <p class="eyebrow" id="feature-label">Featured classic</p>
+            <h1 lang="ja">
+              吾輩は猫である<span class="seal" aria-hidden="true">文庫</span>
+            </h1>
+            <p class="roman">I Am a Cat</p>
+            <div class="byline">
+              <span lang="ja">夏目漱石</span><i></i>Natsume Sōseki
+            </div>
+            <div class="tools">
+              <button class="primary" id="start" data-icon="book">
+                Start reading
+              </button>
+              <button
+                class="pin"
+                id="pin-feature"
+                data-icon="bookmark"
+                aria-label="Bookmark I Am a Cat"
+              ></button>
+            </div>
+          </div>
+        </section>
+        <div id="resume" hidden></div>
+        <div class="shelf-head">
+          <h2>Bookshelf <span id="total"></span></h2>
+          <div class="tools find">
+            <label class="search" data-icon="search"
+              ><input
+                id="search"
+                type="search"
+                placeholder="Title or author"
+                aria-label="Search titles or authors"
+            /></label>
+            <div class="picker">
+              <button
+                id="filter"
+                data-icon="filter"
+                aria-controls="levels"
+                aria-expanded="false"
+              >
+                <span id="level">All levels</span>
+              </button>
+              <div id="levels" hidden></div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="shelf-types"
+          id="categories"
+          role="group"
+          aria-label="Filter the bookshelf"
+        ></div>
+        <div id="shelf"></div>
+        <div class="empty" id="no-books" hidden>
+          <h3>No matches</h3>
+          <button id="reset">Show all books</button>
+        </div>
+      </section>
+      <section id="reader" hidden>
+        <header class="reading-bar">
+          <button class="bare" id="back" data-icon="back">Bookshelf</button>
+          <div class="tools">
+            <button
+              id="furigana"
+              aria-pressed="true"
+              title="Reading hints above Japanese words"
+            >
+              Furigana <span class="switch"></span>
+            </button>
+            <button
+              id="vertical"
+              aria-label="Vertical Japanese layout"
+              title="Vertical Japanese layout with original readings"
+              aria-pressed="false"
+              lang="ja"
+            >
+              縦
+            </button>
+            <button id="size" aria-label="Change Japanese text size">Aa</button>
+            <button
+              id="pin-reader"
+              class="pin"
+              aria-label="Bookmark this title"
+              data-icon="bookmark"
+            ></button>
+          </div>
+        </header>
+        <div class="spread">
+          <article class="paper reading">
+            <header class="reading-title">
+              <div>
+                <div id="genre" class="eyebrow"></div>
+                <h2 id="subtitle" lang="ja"></h2>
+                <p id="title"></p>
+              </div>
+              <img id="illustration" alt="" />
+            </header>
+            <div id="chapter-bar" class="between">
+              <button
+                id="toc"
+                aria-controls="contents"
+                aria-expanded="false"
+                data-icon="list"
+              ></button>
+              <div class="tools">
+                <button
+                  class="bare"
+                  id="search-book"
+                  data-icon="search"
+                  aria-controls="in-book"
+                  aria-expanded="false"
+                  aria-label="Find in this book"
+                ></button
+                ><button
+                  class="bare"
+                  id="prev-page"
+                  data-icon="back"
+                  aria-label="Previous page"
+                ></button
+                ><span id="folio-count"></span
+                ><button
+                  id="next-page"
+                  class="bare"
+                  data-icon="next"
+                  aria-label="Next page"
+                ></button>
+              </div>
+            </div>
+            <section id="in-book" hidden>
+              <label class="search" data-icon="search"
+                ><input
+                  id="term"
+                  type="search"
+                  maxlength="120"
+                  placeholder="Find Japanese text in this book"
+                  aria-label="Find Japanese text in this book"
+              /></label>
+              <div class="between">
+                <span class="meta" id="matches" role="status"></span>
+                <div class="tools">
+                  <button
+                    id="prev-hit"
+                    data-icon="back"
+                    aria-label="Previous matches"
+                  ></button
+                  ><button
+                    id="next-hit"
+                    data-icon="next"
+                    aria-label="Next matches"
+                  ></button>
+                </div>
+              </div>
+              <div id="hits"></div>
+            </section>
+            <div id="contents" hidden>
+              <div id="jump">
+                <label for="page-number">Page</label
+                ><input
+                  id="page-number"
+                  type="number"
+                  min="1"
+                  required
+                /><button id="goto-page" type="button">Go</button>
+              </div>
+              <div id="chapters"></div>
+            </div>
+            <div id="compact-hint">Tap a line for audio and notes</div>
+            <div id="lines" role="group" aria-label="Select a sentence"></div>
+            <div id="page-end" class="between">
+              <button class="bare" id="read-check" data-icon="check"></button
+              ><button id="advance" class="primary"></button>
+            </div>
+            <div id="quiz" hidden></div>
+            <div id="credits"></div>
+          </article>
+          <dialog id="sheet" aria-label="Study notes"></dialog>
+          <aside id="guide" class="paper">
+            <div class="between guide-head">
+              <h3>Study notes</h3>
+              <div class="tools" id="movement">
+                <button
+                  class="bare"
+                  id="prev-line"
+                  data-icon="back"
+                  aria-label="Previous sentence"
+                ></button
+                ><span class="meta" id="position"></span
+                ><button
+                  class="bare"
+                  id="next-line"
+                  data-icon="next"
+                  aria-label="Next sentence"
+                ></button>
+              </div>
+              <button
+                class="bare"
+                id="close-sheet"
+                aria-label="Return to reading"
+                data-icon="close"
+              ></button>
+            </div>
+            <div id="selected-text"></div>
+            <div class="listen-row tools">
+              <button id="listen" class="audio-control" hidden>Listen</button>
+              <div
+                id="speed"
+                class="segments"
+                role="group"
+                aria-label="Reading speed"
+                hidden
+              >
+                <button data-rate="0.8" aria-pressed="true">0.8×</button
+                ><button data-rate="1" aria-pressed="false">1×</button>
+              </div>
+              <button id="bookmark">Save sentence</button>
+            </div>
+            <div id="prestudy"></div>
+            <div class="tutor-title" data-icon="star">Cove tutor</div>
+            <div class="language">
+              <span id="language-label">Explain in</span>
+              <div class="picker">
+                <button
+                  type="button"
+                  id="language"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-controls="language-options"
+                  aria-labelledby="language-label language-value"
+                >
+                  <span id="language-value"></span><i aria-hidden="true"></i>
+                </button>
+                <div
+                  id="language-options"
+                  role="listbox"
+                  aria-labelledby="language-label"
+                  tabindex="-1"
+                  hidden
+                ></div>
+              </div>
+            </div>
+            <label id="custom-label" for="custom-language" hidden
+              >Your language</label
+            ><input
+              id="custom-language"
+              maxlength="60"
+              placeholder="e.g. Catalan"
+              hidden
+            />
+            <div id="prestudy"></div>
+            <div class="tools" id="generate-tools">
+              <button id="explain" class="primary" type="button">
+                Explain sentence</button
+              ><button id="editor-guide" type="button" hidden>
+                Read editor’s guide</button
+              ><button id="cancel" class="quiet" type="button" hidden>
+                Cancel
+              </button>
+            </div>
+            <p class="hint" id="model-help">
+              For local tutoring, select an on-device model in this app’s Cove
+              settings.
+            </p>
+            <div id="lesson"></div>
+            <div id="follow" hidden>
+              <h4>Follow-up</h4>
+              <div id="thread"></div>
+              <button
+                id="suggestion"
+                class="question"
+                type="button"
+                hidden
+              ></button>
+              <div id="quick-questions" class="tools">
+                <button type="button" id="ask-example">Another example</button
+                ><button type="button" id="ask-usage">
+                  Explain the grammar
+                </button>
+              </div>
+              <label for="question">Your question or practice answer</label
+              ><textarea id="question" rows="2" maxlength="500"></textarea>
+              <button id="ask" type="button">Ask tutor</button>
+            </div>
+            <div id="guide-actions" class="tools">
+              <button id="save-guide" class="primary" type="button" hidden>
+                Save sentence</button
+              ><button id="share" type="button" hidden>
+                Add sentence to Chat</button
+              ><button id="export" type="button" hidden>
+                Export study note
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section id="practice" hidden></section>
+      <section id="notebook" class="paper" hidden>
+        <p class="eyebrow">Your collection</p>
+        <h2>Notebook</h2>
+        <p class="hint" id="book-hint"></p>
+        <div id="saved"></div>
+        <div class="tools" id="pager">
+          <button type="button" id="previous">Previous</button
+          ><span class="meta" id="page"></span
+          ><button type="button" id="next">Next</button>
+        </div>
+      </section>
+
+      <footer><span>Furi Reader</span><span lang="ja">読書の時間</span></footer>
+    </main>
+  </body>
+</html>

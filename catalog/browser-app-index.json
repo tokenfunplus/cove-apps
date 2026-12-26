@@ -3914,6 +3914,75 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "reading-room",
+        "app": "furi-reader",
+        "name": "Furi Reader",
+        "description": "Read 17 Japanese classics and 37 graded passages with furigana, bilingual study notes, listening and vocabulary practice.",
+        "version": "2.0.0",
+        "min_host_version": "0.1.0-beta.16",
+        "entry": "index.html",
+        "capabilities": [
+          "ai.generate",
+          "speech.speak",
+          "files.open",
+          "files.save",
+          "chat.attach"
+        ],
+        "actions": [
+          {
+            "name": "reader.notebook",
+            "description": "Choose a saved Japanese sentence and its meaning",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "reader.notebook",
+          "fields": [
+            {
+              "name": "sentence",
+              "description": "The original Japanese sentence."
+            },
+            {
+              "name": "meaning",
+              "description": "An optional learner-reviewed explanation in the selected language."
+            }
+          ]
+        },
+        "views": {
+          "inline": "inline.html"
+        },
+        "icon": "art/reader.webp"
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.16",
+      "category": "Learning",
+      "artwork": "book",
+      "features": [
+        "Read 17 complete Japanese classics and 37 graded passages offline",
+        "Switch between horizontal and vertical text in the classics",
+        "Explore 362 lines with English and Chinese translations and vocabulary notes",
+        "Listen to a sentence or ask your Cove tutor about it",
+        "Save sentences and review vocabulary in rounds of up to ten cards"
+      ],
+      "sections": [
+        "Illustrated bookshelf",
+        "Reading and study notes",
+        "Vocabulary practice"
+      ],
+      "download_url": "/apps/reading-room/furi-reader/2.0.0.coveapp",
+      "digest": "7c60ae88bba643f2322801864637206a19df1f794673cd757938fe130bee9bec",
+      "source_digest": "b36f5505e2400b580d484d7a6fdc3303bd23ccc48bb6880dd23cf7f01fa8cddb",
+      "bytes": 10280706,
+      "package_blob_path": "mini-app-packages/reading-room/furi-reader/2.0.0/7c60ae88bba643f2322801864637206a19df1f794673cd757938fe130bee9bec/2.0.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "personal",
         "app": "fuu-post",
         "name": "Fuu",

@@ -87,7 +87,9 @@ were also copied without changes, so the catalog's `source_digest`, `digest`,
 and `bytes` values remain unchanged. Some historical package READMEs mention
 CoveWeb; editing those files would change already published source digests.
 
-Furi Reader 1.2.0 supports Cove 0.1.0-beta.16 and later. It uses the installed
+Furi Reader 2.0.0 bundles 17 full Japanese classics, 37 graded passages and
+362 bilingual study notes. Update the installed copy to keep its notebook.
+It supports Cove 0.1.0-beta.16 and later. It uses the installed
 Japanese system voice on hosts without managed Japanese speech.
 
 Arcana Atlas 1.2.0 is a three-card tarot journal for Cove 0.1.0-beta.17 and

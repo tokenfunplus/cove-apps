@@ -73,10 +73,12 @@
     },
     "reading-room/furi-reader": {
       "cover": {
-        "path": "/mini-apps/reading-room/furi-reader/1.2.0/cover-d9a8d42187ff.webp",
-        "width": 1050,
-        "height": 700,
-        "alt": "Illustration of a Japanese canal and footbridge after a rain shower"
+        "path": "/mini-apps/reading-room/furi-reader/2.0.0/cat-at-sunset-2f03ec897db6.webp",
+        "width": 1536,
+        "height": 1024,
+        "alt": "A black cat beside an open book above the rooftops of Japan at sunset",
+        "sha256": "2f03ec897db6b412f389afb6d87c0043869b837376094563b4f946e54607dfe2",
+        "bytes": 446934
       },
       "screenshots": {
         "1.2.0": [
@@ -108,7 +110,72 @@
             "alt": "Furi Reader in a narrow window with a Japanese passage above the listening controls",
             "caption": "Read and listen in a compact window."
           }
+        ],
+        "2.0.0": [
+          {
+            "path": "/mini-apps/reading-room/furi-reader/2.0.0/library-fe89ecb2f68b.webp",
+            "width": 1360,
+            "height": 910,
+            "alt": "An illustrated shelf of 54 titles featuring I Am a Cat",
+            "caption": "Pick a classic or find a short read at your level.",
+            "sha256": "fe89ecb2f68be0d30de84ad6e261a30bfd0c1a45c8a13f7c050cf7ad12597922",
+            "bytes": 231048
+          },
+          {
+            "path": "/mini-apps/reading-room/furi-reader/2.0.0/sentence-guide-2ede1cc9d12c.webp",
+            "width": 1360,
+            "height": 910,
+            "alt": "A sentence from I Am a Cat with furigana, an English translation and grammar notes",
+            "caption": "Select a sentence to explore its meaning and grammar.",
+            "sha256": "2ede1cc9d12c4b00b9259b6aa4a295736e16cb1d51f00a96600ea0e48605a35a",
+            "bytes": 87040
+          },
+          {
+            "path": "/mini-apps/reading-room/furi-reader/2.0.0/vertical-71c89360d7e1.webp",
+            "width": 1360,
+            "height": 910,
+            "alt": "Night on the Galactic Railroad in vertical Japanese text beside study notes",
+            "caption": "Read a classic in vertical columns from right to left.",
+            "sha256": "71c89360d7e15aca6fa19f032a99c8a445dcbcaee74493cdefda65f38694bc79",
+            "bytes": 109964
+          },
+          {
+            "path": "/mini-apps/reading-room/furi-reader/2.0.0/night-3cdba17fd463.webp",
+            "width": 1360,
+            "height": 910,
+            "alt": "A beginner café dialogue with listening controls in dark mode",
+            "caption": "Switch to dark mode for a quiet evening read.",
+            "sha256": "3cdba17fd4638a13efac55250bde74e6ca08d351f7e988109a901eeffa460320",
+            "bytes": 74010
+          },
+          {
+            "path": "/mini-apps/reading-room/furi-reader/2.0.0/vocabulary-f26ef7a4b8b3.webp",
+            "width": 1360,
+            "height": 910,
+            "alt": "A vocabulary card showing the reading, meaning and original sentence",
+            "caption": "Recall a word, then check it in the sentence where you found it.",
+            "sha256": "f26ef7a4b8b38eb6fe8d1a16c69614bfd9d76bacc2e1d6469cbfb7a71760c424",
+            "bytes": 22178
+          },
+          {
+            "path": "/mini-apps/reading-room/furi-reader/2.0.0/compact-c6d703e700cd.webp",
+            "width": 390,
+            "height": 737,
+            "alt": "Study notes open below the selected line on a narrow screen",
+            "caption": "Keep the Japanese line in view while checking notes on a small screen.",
+            "sha256": "c6d703e700cd7946faab95460dab03a2780feb8f15a6c504d1991739a94b9051",
+            "bytes": 26392
+          }
         ]
+      },
+      "videos": {
+        "2.0.0": {
+          "path": "/mini-apps/reading-room/furi-reader/2.0.0/reading-tour-14a5091ebf6a.mp4",
+          "alt": "A guided reading of I Am a Cat and Night on the Galactic Railroad in Furi Reader",
+          "caption": "Hear two classics read aloud, save a sentence and try a vocabulary card.",
+          "sha256": "14a5091ebf6a135581d2d597772c3aa591618028b662a75bebbf2bed8241da78",
+          "bytes": 2954798
+        }
       }
     },
     "cove/receipt-ledger": {
