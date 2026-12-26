@@ -5142,15 +5142,62 @@
             "sha256": "16df004c2a6479c46c887c0e09e697a2e16deb1dce6bef7d640d55e042a0fe56",
             "bytes": 578942
           }
+        ],
+        "1.4.0": [
+          {
+            "path": "/mini-apps/signal-arcade/roarcast/1.4.0/opening-combo-dc6a770b8430.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "Riptide faces Octoflux and Volt over a sunset skyline, with Phoenix and Cinder Fist queued in the first round.",
+            "caption": "Play a Show before a Hit to land a stronger punch. Reverse the order to boost the Show instead.",
+            "sha256": "dc6a770b84302b5bfc1f7cdbae01d599fdda603f37d823b1596cb19351b13bfb",
+            "bytes": 607256
+          },
+          {
+            "path": "/mini-apps/signal-arcade/roarcast/1.4.0/last-blaze-1801d9862f0e.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "The Last Blaze pack displays Fire Fang, Cinder Fist, Phoenix and Magma Guard with their bonuses in gold.",
+            "caption": "Try all 16 cards across four packs. Start a beat at six HP or less and Phoenix heals four instead of two.",
+            "sha256": "1801d9862f0ee17f61022e9c38d18da33c8138b34be54c28d76911eadf69ecc6",
+            "bytes": 432152
+          },
+          {
+            "path": "/mini-apps/signal-arcade/roarcast/1.4.0/starfall-38d34de656d0.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "Octoflux launches a golden Quasar as Volt fires Arc Bolt and Riptide uses Low Tide.",
+            "caption": "All three monsters reveal their moves together. Start off camera to power up Starfall cards like Quasar.",
+            "sha256": "38d34de656d0b46f1161a1985495a87d0bf52821f0c51b8876fcdc98e94270a5",
+            "bytes": 546696
+          },
+          {
+            "path": "/mini-apps/signal-arcade/roarcast/1.4.0/storm-surge-f99ba2ebb0cb.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "A yellow Storm Surge burst spans the arena as King Kelvin finishes Twin Coil and Jump Start.",
+            "caption": "Close a combo with a Storm Circuit card to trigger its bonus. Jump Start earns a second star.",
+            "sha256": "f99ba2ebb0cb198dc64e0ccf08e058c5b2354c8e0a3ba555c5b76d5390b9396f",
+            "bytes": 560492
+          },
+          {
+            "path": "/mini-apps/signal-arcade/roarcast/1.4.0/crater-city-f5efac29bce5.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "Volt shouts “Lights out!” after stealing the camera from Caldera in Crater City. Overdrive stands beside the volcanic boss.",
+            "caption": "Open with Ice Lance to trigger Deep Freeze. At the end of Doom Tour, take down Caldera by round six.",
+            "sha256": "f5efac29bce58536351e75d2159253f3d31f346683c83bcded246443b8d58c5d",
+            "bytes": 572160
+          }
         ]
       },
       "cover": {
-        "path": "/mini-apps/signal-arcade/roarcast/0.6.1/cover-ja-852a06d8e15b.webp",
+        "path": "/mini-apps/signal-arcade/roarcast/1.4.0/deep-freeze-ja-901568661f5a.webp",
         "width": 1840,
         "height": 1000,
-        "alt": "ROARCAST in Japanese. Three monsters face off over the sunset skyline as Riptide queues a punch and a shield for a combo.",
-        "sha256": "852a06d8e15ba78c8b9b05330d6e3ba49c0fc2b3f5b13a50e5a797e15626edba",
-        "bytes": 845532
+        "alt": "Roarcast in Japanese. Volt faces Riptide and Octoflux with Frostbite and Glacier queued over the city skyline.",
+        "sha256": "901568661f5a5d77a4ddbf9c17a6a452b21114d694d0beb17549ca0133b928f6",
+        "bytes": 705536
       },
       "videos": {
         "0.6.1": {
@@ -5159,6 +5206,13 @@
           "caption": "Watch the full match with Japanese commentary, from the opening combo to the double knockout and replay.",
           "sha256": "f34b40bce8173a53384140b26f836e7155746b4f644bf1349d349a4bb86a73ab",
           "bytes": 19815277
+        },
+        "1.4.0": {
+          "path": "/mini-apps/signal-arcade/roarcast/1.4.0/elements-ja-5147dc9bbd3b.mp4",
+          "alt": "A Japanese gameplay demo previews four card packs, equips Deep Freeze and follows Volt through the opening round in Arcade.",
+          "caption": "Try all four elements, then watch Volt open with Frostbite and follow up with Glacier. Recorded in Japanese with local narration.",
+          "sha256": "5147dc9bbd3b97ce1744c41cc25e52170db12de9a35da4a8b3c8b55ecdcf941e",
+          "bytes": 17306384
         }
       }
     },

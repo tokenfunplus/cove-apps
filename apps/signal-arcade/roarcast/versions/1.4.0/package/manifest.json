@@ -1,0 +1,15 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "signal-arcade",
+  "app": "roarcast",
+  "version": "1.4.0",
+  "name": "Roarcast",
+  "description": "Play four elemental card packs, evolve five fighters and battle a volcanic titan in this comic arena with optional local AI and commentary.",
+  "min_host_version": "0.1.0-beta.21",
+  "icon": "surge.webp",
+  "entry": "index.html",
+  "capabilities": [
+    "ai.generate",
+    "speech.speak"
+  ]
+}

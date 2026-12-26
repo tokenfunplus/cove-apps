@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
-const source = readFileSync(new URL("../apps/signal-arcade/roarcast/versions/0.6.1/package/sound.js", import.meta.url), "utf8");
+const source = readFileSync(new URL("../apps/signal-arcade/roarcast/versions/1.4.0/package/sound.js", import.meta.url), "utf8");
 
 function setup(host = null, extras = {}) {
   const notices = [], spoken = [], events = {};
@@ -351,7 +351,7 @@ test("original Foley samples have bounded layers, distinct calls and gain contro
     }
   }
   const env={AudioContext,document:{addEventListener(){}},addEventListener(){},atob};
-  runInNewContext(readFileSync(new URL("../apps/signal-arcade/roarcast/versions/0.6.1/package/foley.js",import.meta.url),"utf8"),env);
+  runInNewContext(readFileSync(new URL("../apps/signal-arcade/roarcast/versions/1.4.0/package/foley.js",import.meta.url),"utf8"),env);
   const {Foley}=env;
   assert.equal(await Foley.load(),true);
   const calls=[];
@@ -373,7 +373,7 @@ test("original Foley samples have bounded layers, distinct calls and gain contro
 });
 test("each offline announcement has a caption and a distinct embedded recording",()=>{
   const env = {};
-  runInNewContext(readFileSync(new URL("../apps/signal-arcade/roarcast/versions/0.6.1/package/voice.js",import.meta.url),"utf8"),env);
+  runInNewContext(readFileSync(new URL("../apps/signal-arcade/roarcast/versions/1.4.0/package/voice.js",import.meta.url),"utf8"),env);
   const clips=Object.values(env.VoicePack);
   assert.equal(new Set(clips.map(c=>c.data)).size,12);
   assert.ok(clips.every(c=>c.text && c.data.startsWith("data:audio/mpeg;base64,") && c.data.length>10000));
