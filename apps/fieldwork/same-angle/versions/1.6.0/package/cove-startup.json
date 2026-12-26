@@ -1,0 +1,17 @@
+{
+  "format": "cove.startup/1",
+  "steps": [
+    [
+      {
+        "sql": "CREATE TABLE entries (id TEXT PRIMARY KEY, rev INTEGER NOT NULL, body TEXT NOT NULL)",
+        "params": []
+      }
+    ],
+    [
+      {
+        "sql": "CREATE TABLE app_preferences (name TEXT PRIMARY KEY, value TEXT NOT NULL)",
+        "params": []
+      }
+    ]
+  ]
+}

@@ -27,6 +27,15 @@ The `package/` folder is intentionally isolated from `package.json`,
 `apps/examples/pocket-tarot` is an unpublished development example: it has no
 `release.json`, catalog entry, or public archive.
 
+[Petal Press](apps/fieldwork/petal-press/versions/1.6.0/package/) and
+[Same Angle](apps/fieldwork/same-angle/versions/1.6.0/package/) 1.6.0 support
+Cove beta.28 and later. Both keep the original fieldwork publisher for in-place
+updates. Choose English, Simplified Chinese, Japanese or Spanish from the header.
+Petal Press uses 2016–2025 flowering and full bloom dates published by the Japan
+Meteorological Agency. Its seasonal scenes and Same Angle's example kitchen are
+AI-generated. The kitchen dates and notes are fictional. Keep original photos
+separately when backing up an installed copy.
+
 [Wilding and Pitstop 1.4.0, Kiln and Offcut 1.3.0](development/objects/README.md) require
 Cove beta.29. Shape pottery, keep a private field journal, track vehicle costs
 or plan furniture cuts. Each studio includes a 3D workspace, paired phone

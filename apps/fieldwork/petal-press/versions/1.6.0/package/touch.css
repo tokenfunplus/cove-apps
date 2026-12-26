@@ -1,0 +1,205 @@
+/* A thumb-reachable dock leaves the workspace free of fixed top controls. */
+.fwDock{display:contents}
+.brand .appIcon{width:34px;height:34px;background:url("icon.png") center/cover;border-radius:9px;flex:none}
+.fwDock nav svg,.shortTab{display:none}
+.tapDate .dateButton{display:flex;justify-content:flex-start;width:100%;min-height:46px;font-size:15px;padding:10px;color:var(--ink);background:var(--bg);font-weight:480;white-space:nowrap}
+.dateButton span:empty:before{content:"Pick date";color:var(--ink2)}
+.dateButton svg{color:var(--accent)}
+#datePanel{display:flex;position:absolute;inset:0;z-index:8;outline:0;justify-content:center;align-items:end;background:#07131f75}
+.datePage{width:min(100%,460px);max-height:100%;overflow:auto;overscroll-behavior:contain;background:var(--paper);border-radius:24px 24px 0 0;padding:12px 16px max(12px,env(safe-area-inset-bottom))}
+.datePage .calendar{margin:6px 0 0;padding:0;max-width:none;background:transparent}
+.datePage .monthCap{border-top:1px solid var(--edge);padding-top:8px;flex-wrap:nowrap;gap:0}
+.datePage fw-action,.datePage .days fw-action{min-height:44px;font-size:15px}
+.datePage .chooseMonth{font-size:16px;color:var(--ink);font-weight:620;padding:10px 3px}
+.datePage .days fw-action{border-radius:50%;min-height:40px;aspect-ratio:1;width:100%;max-width:49px;justify-self:center;padding:0}
+.datePage .days{margin:6px 0 10px;gap:2px 1px}.datePage .days small{font-size:12px;padding:4px 0}
+.monthGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px auto}
+.quickDates{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--edge);padding-top:10px}
+.quickDates fw-action{flex:1}.quickNow,.todayCell{color:var(--accent);background:var(--tint);border-color:transparent}
+.pauseNotice{width:100%;padding:8px;color:var(--red);font-weight:530;font-size:13px}
+@media(max-width:740px),(pointer:coarse) and (max-width:950px){
+ :root{--dockH:calc(70px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:calc(var(--dockH) + 12px);-webkit-text-size-adjust:100%}
+ body main#app{padding:0 clamp(12px,3.65vw,22px) calc(var(--dockH) + 22px)}
+ main#app>header{margin:0 0 12px;padding:8px 0;min-height:55px;border:0}
+ .brand .appIcon{width:29px;height:29px}.paired main#app>header{min-height:0;padding:0;margin-bottom:12px}
+ .paired header>.brand{display:none}
+ .fwDock,.fwDock nav,.fwDock .right{display:flex;align-items:stretch;flex-wrap:nowrap;gap:4px}
+ .fwDock{position:fixed;z-index:5;inset:auto 0 0;justify-content:center;height:var(--dockH);border-top:1px solid var(--edge);padding:7px max(8px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left));background:var(--paper);box-shadow:0 -6px 20px #10244009}
+ body:has(#app fw-edit:focus) .fwDock,body.expanded .fwDock{visibility:hidden;pointer-events:none}
+ .fwDock nav{flex:1;order:0;max-width:530px}
+ .fwDock .right{flex:0 0 clamp(69px,21vw,100px)}
+ .fwDock nav fw-action,.fwDock .right fw-action{flex:1 0 0;min-width:0;flex-direction:column;place-content:center;align-items:center;line-height:1.12;padding:3px 2px;font-size:12px;letter-spacing:-.012em;gap:5px;font-weight:550;border-radius:13px;white-space:nowrap}
+ .fwDock .shortTab{display:block}.fwDock .fullTab{display:none}.fwDock nav svg,.fwDock .right .primary svg{display:block;width:21px;height:21px;stroke-width:1.85}
+ .fwDock nav fw-action.active{background:var(--tint);color:var(--accent);font-weight:670}
+ .fwDock .right .primary{font-size:12px;box-shadow:none;color:var(--on)}
+ .fwDock .right .refresh:has(+fw-action){position:absolute;bottom:calc(100dvh - 55px);right:15px;flex:none;width:44px;height:44px;background:var(--paper);border:1px solid var(--edge)}
+ .paired .fwDock .right .refresh:has(+fw-action){display:none}
+ .fwDock .right .refresh:only-child{flex:1 1 auto}
+ .fwDock .right .refresh:only-child:after{content:"Refresh"}
+ .fwDock .right .refresh:only-child svg{width:20px;height:20px}
+ .read.connection{margin:10px 0;font-size:13px}
+ #toast{bottom:calc(var(--dockH) + 10px);font-size:13px}
+ body:has(#shade:not([hidden])) #toast{bottom:auto;top:12px}
+ fw-action{touch-action:manipulation}fw-action.square{min-width:42px;min-height:42px}
+ .seg fw-action{min-height:39px}.sbody .seg fw-action{min-height:42px;font-size:13px}
+ .sbody fw-edit,fw-edit[contenteditable]{font-size:16px;min-height:46px}
+ #shade{padding:0;align-items:end}
+ #sheet.sheet{max-height:calc(100% - 10px);border-radius:23px 23px 0 0;display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:none}
+ .sheet .shead{touch-action:none;position:relative;top:auto;padding:14px 15px 6px 18px;flex:none}
+ .sheet .shead:before{content:"";position:absolute;left:calc(50% - 18px);top:7px;width:36px;height:4px;border-radius:3px;background:var(--edge)}
+ .sheet .shead .square{background:var(--bg);border-radius:50%;min-height:39px;min-width:39px}
+ .sheet .sbody{padding:16px 18px;overscroll-behavior:contain;min-height:0;overflow-y:auto;scroll-padding-block:12px}
+ .sheet .sbody>*+*{margin-top:14px}
+ .sheet .sfoot{position:relative;bottom:auto;padding:10px 16px max(12px,env(safe-area-inset-bottom));flex:none;gap:9px}
+ .sfoot fw-action,.ask fw-action,.sbody .stack>fw-action{min-height:46px;font-size:14px}
+ .sheet .sfoot fw-action.square{flex:0 0 46px}
+ .sfoot .primary{flex:1 1 130px}.sfoot .quiet{flex:0 1 auto}
+ .sheet .dateWrap fw-edit{font-size:16px}.sheet .label{font-size:13px;margin-bottom:6px}
+ .sheet #problem:not(:empty){margin-top:12px;scroll-margin-bottom:8px}
+}
+@media(max-width:350px){
+ .fwDock,.fwDock nav{gap:2px}.fwDock{padding-inline:5px}
+ .fwDock nav fw-action,.fwDock .right .primary{font-size:11.5px}
+ .sheet .sbody{padding:14px}.sheet .sfoot{padding-inline:12px}.sheet .sfoot fw-action{font-size:13px;padding-inline:10px}
+ .datePage{padding-inline:10px}
+}
+@media(max-height:495px){
+ #sheet.sheet{max-height:100%;border-radius:14px 14px 0 0}.sheet .shead{padding-block:8px 2px}.shead h2{font-size:18px}
+ .sheet .sfoot{padding-block:6px}.sheet .sfoot fw-action{min-height:41px}
+ .datePage{max-width:580px}
+ .datePage .days fw-action{min-height:34px;max-height:36px}.datePage .days{gap:0;margin:0}
+}
+@media(pointer:coarse){.fwDock nav fw-action:not(.active):hover{background:transparent;color:var(--ink2)}}
+@media(max-width:740px),(pointer:coarse) and (max-width:950px){.awayFromTop .fwDock .right .refresh:has(+fw-action){display:none}}
+
+
+.paired #sheet.sheet{border-radius:27px 27px 0 0;box-shadow:0 -12px 60px #06152626}
+.paired #sheet .shead{padding:19px 18px 9px 21px;gap:10px;border-color:transparent}
+.paired #sheet.scrolled .shead{border-color:var(--edge)}
+.paired #sheet .shead:before{top:8px;background:color-mix(in srgb,var(--ink2) 30%,transparent);width:35px;height:4px}
+.paired #sheet .shead .square{height:40px;width:40px;border:0;flex:none;border-radius:50%}
+.paired #sheet .shead h2{line-height:1.12;text-wrap:balance}
+.paired #sheet .sfoot{padding:11px 19px max(14px,env(safe-area-inset-bottom));flex-wrap:wrap}
+.paired #sheet .sfoot .primary{min-height:48px}
+.paired #sheet .sbody{padding:8px 21px 21px}
+.paired .dateButton[data-display]{gap:8px}
+.paired .dateButton[data-display] span{display:none}
+.paired .dateButton[data-display]:after{content:attr(data-display);font-size:14px}
+.paired .dateButton[data-display="Pick date"]:after{color:var(--ink2)}
+.paired .sbody fw-edit{scroll-margin-block:12px}
+.paired #inlineIssue{font-size:13px;font-weight:510;color:var(--red);margin-top:5px;line-height:1.38}
+.paired #sheet [aria-invalid=true]{border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 12%,transparent)}
+.paired #shade{background:#0a162755;backdrop-filter:blur(5px)}
+.paired #datePanel{background:#08162969;backdrop-filter:blur(3px)}
+.paired .datePage{border-radius:26px 26px 0 0;padding:14px 20px max(16px,env(safe-area-inset-bottom))}
+.paired .datePage h3{font-size:19px;font-weight:580;letter-spacing:-.035em}
+.paired .datePage .square{border:0;color:var(--ink)}
+.paired .datePage .monthCap{padding:7px 0 0}
+.paired .datePage .monthCap .square{border-radius:50%;background:var(--bg);width:44px}
+.paired .datePage .days{gap:4px 0}
+.paired .datePage .days small{text-transform:uppercase;font-size:11px;font-weight:650;letter-spacing:.07em}
+.paired .datePage .days fw-action{font-size:15px;font-weight:470;max-height:46px;max-width:46px}
+.paired .datePage .days .primary{font-weight:650;box-shadow:0 3px 9px color-mix(in srgb,var(--accent) 16%,transparent)}
+.paired .datePage .monthGrid{gap:9px}
+.paired .datePage .monthGrid fw-action{min-height:48px}
+.paired .datePage .quickDates{padding-top:12px;gap:8px}
+.paired .datePage .quickDates fw-action{min-height:45px;font-size:14px;border-radius:30px;background:var(--tint);color:var(--accent);border:none}
+.paired .datePage .quickDates .quickNow{color:var(--on);background:var(--accent)}
+.paired .ask{background:#06132669;backdrop-filter:blur(6px);padding:20px}
+.paired .ask>div{width:min(100%,352px);padding:22px 19px 18px;border-radius:24px;text-align:center}
+.paired .askMark{display:inline-grid;place-items:center;width:44px;height:44px;background:var(--tint);color:var(--accent);border-radius:50%;margin-bottom:12px}
+.paired .ask h3{font-size:20px;font-weight:600;letter-spacing:-.035em}
+.paired .ask p{font-size:14px;margin:6px auto 20px;max-width:31ch;line-height:1.5}
+.paired .ask .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.paired .ask fw-action{border-radius:16px;min-height:46px;font-size:14px;padding:10px 6px;border:0;background:var(--tint);color:var(--ink)}
+.paired .ask fw-action.danger{background:#b33936;color:#fff}
+.paired #toast{display:flex;align-items:center;gap:8px;font-size:13px;max-width:90%;border-radius:22px;padding:12px 17px}
+.paired #toast svg{flex:none}
+.paired #shade.leaving~#toast{top:auto;bottom:calc(var(--dockH) + 10px)}
+@media(prefers-reduced-motion:no-preference){
+ .paired #shade,.paired .ask,.paired #datePanel{animation:fogIn .18s ease-out}
+ .paired #sheet.sheet,.paired .datePage{animation:sheetUp .26s cubic-bezier(.17,.85,.22,1)}
+ .paired .ask>div{animation:askIn .2s cubic-bezier(.16,.9,.24,1)}
+ .paired .sbody fw-edit,.paired .shead,.paired .tapDate .dateButton{transition:border-color .16s,box-shadow .16s}
+ .paired .sbody fw-action:active,.paired .sfoot fw-action:active{transform:scale(.965);transition-duration:70ms}
+ @keyframes fogIn{from{opacity:0}to{opacity:1}}
+ @keyframes sheetUp{from{transform:translateY(84px);opacity:.2}to{transform:none;opacity:1}}
+ @keyframes askIn{from{transform:translateY(9px) scale(.955);opacity:.2}to{transform:none;opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){
+ .paired *,.paired *:before,.paired *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .paired fw-action:active{transform:none}
+}
+@media(max-width:355px){
+ .paired #sheet .shead{padding-inline:15px}.paired #sheet .sbody{padding-inline:15px}
+ .paired #sheet .sfoot{padding-inline:14px}.paired .datePage{padding-inline:12px}
+ .paired .ask{padding:12px}.paired .ask>div{padding-inline:14px}
+ .paired .dateButton[data-display]:after{font-size:13px}
+}
+@media(max-height:525px){
+ .paired #sheet .shead{padding-block:10px 3px}
+ .paired #sheet .sfoot{padding-block:6px}
+ .paired #sheet .sfoot .primary{min-height:42px}
+ .paired .datePage .days{gap:0}.paired .datePage .days fw-action{min-height:35px;max-height:35px}
+ .paired .datePage .monthGrid{gap:5px;margin:6px 0}
+}
+
+
+/* The control and its selected background move independently. */
+html.paired{--dockH:calc(76px + env(safe-area-inset-bottom,0px))}
+.paired .fwDock,.paired .fwDock nav,.paired .fwDock .right{display:flex;align-items:stretch;flex-wrap:nowrap;gap:0}
+.paired .fwDock{position:fixed;z-index:5;inset:auto 0 0;height:var(--dockH);padding:7px max(12px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left));justify-content:center;background:var(--barPaper);border:0;border-top:1px solid var(--barEdge);box-shadow:var(--barShadow)}
+.paired .fwDock nav{flex:1;max-width:475px}
+.paired .fwDock .right{flex:0 0 clamp(78px,25vw,112px);align-items:center;margin-left:5px}
+.paired .fwDock nav fw-action,.paired .fwDock .right .refresh:only-child{flex:1 0 0;position:relative;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:0 1px;line-height:1.2;font-size:12px;letter-spacing:-.01em;font-weight:510;gap:3px;color:var(--barLabel);border:0;background:none;white-space:nowrap;box-shadow:none;transition:color .15s}
+.paired .fwDock nav fw-action:focus-visible,.paired .fwDock .right fw-action:focus-visible{outline-color:var(--barOn);outline-offset:0}
+.paired .fwDock .shortTab{display:block}.paired .fwDock .fullTab{display:none}
+.paired .dockGlyph,.paired .fwDock .right .refresh:only-child svg{position:relative;display:grid;place-items:center;height:31px}
+.paired .dockGlyph svg,.paired .fwDock .right .refresh:only-child svg{display:block;position:relative;width:24px;height:24px;stroke-width:1.7}
+.paired .fwDock .right .refresh:only-child{height:100%}
+.paired .fwDock .right .refresh:only-child svg{margin-block:3.5px}
+.paired .fwDock .right .refresh:only-child:after{content:"Refresh"}
+.paired .fwDock nav fw-action.active{color:var(--barOn);background:none;font-weight:660}
+.paired .fwDock .tabLight{position:absolute;width:54px;height:31px;inset:0 calc(50% - 27px);background:var(--barLight);border-radius:var(--barRound,20px);pointer-events:none}
+.paired .dockGlyph .inkFill{fill:currentColor;fill-opacity:0}
+.paired .active .dockGlyph .inkFill{fill-opacity:1}
+.paired .active .dockGlyph .knockout{stroke:var(--barPaper)}
+.paired .fwDock .right .primary{flex:1;min-height:46px;padding:0 4px;display:flex;align-items:center;justify-content:center;gap:4px;flex-direction:row;box-shadow:none;border:0;font-size:13px;letter-spacing:-.015em;line-height:1;white-space:nowrap;font-weight:630;border-radius:var(--ctaRound,26px);background:var(--ctaFill);color:var(--ctaInk)}
+.paired .fwDock .right .primary svg{display:block;width:18px;height:18px;stroke-width:2.2}
+.paired .fwDock .right .refresh:has(+fw-action){display:none}
+@media(max-width:359px){
+ .paired .fwDock{padding-inline:6px}.paired .fwDock .right{margin-left:2px}
+ .paired .fwDock nav fw-action,.paired .fwDock .right .refresh:only-child{font-size:11.5px}
+ .paired .fwDock .right .primary{font-size:12px;gap:2px}
+ .paired .fwDock .right .primary svg{width:16px}
+}
+@media(max-height:505px) and (orientation:landscape){
+ html.paired{--dockH:calc(56px + env(safe-area-inset-bottom,0px))}
+ .paired .fwDock{padding-block:4px calc(4px + env(safe-area-inset-bottom,0px))}
+ .paired .fwDock nav fw-action,.paired .fwDock .right .refresh:only-child{flex-direction:row;gap:10px}
+ .paired .fwDock .tabLight{width:35px;left:calc(50% - 17.5px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .paired .fwDock .dockGlyph svg,.paired .fwDock .right .primary svg{transition:transform .16s ease}
+ .paired .fwDock nav fw-action:active{transform:none}
+ .paired .fwDock nav fw-action:active .dockGlyph svg{transform:scale(.88)}
+ .paired .fwDock .right .primary:active svg{transform:rotate(90deg)}
+}
+
+
+.languageTool{flex:none;min-width:44px;min-height:44px;padding:7px;background:none;border:0;color:var(--ink2)}
+.languageList fw-action{display:flex;justify-content:start;gap:12px;padding:13px 6px;min-height:53px;border:0;border-top:1px solid var(--edge);width:100%;color:var(--ink);background:none;font-weight:470;font-size:17px;border-radius:0}
+.languageList fw-action:first-child{border:0}
+.languageList fw-action svg{margin-left:auto}
+.languageList fw-action[aria-pressed=true]{color:var(--rust,var(--accent));font-weight:620}
+.languageList p{font-size:13px;padding-top:16px;border-top:1px solid var(--edge);color:var(--ink2)}
+html:lang(ja),html:lang(zh){--cjk:"Songti SC","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK SC","Noto Serif CJK JP",serif}
+:is(html:lang(zh),html:lang(ja)) :is(.sheet,.panel,main,.datePage) :is(h1,h2,h3,b,fw-action,i){letter-spacing:0}
+:is(html:lang(zh),html:lang(ja)) i{font-style:normal}
+html.paired:lang(zh) .fwDock .right .refresh:only-child:after{content:"\005237\0065b0"}
+html.paired:lang(ja) .fwDock .right .refresh:only-child:after{content:"\0066f4\0065b0"}
+html.paired:lang(es) .fwDock .right .refresh:only-child:after{content:"Actualizar"}
+.paired .languageTool{touch-action:manipulation;min-width:44px;height:44px;flex:none}
+@media(prefers-reduced-motion:no-preference){
+ .languageList fw-action:active{background:var(--tint)}
+}
