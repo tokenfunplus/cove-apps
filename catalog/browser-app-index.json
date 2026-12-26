@@ -9948,6 +9948,46 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "signal-arcade",
+        "app": "roarcast",
+        "version": "1.4.0",
+        "name": "Roarcast",
+        "description": "Play four elemental card packs, evolve five fighters and battle a volcanic titan in this comic arena with optional local AI and commentary.",
+        "min_host_version": "0.1.0-beta.21",
+        "icon": "surge.webp",
+        "entry": "index.html",
+        "capabilities": [
+          "ai.generate",
+          "speech.speak"
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.21",
+      "category": "Entertainment",
+      "artwork": "roarcast",
+      "features": [
+        "Try 16 new cards before you fight. Open with ice, finish a combo with lightning, strike from off camera with Starfall or turn the tide at six HP with Last Blaze.",
+        "Pick one of five monsters and evolve its deck. Steal the camera with your first card, then spend a Wild Cut to change your second.",
+        "Call your shot before the rivals reveal their moves. Earn cover stamps, replay the match as a comic and practice close finishes in Rewind.",
+        "Choose a route through Doom Tour, carry an upgrade into the next fight and face Caldera in an erupting city.",
+        "Play offline in English, Simplified Chinese, Japanese or Korean. Give each rival a local Cove model and add a third role for live commentary."
+      ],
+      "sections": [
+        "Card packs",
+        "Arcade",
+        "Doom Tour",
+        "Rewind",
+        "Sound studio"
+      ],
+      "download_url": "/apps/signal-arcade/roarcast/1.4.0.coveapp",
+      "digest": "85be2c508712e31674afb7da7b4b0d9f69d7e27e955bfcd0aa3ae9590a456945",
+      "source_digest": "6923b868b3dd373a3d4e73a67717f719333abbe265c6ac34b30b08465a025b56",
+      "bytes": 17407416,
+      "package_blob_path": "mini-app-packages/signal-arcade/roarcast/1.4.0/85be2c508712e31674afb7da7b4b0d9f69d7e27e955bfcd0aa3ae9590a456945/1.4.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "personal",
         "app": "room-404",
         "name": "Room 404",

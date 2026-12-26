@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import '../apps/signal-arcade/roarcast/versions/0.6.1/package/engine.js';
-import '../apps/signal-arcade/roarcast/versions/0.6.1/package/playbyplay.js';
-import '../apps/signal-arcade/roarcast/versions/0.6.1/package/calls.js';
+import '../apps/signal-arcade/roarcast/versions/1.4.0/package/engine.js';
+import '../apps/signal-arcade/roarcast/versions/1.4.0/package/playbyplay.js';
+import '../apps/signal-arcade/roarcast/versions/1.4.0/package/calls.js';
 
 test('the challenge calls both hits, each takeover, the recovery and the finish in order', () => {
   const history = [];

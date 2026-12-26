@@ -12,7 +12,7 @@ class SampleBuffer {
 }
 
 const browser = { AudioBuffer: SampleBuffer };
-runInNewContext(readFileSync(new URL('../apps/signal-arcade/roarcast/versions/0.6.1/package/crunch.js', import.meta.url), 'utf8'), browser);
+runInNewContext(readFileSync(new URL('../apps/signal-arcade/roarcast/versions/1.4.0/package/crunch.js', import.meta.url), 'utf8'), browser);
 const { Crunch } = browser;
 
 function clip(...channels) {

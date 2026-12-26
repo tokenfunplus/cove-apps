@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roarcast • Monster Card Battle</title>
+<link rel="stylesheet" href="cove-controls.css">
+<link rel="stylesheet" href="arena.css">
+<link rel="stylesheet" href="comic.css">
+<link rel="stylesheet" href="surge.css">
+<link rel="stylesheet" href="league.css">
+<link rel="stylesheet" href="lobby.css">
+<link rel="stylesheet" href="issues.css">
+<link rel="stylesheet" href="aftershock.css">
+<link rel="stylesheet" href="elements.css">
+<script src="/cove-sdk.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fffcb6"/><stop offset=".53" stop-color="#ffdc39"/><stop offset="1" stop-color="#ff940d"/></linearGradient>
+  <linearGradient id="metal" x2="0" y2="1"><stop offset=".3" stop-color="white"/><stop offset="1" stop-color="#95c3e3"/></linearGradient>
+  <linearGradient id="ruby" x2="0" y2="1"><stop stop-color="#ff8b83"/><stop offset=".37" stop-color="#ff4148"/><stop offset="1" stop-color="#cf0e2d"/></linearGradient>
+  <symbol id="star" viewBox="0 0 32 32"><path d="M16 1l4.5 9.3 10.4 1.4-7.5 7.4L25.2 30 16 24.9 6.8 30l1.8-10.9-7.5-7.4 10.4-1.4z" stroke="#6b3002" stroke-width="1.5" stroke-linejoin="round" fill="url(#gold)"/><path d="M16 4v12L4.8 13l7.8-1z" fill="#fff8aa"/></symbol>
+  <symbol id="heart" viewBox="0 0 32 32"><path d="M16 30C12 26 1 19 1 11c0-9 10-12 15-5C21-1 31 2 31 11c0 8-11 15-15 19Z" fill="url(#ruby)" stroke="#480c16" stroke-width="2"/><path stroke="#ffdfdf" stroke-linecap="round" stroke-width="3" d="M5 11q0-4 4-4"/></symbol>
+  <symbol id="audio" viewBox="0 0 24 24"><path d="M3 8h5l6-5v18l-6-5H3Z" fill="currentColor" stroke="none"/><path d="M17 8q4 4 0 8m3-11q6 7 0 14"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M2 4q6-2 10 1 4-3 10-1v16q-5-2-10 1-5-3-10-1zM12 5v16M5.5 8l3 .3M5.5 12l3 .3M15 8.3l3.5-.5M15 12.3l3.5-.5"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M7 4v4h4V4zM13 10v4h4v-4zM7 16v4h4v-4Z"/></symbol>
+  <symbol id="zap" viewBox="0 0 20 28"><path fill="currentColor" stroke="none" d="M10 0L1 16h8L5 28 20 10h-9L18 0Z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+ </defs>
+</svg>
+<main id="game" data-lobby>
+ <header>
+  <h1><button id="home" type="button"><img src="logo.webp" alt="Roarcast"><span></span></button></h1>
+  <div class="round"><div><span id="modeName">Round</span> <b id="num">1</b><small id="limit"> / 8</small></div><div id="track"></div></div>
+  <nav>
+   <label id="localeBox">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.2" ry="10"/><path d="M2 12h20M4 6.5h16M4 17.5h16"/></svg>
+    <select id="language" aria-label="Language">
+     <option value="zh" lang="zh-CN">&#31616;&#20307;&#20013;&#25991;</option><option value="ko" lang="ko">&#54620;&#44397;&#50612;</option><option value="ja" lang="ja">&#26085;&#26412;&#35486;</option><option value="en" lang="en">English</option>
+    </select>
+   </label>
+   <button data-open="rules" aria-label="How to play" data-tip="How to play"><svg><use href="#book"/></svg></button>
+  <button id="log" data-open="recap" aria-label="Match history" data-tip="Match history"><svg viewBox="0 0 24 24"><path d="M3 5v5h5M3.5 10a9 9 0 1 1 1 7M12 7v5l4 2"/></svg></button>
+   <button data-open="sound" aria-label="Sound studio" data-tip="Sound studio"><svg><use href="#audio"/></svg></button>
+   <button data-open="settings" aria-label="Game menu" data-tip="Game menu"><svg><use href="#menu"/></svg></button>
+  </nav>
+  <button id="enable" hidden></button>
+ </header>
+ <section id="arena" aria-label="Skyline arena">
+  <div id="world">
+    <div id="sky"></div>
+    <canvas id="actors" aria-hidden="true"></canvas>
+  </div>
+  <div id="air" aria-hidden="true"><i></i><span id="airText">On Air</span></div>
+  <div id="seats"></div>
+  <div id="aim" aria-hidden="true"></div>
+  <canvas id="squall" aria-hidden="true"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="signals" aria-hidden="true"></div>
+  <div id="cutin" aria-hidden="true"><div class="splash"><div class="closeup"></div><div class="diagonal"></div><div class="banner"><strong></strong><small></small></div></div></div>
+  <div id="rally" aria-hidden="true">
+    <div id="gaugeBox"><strong></strong><div class="rail"><b></b><i></i></div></div>
+    <div id="stamp"><b></b><small></small></div>
+  </div>
+  <button id="reel" hidden><svg viewBox="0 0 28 26"><path d="M5 9a10 10 0 1 1 0 10M5 3v6h6"/><path fill="currentColor" stroke="none" d="M11 8v11l9-5.5z"/></svg><span></span></button>
+  <div id="sheets" hidden><img src="surgeposes.webp" alt=""><img src="blazeposes.webp" alt=""><img src="inkposes.webp" alt=""><img src="nova.webp" alt=""><img src="overdrive.webp" alt=""><img src="volt.webp" alt=""><img src="caldera.webp" alt=""></div>
+ </section>
+ <section id="desk">
+  <div id="ribbon" hidden></div>
+  <div id="control">
+   <div id="status" aria-live="polite"><strong id="call"></strong><span id="hint"></span></div>
+   <div id="queue">
+    <button id="slot0" data-beat="0" class="slot"></button>
+    <button id="swap" aria-label="Swap cards" data-tip="Swap the two cards"><svg viewBox="0 0 24 24"><path d="M3 7h17l-4-4M21 17H4l4 4"/></svg></button>
+    <button id="slot1" data-beat="1" class="slot"></button>
+   </div>
+   <button id="summary" data-open="recap" aria-label="Your match statistics and history"></button>
+   <button id="action" class="hot"></button>
+  </div>
+  <section id="hand" aria-label="Choose cards in order"></section>
+  <div class="footer"><span id="tip"></span><button id="cutInfo" data-open="rules"></button></div>
+ </section>
+ <div id="caption" role="status" hidden></div>
+</main>
+<section id="league" hidden></section>
+<dialog aria-labelledby="title">
+ <button class="close" aria-label="Close"><svg><use href="#close"/></svg></button>
+ <h2 id="title"></h2>
+ <button type="button" id="stopCue" hidden></button>
+ <div id="body"></div>
+ <div id="notice" role="status"></div>
+</dialog>
+<script src="engine.js"></script>
+<script src="circuit.js"></script>
+<script src="evolution.js"></script>
+<script src="packs.js"></script>
+<script src="apocalypse.js"></script>
+<script src="mic.js"></script>
+<script src="adaptive.js"></script>
+<script src="rival.js"></script>
+<script src="music.js"></script>
+<script src="score.js"></script>
+<script src="crunch.js"></script>
+<script src="sound.js"></script>
+<script src="foley.js"></script>
+<script src="voice.js"></script>
+<script src="calls.js"></script>
+<script src="extras.js"></script>
+<script src="playbyplay.js"></script>
+<script src="dubs.js"></script>
+<script src="phrases.js"></script>
+<script src="editions.js"></script>
+<script src="packwords.js"></script>
+<script src="locale.js"></script>
+<script src="deals.js"></script>
+<script src="puzzles.js"></script>
+<script src="rehearsals.js"></script>
+<script src="season.js"></script>
+<script src="language.js"></script>
+<script src="lineup.js"></script>
+<script src="quips.js"></script>
+<script src="broadcast.js"></script>
+<script src="impact.js"></script>
+<script src="blimp.js"></script>
+<script src="skyline.js"></script>
+<script src="demolition.js"></script>
+<script src="bruises.js"></script>
+<script src="voltage.js"></script>
+<script src="foil.js"></script>
+<script src="venues.js"></script>
+<script src="cast.js"></script>
+<script src="show.js"></script>
+<script src="cove-controls.js"></script>
+<script src="sideline.js"></script>
+<script src="cut-preview.js"></script>
+<script src="issues.js"></script>
+<script src="elements.js"></script>
+<script src="league.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
