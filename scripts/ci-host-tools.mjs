@@ -16,6 +16,7 @@ const pinnedStableHosts = new Map([
   ["0.1.0-beta.27", "791a766e0bfb9aac1db1726a3faa44a00ccdf5e3"],
   ["0.1.0-beta.28", "d27effff92a8372027256eaaa5b5936a51fe81ea"],
   ["0.1.0-beta.29", "fcfa154244b105fa9d467547e11477b52c9144f9"],
+  ["0.1.0-beta.30", "c481aaef85ab14294143986fc77d9ed787bdd35f"],
 ]);
 
 async function revision(directory, channel) {
@@ -44,6 +45,6 @@ const output = `previous_ref=${pinnedStableHosts.get("0.1.0-beta.15")}\n` +
   `beta18_ref=${pinnedStableHosts.get("0.1.0-beta.18")}\n` +
   `beta20_ref=${pinnedStableHosts.get("0.1.0-beta.20")}\n` +
   `beta21_ref=${pinnedStableHosts.get("0.1.0-beta.21")}\n` +
-  `beta25_ref=${pinnedStableHosts.get("0.1.0-beta.25")}\nbeta26_ref=${pinnedStableHosts.get("0.1.0-beta.26")}\nbeta27_ref=${pinnedStableHosts.get("0.1.0-beta.27")}\nbeta28_ref=${pinnedStableHosts.get("0.1.0-beta.28")}\nbeta29_ref=${pinnedStableHosts.get("0.1.0-beta.29")}\npreview_ref=${preview}\n`;
+  `beta25_ref=${pinnedStableHosts.get("0.1.0-beta.25")}\nbeta26_ref=${pinnedStableHosts.get("0.1.0-beta.26")}\nbeta27_ref=${pinnedStableHosts.get("0.1.0-beta.27")}\nbeta28_ref=${pinnedStableHosts.get("0.1.0-beta.28")}\nbeta29_ref=${pinnedStableHosts.get("0.1.0-beta.29")}\nbeta30_ref=${pinnedStableHosts.get("0.1.0-beta.30")}\npreview_ref=${preview}\n`;
 if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, output);
 else process.stdout.write(output);

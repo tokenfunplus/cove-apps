@@ -8761,6 +8761,44 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "pull",
+        "name": "PULL",
+        "description": "Gather related tabs in a temporary window and return them when done. Requires tab management in both Cove and Ask Cove for Chrome.",
+        "version": "0.5.3",
+        "min_host_version": "0.1.0-beta.30",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.30",
+      "category": "Productivity",
+      "artwork": "pull",
+      "features": [
+        "Pick related Chrome tabs for a single task and move them into a temporary window after review",
+        "Adjust your selection by dragging the ring, searching by title or site, or removing individual cards",
+        "Return open tabs from either window and check which pages have changed since you moved them"
+      ],
+      "sections": [
+        "Connect with Ask Cove for Chrome",
+        "Select related tabs",
+        "Review the move",
+        "Return tabs to the original window"
+      ],
+      "download_url": "/apps/cove/pull/0.5.3.coveapp",
+      "digest": "3e3214c23995fcd84ad5c0a30279f0ea1b23f983764a9243a7618d459f734262",
+      "source_digest": "7333b0f34c5689d07b1e8b591f64f35d9c6aa592e63cf95f381f1b0752725992",
+      "bytes": 5785695,
+      "package_blob_path": "mini-app-packages/cove/pull/0.5.3/3e3214c23995fcd84ad5c0a30279f0ea1b23f983764a9243a7618d459f734262/0.5.3.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "bookshelf",
         "app": "reading-inbox",
         "name": "Reading Inbox",
@@ -14177,6 +14215,10 @@
         "travel",
         "notes-journals",
         "photo-video"
+      ],
+      "cove/pull": [
+        "focus-time",
+        "personal-organization"
       ]
     }
   }
