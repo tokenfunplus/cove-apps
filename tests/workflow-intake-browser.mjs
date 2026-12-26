@@ -60,7 +60,7 @@ async function run(app, version, shared, check) {
 }
 
 try {
-  await run("rowfold","0.11.0","Answer\n\nOffer | Cost\n---|---\nBlue | $43",async (page,db) => {
+  await run("rowfold","0.12.0","Answer\n\nOffer | Cost\n---|---\nBlue | $43",async (page,db) => {
     await page.locator("#incoming td").first().waitFor();
     assert.equal(await page.innerText("#summary"),"1 row · Chat");
     assert.equal(db.prepare("SELECT count(*) AS n FROM collections").get().n, 0);

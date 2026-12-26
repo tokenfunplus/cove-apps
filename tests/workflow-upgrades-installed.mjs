@@ -18,7 +18,7 @@ const home = await mkdtemp(join(tmpdir(), "workflow-upgrades-"));
 const env = { ...process.env, COVE_DATA_DIR: home, COVE_INSECURE_FILE_SECRET_STORE: "1" };
 const cases = [
   ["receipt-ledger", "0.3.0", "0.5.0", {merchant:"Orchard Market", date:"2026-10-16", currency:"USD", amount:"36.40", category:"Groceries"}],
-  ["rowfold", "0.9.5", "0.11.0", {title:"Autumn book fair"}],
+  ["rowfold", "0.11.0", "0.12.0", {title:"Autumn book fair"}],
   ["recipe-prep", "0.1.1", "0.3.0", {title:"Garden salad", ingredients:"Cucumber | 1 | piece", steps:"Slice and serve."}],
   ["product-image-studio", "0.1.1", "0.4.0", {title:"Amber bottle", facts:"Made of glass."}],
   ["interview-notes", "0.1.1", "0.4.0", {title:"Bakers", transcript:"We start at dawn.", notes:"Morning shift."}],
@@ -116,9 +116,9 @@ async function upgrade([app, old, next, data]) {
   const id = await install(app, old);
   const before = await open(id);
   step = "save in " + app + " " + old;
-  await frame.locator(app === "rowfold" ? "#tour-dismiss" : "#save:enabled").waitFor();
+  await frame.locator(app === "rowfold" ? "#starter-demo:enabled" : "#save:enabled").waitFor();
   await shot(app + "-before");
-  if (app === "rowfold") await frame.click("#tour-dismiss");
+  if (app === "rowfold") await frame.click("#starter-demo");
   await save(data);
   await before.close();
   await install(app, next, id);
@@ -126,6 +126,13 @@ async function upgrade([app, old, next, data]) {
   step = "verify retained data for " + app;
   if (app === "rowfold") {
     await frame.waitForFunction(title => document.querySelector("#title").value === title, data.title);
+    await frame.click("#import");
+    assert.equal(await frame.isDisabled("#web-guide"), true);
+    await frame.click("#cancel");
+    await frame.click("#web-guide");
+    await frame.locator("#setup[open] #open-setup").waitFor();
+    await frame.click("#setup-close");
+    assert.equal(await frame.inputValue("#title"), data.title);
     await frame.click("#import");
     await frame.fill("#paste", "Details\n\n|City|Fare|\n|---|---:|\n|East|$12|\n\nOr\n\nName | Price\n--- | ---\nNorth | $29\nSouth | $41");
     await frame.click("#preview");
@@ -155,7 +162,37 @@ async function upgrade([app, old, next, data]) {
     const extra = await open(await install(app, next));
     await frame.locator("#starter-paste:enabled").waitFor();
     await shot("rowfold");
-    await extra.setViewportSize({ width: 320, height: 870 });
+    step = "pairing instructions and practice without a live session";
+    await frame.click("#starter-paste");
+    await frame.fill("#paste", "A discarded list");
+    await frame.click("#cancel");
+    await frame.click("#starter-pair");
+    assert.equal(await frame.locator("#setup input").count(), 0);
+    await frame.locator("#open-setup").waitFor();
+    await frame.click("#setup-demo");
+    await frame.click("#tour-rows .book-title");
+    await frame.click("#tour-rows .cost");
+    assert.equal(await frame.locator("#tour-sheet .sheet-line").count(), 3);
+    await frame.click("#tour-send");
+    assert.match(await frame.locator("#tour-sheet .sheet-line").first().innerText(), /Quiet Cities/);
+    await frame.locator("#tour-sheet button").first().click();
+    assert.equal(await frame.locator("#tour-rows [aria-pressed=true] .book-title").innerText(), "Quiet Cities");
+    await frame.click("#tour-dismiss");
+    await frame.click("#starter-paste");
+    await frame.fill("#paste", "List kept while practicing");
+    await frame.click("#import");
+    await frame.click("#starter-tour");
+    await frame.click("#tour-rows .book-title");
+    await frame.click("#tour-rows .cost");
+    await frame.click("#tour-send");
+    await frame.click("#tour-use");
+    await frame.click("#import");
+    assert.equal(await frame.inputValue("#paste"), "List kept while practicing");
+    await frame.click("#cancel");
+    await extra.close();
+    const narrow = await open(await install(app, next));
+    await frame.locator("#starter-tour:enabled").waitFor();
+    await narrow.setViewportSize({ width: 320, height: 870 });
     await frame.waitForFunction(() => innerWidth <= 320);
     assert.ok(await frame.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     await frame.click("#starter-paste");
@@ -163,7 +200,7 @@ async function upgrade([app, old, next, data]) {
     await frame.click("#preview");
     await frame.locator("#incoming td").first().waitFor();
     assert.ok(await frame.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-    await extra.close();
+    await narrow.close();
     await page.close();
     return;
   }
