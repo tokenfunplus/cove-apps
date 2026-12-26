@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Ding’s Diner</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cove-controls.css">
+  <script src="/cove-sdk.js"></script>
+  <script defer src="core.js"></script>
+  <script defer src="store.js"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="memories.js"></script>
+  <script defer src="order.js"></script>
+  <script defer src="japan.js"></script>
+  <script defer src="west.js"></script>
+  <script defer src="counter.js"></script>
+  <script defer src="specials.js"></script>
+  <script defer src="extras.js"></script>
+  <script defer src="stage.js"></script>
+  <script defer src="cues.js"></script>
+  <script defer src="radio.js"></script>
+  <script defer src="sides.js"></script>
+  <script defer src="mains.js"></script>
+  <script defer src="smalls.js"></script>
+  <script defer src="world.js"></script>
+  <script defer src="plates.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="cove-controls.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="defs" width="0" height="0">
+    <defs>
+      <filter id="ink" x="-12%" y="-12%" width="124%" height="124%">
+        <feTurbulence type="fractalNoise" baseFrequency=".092" numOctaves="3" result="grain" seed="12"/>
+        <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.6" xChannelSelector="R" yChannelSelector="B"/>
+      </filter>
+      <symbol id="swoop" viewBox="0 0 260 24">
+        <path fill="currentColor" d="M3 23C-1 21 1 17 10 14C44 3 117 1 164 2C205 2 256 7 258 14Q261 22 248 21C176 7 65 7 9 22L24 16Z"/>
+      </symbol>
+    </defs>
+  </svg>
+  <main id="diner">
+    <header>
+      <h1>Ding’s Diner<svg viewBox="0 0 44 44"><path d="M19 0L23 15L36 3L28 18L44 19L29 23L40 36L24 28L23 44L19 28L7 39L14 24L0 23L15 19L4 8L20 15Z"/></svg></h1>
+      <div class="when"><button id="target" data-act="target"></button><button id="focusKey" data-act="focus" hidden></button></div>
+      <div id="tools"></div>
+    </header>
+    <section id="scene">
+      <button id="performance" data-act="play" aria-label="Play Ding’s scene">
+        <canvas id="stage" aria-hidden="true"></canvas>
+      </button>
+      <div id="order">
+        <div class="paper">
+          <div class="ticket">
+            <div id="headline"></div>
+            <div id="slip" hidden></div>
+            <div id="rows"></div>
+            <div id="add"></div>
+          </div>
+        </div>
+        <div class="rail" aria-hidden="true"><i></i></div>
+      </div>
+    </section>
+    <section id="control">
+      <span class="bolt"></span><span class="bolt"></span><span class="bolt"></span><span class="bolt"></span>
+      <button id="next" data-act="info"></button>
+      <div id="actions"></div>
+      <button id="alertMode" data-act="bellStatus" hidden></button>
+    </section>
+    <div id="notice" hidden></div>
+  </main>
+  <div role="status" class="sr" id="voice"></div>
+  <dialog aria-labelledby="title">
+    <div class="sheet">
+      <div class="bar">
+        <h2 id="title"></h2>
+        <button id="close" data-act="close" aria-label="Close"></button>
+      </div>
+      <button id="checkpoint" hidden data-act="close"></button>
+      <div id="content"></div>
+      <div id="error" role="alert"></div>
+    </div>
+  </dialog>
+  <noscript>Enable JavaScript to plan a dinner.</noscript>
+</body>
+</html>

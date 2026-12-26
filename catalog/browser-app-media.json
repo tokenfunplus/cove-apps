@@ -4791,6 +4791,74 @@
           "bytes": 19334881
         }
       }
+    },
+    "cove/dings-diner": {
+      "screenshots": {
+        "0.1.1": [
+          {
+            "path": "/mini-apps/cove/dings-diner/0.1.1/dinner-0c5c39dec385.webp",
+            "width": 2560,
+            "height": 1440,
+            "alt": "Ding and a dancing bok choy beside a dinner ticket for rice, tomato and eggs, and greens.",
+            "caption": "Three dishes, one dinner time",
+            "sha256": "0c5c39dec3855c8030889f584c5afc395767efb317304c1db61e5de31bd69c72",
+            "bytes": 718984
+          },
+          {
+            "path": "/mini-apps/cove/dings-diner/0.1.1/menu-91c46d5e60de.webp",
+            "width": 2560,
+            "height": 1440,
+            "alt": "Illustrated dishes from different cuisines appear together in a single order.",
+            "caption": "Mix your own menu",
+            "sha256": "91c46d5e60de4fff8f46c7d46bc18264f848580d02b6875137534c350b92b97b",
+            "bytes": 295594
+          },
+          {
+            "path": "/mini-apps/cove/dings-diner/0.1.1/timer-f147b6365391.webp",
+            "width": 2560,
+            "height": 1440,
+            "alt": "A large countdown shows the next dish to check and a button to give it another minute.",
+            "caption": "See the next step from across the kitchen",
+            "sha256": "f147b636539117496531311b6a5b997d1a9550ec52b3f82d8989afe33cfea37f",
+            "bytes": 677568
+          },
+          {
+            "path": "/mini-apps/cove/dings-diner/0.1.1/jukebox-d01b13aaa700.webp",
+            "width": 2560,
+            "height": 1440,
+            "alt": "The jukebox offers five records, from brass swing to late-night sax.",
+            "caption": "Pick the soundtrack for tonight",
+            "sha256": "d01b13aaa700b8974c222317c403f60b7fa752e006078b50798661a536911d9f",
+            "bytes": 256054
+          },
+          {
+            "path": "/mini-apps/cove/dings-diner/0.1.1/curtain-839b2b2c8a12.webp",
+            "width": 2560,
+            "height": 1440,
+            "alt": "Confetti falls over the animated kitchen after the cook confirms that dinner is ready.",
+            "caption": "Dinner is served!",
+            "sha256": "839b2b2c8a12a8da3e77fd24d3d4f98ed9944b3bf83f6c1e37b8f4d2914970cd",
+            "bytes": 726154
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/dings-diner/0.1.1/diner-928302136be0.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "Ding’s Diner in vintage lettering beside a golden service bell and a dancing bok choy in a sunset kitchen.",
+        "sha256": "928302136be0b1df47d4514af628d8294b59d5942dc3a768e3a2e374a743bd2a",
+        "bytes": 647650
+      },
+      "videos": {
+        "0.1.1": {
+          "path": "/mini-apps/cove/dings-diner/0.1.1/showtime-0e6128ee0dae.mp4",
+          "alt": "Ding and the kitchen band dance as dinner moves from a three-dish ticket to a countdown and a confetti finale.",
+          "caption": "From the first sizzle to the dinner bell",
+          "sha256": "0e6128ee0daec5e028b06dcc06b518262d4a2024385d0f7736070ba5652b8b52",
+          "bytes": 10215215
+        }
+      }
     }
   }
 }
