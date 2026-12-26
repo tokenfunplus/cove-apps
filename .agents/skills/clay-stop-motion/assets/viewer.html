@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Clay Stop Motion Studio</title>
+<style>
+:root{color-scheme:light;--paper:#fff6e3;--ink:#412b22;--red:#a13e2a;--green:#315c54;--hair:#d9c7a6;font-family:"Avenir Next",system-ui,sans-serif;color:var(--ink);background:#e6d8bf}
+*{box-sizing:border-box}body{margin:0;padding:clamp(8px,3vh,32px) 10px}main{width:min(100%,980px);margin:auto;border-radius:15px;border:1px solid #c3ac86;padding:clamp(12px,2.4vw,24px);background:var(--paper);box-shadow:0 6px 0 #d8c5a5,0 18px 44px #48231b1a}
+header,nav,.info,.control{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header,.info{justify-content:space-between}header{padding:0 1px 16px}
+b,small{font-size:12px;font-weight:750;letter-spacing:.13em}b{color:var(--red)}small{font-variant-numeric:tabular-nums;letter-spacing:.06em;color:var(--green)}
+h1{font:750 clamp(21px,3vw,31px)/1.2 Georgia,"Songti SC",serif;margin:4px 0 0;overflow-wrap:anywhere}
+#frame{position:relative;overflow:hidden;border-radius:9px;background:#d3bfa2;box-shadow:0 2px 2px #412b2233}
+img{display:block;width:100%;height:auto}
+#caption{position:absolute;text-align:center;bottom:5%;left:3%;right:3%;font:900 clamp(14px,2.7vw,27px)/1.3 Georgia,"Songti SC",serif;color:#ffefd1;-webkit-text-stroke:.18em #371b12;paint-order:stroke fill;text-shadow:0 3px 2px #32160d;pointer-events:none}
+.info{font-weight:650;padding:14px 0 8px;font-size:15px;font-variant-numeric:tabular-nums}
+#label{overflow-wrap:anywhere}#pos{font-family:ui-monospace,monospace;font-size:13px;color:var(--green)}
+#strip{display:flex;gap:0;height:16px}#strip i{background:#d9c9ab;min-width:0;border-radius:2px;box-shadow:inset -1px 0 var(--paper)}
+#strip i[data-hit]{background:#db9964}#strip i[data-current]{background:var(--red)}
+input[type=range]{width:100%;margin:0;accent-color:var(--green);cursor:pointer;min-height:32px}
+nav{padding-top:10px;border-top:1px dashed var(--hair);justify-content:space-between}
+button{line-height:1.2;font-family:inherit;font-size:14px;font-weight:680;min-height:43px;padding:8px 14px;border-radius:11px 9px 12px 8px;border:1px solid #9e845c;box-shadow:0 2px #a18b69;background:#f3e2c5;color:var(--ink);cursor:pointer}
+button:active{transform:translateY(1px)}button:hover{filter:brightness(1.05)}button:disabled{opacity:.54;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #bd6330;outline-offset:3px}
+#play{color:var(--paper);background:var(--red);border-color:#6b2f22;box-shadow:0 2px #682d20;min-width:7.6em}#end{color:var(--paper);background:var(--green);border-color:#29443b;box-shadow:0 2px #233d34}
+#status{font-size:13px;line-height:1.45;color:#714d37;margin:14px 0 0;min-height:1.45em}
+@media(max-width:560px){header{padding-bottom:10px}nav{gap:8px}.control{flex:1}.control button{flex:1;min-width:max-content;white-space:nowrap}#play{min-width:max-content}.info{font-size:13px}b,small{font-size:10px}#caption{font-size:clamp(12px,3.7vw,17px)}button{padding:8px 10px;font-size:13px}}
+</style>
+</head><body><main>
+<header><div><b>CLAY STOP MOTION STUDIO</b><h1></h1></div><small id="clock"></small></header>
+<div id="frame"><img alt=""><div id="caption"></div></div>
+<div class="info"><span id="label"></span><span id="pos"></span></div>
+<div id="strip" aria-hidden="true"></div><input type="range" min="1" step="1" id="seek" disabled>
+<nav>
+<div class="control"><button id="play" disabled></button><button id="end" disabled></button></div>
+<div class="control"><button id="prev" disabled></button><button id="next" disabled></button><button id="reset" disabled></button></div>
+</nav>
+<p id="status" role="status"></p></main>
+<script>
+/*PLAYER*/
+const sheet=/*SHEET*/
+const zh=/[\u3400-\u9fff]/u.test(sheet.title)
+document.documentElement.lang=zh?'zh-Hans':'en'
+const t=(en,cn)=>zh?cn:en
+const $=id=>document.getElementById(id)
+document.title=document.querySelector('h1').textContent=sheet.title
+const {poses, pictures, width, height, fps, ticks}=sheet
+const labels={play:t('Play','播放'),pause:t('Pause','暂停'),resume:t('Resume','继续'),replay:t('Replay','重播'),prev:t('Previous','上一格'),next:t('Next','下一格'),reset:t('Reset','复位'),end:t('Skip to end','直接看结果')}
+for(const id of ['play','prev','next','reset','end'])$(id).textContent=labels[id]
+$('clock').textContent=poses.length+t(' poses',' 个姿势')+'  ·  '+fps+' fps  ·  '+(ticks/fps).toFixed(2)+' s'
+$('seek').max=ticks
+$('seek').setAttribute('aria-label',t('Exposure','逐格查看'))
+const image=document.querySelector('img')
+image.width=width;image.height=height;image.alt=sheet.description||sheet.title
+const starts=[],bars=[]
+let total=0,at=0,loaded=false,mode='ready'
+poses.forEach((pose,i)=>{
+  starts.push(total)
+  const bar=document.createElement('i')
+  bar.style.flexGrow=pose.hold
+  if(pose.contact)bar.dataset.hit=''
+  bars.push(bar);$('strip').append(bar)
+  total+=pose.hold
+})
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+function render(tick) {
+  at=Math.max(0,Math.min(ticks-1,tick))
+  let i=starts.length-1
+  while(i>0&&starts[i]>at)i--
+  const pose=poses[i]
+  if(image.dataset.index!==String(pose.image)){
+    image.src=pictures[pose.image]
+    image.dataset.index=String(pose.image)
+  }
+  $('caption').textContent=pose.caption||''
+  $('label').textContent=pose.label||t('Pose ','姿势 ')+(i+1)
+  $('pos').textContent=(at+1)+' / '+ticks+'  ·  '+t('Hold ','停 ')+pose.hold+t('',' 格')
+  $('seek').value=at+1
+  $('seek').setAttribute('aria-valuetext',$('pos').textContent)
+  bars.forEach((b,j)=>b.toggleAttribute('data-current',i===j))
+}
+function setMode(next) {
+  mode=next
+  $('play').textContent=labels[mode==='running'?'pause':mode==='paused'?'resume':mode==='end'?'replay':'play']
+  $('status').textContent=reduced.matches?t('Reduced motion. Step through manually or jump to the result.','已减少动态效果。可逐格查看或直接看结果。'):t('Step through the strip to inspect contact and follow-through.','橙色标出接触点。拖动时间轴可逐格检查动作。')
+  $('play').disabled=!loaded||reduced.matches
+}
+const player=createClayPlayer({fps,draw:pose=>render(pose.tick)})
+function seek(tick) {
+  if(!loaded)return
+  player.stop()
+  render(tick)
+  setMode(at===0?'ready':at>=ticks-1?'end':'paused')
+}
+function play() {
+  if(!loaded||reduced.matches||document.hidden)return
+  if(mode==='running'){player.stop();setMode('paused');return}
+  const from=mode==='end'?0:at
+  const todo=[]
+  poses.forEach((pose,i)=>{
+    const start=starts[i],end=start+pose.hold
+    if(end<=from)return
+    // Give short sheets live exposure counts even while the puppet holds still.
+    if(ticks>3600)todo.push({...pose,tick:Math.max(start,from),hold:end-Math.max(start,from)})
+    else for(let tick=Math.max(start,from);tick<end;tick++)todo.push({tick,hold:1,contact:pose.contact&&tick===start})
+  })
+  setMode('running')
+  player.play(todo,()=>seek(ticks-1))
+}
+$('play').onclick=play
+$('end').onclick=()=>seek(ticks-1)
+$('reset').onclick=()=>seek(0)
+$('next').onclick=()=>seek(at+1)
+$('prev').onclick=()=>seek(at-1)
+$('seek').oninput=e=>seek(+e.target.value-1)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&player.playing)seek(at)})
+reduced.addEventListener('change',()=>{if(loaded)seek(at)})
+addEventListener('pagehide',()=>{player.stop();if(loaded)seek(at)})
+$('status').textContent=t('Preparing poses…','正在准备姿势…')
+const preloaded=pictures.map(source=>{const img=new Image();img.src=source;return img})
+Promise.all(preloaded.map(img=>img.decode())).then(()=>{
+  if(preloaded.some(img=>img.naturalWidth!==width||img.naturalHeight!==height))throw Error('dimensions')
+  loaded=true
+  for(const el of document.querySelectorAll('button,input'))el.disabled=false
+  seek(0)
+}).catch(()=>{$('status').textContent=t('A pose could not be decoded. Check the images.','有姿势无法解码，请检查源图。')})
+</script></body></html>

@@ -1,0 +1,117 @@
+{
+  "title": "雨蛙气象台",
+  "description": "戴黄雨帽的青蛙播报员犹豫了一会儿，伸手按下红色按钮。指针晃了晃，指向雨云。",
+  "fps": 12,
+  "poses": [
+    {
+      "src": "frames/pose-00.png",
+      "hold": 7,
+      "label": "值班中，等一朵云"
+    },
+    {
+      "src": "frames/pose-01.png",
+      "hold": 4,
+      "label": "先瞟一眼按钮"
+    },
+    {
+      "src": "frames/pose-02.png",
+      "hold": 3,
+      "label": "偏头，量好距离"
+    },
+    {
+      "src": "frames/pose-03.png",
+      "hold": 2,
+      "label": "眨眼"
+    },
+    {
+      "src": "frames/pose-04.png",
+      "hold": 2,
+      "label": "松开指尖"
+    },
+    {
+      "src": "frames/pose-05.png",
+      "hold": 1,
+      "label": "抬腕"
+    },
+    {
+      "src": "frames/pose-06.png",
+      "hold": 4,
+      "label": "悬停，犹豫半拍"
+    },
+    {
+      "src": "frames/pose-07.png",
+      "hold": 1,
+      "label": "落掌"
+    },
+    {
+      "src": "frames/pose-08.png",
+      "hold": 1,
+      "label": "快要碰到按钮"
+    },
+    {
+      "src": "frames/pose-09.png",
+      "hold": 1,
+      "label": "指尖先碰到按钮",
+      "contact": true
+    },
+    {
+      "src": "frames/pose-10.png",
+      "hold": 1,
+      "label": "按钮到底"
+    },
+    {
+      "src": "frames/pose-11.png",
+      "hold": 1,
+      "label": "帽檐晚一格落下"
+    },
+    {
+      "src": "frames/pose-12.png",
+      "hold": 2,
+      "label": "指针摆过头"
+    },
+    {
+      "src": "frames/pose-13.png",
+      "hold": 2,
+      "label": "睁眼"
+    },
+    {
+      "src": "frames/pose-14.png",
+      "hold": 1,
+      "label": "弹簧回升"
+    },
+    {
+      "src": "frames/pose-15.png",
+      "hold": 1,
+      "label": "指针回摆"
+    },
+    {
+      "src": "frames/pose-16.png",
+      "hold": 2,
+      "label": "看表"
+    },
+    {
+      "src": "frames/pose-17.png",
+      "hold": 5,
+      "label": "哦，又是雨天",
+      "caption": "「您来晚啦。晴天刚走。」"
+    },
+    {
+      "src": "frames/pose-18.png",
+      "hold": 2,
+      "label": "眨一次眼",
+      "caption": "「您来晚啦。晴天刚走。」"
+    },
+    {
+      "src": "frames/pose-19.png",
+      "hold": 3,
+      "label": "抬眼望你",
+      "caption": "「您来晚啦。晴天刚走。」"
+    },
+    {
+      "src": "frames/pose-20.png",
+      "hold": 17,
+      "label": "播报完毕",
+      "caption": "「您来晚啦。晴天刚走。」"
+    }
+  ]
+}
