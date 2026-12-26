@@ -1,0 +1,45 @@
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#edeee6;--paper:#fffdf4;--ink:#203c31;--muted:#576354;--edge:#d4d8c8;--bar:#357352;--spice:#ad452d;--wash:#f8e6ca;--green:#295b40}
+:root[data-cove-theme=dark]{color-scheme:dark;--bg:#161f1b;--paper:#222e26;--ink:#f1f2e2;--muted:#c4cab9;--edge:#46564a;--bar:#97c4a4;--spice:#f29b7c;--wash:#453427}
+body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.5 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:clamp(12px,3.2vw,35px)}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+h1,h2,h3,p{margin:0}
+header,header div,.row,.buttons,.check,#list{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,.row{justify-content:space-between}header{margin-bottom:18px}
+h1{font-size:clamp(21px,4vw,29px);letter-spacing:-.055em}
+h2{font-size:21px;letter-spacing:-.04em}
+h3{font-size:22px;line-height:1.25;overflow-wrap:anywhere;margin:10px 0}
+small,.legend,.key{font:12px/1.55 ui-monospace,monospace}
+small{letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+p{margin:9px 0 15px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+button,input,textarea{font:inherit;color:inherit;min-width:0;max-width:100%;border:1px solid var(--edge);background:var(--paper);padding:10px;border-radius:9px}
+button{cursor:pointer;font-size:13px;font-weight:570;overflow-wrap:anywhere}
+button:hover{border-color:var(--bar)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--spice);outline-offset:2px}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,1fr);gap:clamp(18px,3.5vw,40px);align-items:start}
+.paper{background:var(--paper);padding:clamp(14px,2.9vw,28px);box-shadow:0 3px 11px #28271112;border-radius:4px;position:relative}
+.paper:after{content:"";position:absolute;bottom:0;left:0;right:0;height:8px;background:linear-gradient(45deg,var(--bg) 5px,transparent 0),linear-gradient(-45deg,var(--bg) 5px,transparent 0);background-size:14px 8px}
+#headline{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.065em;margin-top:13px;line-height:1.12;overflow-wrap:anywhere}
+#plot{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;align-items:stretch;border-bottom:1px dashed var(--ink)}
+#plot button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font:12px/1.4 ui-monospace,monospace;gap:7px;background:transparent;border-color:transparent;padding:9px 1px;margin-bottom:5px}
+#plot button[aria-pressed=true]{background:var(--wash);border-color:var(--spice)}
+.bar{height:142px;display:flex;align-items:end;width:65%;min-width:10px}
+.bar i{display:block;width:100%;background:var(--bar);border-radius:4px 4px 0 0}
+#plot button:nth-child(-n+2) i{background:var(--spice)}
+.bar.empty i{height:100%;border:1px dashed var(--muted);background:none!important}
+.legend{display:grid;grid-template-columns:1fr 2fr;gap:4px;padding-top:10px;text-align:center}
+.legend span{border-top:3px solid var(--bar);padding-top:5px}.legend span:first-child{border-color:var(--spice)}
+.key{font-size:11px}.slip{border-top:1px dashed var(--ink);padding:18px 0 9px}
+label{display:block;margin:12px 0;font-size:12px;color:var(--muted);font-weight:590}
+label input:not([type=checkbox]),textarea{display:block;width:100%;font-size:14px;font-weight:450;color:var(--ink);margin-top:5px}
+.check{font-size:13px}.check input{margin:0;accent-color:var(--green);width:16px;height:16px}
+#statusButtons{display:flex;gap:6px;flex-wrap:wrap}#statusButtons button{font-size:12px}
+#statusButtons button[aria-pressed=true],.primary{background:var(--green);color:white;border-color:var(--green)}
+#access,#validation,#status{color:var(--spice)}
+.records{border-top:1px solid var(--edge);margin-top:22px;padding-top:20px}#list{margin-top:12px;color:var(--muted)}
+#status:not(:empty){background:var(--paper);border:1px solid var(--edge);border-radius:8px;position:sticky;bottom:8px;padding:11px}
+@media(max-width:745px){.layout{grid-template-columns:1fr}.bar{height:100px}}
+@media(max-width:380px){#sample{font-size:12px;padding:6px}header img{width:31px;height:31px}.legend{font-size:11px}}
+small{overflow-wrap:anywhere;max-width:100%}

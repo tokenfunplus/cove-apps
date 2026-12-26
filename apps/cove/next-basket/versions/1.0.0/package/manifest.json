@@ -1,0 +1,57 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "next-basket",
+  "name": "Next Basket",
+  "description": "Track six weeks of unused food in grams and pick one change for your next shop.",
+  "version": "1.0.0",
+  "min_host_version": "0.1.0-beta.28",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "chat.attach",
+    "speech.record",
+    "files.save"
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "accepts": [
+      "text/plain"
+    ],
+    "suggestFor": [
+      "Track how many leafy greens went unused.",
+      "Plan one change for my next grocery shop."
+    ]
+  },
+  "actions": [
+    {
+      "name": "saved.review",
+      "description": "Choose a shopping decision and six weekly totals",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "library.resume",
+      "description": "Show one short summary of the latest saved shopping decision",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "saved.review",
+    "fields": [
+      {
+        "name": "content",
+        "description": "One food category, six weekly totals and a reviewed shopping change."
+      }
+    ]
+  }
+}

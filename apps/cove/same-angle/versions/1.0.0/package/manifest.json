@@ -1,0 +1,18 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "same-angle",
+  "name": "Same Angle",
+  "description": "Pair two dated photos of a room detail, align repeat shots and export a condition sheet with missing spots.",
+  "version": "1.0.0",
+  "min_host_version": "0.1.0-beta.28",
+  "entry": "index.html",
+  "icon": "icon.svg",
+  "capabilities": ["camera.capture", "files.save", "chat.attach"],
+  "views": { "page": "index.html", "panel": "index.html", "suggestFor": ["Compare move-in and move-out photos.", "Make a room condition sheet."] },
+  "actions": [
+    {"name":"spot.review","description":"Review one saved spot with its dates and observation. No photographs.","inputSchema":{"type":"object","properties":{},"additionalProperties":false}},
+    {"name":"library.resume","description":"Show the last saved room and review count. No photographs or notes.","inputSchema":{"type":"object","properties":{},"additionalProperties":false}}
+  ],
+  "assistant": {"guide":"agent.md","contextAction":"spot.review","fields":[{"name":"content","description":"One spot, the dates supplied by the observer and their note and decision."}]}
+}

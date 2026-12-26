@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Petal Press</title>
+  <script src="/cove-sdk.js"></script><link rel="stylesheet" href="style.css">
+</head><body>
+<main>
+  <header><h1>Petal Press</h1><span>A flowering journal</span></header>
+  <fieldset id="controls" disabled>
+    <section class="spread">
+      <div>
+        <canvas id="print" width="1200" height="850" aria-label="Illustrated flowering card"></canvas>
+        <p id="alt" class="caption"></p>
+        <div class="toolbar">
+          <button id="export" class="primary" data-method="media.export" hidden>Export card PNG</button>
+          <button id="share" data-method="ui.reviewContext" hidden>Review in Chat</button>
+        </div>
+      </div>
+      <div class="reference">
+        <h2>Tokyo in bloom</h2>
+        <p>First flowering to full bloom, 2016–2025</p>
+        <div class="scale"><span>Mar 14</span><span>Mar 24</span><span>Apr 4</span></div>
+        <div id="years" role="group" aria-label="Choose a reference year"></div>
+        <p>Median interval · 7.5 days<br>First flowering varied by 15 days.</p>
+        <p class="source">Source · Japan Meteorological Agency, Tokyo Somei-yoshino, 2026 bulletins.</p>
+      </div>
+    </section>
+    <div class="spread lower">
+      <section id="editor">
+        <h2>Record a visit</h2>
+        <p>Use the same nickname when you return. Pick one observation per tree per day.</p>
+        <div class="fields">
+          <label>Tree nickname<input id="tree" placeholder="By the bridge" maxlength="40" autocomplete="off"></label>
+          <label>Observed on<input id="date" type="date"></label>
+        </div>
+        <div id="stages" role="group" aria-label="What did you see?"></div>
+        <label>Field note · optional<textarea id="note" maxlength="600" rows="3" placeholder="How many flowers were open?"></textarea></label>
+        <div class="toolbar">
+          <button id="camera" data-method="camera.capture" hidden>Share a photo</button>
+          <button id="cut" data-method="local.cutout" hidden>Press a blossom</button>
+          <button id="discard" hidden>Discard photo</button>
+        </div>
+        <div class="draft"><img id="preview" hidden alt="Photo for the new visit"><p id="photoInfo">Photos are optional. Confirm the date yourself.</p></div>
+        <p id="access" hidden></p>
+        <p id="validation"></p>
+        <button class="primary" id="save">Save visit to Mac</button>
+      </section>
+      <section>
+        <div class="toolbar"><h2>Your visits</h2><button id="refresh">Refresh</button></div>
+        <div id="trees"></div>
+        <div id="visits"></div>
+        <p>Intervals measure the time between sightings. Flowering may have changed between visits.</p>
+        <p class="source">Export photos separately. A database backup omits media. Only the latest 100 journal entries appear here.</p>
+      </section>
+    </div>
+  </fieldset>
+  <p id="status" role="status">Opening your journal…</p>
+</main>
+<script src="schema.js"></script><script src="tokyo.js"></script><script src="seasons.js"></script>
+<script src="illustration.js"></script><script src="host.js"></script><script src="main.js"></script>
+</body></html>

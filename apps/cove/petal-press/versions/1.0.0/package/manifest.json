@@ -1,0 +1,58 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "petal-press",
+  "name": "Petal Press",
+  "description": "Record seasonal visits to a favorite tree and print your observations alongside a decade of Tokyo cherry blossom records.",
+  "version": "1.0.0",
+  "min_host_version": "0.1.0-beta.28",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "camera.capture",
+    "local.cutout",
+    "files.save",
+    "chat.attach"
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "suggestFor": [
+      "Make a dated cherry blossom card.",
+      "Compare my flowering observations with a reference year."
+    ],
+    "accepts": [
+      "text/plain"
+    ]
+  },
+  "actions": [
+    {
+      "name": "saved.review",
+      "description": "Choose dated observations and their elapsed time, without photos or notes",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "library.resume",
+      "description": "Show a short summary of the latest saved record",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "saved.review",
+    "fields": [
+      {
+        "name": "content",
+        "description": "Choose dated observations and their elapsed time, without photos or notes"
+      }
+    ]
+  }
+}

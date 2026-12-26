@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cue Room</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="/cove-sdk.js"></script>
+  <script defer src="core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><img alt="" src="icon.svg" width="38" height="38">Cue Room</h1>
+      <div class="row"><select id="clips" aria-label="Open saved clip"><option>Choose a clip</option></select>
+        <button id="new">New clip</button><button class="solid" id="save">Save on Mac</button></div>
+    </header>
+    <div id="notice" role="status">Connecting to Cove…</div>
+    <fieldset id="studio" disabled>
+      <section class="source">
+        <label>Clip name<input maxlength="80" id="title"></label>
+        <div class="row">
+          <button id="demo">Try example</button>
+          <button id="clean" hidden>Clean up audio</button>
+          <button id="segments" class="outline" hidden>Find speech</button>
+        </div>
+      </section>
+      <p id="inputhelp">Type a line below or review a clip in Cove. Use recordings you have permission to edit. Up to 5 minutes and 16 MiB.</p>
+      <div class="row" id="playback" hidden>
+        <audio id="wave" controls></audio>
+        <button id="play">Play cue</button><button id="clear">Clear audio</button>
+      </div>
+      <div class="deck">
+        <div class="stage">
+          <div class="monitor">
+            <div class="row monitor-label"><span id="elapsed"></span><span id="cueIndex"></span></div>
+            <div id="caption"></div>
+            <div class="row playback"><strong id="speed"></strong><span id="duration"></span></div>
+          </div>
+          <div id="timeline" aria-label="Cue timeline"></div>
+          <div class="row summary"><span id="range"></span><span id="stats"></span></div>
+          <div class="row controls"><button id="back">← Previous</button><button id="next">Next →</button><button id="add">+ Cue</button><button id="remove">Remove</button></div>
+          <label class="threshold">English speed warning <input type="number" min="1" max="100" id="threshold"> characters/s</label>
+          <p>Spaces and punctuation count. This estimate excludes line breaks. Listen for names, speaker changes and meaningful sounds.</p>
+        </div>
+        <section class="edit">
+          <div class="row"><h2>Edit cue</h2><span id="progress"></span></div>
+          <div class="fields">
+            <label>In · seconds<input type="number" id="start" min="0" max="300" step=".1"></label>
+            <label>Out · seconds<input type="number" id="end" min="0" max="300" step=".1"></label>
+          </div>
+          <div class="row increments"><button id="fit">Extend to fit</button><button id="minus">−100 ms</button><button id="plus">+100 ms</button></div>
+          <div class="transcript"><small>Original transcript</small><div id="original"></div></div>
+          <label>Subtitle<textarea id="text" rows="3" maxlength="4096" placeholder="Enter the words or a sound cue…"></textarea></label>
+          <div class="row"><button id="split">Split at cursor</button><label class="check"><input type="checkbox" id="review"> Reviewed</label></div>
+          <p id="warning" role="status"></p>
+        </section>
+      </div>
+      <section class="handoff">
+        <div class="row">
+          <h2>Timing sheet</h2>
+          <button id="preview">View WebVTT</button><button id="vtt" hidden>Captions.txt</button><button id="csv" hidden>Timing.csv</button>
+          <button id="chat" hidden>Review in Chat</button>
+        </div>
+        <textarea id="output" hidden rows="7" readonly aria-label="WebVTT text"></textarea>
+        <p id="exportHelp"></p>
+      </section>
+    </fieldset>
+  </main>
+</body>
+</html>

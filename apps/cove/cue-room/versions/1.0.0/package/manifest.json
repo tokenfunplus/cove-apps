@@ -1,0 +1,18 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "cue-room",
+  "name": "Cue Room",
+  "description": "Edit short captions against a timeline, check reading speed and export a WebVTT text sheet.",
+  "version": "1.0.0",
+  "min_host_version": "0.1.0-beta.28",
+  "entry": "index.html",
+  "icon": "icon.svg",
+  "capabilities": ["local.segments", "local.denoise", "files.save", "chat.attach"],
+  "views": { "page": "index.html", "panel": "index.html", "accepts": ["text/plain"], "suggestFor": ["Check my subtitle timing.", "Review captions for a short lesson."] },
+  "actions": [
+    {"name":"cue.review","description":"Review the selected saved caption with its timing. No audio.","inputSchema":{"type":"object","properties":{},"additionalProperties":false}},
+    {"name":"library.resume","description":"Show the most recent saved caption count and review progress.","inputSchema":{"type":"object","properties":{},"additionalProperties":false}}
+  ],
+  "assistant": { "guide": "agent.md", "contextAction": "cue.review", "fields": [{"name":"content","description":"One saved caption, time range and estimated English reading speed."}] }
+}
