@@ -1,0 +1,92 @@
+/* Local pivots stay in the coordinate space of the two original drawings. */
+#reader,[data-mode=receive] #letter {opacity:0}
+[data-mode=receive] #reader {opacity:1}
+#head {transform-origin:219px 403px}
+#capTip {transform-origin:224px 251px}
+#peep {transform:scaleY(0);transform-origin:310px 314px}
+#eyelid {transform:scaleY(0);transform-origin:384px 316px}
+#reader {transform-origin:183px 566px}
+#letter {transform-origin:153px 550px}
+#stick {transform-origin:64px 254px}
+#handleGlare {transform-origin:50px 67px}
+@media (prefers-reduced-motion:no-preference) {
+  :root:not([data-motion=off]) {
+    #peep {transition:transform .14s ease-out}
+    .gaze,#head {transition:transform .19s ease-out}
+    .looking #peep {transform:scaleY(1)}
+    .looking #head {transform:translate(0,2px) rotate(1.5deg)}
+    .looking .gaze {transform:translateY(3px)}
+    #lever:not(.drag) #stick {transition:transform .14s ease-out}
+    #lever:hover #stick {transform:translateY(2px) rotate(1deg)}
+    #lever:active #stick {transform:translateY(9px) rotate(3deg)}
+  }
+}
+
+/* Raised enamel keys. Keep the focus ring clear of the key shadow. */
+.switch {
+  box-shadow:0 2px 0 var(--ink),inset 0 2px 0 #fff,inset 0 -3px 0 #d5ad7a;
+  background:var(--grain),#fff7de;
+  border-color:var(--ink)
+}
+.switch button[aria-pressed=true] {
+  background:var(--grain),linear-gradient(#0048c8,#01369c);
+  box-shadow:inset 0 3px 0 #00184a6e,inset 0 -2px 0 #79a2ff
+}
+.actions .key {
+  --rise:clamp(3px,.38cqw,6px);
+  --ledge:inset 0 2px 0 #fff9,inset 0 calc(-1 * var(--rise)) 0 #51220433;
+  box-shadow:var(--ledge),2px var(--rise) 0 var(--ink);
+  background-image:var(--grain),linear-gradient(126deg,#fff3 20%,transparent 40%);
+}
+.actions .big:enabled,#save[hidden] + #enlarge:enabled,#sentActions #enlarge.reveal {
+  background-color:var(--yellow)
+}
+.actions .big:enabled:hover,#save[hidden] + #enlarge:enabled:hover,#sentActions #enlarge.reveal:hover {
+  background-color:#ffc72d
+}
+.actions .key:enabled:active {box-shadow:inset 0 2px 3px #351b0055,1px 1px var(--ink)}
+.actions .key:focus-visible,.switch button:focus-visible {outline:3px solid white;box-shadow:0 0 0 6px var(--ink);z-index:1}
+.s2,.s3 {transform:rotate(78deg)}
+.s4 {transform:rotate(-14deg)}
+.screw {outline:1px solid #b3ccffbb}
+#machine {
+  --shade:radial-gradient(circle at 1px 1px,#000d433c 1px,transparent 1.3px) 0 0 / 5px 5px;
+}
+.throat {
+  isolation:isolate;overflow:hidden;
+  background:var(--grain),linear-gradient(#075ad3,#003092);
+  box-shadow:inset 0 2px 0 #8bd0ff,inset 0 -3px 0 #001c60,0 4px 0 var(--ink),0 6px 0 #527aff;
+}
+.throat::after {z-index:-1;inset:21% 2.8% 12%;box-shadow:0 1px 0 #7d9ed5,inset 0 3px 0 black}
+.spool {
+  position:absolute;inset:36% 4.8% 20%;border-radius:5px;
+  overflow:hidden;
+}
+#rollers {
+  position:absolute;inset:0 0 -12px;
+  background:repeating-linear-gradient(0deg,#0c1732 0 2px,#586783 2px 3px,#222d46 3px 6px)
+}
+.throat i {
+  position:absolute;top:32%;bottom:18%;left:6%;width:2%;
+  background:linear-gradient(#28344b,#fbeccd 38%,#9097a5 57%,#142142);
+  border:1px solid black;border-radius:2px;
+}
+.throat i:last-child {left:auto;right:6%}
+.postmark {rotate:-4deg}
+.rule {background:linear-gradient(90deg,var(--red) 0 7%,transparent 7% 8.5%,var(--red) 8.5% 91.5%,transparent 91.5% 93%,var(--red) 93% 100%)}
+@container(min-width:840px) {
+  .case,.press {background:var(--shade),var(--enamel)}
+  .press::before {background:var(--shade),linear-gradient(0deg,#043db4 97%,transparent)}
+  .tools .key:enabled:not(:active) {box-shadow:0 2px var(--ink),inset 0 -3px #a363172f,inset 0 2px #fff9}
+}
+@container(max-width:839px) {
+  #machine {background:var(--shade),var(--enamel)}
+  .throat {top:12px;left:2%;width:96%;height:26px;border:2px solid;border-radius:9px;box-shadow:inset 0 2px 0 #89cdff,0 2px 0 var(--ink)}
+  .throat::after {inset:22% 1% 12%;border-radius:4px}
+  .spool {left:1.5%;right:1.5%}
+  .throat i {display:none}
+  .ticket::before {height:9px}
+  .track {width:calc(100% - 12px)}
+  .actions,#receivedActions {width:calc(100% - 4px)}
+  @media(max-height:575px) { .throat {top:8px;height:20px} }
+}

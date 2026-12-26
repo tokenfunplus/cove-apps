@@ -1,0 +1,201 @@
+body {background:transparent}
+#card {
+  width:min(100%,390px);
+  margin:0 auto;
+  padding:3px 5px 6px 3px;
+  container-type:inline-size;
+}
+.stamp {
+  position:relative;
+  isolation:isolate;
+  background:var(--grain),linear-gradient(140deg,#0a54d7,#0036a0);
+  padding:15px 9px 10px;
+  border:2px solid var(--ink);
+  border-radius:12px;
+  box-shadow:2px 3px var(--ink),inset 0 0 0 2px #ffffff54;
+  overflow:hidden;
+}
+.stamp::before {
+  content:'';
+  position:absolute;
+  inset:0 0 auto;
+  height:7px;
+  background:var(--air),var(--paper);
+  border-bottom:2px solid var(--ink);
+}
+.ticket {
+  --cut:4px;
+  --step:15px;
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  grid-template-areas:
+    "portrait brand pager"
+    "face face face"
+    "domain domain domain"
+    "actions actions actions";
+  align-items:center;
+  gap:9px 7px;
+  padding:10px 14px 16px;
+}
+#content {display:contents}
+.portrait {
+  grid-area:portrait;
+  width:clamp(36px,14cqw,54px);
+  aspect-ratio:1;
+  isolation:isolate;
+  overflow:hidden;
+  border:2px solid;
+  border-radius:50%;
+  background:var(--yellow);
+}
+.portrait svg {width:113%;height:100%;margin-left:-13%;display:block}
+.glint path {opacity:0;transform-box:fill-box;transform-origin:center}
+.brand {grid-area:brand;display:flex;align-items:center;justify-content:space-between;gap:5px}
+.wordmark {
+  width:min(100%,138px);
+  aspect-ratio:4.36;
+  background:url("assets/send.webp") 1.68% 1.88%/347% auto;
+  mix-blend-mode:multiply;
+  filter:brightness(1.21) contrast(1.1);
+  clip-path:polygon(0 0,100% 0,100% 88%,54% 88%,40% 95%,0 98%);
+}
+.postmark {
+  width:32%;
+  aspect-ratio:2.03;
+  background:url("assets/receive.webp") 86.9% 44.45%/369% auto;
+  mix-blend-mode:multiply;
+  transform:rotate(-8deg);
+  filter:brightness(1.24) contrast(1.25);
+}
+@media(max-width:539px) {
+  .ticket:has(#pager:not([hidden])) .postmark {display:none}
+}
+#pager {
+  grid-area:pager;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  font-size:14px;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+}
+#pager button {font-size:20px;min-width:34px;height:36px}
+#pager button:hover {background:var(--yellow)}
+#pager button:active {transform:translateY(1px)}
+#face {
+  grid-area:face;
+  width:100%;
+  height:min(76cqw,276px);
+  justify-self:center;
+  background:white;
+  overflow:hidden;
+  border-radius:2px;
+}
+#face:hover {box-shadow:0 0 0 2px var(--blue)}
+#face:has(#zoomHint:not([hidden])) {
+  background:var(--grain),#fff8e9;
+  outline:2px dashed var(--blue);
+  outline-offset:-2px;
+  border-radius:6px;
+}
+#zoomHint {padding:8px;line-height:1.35;overflow-wrap:anywhere}
+#zoomHint::before {
+  filter:brightness(1.24) contrast(1.25);
+  content:"";
+  display:block;
+  width:min(116px,42cqw);
+  aspect-ratio:2.03;
+  margin:0 auto 14px;
+  background:url("assets/receive.webp") 86.9% 44.45%/369% auto;
+  mix-blend-mode:multiply;
+  transform:rotate(-8deg);
+}
+#domain {
+  grid-area:domain;
+  display:block;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:17px;
+  font-weight:800;
+  text-align:center;
+}
+#domain::before,#domain::after {content:"★";color:var(--red);font-size:.75em;margin-inline:7px}
+#domain.private {font-size:14px}
+#domain.private::before,#domain.private::after {content:none}
+.row {grid-area:actions;display:flex;align-items:center;gap:9px;font-size:14px}
+.row button {flex:1 1 auto;min-height:40px;padding:6px;letter-spacing:-.015em}
+#fallback {grid-area:face;overflow-wrap:anywhere;padding:16px 2px;text-align:center}
+@container(max-width:280px) {
+  .ticket {padding-inline:10px;column-gap:4px}
+  .row {gap:5px;font-size:13px}
+  #pager {font-size:12px;gap:2px}
+  #pager button {min-width:29px}
+}
+@media(max-height:320px){.zoomField{height:min(80dvh,calc(100vw - 50px))}}
+
+/* The legacy host reserves a fixed 360px, including both page controls. */
+@media(max-width:539px) {
+  #card.fixed .ticket {padding-block:7px 13px;row-gap:4px}
+  #card.fixed #face {height:185px}
+  #card.fixed .portrait {width:38px}
+}
+@media(min-width:540px) {
+  #card {width:min(100%,680px)}
+  #card .stamp {padding:16px 10px 10px}
+  #card .ticket {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"face brand" "face portrait" "face pager" "domain actions";
+    grid-template-rows:46px 1fr auto 43px;
+    column-gap:32px;
+    row-gap:6px;
+    height:319px;
+    padding:8px 17px 16px;
+    --cut:5px;
+    --step:18px;
+  }
+  .ticket::before {
+    content:'';
+    position:absolute;
+    left:50%;
+    top:0;
+    bottom:0;
+    border-left:2px dashed #a89167;
+  }
+  #card .portrait {
+    width:100%;
+    height:100%;
+    aspect-ratio:auto;
+    border-radius:6px;
+    box-shadow:1px 1px 0 var(--ink);
+  }
+  .portrait svg {width:100%;margin-left:0}
+  #card .postmark {display:block;width:min(34%,96px)}
+  .wordmark {width:min(62%,172px)}
+  #card #face {height:246px;max-width:253px}
+  #card:not(.fixed) .ticket {height:353px}
+  #card:not(.fixed) #face {height:276px;max-width:278px}
+  #pager button {width:46px}
+  .row button {min-height:40px}
+}
+
+/* Keep the module grid still while the ink lands and the foil catches light. */
+@media(prefers-reduced-motion:no-preference) {
+  :root:not([data-motion=off]) .imprint .postmark {animation:ink .22s ease-out}
+  :root:not([data-motion=off]) .imprint .glint path {animation:glint .31s .10s ease-out}
+  :root:not([data-motion=off]) .imprint .glint path + path {animation-delay:.19s}
+  :root:not([data-motion=off]) .imprint #index {animation:number .18s ease-out}
+}
+@keyframes ink {
+  0% {opacity:0;transform:rotate(-15deg) scale(1.28)}
+  60% {opacity:1;transform:rotate(-8deg) scale(.94)}
+  100% {transform:rotate(-8deg)}
+}
+@keyframes glint {
+  0%,100% {opacity:0;transform:scale(.35) rotate(-15deg)}
+  45% {opacity:1;transform:scale(1.35) rotate(4deg)}
+}
+@keyframes number {
+  from {opacity:.25;transform:translateX(var(--step-x,0))}
+}

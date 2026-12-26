@@ -7270,6 +7270,85 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "pass-it",
+        "name": "PASS IT!",
+        "version": "0.1.2",
+        "min_host_version": "0.1.0-beta.29",
+        "description": "Paste a link or note on your Mac and scan the QR code with your phone. Drop in a poster to find the right link.",
+        "icon": "assets/icon.png",
+        "entry": "index.html",
+        "capabilities": [
+          "files.save",
+          "chat.attach"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Turn this link into a QR code for my phone.",
+            "Make a QR code from this text.",
+            "Read the QR code in a screenshot."
+          ]
+        },
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "stamp.review",
+          "fields": [
+            {
+              "name": "label",
+              "description": "The selected host or a short label for a text stamp."
+            },
+            {
+              "name": "detail",
+              "description": "Payload type and UTF-8 byte length."
+            },
+            {
+              "name": "content",
+              "description": "The complete text selected for this QR code, including any query and fragment."
+            }
+          ]
+        },
+        "actions": [
+          {
+            "name": "stamp.review",
+            "description": "Review the selected QR contents in the open PASS IT! window.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Utilities",
+      "artwork": "pass-it",
+      "features": [
+        "Paste a link, address or short note. Scan the printed ticket with your phone or save the QR code as a PNG.",
+        "When a message contains several links, pick just the one you need. Check the destination before you show the code.",
+        "Drop in a screenshot or poster. Match each QR code to its text, or crop a busy image to read one small code.",
+        "Make and read codes on your Mac. Choose exactly which text to add to a Cove Chat draft and review it before sending."
+      ],
+      "sections": [
+        "Send",
+        "Receive",
+        "Chat cards"
+      ],
+      "download_url": "/apps/cove/pass-it/0.1.2.coveapp",
+      "digest": "457978955a0f97cfdb49e7cbe186fb3ed5df0fec01fcb27239b40d98bddd8f7e",
+      "source_digest": "af18ba83a9d9c5322655c4ff04e5e2fb852a24642d2376668f526e617d1ea215",
+      "bytes": 1327377,
+      "package_blob_path": "mini-app-packages/cove/pass-it/0.1.2/457978955a0f97cfdb49e7cbe186fb3ed5df0fec01fcb27239b40d98bddd8f7e/0.1.2.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "fieldwork",
         "app": "petal-press",
         "name": "Petal Press",
@@ -12719,6 +12798,9 @@
       "cove/orrery": [
         "educational-games",
         "reference"
+      ],
+      "cove/pass-it": [
+        "files-conversion"
       ],
       "cove/pour": [
         "cooking",

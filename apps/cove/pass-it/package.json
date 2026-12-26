@@ -1,0 +1,13 @@
+{
+  "name": "@cove-apps/pass-it",
+  "private": true,
+  "type": "module",
+  "version": "0.1.2",
+  "scripts": {
+    "build:codec": "node build-qr.mjs",
+    "build:preview": "node preview.mjs",
+    "app:pack": "node pack.mjs",
+    "test": "node --test ../../../tests/pass-it-*.test.mjs",
+    "test:browser": "node ../../../tests/pass-it-engine-browser.mjs && node ../../../tests/pass-it-engine-receive.mjs && node ../../../tests/pass-it-surfaces.mjs && node ../../../tests/pass-it-posters.mjs && node ../../../tests/pass-it-receive.mjs"
+  }
+}
