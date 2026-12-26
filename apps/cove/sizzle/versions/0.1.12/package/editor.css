@@ -1,0 +1,528 @@
+.recipe-editor {
+  --ink: var(--cocoa);
+  --muted: var(--crumb);
+  --red: var(--terracotta);
+  --green: var(--olive);
+  --line: var(--clay-line);
+  --key: #fffefb;
+  color-scheme: light;
+  container: editor / inline-size;
+  outline: none;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.4;
+  overflow: hidden;
+  font-family: var(--reading);
+  background: var(--dough);
+}
+.recipe-editor [hidden] {
+  display: none !important;
+}
+.recipe-editor button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  font-weight: 620;
+  min-height: 35px;
+  touch-action: manipulation;
+  padding: 5px 10px;
+}
+.recipe-editor .ed-save,
+.recipe-editor .ed-fill {
+  padding: 7px 14px;
+}
+.recipe-editor button:enabled:hover {
+  filter: brightness(1.06);
+}
+.recipe-editor button:disabled {
+  opacity: 0.5;
+}
+.recipe-editor summary:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+.ed-top,
+.ed-status {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px max(16px, (100% - 956px) / 2) 10px;
+}
+.ed-top {
+  position: relative;
+  z-index: 1;
+  background: #fffcf6;
+  border-bottom: 1px solid var(--line);
+}
+.ed-top h1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font: var(--heading-weight) clamp(19px, 5cqw, 27px)/1.22 var(--heading);
+  -webkit-text-stroke: var(--pen);
+  text-align: center;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+.recipe-editor:lang(en) :is(h1, h2) {
+  letter-spacing: normal;
+}
+.recipe-editor:lang(en) :is(.ed-save, .ed-fill) {
+  font-size: 18px;
+}
+.ed-top h1 img {
+  width: clamp(48px, 10cqw, 82px);
+  height: clamp(38px, 7cqw, 58px);
+}
+.ed-top button {
+  min-height: 40px;
+  min-width: 40px;
+}
+.ed-status {
+  color: var(--red);
+  background: var(--key);
+  padding-block: 6px;
+  font-size: 13px;
+}
+.ed-scroll {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+  scroll-padding-block: 18px 30px;
+  padding: 0 clamp(13px, 4cqw, 32px) 45px;
+}
+.ed-sheet {
+  max-width: 956px;
+  margin: 0 auto;
+  min-height: 100%;
+}
+.ed-sheet fieldset {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+.ed-sheet label {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  display: block;
+}
+.ed-sheet :is(input:not([type="checkbox"]), textarea, select) {
+  display: block;
+  width: 100%;
+  font-size: 15px;
+  font-weight: 500;
+  min-height: 41px;
+  padding: 8px 10px;
+}
+.ed-sheet input[type="number"] {
+  appearance: textfield;
+}
+.ed-sheet input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.ed-sheet input[type="checkbox"] {
+  appearance: auto;
+  accent-color: var(--green);
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  justify-self: center;
+}
+.ed-sheet :is(input, textarea)::placeholder {
+  color: var(--muted);
+  opacity: 0.84;
+  font-weight: 460;
+}
+.ed-sheet textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+.ed-sheet p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 4px 0 10px;
+}
+.ed-sheet .ed-import {
+  margin: 0 0 clamp(22px, 3cqw, 32px);
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ed-import summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 39px;
+}
+.ed-import summary::-webkit-details-marker {
+  display: none;
+}
+.ed-import summary::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  flex: none;
+  margin: -4px 5px 0 auto;
+  border: solid var(--muted);
+  border-width: 0 1.7px 1.7px 0;
+  rotate: 45deg;
+}
+.ed-import[open] summary::after {
+  rotate: 225deg;
+  margin-top: 3px;
+}
+.ed-import .glyph {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.8;
+  color: var(--green);
+}
+.ed-import[open] summary {
+  padding-bottom: 9px;
+}
+.ed-import .ed-actions {
+  margin: 12px 0;
+}
+.ed-import p {
+  margin: 0 2px 7px;
+  color: var(--muted);
+}
+.ed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.ed-cover,
+.ed-directions {
+  min-width: 0;
+}
+.ed-cover {
+  margin-bottom: 28px;
+}
+.ed-cover,
+.ed-types {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+.ed-types {
+  grid-template-columns: 3fr 2fr;
+}
+.ed-cover :is(textarea, input, select) {
+  margin-top: 6px;
+}
+.ed-intro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0;
+}
+.ed-photo {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ed-photo p {
+  margin: 0;
+}
+.ed-print {
+  width: 100%;
+  padding: 5px;
+  background: white;
+  box-shadow: 0 2px 8px #50391516;
+  border-radius: 6px;
+}
+.ed-print img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.48;
+  object-fit: cover;
+  border-radius: 3px;
+}
+.ed-print:has(img[src$="still-pan.webp"]) {
+  background: #f1ebdc;
+  box-shadow: none;
+  border-radius: 7px;
+}
+.ed-print img[src$="still-pan.webp"] {
+  object-fit: contain;
+  padding: 5%;
+  aspect-ratio: 2.1;
+}
+.ed-cover .ed-name input {
+  font: var(--heading-weight) 20px/1.3 var(--heading);
+  min-height: 42px;
+}
+.ed-cover:lang(en) .ed-name input {
+  font: 500 18px/1.3 var(--reading);
+}
+.ed-directions h2 {
+  font: var(--heading-weight) 22px/1.3 var(--heading);
+  -webkit-text-stroke: var(--pen);
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.ed-directions h2 span {
+  -webkit-text-stroke: 0;
+  font:
+    italic 17px/1 Georgia,
+    serif;
+  color: var(--red);
+  padding-right: 10px;
+  border-right: 1px solid #c2baa7;
+}
+.ed-directions h2 + p {
+  margin: 4px 0 12px;
+}
+.ed-directions button[data-ed="ingredient"],
+.ed-directions button[data-ed="step"] {
+  margin-top: 5px;
+}
+.ed-ingredient {
+  position: relative;
+  min-width: 0;
+}
+.ed-ingredient .prop {
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  width: 29px;
+  height: 29px;
+  transform: translateY(-50%);
+}
+.ed-item .ed-ingredient img:not([hidden]) + input[name="ingredient"] {
+  padding-left: 42px;
+}
+.ed-directions button + h2 {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.ed-item,
+.ed-copy {
+  display: grid;
+  gap: 6px;
+  align-items: center;
+  margin: 9px 0;
+}
+.ed-item {
+  grid-template-columns: minmax(0, 1fr) 17% 18% 35px 32px;
+}
+.ed-item input:not([type="checkbox"]) {
+  min-width: 0;
+  padding: 6px;
+}
+.ed-item input[name="amount"] {
+  text-align: center;
+}
+.ed-captions {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: center;
+}
+.ed-captions span:first-child {
+  text-align: left;
+}
+.ed-sheet .ed-opt {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 34px;
+  gap: 6px;
+}
+.ed-opt span {
+  display: none;
+}
+.ed-directions button[data-ed="remove"] {
+  padding: 0;
+}
+.ed-steps {
+  counter-reset: part;
+}
+.ed-step {
+  padding: 2px 0 12px;
+}
+.ed-copy {
+  grid-template-columns: 24px minmax(0, 1fr) 32px;
+  align-items: start;
+}
+.ed-copy b::before {
+  counter-increment: part;
+  content: counter(part);
+  display: grid;
+  place-items: center;
+  margin-top: 6px;
+  width: 24px;
+  height: 24px;
+  color: var(--green);
+  font:
+    italic 700 20px/1.1 Georgia,
+    serif;
+}
+.ed-params,
+.ed-params label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+}
+.ed-params {
+  gap: 10px;
+  margin-left: 30px;
+}
+.ed-params input[type="number"] {
+  width: 3.6em;
+  text-align: center;
+}
+.ed-sheet .ed-params select {
+  width: auto;
+}
+.ed-question {
+  max-width: calc(100% - 24px);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: var(--dough);
+  padding: 22px;
+  border-radius: 12px;
+}
+.ed-question::backdrop {
+  background: #423e3054;
+}
+.ed-question .ed-actions {
+  justify-content: end;
+  margin-top: 16px;
+}
+@container editor (min-width: 720px) {
+  .ed-layout {
+    display: grid;
+    grid-template-columns: minmax(252px, 0.84fr) minmax(360px, 1.16fr);
+    gap: clamp(22px, 3.2cqw, 32px);
+    align-items: start;
+  }
+  .ed-cover {
+    margin: 0;
+    padding-inline-end: clamp(22px, 3.2cqw, 32px);
+    border-inline-end: 1px solid var(--line);
+  }
+  .ed-top {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+  .ed-top .ed-save {
+    justify-self: end;
+  }
+  .ed-top [data-ed="back"] {
+    justify-self: start;
+  }
+}
+@container editor (max-width: 470px) {
+  .ed-scroll {
+    padding-inline: 16px;
+  }
+
+  .ed-top h1 {
+    gap: 6px;
+  }
+
+  .ed-top {
+    padding: 8px 10px 11px;
+  }
+  .recipe-editor button {
+    min-height: 40px;
+  }
+  .ed-intro {
+    gap: 13px;
+  }
+  .ed-intro .ed-photo {
+    min-width: 0;
+  }
+  .ed-sheet :is(input:not([type="checkbox"]), textarea, select) {
+    font-size: 16px;
+  }
+  .ed-params input[type="number"] {
+    width: 3.3em;
+  }
+  .ed-item {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto 40px;
+    gap: 5px;
+    padding: 7px 0;
+    border-top: 1px solid var(--line);
+  }
+  .ed-copy {
+    grid-template-columns: 24px minmax(0, 1fr) 40px;
+  }
+  .ed-captions {
+    display: none;
+  }
+  .ed-ingredient {
+    grid-column: 1 / 4;
+  }
+  .ed-item input[name="amount"] {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  .ed-item input[name="unit"] {
+    grid-row: 2;
+    grid-column: 2;
+  }
+  .ed-sheet .ed-opt {
+    grid-row: 2;
+    grid-column: 3 / 5;
+  }
+  .ed-opt span {
+    display: inline;
+  }
+  .ed-params {
+    margin-left: 0;
+    gap: 6px;
+  }
+  .ed-params :is(select, label) {
+    font-size: 12px;
+  }
+  .ed-sheet .ed-import {
+    padding: 6px 0;
+  }
+}
+@container editor (max-width: 349px) {
+  .ed-top h1 {
+    font-size: 17px;
+    letter-spacing: 0;
+  }
+  .ed-top h1 img {
+    width: 37px;
+  }
+  .ed-top .ed-save {
+    padding-inline: 9px;
+  }
+}
+@container editor (max-width: 300px) {
+  .ed-top h1:lang(en) img {
+    display: none;
+  }
+}

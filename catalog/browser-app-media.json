@@ -4361,6 +4361,74 @@
           "bytes": 2684668
         }
       }
+    },
+    "cove/sizzle": {
+      "screenshots": {
+        "0.1.12": [
+          {
+            "path": "/mini-apps/cove/sizzle/0.1.12/kitchen-411a7121850e.webp",
+            "width": 1315,
+            "height": 936,
+            "alt": "Ingredients on a wooden board beside a two-dish dinner ticket",
+            "caption": "Start with what’s in the fridge.",
+            "sha256": "411a7121850e969ccb920e55be7519a8da84757c4337e881bd6ca815e9e31b6b",
+            "bytes": 277968
+          },
+          {
+            "path": "/mini-apps/cove/sizzle/0.1.12/book-abaf45503a1d.webp",
+            "width": 1315,
+            "height": 936,
+            "alt": "An open cookbook with six recipe photos and cooking times",
+            "caption": "Browse 128 recipes or add your own with photos.",
+            "sha256": "abaf45503a1de10b5b88d97f7bfbdc2c28aeb98f664ef0bccc94fc543b1cd71c",
+            "bytes": 266028
+          },
+          {
+            "path": "/mini-apps/cove/sizzle/0.1.12/planner-55259811774c.webp",
+            "width": 1315,
+            "height": 936,
+            "alt": "A pantry-only menu for three with egg fried rice and sugared tomatoes",
+            "caption": "Set the headcount and time, then swap dishes or keep your favorites.",
+            "sha256": "55259811774c5359a55f698b2137adfa32d54a89793b2db4d3ff8dc18394a780",
+            "bytes": 104686
+          },
+          {
+            "path": "/mini-apps/cove/sizzle/0.1.12/prep-a3a2e374c937.webp",
+            "width": 1315,
+            "height": 936,
+            "alt": "A prep checklist with quantities for three servings",
+            "caption": "Check off ingredients for the whole meal in one place.",
+            "sha256": "a3a2e374c93782734584762f75dbcd71a11febf96395bff7880bd04543a907af",
+            "bytes": 104760
+          },
+          {
+            "path": "/mini-apps/cove/sizzle/0.1.12/cooking-cd77dc349772.webp",
+            "width": 1315,
+            "height": 936,
+            "alt": "A tomato prep step, a four-minute timer and upcoming steps for both dishes",
+            "caption": "Follow one timeline for several dishes, with timers as you cook.",
+            "sha256": "cd77dc3497725ef6a753108106276c11510127294df012b7d1f0d494ed9be71d",
+            "bytes": 100934
+          },
+          {
+            "path": "/mini-apps/cove/sizzle/0.1.12/journal-71964287a26d.webp",
+            "width": 1315,
+            "height": 936,
+            "alt": "A five-star dinner review with a preview of pantry changes",
+            "caption": "Leave a note for next time and choose whether to update your pantry.",
+            "sha256": "71964287a26da8dfdaa9f1afe647730d908bbc674b89bdd3dfbe542578557c20",
+            "bytes": 105462
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/sizzle/0.1.12/cover-91ec7b3724d6.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "Sizzle kitchen with tomato and egg stir-fry and garlic cucumbers",
+        "sha256": "91ec7b3724d6598edc02cda6bfa655d256d5be46bf0795dbae243cb33271ae20",
+        "bytes": 454230
+      }
     }
   }
 }
