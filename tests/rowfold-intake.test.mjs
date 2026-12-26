@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { markdownTable, markdownTables, scanGrid, scannedTable, textGrid, alignment } from "../apps/cove/rowfold/versions/0.11.0/package/intake.js";
+import { markdownTable, markdownTables, scanGrid, scannedTable, textGrid, alignment } from "../apps/cove/rowfold/versions/0.12.0/package/intake.js";
 
 test("extract separate Markdown tables from Chat without importing prose", () => {
   const result = markdownTables([
@@ -54,7 +54,7 @@ test("a majority can suggest a reversible reordering without guessing between li
   assert.equal(alignment([rows[0],rows[2],["East",null,"91"]]).changed.size,0);
 });
 
-import { comparisonRules, deliveredPrices, snapshotRules, scenarioRules, rank } from "../apps/cove/rowfold/versions/0.11.0/package/metrics.js";
+import { comparisonRules, deliveredPrices, snapshotRules, scenarioRules, rank } from "../apps/cove/rowfold/versions/0.12.0/package/metrics.js";
 
 test("scenarios recalculate from current rows without copying values or changing the ranking", () => {
   const data = {headers:["Item","Price","Shipping"],rows:[["A","$2.20","$0.10"],["B","$1.99","$1.00"],["C","$0.99",null]]};

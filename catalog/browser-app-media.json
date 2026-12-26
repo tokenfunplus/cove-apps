@@ -5575,15 +5575,71 @@
             "sha256": "bc0963cbb45bb43801a5938eafa0b2ae1a67df1c014fa36d6885a7dfa3f06421",
             "bytes": 47412
           }
+        ],
+        "0.12.0": [
+          {
+            "path": "/mini-apps/cove/rowfold/0.12.0/pick-48414eff97fe.webp",
+            "width": 2702,
+            "height": 1640,
+            "alt": "Ask Cove previews book titles and prices picked from a sample bookshop in the browser.",
+            "caption": "Pick one title and one price to collect both columns. Check the rows before sending.",
+            "sha256": "48414eff97febd9b445793ba9ff06d59ecffe23a623e4105e7ec4a86a636f489",
+            "bytes": 204754
+          },
+          {
+            "path": "/mini-apps/cove/rowfold/0.12.0/locate-0e83e08960fc.webp",
+            "width": 2702,
+            "height": 1640,
+            "alt": "Rowfold shows the lowest price alongside the matching book on the connected page.",
+            "caption": "Choose Locate to find the original item without scrolling through the page.",
+            "sha256": "0e83e08960fc86a3a0a41314a16dae18dba1a658e84f646bdb77ed4bb481176c",
+            "bytes": 222250
+          },
+          {
+            "path": "/mini-apps/cove/rowfold/0.12.0/home-cd8b755f9452.webp",
+            "width": 1208,
+            "height": 804,
+            "alt": "Rowfold opens with web capture, a bookshop demo and options to paste, open or scan a list.",
+            "caption": "Start with Ask Cove in Chrome or try the demo without connecting.",
+            "sha256": "cd8b755f945207ef8ce2dd0c1381a5d25d84e9fb5a69b8965aefd08e60a3bc40",
+            "bytes": 70700
+          },
+          {
+            "path": "/mini-apps/cove/rowfold/0.12.0/pair-e083227a1c5b.webp",
+            "width": 1208,
+            "height": 804,
+            "alt": "Rowfold shows how to pair Ask Cove with the Mac app and begin picking on a page.",
+            "caption": "Create a pairing code in Cove, then enter it in the extension.",
+            "sha256": "e083227a1c5b0bac5e9dcdb0faea32b9dc7d4a5fa3f2040ada7cfc958838565d",
+            "bytes": 79210
+          },
+          {
+            "path": "/mini-apps/cove/rowfold/0.12.0/demo-7024868dad46.webp",
+            "width": 1208,
+            "height": 804,
+            "alt": "A sample bookshop and the interactive practice table in Rowfold.",
+            "caption": "Practice picking a book and its price before using a real page.",
+            "sha256": "7024868dad46a1326234a8fb8fef04ecd782255a56184b11103a6b18e40a36fd",
+            "bytes": 70206
+          },
+          {
+            "path": "/mini-apps/cove/rowfold/0.12.0/compare-5e361b47e63c.webp",
+            "width": 1208,
+            "height": 804,
+            "alt": "Three books compared with shipping included.",
+            "caption": "Compare the delivered price and show only the differences.",
+            "sha256": "5e361b47e63c321865be048d7efac26c1787c0128d3d024fb111708e845fa717",
+            "bytes": 70858
+          }
         ]
       },
       "cover": {
-        "path": "/mini-apps/cove/rowfold/0.11.0/cover-9099c13c747d.webp",
+        "path": "/mini-apps/cove/rowfold/0.12.0/cover-4b32f6c02979.webp",
         "width": 1672,
         "height": 941,
-        "alt": "A yellow checkmark card rises above two stacks of green cards.",
-        "sha256": "9099c13c747da01c0951c0e1289b3f321d6f8b5219dab93c623b7fb015d7a185",
-        "bytes": 298000
+        "alt": "A cursor picks a book in a browser window and the matching price lights up in a Rowfold table.",
+        "sha256": "4b32f6c02979060669d255f100fadf12d40031fa875c5c54d3b5e46e6c3b84c3",
+        "bytes": 343340
       }
     },
     "cove/shoal": {
