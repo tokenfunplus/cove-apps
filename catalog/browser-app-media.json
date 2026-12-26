@@ -4274,15 +4274,62 @@
             "sha256": "bb672e9bd7423ddd3577c4a2bfd26b4f6302aa5616db33dbbaa22ed78d03994c",
             "bytes": 204772
           }
+        ],
+        "1.4.0": [
+          {
+            "path": "/mini-apps/cove/wilding/1.4.0/forest-1d3039f0b648.webp",
+            "width": 2208,
+            "height": 1242,
+            "alt": "A red squirrel, a tawny owl and oak acorns in the woodland collection.",
+            "caption": "Open the woodland cabinet",
+            "sha256": "1d3039f0b648aaf7a8fa8b4d0600c469a8c1b3d577318b275161cf7c2ed14e17",
+            "bytes": 240524
+          },
+          {
+            "path": "/mini-apps/cove/wilding/1.4.0/walks-7e46d9f90413.webp",
+            "width": 2304,
+            "height": 1620,
+            "alt": "Four illustrated walks with six details to find on each one.",
+            "caption": "Choose a field walk",
+            "sha256": "7e46d9f90413f7beb0681622c52175a3e67de66634603554c12f056ca7ed12a8",
+            "bytes": 203456
+          },
+          {
+            "path": "/mini-apps/cove/wilding/1.4.0/identify-0dfa31812bbc.webp",
+            "width": 2304,
+            "height": 1620,
+            "alt": "A circular lens shows a squirrel holding a cone beside three illustrated choices.",
+            "caption": "Which plate matches the close-up?",
+            "sha256": "0dfa31812bbc924f14b9565fd2931a4088f2052cb2f2cde9c5aa7cb06594e28a",
+            "bytes": 156980
+          },
+          {
+            "path": "/mini-apps/cove/wilding/1.4.0/tide-02d8cb714b54.webp",
+            "width": 2304,
+            "height": 1620,
+            "alt": "The loupe reveals the texture of an orange sea star in a tide pool.",
+            "caption": "Look closer at a sea star",
+            "sha256": "02d8cb714b544f89131b9208345c0320eb1929b5997377a08a1d8587a1db104c",
+            "bytes": 210146
+          },
+          {
+            "path": "/mini-apps/cove/wilding/1.4.0/pond-0bd569d975b8.webp",
+            "width": 2304,
+            "height": 1620,
+            "alt": "A mandarin duck plate with a prompt to trace the wake of a bird on water.",
+            "caption": "Take an idea into your field journal",
+            "sha256": "0bd569d975b80c30b0c616ab79a14040b8dbdfea35f894477952504dc6bda199",
+            "bytes": 161450
+          }
         ]
       },
       "cover": {
-        "path": "/mini-apps/cove/wilding/1.3.0/cover-aa6e1551faa6.webp",
+        "path": "/mini-apps/cove/wilding/1.4.0/cover-5f1964890fd7.webp",
         "width": 3200,
         "height": 1800,
-        "alt": "Wilding with a blue morpho butterfly and delicate gold leaves on dark green.",
-        "sha256": "aa6e1551faa650400dc8a78936b62755e6ca943acd63342ca79f93ee0877aec8",
-        "bytes": 497468
+        "alt": "A tawny owl peers out from the oak leaves beside the Wilding title.",
+        "sha256": "5f1964890fd7eef0c8dd77c58bf0be4d695ba7258ecc525ef34bf4fd735cbd88",
+        "bytes": 304952
       },
       "videos": {
         "1.3.0": {
@@ -4291,6 +4338,13 @@
           "caption": "From the cabinet to a wing study",
           "sha256": "03f054b761043c35dbf3a18af9c0544f6047cdc8781a8dea066605546690bd17",
           "bytes": 2803477
+        },
+        "1.4.0": {
+          "path": "/mini-apps/cove/wilding/1.4.0/demo-73070c40ceb0.mp4",
+          "alt": "Match a red squirrel, switch a mandarin duck to plate view and watch a blue morpho open its wings.",
+          "caption": "From a woodland clue to a butterfly in 3D",
+          "sha256": "73070c40ceb021acc7be28ce9ac72b1c859f4deb597e8f27b26575f77a33e064",
+          "bytes": 2694889
         }
       }
     },
@@ -4342,15 +4396,62 @@
             "sha256": "ab1328ace3b7d9cd126dbc5e66bcd999b3c5e8af416c7a8761b30d1b44833ed1",
             "bytes": 294776
           }
+        ],
+        "1.4.0": [
+          {
+            "path": "/mini-apps/cove/pitstop/1.4.0/ridge-233aa9a529b0.webp",
+            "width": 2208,
+            "height": 1242,
+            "alt": "A gold pickup on the showroom turntable beside its upcoming service reminders.",
+            "caption": "Inspect the Ridge 12 pickup",
+            "sha256": "233aa9a529b0d9fb53804cfaffb334a2e166f66313ae24411846b31465526e63",
+            "bytes": 176132
+          },
+          {
+            "path": "/mini-apps/cove/pitstop/1.4.0/fleet-d27e3b908166.webp",
+            "width": 2304,
+            "height": 1620,
+            "alt": "Four cars, a motorcycle and a road bike in the demo collection.",
+            "caption": "Choose from six 3D vehicles",
+            "sha256": "d27e3b908166abb6366d7a1c5efce6ee337f01586c8d94c2b4de1b32fe34b19e",
+            "bytes": 160232
+          },
+          {
+            "path": "/mini-apps/cove/pitstop/1.4.0/touring-b0b8eab5545a.webp",
+            "width": 2208,
+            "height": 1242,
+            "alt": "A pale green wagon with a roof box and its own maintenance list.",
+            "caption": "Open the Alpine 71 wagon",
+            "sha256": "b0b8eab5545a47f95d5df40fa9d0b1eb06faa16fa0969b544da6e09c0bfdf85a",
+            "bytes": 168790
+          },
+          {
+            "path": "/mini-apps/cove/pitstop/1.4.0/weekend-97ea2e4ba626.webp",
+            "width": 2304,
+            "height": 1620,
+            "alt": "A 264 km lake trip with two of four stops checked off on a route sketch.",
+            "caption": "Check off stops on a road trip",
+            "sha256": "97ea2e4ba626e557bf126a839755867191dde8e8a1fd07196017cfc859d68193",
+            "bytes": 70172
+          },
+          {
+            "path": "/mini-apps/cove/pitstop/1.4.0/totals-d5de844c39d0.webp",
+            "width": 2496,
+            "height": 2020,
+            "alt": "Spending by category for six vehicles and a six-month chart for the Alpine 71.",
+            "caption": "Compare running costs",
+            "sha256": "d5de844c39d065cc15e9bdce20c7bc1f8b47e1a65878f7f6771496ea0b450f98",
+            "bytes": 102640
+          }
         ]
       },
       "cover": {
-        "path": "/mini-apps/cove/pitstop/1.3.0/cover-4f713106d03d.webp",
+        "path": "/mini-apps/cove/pitstop/1.4.0/cover-5ef62f040911.webp",
         "width": 3200,
         "height": 1800,
-        "alt": "Pitstop above an orange sports car on a turntable in a dark showroom.",
-        "sha256": "4f713106d03d15483e7d3e0e7be3bd094d5e394f484bdada5b4dfd524bc0c0b4",
-        "bytes": 414236
+        "alt": "A golden Ridge 12 pickup on a turntable beneath the Pitstop logo.",
+        "sha256": "5ef62f040911e3a4924d5506bc11599369bcf6d65393ed251c7a60a7d310a87b",
+        "bytes": 375492
       },
       "videos": {
         "1.3.0": {
@@ -4359,6 +4460,13 @@
           "caption": "From a garage tour to a service log",
           "sha256": "1cb29fe12a1547fb4b60c2abc795338de4c8883748194cee63c87625a1fe0fb0",
           "bytes": 2684668
+        },
+        "1.4.0": {
+          "path": "/mini-apps/cove/pitstop/1.4.0/demo-1adb23a2f1d2.mp4",
+          "alt": "Rotate a pickup, pick a wagon, check off two stops and compare the costs of six vehicles.",
+          "caption": "From the showroom to a weekend by the lake",
+          "sha256": "1adb23a2f1d26f20379fee0ed82326481135fc1a5c72174c81756ed0107d7061",
+          "bytes": 2635646
         }
       }
     },

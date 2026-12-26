@@ -1,7 +1,7 @@
 {
   "name": "Wilding",
-  "description": "Keep a private field collection, pin observations to illustrated plates and study details under a loupe.",
-  "review": "Share only the selected observation title, month, category and colors. Locations, images and field notes stay out.",
+  "description": "Explore 24 illustrated specimens on four field walks, match tiny details and keep a private nature journal.",
+  "review": "Review the observation title, category, year and month, color, mark count and sample indicator. Locations, photos and field notes stay out.",
   "capabilities": ["camera.capture", "local.cutout", "speech.record", "images.recognize"],
   "suggest": ["Review a field observation.", "What details should I look for on my next walk?"],
   "art": "<rect width=\"100\" height=\"100\" rx=\"24\" fill=\"#143e34\"/><g fill=\"#daba6a\"><path d=\"M50 50C12 -6 -1 50 34 57C6 69 39 96 50 55C61 96 94 69 66 57C101 50 88 -6 50 50\"/><ellipse cx=\"50\" cy=\"54\" rx=\"2\" ry=\"19\" fill=\"#173a32\"/></g>"

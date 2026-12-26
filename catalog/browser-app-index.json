@@ -7599,6 +7599,85 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "pitstop",
+        "name": "Pitstop",
+        "version": "1.4.0",
+        "description": "Explore six 3D vehicles, compare running costs, build a roadbook and track service, charging and upgrades in your own garage.",
+        "min_host_version": "0.1.0-beta.29",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "files.save",
+          "chat.attach",
+          "ai.generate",
+          "camera.capture",
+          "images.extractText",
+          "files.open"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Help me review my vehicle costs.",
+            "Prepare questions for the workshop."
+          ]
+        },
+        "actions": [
+          {
+            "name": "studio.review",
+            "description": "Review vehicle type, mileage, period, expense totals, reminder counts and planned upgrade count and total. Plates, receipts, routes, names and notes stay out.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "studio.review",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Review vehicle type, mileage, period, expense totals, reminder counts and planned upgrade count and total. Plates, receipts, routes, names and notes stay out."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Lifestyle",
+      "artwork": "pitstop",
+      "features": [
+        "Rotate six 3D models including a wagon, pickup and electric hatchback. Try each demo or start a clean personal garage.",
+        "Plan a trip from scratch or adapt a fictional route. Check off stops without changing the odometer or adding expenses.",
+        "Record fuel, charging, parts and workshop bills. Scan a receipt with local text recognition and check the figures before saving.",
+        "Choose from service and upgrade ideas for each vehicle. Review your own schedule and estimates before saving.",
+        "Compare bills and costs per 100 km, review the last six months and keep demonstration records separate from personal accounts."
+      ],
+      "sections": [
+        "Garage",
+        "Showroom",
+        "Roadbook",
+        "Costs",
+        "Service",
+        "Upgrades",
+        "Running costs"
+      ],
+      "download_url": "/apps/cove/pitstop/1.4.0.coveapp",
+      "digest": "2271105e32780d6a163e936f2eb845da2a371d75f418013c4078fa080d0d77f8",
+      "source_digest": "8bf5dd1153968e60af84a27eb312ae2651aeffc77e8c2f9f8fbc11ddcdd2f19e",
+      "bytes": 934633,
+      "package_blob_path": "mini-app-packages/cove/pitstop/1.4.0/2271105e32780d6a163e936f2eb845da2a371d75f418013c4078fa080d0d77f8/1.4.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "personal",
         "app": "poco-steps",
         "name": "Poco Steps",
@@ -11512,6 +11591,85 @@
       "source_digest": "a6c22be95038f983245e6c0bac594fc4ff182ddbe1d4cbdb1ad0384ab10f0bbc",
       "bytes": 3744868,
       "package_blob_path": "mini-app-packages/cove/wilding/1.3.0/f55c9282405bec26bd3f26778098fba3385f2ded08ff3829f9cf9e342d9d3558/1.3.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "wilding",
+        "name": "Wilding",
+        "version": "1.4.0",
+        "description": "Explore 24 illustrated specimens on four field walks, match tiny details and keep a private nature journal.",
+        "min_host_version": "0.1.0-beta.29",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "files.save",
+          "chat.attach",
+          "ai.generate",
+          "camera.capture",
+          "local.cutout",
+          "speech.record",
+          "images.recognize"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Review a field observation.",
+            "What details should I look for on my next walk?"
+          ]
+        },
+        "actions": [
+          {
+            "name": "studio.review",
+            "description": "Review the observation title, category, year and month, color, mark count and sample indicator. Locations, photos and field notes stay out.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "studio.review",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Review the observation title, category, year and month, color, mark count and sample indicator. Locations, photos and field notes stay out."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Reading & research",
+      "artwork": "wilding",
+      "features": [
+        "Explore 24 illustrated specimens in four collections. Switch between habitat scenes and natural history plates.",
+        "Match a close-up to one of three plates. Resume a walk, collect marks and take a prompt into your own field journal.",
+        "Move the loupe across a wing or leaf, pin a note to a detail and compare two observations side by side.",
+        "Turn a blue morpho or a Luna moth in 3D. Adjust the wing angle and move the light to see the scales change color.",
+        "Review the year using just your own observations. The summary for Cove leaves out photos, locations and field notes."
+      ],
+      "sections": [
+        "Cabinet",
+        "Field walks",
+        "Field journal",
+        "Loupe",
+        "Wing study",
+        "Year in review"
+      ],
+      "download_url": "/apps/cove/wilding/1.4.0.coveapp",
+      "digest": "b0e4940307f77fdc9b4febb1aa884a3f1a4a192e9d3d1d770e46a3e2ada69914",
+      "source_digest": "2c22fd08a30cee56aee9be8bde09cfe0f69e66a144d47d1c6cc6bc9302014580",
+      "bytes": 5579232,
+      "package_blob_path": "mini-app-packages/cove/wilding/1.4.0/b0e4940307f77fdc9b4febb1aa884a3f1a4a192e9d3d1d770e46a3e2ada69914/1.4.0.coveapp"
     },
     {
       "manifest": {

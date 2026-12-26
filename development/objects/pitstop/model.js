@@ -109,7 +109,7 @@ function buildVehicle(v) {
       run(p?.userData.link || "custom");
     });
   }
-  const switched = view.carId !== v.id || view.type !== v.type;
+  const switched = view.carId !== v.id || view.type !== v.type || view.body !== v.body;
   // Expense edits and tab changes do not change any meshes.
   const surfaceKey = JSON.stringify([v.paint, v.plate, night]);
   if (!switched && view.surfaceKey === surfaceKey) {
@@ -119,6 +119,7 @@ function buildVehicle(v) {
   view.surfaceKey = surfaceKey;
   view.carId = v.id;
   view.type = v.type;
+  view.body = v.body;
   if (switched) {
     view.yaw = 0.729;
     view.pitch = 0.246;
@@ -455,7 +456,18 @@ function buildVehicle(v) {
           ctx.rotate(TAU / 160);
         }
         for (const [a, word, step, size] of [
-          [0, "VECTOR", 0.13, 25],
+          [
+            0,
+            v.body === "electric"
+              ? "ION"
+              : v.body === "pickup"
+                ? "RIDGE"
+                : v.body === "estate"
+                  ? "TOUR"
+                  : "VECTOR",
+            0.13,
+            25,
+          ],
           [PI, "TOURING   245 / 40   ZR 19", 0.076, 17],
           [PI / 2, "RS   4", 0.091, 20],
           [-PI / 2, "TRACTION   A", 0.071, 13],
@@ -568,7 +580,8 @@ function buildVehicle(v) {
     });
     const well = mat("#111214", { roughness: 0.94 });
     function sportsWheel(x, s) {
-      const hub = group(car, x, 0.376, s * 0.816);
+      const hub = group(car, x, v.body === "pickup" ? 0.425 : 0.376, s * 0.816);
+      if (v.body === "pickup") hub.scale.set(1.12, 1.12, 1.08);
       hub.userData.link = "tires";
       const hoop = (m, z, r, t) => mesh(hub, new T.TorusGeometry(r, t, 7, 54), m, 0, 0, s * z);
       const circle = (m, z, r, t) => disc(hub, m, 0, 0, s * z, r, t);
@@ -660,570 +673,951 @@ function buildVehicle(v) {
       for (let i = -1; i <= 1; i++)
         box(hub, body, i * 0.012, 0, 0.152 * s, 0.006, 0.035, 0.002).rotation.z = -0.37;
     }
-    // Shared stations keep the fenders, painted deck, doors and glass on one surface.
-    const axle = 1.332,
-      arch = 0.414;
-    for (let s of [-1, 1]) for (let a of [-axle, axle]) sportsWheel(a, s);
-    smallBox(car, well, 0, 0.22, 0, 4.17, 0.12, 1.49, 0.055);
-    // Each station specifies the half beam, outer shoulder, and hood crown in metres.
-    const stations = [
-      [-2.175, 0.754, 0.776, 0.85],
-      [-2.132, 0.846, 0.835, 0.863],
-      [-1.99, 0.932, 0.905, 0.862],
-      [-1.65, 0.986, 0.94, 0.851],
-      [-1.33, 1.003, 0.957, 0.844],
-      [-1.045, 0.986, 0.92, 0.825],
-      [-0.74, 0.948, 0.856, 0.833],
-      [-0.29, 0.919, 0.828, 0.838],
-      [0.345, 0.907, 0.815, 0.838],
-      [0.77, 0.928, 0.838, 0.838],
-      [1.09, 0.966, 0.89, 0.823],
-      [1.36, 0.976, 0.909, 0.793],
-      [1.63, 0.958, 0.872, 0.74],
-      [1.92, 0.929, 0.775, 0.658],
-      [2.078, 0.86, 0.693, 0.607],
-      [2.152, 0.778, 0.629, 0.569],
-      [2.181, 0.7, 0.568, 0.575],
-    ];
-    function station(x) {
-      let i = 1;
-      while (i < stations.length - 1 && stations[i][0] < x) i++;
-      const a = stations[Math.max(0, i - 2)],
-        b = stations[i - 1],
-        c = stations[i],
-        d = stations[Math.min(i + 1, stations.length - 1)],
-        dx = c[0] - b[0],
-        t = clamp((x - b[0]) / dx, 0, 1),
-        t2 = t * t,
-        t3 = t2 * t;
-      return [1, 2, 3].map(
-        (k) =>
-          b[k] * (2 * t3 - 3 * t2 + 1) +
-          c[k] * (-2 * t3 + 3 * t2) +
-          ((c[k] - a[k]) / (c[0] - a[0])) * dx * (t3 - 2 * t2 + t) +
-          ((d[k] - b[k]) / (d[0] - b[0])) * dx * (t3 - t2),
-      );
-    }
-    function surface(x) {
-      const [w, h, c] = station(x);
-      const distance = Math.abs(Math.abs(x) - axle),
-        opening =
-          distance <= arch ? 0.376 + Math.sqrt(Math.max(0, arch * arch - distance * distance)) : 0.202;
-      const flare = Math.exp(-(distance ** 2) * 5.4);
-      function deck(t) {
-        const n = Math.abs(t),
-          roll = Math.max(0, (n - 0.821) / 0.179);
-        const f = Math.exp(-(((n - 0.771) / 0.236) ** 2));
-        return (
-          c +
-          (h + 0.025 - c) * f -
-          0.017 * n * n -
-          0.043 * roll * roll +
-          0.013 * Math.exp(-(((n - 0.6) / 0.036) ** 2)) * flare
-        );
-      }
-      function belt(t) {
-        return (
-          w +
-          0.019 * Math.sin(t * PI * 1.7) +
-          0.02 * t -
-          0.022 * t * t +
-          0.019 * flare * t -
-          0.012 * Math.exp(-(((t - 0.797) / 0.073) ** 2)) +
-          0.007 * Math.exp(-(((t - 0.895) / 0.068) ** 2)) +
-          0.032 *
-            Math.exp(
-              -(
-                ((Math.hypot(distance, Math.max(0, deck(1) - 0.376 + (0.202 - deck(1)) * t)) - 0.434) /
-                  0.048) **
-                2
-              ),
-            )
-        );
-      }
-      const lip = deck(1);
-      return { deck, belt, lip, w, h, opening, flare };
-    }
-    const xs = [
-      ...series(200, (t) => -2.175 + t * 4.356),
-      ...[-1, 1].flatMap((d) =>
-        [-1, 1].flatMap((a) => [
-          a * axle + d * arch,
-          a * axle + d * (arch + 0.002),
-          a * axle + d * (arch + 0.018),
-          a * axle + d * (arch - 0.001),
-          a * axle + d * (arch - 0.005),
-        ]),
-      ),
-      0.843,
-      -1.377,
-    ].sort((a, b) => a - b);
-    const central = [];
-    for (const x of xs) {
-      const { deck, w } = surface(x);
-      central.push(
-        series(28, (t) => {
-          let k = (2 * t - 1) * 0.786;
-          return [x, deck(k), k * w];
-        }),
-      );
-    }
-    patch(car, body, central.slice(0, xs.indexOf(-1.377) + 1));
-    patch(car, body, central.slice(xs.indexOf(0.843)));
-    // Paired enamel inlays run exactly over the non-planar bonnet skin.
-    const stripeInk = mat(
-      v.paint === 0 || v.paint === 1 || v.paint === 2 || v.paint === 7 ? "#262a2c" : "#e5dfc9",
-      { roughness: 0.36, metalness: 0.33 },
-    );
-    for (let [lo, hi] of [
-      [0.158, 0.253],
-      [0.269, 0.288],
-    ]) {
-      patch(
-        car,
-        stripeInk,
-        xs
-          .filter((x) => x >= 1.01 && x <= 2.152)
-          .map((x) => {
-            let f = surface(x);
-            return series(6, (k) => {
-              let z = lo + (hi - lo) * k;
-              return [x, f.deck(z / f.w) + 0.00165, z];
-            });
-          }),
-      );
-    }
-    // Deep reveal around the opening. A second return into the liner avoids paper-thin wing edges.
-    for (let s of [-1, 1]) {
-      const shell = [],
-        returns = [],
-        sill = [],
-        stripe = [],
-        pinstripe = [];
-      for (const x of xs) {
-        const { deck, belt, w, lip, opening } = surface(x);
-        let limit = (lip - opening) / (lip - 0.202);
-        function side(t) {
-          t = Math.min(limit, t);
-          return [x, lip + (0.202 - lip) * t, s * belt(t)];
-        }
-        let row = series(13, (k) => {
-          let u = 0.786 + 0.214 * k;
-          return [x, deck(u), s * w * u];
-        });
-        for (let t of [
-          0.028, 0.068, 0.121, 0.17, 0.21, 0.25, 0.29, 0.33, 0.37, 0.41, 0.45, 0.5, 0.55, 0.6, 0.65, 0.696,
-          0.721, 0.755, 0.792, 0.824, 0.865, 0.901, 0.938, 0.982, 1,
-        ])
-          row.push(side(t));
-        shell.push(row);
-        const edge = side(1);
-        returns.push([edge, [x, opening - 0.003, edge[2] - 0.02 * s], [x, opening - 0.003, s * 0.655]]);
-        if (Math.abs(x) <= axle - arch) {
-          const band = (t) => [x, lip + (opening - lip) * t, s * (belt(t) + 0.002)];
-          stripe.push([band(0.74), band(0.787), band(0.826)]);
-          pinstripe.push([band(0.695), band(0.708)]);
-          sill.push([
-            [x, 0.213, s * (w + 0.009)],
-            [x, 0.184, s * (w + 0.024)],
-            [x, 0.162, s * (w + 0.01)],
-            [x, 0.158, s * 0.66],
-          ]);
-        }
-      }
-      patch(car, body, shell);
-      patch(car, well, returns);
-      patch(car, darkMetal, sill);
-      for (let x of [-0.917, 0.917])
-        smallBox(car, darkMetal, x, 0.187, s * 0.819, 0.021, 0.059, 0.274, 0.007);
-      patch(car, carbon, stripe);
-      patch(car, bright, pinstripe);
-      for (let a of [-axle, axle]) {
-        let lip = series(60, (t) => {
-          const x = a + Math.cos(PI * t) * arch;
-          const y = 0.376 + Math.sin(PI * t) * arch,
-            f = surface(x);
-          return [x, y, s * f.belt((f.lip - y) / (f.lip - 0.202))];
-        });
-        stroke(car, lip, carbon, 0.008);
-        const hoop = series(48, (t) => {
-          const x = a + Math.cos(PI * t) * 0.418,
-            y = 0.376 + Math.sin(PI * t) * 0.418;
-          return [
-            [x, y, s * 0.639],
-            [x, y, s * 0.956],
-          ];
-        });
-        patch(car, well, hoop);
-      }
-      // A single line winds down both shut lines and through the lower swage.
-      const doorPoint = ([x, t]) => {
-        const { lip, belt, opening } = surface(x);
-        return [x, lip + (opening - lip) * t, s * (belt(t) + 0.002)];
+    // The roof, window openings and wheel wells share dimensions with the side panels.
+    function coachwork(style) {
+      const truck = style === "pickup",
+        compact = style === "electric";
+      const length = truck ? 2.29 : compact ? 1.885 : 2.235,
+        axle = truck ? 1.42 : compact ? 1.215 : 1.345;
+      const sill = truck ? 0.34 : 0.223,
+        shoulder = truck ? 1.152 : compact ? 0.976 : 1.012;
+      const bottom = truck ? 0.425 : 0.376,
+        arch = truck ? 0.475 : 0.421;
+      const top = truck ? 1.815 : compact ? 1.494 : 1.513;
+      const back = truck ? -0.545 : -length + 0.14,
+        front = compact ? 1.153 : truck ? 1.067 : 0.949;
+      const frontTop = compact ? 0.32 : truck ? 0.623 : 0.295,
+        backTop = truck ? -0.487 : compact ? -1.25 : -1.747;
+      const roof = compact ? darkMetal : body;
+      const tint = new T.MeshPhysicalMaterial({
+        color: "#0e1e29",
+        metalness: 0.59,
+        roughness: 0.174,
+        clearcoat: 0.32,
+        envMapIntensity: 0.61,
+        side: T.DoubleSide,
+      });
+      const panel = (m, x, y, z, w, h, d, r = 0.016) => smallBox(car, m, x, y, z, w, h, d, r);
+      const trim = (p, m = carbon, r = 0.01) => stroke(car, p, m, r);
+      const beam = (x) => 0.941 + 0.019 * Math.cos(x * 2.31) - 0.111 * Math.pow(Math.abs(x) / length, 14);
+      const line = (x) =>
+        shoulder -
+        0.019 * Math.cos(1.7 * x) -
+        Math.pow(Math.max(0, x - 0.9) / (length - 0.9), 2) * (truck ? 0.024 : compact ? 0.169 : 0.101);
+      const wellY = (x) => {
+        const t = Math.abs(Math.abs(x) - axle);
+        return t <= arch ? bottom + Math.sqrt(Math.max(0, arch * arch - t * t)) : sill;
       };
-      stroke(
-        car,
-        [
-          [-0.7, 0.001],
-          [-0.696, 0.12],
-          [-0.69, 0.31],
-          [-0.674, 0.52],
-          [-0.63, 0.72],
-          [-0.58, 0.821],
-          [-0.507, 0.855],
-          [0, 0.855],
-          [0.555, 0.855],
-          [0.65, 0.79],
-          [0.676, 0.705],
-          [0.712, 0.46],
-          [0.72, 0.27],
-          [0.713, 0.11],
-          [0.706, 0.004],
-        ].map(doorPoint),
-        carbon,
-        0.0037,
-      );
-      const handle = doorPoint([-0.502, 0.157]);
-      smallBox(car, black, ...handle, 0.203, 0.041, 0.017, 0.008);
-      smallBox(car, satin, handle[0], handle[1] + 0.008, handle[2] + s * 0.012, 0.178, 0.016, 0.012, 0.005);
-      const amberMark = station(1.955);
-      smallBox(car, amber, 1.949, 0.499, s * (amberMark[0] + 0.028), 0.117, 0.025, 0.012, 0.006).rotation.y =
-        0.309 * s;
-      for (let j = 0; j < 3; j++) {
-        const x = 0.779 + 0.044 * j;
-        stroke(
-          car,
-          series(7, (t) => doorPoint([x - 0.06 * t, 0.266 + 0.267 * t])),
-          darkMetal,
-          0.012,
-        );
-      }
-      stroke(
-        car,
-        series(31, (t) => {
-          let x = 0.898 + t * 1.188,
-            { deck, w } = surface(x),
-            k = 0.574 - 0.055 * t;
-          return [x, deck(k) + 0.001, s * w * k];
-        }),
-        carbon,
-        0.0035,
-      );
-    }
-    // Tapered fastback greenhouse, with pillared wraparound screens and a visible cockpit.
-    const canopyCurve = new T.CatmullRomCurve3(
-      [
-        [-1.7, 0.811, 0.824],
-        [-1.29, 1.052, 0.762],
-        [-0.89, 1.266, 0.681],
-        [-0.64, 1.33, 0.644],
-        [-0.15, 1.342, 0.638],
-        [0.121, 1.294, 0.65],
-        [0.425, 1.115, 0.702],
-        [0.814, 0.907, 0.796],
-        [1.038, 0.79, 0.82],
-      ].map((p) => V(...p)),
-      false,
-      "catmullrom",
-      0.47,
-    );
-    const cabin = (t, k, offset = 0) => {
-      const p = canopyCurve.getPoint(t);
-      return [
-        p.x + 0.059 * (t - 0.5) * 2 * (1 - k * k),
-        p.y + 0.051 * (1 - k * k) + 0.021 * (1 - k ** 10) + offset,
-        k * p.z,
+      const span = [
+        ...series(148, (t) => length * (2 * t - 1)),
+        ...[-1, 1].flatMap((s) =>
+          [-1, 1].flatMap((j) => [s * axle + j * arch, s * axle + j * (arch + 0.001)]),
+        ),
+      ].sort((a, b) => a - b);
+      const station = (x, t) => {
+        const width = beam(x),
+          belt = line(x),
+          y = wellY(x);
+        return [
+          x,
+          y + (belt - y) * t,
+          width +
+            0.018 * Math.sin(PI * t) -
+            0.028 * Math.pow(1 - t, 3) -
+            0.011 * Math.exp(-(((t - 0.79) / 0.044) ** 2)),
+        ];
+      };
+      const sideAt = (x, y, s) => [
+        x,
+        y,
+        s * (station(x, clamp((y - wellY(x)) / (line(x) - wellY(x)), 0, 1))[2] + 0.002),
       ];
-    };
-    const pane = (a, b, material) =>
+      panel(black, 0, sill + 0.12, 0, 2 * length - 0.09, 0.25, 1.34, 0.06);
       patch(
         car,
-        material,
-        series(22, (i) => series(32, (j) => cabin(a + (b - a) * i, 2 * j - 1))),
-      );
-    pane(0, 0.298, glass);
-    pane(0.298, 0.331, carbon);
-    pane(0.331, 0.606, body);
-    pane(0.606, 0.62, carbon);
-    pane(0.62, 1, glass);
-    for (let [lo, hi] of [
-      [0.158, 0.253],
-      [0.269, 0.288],
-    ]) {
-      patch(
-        car,
-        stripeInk,
-        series(22, (i) =>
-          series(6, (j) => {
-            let t = 0.331 + 0.275 * i;
-            return cabin(t, (lo + (hi - lo) * j) / cabin(t, 1)[2], 0.00165);
+        body,
+        span.map((x) =>
+          series(26, (t) => {
+            const z = 2 * t - 1;
+            return [x, line(x) + 0.09 * (1 - z ** 10) + 0.012 * (1 - z * z), z * beam(x)];
           }),
         ),
       );
-    }
-    for (let t of [0.062, 0.298, 0.612, 0.923])
-      stroke(
-        car,
-        series(40, (k) => cabin(t, 2 * k - 1, 0.002)),
-        carbon,
-        0.008,
-      );
-    const leather = mat("#764532", { roughness: 0.616 }),
-      stitch = mat("#cf8752", { roughness: 0.66 });
-    for (let s of [-1, 1]) {
-      const flank = (t, h, extra = 0) => {
-        const [x, y, z] = cabin(t, 1),
-          q = surface(x);
-        const foot = q.w * 0.867;
-        return [
-          x,
-          q.deck(0.867) - 0.033 + (y - q.deck(0.867) + 0.033) * h,
-          s * (foot + (z - foot) * h + 0.015 * Math.sin(PI * h) + extra),
-        ];
-      };
-      function sideWindow(a, b, m) {
+      for (const s of [-1, 1]) {
         patch(
           car,
-          m,
-          series(24, (t) => series(8, (h) => flank(a + t * (b - a), h))),
+          body,
+          span.map((x) =>
+            series(16, (t) => {
+              const [a, b, c] = station(x, t);
+              return [a, b, c * s];
+            }),
+          ),
         );
-      }
-      sideWindow(0, 0.229, body);
-      sideWindow(0.229, 0.292, glass);
-      sideWindow(0.292, 0.325, carbon);
-      sideWindow(0.325, 0.926, glass);
-      sideWindow(0.926, 1, body);
-      stroke(
-        car,
-        series(52, (t) => flank(0.225 + 0.712 * t, 1)),
-        body,
-        0.026,
-      );
-      stroke(
-        car,
-        series(52, (t) => flank(0.23 + 0.697 * t, 0.926, 0.004)),
-        carbon,
-        0.011,
-      );
-      stroke(
-        car,
-        series(52, (t) => flank(0.23 + 0.701 * t, 0.135, 0.009)),
-        carbon,
-        0.012,
-      );
-      stroke(
-        car,
-        series(52, (t) => flank(0.225 + 0.69 * t, 0.168, 0.012)),
-        bright,
-        0.005,
-      );
-      for (let t of [0.23, 0.306, 0.918])
-        stroke(
-          car,
-          series(8, (h) => flank(t, h, 0.003)),
-          carbon,
-          0.013,
-        );
-      for (let j = 0; j < 4; j++) {
-        stroke(
-          car,
-          series(6, (h) => flank(0.155 + j * 0.015 - h * 0.02, 0.245 + 0.535 * h, 0.003)),
-          darkMetal,
+        for (const j of [-1, 1]) {
+          const x = j * axle;
+          sportsWheel(x, s);
+          const arc = series(42, (t) => [x + arch * Math.cos(t * PI), bottom + arch * Math.sin(t * PI)]);
+          arc.unshift([x + arch, sill]);
+          arc.push([x - arch, sill]);
+          patch(
+            car,
+            well,
+            arc.map(([a, b]) => [
+              [a, b, 0.61 * s],
+              [a, b, (beam(a) + 0.006) * s],
+            ]),
+          );
+          trim(
+            arc.map(([a, b]) => [a, b, (beam(a) + 0.014) * s]),
+            truck || compact ? carbon : body,
+            truck ? 0.045 : 0.022,
+          );
+        }
+        panel(truck ? carbon : darkMetal, 0, sill + 0.032, 0.939 * s, 2 * (axle - arch), 0.098, 0.066, 0.021);
+        panel(
+          truck ? satin : bright,
+          0,
+          sill + 0.053,
+          0.978 * s,
+          2 * (axle - arch) - 0.04,
+          0.019,
+          0.022,
           0.008,
         );
+        if (truck) panel(satin, 0, 0.314, 1.016 * s, 1.88, 0.054, 0.124);
+        // Hood seams follow the crown of the front deck.
+        trim(
+          series(24, (t) => {
+            const x = front + 0.074 + t * (length - front - 0.103),
+              z = 0.65 - 0.067 * t;
+            return [x, line(x) + 0.09 * (1 - z ** 10) + 0.012 * (1 - z * z), s * z * beam(x)];
+          }),
+          carbon,
+          0.0034,
+        );
+        const lower = truck ? 0.51 : 0.347;
+        trim(
+          [
+            [-0.77, lower + 0.017, s * 0.959],
+            [0, lower, s * 0.956],
+            [0.695, lower + 0.063, s * 0.968],
+          ],
+          truck ? carbon : body,
+          truck ? 0.014 : 0.011,
+        );
+        // Two curved flank creases, inset door gaps, handles and mirrors.
+        trim(
+          series(48, (t) => {
+            const x = -length + 0.11 + t * (2 * length - 0.22);
+            return sideAt(x, line(x) - 0.057, s);
+          }),
+          body,
+          0.007,
+        );
+        for (const x of truck ? [back + 0.019, 0.854] : [-1.12, -0.118, 0.775]) {
+          const end = clamp(x, -axle + arch + 0.065, axle - arch - 0.061);
+          trim(
+            series(22, (t) => {
+              const a = x + (end - x) * Math.sin((t * PI) / 2);
+              return sideAt(a, line(x) * (1 - t) + (sill + 0.084) * t, s);
+            }),
+            carbon,
+            0.004,
+          );
+        }
+        for (const x of truck ? [-0.3] : [-0.905, 0.062]) {
+          panel(carbon, x, shoulder - 0.133, 0.973 * s, 0.195, 0.045, 0.022, 0.016);
+          panel(compact ? satin : body, x, shoulder - 0.125, 0.992 * s, 0.158, 0.026, 0.031, 0.01);
+        }
+        const x = front - 0.23;
+        trim(
+          [
+            [x, shoulder + 0.074, s * 0.8],
+            [x, shoulder + 0.105, s * 0.961],
+            [x - 0.02, shoulder + 0.14, s * 1.015],
+          ],
+          carbon,
+          0.025,
+        );
+        panel(black, x - 0.02, shoulder + 0.151, s * 1.025, 0.164, 0.093, 0.195, 0.042);
+        panel(truck ? carbon : body, x + 0.007, shoulder + 0.187, s * 1.025, 0.163, 0.063, 0.196, 0.031);
+        panel(glass, x - 0.103, shoulder + 0.161, s * 1.025, 0.013, 0.065, 0.144);
+        // Side glazing runs along the rake of the two windshields.
+        const lo = shoulder + 0.075,
+          hi = top - 0.044;
+        const side = (u, t) => [
+          back + (backTop - back) * t + u * ((front - back) * (1 - t) + (frontTop - backTop) * t),
+          lo + (hi - lo) * t,
+          s * (0.852 - 0.139 * t + 0.012 * Math.sin(PI * t)),
+        ];
+        patch(
+          car,
+          tint,
+          series(8, (t) => series(16, (u) => side(u, t))),
+        );
+        for (const t of [0, 1])
+          trim(
+            series(10, (u) => side(u, t)),
+            compact ? black : bright,
+            0.017,
+          );
+        for (const u of [0, 1])
+          trim(
+            series(10, (t) => side(u, t)),
+            roof,
+            0.038,
+          );
+        for (const x of truck ? [-0.31] : [-0.116, ...(compact ? [] : [-1.13])]) {
+          trim(
+            series(10, (t) => {
+              let p = side(0.3, t);
+              return [x - 0.074 * t, p[1], p[2]];
+            }),
+            darkMetal,
+            0.039,
+          );
+        }
+        if (!compact && !truck) {
+          for (const x of [-1.63, -0.76, 0.081]) panel(carbon, x, top + 0.058, s * 0.571, 0.12, 0.069, 0.068);
+          trim(
+            [
+              [-1.724, top + 0.06, s * 0.571],
+              [-1.602, top + 0.102, s * 0.571],
+              [-0.06, top + 0.102, s * 0.571],
+              [0.139, top + 0.06, s * 0.571],
+            ],
+            satin,
+            0.022,
+          );
+        }
       }
-      smallBox(car, carbon, -0.225, 0.726, s * 0.744, 1.79, 0.212, 0.083, 0.037);
-      smallBox(car, leather, -0.453, 0.851, s * 0.379, 0.17, 0.52, 0.447, 0.08).rotation.z = 0.27;
-      smallBox(car, leather, -0.551, 1.105, s * 0.379, 0.184, 0.228, 0.326, 0.078).rotation.z = 0.27;
-      for (let j of [-1, 1])
+      for (const j of [-1, 1]) {
+        const face = (t, z) => [
+          (j > 0 ? front : back) * (1 - t) +
+            (j > 0 ? frontTop : backTop) * t +
+            j * (1 - z * z) * (0.063 + 0.032 * Math.sin(PI * t)),
+          shoulder + 0.075 + (top - shoulder - 0.119) * t,
+          z * (0.852 - 0.139 * t),
+        ];
+        patch(
+          car,
+          tint,
+          series(9, (t) => series(22, (u) => face(t, 2 * u - 1))),
+        );
+        trim(
+          series(26, (u) => face(0, 2 * u - 1)),
+          black,
+          0.014,
+        );
+        trim(
+          series(26, (u) => face(1, 2 * u - 1)),
+          roof,
+          0.029,
+        );
+        if (j > 0)
+          for (const s of [-1, 1])
+            trim(
+              series(9, (u) => face(0.08 + u * 0.041, s * 0.37 + 0.51 * (u - 0.5))),
+              black,
+              0.012,
+            );
+      }
+      panel(roof, (frontTop + backTop) / 2, top - 0.006, 0, frontTop - backTop + 0.142, 0.105, 1.493, 0.052);
+      if (!truck)
+        panel(
+          black,
+          (frontTop + backTop) / 2,
+          top + 0.046,
+          0,
+          frontTop - backTop - 0.186,
+          0.019,
+          1.218,
+          0.008,
+        );
+      if (truck) {
+        panel(carbon, -1.425, shoulder + 0.107, 0, 1.46, 0.022, 1.58);
+        for (let j = -6; j <= 6; j++) panel(black, -1.408, shoulder + 0.124, j * 0.117, 1.428, 0.019, 0.025);
+        for (const s of [-1, 1]) {
+          panel(body, -1.435, shoulder + 0.119, s * 0.826, 1.61, 0.152, 0.121, 0.028);
+          panel(black, -1.435, shoulder + 0.2, s * 0.826, 1.64, 0.037, 0.126);
+          trim(
+            [
+              [-0.78, shoulder + 0.128, s * 0.701],
+              [-0.754, 1.665, s * 0.681],
+              [-0.791, 1.737, s * 0.68],
+              [-1.24, shoulder + 0.13, s * 0.704],
+            ],
+            steel,
+            0.043,
+          );
+        }
+        panel(body, -length + 0.06, shoulder + 0.103, 0, 0.106, 0.151, 1.685);
+        panel(steel, -0.777, 1.728, 0, 0.082, 0.07, 1.397);
+      } else panel(roof, backTop - 0.081, top - 0.008, 0, 0.216, 0.068, 1.547, 0.033);
+      // Bumpers, inset light clusters, door guards and directional lamp signatures.
+      for (const j of [-1, 1]) {
+        const x = j * length,
+          h = line(x) + 0.047,
+          nose = j > 0;
+        panel(body, x - j * 0.11, (sill + h) / 2, 0, 0.271, h - sill, 1.759, 0.085);
+        panel(carbon, x, sill + 0.089, 0, 0.122, 0.181, 1.745, 0.041);
+        panel(satin, x + j * 0.068, sill + 0.038, 0, 0.035, 0.038, 1.377);
+        if (nose) {
+          panel(
+            darkMetal,
+            x + 0.046,
+            h - 0.135,
+            0,
+            0.055,
+            truck ? 0.262 : compact ? 0.096 : 0.159,
+            1.668,
+            0.027,
+          );
+          if (truck || !compact)
+            for (let b = -6; b <= 6; b++)
+              panel(
+                truck ? steel : satin,
+                x + 0.079,
+                h - 0.144,
+                b * 0.073,
+                0.024,
+                truck ? 0.199 : 0.109,
+                0.018,
+              );
+          panel(black, x + 0.044, sill + 0.246, 0, 0.052, 0.108, 1.201);
+          for (let k = -1; k <= 1; k++)
+            panel(steel, x + 0.073, sill + 0.245 + k * 0.032, 0, 0.008, 0.006, 1.127);
+          if (compact) panel(white, x + 0.081, h - 0.12, 0, 0.013, 0.015, 1.448);
+        } else {
+          panel(darkMetal, x - 0.039, h - 0.141, 0, 0.043, 0.137, 1.691);
+          panel(red, x - 0.069, h - 0.108, 0, 0.012, 0.022, 1.611);
+        }
+        for (const s of [-1, 1]) {
+          if (nose && truck) {
+            glassLamp(car, x + 0.079, h - 0.128, s * 0.656, 0, 0.114);
+            panel(amber, x + 0.093, h - 0.103, s * 0.798, 0.016, 0.119, 0.038);
+          } else {
+            for (let k = 0; k < 3; k++)
+              panel(
+                nose ? white : red,
+                x + j * 0.089,
+                h - 0.11 - k * 0.032,
+                s * (0.642 + 0.015 * k),
+                0.026,
+                0.014,
+                0.309 - k * 0.041,
+                0.007,
+              );
+            panel(nose ? amber : red, x + j * 0.085, h - 0.118, s * 0.821, 0.025, 0.075, 0.024);
+          }
+          panel(darkMetal, x + j * 0.047, sill + 0.235, 0.72 * s, 0.068, 0.092, 0.175, 0.031);
+          panel(nose ? white : red, x + j * 0.087, sill + 0.241, 0.72 * s, 0.012, 0.018, 0.113);
+          panel(nose ? amber : red, x - j * 0.184, h - 0.113, s * 0.933, 0.137, 0.037, 0.022);
+          if (nose) {
+            panel(carbon, x + 0.037, sill + 0.27, 0.721 * s, 0.043, 0.146, 0.204, 0.016);
+            for (let k = -1; k <= 1; k++)
+              panel(
+                truck ? satin : steel,
+                x + 0.06,
+                sill + 0.292 + 0.021 * k,
+                0.725 * s,
+                0.014,
+                0.008,
+                0.183,
+              );
+            panel(white, x + 0.078, sill + 0.234, 0.724 * s, 0.021, 0.016, 0.142);
+          } else {
+            panel(darkMetal, x - 0.041, h - 0.172, s * 0.705, 0.049, 0.2, 0.24, 0.022);
+            for (let j = 0; j < 4; j++)
+              panel(red, x - 0.071, h - 0.152 - 0.027 * j, s * 0.71, 0.025, 0.014, 0.211);
+          }
+        }
+        panel(carbon, x + j * 0.048, sill + 0.244, 0, 0.053, 0.166, 0.54);
+        plate(x + j * 0.093, sill + 0.246);
+        if (nose)
+          for (let k = -1; k <= 1; k++)
+            panel(bright, x + 0.098, h - 0.133, 0.028 * k, 0.021, 0.047, 0.013).rotation.x = -0.3;
+      }
+    }
+
+    if (v.body && v.body !== "gt") coachwork(v.body);
+    else {
+      // Shared stations keep the fenders, painted deck, doors and glass on one surface.
+      const axle = 1.332,
+        arch = 0.414;
+      for (let s of [-1, 1]) for (let a of [-axle, axle]) sportsWheel(a, s);
+      smallBox(car, well, 0, 0.22, 0, 4.17, 0.12, 1.49, 0.055);
+      // Each station specifies the half beam, outer shoulder, and hood crown in metres.
+      const stations = [
+        [-2.175, 0.754, 0.776, 0.85],
+        [-2.132, 0.846, 0.835, 0.863],
+        [-1.99, 0.932, 0.905, 0.862],
+        [-1.65, 0.986, 0.94, 0.851],
+        [-1.33, 1.003, 0.957, 0.844],
+        [-1.045, 0.986, 0.92, 0.825],
+        [-0.74, 0.948, 0.856, 0.833],
+        [-0.29, 0.919, 0.828, 0.838],
+        [0.345, 0.907, 0.815, 0.838],
+        [0.77, 0.928, 0.838, 0.838],
+        [1.09, 0.966, 0.89, 0.823],
+        [1.36, 0.976, 0.909, 0.793],
+        [1.63, 0.958, 0.872, 0.74],
+        [1.92, 0.929, 0.775, 0.658],
+        [2.078, 0.86, 0.693, 0.607],
+        [2.152, 0.778, 0.629, 0.569],
+        [2.181, 0.7, 0.568, 0.575],
+      ];
+      function station(x) {
+        let i = 1;
+        while (i < stations.length - 1 && stations[i][0] < x) i++;
+        const a = stations[Math.max(0, i - 2)],
+          b = stations[i - 1],
+          c = stations[i],
+          d = stations[Math.min(i + 1, stations.length - 1)],
+          dx = c[0] - b[0],
+          t = clamp((x - b[0]) / dx, 0, 1),
+          t2 = t * t,
+          t3 = t2 * t;
+        return [1, 2, 3].map(
+          (k) =>
+            b[k] * (2 * t3 - 3 * t2 + 1) +
+            c[k] * (-2 * t3 + 3 * t2) +
+            ((c[k] - a[k]) / (c[0] - a[0])) * dx * (t3 - 2 * t2 + t) +
+            ((d[k] - b[k]) / (d[0] - b[0])) * dx * (t3 - t2),
+        );
+      }
+      function surface(x) {
+        const [w, h, c] = station(x);
+        const distance = Math.abs(Math.abs(x) - axle),
+          opening =
+            distance <= arch ? 0.376 + Math.sqrt(Math.max(0, arch * arch - distance * distance)) : 0.202;
+        const flare = Math.exp(-(distance ** 2) * 5.4);
+        function deck(t) {
+          const n = Math.abs(t),
+            roll = Math.max(0, (n - 0.821) / 0.179);
+          const f = Math.exp(-(((n - 0.771) / 0.236) ** 2));
+          return (
+            c +
+            (h + 0.025 - c) * f -
+            0.017 * n * n -
+            0.043 * roll * roll +
+            0.013 * Math.exp(-(((n - 0.6) / 0.036) ** 2)) * flare
+          );
+        }
+        function belt(t) {
+          return (
+            w +
+            0.019 * Math.sin(t * PI * 1.7) +
+            0.02 * t -
+            0.022 * t * t +
+            0.019 * flare * t -
+            0.012 * Math.exp(-(((t - 0.797) / 0.073) ** 2)) +
+            0.007 * Math.exp(-(((t - 0.895) / 0.068) ** 2)) +
+            0.032 *
+              Math.exp(
+                -(
+                  ((Math.hypot(distance, Math.max(0, deck(1) - 0.376 + (0.202 - deck(1)) * t)) - 0.434) /
+                    0.048) **
+                  2
+                ),
+              )
+          );
+        }
+        const lip = deck(1);
+        return { deck, belt, lip, w, h, opening, flare };
+      }
+      const xs = [
+        ...series(200, (t) => -2.175 + t * 4.356),
+        ...[-1, 1].flatMap((d) =>
+          [-1, 1].flatMap((a) => [
+            a * axle + d * arch,
+            a * axle + d * (arch + 0.002),
+            a * axle + d * (arch + 0.018),
+            a * axle + d * (arch - 0.001),
+            a * axle + d * (arch - 0.005),
+          ]),
+        ),
+        0.843,
+        -1.377,
+      ].sort((a, b) => a - b);
+      const central = [];
+      for (const x of xs) {
+        const { deck, w } = surface(x);
+        central.push(
+          series(28, (t) => {
+            let k = (2 * t - 1) * 0.786;
+            return [x, deck(k), k * w];
+          }),
+        );
+      }
+      patch(car, body, central.slice(0, xs.indexOf(-1.377) + 1));
+      patch(car, body, central.slice(xs.indexOf(0.843)));
+      // Paired enamel inlays run exactly over the non-planar bonnet skin.
+      const stripeInk = mat(
+        v.paint === 0 || v.paint === 1 || v.paint === 2 || v.paint === 7 ? "#262a2c" : "#e5dfc9",
+        { roughness: 0.36, metalness: 0.33 },
+      );
+      for (let [lo, hi] of [
+        [0.158, 0.253],
+        [0.269, 0.288],
+      ]) {
+        patch(
+          car,
+          stripeInk,
+          xs
+            .filter((x) => x >= 1.01 && x <= 2.152)
+            .map((x) => {
+              let f = surface(x);
+              return series(6, (k) => {
+                let z = lo + (hi - lo) * k;
+                return [x, f.deck(z / f.w) + 0.00165, z];
+              });
+            }),
+        );
+      }
+      // Deep reveal around the opening. A second return into the liner avoids paper-thin wing edges.
+      for (let s of [-1, 1]) {
+        const shell = [],
+          returns = [],
+          sill = [],
+          stripe = [],
+          pinstripe = [];
+        for (const x of xs) {
+          const { deck, belt, w, lip, opening } = surface(x);
+          let limit = (lip - opening) / (lip - 0.202);
+          function side(t) {
+            t = Math.min(limit, t);
+            return [x, lip + (0.202 - lip) * t, s * belt(t)];
+          }
+          let row = series(13, (k) => {
+            let u = 0.786 + 0.214 * k;
+            return [x, deck(u), s * w * u];
+          });
+          for (let t of [
+            0.028, 0.068, 0.121, 0.17, 0.21, 0.25, 0.29, 0.33, 0.37, 0.41, 0.45, 0.5, 0.55, 0.6, 0.65, 0.696,
+            0.721, 0.755, 0.792, 0.824, 0.865, 0.901, 0.938, 0.982, 1,
+          ])
+            row.push(side(t));
+          shell.push(row);
+          const edge = side(1);
+          returns.push([edge, [x, opening - 0.003, edge[2] - 0.02 * s], [x, opening - 0.003, s * 0.655]]);
+          if (Math.abs(x) <= axle - arch) {
+            const band = (t) => [x, lip + (opening - lip) * t, s * (belt(t) + 0.002)];
+            stripe.push([band(0.74), band(0.787), band(0.826)]);
+            pinstripe.push([band(0.695), band(0.708)]);
+            sill.push([
+              [x, 0.213, s * (w + 0.009)],
+              [x, 0.184, s * (w + 0.024)],
+              [x, 0.162, s * (w + 0.01)],
+              [x, 0.158, s * 0.66],
+            ]);
+          }
+        }
+        patch(car, body, shell);
+        patch(car, well, returns);
+        patch(car, darkMetal, sill);
+        for (let x of [-0.917, 0.917])
+          smallBox(car, darkMetal, x, 0.187, s * 0.819, 0.021, 0.059, 0.274, 0.007);
+        patch(car, carbon, stripe);
+        patch(car, bright, pinstripe);
+        for (let a of [-axle, axle]) {
+          let lip = series(60, (t) => {
+            const x = a + Math.cos(PI * t) * arch;
+            const y = 0.376 + Math.sin(PI * t) * arch,
+              f = surface(x);
+            return [x, y, s * f.belt((f.lip - y) / (f.lip - 0.202))];
+          });
+          stroke(car, lip, carbon, 0.008);
+          const hoop = series(48, (t) => {
+            const x = a + Math.cos(PI * t) * 0.418,
+              y = 0.376 + Math.sin(PI * t) * 0.418;
+            return [
+              [x, y, s * 0.639],
+              [x, y, s * 0.956],
+            ];
+          });
+          patch(car, well, hoop);
+        }
+        // A single line winds down both shut lines and through the lower swage.
+        const doorPoint = ([x, t]) => {
+          const { lip, belt, opening } = surface(x);
+          return [x, lip + (opening - lip) * t, s * (belt(t) + 0.002)];
+        };
         stroke(
           car,
           [
-            [-0.391, 0.868, s * 0.379 + j * 0.145],
-            [-0.444, 1.044, s * 0.379 + j * 0.134],
-            [-0.459, 1.165, s * 0.379 + j * 0.11],
+            [-0.7, 0.001],
+            [-0.696, 0.12],
+            [-0.69, 0.31],
+            [-0.674, 0.52],
+            [-0.63, 0.72],
+            [-0.58, 0.821],
+            [-0.507, 0.855],
+            [0, 0.855],
+            [0.555, 0.855],
+            [0.65, 0.79],
+            [0.676, 0.705],
+            [0.712, 0.46],
+            [0.72, 0.27],
+            [0.713, 0.11],
+            [0.706, 0.004],
+          ].map(doorPoint),
+          carbon,
+          0.0037,
+        );
+        const handle = doorPoint([-0.502, 0.157]);
+        smallBox(car, black, ...handle, 0.203, 0.041, 0.017, 0.008);
+        smallBox(car, satin, handle[0], handle[1] + 0.008, handle[2] + s * 0.012, 0.178, 0.016, 0.012, 0.005);
+        const amberMark = station(1.955);
+        smallBox(
+          car,
+          amber,
+          1.949,
+          0.499,
+          s * (amberMark[0] + 0.028),
+          0.117,
+          0.025,
+          0.012,
+          0.006,
+        ).rotation.y = 0.309 * s;
+        for (let j = 0; j < 3; j++) {
+          const x = 0.779 + 0.044 * j;
+          stroke(
+            car,
+            series(7, (t) => doorPoint([x - 0.06 * t, 0.266 + 0.267 * t])),
+            darkMetal,
+            0.012,
+          );
+        }
+        stroke(
+          car,
+          series(31, (t) => {
+            let x = 0.898 + t * 1.188,
+              { deck, w } = surface(x),
+              k = 0.574 - 0.055 * t;
+            return [x, deck(k) + 0.001, s * w * k];
+          }),
+          carbon,
+          0.0035,
+        );
+      }
+      // Tapered fastback greenhouse, with pillared wraparound screens and a visible cockpit.
+      const canopyCurve = new T.CatmullRomCurve3(
+        [
+          [-1.7, 0.811, 0.824],
+          [-1.29, 1.052, 0.762],
+          [-0.89, 1.266, 0.681],
+          [-0.64, 1.33, 0.644],
+          [-0.15, 1.342, 0.638],
+          [0.121, 1.294, 0.65],
+          [0.425, 1.115, 0.702],
+          [0.814, 0.907, 0.796],
+          [1.038, 0.79, 0.82],
+        ].map((p) => V(...p)),
+        false,
+        "catmullrom",
+        0.47,
+      );
+      const cabin = (t, k, offset = 0) => {
+        const p = canopyCurve.getPoint(t);
+        return [
+          p.x + 0.059 * (t - 0.5) * 2 * (1 - k * k),
+          p.y + 0.051 * (1 - k * k) + 0.021 * (1 - k ** 10) + offset,
+          k * p.z,
+        ];
+      };
+      const pane = (a, b, material) =>
+        patch(
+          car,
+          material,
+          series(22, (i) => series(32, (j) => cabin(a + (b - a) * i, 2 * j - 1))),
+        );
+      pane(0, 0.298, glass);
+      pane(0.298, 0.331, carbon);
+      pane(0.331, 0.606, body);
+      pane(0.606, 0.62, carbon);
+      pane(0.62, 1, glass);
+      for (let [lo, hi] of [
+        [0.158, 0.253],
+        [0.269, 0.288],
+      ]) {
+        patch(
+          car,
+          stripeInk,
+          series(22, (i) =>
+            series(6, (j) => {
+              let t = 0.331 + 0.275 * i;
+              return cabin(t, (lo + (hi - lo) * j) / cabin(t, 1)[2], 0.00165);
+            }),
+          ),
+        );
+      }
+      for (let t of [0.062, 0.298, 0.612, 0.923])
+        stroke(
+          car,
+          series(40, (k) => cabin(t, 2 * k - 1, 0.002)),
+          carbon,
+          0.008,
+        );
+      const leather = mat("#764532", { roughness: 0.616 }),
+        stitch = mat("#cf8752", { roughness: 0.66 });
+      for (let s of [-1, 1]) {
+        const flank = (t, h, extra = 0) => {
+          const [x, y, z] = cabin(t, 1),
+            q = surface(x);
+          const foot = q.w * 0.867;
+          return [
+            x,
+            q.deck(0.867) - 0.033 + (y - q.deck(0.867) + 0.033) * h,
+            s * (foot + (z - foot) * h + 0.015 * Math.sin(PI * h) + extra),
+          ];
+        };
+        function sideWindow(a, b, m) {
+          patch(
+            car,
+            m,
+            series(24, (t) => series(8, (h) => flank(a + t * (b - a), h))),
+          );
+        }
+        sideWindow(0, 0.229, body);
+        sideWindow(0.229, 0.292, glass);
+        sideWindow(0.292, 0.325, carbon);
+        sideWindow(0.325, 0.926, glass);
+        sideWindow(0.926, 1, body);
+        stroke(
+          car,
+          series(52, (t) => flank(0.225 + 0.712 * t, 1)),
+          body,
+          0.026,
+        );
+        stroke(
+          car,
+          series(52, (t) => flank(0.23 + 0.697 * t, 0.926, 0.004)),
+          carbon,
+          0.011,
+        );
+        stroke(
+          car,
+          series(52, (t) => flank(0.23 + 0.701 * t, 0.135, 0.009)),
+          carbon,
+          0.012,
+        );
+        stroke(
+          car,
+          series(52, (t) => flank(0.225 + 0.69 * t, 0.168, 0.012)),
+          bright,
+          0.005,
+        );
+        for (let t of [0.23, 0.306, 0.918])
+          stroke(
+            car,
+            series(8, (h) => flank(t, h, 0.003)),
+            carbon,
+            0.013,
+          );
+        for (let j = 0; j < 4; j++) {
+          stroke(
+            car,
+            series(6, (h) => flank(0.155 + j * 0.015 - h * 0.02, 0.245 + 0.535 * h, 0.003)),
+            darkMetal,
+            0.008,
+          );
+        }
+        smallBox(car, carbon, -0.225, 0.726, s * 0.744, 1.79, 0.212, 0.083, 0.037);
+        smallBox(car, leather, -0.453, 0.851, s * 0.379, 0.17, 0.52, 0.447, 0.08).rotation.z = 0.27;
+        smallBox(car, leather, -0.551, 1.105, s * 0.379, 0.184, 0.228, 0.326, 0.078).rotation.z = 0.27;
+        for (let j of [-1, 1])
+          stroke(
+            car,
+            [
+              [-0.391, 0.868, s * 0.379 + j * 0.145],
+              [-0.444, 1.044, s * 0.379 + j * 0.134],
+              [-0.459, 1.165, s * 0.379 + j * 0.11],
+            ],
+            stitch,
+            0.007,
+          );
+        stroke(
+          car,
+          [
+            [0.532, 0.854, s * 0.834],
+            [0.475, 0.899, s * 0.987],
+            [0.445, 0.919, s * 1.049],
           ],
-          stitch,
+          carbon,
+          0.022,
+        );
+        bulb(car, carbon, 0.441, 0.936, s * 1.047, 0.117, 0.042, 0.107);
+        bulb(car, body, 0.446, 0.958, s * 1.047, 0.119, 0.047, 0.109);
+        bulb(car, satin, 0.521, 0.947, s * 1.103, 0.026, 0.008, 0.018);
+        bulb(car, black, 0.384, 0.946, s * 1.047, 0.069, 0.05, 0.089);
+        bulb(car, bright, 0.362, 0.95, s * 1.047, 0.093, 0.042, 0.079);
+      }
+      smallBox(car, carbon, 0.577, 0.787, 0, 0.472, 0.138, 1.49, 0.059);
+      // Dark door tops, wiper blades, and a center mirror keep the windscreen readable at close range.
+      for (let s of [-1, 1]) {
+        stroke(
+          car,
+          series(22, (t) => cabin(0.886 + 0.018 * t, 0.09 + (t - 0.5) * 0.79 + 0.428 * s, 0.007)),
+          well,
           0.007,
         );
+        stroke(
+          car,
+          [cabin(0.911, -0.33 + 0.42 * s, 0.004), cabin(0.896, 0.034 + 0.42 * s, 0.011)],
+          carbon,
+          0.008,
+        );
+      }
+      smallBox(car, carbon, 0.255, 1.208, 0, 0.036, 0.069, 0.229, 0.017);
       stroke(
         car,
         [
-          [0.532, 0.854, s * 0.834],
-          [0.475, 0.899, s * 0.987],
-          [0.445, 0.919, s * 1.049],
+          [0.25, 1.208, 0],
+          [0.281, 1.263, 0],
+        ],
+        black,
+        0.013,
+      );
+      smallBox(car, well, -0.019, 0.589, 0, 2.66, 0.17, 1.558, 0.072);
+      smallBox(car, well, -1.169, 0.812, 0, 0.609, 0.166, 1.514, 0.067);
+      let steering = tor(car, carbon, 0.254, 0.932, 0.39, 0.132, 0.013);
+      steering.rotation.y = 1.17;
+      steering.rotation.z = -0.31;
+      smallBox(car, darkMetal, 0.26, 0.937, 0.392, 0.084, 0.05, 0.138, 0.023);
+      stroke(
+        car,
+        [
+          [0.498, 0.846, 0.35],
+          [0.407, 0.882, 0.351],
+          [0.257, 0.932, 0.389],
         ],
         carbon,
-        0.022,
+        0.028,
       );
-      bulb(car, carbon, 0.441, 0.936, s * 1.047, 0.117, 0.042, 0.107);
-      bulb(car, body, 0.446, 0.958, s * 1.047, 0.119, 0.047, 0.109);
-      bulb(car, satin, 0.521, 0.947, s * 1.103, 0.026, 0.008, 0.018);
-      bulb(car, black, 0.384, 0.946, s * 1.047, 0.069, 0.05, 0.089);
-      bulb(car, bright, 0.362, 0.95, s * 1.047, 0.093, 0.042, 0.079);
-    }
-    smallBox(car, carbon, 0.577, 0.787, 0, 0.472, 0.138, 1.49, 0.059);
-    // Dark door tops, wiper blades, and a center mirror keep the windscreen readable at close range.
-    for (let s of [-1, 1]) {
-      stroke(
-        car,
-        series(22, (t) => cabin(0.886 + 0.018 * t, 0.09 + (t - 0.5) * 0.79 + 0.428 * s, 0.007)),
-        well,
-        0.007,
-      );
-      stroke(
-        car,
-        [cabin(0.911, -0.33 + 0.42 * s, 0.004), cabin(0.896, 0.034 + 0.42 * s, 0.011)],
-        carbon,
-        0.008,
-      );
-    }
-    smallBox(car, carbon, 0.255, 1.208, 0, 0.036, 0.069, 0.229, 0.017);
-    stroke(
-      car,
-      [
-        [0.25, 1.208, 0],
-        [0.281, 1.263, 0],
-      ],
-      black,
-      0.013,
-    );
-    smallBox(car, well, -0.019, 0.589, 0, 2.66, 0.17, 1.558, 0.072);
-    smallBox(car, well, -1.169, 0.812, 0, 0.609, 0.166, 1.514, 0.067);
-    let steering = tor(car, carbon, 0.254, 0.932, 0.39, 0.132, 0.013);
-    steering.rotation.y = 1.17;
-    steering.rotation.z = -0.31;
-    smallBox(car, darkMetal, 0.26, 0.937, 0.392, 0.084, 0.05, 0.138, 0.023);
-    stroke(
-      car,
-      [
-        [0.498, 0.846, 0.35],
-        [0.407, 0.882, 0.351],
-        [0.257, 0.932, 0.389],
-      ],
-      carbon,
-      0.028,
-    );
-    for (let k = -2; k <= 2; k++)
-      stroke(
-        car,
-        series(26, (t) => cabin(0.053 + k * 0.007, t * 1.03 - 0.515, 0.004)),
-        carbon,
-        0.005,
-      );
-    // Rounded fascias tucked behind the upper skin. Separate lower splitter, intake frames and lamps.
-    function closeEnd(x) {
-      const { belt, lip, w, opening, deck } = surface(x);
-      let rows = series(20, (k) => {
-        return series(60, (j) => {
-          let t = 2 * j - 1;
-          return [
-            x + (x > 0 ? 1 : -1) * 0.057 * (1 - t * t) * Math.sin(k * PI),
-            deck(t) * (1 - k) + opening * k,
-            t * belt(k),
-          ];
-        });
-      });
-      patch(car, body, rows);
-    }
-    closeEnd(-2.175);
-    closeEnd(2.181);
-    smallBox(car, body, 2.092, 0.398, 0, 0.25, 0.367, 1.649, 0.089);
-    smallBox(car, carbon, 2.081, 0.191, 0, 0.399, 0.056, 1.792, 0.027);
-    smallBox(car, carbon, 2.229, 0.361, 0, 0.069, 0.262, 1.025, 0.034);
-    smallBox(car, black, 2.249, 0.367, 0, 0.049, 0.221, 0.992, 0.024);
-    for (let j = 0; j < 8; j++) box(car, satin, 2.277, 0.272 + 0.026 * j, 0, 0.012, 0.005, 0.956);
-    for (let j = -9; j <= 9; j++) box(car, carbon, 2.276, 0.36, j * 0.05, 0.009, 0.187, 0.006);
-    smallBox(car, carbon, 2.265, 0.461, 0, 0.049, 0.144, 0.531, 0.017);
-    plate(2.298, 0.46);
-    for (let s of [-1, 1]) {
-      smallBox(car, carbon, 2.22, 0.349, 0.686 * s, 0.06, 0.173, 0.246, 0.026);
-      smallBox(car, black, 2.241, 0.35, 0.688 * s, 0.033, 0.145, 0.213, 0.016);
-      for (let j = 0; j < 5; j++) box(car, steel, 2.26, 0.305 + 0.024 * j, 0.685 * s, 0.009, 0.007, 0.19);
-      smallBox(car, carbon, 2.254, 0.475, s * 0.683, 0.024, 0.055, 0.23, 0.011);
-      for (let i = -3; i <= 3; i++)
-        box(car, amber, 2.269, 0.475, s * (0.683 + 0.029 * i), 0.012, 0.028, 0.022);
-      // Recessed projectors taper into the tips of the two front wings.
-      const axis = 0.59,
-        r = 0.15,
-        cx = 2.171,
-        cy = 0.655,
-        cz = 0.65 * s;
-      patch(
-        car,
-        body,
-        series(28, (t) =>
-          series(54, (q) => {
-            let a = q * TAU,
-              dy = Math.cos(a) * r,
-              dz = Math.sin(a) * r;
-            let k = 1.13 + 0.235 * Math.sin(PI * t) + 0.072 * t,
-              fall = 0.138 * t * t;
+      for (let k = -2; k <= 2; k++)
+        stroke(
+          car,
+          series(26, (t) => cabin(0.053 + k * 0.007, t * 1.03 - 0.515, 0.004)),
+          carbon,
+          0.005,
+        );
+      // Rounded fascias tucked behind the upper skin. Separate lower splitter, intake frames and lamps.
+      function closeEnd(x) {
+        const { belt, lip, w, opening, deck } = surface(x);
+        let rows = series(20, (k) => {
+          return series(60, (j) => {
+            let t = 2 * j - 1;
             return [
-              cx - Math.sin(axis) * dy * 1.13 - 0.024 - 0.548 * t,
-              cy + Math.cos(axis) * dy * k + 0.136 * t - fall,
-              cz + dz * k + 0.112 * s * t,
+              x + (x > 0 ? 1 : -1) * 0.057 * (1 - t * t) * Math.sin(k * PI),
+              deck(t) * (1 - k) + opening * k,
+              t * belt(k),
             ];
-          }),
-        ),
-      );
-      glassLamp(car, cx, cy, cz, axis, r);
-    }
-    smallBox(car, carbon, 2.212, 0.572, 0, 0.017, 0.048, 0.086, 0.007).rotation.z = 0.71;
-    for (let j = -1; j < 2; j++)
-      box(car, bright, 2.226, 0.576, j * 0.018, 0.008, 0.041, 0.009).rotation.z = 0.82;
-    // Ribbed lenses sit beneath the integrated tail spoiler.
-    smallBox(car, body, -2.085, 0.473, 0, 0.256, 0.509, 1.744, 0.097);
-    smallBox(car, carbon, -2.14, 0.272, 0, 0.237, 0.171, 1.638, 0.082);
-    smallBox(car, black, -2.23, 0.696, 0, 0.057, 0.195, 1.66, 0.028);
-    smallBox(car, darkMetal, -2.182, 0.825, 0, 0.036, 0.048, 1.518, 0.014);
-    const smoked = mat("#4e0911", {
-      metalness: 0.384,
-      roughness: 0.212,
-      emissive: 0x750a0c,
-      emissiveIntensity: night ? 0.43 : 0.08,
-    });
-    smallBox(car, smoked, -2.258, 0.715, 0, 0.02, 0.081, 1.612, 0.01);
-    smallBox(car, red, -2.271, 0.728, 0, 0.014, 0.019, 1.577, 0.006);
-    smallBox(car, darkMetal, -2.248, 0.493, 0, 0.075, 0.167, 0.626, 0.031);
-    plate(-2.289, 0.49);
-    for (let s of [-1, 1]) {
-      // A continuous running light folds into two ribbed stop lenses.
-      smallBox(car, smoked, -2.267, 0.7, s * 0.584, 0.042, 0.155, 0.455, 0.02);
-      smallBox(car, red, -2.288, 0.743, s * 0.582, 0.012, 0.024, 0.431, 0.005);
-      smallBox(car, red, -2.288, 0.731, s * 0.372, 0.012, 0.037, 0.023, 0.005);
-      smallBox(car, red, -2.288, 0.722, s * 0.786, 0.012, 0.056, 0.023, 0.005);
-      for (let j = 0; j < 9; j++) {
-        box(car, red, -2.286, 0.699, s * (0.391 + j * 0.044), 0.014, 0.045, 0.017).rotation.x = s * 0.365;
+          });
+        });
+        patch(car, body, rows);
       }
-      box(car, black, -2.289, 0.65, s * 0.582, 0.006, 0.039, 0.414);
-      for (let j = 0; j < 7; j++) box(car, amber, -2.296, 0.65, s * (0.598 + j * 0.029), 0.009, 0.021, 0.024);
-      box(car, night ? bright : white, -2.296, 0.65, s * 0.423, 0.009, 0.022, 0.097);
-      box(car, night ? white : satin, -2.288, 0.575, s * 0.164, 0.012, 0.008, 0.066);
-      let pipe = group(car, -2.237, 0.262, 0.601 * s);
-      pipe.rotation.y = -PI / 2;
-      disc(pipe, steel, 0, 0, 0, 0.083, 0.221);
-      disc(pipe, black, 0, 0, 0.113, 0.074, 0.013);
-      tor(pipe, darkMetal, 0, 0, 0.119, 0.066, 0.006);
-      tor(pipe, satin, 0, 0, 0.122, 0.072, 0.003);
-      tor(pipe, bright, 0, 0, 0.116, 0.08, 0.005);
-      box(car, carbon, -2.024, 0.914, s * 0.602, 0.111, 0.12, 0.035).rotation.z = 0.36;
+      closeEnd(-2.175);
+      closeEnd(2.181);
+      smallBox(car, body, 2.092, 0.398, 0, 0.25, 0.367, 1.649, 0.089);
+      smallBox(car, carbon, 2.081, 0.191, 0, 0.399, 0.056, 1.792, 0.027);
+      smallBox(car, carbon, 2.229, 0.361, 0, 0.069, 0.262, 1.025, 0.034);
+      smallBox(car, black, 2.249, 0.367, 0, 0.049, 0.221, 0.992, 0.024);
+      for (let j = 0; j < 8; j++) box(car, satin, 2.277, 0.272 + 0.026 * j, 0, 0.012, 0.005, 0.956);
+      for (let j = -9; j <= 9; j++) box(car, carbon, 2.276, 0.36, j * 0.05, 0.009, 0.187, 0.006);
+      smallBox(car, carbon, 2.265, 0.461, 0, 0.049, 0.144, 0.531, 0.017);
+      plate(2.298, 0.46);
+      for (let s of [-1, 1]) {
+        smallBox(car, carbon, 2.22, 0.349, 0.686 * s, 0.06, 0.173, 0.246, 0.026);
+        smallBox(car, black, 2.241, 0.35, 0.688 * s, 0.033, 0.145, 0.213, 0.016);
+        for (let j = 0; j < 5; j++) box(car, steel, 2.26, 0.305 + 0.024 * j, 0.685 * s, 0.009, 0.007, 0.19);
+        smallBox(car, carbon, 2.254, 0.475, s * 0.683, 0.024, 0.055, 0.23, 0.011);
+        for (let i = -3; i <= 3; i++)
+          box(car, amber, 2.269, 0.475, s * (0.683 + 0.029 * i), 0.012, 0.028, 0.022);
+        // Recessed projectors taper into the tips of the two front wings.
+        const axis = 0.59,
+          r = 0.15,
+          cx = 2.171,
+          cy = 0.655,
+          cz = 0.65 * s;
+        patch(
+          car,
+          body,
+          series(28, (t) =>
+            series(54, (q) => {
+              let a = q * TAU,
+                dy = Math.cos(a) * r,
+                dz = Math.sin(a) * r;
+              let k = 1.13 + 0.235 * Math.sin(PI * t) + 0.072 * t,
+                fall = 0.138 * t * t;
+              return [
+                cx - Math.sin(axis) * dy * 1.13 - 0.024 - 0.548 * t,
+                cy + Math.cos(axis) * dy * k + 0.136 * t - fall,
+                cz + dz * k + 0.112 * s * t,
+              ];
+            }),
+          ),
+        );
+        glassLamp(car, cx, cy, cz, axis, r);
+      }
+      smallBox(car, carbon, 2.212, 0.572, 0, 0.017, 0.048, 0.086, 0.007).rotation.z = 0.71;
+      for (let j = -1; j < 2; j++)
+        box(car, bright, 2.226, 0.576, j * 0.018, 0.008, 0.041, 0.009).rotation.z = 0.82;
+      // Ribbed lenses sit beneath the integrated tail spoiler.
+      smallBox(car, body, -2.085, 0.473, 0, 0.256, 0.509, 1.744, 0.097);
+      smallBox(car, carbon, -2.14, 0.272, 0, 0.237, 0.171, 1.638, 0.082);
+      smallBox(car, black, -2.23, 0.696, 0, 0.057, 0.195, 1.66, 0.028);
+      smallBox(car, darkMetal, -2.182, 0.825, 0, 0.036, 0.048, 1.518, 0.014);
+      const smoked = mat("#4e0911", {
+        metalness: 0.384,
+        roughness: 0.212,
+        emissive: 0x750a0c,
+        emissiveIntensity: night ? 0.43 : 0.08,
+      });
+      smallBox(car, smoked, -2.258, 0.715, 0, 0.02, 0.081, 1.612, 0.01);
+      smallBox(car, red, -2.271, 0.728, 0, 0.014, 0.019, 1.577, 0.006);
+      smallBox(car, darkMetal, -2.248, 0.493, 0, 0.075, 0.167, 0.626, 0.031);
+      plate(-2.289, 0.49);
+      for (let s of [-1, 1]) {
+        // A continuous running light folds into two ribbed stop lenses.
+        smallBox(car, smoked, -2.267, 0.7, s * 0.584, 0.042, 0.155, 0.455, 0.02);
+        smallBox(car, red, -2.288, 0.743, s * 0.582, 0.012, 0.024, 0.431, 0.005);
+        smallBox(car, red, -2.288, 0.731, s * 0.372, 0.012, 0.037, 0.023, 0.005);
+        smallBox(car, red, -2.288, 0.722, s * 0.786, 0.012, 0.056, 0.023, 0.005);
+        for (let j = 0; j < 9; j++) {
+          box(car, red, -2.286, 0.699, s * (0.391 + j * 0.044), 0.014, 0.045, 0.017).rotation.x = s * 0.365;
+        }
+        box(car, black, -2.289, 0.65, s * 0.582, 0.006, 0.039, 0.414);
+        for (let j = 0; j < 7; j++)
+          box(car, amber, -2.296, 0.65, s * (0.598 + j * 0.029), 0.009, 0.021, 0.024);
+        box(car, night ? bright : white, -2.296, 0.65, s * 0.423, 0.009, 0.022, 0.097);
+        box(car, night ? white : satin, -2.288, 0.575, s * 0.164, 0.012, 0.008, 0.066);
+        let pipe = group(car, -2.237, 0.262, 0.601 * s);
+        pipe.rotation.y = -PI / 2;
+        disc(pipe, steel, 0, 0, 0, 0.083, 0.221);
+        disc(pipe, black, 0, 0, 0.113, 0.074, 0.013);
+        tor(pipe, darkMetal, 0, 0, 0.119, 0.066, 0.006);
+        tor(pipe, satin, 0, 0, 0.122, 0.072, 0.003);
+        tor(pipe, bright, 0, 0, 0.116, 0.08, 0.005);
+        box(car, carbon, -2.024, 0.914, s * 0.602, 0.111, 0.12, 0.035).rotation.z = 0.36;
+      }
+      const spoiler = series(48, (t) => {
+        const k = t * 2 - 1,
+          z = k * 0.93,
+          h = 0.975 + 0.024 * k * k;
+        return [
+          [-1.93, h - 0.014, z],
+          [-1.982, h + 0.01, z],
+          [-2.123, h + 0.023, z],
+          [-2.13, h + 0.007, z],
+          [-2.032, h - 0.012, z],
+          [-1.93, h - 0.014, z],
+        ];
+      });
+      patch(car, body, spoiler);
+      for (let j = -3; j <= 3; j++) box(car, carbon, -2.168, 0.212, j * 0.118, 0.192, 0.092, 0.015);
     }
-    const spoiler = series(48, (t) => {
-      const k = t * 2 - 1,
-        z = k * 0.93,
-        h = 0.975 + 0.024 * k * k;
-      return [
-        [-1.93, h - 0.014, z],
-        [-1.982, h + 0.01, z],
-        [-2.123, h + 0.023, z],
-        [-2.13, h + 0.007, z],
-        [-2.032, h - 0.012, z],
-        [-1.93, h - 0.014, z],
-      ];
-    });
-    patch(car, body, spoiler);
-    for (let j = -3; j <= 3; j++) box(car, carbon, -2.168, 0.212, j * 0.118, 0.192, 0.092, 0.015);
   } else {
     wheel(-0.81, 0, 1);
     wheel(0.81, 0, 1);
@@ -1626,8 +2020,13 @@ function buildVehicle(v) {
       }
     }
   }
-  if (switched) view.target.set(0, bike ? 0.632 : 0.55, 0);
-  view.w = bike ? 3.22 : 5.72;
+  if (switched)
+    view.target.set(
+      0,
+      bike ? 0.632 : v.body === "pickup" ? 0.81 : v.body && v.body !== "gt" ? 0.703 : 0.55,
+      0,
+    );
+  view.w = bike ? 3.22 : v.body === "pickup" ? 5.95 : v.body === "electric" ? 5.18 : 5.72;
   view.h = bike ? 2.12 : 3.48;
   view.key.color.set(night ? 0xc7d8ff : 0xfff7f2);
   view.hemi.groundColor.set(0x968579);
@@ -1655,6 +2054,8 @@ function buildVehicle(v) {
   view.size();
 }
 function gallery(bike, pedal, paint) {
+  const design = bike ? "" : view.body,
+    axle = design === "pickup" ? 1.42 : design === "electric" ? 1.215 : 1.332;
   let g = group(view.root),
     r = bike ? 1.46 : 2.64,
     rng = random(),
@@ -1706,7 +2107,7 @@ function gallery(bike, pedal, paint) {
             pool(-2.27, 0.601 * s, 0.57, 0.45, "#ff0808", 0.612, 0.28);
             pool(2.42, 0.576 * s, 0.43, 0.37, "#c5e5ff", 0.521, 0.31);
           }
-          for (let x of [-1.332, 1.332]) {
+          for (let x of [-axle, axle]) {
             pool(x, s * 0.816, 0.73, 0.438, "#020309", 0.965, 0.47);
             pool(x, s * 0.816, 0.289, 0.23, "#000103", 1, 0.6);
           }
@@ -1806,12 +2207,36 @@ function gallery(bike, pedal, paint) {
       }),
     );
     bloom.scale.set(bike ? 0.61 : 1.25, bike ? 0.52 : 0.46, 1);
-    bloom.position.set(bike ? 0.66 : 2.226, bike ? 1.097 : 0.691, bike ? 0 : 0.65 * s);
+    bloom.position.set(
+      bike
+        ? 0.66
+        : design === "electric"
+          ? 1.991
+          : design === "pickup"
+            ? 2.39
+            : design === "estate"
+              ? 2.345
+              : 2.226,
+      bike ? 1.097 : design === "pickup" ? 1.04 : design === "estate" ? 0.853 : 0.691,
+      bike ? 0 : 0.65 * s,
+    );
     g.add(bloom);
     let tail = bloom.clone();
     tail.material = bloom.material.clone();
     tail.material.color.set("#ff4826");
-    tail.position.set(bike ? -0.886 : -2.301, bike ? 1.051 : 0.68, bike ? 0 : 0.58 * s);
+    tail.position.set(
+      bike ? -0.886 : design === "electric" ? -1.983 : design === "pickup" ? -2.38 : -2.336,
+      bike
+        ? 1.051
+        : design === "pickup"
+          ? 1.056
+          : design === "estate"
+            ? 0.9
+            : design === "electric"
+              ? 0.9
+              : 0.68,
+      bike ? 0 : 0.58 * s,
+    );
     if (!bike) tail.scale.set(0.954, 0.394, 1);
     tail.material.opacity = 0.94;
     g.add(tail);
@@ -1854,7 +2279,18 @@ function cameraPreset(key) {
     b = view.pitch,
     c = view.zoom,
     origin = view.target.clone(),
-    end = V(x, y, z),
+    end = V(
+      x,
+      y +
+        (!bike && key !== "wheel"
+          ? view.body === "pickup"
+            ? 0.26
+            : view.body && view.body !== "gt"
+              ? 0.153
+              : 0
+          : 0),
+      z,
+    ),
     seq = ++presetSerial;
   return tween(515, (t) => {
     if (seq !== presetSerial) return;

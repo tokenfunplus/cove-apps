@@ -12,6 +12,7 @@ import { setTimeout as delay } from "node:timers/promises";
 const { chromium } = createRequire(import.meta.url)("playwright-core");
 const [archive, app] = process.argv.slice(2);
 if (!archive || !app) throw Error("Supply an archive and its app identifier.");
+const expanded = ["wilding", "pitstop"].includes(app);
 const service =
   process.env.COVE_LOCAL_SERVICE || "/Applications/Cove.app/Contents/Resources/cove-local-service";
 const home = await mkdtemp(join(tmpdir(), "cove-installed-"));
@@ -159,7 +160,10 @@ try {
   let id;
   if (process.env.UPGRADE_FROM) {
     step = "install previous package, edit and upgrade in place";
-    id = await install(process.env.UPGRADE_FROM, process.env.PREVIOUS_VERSION || "1.2.0");
+    id = await install(
+      process.env.UPGRADE_FROM,
+      process.env.PREVIOUS_VERSION || (expanded ? "1.3.0" : "1.2.0"),
+    );
     let prev = await open(id);
     let before = await prev.frame.evaluate(async () => {
       edit(() => (state.beforeUpgrade = "preserved"));
@@ -167,12 +171,12 @@ try {
       return JSON.stringify(state);
     });
     await prev.page.close();
-    await install(archive, process.env.APP_VERSION || "1.3.0", id);
+    await install(archive, process.env.APP_VERSION || (expanded ? "1.4.0" : "1.3.0"), id);
     const migrated = await open(id);
     assert.equal(await migrated.frame.evaluate(() => JSON.stringify(state)), before);
     await migrated.page.close();
     console.log(app, "upgrade preserved original workspace");
-  } else id = await install(archive, process.env.APP_VERSION || "1.3.0");
+  } else id = await install(archive, process.env.APP_VERSION || (expanded ? "1.4.0" : "1.3.0"));
   let { page, frame } = await open(id);
   step = "verify host bridge";
   console.log(

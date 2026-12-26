@@ -1,0 +1,407 @@
+.fastLane,
+.vehicleGrid,
+.bodyChoices,
+.routeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.fastLane {
+  gap: 5px;
+  margin-bottom: 16px;
+}
+.fastLane .btn {
+  gap: 5px;
+  padding: 8px 3px;
+  font-size: 12px;
+  line-height: 1;
+  min-height: 43px;
+}
+.fastLane svg {
+  color: var(--accent);
+}
+.sampleBar {
+  background: var(--faint);
+  border: 1px solid var(--line);
+  padding: 6px 8px;
+  border-radius: 11px;
+  margin-bottom: 20px;
+}
+.sampleBar .row {
+  gap: 0;
+}
+.sampleBar .btn {
+  min-height: 40px;
+  padding: 4px;
+}
+.sampleBar b,
+.sampleBar [data-act="own"] {
+  color: var(--accent);
+  font-size: 12px;
+}
+.sampleBar p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 2px 9px;
+  line-height: 1.55;
+}
+.sampleBar [data-act="own"] {
+  justify-content: start;
+  margin-left: 4px;
+}
+.vehicleGrid {
+  gap: 14px;
+}
+.btn.vehicleTile,
+.btn.routeCard {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: stretch;
+  text-align: left;
+  overflow: hidden;
+  padding: 12px 14px 15px;
+  min-width: 0;
+  background: linear-gradient(160deg, #353d40, #13171b 75%);
+  color: #faf8f0;
+  box-shadow: inset 0 1px #ffffff18;
+  border-radius: 14px;
+}
+.btn.vehicleTile:hover,
+.btn.routeCard:hover,
+.btn.vehicleTile.chosen {
+  border-color: #ff8952;
+  background: linear-gradient(155deg, #42494d, #15191c);
+}
+.vehicleTile img,
+.bodyChoices img {
+  width: 100%;
+  pointer-events: none;
+}
+.vehicleTile img {
+  filter: drop-shadow(0 9px 6px #0005);
+  transition: transform 0.3s ease;
+}
+.vehicleTile:hover img {
+  transform: scale(1.052);
+}
+.folioNo,
+.routeCard .between {
+  color: #cccac4;
+  font: 540 10px Geist;
+  letter-spacing: 0.095em;
+  text-transform: uppercase;
+}
+.modelLabel {
+  font: italic 680 19px Geist;
+  letter-spacing: -0.025em;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow-wrap: anywhere;
+}
+.modelLabel i,
+.legend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 50%;
+}
+.modelLabel svg {
+  color: #ff8952;
+  margin-left: auto;
+}
+.vehicleTile small,
+.routeCard small {
+  color: #c3c6c9;
+  font-size: 11px;
+}
+.garageRows {
+  display: grid;
+  gap: 6px;
+}
+.garageRows .btn,
+.journeyRow,
+.stop {
+  text-align: left;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.garageRows b,
+.garageRows small,
+.journeyRow small {
+  display: block;
+}
+.garageRows .on small {
+  color: #ddd;
+}
+.bodyChoices {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+.bodyChoices .btn {
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 3px;
+  font-size: 12px;
+}
+.bodyChoices .btn.on {
+  border-color: #ff8856;
+  background: #32363a;
+  color: white;
+}
+.periods,
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.periods .btn {
+  padding: 5px 11px;
+}
+.comparison {
+  display: grid;
+  gap: 4px;
+}
+.btn.comparisonRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  justify-items: stretch;
+  text-align: left;
+  gap: 8px;
+  border: 0;
+  border-radius: 7px;
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+.comparisonRow span:nth-child(2) {
+  text-align: right;
+}
+.comparisonRow.current {
+  background: var(--faint);
+}
+.comparisonRow b {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 3px;
+}
+.comparisonRow small {
+  font-size: 11px;
+}
+.costBand {
+  display: flex;
+  border-radius: 10px;
+  overflow: hidden;
+  height: 6px;
+  background: var(--line);
+  grid-column: 1/-1;
+}
+.legend {
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.legend i {
+  margin-right: 5px;
+  width: 7px;
+  height: 7px;
+}
+.ledger {
+  padding: 17px 15px;
+  background: var(--faint);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.histogram {
+  display: flex;
+  gap: 6px;
+  align-items: end;
+  margin: 13px 0;
+}
+.histogram div {
+  flex: 1;
+  display: grid;
+  gap: 5px;
+  text-align: center;
+  font-size: 11px;
+  overflow: hidden;
+}
+.histogram i {
+  width: 80%;
+  margin: auto;
+  background: var(--accent);
+  border-radius: 3px;
+}
+.histogram b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.costAccess {
+  margin: 12px 0;
+}
+.routeGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.itinerary {
+  background-image:
+    linear-gradient(#ffffff09 1px, transparent 1px), linear-gradient(90deg, #ffffff09 1px, transparent 1px);
+  background-size: 15px 15px;
+  width: 100%;
+  min-height: 55px;
+}
+.routeCard .between b {
+  font-size: 15px;
+  color: #ff9d75;
+}
+.routeCard > b {
+  font-size: 16px;
+}
+.tripMap {
+  background: #19232a;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 12px;
+  padding: 10px 15px;
+}
+.routeStops {
+  display: grid;
+  gap: 6px;
+}
+.btn.stop {
+  justify-content: start;
+}
+.stop > span {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--ink);
+  background: var(--faint);
+  border-radius: 50%;
+}
+.stop.done > span {
+  background: #ff8856;
+  color: #192129;
+}
+.stop.done b {
+  color: var(--muted);
+}
+.stop b {
+  min-width: 0;
+}
+.dialog .edit[data-key="stops"] {
+  min-height: 105px;
+}
+@media (max-width: 740px), (max-width: 990px) and (max-height: 520px) {
+  .fastLane .btn {
+    min-height: 44px;
+  }
+  .vehicleGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .btn.vehicleTile,
+  .btn.routeCard {
+    padding: 11px 10px;
+  }
+  .modelLabel {
+    font-size: 16px;
+  }
+  .folioNo,
+  .routeCard .between {
+    font-size: 9px;
+    letter-spacing: 0.05em;
+  }
+  .sampleBar .btn {
+    min-height: 44px;
+  }
+  .legend {
+    gap: 4px 8px;
+  }
+}
+@media (max-width: 365px) {
+  .fastLane .btn {
+    flex-direction: column;
+    font-size: 11px;
+  }
+  .vehicleTile .modelLabel i,
+  .vehicleTile .modelLabel svg {
+    display: none;
+  }
+  .vehicleTile .modelLabel {
+    font-size: 15px;
+  }
+  .btn.vehicleTile,
+  .btn.routeCard {
+    padding: 9px 7px;
+  }
+  .btn.comparisonRow {
+    padding: 8px 4px;
+  }
+  .bodyChoices .btn {
+    font-size: 11px;
+  }
+  .ledger {
+    padding-inline: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vehicleTile img {
+    transition: none;
+  }
+  .vehicleTile:hover img {
+    transform: none;
+  }
+}
+
+.workshopShelf {
+  margin: 18px 0;
+  background: var(--faint);
+  padding: 14px;
+  border-radius: 9px;
+}
+.workshopShelf .row {
+  gap: 4px;
+  margin: 8px 0;
+}
+.workshopShelf .btn {
+  font-size: 12px;
+  justify-content: start;
+  padding: 4px 7px;
+}
+.workshopShelf .btn svg {
+  color: var(--accent);
+}
+.tripActions .btn {
+  padding-inline: 8px;
+  white-space: nowrap;
+}
+@media (max-width: 740px) {
+  .sampleBar p {
+    display: none;
+  }
+  .sampleBar .btn[data-act="own"] {
+    justify-content: center;
+    margin: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+  }
+  .tripActions .tool {
+    max-width: 46px;
+  }
+  .tripActions {
+    gap: 6px;
+  }
+  .tripActions .btn {
+    flex: 0 0 auto;
+  }
+  .tripActions .grow {
+    flex: 1 1 auto;
+  }
+  .workshopShelf .btn {
+    min-height: 44px;
+  }
+}

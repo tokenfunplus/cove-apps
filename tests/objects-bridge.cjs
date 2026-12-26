@@ -16,6 +16,7 @@ async function main() {
       await page.addInitScript(() => {
         let row = null;
         window.shared = [];
+        window.prompts = [];
         window.reviewed = {};
         window.context = { surface: "panel", phone: true, phoneCanEdit: true, connected: true };
         let img = document.createElement("canvas");
@@ -62,7 +63,12 @@ async function main() {
                   : "Tentative bird",
             }),
           },
-          ai: { generateLocal: async () => '{"w":1170,"rows":2}' },
+          ai: {
+            generateLocal: async (prompt) => {
+              window.prompts.push(prompt);
+              return '{"w":1170,"rows":2}';
+            },
+          },
         };
       });
       await page.goto(pathToFileURL(process.env.O + "/" + name + ".html").href);
@@ -84,6 +90,13 @@ async function main() {
         assert.equal(await ev("state.p.glaze"), 2);
       }
       if (name === "Wilding") {
+        await click("open:s12");
+        await click("fieldnote:12");
+        await write("place", "PRIVATE");
+        await click("prompt");
+        await page.waitForFunction(() => prompts.length === 1 && !busy);
+        assert(await ev("!prompts[0].includes('PRIVATE') && val('place')==='PRIVATE'"));
+        await click("close");
         await click("new");
         await click("camera");
         await click("cut");
@@ -96,6 +109,20 @@ async function main() {
         await click("close");
       }
       if (name === "Pitstop") {
+        await click("trips");
+        await click("example:0");
+        await write("title", "PRIVATE");
+        await write("note", "PRIVATE");
+        await click("saveRoute");
+        await click("tripIdeas:" + (await ev("tripList()[0].id")));
+        await page.waitForFunction(() => prompts.length === 1 && !busy);
+        assert(await ev("!prompts[0].includes('PRIVATE')"));
+        await click("close");
+        await click("balance");
+        await click("explain:90");
+        await page.waitForFunction(() => prompts.length === 2 && !busy);
+        assert(await ev("!prompts[1].includes('PRIVATE')"));
+        await click("close");
         await click("scan");
         await click("receipt");
         await click("savelog");
