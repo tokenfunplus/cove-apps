@@ -1,0 +1,1 @@
+{"format":"cove.startup/1","steps":[[{"sql":"CREATE TABLE kitchen (id TEXT PRIMARY KEY, rev INTEGER NOT NULL, body TEXT NOT NULL)","params":[]}]]}

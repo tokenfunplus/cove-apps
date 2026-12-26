@@ -1,0 +1,9 @@
+{
+  "name": "@cove-apps/sizzle",
+  "version": "0.1.12",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test ../../../tests/sizzle-*.test.mjs"
+  }
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sizzle · Saved menu</title>
+    <link rel="stylesheet" href="clay.css" />
+    <link rel="stylesheet" href="inline.css" />
+    <link rel="stylesheet" href="cove-controls.css" />
+    <script src="/cove-sdk.js"></script>
+    <script type="module" src="inline.js"></script>
+    <script defer src="cove-controls.js"></script>
+  </head>
+  <body class="sizzle-card">
+    <main>
+      <article>
+        <header>
+          <div class="masthead">
+            <span aria-hidden="true">Sizzle</span>
+            <h1 id="title">Sizzle</h1>
+          </div>
+          <img class="prop" src="assets/clay/still-pan.webp" width="84" height="54" alt="" />
+          <button type="button" id="language" hidden></button>
+        </header>
+        <section id="ticket" hidden>
+          <div class="portions">
+            <div class="stepper">
+              <button type="button" id="less">−</button>
+              <output id="count" aria-live="polite"></output>
+              <button type="button" id="more">+</button>
+            </div>
+            <span id="duration">
+              <svg
+                aria-hidden="true"
+                width="15"
+                height="15"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              >
+                <circle cx="10" cy="10" r="8" />
+                <path d="M10 5v5l3 2" />
+              </svg>
+              <span id="time"></span>
+            </span>
+            <button type="button" id="reset" hidden></button>
+          </div>
+          <div class="switch">
+            <button type="button" id="menu" aria-controls="list"></button>
+            <button type="button" id="ingredients" aria-controls="list"></button>
+          </div>
+          <ul id="list" tabindex="0"></ul>
+          <footer>
+            <button type="button" id="open" hidden></button>
+          </footer>
+        </section>
+        <p id="message" role="status">…</p>
+      </article>
+    </main>
+  </body>
+</html>

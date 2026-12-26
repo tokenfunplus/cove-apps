@@ -10278,6 +10278,119 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "sizzle",
+        "name": "Sizzle",
+        "description": "Plan dinner from what you have, keep a photo cookbook, and cook several recipes together. Review the menu and shopping list in Chat.",
+        "version": "0.1.12",
+        "min_host_version": "0.1.0-beta.28",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach",
+          "ai.generate",
+          "camera.capture",
+          "web.readPage",
+          "images.extractText",
+          "images.recognize",
+          "speech.speak",
+          "speech.transcribe",
+          "files.open",
+          "files.save"
+        ],
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Plan tonight's dinner using the ingredients I already have.",
+            "Turn this recipe into a meal plan with a prep and shopping list.",
+            "家里有番茄和鸡蛋，今晚能做什么菜？",
+            "帮我安排今天的晚餐菜谱，列出备菜清单。"
+          ]
+        },
+        "actions": [
+          {
+            "name": "meals.edit",
+            "description": "Update the serving count or replace one dish on the active meal card in Chat.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 180
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "meals.review",
+            "description": "Review recipes from tonight's menu for Chat, including servings, ingredients and cooking steps.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "meals.review",
+          "fields": [
+            {
+              "name": "servings",
+              "description": "Planned portions per dish."
+            },
+            {
+              "name": "ingredients",
+              "description": "Ingredients for the recipe's original yield, with their units."
+            },
+            {
+              "name": "steps",
+              "description": "Ordered cooking instructions with estimated durations in minutes."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Lifestyle",
+      "artwork": "sizzle",
+      "features": [
+        "Start with the food you have. Sizzle suggests a menu from 128 recipes and your own photo cookbook.",
+        "Keep a favorite dish, swap another and change the serving count. See what you still need to buy.",
+        "Follow one cooking order across several dishes. Prep times and batch sizes adjust to the number of people.",
+        "Rate dinner and choose whether to subtract ingredients from your pantry. Review selected recipes before sharing them with Cove."
+      ],
+      "sections": [
+        "Kitchen",
+        "Cookbook",
+        "Meal planner",
+        "Prep sheet",
+        "Cooking order"
+      ],
+      "download_url": "/apps/cove/sizzle/0.1.12.coveapp",
+      "digest": "0b15b6524ccc1a5d009201a68bdd534346895c3f2a64aeb104b2a47d4e67794a",
+      "source_digest": "54b9bc82cb4fbcde1e27038d8afbdf15f51254b4629991187bf1961e7f504fc0",
+      "bytes": 8704609,
+      "package_blob_path": "mini-app-packages/cove/sizzle/0.1.12/0b15b6524ccc1a5d009201a68bdd534346895c3f2a64aeb104b2a47d4e67794a/0.1.12.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "personal",
         "app": "sora-yu",
         "name": "Sora Yu",
@@ -12344,6 +12457,10 @@
       "cove/setbook": [
         "habits-wellbeing",
         "notes-journals"
+      ],
+      "cove/sizzle": [
+        "cooking",
+        "tasks-planning"
       ],
       "cove/spire-of-tides": [
         "strategy-games"
