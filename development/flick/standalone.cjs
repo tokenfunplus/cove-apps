@@ -1,7 +1,7 @@
 // Optional one-file preview. No Cove SDK, services or persistent data.
 const { readFileSync, writeFileSync, readdirSync } = require("node:fs");
 const { join } = require("node:path");
-const dir = join(__dirname, "../../apps/cove/flick/versions/1.5.0/package");
+const dir = join(__dirname, "../../apps/cove/flick/versions/1.5.1/package");
 const read = (name) => readFileSync(join(dir, name), "utf8");
 const html = read("index.html")
   .replace(/<script src="([^"]+)"><\/script>/g, (_, name) =>

@@ -3,7 +3,7 @@ import test from "node:test";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 const dir = new URL(
-  "../apps/cove/flick/versions/1.5.0/package/",
+  "../apps/cove/flick/versions/1.5.1/package/",
   import.meta.url,
 );
 const js = (name) => readFileSync(new URL(name + ".js", dir), "utf8");

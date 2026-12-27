@@ -141,13 +141,14 @@ async function launchChrome() {
   });
 }
 
-async function install(path, version, target = "") {
+async function install(path, expectedVersions, target = "") {
   const data = new FormData();
   data.set("archive", new Blob([await readFile(path)]), "sample.coveapp");
   const preview = await api("browser-apps/import", data);
   assert.equal(preview.manifest.publisher, "cove");
   assert.equal(preview.manifest.app, app);
-  assert.equal(preview.manifest.version, version);
+  const version = preview.manifest.version;
+  assert.ok(expectedVersions.includes(version), "Unexpected Flick version");
   // Grant app capabilities only in this isolated test copy.
   const copy = await api("browser-apps/install", {
     preview: preview.id,
@@ -356,7 +357,7 @@ try {
       workspace,
     });
   } else {
-    const id = previewUrl || (await install(archive, "1.5.0"));
+    const id = previewUrl || (await install(archive, ["1.5.1"]));
     const w = await workspace(id, options.preview ? "preview-" : "");
     await addon(w, options);
     await w.page.close();

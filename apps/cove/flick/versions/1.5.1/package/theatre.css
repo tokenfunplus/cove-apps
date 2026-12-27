@@ -1,0 +1,152 @@
+#sheet.proscenium {
+  width: min(1120px, 100%);
+}
+.playhouse {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(255px, 27%);
+  gap: 18px;
+}
+.picture {
+  min-width: 0;
+  align-self: center;
+}
+.picture canvas {
+  width: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+  border-radius: 13px;
+  background: #272828;
+}
+.picture canvas:active {
+  cursor: grabbing;
+}
+.picture #prompt {
+  margin: 10px 0;
+}
+.switchboard {
+  border-radius: 15px;
+  padding: 12px 13px;
+  background: var(--bg);
+  max-height: 61vh;
+  overflow: auto;
+}
+.switchboard .setting {
+  margin: 9px 0;
+  font-size: 12px;
+}
+.switchboard .setting > span {
+  min-width: 54px;
+}
+.switchboard .key {
+  font-size: 12px;
+  padding: 0 9px;
+  min-height: 34px;
+}
+.switchboard .tabs .key {
+  padding: 0 5px;
+}
+.switchboard .actChoices,
+.alignTools,
+.vaultKeys,
+#actionBar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+#actionBar {
+  margin-top: 12px;
+  justify-content: space-between;
+  font: 12px var(--mono);
+}
+.alignTools .key {
+  font-size: 12px;
+  padding: 0 9px;
+}
+.shelfCast {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+.shelfCast .tile {
+  padding: 0 0 7px;
+  text-align: center;
+  min-width: 0;
+}
+.shelfCast .tile canvas {
+  width: 100%;
+  aspect-ratio: 6/5;
+  border-radius: 10px;
+  margin-bottom: 4px;
+  object-fit: cover;
+}
+.shelfCast strong {
+  font-size: 13px;
+}
+.shelfCast .tile:hover canvas {
+  box-shadow: 0 0 0 3px var(--fire);
+}
+@media (max-width: 760px) {
+  .playhouse {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .picture {
+    width: 100%;
+  }
+  .switchboard {
+    max-height: 35vh;
+  }
+  .picture #prompt {
+    font-size: 11px;
+  }
+  .shelfCast {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .proscenium .bottom .key {
+    font-size: 11px;
+    padding: 0 6px;
+  }
+  .proscenium .bottom {
+    gap: 5px;
+  }
+  #sheet.proscenium h2 {
+    font-size: 17px;
+  }
+}
+.switchboard .setting {
+  min-height: 29px;
+  margin: 5px 0;
+  grid-template-columns: 64px 1fr 29px;
+  gap: 8px;
+}
+#sheet .switchboard .label {
+  margin: 11px 0 8px;
+}
+.switchboard .actChoices {
+  gap: 5px;
+}
+.switchboard .actChoices .key {
+  padding: 0 8px;
+  font-size: 11px;
+}
+#sheet.proscenium .bottom {
+  margin-top: 2px;
+}
+.picture canvas {
+  height: auto;
+  aspect-ratio: 16/9;
+}
+.switchboard {
+  max-height: 65vh;
+}
+@media (max-width: 760px) {
+  .switchboard {
+    max-height: 34vh;
+  }
+  .proscenium #prompt {
+    margin: 4px 0;
+  }
+}

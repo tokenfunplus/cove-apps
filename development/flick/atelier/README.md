@@ -7,7 +7,7 @@ The five Flick puppets and their dioramas are original Blender geometry. Each ac
 Use Blender 5.2.2 with Cycles, Node 22 or later, and sharp 0.35.5. Run from this directory with Blender and Node on PATH. Set `F` to the package folder or another existing destination. Regenerating an actor replaces its `cast-*.js`.
 
 ```sh
-export F="$PWD/../../../apps/cove/flick/versions/1.5.0/package"
+export F="$PWD/../../../apps/cove/flick/versions/1.5.1/package"
 actor=fox
 SAMPLES=21 blender -b --factory-startup --python-exit-code 1 -P puppets.py -- "$actor"
 SAMPLES=19 blender -b --factory-startup --python-exit-code 1 -P sets.py -- "$actor"
