@@ -1,0 +1,59 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "interview-notes",
+  "name": "Interview Notes",
+  "description": "Clip interviews and podcast transcripts from Ask Cove, keep sources and timecodes, and draft notes with traceable quotes and actions.",
+  "version": "0.5.1",
+  "min_host_version": "0.1.0-beta.28",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "ai.generate",
+    "chat.attach",
+    "files.save",
+    "files.open",
+    "speech.transcribe",
+    "local.segments"
+  ],
+  "actions": [
+    {
+      "name": "entries.recent",
+      "description": "Choose recent interview notes records",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "entries.recent",
+    "fields": [
+      {
+        "name": "content",
+        "description": "A bounded excerpt of a reviewed saved entry."
+      }
+    ]
+  },
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "suggestFor": [
+      "Organize this interview transcript into research notes.",
+      "Find key quotes from this interview.",
+      "Clip this podcast transcript with its source.",
+      "Append this interview passage to my notes."
+    ],
+    "accepts": [
+      "text/plain"
+    ]
+  },
+  "accepts": [
+    {
+      "type": "cove.browser-selection/1"
+    }
+  ]
+}

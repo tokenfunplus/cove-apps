@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { runLocal } from "./workflow-local.mjs";
 
-await runLocal("rowfold", async ({page, frame, shot, browser, download}) => {
+await runLocal("rowfold", async ({page, frame, shot, browser, download, ready}) => {
   const grid = [
     ["Plan","Cost","Score"],
     ["North","$32","92"],
@@ -26,12 +26,26 @@ await runLocal("rowfold", async ({page, frame, shot, browser, download}) => {
   await frame.click("#starter-scan");
   await frame.click("#scan-structured");
   const dialog = page.getByRole("dialog");
-  await dialog.getByRole("button",{name:/Download and install|Retry or resume/}).first().waitFor();
-  await dialog.getByRole("button",{name:"Close",exact:true}).click();
-  await frame.locator("#status").filter({hasText:"Read as text"}).waitFor();
+  const file = {name:"offers.png",mimeType:"image/png",buffer};
+  const readGrid = () => frame.locator("#incoming tr").evaluateAll(rows => rows.map(row => [...row.cells].map(td => td.textContent)));
+  if (ready.includes("slanet-plus")) {
+    await dialog.getByLabel("Local input").setInputFiles(file);
+    await dialog.getByRole("button",{name:"Run locally"}).click();
+    await dialog.getByRole("button",{name:"Share result with Rowfold"}).click({timeout:120_000});
+    await frame.locator("#incoming tbody tr").first().waitFor();
+    assert.deepEqual(await readGrid(), grid);
+    await shot("rowfold-structured");
+    await frame.click("#import");
+    console.log("SLANet Plus and OCR verified all 12 cells.");
+  } else {
+    await dialog.getByRole("button",{name:/Download and install|Retry or resume/}).first().waitFor();
+    await dialog.getByRole("button",{name:"Close",exact:true}).click();
+    await frame.locator("#status").filter({hasText:"Read as text"}).waitFor();
+    console.log("SLANet Plus unavailable. Continuing with OCR.");
+  }
   await frame.click("#starter-scan");
   await frame.click("#scan-text");
-  await dialog.locator("input[type=file]").setInputFiles({name:"offers.png",mimeType:"image/png",buffer});
+  await dialog.locator("input[type=file]").setInputFiles(file);
   const start = Date.now();
   await dialog.getByRole("button",{name:"Extract text",exact:true}).click();
   await dialog.getByRole("button",{name:"Share with Rowfold"}).click({timeout:60000});
@@ -45,7 +59,7 @@ await runLocal("rowfold", async ({page, frame, shot, browser, download}) => {
     await frame.click("#align-scan");
     assert.equal(await frame.innerText("#align-scan"),"Undo alignment");
   }
-  assert.deepEqual(await frame.locator("#incoming tr").evaluateAll(rows => rows.map(row => [...row.cells].map(td => td.textContent))),grid);
+  assert.deepEqual(await readGrid(), grid);
   await shot("rowfold-real");
   await frame.click("#create");
   assert.equal(await frame.locator("#workspace .metric").count(),2);
@@ -68,4 +82,4 @@ await runLocal("rowfold", async ({page, frame, shot, browser, download}) => {
   const csv = await download(page,"#export");
   assert.ok(csv.includes('"West","$19","80"'));
   console.log("All 12 cells, price and score rankings, save and CSV verified.");
-});
+}, ["slanet-plus"]);

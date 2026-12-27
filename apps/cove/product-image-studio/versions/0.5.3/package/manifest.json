@@ -1,0 +1,58 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "product-image-studio",
+  "name": "Product Image Studio",
+  "description": "Collect product details from Ask Cove, style local photos and draft listings from reviewed facts.",
+  "version": "0.5.3",
+  "min_host_version": "0.1.0-beta.28",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "ai.generate",
+    "camera.capture",
+    "chat.attach",
+    "files.save",
+    "images.removeBackground",
+    "images.recognize",
+    "local.cutout"
+  ],
+  "actions": [
+    {
+      "name": "entries.recent",
+      "description": "Choose recent product image studio records",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "entries.recent",
+    "fields": [
+      {
+        "name": "content",
+        "description": "A bounded excerpt of a reviewed saved entry."
+      }
+    ]
+  },
+  "views": {
+    "panel": "index.html",
+    "suggestFor": [
+      "Draft a product listing from these details",
+      "Turn product specifications into store copy",
+      "Review SKU measurements and materials",
+      "Prepare product photos for an online store"
+    ],
+    "accepts": [
+      "text/plain"
+    ]
+  },
+  "accepts": [
+    {
+      "type": "cove.browser-selection/1"
+    }
+  ]
+}

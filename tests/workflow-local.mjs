@@ -3,14 +3,14 @@ import { spawn, execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { once } from "node:events";
 import { mkdtemp, readFile, mkdir, rm } from "node:fs/promises";
-import { tmpdir, homedir } from "node:os";
+import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { chromium } from "playwright-core";
-import { existsSync } from "node:fs";
+import { prepareModels } from "./local-model-files.mjs";
 
 // Opt-in installed-app exercise. Only clone listed weights. Never copy the user's database.
-export async function runLocal(app, scenario) {
+export async function runLocal(app, scenario, optional = []) {
   const output = ".artifacts/upgrade";
   const cli = process.env.COVEAPP_CLI || resolve(output,"coveapp");
   const service = process.env.COVE_LOCAL_SERVICE || resolve(output,"cove-local-service");
@@ -22,17 +22,15 @@ export async function runLocal(app, scenario) {
     COVE_SPEECH_RUNTIME:join(resources, "speech"),
   };
   const models = {
-    "recipe-prep":["0.4.0", []],
-    "rowfold":["0.11.0", ["pp-ocrv6-small"]],
+    "recipe-prep":["0.4.1", []],
+    "rowfold":["0.12.0", ["pp-ocrv6-small"]],
     "receipt-ledger":["0.6.0", ["pp-ocrv6-small"]],
-    "interview-notes":["0.5.0", ["whisper-tiny"]],
-    "product-image-studio":["0.5.2", ["birefnet-lite", "smolvlm2-500m"]],
+    "interview-notes":["0.5.1", ["whisper-tiny"]],
+    "product-image-studio":["0.5.3", ["birefnet-lite", "smolvlm2-500m"]],
   };
   const [version, extra] = models[app];
   const selected = "qwen25-1-5b-chat";
   const wanted = app === "rowfold" ? extra : [selected, ...extra];
-  const sources = process.env.COVE_TEST_MODEL_DIRS?.split(":") ||
-    ["Cove", "Cove Morsel"].map(name => join(homedir(),"Library/Application Support",name,"models"));
   let child, browser, origin, session, csrf, frame, errorCount = 0;
   async function api(path, payload, method) {
     const headers = { Origin: origin, "X-Cove-Session-Token": session };
@@ -62,7 +60,6 @@ export async function runLocal(app, scenario) {
     assert.ok(session);
     csrf = (await api("session")).csrf_token;
     assert.equal((await api("browser-apps")).apps.length, 0);
-    browser = await chromium.launch({channel:"chrome", args:["--mute-audio","--disable-background-networking"]});
   }
 
   async function install(app, version, target = "") {
@@ -111,16 +108,9 @@ export async function runLocal(app, scenario) {
 
 
   try {
-    await mkdir(join(home,"models"));
-    for (const id of wanted) {
-      const root = sources.find(dir => existsSync(join(dir,id)));
-      assert.ok(root, "Missing local model " + id);
-      execFileSync("/bin/cp", ["-cR",join(root,id),join(home,"models")]);
-    }
     await launch();
-    const ready = (await api("local-models")).filter(m => m.state === "installed" && m.runtime_ready).map(m => m.id);
+    const ready = await prepareModels(() => api("local-models"), join(home, "models"), wanted, optional);
     console.log(app, "Local models ready", ready.join(", "));
-    for (const id of wanted) assert.ok(ready.includes(id), "Model unavailable " + id);
     if (wanted.includes(selected)) {
       const settings = await api("settings");
       const target = { provider_id:"cove-local", model_id:selected };
@@ -128,8 +118,9 @@ export async function runLocal(app, scenario) {
       assert.equal(current.active_model_set[0].model_id, selected);
     }
     const id = await install(app,version);
+    browser = await chromium.launch({channel:"chrome", args:["--mute-audio","--disable-background-networking"]});
     const page = await open(id);
-    await scenario({page, frame, home, api, shot, download, browser, id});
+    await scenario({page, frame, home, api, shot, download, browser, id, ready});
     assert.equal(errorCount,0,"Unexpected browser errors");
   } finally {
     await browser?.close();

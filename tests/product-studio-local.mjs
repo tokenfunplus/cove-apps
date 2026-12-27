@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { runLocal } from "./workflow-local.mjs";
 
-await runLocal("product-image-studio", async ({ page, frame, shot, download }) => {
+await runLocal("product-image-studio", async ({ page, frame, shot, download, ready }) => {
   const click = selector => frame.locator(selector).click();
   const button = name => page.getByRole("button", {name, exact: true});
   const finished = async selector => {
@@ -23,19 +23,7 @@ await runLocal("product-image-studio", async ({ page, frame, shot, download }) =
   await click("#lilac");
   await frame.setInputFiles("#file", photo);
   await frame.waitForFunction(() => document.getElementById("filename").textContent === "amber.png");
-  await click("#remove-background");
-  await page.getByRole("button", {name: /Download and install/}).waitFor();
-  assert.equal(await button("Run locally").count(), 0);
-  await button("Close").click();
-  await finished("#remove-background");
-  assert.equal(await frame.innerText("#filename"), "amber.png");
-  console.log("SAM absent. Preserved the input and switched to BiRefNet without downloading.");
-  const begin = Date.now();
-  await click("#cutout-file");
-  await page.getByLabel("Choose a file", {exact: true}).setInputFiles(photo);
-  await button("Remove background").click();
-  await button("Share with Product Image Studio").waitFor({timeout: 120_000});
-  const mask = await page.getByAltText("Image with its background removed").evaluate(async (result, expected) => {
+  const compareMask = image => image.evaluate(async (result, expected) => {
     const reference = new Image();
     reference.src = expected;
     await Promise.all([reference.decode(), result.decode()]);
@@ -56,6 +44,39 @@ await runLocal("product-image-studio", async ({ page, frame, shot, download }) =
     }
     return { width: result.naturalWidth, height: result.naturalHeight, iou: intersection / union };
   }, reference);
+  await click("#remove-background");
+  if (ready.includes("sam21-tiny")) {
+    const preview = page.getByAltText("Input preview");
+    await preview.waitFor();
+    const {width, height} = await preview.boundingBox();
+    const point = (x, y) => preview.click({position:{x:width*x, y:height*y}});
+    await point(.5, .4);
+    await point(.5, .7);
+    await page.getByRole("checkbox",{name:"Exclude"}).click();
+    await point(.08, .08);
+    await button("Run locally").click();
+    await button("Share result with Product Image Studio").waitFor({timeout:120_000});
+    const selected = await compareMask(page.getByAltText("Processed result"));
+    console.log("SAM 2.1 Tiny", selected);
+    assert.ok(selected.iou > .8, "The selection diverged from the synthetic object");
+    await button("Share result with Product Image Studio").click();
+    await finished("#remove-background");
+    assert.match(await frame.innerText("#status"), /Cutout ready/);
+    await shot("product-local-selection");
+  } else {
+    await page.getByRole("button", {name:/Download and install|Retry or resume/}).first().waitFor();
+    assert.equal(await button("Run locally").count(), 0);
+    await button("Close").click();
+    await finished("#remove-background");
+    console.log("SAM absent. Preserved the input and switched to BiRefNet without downloading.");
+  }
+  assert.equal(await frame.innerText("#filename"), "amber.png");
+  const begin = Date.now();
+  await click("#cutout-file");
+  await page.getByLabel("Choose a file", {exact: true}).setInputFiles(photo);
+  await button("Remove background").click();
+  await button("Share with Product Image Studio").waitFor({timeout: 120_000});
+  const mask = await compareMask(page.getByAltText("Image with its background removed"));
   console.log("BiRefNet Lite", mask, Date.now() - begin + " ms");
   assert.ok(mask.iou > .8, "The approved foreground diverged from the synthetic object");
   await button("Share with Product Image Studio").click();
@@ -119,4 +140,4 @@ await runLocal("product-image-studio", async ({ page, frame, shot, download }) =
   assert.equal(await frame.innerText("#before-label"), "Original");
   await shot("product-local-restored");
   console.log("Reopened saved media, style and generated listing, then compared the original to the final scene.");
-});
+}, ["sam21-tiny"]);

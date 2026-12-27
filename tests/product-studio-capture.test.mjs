@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFile } from "node:fs/promises";
 import { selectionType, tableType, practice, validateCapture, details, combineFacts, sourceLabel }
-  from "../apps/cove/product-image-studio/versions/0.5.2/package/web-facts.js";
-import { reviewCopy } from "../apps/cove/product-image-studio/versions/0.5.2/package/listing.js";
+  from "../apps/cove/product-image-studio/versions/0.5.3/package/web-facts.js";
+import { listingDraft, reviewCopy } from "../apps/cove/product-image-studio/versions/0.5.3/package/listing.js";
 
-const root = new URL("../apps/cove/product-image-studio/versions/0.5.2/package/", import.meta.url);
+const root = new URL("../apps/cove/product-image-studio/versions/0.5.3/package/", import.meta.url);
 
 test("Product Image Studio accepts text and optional tables while preserving its existing storage schema", async () => {
   const get = path => readFile(new URL(path,root), "utf8");
@@ -133,4 +133,17 @@ test("an echoed final product name can be dropped without dropping a variant", (
   assert.equal(result(copy + ", CALA Cedar"),copy);
   assert.equal(result(copy),copy);
   assert.equal(result("CALA Cedar Bath Oil, CALA Cedar 100 ml"),"CALA Cedar Bath Oil, CALA Cedar 100 ml");
+});
+
+test("incomplete output only seeds an empty editor from reviewed details", () => {
+  const source = { title:"CALA", facts:"CALA\n100 ml", reviewedImageNotes:"Amber bottle" };
+  for (const answer of ['{"listingTitle":"Invented product"', '{"listingTitle":"Invented product","alt":"New"}', '[]']) {
+    assert.deepEqual(listingDraft(source,answer,false), {
+      listingTitle:"CALA", alt:"Amber bottle", description:"CALA\n100 ml", fromSource:true,
+    });
+    assert.throws(() => listingDraft(source,answer,true), /unchanged/);
+    assert.equal(listingDraft({ title:"CALA", facts:"100 ml" },answer,false).alt,"CALA");
+  }
+  const draft = { listingTitle:"CALA", alt:"Amber bottle", description:"CALA 100 ml" };
+  assert.deepEqual(listingDraft(source,JSON.stringify(draft),true), reviewCopy(source,draft));
 });

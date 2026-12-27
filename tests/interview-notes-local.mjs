@@ -21,7 +21,7 @@ const library = [
 ].join("\n");
 const chinese = "\u8bbf\u8c08\u5458\uff1a\u4f60\u4eec\u5e73\u65f6\u600e\u4e48\u6838\u5bf9\u8ba2\u5355\uff1f\n\u5c0f\u6797\uff1a\u6211\u4eec\u6bcf\u5929\u65e9\u4e0a\u4e5d\u70b9\u624b\u52a8\u6838\u5bf9\u8ba2\u5355\uff0c\u4e00\u5171\u9700\u8981\u4e8c\u5341\u5206\u949f\u3002\u6211\u4f1a\u5728\u5468\u4e94\u6d4b\u8bd5\u65b0\u7684\u626b\u7801\u5668\u3002\u8fd8\u6ca1\u6709\u786e\u5b9a\u9884\u7b97\u3002";
 
-await runLocal("interview-notes", async ({ page, frame, home, shot, download }) => {
+await runLocal("interview-notes", async ({ page, frame, home, shot, download, ready: models }) => {
   const audio = join(home, "bakery.wav");
   execFileSync("/usr/bin/say", ["-v", "Samantha", "-r", "158", "-o", audio, "--file-format=WAVE", "--data-format=LEI16@16000", speech]);
   const button = name => page.getByRole("button", {name, exact:true});
@@ -116,7 +116,7 @@ await runLocal("interview-notes", async ({ page, frame, home, shot, download }) 
   await newInterview("Orders", chinese);
   const translated = await draft("Qwen / Chinese");
   assert.match(translated, /Plans\n- .*\u5468\u4e94/);
-  assert.match(translated, /Open issues\n- .*\u9884\u7b97/);
+  assert.match(translated, /Open issues\n(?:- .*\n)*- .*\u9884\u7b97/);
   await newInterview("Library pickup", library);
   const longer = await draft("Qwen / longer conversation");
   assert.match(longer, /Plans\n- Dana: .*Tuesday/);
@@ -125,8 +125,8 @@ await runLocal("interview-notes", async ({ page, frame, home, shot, download }) 
   await newInterview("Bakery / timed");
   await frame.click("#timed");
   const picker = page.getByLabel("Local input");
-  await button("Choose audio").or(page.getByRole("button", {name:/Download and install|Retry or resume/})).first().waitFor();
-  if (!await button("Choose audio").isVisible()) {
+  if (!models.includes("silero-vad")) {
+    await page.getByRole("button", {name:/Download and install|Retry or resume/}).first().waitFor();
     console.log("Silero VAD unavailable. Host offered installation. No download started.");
     await page.getByRole("dialog").getByRole("button", {name:"Close", exact:true}).click();
     await ready();
@@ -140,7 +140,12 @@ await runLocal("interview-notes", async ({ page, frame, home, shot, download }) 
   await button("Share result with Interview Notes").click();
   await ready();
   const timed = await frame.inputValue("#transcript");
-  console.log("Silero VAD / Whisper Tiny", timed);
   assert.match(timed, /^\[\d+:\d+\.\d{3}–\d+:\d+\.\d{3}\]/);
+  assert.match(timed, /bakery|paper tickets|tablet|Friday/i);
+  await frame.click("#save");
+  await ready();
+  assert.equal(await frame.innerText("#state"), "Saved");
+  assert.ok((await download(page, "#export")).toString().includes(timed));
+  console.log("Silero VAD / Whisper Tiny", timed.split("\n\n").length, "intervals saved and exported.");
   await shot("interview-real-timed");
-});
+}, ["silero-vad"]);

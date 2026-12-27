@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { chromium } from "playwright-core";
 
-const pkg = new URL("../apps/cove/interview-notes/versions/0.5.0/package/", import.meta.url);
+const pkg = new URL("../apps/cove/interview-notes/versions/0.5.1/package/", import.meta.url);
 const db = new DatabaseSync(":memory:");
 const browser = await chromium.launch({channel:"chrome",args:["--disable-background-networking"]});
 function fixture() {

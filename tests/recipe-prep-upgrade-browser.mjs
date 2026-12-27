@@ -5,7 +5,7 @@ import { DatabaseSync } from "node:sqlite";
 import { mkdirSync, readFileSync } from "node:fs";
 const output = ".artifacts/upgrade";
 mkdirSync(output, {recursive:true});
-const root = new URL("../apps/cove/recipe-prep/versions/0.4.0/package/", import.meta.url);
+const root = new URL("../apps/cove/recipe-prep/versions/0.4.1/package/", import.meta.url);
 const read = file => readFileSync(new URL(file, root), "utf8");
 const startup = JSON.parse(read("cove-startup.json"));
 const db = new DatabaseSync(":memory:");
