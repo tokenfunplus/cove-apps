@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { DatabaseSync } from "node:sqlite";
 import { chromium } from "playwright-core";
-import { selectionType, practice } from "../apps/cove/product-image-studio/versions/0.5.2/package/web-facts.js";
+import { selectionType, practice } from "../apps/cove/product-image-studio/versions/0.5.3/package/web-facts.js";
 
-const root = new URL("../apps/cove/product-image-studio/versions/0.5.2/package/", import.meta.url);
+const root = new URL("../apps/cove/product-image-studio/versions/0.5.3/package/", import.meta.url);
 const db = new DatabaseSync(":memory:");
 const browser = await chromium.launch({channel:"chrome",args:["--disable-background-networking"]});
 try {
@@ -116,6 +116,17 @@ try {
   assert.equal(await page.inputValue("#title"),"CALA Cedar");
   await click("#original-title");
   assert.equal(await page.inputValue("#listing-title"),"CALA Cedar");
+  await page.evaluate(()=>{ cove.ai.generateLocal=async () => '{"listingTitle":"Invented"'; });
+  const copy = () => Promise.all(["#listing-title","#alt","#description"].map(key => page.inputValue(key)));
+  const savedCopy = await copy();
+  await click("#draft");
+  assert.match(await page.innerText("#status"),/unchanged/);
+  assert.deepEqual(await copy(),savedCopy);
+  for (const key of ["#listing-title","#alt","#description"]) await page.fill(key,"");
+  await click("#draft");
+  assert.match(await page.innerText("#status"),/original details/);
+  assert.equal(await page.inputValue("#alt"), "CALA Cedar");
+  assert.doesNotMatch(await page.inputValue("#description"),/Invented/);
   await page.fill("#facts",'"'.repeat(3500));
   await page.fill("#observation","x".repeat(3550));
   await page.check("#use-notes");

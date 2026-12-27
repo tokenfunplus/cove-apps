@@ -5461,6 +5461,86 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "interview-notes",
+        "name": "Interview Notes",
+        "description": "Clip interviews and podcast transcripts from Ask Cove, keep sources and timecodes, and draft notes with traceable quotes and actions.",
+        "version": "0.5.1",
+        "min_host_version": "0.1.0-beta.28",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "files.save",
+          "files.open",
+          "speech.transcribe",
+          "local.segments"
+        ],
+        "actions": [
+          {
+            "name": "entries.recent",
+            "description": "Choose recent interview notes records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "entries.recent",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A bounded excerpt of a reviewed saved entry."
+            }
+          ]
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "suggestFor": [
+            "Organize this interview transcript into research notes.",
+            "Find key quotes from this interview.",
+            "Clip this podcast transcript with its source.",
+            "Append this interview passage to my notes."
+          ],
+          "accepts": [
+            "text/plain"
+          ]
+        },
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Productivity",
+      "artwork": "interview-notes",
+      "features": [
+        "Send a passage from Chrome with Ask Cove. Start a new interview or append it with its timecodes and optional link.",
+        "Practice with a podcast excerpt or transcribe a recording on your Mac.",
+        "Review key points, unanswered questions and commitments alongside the exact words."
+      ],
+      "sections": [
+        "Clip a transcript",
+        "Check quotes",
+        "Review actions"
+      ],
+      "download_url": "/apps/cove/interview-notes/0.5.1.coveapp",
+      "digest": "700e41c71d630f5b91c37898eb200bac8e10256725c3cebe772eb2356e2f5a6e",
+      "source_digest": "1f85b1db574b12df846ec93043c4f363ea25be498c57ee57f6485ec392464186",
+      "bytes": 78006,
+      "package_blob_path": "mini-app-packages/cove/interview-notes/0.5.1/700e41c71d630f5b91c37898eb200bac8e10256725c3cebe772eb2356e2f5a6e/0.5.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "japanese-review-book",
         "name": "Japanese Review Book",
         "description": "Turn study material into your own questions, review what is due, and keep your progress on this Mac.",
@@ -9263,6 +9343,85 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "product-image-studio",
+        "name": "Product Image Studio",
+        "description": "Collect product details from Ask Cove, style local photos and draft listings from reviewed facts.",
+        "version": "0.5.3",
+        "min_host_version": "0.1.0-beta.28",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "camera.capture",
+          "chat.attach",
+          "files.save",
+          "images.removeBackground",
+          "images.recognize",
+          "local.cutout"
+        ],
+        "actions": [
+          {
+            "name": "entries.recent",
+            "description": "Choose recent product image studio records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "entries.recent",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A bounded excerpt of a reviewed saved entry."
+            }
+          ]
+        },
+        "views": {
+          "panel": "index.html",
+          "suggestFor": [
+            "Draft a product listing from these details",
+            "Turn product specifications into store copy",
+            "Review SKU measurements and materials",
+            "Prepare product photos for an online store"
+          ],
+          "accepts": [
+            "text/plain"
+          ]
+        },
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Creativity",
+      "artwork": "product-image-studio",
+      "features": [
+        "Collect product details or choose a variant from a web table with Ask Cove in Chrome. Try it with a sample listing.",
+        "Describe a local photo, append a color check and review title suggestions based on verified facts.",
+        "Style a photo on your Mac, compare backgrounds and export three image sizes."
+      ],
+      "sections": [
+        "Collect product details",
+        "Review copy",
+        "Style a photo"
+      ],
+      "download_url": "/apps/cove/product-image-studio/0.5.3.coveapp",
+      "digest": "37d7dc4eea1dcd77042f7f8c2e87532a95f0be1bdc5fc41e734765b8a89590dd",
+      "source_digest": "f2c5a664c32ac0988ad1e99cd8dd6e0be7bbb0acb3594fce19f5bbb96543a80e",
+      "bytes": 80779,
+      "package_blob_path": "mini-app-packages/cove/product-image-studio/0.5.3/37d7dc4eea1dcd77042f7f8c2e87532a95f0be1bdc5fc41e734765b8a89590dd/0.5.3.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "pull",
         "name": "PULL",
         "description": "Gather related tabs in a temporary window and return them when done. Requires tab management in both Cove and Ask Cove for Chrome.",
@@ -10639,6 +10798,83 @@
       "source_digest": "7de9961c69154127b4331678624ba6278a5001b1e42c8a5ccb633c4fb2a497e7",
       "bytes": 76603,
       "package_blob_path": "mini-app-packages/cove/recipe-prep/0.4.0/d170d20fc66d6e8bd0fc1e3edf22b2a4e0773be80dcb06754d4898a4ffa147fa/0.4.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "recipe-prep",
+        "name": "Recipe Prep",
+        "description": "Clip recipes from Chrome with Ask Cove, scale ingredients and plan meals with shopping lists and step timers.",
+        "version": "0.4.1",
+        "min_host_version": "0.1.0-beta.29",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "files.save",
+          "files.open",
+          "speech.speak",
+          "web.readPage"
+        ],
+        "actions": [
+          {
+            "name": "entries.recent",
+            "description": "Choose recent recipe prep records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "entries.recent",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A bounded excerpt of a reviewed saved entry."
+            }
+          ]
+        },
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ],
+        "views": {
+          "panel": "index.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Save ingredients and instructions from a recipe page.",
+            "Combine these ingredients into a shopping list.",
+            "Walk me through the recipe one step at a time."
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Lifestyle",
+      "artwork": "recipe-prep",
+      "features": [
+        "Clip recipe text from Chrome with Ask Cove and keep the source link when you choose to include it.",
+        "Check quantities, scale each recipe and combine your weekly shopping list.",
+        "Practice with a sample recipe, then cook with visual timers and optional step narration."
+      ],
+      "sections": [
+        "Clip a recipe",
+        "Plan meals",
+        "Cook step by step"
+      ],
+      "download_url": "/apps/cove/recipe-prep/0.4.1.coveapp",
+      "digest": "d42221a2327ef7f2844eb245c69229bee742e09d0d31f991d45929c7337adfe4",
+      "source_digest": "c48facd7ba0c065bedfce7ffa8b624bbc0db23732fe8a7f6a9a4001a58568e1a",
+      "bytes": 77061,
+      "package_blob_path": "mini-app-packages/cove/recipe-prep/0.4.1/d42221a2327ef7f2844eb245c69229bee742e09d0d31f991d45929c7337adfe4/0.4.1.coveapp"
     },
     {
       "manifest": {
