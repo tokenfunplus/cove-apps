@@ -22,11 +22,11 @@ export async function runLocal(app, scenario) {
     COVE_SPEECH_RUNTIME:join(resources, "speech"),
   };
   const models = {
-    "recipe-prep":["0.3.0", []],
+    "recipe-prep":["0.4.0", []],
     "rowfold":["0.11.0", ["pp-ocrv6-small"]],
-    "receipt-ledger":["0.5.0", ["pp-ocrv6-small"]],
-    "interview-notes":["0.4.0", ["whisper-tiny"]],
-    "product-image-studio":["0.4.0", ["birefnet-lite", "smolvlm2-500m"]],
+    "receipt-ledger":["0.6.0", ["pp-ocrv6-small"]],
+    "interview-notes":["0.5.0", ["whisper-tiny"]],
+    "product-image-studio":["0.5.0", ["birefnet-lite", "smolvlm2-500m"]],
   };
   const [version, extra] = models[app];
   const selected = "qwen25-1-5b-chat";

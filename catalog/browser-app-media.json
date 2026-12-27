@@ -180,12 +180,12 @@
     },
     "cove/receipt-ledger": {
       "cover": {
-        "path": "/mini-apps/cove/receipt-ledger/0.5.0/cover-dd10b32c8089.webp",
-        "width": 1672,
-        "height": 941,
-        "alt": "A curled receipt with the total marked in orange and three gold coins.",
-        "sha256": "dd10b32c80899898bf601b7d6c7e278f60cb56e0fd3cf4bb4071024dcdffa0b7",
-        "bytes": 109956
+        "path": "/mini-apps/cove/receipt-ledger/0.6.0/cover-92e2818d9b1d.webp",
+        "width": 1460,
+        "height": 762,
+        "alt": "An illustrated order receipt and a refund inside a browser window.",
+        "sha256": "92e2818d9b1d319fb73f8599fbf505dd5a2a56d620dc2757e2b43a6a1b4d27f5",
+        "bytes": 96424
       },
       "screenshots": {
         "0.1.0": [
@@ -294,17 +294,73 @@
             "sha256": "b9dfc89b82f9b27a41328bd3cb2d62cd4eaa8652a675d71751406260cf224fab",
             "bytes": 67172
           }
+        ],
+        "0.6.0": [
+          {
+            "path": "/mini-apps/cove/receipt-ledger/0.6.0/browser-fde4f755942f.webp",
+            "width": 1756,
+            "height": 944,
+            "alt": "Receipt Ledger opens in Ask Cove with a selected web order ready for review.",
+            "caption": "Send a receipt from Chrome and check the amount before saving.",
+            "sha256": "fde4f755942fd98fe38afe7915c3620b0b0895ec38b2dc27ba573ca8df8abea7",
+            "bytes": 121358
+          },
+          {
+            "path": "/mini-apps/cove/receipt-ledger/0.6.0/order-review-b1a3af68abaf.webp",
+            "width": 1200,
+            "height": 904,
+            "alt": "Editable Ask Cove order table with matched columns, a negative refund and the selected net total.",
+            "caption": "Match columns and check each order before saving. Similar purchases are skipped.",
+            "sha256": "b1a3af68abaf18ace8cfa8caf53186a24c2bd6e93700e5b9bb31308595f94049",
+            "bytes": 55632
+          },
+          {
+            "path": "/mini-apps/cove/receipt-ledger/0.6.0/spending-7783e5909ef1.webp",
+            "width": 1250,
+            "height": 860,
+            "alt": "Receipt Ledger showing expenses by category, separate USD and EUR totals and an editable grocery receipt.",
+            "caption": "Review your spending by category and keep each currency separate.",
+            "sha256": "7783e5909ef103d70d28fb2b60711cad5d63d28f773d5b83588deae5bb4d6be4",
+            "bytes": 85246
+          },
+          {
+            "path": "/mini-apps/cove/receipt-ledger/0.6.0/web-guide-dc4a19bce9ff.webp",
+            "width": 1250,
+            "height": 860,
+            "alt": "Ask Cove connection guide showing a sample order history and how to pair the browser extension.",
+            "caption": "Connect Ask Cove or try a sample order history without changing your ledger.",
+            "sha256": "dc4a19bce9ff670ca63eadac0c042bc4cacb2fccf18983306a424ce0e71166d0",
+            "bytes": 98182
+          },
+          {
+            "path": "/mini-apps/cove/receipt-ledger/0.6.0/monthly-d94ff748f3ba.webp",
+            "width": 1250,
+            "height": 863,
+            "alt": "Monthly activity in dark mode with six months of purchases, refunds and category totals.",
+            "caption": "Compare six months of purchases and refunds in your chosen currency.",
+            "sha256": "d94ff748f3ba1769eb306595cc0f86954213a4e5a6b892d6b871267c2bbf4bc7",
+            "bytes": 89684
+          },
+          {
+            "path": "/mini-apps/cove/receipt-ledger/0.6.0/receipt-proof-59a370ac2306.webp",
+            "width": 1250,
+            "height": 985,
+            "alt": "A bookstore refund with its original web source, matching text and a negative amount.",
+            "caption": "Check a refund against its source. Web links and receipt text stay out of Chat and CSV.",
+            "sha256": "59a370ac230675d0ed36238720a3dd60eadda664e21ced05a675bdf95f352e23",
+            "bytes": 86810
+          }
         ]
       }
     },
     "cove/product-image-studio": {
       "cover": {
-        "path": "/mini-apps/cove/product-image-studio/0.4.0/cover-2d244d4c90da.webp",
-        "width": 1672,
-        "height": 941,
-        "alt": "An amber bottle floats between a transparent grid and a purple studio backdrop.",
-        "sha256": "2d244d4c90dad122bf61023e14e1e179454cd44f0ef09f2fad5994125194fcf5",
-        "bytes": 207454
+        "path": "/mini-apps/cove/product-image-studio/0.5.0/cover-64b59b40ca37.webp",
+        "width": 1460,
+        "height": 762,
+        "alt": "A citrus soda can and selected product details in a browser window.",
+        "sha256": "64b59b40ca3742d62c83c45f6047bd99608a439c75b2d2a600d9f43d8fbc55fb",
+        "bytes": 103368
       },
       "screenshots": {
         "0.1.0": [
@@ -393,17 +449,73 @@
             "sha256": "4b5c1ca20ea25d83cef26cff0097a77478c4b3711e1de942c251df57034bb856",
             "bytes": 69234
           }
+        ],
+        "0.5.0": [
+          {
+            "path": "/mini-apps/cove/product-image-studio/0.5.0/browser-b78d70dae36b.webp",
+            "width": 1756,
+            "height": 944,
+            "alt": "Product Image Studio receives selected product details in the Ask Cove side panel.",
+            "caption": "Select the details on a product page and review the facts in Ask Cove.",
+            "sha256": "b78d70dae36b2ea5daaf3f7472b023ac0e5a111c8df36424d4931ff322330a1b",
+            "bytes": 161996
+          },
+          {
+            "path": "/mini-apps/cove/product-image-studio/0.5.0/sku-review-b4dd8ca20d68.webp",
+            "width": 1320,
+            "height": 806,
+            "alt": "A CALA bath oil mockup next to an editable preview of a 100 ml SKU and its packaging details.",
+            "caption": "Try the sample table. Choose a variant and review its details before adding them to your listing.",
+            "sha256": "b4dd8ca20d680d89bc85ec04ab40beb592f16595538a3eaa5c2d067d0f15983f",
+            "bytes": 96826
+          },
+          {
+            "path": "/mini-apps/cove/product-image-studio/0.5.0/ask-cove-guide-3551e7270458.webp",
+            "width": 1320,
+            "height": 872,
+            "alt": "Ask Cove setup guide with a two-variant product example and buttons for pairing or offline practice.",
+            "caption": "Connect Ask Cove in Chrome or try a product table offline.",
+            "sha256": "3551e7270458384bcb335db60560e60b69afbc8e36ac6702e744221d666d7d25",
+            "bytes": 109756
+          },
+          {
+            "path": "/mini-apps/cove/product-image-studio/0.5.0/studio-light-5d4bb4cbad0b.webp",
+            "width": 1320,
+            "height": 872,
+            "alt": "A turquoise citrus soda can against a warm backdrop, surrounded by lighting presets and framing controls.",
+            "caption": "Choose a look, frame your photo and fine-tune the light and shadow.",
+            "sha256": "5d4bb4cbad0bdf4df679a1b718d435bf3d07c3bcbf0509e4e607d555b24df4d9",
+            "bytes": 137046
+          },
+          {
+            "path": "/mini-apps/cove/product-image-studio/0.5.0/listing-copy-2ea16ae57305.webp",
+            "width": 1320,
+            "height": 872,
+            "alt": "Product details and image notes beside a can of yuzu soda and a reviewed title, alt text and description.",
+            "caption": "Review the title, alt text and description alongside your photo and verified facts.",
+            "sha256": "2ea16ae573055b719a9dfe107882c6855f16a1fa2da5d4eea3f4ae07fb10b12b",
+            "bytes": 119224
+          },
+          {
+            "path": "/mini-apps/cove/product-image-studio/0.5.0/compare-e427fc64fa11.webp",
+            "width": 1320,
+            "height": 872,
+            "alt": "A movable divider shows the original transparent background and a studio backdrop behind a can of soda.",
+            "caption": "Slide across the original and styled views before exporting three image sizes.",
+            "sha256": "e427fc64fa114247948cf06fd1f2006ea3cc38a2c28531945cab56b0fe779a43",
+            "bytes": 146122
+          }
         ]
       }
     },
     "cove/interview-notes": {
       "cover": {
-        "path": "/mini-apps/cove/interview-notes/0.4.0/cover-bc1dd076ff2b.webp",
-        "width": 1672,
-        "height": 941,
-        "alt": "A silver microphone beside blue quotation marks on a yellow background.",
-        "sha256": "bc1dd076ff2bce33021105852dffb1985a8672226a31f98c3dc74d3f378a9894",
-        "bytes": 226112
+        "path": "/mini-apps/cove/interview-notes/0.5.0/cover-fecf84fa4b55.webp",
+        "width": 1460,
+        "height": 762,
+        "alt": "A studio microphone and highlighted interview transcript in a browser window.",
+        "sha256": "fecf84fa4b554cf5907b9cdca32365be0fb4e6e1a18e66f0455ed805abf871d9",
+        "bytes": 111948
       },
       "screenshots": {
         "0.1.0": [
@@ -492,17 +604,73 @@
             "sha256": "e6d02172331e97dda918a5ecee3f34afb8c38fc8eb49648b96f37b0d2eddfa5a",
             "bytes": 92674
           }
+        ],
+        "0.5.0": [
+          {
+            "path": "/mini-apps/cove/interview-notes/0.5.0/browser-63a8f40d2bb2.webp",
+            "width": 1756,
+            "height": 944,
+            "alt": "The Ask Cove side panel shows a timestamped interview excerpt ready to review.",
+            "caption": "Bring a passage from a transcript into your interview without losing the original wording.",
+            "sha256": "63a8f40d2bb27e0a3972faf732b08ddf06174e8cc8185b497c0638a471e4806d",
+            "bytes": 169806
+          },
+          {
+            "path": "/mini-apps/cove/interview-notes/0.5.0/clip-from-web-2a5502f20cf2.webp",
+            "width": 1280,
+            "height": 892,
+            "alt": "Selected lines from a bakery podcast above an interview, with the source and an option to append.",
+            "caption": "Add a passage to an interview without losing your notes, quotes or actions.",
+            "sha256": "2a5502f20cf2feeb3d181d90e702971c6758743061ce65edb389c7c02c7b18b7",
+            "bytes": 102328
+          },
+          {
+            "path": "/mini-apps/cove/interview-notes/0.5.0/ask-cove-guide-4af5444da733.webp",
+            "width": 1280,
+            "height": 892,
+            "alt": "Ask Cove setup guide with an example transcript and controls for pairing or trying a sample.",
+            "caption": "Connect Ask Cove to Chrome or practice with a sample interview.",
+            "sha256": "4af5444da73300a7ab87216bad78445680879f2895473c947715e13a966f9697",
+            "bytes": 105528
+          },
+          {
+            "path": "/mini-apps/cove/interview-notes/0.5.0/timed-quotes-cef74c38ba5f.webp",
+            "width": 1280,
+            "height": 892,
+            "alt": "Dark mode reader with timecodes and a highlighted line beside its matching quote card.",
+            "caption": "Clip an exact quote and find it again by its timestamp.",
+            "sha256": "cef74c38ba5fd1de694b8f8d0f7e4d0fa169fb7a498d642dd428133f358e4b1f",
+            "bytes": 99020
+          },
+          {
+            "path": "/mini-apps/cove/interview-notes/0.5.0/review-action-111c56ad7cb7.webp",
+            "width": 1280,
+            "height": 892,
+            "alt": "A printmaker’s promise beside fields for the action, owner and date in a review dialog.",
+            "caption": "Confirm a follow-up with an owner and due date while the original words are in view.",
+            "sha256": "111c56ad7cb7dd78af7bdb15ddb4ebd10eaf13e5af9770846dbbe8e9977c5a53",
+            "bytes": 81044
+          },
+          {
+            "path": "/mini-apps/cove/interview-notes/0.5.0/field-notes-e36d918c42a3.webp",
+            "width": 1280,
+            "height": 892,
+            "alt": "Community garden transcript with a highlighted quote, a proposed action and notes grouped by topic.",
+            "caption": "Draft notes on device and review key points, open questions and plans against the transcript.",
+            "sha256": "e36d918c42a3b9a02c0f5945643161f5c737bc19f93b9abab81c8878ef047cc1",
+            "bytes": 109698
+          }
         ]
       }
     },
     "cove/recipe-prep": {
       "cover": {
-        "path": "/mini-apps/cove/recipe-prep/0.3.0/cover-fa4096d2709f.webp",
-        "width": 1672,
-        "height": 941,
-        "alt": "A fork twirls spaghetti with cherry tomatoes and fresh basil.",
-        "sha256": "fa4096d2709f89d16dda4116fb05036942a268f4bf2b32b63b62ef9089cfcf81",
-        "bytes": 280940
+        "path": "/mini-apps/cove/recipe-prep/0.4.0/cover-c22f60075eb3.webp",
+        "width": 1460,
+        "height": 762,
+        "alt": "Tomatoes, basil and a clipped recipe in a browser window.",
+        "sha256": "c22f60075eb345ef00a592079bfbf819cf0d51c868be67256b432f8d070b8988",
+        "bytes": 127722
       },
       "screenshots": {
         "0.1.0": [
@@ -570,6 +738,62 @@
             "caption": "Paste a recipe and fill in the ingredients and steps on your Mac.",
             "sha256": "5d225d1740e2683c73cd5df4c7cc04c3c2b3e273ebacfc673ad79b75dc303e94",
             "bytes": 84796
+          }
+        ],
+        "0.4.0": [
+          {
+            "path": "/mini-apps/cove/recipe-prep/0.4.0/browser-39bd60400866.webp",
+            "width": 1756,
+            "height": 944,
+            "alt": "Recipe Prep receives a recipe in the Ask Cove side panel.",
+            "caption": "Send selected ingredients and instructions straight to your cookbook.",
+            "sha256": "39bd604008665c74b9311de237437c79852632163ff432ea12222f5d6f38d2e7",
+            "bytes": 200930
+          },
+          {
+            "path": "/mini-apps/cove/recipe-prep/0.4.0/cookbook-dd068dda0542.webp",
+            "width": 1300,
+            "height": 876,
+            "alt": "Tomato basil spaghetti with a weekly planner, serving controls and a Clip from web button.",
+            "caption": "Scale a recipe and choose when to cook it.",
+            "sha256": "dd068dda05425fec798c8223c741c1cc9001afde09a8ac66003ac5c5ae1b9153",
+            "bytes": 159114
+          },
+          {
+            "path": "/mini-apps/cove/recipe-prep/0.4.0/ask-cove-6c37190b6b20.webp",
+            "width": 1300,
+            "height": 876,
+            "alt": "Ask Cove setup with a sample tomato and basil recipe inside Recipe Prep.",
+            "caption": "Connect Chrome or try a sample recipe without pairing.",
+            "sha256": "6c37190b6b205909e4e61a527bde3100dd2e405b3609d3b94ad6acc58bc22c24",
+            "bytes": 144856
+          },
+          {
+            "path": "/mini-apps/cove/recipe-prep/0.4.0/practice-d0834b51e733.webp",
+            "width": 1300,
+            "height": 876,
+            "alt": "An editable recipe with measured ingredients and three steps in a practice draft.",
+            "caption": "Check the servings, ingredients and method before saving anything.",
+            "sha256": "d0834b51e73358c50e92c811990646bb79ef7422758f6368605902f68e486c82",
+            "bytes": 77196
+          },
+          {
+            "path": "/mini-apps/cove/recipe-prep/0.4.0/kitchen-3bdccc00c4fa.webp",
+            "width": 1300,
+            "height": 876,
+            "alt": "Cooking mode with the current instruction, scaled ingredients and a running timer.",
+            "caption": "Move through your recipe one step at a time. Keep the app open for timers.",
+            "sha256": "3bdccc00c4fa987d9529990cfee5782f84dd803ed51f3c3743a9b5b1a82d851b",
+            "bytes": 88244
+          },
+          {
+            "path": "/mini-apps/cove/recipe-prep/0.4.0/shopping-81aeb69690f8.webp",
+            "width": 1280,
+            "height": 850,
+            "alt": "A shopping list in dark mode with checked ingredients for three servings.",
+            "caption": "Combine ingredients and check them off while you shop.",
+            "sha256": "81aeb69690f8e3bfc63d2014ec39c43e5ea5d0b2d033097640d03087b5a17171",
+            "bytes": 65710
           }
         ]
       }
