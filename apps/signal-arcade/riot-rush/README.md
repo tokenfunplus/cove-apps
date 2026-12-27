@@ -59,7 +59,7 @@ Records has seven fighter pages and a sorted campaign leaderboard after Echo. Cy
 
 ## Effects lab
 
-In Practice press X to cycle, V to apply to yourself or B to apply to your opponent. Press T to swap between Ram and the first boss, Octoflux. Both sparring partners stay passive and recover their health. Octoflux keeps his guard meter and boss resistances.
+In Practice press X to cycle, V to apply to yourself or B to apply to your opponent. On wide displays you can also click one of the nine icons below the arena. Press T to swap between Ram and the first boss, Octoflux. Both sparring partners stay passive and recover their health. Octoflux keeps his guard meter and boss resistances.
 
 On a controller use the D-pad left and right, then up for yourself or down for the opponent. Click the right stick to swap opponents. The left stick still moves you. On a phone, use the four buttons beneath the arena. Applying an active effect again clears the selected target's conditions. Experiments use an isolated copy of the profile.
 
@@ -175,7 +175,9 @@ The release draft stays outside the version directory. These commands build and 
 
 ## Source and assets
 
-The new fighter and boss sheets and Silent Cathedral background were created with ImageGen. The cabinet decodes the roster before loading optional scene art. The standalone HTML embeds the images and defers image decoding.
+The new fighter and boss sheets, Silent Cathedral background and four status atlases were created with ImageGen. The cabinet decodes the roster and status icons before optional scene art. The standalone HTML embeds the images and defers image decoding.
+
+`status-art.js` draws the effects in front of and behind each pose. The simulation clock controls the lightning pulses, ice fragments and speed trails. Reduced motion keeps the visual cues static. The combat rules and save format are independent of these layers.
 
 The tests drive the same fixed-step 60 Hz simulation in `battle.js` as the browser. `legends.js` defines routes, stories, combos and progression. `encore.js` handles trials, run upgrades, rankings and the hidden district. `graphics.js` renders the arena and effects. `arcade.js` handles input, menus and saving. `locale.js` contains translations and `audio.js` handles playback.
 

@@ -37,7 +37,7 @@ async function cabinet(profile={},value=JSON.stringify({profile})){
     window:{addEventListener(k,f){handlers[k]=f}},
     HTMLButtonElement:Button,navigator:{language:"en",getGamepads:()=>[pad]},localStorage:storage,
     matchMedia:()=>({matches:false}),performance:{now:()=>now},requestAnimationFrame(f){render=f},
-    Art:{load(){},resize(){},step(){},size:()=>[1280,720],caption:()=>"",event(){},
+    Art:{load(){},resize(){},step(){},practiceIcon(){},size:()=>[1280,720],caption:()=>"",event(){},
       draw(state){
         ui=state;
         return (ui.pause?["language","page","exit","resume"]:ui.game?.mode==="market"?["deal0","deal1","deal2","leave"]:["start"])
@@ -96,6 +96,18 @@ test("practice supports nine effects, stacking, clearing, parry and special",asy
   key("KeyF");assert(g.p.parry>0);step(12);
   key("KeyU");assert(g.p.specialCool>0);
   assert.equal(ui.profile.coins,500);
+});
+
+test("practice icon picker changes the selected effect without applying it to either side",async()=>{
+  const {ui,key,get}=await cabinet();
+  key("KeyC");
+  for(const name of ["freeze","shrink","haste","poison","giant","blind","slow","shock","burn"]){
+    get("choose-"+name).onclick();
+    assert.equal(ui.practiceEffect,name);
+    assert(!ui.game.p[name]&&!ui.game.enemies[0][name]);
+  }
+  key("KeyB");
+  assert(ui.game.enemies[0].burn&&!ui.game.p.burn);
 });
 
 test("practice can swap in a boss, test resistance and break its guard without changing the save",async()=>{

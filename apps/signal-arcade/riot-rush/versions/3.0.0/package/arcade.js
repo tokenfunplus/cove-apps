@@ -598,6 +598,36 @@
   for(const id of ["practiceEffect","practiceSelf","practiceFoe","practiceSwap"]){
     $(id).onclick=()=>{action(id);game.focus({preventScroll:true})};
   }
+  const swatches=[];
+  let selectedIcon="";
+  function updateSwatches(){
+    if(!swatches.length)for(const key of effectNames){
+      const button=document.createElement("button"),icon=document.createElement("canvas");
+      button.type="button";
+      button.id="choose-"+key;
+      icon.width=icon.height=72;
+      icon.setAttribute("aria-hidden","true");
+      Art.practiceIcon(icon,key);
+      button.append(icon);
+      button.onclick=()=>{
+        if(!inPlay()||!ui.game.practice)return;
+        ui.practiceEffect=key;
+        Mixer.play("click");game.focus({preventScroll:true});
+      };
+      $("swatches").append(button);
+      swatches.push(button);
+    }
+    const choice=Words.code+"/"+ui.practiceEffect;
+    if(choice===selectedIcon)return;
+    selectedIcon=choice;
+    swatches.forEach((button,i)=>{
+      const key=effectNames[i];
+      button.title=Words.text(key.toUpperCase());
+      button.setAttribute("aria-label",button.title);
+      button.setAttribute("aria-pressed",String(key===ui.practiceEffect));
+    });
+    Art.practiceIcon($("selectedIcon"),ui.practiceEffect);
+  }
   $("pocketPause").onclick=()=>action("pause");
   $("pocketSound").onclick=()=>action("sound");
   let pocketKey="";
@@ -695,7 +725,8 @@
     const g=ui.game,tr=Words.text;
     if(!$("lab").hidden){
       const controls=ui.touch?["","",""]:ui.pad?["← →  ","↑  ","↓  "]:["X   ","V   ","B   "];
-      setText("practiceEffect",controls[0]+tr(ui.practiceEffect.toUpperCase())+"  ›");
+      updateSwatches();
+      setText("selectedName",controls[0]+tr(ui.practiceEffect.toUpperCase())+"  ›");
       setText("practiceSelf",controls[1]+tr("ON ME"));
       setText("practiceFoe",controls[2]+tr("ON FOE"));
       setText("practiceSwap",(ui.touch?"":ui.pad?"R3   ":"T   ")+tr(g.enemies[0]?.boss?"SWAP TO RIVAL":"SWAP TO BOSS"));

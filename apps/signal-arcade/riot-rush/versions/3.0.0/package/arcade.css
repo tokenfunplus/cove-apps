@@ -47,10 +47,21 @@ button:focus-visible,#targets button.current{outline:3px solid #fff;outline-offs
 #pocketActions button.choice{flex-basis:100%;text-align:left}
 #lab{justify-content:center;margin:10px auto;flex:none}
 #lab button{font-size:clamp(13px,3.6vw,16px);min-height:38px;padding:0 9px}
-#lab #practiceEffect{min-width:8em}
+#lab #practiceEffect{min-width:8.2em;display:flex;align-items:center;justify-content:center;gap:.33em}
+#lab canvas{position:static;pointer-events:none;width:1.7em;height:1.7em}
+#swatches{display:none}
+@media(min-width:940px) and (min-height:470px){
+  #swatches{display:flex;gap:5px;margin-right:12px}
+  #swatches button{padding:2px;width:39px;min-height:39px;border-color:#554779;background:linear-gradient(#282143,#100e25)}
+  #swatches button:is(:hover,[aria-pressed=true]){border-color:#ffe664;background:#54402e}
+  #swatches canvas{display:block;margin:auto;width:30px;height:30px}
+  #selectedIcon{display:none}
+}
 @media(max-width:500px){
   #lab{width:98%;display:grid;grid-template-columns:1.35fr .82fr .88fr 1.28fr;gap:4px}
   #lab button,#lab #practiceEffect{padding:0 2px;min-width:0;font-size:clamp(12px,3.6vw,15px)}
+  #lab #practiceEffect{gap:2px}
+  #lab canvas{width:1.4em;height:1.4em}
 }
 #padHint,#saveError{position:absolute;bottom:max(2px,env(safe-area-inset-bottom));font-size:clamp(13px,1.3vw,18px);padding:5px 14px;border-radius:6px;background:#130d2ef5;max-width:98%;text-align:center}
 #padHint{color:#80efff;pointer-events:none}

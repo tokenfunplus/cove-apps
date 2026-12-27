@@ -2,7 +2,7 @@
 const Art = (() => {
   const tr=Words.text;
   const {heroes,gang,stages,upgrades,clamp}=Rush;
-  const ids="surgeposes volt nova inkposes caldera overdrive foes motion loot lantern skyway core logo armory strikes moves cities cataclysm blazeposes bandits raiders chiefs kumo razor bunker combo-riptide combo-volt combo-nova combo-kumo combo-razor combo-bunker districts bursts entrances origin-riptide origin-volt origin-nova origin-kumo origin-razor origin-bunker foe-octoflux foe-bass foe-caldera foe-blaze foe-dealer foe-overdrive foe-ronin echo mute cathedral".split(" ");
+  const ids="surgeposes volt nova inkposes caldera overdrive foes motion loot lantern skyway core logo armory strikes moves cities cataclysm blazeposes bandits raiders chiefs kumo razor bunker combo-riptide combo-volt combo-nova combo-kumo combo-razor combo-bunker districts bursts entrances origin-riptide origin-volt origin-nova origin-kumo origin-razor origin-bunker foe-octoflux foe-bass foe-caldera foe-blaze foe-dealer foe-overdrive foe-ronin echo mute cathedral sigils auras details elements".split(" ");
   const canvas=document.querySelector("#game"), c=canvas.getContext("2d",{alpha:false});
   const assets={},cutouts={};
   const ink="#0a0921",white="#fffef5",yellow="#ffe630",pink="#ff2351",blue="#38ecff",slate="#242044",tau=Math.PI*2;
@@ -27,10 +27,11 @@ const Art = (() => {
     return assets[id];
   }
   const load=async()=>{
-    const cabinet=["logo","lantern","loot","armory","foes",...heroes.map(h=>h.sheet)];
+    const cabinet=["logo","lantern","loot","armory","foes","sigils",...heroes.map(h=>h.sheet)];
     decode("mute");
     await Promise.all([...cabinet.map(decode),document.fonts.load("44px Blast").catch(()=>{})]);
     if(cabinet.some(id=>!assets[id]))throw Error("Cabinet artwork is missing.");
+    for(const id of ["auras","details","elements"])decode(id);
   };
   function preloadStage(g){
     const set=new Set(["motion","moves","strikes","bursts","districts","foes",g.stage.scene]);
@@ -996,8 +997,8 @@ const Art = (() => {
         const {kind,t}=p.atk,d=Rush.strike[kind];
         frame=t<d.start?5:t>d.stop+5?0:kind==="slam"?4:kind==="upper"||kind==="launch"?6:kind==="spin"&&t<10?10:7;
       }else if(p.z>0)frame=p.vz>0?6:4;
-      else if(p.dash)frame=3;
-      else if(p.walking)frame=[1,2,3,2][Math.floor(p.walking/5)%4];
+      else if(p.dash)frame=p.hero===6?7:3;
+      else if(p.walking)frame=(p.hero===6?[1,2,0,2]:[1,2,3,2])[Math.floor(p.walking/5)%4];
       return [p.stats.sheet,frame];
     }
     let n=0;
@@ -1032,128 +1033,64 @@ const Art = (() => {
     freeze:"#6dfbff",shock:"#ffec35",blind:"#c9a2ff",slow:"#8dacff",haste:"#34ffc1"
   };
   const states=Object.keys(tones);
-  // A shape and a countdown arc accompany each color, even when motion is off.
-  function seal(key,x,y,r,remaining=1){
-    const col=tones[key];
-    c.save();c.translate(x,y);c.scale(r/16,r/16);
-    oval(0,0,16,16,ink,ink,5);
-    c.beginPath();c.arc(0,0,15,-tau/4,tau*(clamp(remaining,0,1)-.25));paint(null,col,2.6);
-    switch(key){
-      case "poison":
-        oval(0,-2,9,8,col);rect(-5,2,10,7,col);
-        for(const s of [-1,1]){oval(s*4,-2,2.3,2.7,ink);line(s*2,7,s*2,9,ink,1.4)}
-        break;
-      case "blind":
-        poly([-11,0,-5,-5,0,-6,5,-5,11,0,5,5,0,6,-5,5],col);
-        oval(0,0,4,4,ink);line(-8,8,8,-8,ink,6);line(-8,8,8,-8,col,3);break;
-      case "burn":
-        poly([0,-11,8,-2,8,4,3,10,-4,10,-9,4,-8,-5,-4,0],col);
-        poly([1,-3,4,6,0,9,-4,6],yellow);break;
-      case "freeze":
-        for(let i=0;i<6;i++){
-          c.rotate(tau/6);line(0,0,10,0,col,2.5);
-          for(const d of [-1,1])line(5,0,8,d*3,col,2);
-        }
-        break;
-      case "shock":poly([2,-11,8,-11,3,-2,10,-2,-6,12,-2,2,-9,2],col);break;
-      case "slow":
-        for(const d of [-1,1]){
-          line(-8,d*9,8,d*9,col,2.5);
-          poly([-7,d*6,7,d*6,0,0],col);
-        }
-        break;
-      case "haste":for(const i of [-5,3])arrow(i,0,8,1,col);break;
-      case "shrink":case "giant":
-        c.rotate(-tau/8);
-        for(const d of [-1,1])arrow(6*d,0,6,key==="shrink"?-d:d,col);break;
-    }
-    c.restore();
+  const statusFX=statusPainter({c,imageFor,glow,star,tones,reduced});
+  // One atlas is shared by the guide, combat timers and attack warnings.
+  function sigil(key,x,y,diameter,context=c){
+    const atlas=imageFor("sigils"),i=states.indexOf(key);
+    if(!atlas||i<0)return;
+    const s=atlas.width/3;
+    context.drawImage(atlas,i%3*s,Math.floor(i/3)*s,s,s,x-diameter/2,y-diameter/2,diameter,diameter);
   }
+  function practiceIcon(canvas,key){
+    const pen=canvas.getContext("2d");
+    pen.clearRect(0,0,canvas.width,canvas.height);
+    sigil(key,canvas.width/2,canvas.height/2,canvas.width,pen);
+  }
+  function seal(key,x,y,r,remaining=1){
+    const col=tones[key],arc=clamp(remaining,0,1);
+    oval(x,y+1,r+2,r+2,ink,ink,2);
+    oval(x,y,r,r,ink,"#504369",2.5);
+    oval(x,y,r-1,r-1,gradient(y-r,2*r,col+"6b",col+"17","#100c22"));
+    c.beginPath();c.arc(x,y,r,-tau/4,tau*(arc-.25));paint(null,col,2.6);
+    if(arc<.98){
+      const angle=tau*(arc-.25);
+      oval(x+r*Math.cos(angle),y+r*Math.sin(angle),1.65,1.65,white);
+    }
+    sigil(key,x,y,r*1.76);
+  }
+  // Durations vary with weapons, target resistance and refreshes. Measure the
+  // active interval without mutating combat state, even in a paused frame.
+  const statusTimers=new WeakMap();
   function ailments(a,x,y,limit,large){
+    let timers=statusTimers.get(a);
     const active=states.filter(k=>a[k]>0);
-    if(!active.length)return;
+    if(!active.length){if(timers)statusTimers.delete(a);return}
+    if(!timers){timers={};statusTimers.set(a,timers)}
+    for(const k of states){
+      if(!a[k]){delete timers[k];continue}
+      if(!timers[k]||a[k]>timers[k].last)timers[k]={total:a[k]};
+      timers[k].last=a[k];
+    }
     const n=Math.min(active.length,limit),w=large?50:35;
     const left=x-(n-1)*w/2;
     for(let i=0;i<n;i++){
       const key=active[i],u=left+w*i;
       if(i===limit-1&&active.length>limit){
-        oval(u,y,17,17,ink);label("+"+(active.length-limit+1),u,y,19,white);break;
+        oval(u,y,15,15,ink,"#7667a1",2);label("+"+(active.length-limit+1),u,y,18,white);break;
       }
-      seal(key,u,y,large?17:14,a[key]/(Rush.effects[key]||120));
-      if(large)label(Math.ceil(a[key]/60),u+15,y+10,18,white,4);
+      seal(key,u,y,large?18:14,a[key]/timers[key].total);
+      if(large){
+        const seconds=Math.ceil(a[key]/60);
+        plate(u+14,y+12,seconds>=10?22:16,17,ink,null,0,2);
+        label(seconds,u+14,y+12.5,17,a[key]<=60?tones[key]:white,0,"center",18);
+      }
     }
   }
-  function statusAura(a,w,h){
+  function combatAura(a,w,h){
     const t=reduced.matches?0:time;
     if(a.bleed)for(let i=0;i<3;i++){
       const f=(t*.03+i/3)%1,x=(.18*i-.22)*w,y=h*(-.43+f*.36);
       poly([x-12,y-3,x+8,y-9,x-5,y+5],"#ff3d78",ink,1);
-    }
-    if(a.poison)for(let j=0;j<6;j++){
-      const r=(t*.018+j*.17)%1,x=(j%2?1:-1)*(.3+.11*Math.cos(8*r+j))*w;
-      const y=-h*(.2+.72*r),s=3+6*(1-r);
-      oval(x,y,s,s,"#67c83899",tones.poison,2);
-      oval(x-1,y-2,s*.26,s*.26,white);
-    }
-    if(a.shrink||a.giant){
-      const grow=!!a.giant,col=grow?tones.giant:tones.shrink;
-      for(const dir of [-1,1]){
-        const s=dir*(.49+.04*Math.cos(t*.14))*w;
-        arrow(s,-h*.4,14,grow?dir:-dir,ink);arrow(s,-h*.4,10,grow?dir:-dir,col);
-      }
-      oval(0,-h*.04,w*.49,h*.082,null,col,3);
-    }
-    if(a.burn){
-      const fire=gradient(-.52*h,.48*h,"#fff06bfa","#ff751afb","#fb1d219c");
-      for(let j=0;j<9;j++){
-        const phase=t*.15+j*1.7,x=(j-4)*w*.098,b=-h*.05;
-        const rise=h*(.21+.10*Math.sin(phase)+Math.abs(j-4)*.04);
-        const side=w*.071,drift=side*Math.cos(phase);
-        c.beginPath();c.moveTo(x-side,b);
-        c.bezierCurveTo(x-2*side,b-.45*rise,x+drift+side,b-.71*rise,x+drift,b-rise);
-        c.bezierCurveTo(x+side,b-.68*rise,x-.28*side,b-.51*rise,x+side,b-.62*rise);
-        c.quadraticCurveTo(x+side*1.6,b-.20*rise,x+side,b);c.closePath();
-        paint(fire,"#ff552bca",1.8);
-        poly([x-side*.52,b,x+drift*.48,b-rise*.52,x+side*.51,b],"#ffdc39d2");
-        if(j%2)oval(x+drift,b-rise-12,2.8,4.9,yellow);
-      }
-    }
-    if(a.freeze){
-      const ice=gradient(-.64*h, .66*h,"#c7ffffb2","#56dbfa75","#288cffcf");
-      for(let i=-2;i<=2;i++){
-        const base=w*i*.155,peak=w*(i*.231+.053),v=-h*[.57,.33,.65,.45,.71][i+2];
-        const x=base-w*.13,y=base+w*.13;
-        poly([x,-h*.04,x-w*.021,v*.46,peak,v,y+w*.04,v*.39,y,-h*.04],ice,"#c8ffff",2.6);
-        poly([peak,v,base,v*.29,y,-h*.04,y+w*.04,v*.39],"#9efbff66");
-        poly([peak,v,base-w*.09,v*.49,base-w*.12,v*.46],"#e8ffffc8");
-        if(i%2===0)star(peak,v,8+Math.sin(i+t*.11)*4,white,4,.26);
-      }
-    }
-    if(a.shock)for(let j=0;j<2;j++){
-      let x=0,y=-h*.94;
-      for(let k=1;k<=12;k++){
-        const wobble=.085*Math.sin(Math.floor(t/5)+j*2+9*k);
-        const nx=(j?1:-1)*w*(Math.sin(k*Math.PI/12)*.44+wobble);
-        const ny=h*(k*.074-.94);
-        line(x,y,nx,ny,"#fc9017",7);line(x,y,nx,ny,"#ffffaa",3.7);
-        if(k===4||k===9)star(nx,ny,15,white,4,.26,yellow,1.5);
-        x=nx;y=ny;
-      }
-    }
-    if(a.blind){
-      const y=-h*.695;
-      for(let j=0;j<5;j++){
-        const x=(j-2)*w*.108;
-        oval(x,y+Math.sin(t*.12+j)*6,w*.11,h*.073,"#170c34e6","#7741bf",1.3);
-      }
-      for(const d of [-1,1])star(d*w*.19,y,8,tones.blind,4,.33,null,0,t*.05);
-    }
-    if(a.slow){
-      oval(0,-h*.12,w*.52,h*.08,"#6c6aff50",tones.slow,2.5);
-      for(let j=0;j<12;j++){
-        const x=Math.cos(j*tau/12+t*.016),y=Math.sin(j*tau/12+t*.016);
-        line(x*w*.43,(y*.065-.12)*h,x*w*.5,(y*.08-.12)*h,white,2);
-      }
     }
     if(a.parry){
       c.beginPath();c.arc(0,-h*.49,w*.58,-1.26,1.26);paint(null,ink,14);
@@ -1180,7 +1117,8 @@ const Art = (() => {
     const hero=a.seat!=null;
     const color=hero?a.stats.color:a.freeze?blue:a.boss?pink:"#ffb032";
     const [id,n]=hero?playerPose(a,g):foePose(a);
-    const size=a.size*Rush.scale(a)*(1+(a.y-550)*.00053)*(a.atk?.series?1.08:1);
+    const visual=statusFX.sample(a,g.frame);
+    const size=a.size*(visual?.scale??1)*(1+(a.y-550)*.00053)*(a.atk?.series?1.08:1);
     const moving=a.walking&&!a.atk&&!a.skill&&!a.stun&&!a.dead&&!a.freeze&&!a.wind;
     const bounce=moving&&!reduced.matches?Math.abs(Math.sin(a.walking*.305))*8:0;
     const x=a.x,y=a.y-a.z-bounce-(a.move==="swoop"&&a.rush?52:0);
@@ -1190,7 +1128,7 @@ const Art = (() => {
     const bob=a.stun||a.dead||reduced.matches?0:Math.sin(a.age*(moving?.31:.074))*(moving?.026:.013);
     const squash=a.wind?.91:1;
     shadow(x,a.y,size*.48*(1-a.z*.002));
-    if(hero)oval(x,a.y,size*.5,size*.103,"#2bdff933",color,2.7);
+    if(hero&&(!visual||g.duo))oval(x,a.y,size*.5,size*.103,"#2bdff933",color,2.7);
     if(a.angry||a.wind||a.burst)glow(x,y-size*.52,size*.86,color,.53);
     c.save();c.translate(x+(a.wind&&!reduced.matches?Math.sin(time*1.3)*3:0),y);
     if(a.dead)c.globalAlpha=clamp(1-(a.dead-21)/26,0,1);
@@ -1199,12 +1137,13 @@ const Art = (() => {
     c.translate(0,-size*.46);
     c.rotate(lean);
     c.translate(0,size*.46);
-    if(a.rush||a.dash||a.haste){
+    if((a.rush||a.dash)&&!a.haste){
       const t=reduced.matches?0:time;
-      for(let i=0;i<7;i++)rect(-size*.48-((t*11+i*37)%100),-size*(.27+i*.08),96,4,i%2?white:a.haste?tones.haste:color);
+      for(let i=0;i<7;i++)rect(-size*.48-((t*11+i*37)%100),-size*(.27+i*.08),96,4,i%2?white:color);
     }
     const w=size*(1-bob),h=size*squash*(1+bob);
     const im=sprite(id,n,hero?a.skin:a.angry?3:a.elite?2:0);
+    statusFX.behind(a,visual,im,w,h);
     if(hit)c.globalAlpha*=.89;
     c.drawImage(im,-w*.5,-h*.956,w,h);
     if(a.boss&&!a.dead&&!a.stun&&!a.freeze&&a.swing>5&&a.move==="punch"){
@@ -1214,7 +1153,6 @@ const Art = (() => {
       c.restore();
     }
     if(a.flame)glow(w*.31,-h*.44,69,"#ff5619",.76);
-    if(a.burn)glow(0,-h*.35,h*.48,"#ff5500",.63);
     if(a.elite||a.angry){
       for(let j=0;j<5;j++){
         const f=(j*.2+time*.015)%1;
@@ -1228,7 +1166,8 @@ const Art = (() => {
       if(a.shield)oval(0,-h*.49,w*.63,h*.61,"#12bdf833",blue,4);
       if(a.fury)glow(w*.28,-h*.42,w*.45,"#ff5914",.6);
     }
-    if(!a.dead)statusAura(a,w,h);
+    statusFX.inFront(a,visual);
+    if(!a.dead)combatAura(a,w,h);
     if(a.atk){
       const {t,kind}=a.atk,m=Rush.strike[kind];
       if(t>=m.start&&t<=m.stop+3)swish(w*.16,-h*.36,w/191,color,kind==="launch"?-1.2:kind==="dive"?.6:(t-m.start)*.15-.45);
@@ -1376,6 +1315,20 @@ const Art = (() => {
         c.translate(x+f.vx*age*.75,y+f.vy*age*.7+age*age*.23);
         c.rotate(Math.atan2(f.vy+age*.4,f.vx));
         poly([0,-4,11,0,-40*(1-r),3],col);
+      }else if(type==="condition"){
+        const a=f.status;
+        if(!a.dead&&a[f.key]&&!a.wind&&(a.seat!=null||a.boss)){
+          const size=a.size*Math.max(1,Rush.scale(a));
+          const lift=reduced.matches?16:29*k;
+          const top=a.y-a.z-size-17-lift;
+          if(top>113){
+            const anchor=clamp(a.x,ui.game.camera+69,ui.game.camera+1211);
+            const w=Math.min(131,53+tr(f.key.toUpperCase()).length*13);
+            plate(anchor,top,w,31,"#120d26ed",col,1.8,5);
+            sigil(f.key,anchor-w/2+13,top,35);
+            label(f.key.toUpperCase(),anchor+13,top,22,col,2,"center",w-35);
+          }
+        }
       }else if(type==="type"){
         c.translate(x,y-61*k);c.rotate(-.14);
         const s=clamp(.68+r*4,.7,1.1);
@@ -1432,10 +1385,9 @@ const Art = (() => {
       case "status":{
         const {target:t,key:k}=a;
         if(!tones[k])break;
-        ring(t.x,t.y,tones[k],t.size*.48,14);
+        statusFX.enter(t,k,g.frame);
         if(!fx.some(f=>f.status===t&&f.age<18)){
-          const x=clamp(t.x,g.camera+80,g.camera+1200),y=t.y-t.z-t.size*.67;
-          fx.push({type:"type",x,y,col:tones[k],age:0,length:39,size:26,s:k.toUpperCase(),status:t});
+          fx.push({type:"condition",col:tones[k],age:0,length:26,key:k,status:t});
         }
         break;
       }
@@ -1983,10 +1935,17 @@ const Art = (() => {
     if(extra===3){
       const descriptions=["Damage over time","Less power","More power","Fire damage","Cannot move","Interrupts","Poor aim","Move slowly","Move faster"];
       states.forEach((id,j)=>{
-        const xx=x+(j%3-1)*208,yy=y-83+Math.floor(j/3)*62;
-        plate(xx,yy,198,55,"#110d27",null,0,4);seal(id,xx-72,yy,17);
-        label(id.toUpperCase(),xx-45,yy-10,22,tones[id],0,"left",136);
-        label(descriptions[j],xx-45,yy+12,19,white,0,"left",134);
+        const xx=x+(j%3-1)*210,yy=y-83+Math.floor(j/3)*63,col=tones[id];
+        plate(xx,yy+2,200,56,ink,null,0,5);
+        plate(xx,yy,200,56,"#110d27",col+"64",1.4,5);
+        const tint=c.createLinearGradient(xx-106,yy,xx+96,yy);
+        tint.addColorStop(0,col+"45");tint.addColorStop(.43,col+"17");tint.addColorStop(1,col+"08");
+        plate(xx,yy,200,56,tint,null,0,5);
+        line(xx-95,yy-28,xx-43,yy-28,col,2);
+        line(xx-95,yy-28,xx-105,yy+28,col,3);
+        sigil(id,xx-68,yy,48);
+        label(id.toUpperCase(),xx-37,yy-10,23,col,2,"left",127);
+        label(descriptions[j],xx-37,yy+12,18,"#e6e2fa",0,"left",127);
       });
       const a=ui.pad?["LT","RT"]:ui.touch?[tr("PARRY"),tr("SPECIAL")]:ui.partner!=null?["F / [","U / ]"]:["F","U"];
       label(a[0]+"   "+tr("PARRY JUST BEFORE IMPACT"),x,y+97,24,blue,0,"center",595);
@@ -2103,7 +2062,7 @@ const Art = (() => {
     for(const f of fx)f.age++;
     fx=fx.filter(f=>f.age<f.length);
     if(!g||reduced.matches||g.hitStop)return;
-    for(const p of g.players)if((p.dash||p.atk?.kind==="upper"||p.haste&&p.walking)&&time%3===0)trail(p,g);
+    for(const p of g.players)if((p.dash||p.atk?.kind==="upper")&&time%3===0)trail(p,g);
     for(const a of g.enemies)if(a.rush&&a.rush%2===0)trail(a,g);
   }
   function draw(state,t,alpha=1){
@@ -2131,5 +2090,5 @@ const Art = (() => {
     if(ui.languageOpen)languages();
     return buttons;
   }
-  return {load,draw,event,step,resize,caption:()=>caption,size:()=>[W,H]};
+  return {load,draw,event,step,resize,practiceIcon,caption:()=>caption,size:()=>[W,H]};
 })();
