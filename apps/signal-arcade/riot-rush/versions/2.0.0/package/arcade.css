@@ -1,0 +1,50 @@
+@font-face{font-family:Blast;src:url("display.woff2") format("woff2");font-display:swap}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b0920;color:white;font-family:Blast,Impact,sans-serif}
+body{background:radial-gradient(ellipse at center,#29205a 5%,#0c0a20 78%)}
+main{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#screen{position:relative;width:min(100vw,190vh);height:min(100vh,65vw);box-shadow:0 0 80px #050110}
+canvas,#targets,#status{position:absolute;inset:0;width:100%;height:100%;outline:none}
+#targets{pointer-events:none}
+#caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+button{appearance:none;border:none;cursor:pointer;font:inherit;color:inherit;outline:none}
+#targets button{position:absolute;pointer-events:auto;background:none;transform:skew(-6deg);border-radius:8px}
+#targets button:focus-visible{outline:3px solid white;outline-offset:1px}
+#status{display:grid;place-items:center;background:#120e2e;color:#ffda36;font-size:clamp(18px,3vw,42px)}
+[hidden]{display:none!important}
+#pad{pointer-events:none;--d:clamp(42px,min(8vw,17vh),88px);position:absolute;width:min(100vw,190vh);height:calc(2.8 * var(--d));bottom:max(1.5vh,env(safe-area-inset-bottom));z-index:2}
+#pad button,#stick,#stick i{border:3px solid #0b071e;pointer-events:auto;position:absolute;display:grid;place-items:center;border-radius:50%;width:var(--d);height:var(--d);background:linear-gradient(#ff6f65,#e31334 75%);box-shadow:inset 0 3px 0 #fff7,inset 0 -5px 0 #0004,0 2px 0 1px #090922,0 0 0 1.5px #fff9}
+#pad button{bottom:12%;right:4%;font-size:calc(.26 * var(--d));font-style:italic;text-shadow:1px 2px 0 #090721;opacity:.88}
+#pad [data-key=hit]{width:calc(1.18 * var(--d));height:calc(1.18 * var(--d));font-size:calc(.39 * var(--d))}
+#pad [data-key=jump]{right:calc(4% + 1.32 * var(--d));bottom:6%;background:linear-gradient(#23dbff,#1c56ee)}
+#pad [data-key=dash]{right:calc(4% + 1.42 * var(--d));bottom:47%;background:linear-gradient(#b172ff,#6620d5)}
+#pad [data-key=rush]{bottom:60%;right:calc(4% + .25 * var(--d));background:linear-gradient(#fff469,#ff9308);color:#1c0b34;text-shadow:none;filter:grayscale(.85);opacity:.62}
+#pad.ready [data-key=rush]{filter:drop-shadow(0 0 7px gold);opacity:1}
+#pad button.down{transform:scale(.91);filter:brightness(1.5)}
+#stick{width:calc(2.4 * var(--d));height:calc(2.4 * var(--d));left:5%;bottom:6%;background:#0c153b90;box-shadow:0 0 0 2px #fffb,inset 0 0 0 4px #28255090}
+#stick:before{content:"";width:85%;height:85%;background:#fff8;clip-path:polygon(50% 0,58% 10%,42% 10%,50% 0,100% 50%,90% 58%,90% 42%,100% 50%,50% 100%,42% 90%,58% 90%,50% 100%,0 50%,10% 42%,10% 58%,0 50%)}
+#stick i{pointer-events:none;background:radial-gradient(circle at 40% 25%,#fff,#e0ecff 30%,#7693c9 85%);opacity:.9}
+@media(max-aspect-ratio:5/4) {
+ #pad{position:relative;width:100%;--d:min(15vw,12vh);margin-top:3vh}
+ #screen{width:100%;height:66vw}
+}
+@media(max-aspect-ratio:4/5) {
+ #screen{height:72vw}
+ main:not(.fighting) #screen{height:min(100vh,149vw)}
+ #pad{--d:16.5vw;margin-top:6vh}
+}
+#pad [data-key=weapon]{right:calc(4% + 2.56 * var(--d));bottom:23%;background:linear-gradient(#42ebbe,#047655)}
+#pad.cooling [data-key=weapon]{opacity:.55;filter:grayscale(.88)}
+@media(max-aspect-ratio:4/5){#pad{--d:14.5vw}#stick{left:3%}}
+html:lang(zh) #pad button,html:lang(ja) #pad button,html:lang(zh) #status,html:lang(ja) #status{
+  font-family:"Hiragino Sans","PingFang SC","Noto Sans CJK JP","Microsoft YaHei",sans-serif;
+  font-style:normal;font-weight:900
+}
+html:lang(ja) #pad button{font-size:calc(.208 * var(--d))}
+html:lang(ja) #pad [data-key=hit]{font-size:calc(.31 * var(--d))}
+html:lang(zh) #pad button{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+#pad button{padding:0;white-space:nowrap}
+html:lang(ja) #pad [data-key=jump],html:lang(ja) #pad [data-key=dash]{font-size:calc(.17 * var(--d))}
+#pad [data-key=combo]{right:calc(4% + 2.56 * var(--d));bottom:6%;background:linear-gradient(#ffc348,#ff5d21);font-size:calc(.208 * var(--d))}
+#pad [data-key=weapon]{bottom:49%}
+@media(max-aspect-ratio:4/5){#pad{--d:14vw}}
