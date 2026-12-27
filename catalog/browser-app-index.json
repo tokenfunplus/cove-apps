@@ -11691,6 +11691,49 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "signal-arcade",
+        "app": "riot-rush",
+        "version": "2.0.0",
+        "name": "Roarcast: Riot Rush",
+        "description": "Take the streets back in a comic arcade brawler. Chain punches, launch rivals and dodge through seven districts with six fighters, four combos and a daily challenge.",
+        "min_host_version": "0.1.0-beta.30",
+        "entry": "index.html",
+        "icon": "badge.webp",
+        "capabilities": []
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.30",
+      "category": "Entertainment",
+      "artwork": "riot-rush",
+      "features": [
+        "Meet six fighters in illustrated prologues. Follow a missing signal across seven districts and face seven bosses with their own entrances and dialogue.",
+        "Choose a night market, a timed vault or an elite patrol. Revisit rescued voices in the radio log.",
+        "Tap H one to four times, then tap J once per move. Practice four finishers in the Dojo. Press O for Rush and G for the menu.",
+        "Share a keyboard to pull off team throws, revive a partner or unleash Double Rush on a transformed boss.",
+        "Build each fighter around a discipline and a weapon art. Pair weapons with wearables and unlock three alternate skins.",
+        "Chase daily scores, earn medals and track ten achievements. Test your team in Survival or unlock Boss Rush.",
+        "Play offline in English, Simplified Chinese or Japanese with local saves."
+      ],
+      "sections": [
+        "Fighter select",
+        "Campaign",
+        "Co-op",
+        "Armory",
+        "Dojo",
+        "Collection",
+        "Daily Run",
+        "Survival",
+        "Boss Rush"
+      ],
+      "download_url": "/apps/signal-arcade/riot-rush/2.0.0.coveapp",
+      "digest": "921266001bf39eb5408550206d50bd744c85a7782db5ac389dad05b1ae434117",
+      "source_digest": "1e4cda9e39f9e774c32109cd1a45cb6104f9da862e1af58091beab9d288fd5e4",
+      "bytes": 4385818,
+      "package_blob_path": "mini-app-packages/signal-arcade/riot-rush/2.0.0/921266001bf39eb5408550206d50bd744c85a7782db5ac389dad05b1ae434117/2.0.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "cove",
         "app": "ripple",
         "version": "1.1.0",
@@ -16100,6 +16143,9 @@
       "cove/hourwire": [
         "tasks-planning",
         "focus-time"
+      ],
+      "signal-arcade/riot-rush": [
+        "casual-games"
       ],
       "signal-arcade/roarcast": [
         "strategy-games",

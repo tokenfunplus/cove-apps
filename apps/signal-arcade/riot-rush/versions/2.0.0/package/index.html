@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090722">
+<title>Roarcast · Riot Rush</title>
+<link rel="stylesheet" href="arcade.css">
+<script src="/cove-sdk.js"></script>
+</head>
+<body>
+<main id="cabinet">
+ <div id="screen">
+  <canvas id="game" width="1280" height="720" tabindex="0" aria-label="Riot Rush. Pick a fighter with left and right. Enter to start. Press G for the menu."></canvas>
+  <div id="targets"></div>
+  <div id="caption" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="status" role="status">Loading Riot Rush…</div>
+ </div>
+ <div id="pad" hidden>
+  <div id="stick" aria-label="Move"><i></i></div>
+  <button data-key="rush" class="special">RUSH</button>
+  <button data-key="weapon">GEAR</button>
+  <button data-key="jump">JUMP</button>
+  <button data-key="dash">DASH</button>
+  <button data-key="combo">COMBO</button>
+  <button data-key="hit">HIT</button>
+ </div>
+</main>
+<script src="locale.js"></script>
+<script src="records.js"></script>
+<script src="legends.js"></script>
+<script src="battle.js"></script>
+<script src="audio.js"></script>
+<script src="graphics.js"></script>
+<script src="arcade.js"></script>
+</body>
+</html>

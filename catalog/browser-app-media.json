@@ -6952,6 +6952,110 @@
           "bytes": 7797231
         }
       }
+    },
+    "signal-arcade/riot-rush": {
+      "screenshots": {
+        "2.0.0": [
+          {
+            "path": "/mini-apps/signal-arcade/riot-rush/2.0.0/fighters-51fa50bf209a.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "Razor, Kumo and Bunker on the fighter selection screen at Lantern Pier.",
+            "caption": "Choose from six fighters with distinct Rush attacks.",
+            "sha256": "51fa50bf209aa205561f01227e1b7611b356fa85b6661f6be94aa3b5a3cd4fcb",
+            "bytes": 214252
+          },
+          {
+            "path": "/mini-apps/signal-arcade/riot-rush/2.0.0/tag-team-30065a9d0bab.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "Riptide and Bunker land a ten-hit team combo at Crash Works.",
+            "caption": "Share a keyboard and chain hits with a friend.",
+            "sha256": "30065a9d0bab24525ee7c5d0b4800e343ceaf4b65c6f94c8f22a461d059643df",
+            "bytes": 204254
+          },
+          {
+            "path": "/mini-apps/signal-arcade/riot-rush/2.0.0/origin-f056b114ea5a.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "Kumo hears three knocks from the bay in his illustrated prologue.",
+            "caption": "Find out why each fighter answered the midnight call.",
+            "sha256": "f056b114ea5a6c546698a953e3b35bd6e1994372c3e655bb0b3e1ca25d77e52f",
+            "bytes": 169844
+          },
+          {
+            "path": "/mini-apps/signal-arcade/riot-rush/2.0.0/face-off-121a11e46156.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "Kumo confronts Octoflux about a stolen studio key.",
+            "caption": "Face seven bosses across the city.",
+            "sha256": "121a11e46156bba2a77108d79b5e28e1e137f48fba8a4fdf992462ff65fad097",
+            "bytes": 136328
+          },
+          {
+            "path": "/mini-apps/signal-arcade/riot-rush/2.0.0/frost-27324ac716a2.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "Nova unleashes an ice attack against a sky lit by an erupting volcano.",
+            "caption": "Freeze a crowd with Nova’s Frost Fang.",
+            "sha256": "27324ac716a271815ee6bbb3355589122daecb75eaebe9de055a53e409c6bfb0",
+            "bytes": 159032
+          },
+          {
+            "path": "/mini-apps/signal-arcade/riot-rush/2.0.0/route-ce2967105c4d.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "Lantern Pier briefing with Night Market, Secret Vault and Elite Patrol routes.",
+            "caption": "Pick a side route before you enter each district.",
+            "sha256": "ce2967105c4d6fa2e4d32068bb39c6459f762c14464b460fa4b45e718a1b1ee9",
+            "bytes": 116562
+          },
+          {
+            "path": "/mini-apps/signal-arcade/riot-rush/2.0.0/armory-6e1e1bec5ddc.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "Razor in the Armory with weapons and wearable gear available to upgrade.",
+            "caption": "Forge your weapons and equip a second item.",
+            "sha256": "6e1e1bec5ddcb8bd3e606457bc4e13e9c8240c9d1ecc4722dc2b61c552ad7067",
+            "bytes": 140754
+          },
+          {
+            "path": "/mini-apps/signal-arcade/riot-rush/2.0.0/dojo-2d6118ca2f47.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "Razor’s Dojo with three fighting disciplines and elemental weapon arts.",
+            "caption": "Try a new build and practice four combo routes.",
+            "sha256": "2d6118ca2f47d56d68a92b0fbf8492beef39cb01744624228a6f9a5f1ef68375",
+            "bytes": 123204
+          },
+          {
+            "path": "/mini-apps/signal-arcade/riot-rush/2.0.0/double-rush-de7c5a29a272.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "Riptide and Bunker trigger Double Rush during a two-player fight.",
+            "caption": "Charge both meters for a shared finisher.",
+            "sha256": "de7c5a29a2720f0636596743b559e45ca89a7339b436bba20ae16ee8d18f9476",
+            "bytes": 165392
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/signal-arcade/riot-rush/2.0.0/cover-be7d80589527.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": "Riot Rush with Kumo, Bunker and Razor charging into a neon street fight.",
+        "sha256": "be7d80589527a61222609ce111c763a3c49e3d3b9e99f811cd81628f88032c29",
+        "bytes": 408478
+      },
+      "videos": {
+        "2.0.0": {
+          "path": "/mini-apps/signal-arcade/riot-rush/2.0.0/gameplay-2865cd38816e.mp4",
+          "alt": "Riot Rush gameplay featuring Kumo’s origin, street combos, a co-op Double Rush and a boss showdown.",
+          "caption": "Pick a fighter, chain your attacks and take back the airwaves.",
+          "sha256": "2865cd38816ef8ff34754f0b104766a2617cd8700747e8408e377c2b40b30fbd",
+          "bytes": 8012487
+        }
+      }
     }
   }
 }
