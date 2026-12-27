@@ -6871,6 +6871,80 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "kissa-25",
+        "version": "2.0.0",
+        "min_host_version": "0.1.0-beta.26",
+        "name": "Kissa 25",
+        "description": "Find a window seat at six Japanese cafés. Focus with changing light, local music and quiet soundscapes, then keep your receipts and postcards.",
+        "entry": "index.html",
+        "icon": "art/icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "suggestFor": [
+            "Set a focus timer for this task.",
+            "把这段内容变成一个专注任务。",
+            "この内容をもとに集中する作業を決めたい。"
+          ],
+          "accepts": [
+            "text/plain"
+          ]
+        },
+        "actions": [
+          {
+            "name": "visits.recent",
+            "description": "Review the ten most recent focus receipts.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "visits.recent",
+          "fields": [
+            {
+              "name": "task",
+              "description": "Optional task label written or accepted by the visitor."
+            },
+            {
+              "name": "time",
+              "description": "Duration of active focus, excluding breaks and pauses."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.26",
+      "category": "Productivity",
+      "artwork": "kissa-25",
+      "features": [
+        "Watch the light change across six café windows. Follow local time or let the sun set over the course of one focus session.",
+        "Pick a task, order a drink and let the controls fade away. Mix eight offline instrumentals with the sound of waves, rain or rustling leaves.",
+        "Keep a stamped receipt for each completed session. Review your week and save an illustrated postcard from each café."
+      ],
+      "sections": [
+        "Window seats",
+        "Focus timer",
+        "Soundscapes",
+        "Postcards"
+      ],
+      "download_url": "/apps/personal/kissa-25/2.0.0.coveapp",
+      "digest": "cd3b56a9f6d398c28f35b288de7c8fa45e81f8fff3896826fa04eec638d313b8",
+      "source_digest": "e248a63939d0433e6bf742be5f5bad36a1d12a2dee69b7cb7a531c26f2134933",
+      "bytes": 23991894,
+      "package_blob_path": "mini-app-packages/personal/kissa-25/2.0.0/cd3b56a9f6d398c28f35b288de7c8fa45e81f8fff3896826fa04eec638d313b8/2.0.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "cove",
         "app": "liftoff",
         "name": "Liftoff",

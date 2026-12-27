@@ -2568,15 +2568,71 @@
             "sha256": "74bf7b70b8901322f5c165298416a9d994030a1634c3c39917dc5dabbdfa1225",
             "bytes": 90504
           }
+        ],
+        "2.0.0": [
+          {
+            "path": "/mini-apps/personal/kissa-25/2.0.0/kamakura-1eeeec4f33bd.webp",
+            "width": 1392,
+            "height": 783,
+            "alt": "A green train passes the Kamakura café window beneath a 25-minute timer.",
+            "caption": "Set aside 25 minutes for one task by the sea.",
+            "sha256": "1eeeec4f33bd11f5860dd410a2b9fbc73cd5c2f2b0bc83d94362c7586b09f85d",
+            "bytes": 290174
+          },
+          {
+            "path": "/mini-apps/personal/kissa-25/2.0.0/kyoto-227e58e41023.webp",
+            "width": 1392,
+            "height": 783,
+            "alt": "A bowl of matcha sits by the window overlooking a Kyoto garden and pond.",
+            "caption": "Take a window seat in Kyoto with a bowl of matcha.",
+            "sha256": "227e58e41023db1e2d6c0366a17d83352e4c87182faf95572fbfadfd1311cdcd",
+            "bytes": 392936
+          },
+          {
+            "path": "/mini-apps/personal/kissa-25/2.0.0/sound-d9d2d25212d3.webp",
+            "width": 1392,
+            "height": 783,
+            "alt": "The Sound panel shows separate volume controls for instrumental music and garden rain.",
+            "caption": "Mix quiet guitar with the sound of rain in the garden.",
+            "sha256": "d9d2d25212d37ef75867c568b5f320e93113c53bacef99d89ec8ed54ed9fd6c7",
+            "bytes": 106054
+          },
+          {
+            "path": "/mini-apps/personal/kissa-25/2.0.0/hokkaido-56de569c1a09.webp",
+            "width": 1392,
+            "height": 783,
+            "alt": "A sleeping cat and a mug of cocoa sit by a window overlooking Hokkaido cabins in the moonlit snow.",
+            "caption": "Invite the café cat to stay for a snowy night in Hokkaido.",
+            "sha256": "56de569c1a093d049ec16d1c0f004731f1c398236775923622a79a71c52cc64e",
+            "bytes": 316194
+          },
+          {
+            "path": "/mini-apps/personal/kissa-25/2.0.0/receipt-510f4c4750b8.webp",
+            "width": 1392,
+            "height": 783,
+            "alt": "A stamped café receipt records a 25-minute writing session and offers a break or another cup.",
+            "caption": "Mark the task complete or carry it into the next session.",
+            "sha256": "510f4c4750b84eac934b93e34e5a4bb93d10a9f18150f477aa2535c7dbeef2c7",
+            "bytes": 290508
+          },
+          {
+            "path": "/mini-apps/personal/kissa-25/2.0.0/postcard-ab2f6dc73be8.webp",
+            "width": 1392,
+            "height": 783,
+            "alt": "A stamped Kamakura postcard frames the café window, iced coffee and sea.",
+            "caption": "Save a postcard from your window seat.",
+            "sha256": "ab2f6dc73be833587a4cf292d8627b60e6e21766e22304cff40ec270f1a6dcca",
+            "bytes": 191054
+          }
         ]
       },
       "cover": {
-        "path": "/mini-apps/personal/kissa-25/1.1.0/cover-4a040c58bcfb.webp",
-        "width": 1200,
-        "height": 650,
-        "alt": "A green train passes a café window in Kamakura beside hydrangeas and an iced coffee.",
-        "sha256": "4a040c58bcfbe72003d63d62a7fab2b61bd9710e6e6e03021c9c7d381d617f8c",
-        "bytes": 229184
+        "path": "/mini-apps/personal/kissa-25/2.0.0/cover-ffdf3236cdac.webp",
+        "width": 1392,
+        "height": 783,
+        "alt": "A calico cat sleeps beside an iced coffee as the sun sets over the sea in Kamakura.",
+        "sha256": "ffdf3236cdacd0aae96d76784903a68d5b400333dd1810eafe50d262c42ab2c6",
+        "bytes": 323940
       },
       "videos": {
         "1.1.0": {
@@ -2585,6 +2641,13 @@
           "caption": "A 25-minute session in brief. Music from Hanadoki (Piano solo) by PeriTune, CC BY 4.0, excerpted with fades.",
           "sha256": "9db712d415daca66b44918bb2afd4d96e7ed7755d998471d0d6bb482c2f45871",
           "bytes": 4592596
+        },
+        "2.0.0": {
+          "path": "/mini-apps/personal/kissa-25/2.0.0/demo-4893e2ecdef9.mp4",
+          "alt": "The timer fades from a café window in Kamakura as a train passes. The view moves through Kyoto, Nara, Hokkaido, Tokyo and Okinawa.",
+          "caption": "Six window seats, from daylight to nightfall.",
+          "sha256": "4893e2ecdef9e7dc128565dbfe0897e73e245d12e571147d1ff8c51df28859e4",
+          "bytes": 4138144
         }
       }
     },
