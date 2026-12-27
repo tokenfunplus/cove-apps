@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFile } from "node:fs/promises";
 import { selectionType, tableType, practice, validateCapture, details, combineFacts, sourceLabel }
-  from "../apps/cove/product-image-studio/versions/0.5.1/package/web-facts.js";
-import { reviewCopy } from "../apps/cove/product-image-studio/versions/0.5.1/package/listing.js";
+  from "../apps/cove/product-image-studio/versions/0.5.2/package/web-facts.js";
+import { reviewCopy } from "../apps/cove/product-image-studio/versions/0.5.2/package/listing.js";
 
-const root = new URL("../apps/cove/product-image-studio/versions/0.5.1/package/", import.meta.url);
+const root = new URL("../apps/cove/product-image-studio/versions/0.5.2/package/", import.meta.url);
 
 test("Product Image Studio accepts text and optional tables while preserving its existing storage schema", async () => {
   const get = path => readFile(new URL(path,root), "utf8");
@@ -107,4 +107,30 @@ test("a missing final brace is recoverable only after all three quoted values", 
     '{"listingTitle":"CALA","alt":"Bottle"', '{"description":"Oil","listingTitle":"CALA","alt":""',
     '{"description":42,"listingTitle":"CALA","alt":"Bottle"', "[" + complete.slice(0,-1),
   ]) assert.throws(() => parseObject(text), /valid form/);
+});
+
+test("a fallback description keeps the source name once and preserves the original SKU", () => {
+  const title = "\u6d77\u76d0\u6d17\u624b\u6db2";
+  const facts = title + "\r\n150 ml\r\nSKU: PF-150";
+  const draft = {listingTitle:title, alt:title, description:title + " 150 ml"};
+  const result = reviewCopy({title, facts}, draft);
+  assert.deepEqual(result.replaced, ["description"]);
+  assert.equal(result.description, facts);
+  const variant = title + " Plus\n150 ml\nSKU: PF-150";
+  assert.equal(reviewCopy({title, facts:variant}, draft).description, title + "\n" + variant);
+  const valid = { ...draft, description:title + " 150 ml, SKU: PF-150" };
+  assert.equal(reviewCopy({title, facts}, valid).description, valid.description);
+  assert.equal(reviewCopy({title, facts:"", reviewedImageNotes:facts},
+    {...draft, description:"Unknown"}).description, facts);
+});
+
+test("an echoed final product name can be dropped without dropping a variant", () => {
+  const product = {title:"CALA Cedar", facts:"CALA Cedar Bath Oil\n100 ml\nAmber bottle"};
+  const copy = "CALA Cedar Bath Oil 100 ml, Amber bottle";
+  const draft = {listingTitle:"CALA Cedar", alt:"Amber bottle"};
+  const result = text => reviewCopy(product,{...draft, description:text}).description;
+  assert.equal(result(copy + ", CALA Cedar Bath Oil"),copy);
+  assert.equal(result(copy + ", CALA Cedar"),copy);
+  assert.equal(result(copy),copy);
+  assert.equal(result("CALA Cedar Bath Oil, CALA Cedar 100 ml"),"CALA Cedar Bath Oil, CALA Cedar 100 ml");
 });
