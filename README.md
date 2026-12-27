@@ -99,10 +99,11 @@ follow that preference. Saved questions, readings, and reflections keep
 their original text. Use the same `personal/arcana-atlas` copy to keep its
 journal and draft when updating from 1.1.0.
 
-[Roarcast: Riot Rush 2.0.0](apps/signal-arcade/riot-rush/) requires Cove beta.30.
-Its six playable fighters share a seven-district campaign with optional local
-co-op. Press H one to four times and tap J once per follow-up. The game
-runs offline in English, Simplified Chinese and Japanese.
+[Roarcast: Riot Rush 3.0.0](apps/signal-arcade/riot-rush/) requires Cove beta.30.
+Seven fighters share a seven-district campaign with optional local co-op.
+Clear the timed vault to unlock Silent Cathedral. Press C on the roster
+to try nine effects in Practice. Press T there to switch between a rival
+and a boss. The game runs offline in English, Simplified Chinese and Japanese.
 
 ## Local workflow Apps
 

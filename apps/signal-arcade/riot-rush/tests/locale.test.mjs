@@ -3,10 +3,10 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {runInNewContext} from "node:vm";
 
-const entry=new URL("../versions/2.0.0/package/",import.meta.url);
+const entry=new URL("../versions/3.0.0/package/",import.meta.url);
 const read=file=>readFileSync(new URL(file,entry),"utf8");
-const words=runInNewContext(read("locale.js")+";Words");
-const game=runInNewContext(read("legends.js")+read("battle.js")+";Rush");
+const words=runInNewContext(read("locale.js")+read("fx-words.js")+";Words");
+const game=runInNewContext(read("legends.js")+read("battle.js")+read("encore.js")+";Rush");
 
 test("match device locales, respect manual selection and ignore unknown saved values",()=>{
   assert.equal(words.detect("zh-Hans"),"zh-CN");
@@ -52,7 +52,7 @@ test("Chinese and Japanese cover all seven briefings, roads, combos and unlocks"
   }
 });
 
-test("all six origins and seven radio stories are complete in every language",()=>{
+test("all seven origins and seven radio stories are complete in every language",()=>{
   const lore=runInNewContext(read("legends.js")+";Legends");
   assert.equal(lore.origins.length,game.heroes.length);
   assert.equal(lore.chapters.length,game.stages.length);

@@ -7093,6 +7093,71 @@
             "sha256": "de7c5a29a2720f0636596743b559e45ca89a7339b436bba20ae16ee8d18f9476",
             "bytes": 165392
           }
+        ],
+        "3.0.0": [
+          {
+            "path": "/mini-apps/signal-arcade/riot-rush/3.0.0/cathedral-0ed6e14ca684.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "A giant Echo faces a shrunken, frozen Mute Owl beneath the pipes of Silent Cathedral.",
+            "caption": "Break all six vault cases in twelve seconds to find Silent Cathedral.",
+            "sha256": "0ed6e14ca684b3f637551c9a5691df1a6144380b51286b9a14e69d92eb92b2db",
+            "bytes": 330116
+          },
+          {
+            "path": "/mini-apps/signal-arcade/riot-rush/3.0.0/echo-65e0a1aa21a5.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "Echo, a fox wearing headphones, on the fighter selection screen.",
+            "caption": "Choose from seven fighters. Echo shrinks enemies with Sonic Wave.",
+            "sha256": "65e0a1aa21a50b8b2bce6b3a3763d46383ebfd22a74d583aea7428cae5fb9fac",
+            "bytes": 229862
+          },
+          {
+            "path": "/mini-apps/signal-arcade/riot-rush/3.0.0/sparring-98619c6cf722.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "A tiny Echo practices against a giant Octoflux at Lantern Pier.",
+            "caption": "Try nine effects on yourself, a rival or a boss in Practice.",
+            "sha256": "98619c6cf72289b3a97b0eca7e1dedd5f4b8ed52078feed0dea5ba6c2957b5f9",
+            "bytes": 215242
+          },
+          {
+            "path": "/mini-apps/signal-arcade/riot-rush/3.0.0/double-rush-da6dcf53729a.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "Riptide and Bunker trigger Double Rush during a two-player fight.",
+            "caption": "Charge both meters for a shared finisher.",
+            "sha256": "da6dcf53729a9347693dab0fa689c12f179b61df33e414997169cfbe408be2b4",
+            "bytes": 200580
+          },
+          {
+            "path": "/mini-apps/signal-arcade/riot-rush/3.0.0/duel-847d2ff626f2.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "Echo confronts Mute Owl in a face-off before the fight.",
+            "caption": "Hear what the keeper of Silent Cathedral has to say.",
+            "sha256": "847d2ff626f2056f478d1b39f33eb0e517e19cbaf0dd11f2bcb3ee719b7dce08",
+            "bytes": 182688
+          },
+          {
+            "path": "/mini-apps/signal-arcade/riot-rush/3.0.0/trials-f342e5c38673.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "Echo’s Records page shows scores, mastery and the Bass Cannon relic weapon.",
+            "caption": "Complete fighter trials to unlock a finisher, a relic and a Prism skin.",
+            "sha256": "f342e5c38673531c6357ada26dff16f609caec5ddcf1a34d31c57baca218a8f2",
+            "bytes": 88566
+          },
+          {
+            "path": "/mini-apps/signal-arcade/riot-rush/3.0.0/effects-b57ff40e8502.webp",
+            "width": 1280,
+            "height": 720,
+            "alt": "The pause menu lists nine status effects with colored icons and combat tips.",
+            "caption": "Check what poison, shock, blindness and other effects do in battle.",
+            "sha256": "b57ff40e850232151604cbd9eede454e1a499ace4a4a2a1197f9962f37cece1b",
+            "bytes": 124100
+          }
         ]
       },
       "cover": {
@@ -7106,6 +7171,13 @@
       "videos": {
         "2.0.0": {
           "path": "/mini-apps/signal-arcade/riot-rush/2.0.0/gameplay-2865cd38816e.mp4",
+          "alt": "Riot Rush gameplay featuring Kumo’s origin, street combos, a co-op Double Rush and a boss showdown.",
+          "caption": "Pick a fighter, chain your attacks and take back the airwaves.",
+          "sha256": "2865cd38816ef8ff34754f0b104766a2617cd8700747e8408e377c2b40b30fbd",
+          "bytes": 8012487
+        },
+        "3.0.0": {
+          "path": "/mini-apps/signal-arcade/riot-rush/3.0.0/gameplay-2865cd38816e.mp4",
           "alt": "Riot Rush gameplay featuring Kumo’s origin, street combos, a co-op Double Rush and a boss showdown.",
           "caption": "Pick a fighter, chain your attacks and take back the airwaves.",
           "sha256": "2865cd38816ef8ff34754f0b104766a2617cd8700747e8408e377c2b40b30fbd",
