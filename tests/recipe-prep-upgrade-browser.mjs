@@ -5,7 +5,7 @@ import { DatabaseSync } from "node:sqlite";
 import { mkdirSync, readFileSync } from "node:fs";
 const output = ".artifacts/upgrade";
 mkdirSync(output, {recursive:true});
-const root = new URL("../apps/cove/recipe-prep/versions/0.3.0/package/", import.meta.url);
+const root = new URL("../apps/cove/recipe-prep/versions/0.4.0/package/", import.meta.url);
 const read = file => readFileSync(new URL(file, root), "utf8");
 const startup = JSON.parse(read("cove-startup.json"));
 const db = new DatabaseSync(":memory:");
@@ -19,6 +19,7 @@ window.cove = {
   supports:()=>true,
   actions:{register:(key,action)=>{actions[key]=action}},
   ui:{
+    openChromeSetup:async()=>{calls.push("pair");return {ok:true}},
     onContextChange:fn=>{notify=fn;fn(context)}, getContext:()=>context,
     confirm:async()=>({confirmed}), reviewContext:()=>calls.push("review"),
     acceptBrowserSelection:id=>calls.push(id)
@@ -82,6 +83,14 @@ try {
   await open();
   await width(1280);
   await shot("recipe");
+  await click("web-guide");
+  await click("ask-pair");
+  assert.equal(await page.evaluate(()=>calls.pop()),"pair");
+  await click("web-guide");
+  await click("ask-demo");
+  assert.match(await page.inputValue("#ingredients"),/180/);
+  assert.equal(db.prepare("SELECT count(*) n FROM entries").get().n,0);
+  await click("cancel");
   await width(320,"dark");
   await shot("recipe-panel");
   await click("more");
@@ -227,16 +236,27 @@ try {
   assert.equal(await page.inputValue("#title"),"Pesto");
   await page.evaluate(()=>{
     confirmed=false;
-    context.browserSelection={id:"fixture",domain:"recipes.test",format:"cove.browser-selection/1",text:"Peel the garlic."};
+    context.browserSelection={id:"fixture",domain:"recipes.test",url:"https://recipes.test/garlic",format:"cove.browser-selection/1",text:"Peel the garlic."};
     notify(context);
   });
   await click("receive");
   assert.equal(await page.inputValue("#source"),suggestedText.text);
-  assert.equal(await page.evaluate(()=>calls.length),1);
+  assert.deepEqual(await page.evaluate(()=>calls.slice(1)),["fixture"]);
   await page.evaluate(()=>confirmed=true);
   await click("receive");
   assert.equal(await page.inputValue("#source"),"Peel the garlic.");
   assert.equal(await page.evaluate(()=>calls.at(-1)),"fixture");
+  await click("extract");
+  await page.fill("#servings","2");
+  await click("save");
+  assert.match(await text("status"),/Recipe saved/);
+  suggestedText = null;
+  await open();
+  assert.equal(await page.inputValue("#original-url"), "https://recipes.test/garlic");
+  await click("edit");
+  await click("forget-url");
+  await click("save");
+  assert.equal(await page.isVisible("#original"),false);
   assert.deepEqual(errors,[]);
   console.log("Recipe Prep browser checks passed.");
 } finally {

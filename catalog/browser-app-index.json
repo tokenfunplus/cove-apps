@@ -5381,6 +5381,86 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "interview-notes",
+        "name": "Interview Notes",
+        "description": "Clip interviews and podcast transcripts from Ask Cove, keep sources and timecodes, and draft notes with traceable quotes and actions.",
+        "version": "0.5.0",
+        "min_host_version": "0.1.0-beta.28",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "files.save",
+          "files.open",
+          "speech.transcribe",
+          "local.segments"
+        ],
+        "actions": [
+          {
+            "name": "entries.recent",
+            "description": "Choose recent interview notes records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "entries.recent",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A bounded excerpt of a reviewed saved entry."
+            }
+          ]
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "suggestFor": [
+            "Organize this interview transcript into research notes.",
+            "Find key quotes from this interview.",
+            "Clip this podcast transcript with its source.",
+            "Append this interview passage to my notes."
+          ],
+          "accepts": [
+            "text/plain"
+          ]
+        },
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Productivity",
+      "artwork": "interview-notes",
+      "features": [
+        "Send a passage from Chrome with Ask Cove. Start a new interview or append it with its timecodes and optional link.",
+        "Practice with a podcast excerpt or transcribe a recording on your Mac.",
+        "Review key points, unanswered questions and commitments alongside the exact words."
+      ],
+      "sections": [
+        "Clip a transcript",
+        "Check quotes",
+        "Review actions"
+      ],
+      "download_url": "/apps/cove/interview-notes/0.5.0.coveapp",
+      "digest": "df9ce16b375b7170d573ef3724574c49ffa1c43fb4525b9ab07216f1991b1e19",
+      "source_digest": "0ae45465aee04fb9d081cc461dd459970688be9bd1500cfd2db3fb3b04110558",
+      "bytes": 76421,
+      "package_blob_path": "mini-app-packages/cove/interview-notes/0.5.0/df9ce16b375b7170d573ef3724574c49ffa1c43fb4525b9ab07216f1991b1e19/0.5.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "japanese-review-book",
         "name": "Japanese Review Book",
         "description": "Turn study material into your own questions, review what is due, and keep your progress on this Mac.",
@@ -8946,6 +9026,85 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "product-image-studio",
+        "name": "Product Image Studio",
+        "description": "Collect product details from Ask Cove, style local photos and draft listings from reviewed facts.",
+        "version": "0.5.0",
+        "min_host_version": "0.1.0-beta.28",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "camera.capture",
+          "chat.attach",
+          "files.save",
+          "images.removeBackground",
+          "images.recognize",
+          "local.cutout"
+        ],
+        "actions": [
+          {
+            "name": "entries.recent",
+            "description": "Choose recent product image studio records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "entries.recent",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A bounded excerpt of a reviewed saved entry."
+            }
+          ]
+        },
+        "views": {
+          "panel": "index.html",
+          "suggestFor": [
+            "Draft a product listing from these details",
+            "Turn product specifications into store copy",
+            "Review SKU measurements and materials",
+            "Prepare product photos for an online store"
+          ],
+          "accepts": [
+            "text/plain"
+          ]
+        },
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Creativity",
+      "artwork": "product-image-studio",
+      "features": [
+        "Collect product details or choose a variant from a web table with Ask Cove in Chrome. Try it with a sample listing.",
+        "Describe a local photo, append a color check and review title suggestions based on verified facts.",
+        "Style a photo on your Mac, compare backgrounds and export three image sizes."
+      ],
+      "sections": [
+        "Collect product details",
+        "Review copy",
+        "Style a photo"
+      ],
+      "download_url": "/apps/cove/product-image-studio/0.5.0.coveapp",
+      "digest": "93dbef28ee5beca16c6868890eb2dd9fda22d210782b8951beeac108f592714c",
+      "source_digest": "2619a12e55e6c3268c3d110df5b45b3559ad0fc1d00073ce78c1a20129eb5262",
+      "bytes": 79892,
+      "package_blob_path": "mini-app-packages/cove/product-image-studio/0.5.0/93dbef28ee5beca16c6868890eb2dd9fda22d210782b8951beeac108f592714c/0.5.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "pull",
         "name": "PULL",
         "description": "Gather related tabs in a temporary window and return them when done. Requires tab management in both Cove and Ask Cove for Chrome.",
@@ -9933,6 +10092,128 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "receipt-ledger",
+        "name": "Receipt Ledger",
+        "description": "Review web orders from Ask Cove, scan receipts, track spending and export filtered expenses.",
+        "version": "0.6.0",
+        "min_host_version": "0.1.0-beta.28",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "files.save",
+          "files.open",
+          "images.extractText",
+          "camera.capture"
+        ],
+        "actions": [
+          {
+            "name": "entries.recent",
+            "description": "Choose recent receipt ledger records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "receipt.add",
+            "description": "Save a reviewed receipt",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "merchant": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "minLength": 1
+                },
+                "date": {
+                  "type": "string",
+                  "maxLength": 10,
+                  "minLength": 1
+                },
+                "amount": {
+                  "type": "string",
+                  "maxLength": 16,
+                  "minLength": 1
+                },
+                "currency": {
+                  "type": "string",
+                  "maxLength": 3,
+                  "minLength": 1
+                },
+                "category": {
+                  "type": "string",
+                  "maxLength": 70
+                },
+                "notes": {
+                  "type": "string",
+                  "maxLength": 600
+                }
+              },
+              "required": [
+                "merchant",
+                "date",
+                "amount",
+                "currency"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "entries.recent",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A bounded excerpt of a reviewed saved entry."
+            }
+          ]
+        },
+        "views": {
+          "panel": "index.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Record an expense from this receipt.",
+            "Log a refund in my receipt ledger.",
+            "Collect online orders from this page.",
+            "Review an order confirmation and its final paid amount."
+          ]
+        },
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Personal finance",
+      "artwork": "receipt-ledger",
+      "features": [
+        "Send a receipt or pick an order table in Chrome with Ask Cove. Try the sample orders before pairing.",
+        "Check charged amounts, refunds and duplicates before you save. Keep source links only when included.",
+        "Scan receipts, view totals by currency and export filtered expenses as CSV."
+      ],
+      "sections": [
+        "Collect web orders",
+        "Review refunds",
+        "Monthly spending"
+      ],
+      "download_url": "/apps/cove/receipt-ledger/0.6.0.coveapp",
+      "digest": "f345f6dd8224f3ab07d2e7e390d0767906a82e02806916a233722d66b92593b0",
+      "source_digest": "893fa732983a564365fea95d1789d0c59c7e0977b7be2442e9f3b21c97c600e5",
+      "bytes": 85017,
+      "package_blob_path": "mini-app-packages/cove/receipt-ledger/0.6.0/f345f6dd8224f3ab07d2e7e390d0767906a82e02806916a233722d66b92593b0/0.6.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "recipe-prep",
         "name": "Recipe Prep",
         "description": "Scale recipes, combine shopping lists, and hear the cooking step you select.",
@@ -10123,6 +10404,83 @@
       "source_digest": "bbeb88d4f18ebde9cad049b291bcc7fcbc38b840336216db1d91c70d4f6f86d0",
       "bytes": 71776,
       "package_blob_path": "mini-app-packages/cove/recipe-prep/0.3.0/9395ceb1de675a1270cfd69002b8b768f6be08fa9c75b5dca04c61e175f2f3dd/0.3.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "recipe-prep",
+        "name": "Recipe Prep",
+        "description": "Clip recipes from Chrome with Ask Cove, scale ingredients and plan meals with shopping lists and step timers.",
+        "version": "0.4.0",
+        "min_host_version": "0.1.0-beta.29",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "files.save",
+          "files.open",
+          "speech.speak",
+          "web.readPage"
+        ],
+        "actions": [
+          {
+            "name": "entries.recent",
+            "description": "Choose recent recipe prep records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "entries.recent",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A bounded excerpt of a reviewed saved entry."
+            }
+          ]
+        },
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ],
+        "views": {
+          "panel": "index.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Save ingredients and instructions from a recipe page.",
+            "Combine these ingredients into a shopping list.",
+            "Walk me through the recipe one step at a time."
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Lifestyle",
+      "artwork": "recipe-prep",
+      "features": [
+        "Clip recipe text from Chrome with Ask Cove and keep the source link when you choose to include it.",
+        "Check quantities, scale each recipe and combine your weekly shopping list.",
+        "Practice with a sample recipe, then cook with visual timers and optional step narration."
+      ],
+      "sections": [
+        "Clip a recipe",
+        "Plan meals",
+        "Cook step by step"
+      ],
+      "download_url": "/apps/cove/recipe-prep/0.4.0.coveapp",
+      "digest": "d170d20fc66d6e8bd0fc1e3edf22b2a4e0773be80dcb06754d4898a4ffa147fa",
+      "source_digest": "7de9961c69154127b4331678624ba6278a5001b1e42c8a5ccb633c4fb2a497e7",
+      "bytes": 76603,
+      "package_blob_path": "mini-app-packages/cove/recipe-prep/0.4.0/d170d20fc66d6e8bd0fc1e3edf22b2a4e0773be80dcb06754d4898a4ffa147fa/0.4.0.coveapp"
     },
     {
       "manifest": {

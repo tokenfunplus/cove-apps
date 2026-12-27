@@ -17,11 +17,11 @@ await mkdir(output, { recursive: true });
 const home = await mkdtemp(join(tmpdir(), "workflow-upgrades-"));
 const env = { ...process.env, COVE_DATA_DIR: home, COVE_INSECURE_FILE_SECRET_STORE: "1" };
 const cases = [
-  ["receipt-ledger", "0.3.0", "0.5.0", {merchant:"Orchard Market", date:"2026-10-16", currency:"USD", amount:"36.40", category:"Groceries"}],
+  ["receipt-ledger", "0.3.0", "0.6.0", {merchant:"Orchard Market", date:"2026-10-16", currency:"USD", amount:"36.40", category:"Groceries"}],
   ["rowfold", "0.11.0", "0.12.0", {title:"Autumn book fair"}],
-  ["recipe-prep", "0.1.1", "0.3.0", {title:"Garden salad", ingredients:"Cucumber | 1 | piece", steps:"Slice and serve."}],
-  ["product-image-studio", "0.1.1", "0.4.0", {title:"Amber bottle", facts:"Made of glass."}],
-  ["interview-notes", "0.1.1", "0.4.0", {title:"Bakers", transcript:"We start at dawn.", notes:"Morning shift."}],
+  ["recipe-prep", "0.1.1", "0.4.0", {title:"Garden salad", ingredients:"Cucumber | 1 | piece", steps:"Slice and serve."}],
+  ["product-image-studio", "0.1.1", "0.5.0", {title:"Amber bottle", facts:"Made of glass."}],
+  ["interview-notes", "0.1.1", "0.5.0", {title:"Bakers", transcript:"We start at dawn.", notes:"Morning shift."}],
 ];
 let child, browser, origin, session, csrf, frame, step, errorCount = 0;
 async function api(path, payload) {

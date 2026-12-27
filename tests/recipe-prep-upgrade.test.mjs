@@ -4,7 +4,7 @@ import test from "node:test";
 import {
   displayIngredient, ingredientKey, ingredientLines, listText, portions, recipeText,
   shoppingList, suggestedRecipe, updateList,
-} from "../apps/cove/recipe-prep/versions/0.3.0/package/recipe-rules.js";
+} from "../apps/cove/recipe-prep/versions/0.4.0/package/recipe-rules.js";
 
 const first = {
   title: "Flatbread", servings: 2, steps: ["Mix.", "Bake."],
@@ -51,7 +51,7 @@ test("model suggestions preserve unknown quantities and cannot silently drop mal
 test("phone startup keeps the historical recipe schema and appends shopping, planning and cooking migrations", () => {
   const root = new URL("../apps/cove/recipe-prep/versions/", import.meta.url);
   const old = readFileSync(new URL("0.1.1/package/kit.js",root),"utf8");
-  const {steps} = JSON.parse(readFileSync(new URL("0.3.0/package/cove-startup.json",root),"utf8"));
+  const {steps} = JSON.parse(readFileSync(new URL("0.4.0/package/cove-startup.json",root),"utf8"));
   const historical = [...old.matchAll(/\{ sql: "(CREATE [^"]+)" \}/g)].map(([,sql]) => ({sql}));
   assert.equal(historical.length,2);
   assert.deepEqual(steps[0],historical);
@@ -62,7 +62,7 @@ test("phone startup keeps the historical recipe schema and appends shopping, pla
 });
 
 test("single model objects survive framing and common measurement formats", async () => {
-  const {parseObject} = await import("../apps/cove/recipe-prep/versions/0.3.0/package/kit.js");
+  const {parseObject} = await import("../apps/cove/recipe-prep/versions/0.4.0/package/kit.js");
   const response = {
     title: "Porridge", servings: "2", ingredients: [
       {name:"Oats",quantity:"1/2 cup",unit:""},
@@ -138,7 +138,7 @@ test("a measured name in prose restores a dropped unit but avoids ambiguous matc
 });
 
 test("meal plans use local Monday weeks and combine servings by recipe identity", async () => {
-  const { localDay, weekDates, mealTotals } = await import("../apps/cove/recipe-prep/versions/0.3.0/package/week.js");
+  const { localDay, weekDates, mealTotals } = await import("../apps/cove/recipe-prep/versions/0.4.0/package/week.js");
   const sunday = new Date(2027, 0, 3, 23, 58);
   assert.deepEqual(weekDates(sunday).map(localDay),[
     "2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03",
@@ -149,7 +149,7 @@ test("meal plans use local Monday weeks and combine servings by recipe identity"
 });
 
 test("suggest only an unambiguous duration and show accurate remaining time", async () => {
-  const { suggestedSeconds, timerDuration, timerLabel } = await import("../apps/cove/recipe-prep/versions/0.3.0/package/kitchen.js");
+  const { suggestedSeconds, timerDuration, timerLabel } = await import("../apps/cove/recipe-prep/versions/0.4.0/package/kitchen.js");
   assert.equal(suggestedSeconds("Bake for 12 minutes."),720);
   assert.equal(suggestedSeconds("Chill for 1 hour."),3600);
   assert.equal(suggestedSeconds("Fold for 20 seconds."),20);
@@ -167,9 +167,21 @@ test("suggest only an unambiguous duration and show accurate remaining time", as
 });
 
 test("step references use whole words and avoid ambiguous short names", async () => {
-  const { mentioned } = await import("../apps/cove/recipe-prep/versions/0.3.0/package/kitchen.js");
+  const { mentioned } = await import("../apps/cove/recipe-prep/versions/0.4.0/package/kitchen.js");
   const food = ingredientLines("Olive oil\nSesame oil\nFresh basil\nWater\n\u9e21\u86cb");
   assert.deepEqual(mentioned(food,"Use oil for the watermelon. Add basil."),[food[2]]);
   assert.deepEqual(mentioned(food,"Warm the sesame oil."),[food[1]]);
   assert.deepEqual(mentioned(food,"\u52a0\u5165\u9e21\u86cb"),[food[4]]);
+});
+
+
+test("web sources retain only the reviewed page and never include credentials or tracking", async () => {
+  const {sourceLink,practiceSource} = await import("../apps/cove/recipe-prep/versions/0.4.0/package/web-recipe.js");
+  assert.equal(sourceLink("https://kitchen.example/pasta?tracking=123#steps"),"https://kitchen.example/pasta");
+  for (const raw of [undefined,"","file:///tmp/input","https://me@site.test/","data:text/plain,hi"]) {
+    assert.equal(sourceLink(raw),"");
+  }
+  const preview = suggestedRecipe(null,practiceSource);
+  assert.equal(preview.ingredients.length,4);
+  assert.equal(preview.steps.length,3);
 });
