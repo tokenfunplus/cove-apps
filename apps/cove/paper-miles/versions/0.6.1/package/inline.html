@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper Miles postcards</title>
+  <link rel="stylesheet" href="cove-controls.css">
+  <script src="/cove-sdk.js"></script>
+  <script type="module" src="inline.js"></script>
+  <style>
+    * { box-sizing: border-box }
+    [hidden] { display: none !important }
+    :root { --ink: #133d57; --paper: #fff5df; --book: Baskerville, Georgia, serif; --grain: var(--paper) url("art/pulp.webp") }
+    body { margin: 0; background: var(--cove-bg, #faf6ed); color: var(--cove-text, var(--ink)); font: 14px system-ui }
+    main { padding: 9px; margin: auto; max-width: 640px; overflow-wrap: anywhere }
+    #card { perspective: 1150px }
+    .sheet { position: relative; transform-style: preserve-3d; transition: transform .45s cubic-bezier(.23,.7,.33,1) }
+    .face {
+      color: var(--ink); font: 17px/1.45 Georgia, serif; background: linear-gradient(#fff5df66, #fff5df66), var(--paper) url("art/pulp.webp");
+      border: 1px solid #d6c2a0; border-radius: 5px; backface-visibility: hidden;
+      box-shadow: 0 2px #e5d2ae, 0 5px 9px #45280922, inset 0 0 9px #b8937144;
+    }
+    .front { padding: 7px; text-align: center }
+    .picture { height: clamp(112px, 39vw, 223px); overflow: hidden; border-radius: 2px; background: #badddf url("art/shore.webp") center / cover }
+    .picture > * { width: 100%; height: 100%; object-fit: cover; display: block }
+    h1 { margin: 12px 0 1px; font: italic 600 clamp(24px, 6vw, 35px)/1.08 Baskerville, Georgia, serif }
+    .front h1, #caption { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+    #caption { font: italic 17px/1.35 "Bradley Hand", Georgia, serif; padding-inline: 5px }
+    .detail { color: #72523c; margin: 6px 0; font: 13px/1.45 system-ui; letter-spacing: .02em }
+    .front .detail { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+    .back {
+      position: absolute; inset: 0; transform: rotateY(180deg); padding: 16px; overflow-y: auto;
+      background:
+        linear-gradient(transparent, var(--paper) 75%) bottom/100% 35px no-repeat local,
+        radial-gradient(farthest-side at 50% 100%, #613d2144, transparent) bottom/100% 13px no-repeat,
+        var(--paper);
+    }
+    .back h2 { margin: 0; font-size: 23px; font-style: italic; line-height: 1.18 }
+    #story { white-space: pre-wrap; margin: 12px 0 4px; line-height: 27px;
+      background: repeating-linear-gradient(transparent 0 26px,#a7b8be66 26px 27px) }
+    .turned .sheet { transform: rotateY(180deg) }
+    nav, #pager { display: flex; align-items: center; flex-wrap: wrap; gap: 6px }
+    nav { margin-top: 13px; justify-content: space-between }
+    button {
+      min-width: 36px; min-height: 36px; font: 600 13px/1.3 system-ui; color: inherit;
+      border-radius: 6px; background: var(--cove-surface, #fffbf4); border: 1px solid var(--cove-border, #d7c4a4);
+      padding: 6px; cursor: pointer;
+    }
+    button:hover { filter: brightness(.94) }
+    button:disabled { cursor: default; opacity: .55 }
+    :focus-visible { outline: 3px solid var(--cove-accent, #1a77b5); outline-offset: 2px }
+    #flip { background: #a82722; border-color: #8d241e; color: #fff7e1; padding-inline: 14px; box-shadow: inset 0 1px #ffebe66b, 0 2px #671612 }
+    #pager button { font: 21px/1 Georgia, serif }
+    #position { font: 15px Georgia, serif; font-variant-numeric: tabular-nums }
+    .tools { margin-top: 7px; display:flex; align-items:center; justify-content:flex-end; gap:6px; flex-wrap:wrap }
+    #open { margin-right:auto; border: none; background: transparent; text-decoration: underline; text-underline-offset: 3px }
+    [data-action=toggle-language] { font-weight: 500; font-size: 12px; border-radius: 4px; padding-inline: 9px }
+    :lang(zh) .face { font-family: "Songti SC","STSong","Noto Serif CJK SC",serif }
+    :lang(zh) :is(h1,h2,#caption) { font-family: "Kaiti SC","STKaiti","Songti SC",serif; font-style: normal; line-height: 1.3 }
+    :lang(ja) .face { font-family: "Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif }
+    :lang(ko) .face { font-family: "AppleMyungjo","Batang","Noto Serif CJK KR",serif; word-break: keep-all }
+    :is(:lang(ja),:lang(ko)) :is(h1,h2,#caption) { font-family: inherit; font-style: normal; line-height: 1.3 }
+    :is(:lang(zh),:lang(ja),:lang(ko)) #story { line-break: strict }
+    @media (max-width:360px) {
+      #open { min-width: 0; padding-inline: 2px }
+      #flip { padding-inline: 9px }
+      .tools, #pager { gap: 4px }
+    }
+    #status { margin: 10px 0; text-align: center }
+    #status:empty { display: none }
+    @media (prefers-reduced-motion: reduce) { .sheet { transition: none } }
+  </style>
+  <link rel="stylesheet" href="language.css">
+</head>
+<body>
+<main>
+  <section id="card" aria-label="Saved postcard" hidden>
+    <div class="sheet">
+      <div class="face front">
+        <div class="picture" aria-hidden="true">
+          <img alt="" hidden>
+        </div>
+        <h1 id="place" dir="auto"></h1>
+        <div id="caption" dir="auto"></div>
+        <div class="detail" dir="auto"></div>
+      </div>
+      <article class="face back" aria-label="Travel note" inert tabindex="0">
+        <h2 id="title" dir="auto"></h2>
+        <div id="line" dir="auto"></div>
+        <div class="detail" dir="auto"></div>
+        <p id="story" dir="auto"></p>
+      </article>
+    </div>
+    <nav aria-label="Postcard controls">
+      <button id="flip" type="button">Read note</button>
+      <div id="pager">
+        <button id="prev" type="button" aria-label="Previous postcard">←</button>
+        <span id="position" aria-live="polite" aria-atomic="true"></span>
+        <button id="next" type="button" aria-label="Next postcard">→</button>
+      </div>
+    </nav>
+  </section>
+  <div class="tools">
+    <button id="open" type="button" hidden></button>
+    <button type="button" data-action="toggle-language" lang="en">English</button>
+  </div>
+  <p role="status" id="status">Opening the postcard…</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "format": "cove.startup/1",
+  "steps": [
+    [
+      {
+        "sql": "CREATE TABLE kits(id TEXT PRIMARY KEY, name TEXT NOT NULL, items TEXT NOT NULL, packed INTEGER NOT NULL, total INTEGER NOT NULL, rev INTEGER NOT NULL, touched INTEGER NOT NULL)"
+      },
+      {
+        "sql": "INSERT INTO kits(id,name,items,packed,total,rev,touched) VALUES (?,?,?,?,?,?,?)",
+        "params": [
+          "kyoto",
+          "Kyoto",
+          "[{\"name\":\"Suitcase\",\"art\":\"case\",\"qty\":1,\"done\":1},{\"name\":\"Camera\",\"art\":\"camera\",\"qty\":1,\"done\":1},{\"name\":\"Passport\",\"art\":\"passport\",\"qty\":1,\"done\":1},{\"name\":\"Headphones\",\"art\":\"phones\",\"qty\":1,\"done\":1},{\"name\":\"Sunglasses\",\"art\":\"shades\",\"qty\":1,\"done\":1},{\"name\":\"Charger\",\"art\":\"charger\",\"qty\":1,\"done\":0}]",
+          5,
+          6,
+          1,
+          0
+        ]
+      }
+    ],
+    [
+      {
+        "sql": "ALTER TABLE kits ADD COLUMN plan TEXT NOT NULL DEFAULT '{}'"
+      },
+      {
+        "sql": "CREATE TABLE deliveries(id TEXT PRIMARY KEY, decision TEXT NOT NULL)"
+      }
+    ],
+    [
+      {
+        "sql": "CREATE TABLE preferences(id INTEGER PRIMARY KEY, language TEXT NOT NULL)"
+      },
+      {
+        "sql": "INSERT INTO preferences(id,language) VALUES (1,'en')"
+      }
+    ]
+  ]
+}

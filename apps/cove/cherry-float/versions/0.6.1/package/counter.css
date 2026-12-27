@@ -1,0 +1,151 @@
+/* Brass language key and a paper selector shared by the three Cove surfaces. */
+.language {
+  display:inline-flex;justify-content:center;align-items:center;min-width:73px;min-height:33px;
+  border:3px double #944217;border-radius:32% / 50%;padding:.36em .7em;
+  color:#481608;background:linear-gradient(#fff4cd,#f1bc64 47%,#cb8437 52%,#ffe6a2);
+  font:bold clamp(14px,1.17vw,19px)/1.15 "Songti SC",Georgia,serif;
+  text-shadow:0 1px #fff1ce;box-shadow:inset 0 1px 2px #fff3c3,0 2px #5d250c,0 3px #c38842,1px 5px 6px #1f080b8c;
+  white-space:nowrap;z-index:5
+}
+.room>.language {position:absolute;bottom:12%;left:8%;width:23%;font-size:clamp(14px,2.8cqw,20px)}
+.language:hover {filter:brightness(1.12)}
+.language:active{transform:translateY(1px)}
+header>.language {margin-left:auto;flex:none}
+#book>header>div{min-width:0;overflow-wrap:anywhere}
+.receipt-inline .language {font-size:13px;padding:5px 7px;min-height:29px}
+@media(max-width:680px),(max-aspect-ratio:4/5){
+ .room>.language {left:3.2%;width:26%;bottom:6%;padding:4px;min-width:65px;font-size:13px}
+}
+@media(max-width:530px){
+ #book:not([data-scene])>header {padding:11px 10px 13px 14px;gap:6px}
+ #book:not([data-scene])>header h1 {font-size:clamp(24px,7.6vw,33px);line-height:1}
+ #book:not([data-scene]) #kicker {font-size:9px;line-height:1.3;display:block;margin-bottom:4px}
+ #book>header>.language {font-size:13px;padding:4px 6px;min-width:65px}
+ #book>header>#close {width:32px;height:32px;flex-shrink:0}
+}
+:lang(zh-CN) {
+  --script:"Kaiti SC","STKaiti","Songti SC","Noto Serif CJK SC",serif;
+  --serif:"Songti SC","Noto Serif CJK SC","PingFang SC",serif
+}
+html:is([lang=zh-CN],[lang=ja],[lang=ko]) :is(h1,h2,.hand,.name-tag,.intro,.subhead,.action,nav button,.shelf-button,.choice,.door button,.letter,.link,.aside,.label){
+  font-style:normal;letter-spacing:0;line-height:1.3
+}
+html:is([lang=zh-CN],[lang=ja],[lang=ko]) #book:not([data-scene]) h1 {font-size:clamp(23px,3.2vw,38px)}
+html:is([lang=zh-CN],[lang=ja],[lang=ko]) #book:not([data-scene]) #pages .edit input{font-size:21px}
+html:is([lang=zh-CN],[lang=ja],[lang=ko]) #book[data-scene] .hand {line-height:1.38;font-size:clamp(18px,2.2vw,31px)}
+html:is([lang=zh-CN],[lang=ja],[lang=ko]) #book .vignette strong,html:is([lang=zh-CN],[lang=ja],[lang=ko]) #book .card strong{font-size:clamp(18px,2vw,25px)}
+html:is([lang=zh-CN],[lang=ja],[lang=ko]) .case-foot,html:is([lang=zh-CN],[lang=ja],[lang=ko]) .shift-foot {line-height:1.4}
+html:is([lang=zh-CN],[lang=ja],[lang=ko]) #nameplate.original {background-image:url(art/plate.png)}
+html:is([lang=zh-CN],[lang=ja],[lang=ko]) #nameplate.original span {visibility:visible}
+html:is([lang=zh-CN],[lang=ja],[lang=ko]) #nameplate span {font-size:74%!important}
+html:is([lang=zh-CN],[lang=ja],[lang=ko]) .cabinet [role=group]:before{
+  content:var(--syrup-sign,"糖浆");position:absolute;display:grid;place-items:center;left:34%;width:38%;height:7%;top:7.5%;
+  background:url(art/plate.png) center/100% 100%;color:#3a1404;font:bold 4cqw/1 var(--script);text-shadow:0 1px #ffeaab
+}
+html:is([lang=zh-CN],[lang=ja],[lang=ko]) .cabinet [role=group]+[role=group]:before{content:var(--top-sign,"配料");top:47.3%}
+html:is([lang=zh-CN],[lang=ja],[lang=ko]) #serve:before{
+  content:var(--serve-sign,"出杯");position:absolute;inset:13% 9% 20%;border-radius:50%;display:grid;place-items:center;
+  color:#fff0be;font:bold 8cqw/1 var(--script);background:linear-gradient(#a90f0d,#820508 57%,#990e10);
+  text-shadow:0 2px 3px #360402,0 1px #ffd096;box-shadow:inset 0 3px 4px #ffd08842
+}
+@media(max-width:560px){
+ html:is([lang=zh-CN],[lang=ja],[lang=ko]) .cabinet [role=group]:before{font-size:4.6cqw}
+ html:is([lang=zh-CN],[lang=ja],[lang=ko]) .door button{font-size:clamp(13px,4.4cqw,19px)}
+ html:is([lang=zh-CN],[lang=ja],[lang=ko]) .pastry .name-tag{font-size:clamp(12px,3.6vw,18px)}
+ html:is([lang=zh-CN],[lang=ja],[lang=ko]) .radio span{white-space:nowrap}
+ html:is([lang=zh-CN],[lang=ja],[lang=ko]) #book[data-scene] h1{font-size:clamp(20px,6vw,28px)}
+}
+select[hidden]{display:none!important}
+.order-choice {
+  display:flex;align-items:center;justify-content:space-between;text-align:left;
+  margin:6px auto 8px;width:100%;min-height:41px;padding:8px 11px;gap:6px;border-radius:6px;overflow-wrap:anywhere;
+  font:italic bold 16px/1.2 var(--serif);background:linear-gradient(#fff7d9,#ffe5ac 64%,#edbc76);
+  color:#55200e;border:1px solid #ae6a2c;box-shadow:inset 0 0 0 1px #fff8cf,0 2px 1px #86431a;text-shadow:0 1px #fff3c7
+}
+.order-choice:after{content:"";flex:none;border:6px solid transparent;border-top-color:#7f1d0d;transform:translateY(3px)}
+#choices{width:min(390px,90vw);margin:auto;max-height:min(86dvh,680px);background:#461906 url(art/wood.png) center/50% auto;
+  padding:8px;gap:8px;border:4px ridge #cd893b;box-shadow:0 0 0 3px #3d1706,0 0 0 5px #efb863,0 20px 45px #1204049c}
+#choices::backdrop{background:#26080186;backdrop-filter:blur(2px)}
+#choices h2 {margin:0;padding:12px 8px;border-radius:12px 12px 2px 2px;
+  color:#fff0c9;background:linear-gradient(#a32714,#5c050a);text-shadow:0 2px #3a0c08;
+  font:bold 28px/1.1 var(--script);text-align:center;box-shadow:inset 0 0 0 1px #ffbd60;text-transform:capitalize}
+#choices [role=listbox]{overflow:auto;min-height:0;background:linear-gradient(90deg,#edc992,#fff1cc 5%,#fff8df 75%,#f8d99d);
+  overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#964620 #ebc689;scroll-padding:4px}
+#choices [role=option]{display:flex;gap:14px;min-height:45px;width:100%;align-items:center;padding:10px 15px;
+  font:italic bold 17px/1.2 var(--serif);color:#581d0a;border-bottom:1px dashed #b1783e;overflow-wrap:anywhere;text-align:left}
+#choices [role=option]:before{content:"";width:25px;flex:none;height:22px;background:url(art/switch.png) center/contain no-repeat}
+#choices [role=option][aria-selected=true]{color:#93171a;background:#f3bf5940}
+#choices [role=option][aria-selected=true]:before{background-image:url(art/lit.png);filter:drop-shadow(0 0 4px #c56d0d)}
+#choices [role=option]:hover{background:#ffe3a3}
+#choices .picker-cancel{font:italic bold 17px var(--serif);padding:7px;min-height:39px;
+  border:2px outset #fee1a1;border-radius:30px;background:linear-gradient(#ffeecc,#eeb060);color:#6a1f09}
+#choices button:focus-visible,.order-choice:focus-visible,.language:focus-visible {outline:3px solid #8d1c14;outline-offset:-4px;filter:brightness(1.06)}
+#choices button:active,.order-choice:active{filter:brightness(.93)}
+:root[data-cove-theme=dark] #choices [role=listbox],:root[data-cove-theme=dark] .receipt-inline main{filter:brightness(.9)}
+:root[data-cove-theme=dark] #scene{filter:brightness(.89) saturate(1.05)}
+:root[data-cove-theme=dark] #book[data-scene] .tear-sheet{background-color:#efdcae;filter:brightness(.91)}
+@media(max-width:380px){
+  .order-choice {font-size:14px;padding:7px 5px}
+  .recipe-fields{gap:7px}
+  #book[data-page=match] #pages .recipe-fields label {min-width:0}
+  .receipt-inline .countermark{font-size:22px}
+  .receipt-inline .ticket-head .mini{width:28px}
+  .receipt-inline main{padding:8px}
+}
+@media(max-height:380px){
+  #choices{max-height:94dvh;gap:4px;padding:4px}
+  #choices h2{font-size:19px;padding-block:5px}
+}
+#nameplate i{
+  display:grid;place-items:center;position:absolute;right:5%;top:45%;transform:translateY(-50%);
+  width:11%;aspect-ratio:1;border-radius:50%;border:1px solid #763211;
+  background:linear-gradient(#b22e14,#5c0904);color:#ffe5a7;font:bold .85em/.75 Georgia,serif;
+  box-shadow:0 1px #ffe6b0;text-shadow:0 1px #290a00
+}
+#book[data-page=kitchen] #pages .guide {text-align:center;padding:13px 6% 24px}
+.guide .glass-model {
+  box-shadow:0 1px 2px 1px #44150791,inset 0 1px 8px #230b03;
+  background:linear-gradient(0deg,#42120080,transparent 60%),url(art/wood.png) center/cover;
+  border:4px double #ffcb78;border-radius:40% 40% 6px 6px;
+  display:grid;place-items:center;margin:4px auto 14px;width:52%;max-width:255px
+}
+.guide .glass-model .mini{height:clamp(130px,26dvh,260px);width:auto}
+.guide .hand{font:italic bold clamp(18px,1.73vw,25px)/1.32 var(--serif);margin-bottom:0}
+.guide-stamps {display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:9px}
+.guide-stamps b{font:700 15px/24px var(--serif);color:#76330e;border:1px solid #bb8244;border-radius:50%;width:26px}
+.guide-stamps b.current{background:#f5b743;box-shadow:inset 0 1px 3px #9a3809}
+.guide-stamps b.complete{background:#7b110d;color:#ffdf94}
+body[data-surface=panel] #book[data-page=ticket] .foot {flex-direction:column-reverse;align-items:stretch}
+body[data-surface=panel] #book[data-page=ticket] .foot button:not(.primary){min-height:29px!important;padding:3px 7px!important}
+
+.language:after{content:'';margin-inline-start:.32em;border:4px solid transparent;border-top-color:currentColor;transform:translateY(2px)}
+:lang(ja){
+  --script:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  --serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif
+}
+:lang(ko){
+  --script:"AppleMyungjo","Batang","Noto Serif KR",serif;
+  --serif:"AppleMyungjo","Batang","Noto Serif KR",serif
+}
+html[lang=ja]{--syrup-sign:"シロップ";--top-sign:"トッピング";--serve-sign:"提供"}
+html[lang=ko]{--syrup-sign:"시럽";--top-sign:"토핑";--serve-sign:"서빙"}
+html[lang=ko] :is(button,h1,h2,.hand,.aside,.intro){word-break:keep-all;overflow-wrap:anywhere}
+html:is([lang=ja],[lang=ko]) :is(.name-tag,.picker,.hand,.intro,.order-choice,.action,.vignette,.shelf-button,.eyebrow,.countermark){letter-spacing:0;font-style:normal}
+html:is([lang=ja],[lang=ko]) .picker span{font-size:.9em}
+html:is([lang=ja],[lang=ko]) .guest .name-tag span{line-height:1.25}
+#choices button[lang]{font-family:var(--serif);font-style:normal}
+@media(max-width:530px){
+  #book>header>.language,.room>.language{font-size:12px}
+  html:is([lang=ja],[lang=ko]) #book:not([data-scene]) #heading{font-size:clamp(18px,5.6vw,25px)}
+  html:is([lang=ja],[lang=ko]) #book .tabs .choice{font-size:clamp(12px,3.6vw,17px);padding-inline:3px}
+  html:is([lang=ja],[lang=ko]) #book .recipe-fields .order-choice{font-size:13px}
+  html:is([lang=ja],[lang=ko]) #book #pages .foot button{font-size:13px}
+  html:is([lang=ja],[lang=ko]) #book .vignette strong{font-size:17px}
+  html:is([lang=ja],[lang=ko]) #book[data-scene] .hand{font-size:17px}
+  html:is([lang=ja],[lang=ko]) .guest .name-tag span{font-size:12px}
+  html:is([lang=ja],[lang=ko]) .picker span{font-size:clamp(11px,3.2vw,16px)}
+}
+/* Keep the longer Japanese blue citrus label inside the right pane of glass. */
+@media(max-width:420px){
+  html[lang=ja] .slot[data-syrup=blue]:after{left:6%;max-width:47cqw;white-space:normal}
+}

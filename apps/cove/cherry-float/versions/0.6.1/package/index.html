@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cherry Float</title>
+  <link rel="stylesheet" href="cove-controls.css">
+  <script defer src="cove-controls.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="scenes.css">
+  <link rel="stylesheet" href="stationery.css">
+  <link rel="stylesheet" href="counter.css">
+  <script src="/cove-sdk.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main id="workshop" aria-label="Cherry Float">
+    <div id="scene">
+      <section class="room" aria-label="Your float">
+        <button id="language" class="language" data-action="toggle-language" type="button" lang="en">English</button>
+        <div class="cafe">
+          <div class="door"><button id="shop">Open shop</button><button id="desserts">Desserts</button></div>
+          <button type="button" class="radio" data-music-toggle aria-pressed="false" aria-label="Music"><i aria-hidden="true"></i><span>Music <small>Off</small></span></button>
+          <div class="glass">
+            <canvas id="drink" width="350" height="850" role="img" aria-label="Melon soda"></canvas>
+            <div id="bubbles" aria-hidden="true"></div>
+          </div>
+          <button id="nameplate" class="part original" aria-label="View recipe" title="View recipe"><span></span><i aria-hidden="true">›</i></button>
+        </div>
+      </section>
+      <section class="cabinet" aria-label="Ingredient cabinet">
+        <div role="group" aria-label="Choose a syrup">
+          <button class="slot bottle" data-syrup="orange" aria-label="Orange syrup" style="--x:155;--pin:79"><img src="art/orange.png" alt=""><i></i></button>
+          <button class="slot bottle" data-syrup="melon" aria-label="Melon syrup" style="--x:355;--pin:81"><img src="art/green.png" alt=""><i></i></button>
+          <button class="slot bottle" data-syrup="blue" aria-label="Blue citrus syrup" style="--x:556;--pin:86"><img src="art/blue.png" alt=""><i></i></button>
+        </div>
+        <div role="group" aria-label="Add or remove toppings">
+          <button class="slot treat" data-top="cream" aria-label="Whipped cream" style="--x:114"><img src="art/cream.png" alt=""><i></i></button>
+          <button class="slot treat" data-top="cherry" aria-label="Cherry" style="--x:334"><img src="art/fruit.png" alt=""><i></i></button>
+          <button class="slot treat" data-top="wafer" aria-label="Wafer" style="--x:554"><img src="art/biscuit.png" alt=""><i></i></button>
+        </div>
+        <button class="part" id="reset" aria-label="Reset to melon soda" title="Reset to melon soda"></button>
+        <button class="part" id="serve" aria-label="Serve"></button>
+      </section>
+    </div>
+    <nav aria-label="Float workshop">
+      <button id="menu"><svg viewBox="0 0 24 24"><path d="M12 6c-2-2-7-2-10-1v14c3-1 8-1 10 1 2-2 7-2 10-1V5c-3-1-8-1-10 1v14M5 9h4m-4 4h4m6-4h4m-4 4h4"/></svg>Menu</button>
+      <button id="base" class="picker"><small>Base</small><span>Soda</span></button>
+      <button id="scoop" class="picker"><small>Scoop</small><span>Vanilla</span></button>
+      <button id="match"><svg viewBox="0 0 24 24"><path d="M9 4c0 5 3 8 7 8-5 1-7 4-7 9-1-5-3-8-8-9 5 0 7-3 8-8ZM18 2v6m-3-3h6m-2 10v6m-3-3h6"/></svg>Match</button>
+      <button id="saved"><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 7c5-7 15-3 9 5Z"/></svg>Favorites</button>
+    </nav>
+  </main>
+  <p id="notice" role="status" hidden></p>
+  <dialog id="book" aria-labelledby="heading">
+    <header><div><small id="kicker"></small><h1 id="heading"></h1></div><button class="round" id="close" aria-label="Close">×</button></header>
+    <div id="pages"></div>
+  </dialog>
+</body>
+</html>

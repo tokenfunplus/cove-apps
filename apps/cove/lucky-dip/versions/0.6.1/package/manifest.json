@@ -1,0 +1,66 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "lucky-dip",
+  "name": "Lucky Dip",
+  "version": "0.6.1",
+  "min_host_version": "0.1.0-beta.27",
+  "description": "Turn web or Chat lists into weighted draws. Filter for group preferences, vote, play a knockout, spin an outing and share the winning ticket with Chat.",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "chat.attach",
+    "ai.generate"
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "accepts": [
+      "text/plain"
+    ],
+    "suggestFor": [
+      "Turn these restaurants into a random draw.",
+      "Split these people into random teams.",
+      "Run a knockout between these options.",
+      "Pick activities for our day trip."
+    ]
+  },
+  "actions": [
+    {
+      "name": "draws.list",
+      "description": "Review saved picks, itineraries, tournament winners or team assignments.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "draws.list",
+    "fields": [
+      {
+        "name": "set",
+        "description": "Name of the option set, distinct from the selected result."
+      },
+      {
+        "name": "result",
+        "description": "Exact random selection, team assignment, three-stop plan or winner. Answer from this result."
+      },
+      {
+        "name": "drawn",
+        "description": "Time of the draw in UTC."
+      }
+    ]
+  },
+  "accepts": [
+    {
+      "type": "cove.browser-selection/1"
+    },
+    {
+      "type": "cove.browser-table/1"
+    }
+  ]
+}

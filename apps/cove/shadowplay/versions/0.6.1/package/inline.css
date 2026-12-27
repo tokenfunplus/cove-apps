@@ -1,0 +1,51 @@
+/* The host caps a saved performance at 600px. Keep both selectors on the
+   stamp row so the playback controls stay inside the paper frame. */
+.inline article.paper {
+  display: grid;
+  grid-template-columns: 46px 116px minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: center;
+}
+.inline article.paper::before {
+  margin: 0;
+  float: none;
+}
+.inline article.paper > :is(#stage, #reading, .toolbar, #message) {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.inline .paper #stage {
+  max-width: 680px;
+  margin-inline: auto;
+}
+.inline .paper #reading {
+  min-height: 2.8em;
+  max-height: 4.2em;
+}
+.inline .paper #message {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 470px) {
+  .inline article.paper {
+    padding: 8px;
+    grid-template-columns: 110px minmax(0, 1fr);
+    column-gap: 5px;
+  }
+  .inline article.paper::before {
+    display: none;
+  }
+  .inline .paper #stage {
+    margin-block: 5px;
+  }
+  .inline .paper .toolbar {
+    margin-top: 6px;
+  }
+  .inline .paper .toolbar button {
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 350px) {
+  .inline .paper #stage {
+    max-width: 250px;
+  }
+}

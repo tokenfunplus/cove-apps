@@ -1,0 +1,64 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "shadowplay",
+  "name": "Shadowplay",
+  "version": "0.6.1",
+  "min_host_version": "0.1.0-beta.23",
+  "description": "Run a Chinese shadow theatre. Stage Zhao Yun and other Peking opera roles or a woodland duet. Cast voices, vote on endings and export a captioned movie.",
+  "icon": "art/icon.png",
+  "entry": "index.html",
+  "capabilities": [
+    "chat.attach",
+    "speech.record",
+    "speech.transcribe",
+    "speech.speak",
+    "files.open",
+    "files.save",
+    "ai.generate"
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "accepts": [
+      "text/plain"
+    ],
+    "suggestFor": [
+      "Turn this story into a shadow puppet play.",
+      "Stage this dialogue with Zhao Yun and Zhang Fei, or Fox and Rabbit.",
+      "Rehearse this script with a narrator and two characters.",
+      "Adapt a web passage into a short play with stage directions."
+    ]
+  },
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "plays.list",
+    "fields": [
+      {
+        "name": "title",
+        "description": "Name of a saved play. For long scripts, the detail shows the part number."
+      },
+      {
+        "name": "lines",
+        "description": "Ordered stage directions, duration in seconds, speaker and dialogue."
+      }
+    ]
+  },
+  "actions": [
+    {
+      "name": "plays.list",
+      "description": "Choose recent saved shadow plays or script sections for discussion.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "accepts": [
+    {
+      "type": "cove.browser-selection/1"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "format": "cove.startup/1",
+  "steps": [
+    [
+      {
+        "sql": "CREATE TABLE panes(day TEXT PRIMARY KEY NOT NULL, mood TEXT NOT NULL, note TEXT NOT NULL, revision TEXT NOT NULL)"
+      }
+    ],
+    [
+      {
+        "sql": "ALTER TABLE panes ADD COLUMN detail TEXT NOT NULL DEFAULT '{}'"
+      },
+      {
+        "sql": "ALTER TABLE panes ADD COLUMN walk TEXT NOT NULL DEFAULT ''"
+      },
+      {
+        "sql": "CREATE TABLE windows(month TEXT PRIMARY KEY NOT NULL, scene TEXT NOT NULL)"
+      },
+      {
+        "sql": "CREATE TABLE passages(id TEXT PRIMARY KEY NOT NULL, domain TEXT NOT NULL, body TEXT NOT NULL, added TEXT NOT NULL)"
+      }
+    ],
+    [
+      {
+        "sql": "CREATE TABLE prints(id TEXT PRIMARY KEY NOT NULL, created TEXT NOT NULL, study INTEGER NOT NULL, completed INTEGER NOT NULL, body TEXT NOT NULL)"
+      },
+      {
+        "sql": "CREATE TABLE workbench(slot INTEGER PRIMARY KEY NOT NULL, revision TEXT NOT NULL, body TEXT NOT NULL)"
+      }
+    ],
+    [
+      {
+        "sql": "CREATE TABLE preferences(slot INTEGER PRIMARY KEY NOT NULL, language TEXT NOT NULL)"
+      }
+    ]
+  ]
+}

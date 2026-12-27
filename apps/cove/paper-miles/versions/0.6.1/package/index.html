@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Paper Miles</title>
+  <link rel="stylesheet" href="cove-controls.css">
+  <script src="/cove-sdk.js"></script>
+  <link rel="stylesheet" href="paper.css">
+  <link rel="stylesheet" href="passport.css">
+  <link rel="stylesheet" href="captions.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="ephemera.css">
+  <link rel="stylesheet" href="binding.css">
+  <link rel="stylesheet" href="folio.css">
+  <link rel="stylesheet" href="pickers.css">
+  <link rel="stylesheet" href="map-picker.css">
+  <link rel="stylesheet" href="language.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <p id="boot" role="status">Opening Paper Miles…</p>
+  <main id="desk" hidden>
+    <div id="alerts">
+      <span id="connection" role="status" hidden></span>
+      <button id="pending" class="primary" hidden>Review from Cove</button>
+      <button id="retryAck" hidden>Retry browser receipt</button>
+      <button id="refresh" hidden>Changes available · Reload</button>
+    </div>
+    <header>
+      <button id="library" aria-label="Journeys" title="Journeys" class="bookTitle"><span data-icon="book"></span><span id="trip"></span><span data-icon="down"></span></button>
+      <button id="returnBook"><span data-icon="back"></span>Book</button>
+      <button id="mapOpen" title="Explore map" aria-label="Map"><span data-icon="map"></span><span>Map</span></button>
+      <button id="visaOpen" title="Stamp passport" aria-label="Stamp passport"><span data-icon="passport"></span><span>Passport</span></button>
+      <button id="contents" aria-label="Pages" title="Pages"><span data-icon="tiles"></span><span class="wide">Pages</span></button>
+      <button id="favorite" data-write aria-label="Favorite" title="Favorite" aria-pressed="false"><span data-icon="heart"></span></button>
+      <button id="edit" data-write aria-label="Edit page" title="Edit page"><span data-icon="pen"></span><span class="wide">Edit</span></button>
+      <button id="share" aria-label="Share and export" title="Share and export"><span data-icon="share"></span><span class="wide">Share</span></button>
+      <button id="expand" aria-label="Expand panel" title="Expand panel" hidden><span data-icon="expand"></span></button>
+      <button id="language" data-action="toggle-language" lang="en">EN ▾</button>
+    </header>
+    <section id="studio" tabindex="-1" hidden aria-label="Travel desk"></section>
+    <div id="stage">
+      <div id="spread">
+        <div class="artwork">
+          <img class="scene" alt="" draggable="false">
+          <div class="fold"></div>
+          <img src="art/binding.webp" class="binding" alt="" draggable="false">
+          <div class="tram">
+            <svg viewBox="0 0 547 384" aria-hidden="true">
+              <g fill="none" stroke-linejoin="round">
+                <path id="arm" d="M288 -41Q296 -64 310 -65L425 -65Q434 -64 440 -41M306 17L324 -25L401 -57L412 -57L434 7M370 3L329 -56L329 -59L410 -59L340 4M415 4L375 -58L381 -58L410 4M303 17L332 -47"/>
+                <use href="#arm" stroke="#ffedd4" stroke-width="7"/>
+                <use href="#arm" stroke="#bc7854" stroke-width="2.6"/>
+              </g>
+            </svg>
+            <img src="art/engine.webp" alt="" draggable="false">
+            <i></i><i></i>
+          </div>
+          <div class="air"></div>
+        </div>
+        <button id="brand" aria-label="Paper Miles journeys" title="Journeys">
+          <img src="art/crest.webp" alt="Paper Miles" draggable="false">
+          <i></i>
+        </button>
+        <button id="print" hidden title="Open photos" aria-label="Open photos"><img alt="" draggable="false"></button>
+        <button id="label" aria-controls="journal" title="Read memory">
+          <i></i><i></i><i></i><i></i>
+          <strong id="place" dir="auto"></strong>
+          <svg viewBox="0 0 284 20" aria-hidden="true"><path d="M2 13Q60 3 116 12T280 7Q229 14 176 16T81 11Q40 10 2 15Z" fill="#41749a" stroke="#41749a"/></svg>
+          <span id="caption" dir="auto"></span>
+          <small id="planTag" hidden>Plan</small>
+        </button>
+        <button id="tab" aria-label="Pull to read memory" aria-controls="journal">
+          <span data-icon="next"></span><b>PULL</b>
+        </button>
+        <button id="add" data-write><span data-icon="add"></span>Add memory</button>
+        <button id="prev" aria-label="Previous page" title="Previous page (Left arrow)" data-icon="back"></button>
+        <button id="pageCount" title="All pages" aria-label="All pages"></button>
+        <button id="next" aria-label="Next page" title="Next page (Right arrow)" data-icon="next"></button>
+      </div>
+      <article id="journal" aria-labelledby="name">
+        <div class="posthead">
+          <span id="date"></span><button id="stamp" class="stamp" aria-label="Daily prompts" title="Daily prompts"></button>
+          <button id="tuck" data-icon="close" aria-label="Tuck away" title="Tuck away"></button>
+        </div>
+        <div class="reading" tabindex="0">
+          <h1 id="name" dir="auto"></h1>
+          <div id="subtitle" dir="auto"></div>
+          <div id="links" class="bar"></div>
+          <div id="pictures"></div>
+          <p id="story" dir="auto"></p>
+        </div>
+        <button id="inbox" hidden></button>
+        <footer>
+          <button id="noteEdit" data-write><span data-icon="pen"></span>Edit</button>
+          <button id="noteShare"><span data-icon="share"></span>Share</button>
+          <button id="noteAdd" data-write class="primary"><span data-icon="plus"></span>Add memory</button>
+        </footer>
+      </article>
+    </div>
+    <div id="live" class="sr" role="status"></div>
+  </main>
+  <dialog aria-labelledby="heading" id="sheet">
+    <div class="sheethead"><h2 id="heading"></h2><button id="close" data-icon="close" aria-label="Close"></button></div>
+    <div id="body"></div>
+    <p id="error" role="alert"></p>
+    <div id="foot"></div>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "packed",
+  "name": "PACKED!",
+  "version": "0.6.1",
+  "min_host_version": "0.1.0-beta.26",
+  "description": "Pick gear from 24 travel sets, plan by person and bag, review Ask Cove selections and find your belongings in a miniature hotel.",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": ["chat.attach", "ai.generate"],
+  "accepts": [{"type": "cove.browser-selection/1"}],
+  "actions": [
+    {"name":"library.resume","description":"Show only the current number packed and the total, without names.","inputSchema":{"type":"object","properties":{},"additionalProperties":false}},
+    {
+      "name": "trips.review",
+      "description": "Choose recent saved packing lists with quantities and missing items.",
+      "inputSchema": {"type": "object", "properties": {}, "additionalProperties": false}
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "trips.review",
+    "fields": [
+      {"name": "content", "description": "Trip name and checklist with packed and planned quantities."}
+    ]
+  },
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "accepts": ["text/plain"],
+    "suggestFor": [
+      "Turn this itinerary into a packing list.",
+      "请根据这段行程生成旅行打包清单。",
+      "この旅程から持ち物リストを作って。",
+      "이 일정에 맞춰 여행 준비물 목록을 만들어 줘."
+    ]
+  }
+}

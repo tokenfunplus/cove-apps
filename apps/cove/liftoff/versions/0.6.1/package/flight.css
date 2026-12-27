@@ -1,0 +1,149 @@
+/* Flip-clock date inputs and removable picker module. */
+:root:lang(zh-CN){--serif:Georgia,"Songti SC","Noto Serif CJK SC",serif}
+:lang(zh-CN) :is(#sheet,.strip,.card){line-break:strict}
+#language,#panelTools button{
+  flex:none;white-space:nowrap;padding:6px 10px;font:700 13px/1.3 var(--cove-font,system-ui);
+  text-shadow:0 1px #fff6da;color:#461e0b;
+  border-radius:7px;border:1px solid #613317;
+  background:url(art/grain.svg),linear-gradient(#fff7df,#efc790 92%,#e6b073);
+  box-shadow:inset 0 2px 2px #fffdf1,inset 0 -2px 2px #c08e60,0 2px 1px #42220a,0 3px 3px #10090482
+}
+#language:hover,#panelTools button:hover{filter:brightness(1.09)}
+#panelTools{display:none}
+[data-surface=panel] #panelTools,.snapshotLine{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#panelTools{margin:3px auto 11px}
+#panelTools button{padding:7px 5px;font-size:clamp(12px,3.7vw,14px);flex:1}
+#panelTools #fastNew{background:linear-gradient(#ff9d53,#be3504 70%);color:#fff7df;text-shadow:0 1px #7a1f00;box-shadow:inset 0 1px 2px #ffd3a7,0 2px 1px #6d2804,0 3px 4px #14070182}
+.snapshotLine #language{font-size:12px;padding:4px 8px}
+#sheet #keepLine{margin:12px 0 6px}
+#zoneHint,.runNote{display:block;color:#61391d;margin:3px 0 10px;font-size:13px;line-height:1.44}
+#sheet{scroll-padding:16px 0 110px}
+#sheet .selectKey,.card .selectKey{text-align:left;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px #fff9e9;text-transform:none;letter-spacing:normal}
+[data-pick=missionPicker]{display:flex;align-items:center;gap:7px;overflow:hidden;text-align:left}
+[data-pick=missionPicker]:after{content:"▾";margin-left:auto;font-size:.75em}
+select.binding{display:none!important}
+.dialInput{display:grid;grid-template-columns:minmax(0,1fr) 36px;align-items:stretch;gap:3px;letter-spacing:normal}
+#sheet .dialInput button{min-height:34px;margin-top:5px;padding:2px;font:700 23px/1 system-ui;border-radius:6px}
+#sheet .pair .dialInput input{padding-inline:2px;font-size:clamp(14px,3vw,21px)}
+#sheet .pair .dialInput input::placeholder{font-size:13px;color:#e8ccaa}
+.dial{
+  padding:14px 17px 20px;max-width:calc(100vw - 14px);width:360px;max-height:95dvh;
+  margin:auto;overflow:auto;color:#3c1e0e;border:1px solid #5b2e14;border-radius:25px;
+  background:url(art/grain.svg),linear-gradient(125deg,#ffefd8,#efc797);
+  box-shadow:inset 0 3px 2px #fff7ec,inset 0 -5px 3px #90533698,inset 0 -10px 15px #8e54274d,0 11px 30px #1d0a0499;
+  font:600 15px/1.35 var(--cove-font,system-ui);scrollbar-width:thin;scrollbar-color:#925934 #ecd1a9;color-scheme:light
+}
+.dial::backdrop{background:#1c0c05aa;backdrop-filter:blur(3px)}
+.dialTop,.dialMonth,.dialTime{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.dialTop{padding:0 0 10px;border-bottom:1px solid #a26a42;box-shadow:0 1px #fff6dd;margin-bottom:12px}
+.dialLabel{font:bold italic 22px var(--serif);overflow-wrap:anywhere}
+.dial button,.dialQuery{
+  font-weight:700;background:linear-gradient(#fffae6,#e2b583);border:1px solid #874b23;
+  color:#451f0c;border-radius:7px;box-shadow:inset 0 2px #fffae5,0 2px #824822,0 3px 2px #fff5dc;
+  min-width:32px;min-height:34px;padding:4px 7px;text-shadow:0 1px #fff6e2
+}
+.dialTop button{border-radius:50%;font-size:20px;line-height:1;min-width:35px}
+.dialMonth strong,.dialTime div button:nth-child(2){
+  text-align:center;font:700 19px/1.3 ui-monospace,monospace;letter-spacing:-.07em;
+  background:linear-gradient(#41352d,#30241e 49%,#0d0804 50%,#342920 51%,#2d2219);
+  box-shadow:inset 0 2px 3px #170803,0 1px 1px #ffedd1;border:1px solid #251509;color:#ffeac6;
+  padding:6px 9px;border-radius:7px;text-shadow:0 0 5px #f49e494d;font-variant-numeric:tabular-nums
+}
+.dialMonth:first-child button{font-size:21px;padding:0}
+.dialGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px 5px;text-align:center;margin:14px 0 18px}
+.dialGrid span{color:#73401f;font:700 13px/1.4 ui-monospace,monospace}
+.dialGrid button{min-width:0;padding:0;font-variant-numeric:tabular-nums}
+.dial button[aria-current=date]{text-decoration:underline;text-underline-offset:.22em}
+.dial button[aria-pressed=true],.dialMonth:last-child button:last-child,.dial .dialMenu [aria-selected=true]{
+  background:linear-gradient(#ff9955,#c63b04 54%,#ab2e01);color:#fff6dd;text-shadow:0 1px #711b02;
+  box-shadow:inset 0 2px 1px #ffcba6,0 2px #722707,0 3px 1px #fff4d5
+}
+.dialMonth:last-child button{padding:7px 15px}
+.dialTime{justify-content:center;gap:22px;margin:18px 0 20px}
+.dialTime div{display:grid;width:90px;gap:7px}
+.dialTime div button{font-size:21px}
+.dialTime div button:nth-child(2){font-size:41px}
+.dialQuery{width:100%;padding:9px 12px;background:#fff4da;box-shadow:inset 0 2px 3px #6a371960;margin-bottom:9px;font-size:16px}
+.dialMenu{overflow:auto;max-height:min(360px,55dvh);padding:6px;scroll-padding:6px;scrollbar-width:thin;scrollbar-color:#935735 #d9b48b}
+.dialMenu b{display:block;padding:6px 1px}
+.dialMenu button{display:block;width:100%;text-align:left;margin:0 0 7px;overflow-wrap:anywhere;padding:8px 10px}
+.dialMenu button[aria-selected=true]:before{content:"✓ ";padding-right:3px}
+.dial button:hover{filter:brightness(1.07)}
+.dial :focus-visible,.dialGrid button[tabindex="0"]:focus{outline:3px solid #732e0c;outline-offset:2px}
+:root[data-cove-theme=dark] body:has(main){background-color:#28160f;background-image:radial-gradient(ellipse at 40% 24%,#a7673c66,transparent 68%),url(art/grain.svg),linear-gradient(#22150f,#3e2012 62%,#170c08)}
+:root[data-cove-theme=dark] :is(#sheet,.card){--shell:linear-gradient(90deg,#d5a675,#f7d6af 11%,#efc89a 78%,#c99264)}
+:root[data-cove-theme=dark] :is(.dial,#sheet)::backdrop{background-color:#130905c7}
+@media(min-width:722px) and (max-width:1120px){
+ .strip{gap:7px;flex-wrap:wrap}
+ .strip #details{font-size:12px;flex:1}
+ .strip nav{gap:8px}
+ .strip #language{font-size:12px;padding:5px 6px}
+}
+@media(max-width:721px){
+ .strip{padding-inline:1%}
+ .strip #language{font-size:12px;padding:5px 6px}
+ .strip:has(#language) #details{max-width:calc(100% - 71px)}
+ .strip:has(#language) #when{font-size:11px}
+ .strip:has(#language) #stationName{max-width:calc(100% - 83px)}
+}
+@media(max-width:425px){
+ .dialInput{grid-template-columns:minmax(0,1fr) 29px}
+ #sheet .pair .dialInput input{font-size:clamp(12px,4vw,16px)}
+ #sheet .dialInput button{font-size:19px}
+ .dial{padding:12px 12px 19px}
+ .dialMonth strong{font-size:16px;padding-inline:6px}
+ .dialGrid{gap:7px 4px}
+}
+
+
+/* Reserve the language key's slot across script changes. */
+@media(min-width:722px){
+ #app .strip:has(#language){display:grid;grid-template-columns:minmax(0,35fr) 76px minmax(max-content,55fr);column-gap:10px}
+ .strip #language{width:76px}
+ .strip nav{justify-self:end}
+}
+#panelTools #language{flex:0 0 70px}
+@media(max-width:721px){
+ .strip:has(#language){justify-content:space-between}
+ .strip #language{width:67px}
+}
+
+.snapshotLine{margin-bottom:8px}
+
+/* The language keys use the same amber switch caps as the flight deck. */
+:root:lang(ja){--serif:Georgia,"Hiragino Mincho ProN","Yu Mincho",serif;line-break:strict}
+:root:lang(ko){--serif:Georgia,"AppleMyungjo","Nanum Myeongjo",serif;word-break:keep-all;overflow-wrap:anywhere}
+#language::after{content:"▾";display:inline-block;margin-left:3px;font:700 10px/1 system-ui}
+#language,#panelTools #language,.snapshotLine #language{font-size:12px;padding-inline:4px;letter-spacing:0}
+#language[aria-expanded=true]{box-shadow:inset 0 3px 4px #78411f,0 1px #feeed1}
+.radioPlate{width:318px}
+.radioKeys{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.radioKeys button{display:flex;align-items:center;gap:9px;padding:11px 10px;font-size:15px}
+.radioKeys button:before{content:"";flex:0 0 10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#d9b894,#583627 53%,#251209);box-shadow:0 0 0 1px #521d10,0 2px 1px #fff4c8}
+.radioKeys button[aria-pressed=true]:before{background:radial-gradient(circle at 30% 25%,#fff,#fff4b7 35%,#ffb722 70%,#c8700c);box-shadow:0 0 7px 2px #ffc354,0 0 0 1px #9d2b0b}
+:root:is(:lang(ja),:lang(ko)) #themes button{overflow-wrap:anywhere;letter-spacing:0}
+:root:is(:lang(ja),:lang(ko)) :is(#sheet, .strip, .stationView, .card) button{line-height:1.32}
+:root:is(:lang(ja),:lang(ko)) .world small{letter-spacing:.06em}
+:root:is(:lang(ja),:lang(ko)) .stationView #albumOpen{font-size:1.7cqw}
+:root:is(:lang(ja),:lang(ko)) #sheet label{letter-spacing:0}
+:root:is(:lang(ja),:lang(ko)) #station .signal{letter-spacing:0}
+:root:is(:lang(ja),:lang(ko)) #stepText{line-height:1.35}
+@media(max-width:721px){
+  :root:is(:lang(ja),:lang(ko)) #panelTools button{font-size:clamp(11px,3.5vw,14px);padding-inline:2px}
+  :root:is(:lang(ja),:lang(ko)) .stationView #albumOpen{font-size:clamp(11px,3.45cqw,16px)}
+  :root:is(:lang(ja),:lang(ko)) #app .strip nav button{font-size:clamp(11px,3.4cqw,15px)}
+  :root:is(:lang(ja),:lang(ko)) #sheet #themes button{font-size:clamp(11px,3.5vw,14px)}
+  :root:is(:lang(ja),:lang(ko)) #sheet #themes button span{font-size:21px}
+}
+@media(max-height:240px){
+  .radioPlate{padding:9px 12px 15px}
+  .radioPlate .dialTop{margin-bottom:6px;padding-bottom:5px}
+  .radioPlate .radioKeys button{padding:6px}
+}
+
+
+@media(min-width:722px){
+  #guide .journal:has(details[open]){gap:.88cqw;padding-block:3cqw}
+  #guide .journal:has(details[open]) footer{padding-top:.6cqw}
+  #guide .journal ol{margin:.65em 0}
+}

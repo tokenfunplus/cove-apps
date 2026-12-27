@@ -1,0 +1,66 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "sunprint",
+  "version": "0.6.1",
+  "min_host_version": "0.1.0-beta.28",
+  "name": "Sunprint",
+  "description": "Explore 66 botanical specimens, 40 seasonal layouts and 12 print recipes. Turn a photo or passage into a cyanotype or a printable trio of bookmarks.",
+  "entry": "index.html",
+  "icon": "assets/icon.png",
+  "capabilities": [
+    "chat.attach",
+    "files.save",
+    "camera.capture",
+    "local.cutout",
+    "ai.generate"
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "accepts": [
+      "text/plain"
+    ],
+    "suggestFor": [
+      "Make a botanical cyanotype bookmark with these words.",
+      "Turn a photo into a blue sun print.",
+      "Design a fern print with a short inscription.",
+      "Sketch a seasonal botanical arrangement using these plant names."
+    ]
+  },
+  "actions": [
+    {
+      "name": "prints.list",
+      "description": "Review recent saved cyanotypes, their inscriptions and exposure times.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "prints.list",
+    "fields": [
+      {
+        "name": "format",
+        "description": "Paper cut and finished pixel dimensions."
+      },
+      {
+        "name": "exposure",
+        "description": "Simulated exposure in minutes and seconds."
+      },
+      {
+        "name": "subjects",
+        "description": "Names of specimens, photo layers and inscriptions visible in the design."
+      }
+    ]
+  },
+  "accepts": [
+    {
+      "type": "cove.browser-selection/1"
+    }
+  ]
+}

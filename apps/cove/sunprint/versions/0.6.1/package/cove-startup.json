@@ -1,0 +1,31 @@
+{
+  "format": "cove.startup/1",
+  "steps": [
+    [
+      {
+        "sql": "CREATE TABLE prints (id INTEGER PRIMARY KEY, title TEXT NOT NULL, created INTEGER NOT NULL, layout TEXT NOT NULL, proof TEXT NOT NULL)"
+      }
+    ],
+    [
+      {
+        "sql": "CREATE TABLE clippings (delivery TEXT PRIMARY KEY, words TEXT NOT NULL, created INTEGER NOT NULL)"
+      },
+      {
+        "sql": "CREATE TABLE editions (id INTEGER PRIMARY KEY, title TEXT NOT NULL, trio TEXT NOT NULL, created INTEGER NOT NULL)"
+      }
+    ],
+    [
+      {
+        "sql": "CREATE TABLE mounts (specimen TEXT PRIMARY KEY, mounted INTEGER NOT NULL, memo TEXT NOT NULL)"
+      },
+      {
+        "sql": "CREATE TABLE gathering (id INTEGER PRIMARY KEY, picks TEXT NOT NULL)"
+      }
+    ],
+    [
+      {
+        "sql": "CREATE TABLE preferences (id INTEGER PRIMARY KEY, language TEXT NOT NULL)"
+      }
+    ]
+  ]
+}

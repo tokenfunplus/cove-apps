@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Lucky Dip</title>
+    <link rel="stylesheet" href="cove-controls.css">
+    <script defer src="cove-controls.js"></script>
+    <link rel="stylesheet" href="dip.css" />
+    <link rel="stylesheet" href="play.css" />
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="cabinet.css" />
+    <link rel="stylesheet" href="tree.css" />
+    <link rel="stylesheet" href="plastic.css" />
+    <link rel="stylesheet" href="group.css" />
+    <link rel="stylesheet" href="finish.css" />
+    <link rel="preload" as="image" href="acrylic.png" />
+    <link rel="stylesheet" href="locale.css" />
+    <script src="/cove-sdk.js"></script>
+    <script defer src="locale.js"></script>
+    <script defer src="ticket.js"></script>
+    <script defer src="engine.js"></script>
+    <script defer src="language.js"></script>
+    <script defer src="machine.js"></script>
+    <script defer src="store.js"></script>
+    <script defer src="recipes.js"></script>
+    <script defer src="bracket.js"></script>
+    <script defer src="theme.js"></script>
+    <script defer src="tree.js"></script>
+    <script defer src="routes-zh.js"></script>
+    <script defer src="routes-ja.js"></script>
+    <script defer src="routes-ko.js"></script>
+    <script defer src="album.js"></script>
+    <script defer src="mystery.js"></script>
+    <script defer src="play.js"></script>
+    <script defer src="browser.js"></script>
+    <script defer src="group.js"></script>
+    <script defer src="picker.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main aria-label="Lucky Dip capsule machine">
+      <div id="machine" inert>
+        <canvas id="housing" aria-hidden="true"></canvas>
+        <canvas id="jar" width="930" height="601" aria-hidden="true"></canvas>
+        <span class="glint" id="shine" aria-hidden="true"></span>
+        <div id="screen">
+          <button type="button" id="prev" aria-label="Previous set" title="Previous set (Left arrow)"></button>
+          <button type="button" id="choose" aria-haspopup="dialog" title="Choose a set">
+            <canvas id="lcd" width="476" height="130" aria-hidden="true"></canvas>
+          </button>
+          <button type="button" id="next" aria-label="Next set" title="Next set (Right arrow)"></button>
+        </div>
+        <button
+          type="button"
+          id="edit"
+          aria-label="Edit options"
+          aria-haspopup="dialog"
+          title="Edit options or create a set (E)"
+        >
+          <canvas width="166" height="96"></canvas>
+        </button>
+        <button
+          type="button"
+          id="history"
+          aria-label="Draw history"
+          aria-haspopup="dialog"
+          title="Draw history (H)"
+        >
+          <canvas width="166" height="96"></canvas>
+        </button>
+        <i class="led" id="lampA"></i><i class="led" id="lampB"></i>
+        <button type="button" id="dial" aria-label="Turn to draw" title="Drag or click to draw (Space)">
+          <canvas width="418" height="418"></canvas>
+        </button>
+        <button type="button" id="tray" aria-haspopup="dialog" title="Open the ticket">
+          <canvas width="570" height="370"></canvas>
+        </button>
+      </div>
+      <div id="quick" hidden>
+        <button type="button" id="quickSet" aria-haspopup="dialog"></button>
+        <button type="button" id="quickDraw">Draw</button>
+        <button type="button" id="quickTicket" hidden>Ticket</button>
+      </div>
+      <nav id="arcade" aria-label="Arcade" inert>
+        <button id="spins" aria-haspopup="dialog">Three Spins</button>
+        <button id="versus" aria-haspopup="dialog">Knockout</button>
+        <button id="collection" aria-haspopup="dialog">Charm book</button>
+        <button id="lab" aria-haspopup="dialog">Theme lab</button>
+        <button id="language" type="button" lang="en" data-action="toggle-language" data-language-toggle>
+          English
+        </button>
+      </nav>
+      <aside id="carry" hidden>
+        <span id="poolName"></span><button id="group" aria-haspopup="dialog">Group picks</button>
+      </aside>
+      <div id="connection" hidden></div>
+    </main>
+    <dialog id="sheet" aria-labelledby="heading">
+      <header>
+        <h1 id="heading"></h1>
+        <button type="button" id="close" aria-label="Close">&times;</button>
+      </header>
+      <div id="body"></div>
+      <footer id="footer"></footer>
+    </dialog>
+    <div id="status" role="status">Loading capsules…</div>
+    <div class="sr" id="live" aria-live="polite"></div>
+  </body>
+</html>

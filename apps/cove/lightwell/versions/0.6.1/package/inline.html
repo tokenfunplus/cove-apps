@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="cove-controls.css">
+  <script defer src="cove-controls.js"></script>
+  <link rel="stylesheet" href="choices.css">
+  <title>Saved panes</title>
+  <script src="/cove-sdk.js"></script>
+  <script type="module" src="inline.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--cove-bg,#15241c); color: var(--cove-text,#fcecca); font: 14px/1.4 var(--cove-font,system-ui); }
+    main { padding: 12px; }
+    section { border: 2px solid #ba8b48; border-radius: 15px; background: #08251c url(art/felt.png); color: #ffedc5; padding: 12px; text-align: center; }
+    #pane { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    img { width: min(22vw,68px); }
+    h2 { font: bold 24px/1.2 Baskerville,serif; margin: 0; }
+    p { margin: 8px auto; }
+    #newCue { padding: 6px 8px; margin-bottom: 8px; border: 0; color: #efc26a; background: transparent; text-decoration: underline; text-underline-offset: 3px; }
+    nav { display: flex; justify-content: center; align-items: center; gap: 14px; }
+    button { padding: 7px 13px; border: 1px solid #d4a35c; color: #ffde9c; border-radius: 24px; background: #0d382c; font: inherit; cursor: pointer; }
+    button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+    #open { margin-top: 8px; }
+    [hidden] { display:none; }
+    :root {color-scheme:dark}
+    body {background:transparent}
+    main {padding:7px}
+    #card {
+      --frame:min(390px,calc(100vw - 14px));width:var(--frame);margin:auto;padding:9px 8px 11px;
+      background:#062516;border:solid transparent;
+      border-width:calc(var(--frame)*.352) calc(var(--frame)*.063) calc(var(--frame)*.124);
+      border-image:url(art/reliquary.webp) 360 64 127 fill / 1 stretch;
+      filter:drop-shadow(0 2px 3px #230d0266)
+    }
+    #pane {gap:15px}
+    #pane img {width:55px;aspect-ratio:1;border-radius:50%;box-shadow:0 2px 6px #020b08}
+    h2 {font:italic 600 29px/1.08 Baskerville,Georgia,serif;color:#ffdb8c}
+    #date,nav {font:16px Baskerville,Georgia,serif;color:#ffde9a}
+    #cue {font:italic 19px/1.27 Baskerville,Georgia,serif;margin:12px 5px 0}
+    #cue:before{display:block;content:"";height:11px;width:68%;margin:2px auto 11px;background:url(art/divider.png) center/100% 100% no-repeat}
+    #newCue {font:16px Baskerville,Georgia,serif;color:#ecc68f;text-underline-offset:4px;margin:3px auto}
+    nav button {border:0;min-width:40px;min-height:36px;font-size:0;background:url(art/previous.png) center/55% auto no-repeat}
+    nav button:last-child{background-image:url(art/next.png)}
+    button:disabled{opacity:.45}
+    #open {background:url(art/jewel-left.png) left / 39px 100% no-repeat,
+      url(art/jewel-right.png) right / 38px 100% no-repeat,
+      url(art/jewel-middle.png) center/calc(100% - 72px) 100% no-repeat;
+      font:italic bold 19px/1.12 Baskerville,Georgia,serif;color:#fff3d2;
+      padding:13px 39px;border:none}
+    #lang{border:1px solid #b57c3c;border-radius:15px 4px;display:block;margin:0 auto 8px;
+      color:#ffeac4;background:#14382b;font:14px/1.2 Georgia,serif;padding:6px 12px}
+    :root{--script:Baskerville,Georgia,serif;--decal:url(art/medallions.webp);--iris:50% .6%;--check:50% 49%;--case:linear-gradient(#67340f,#301704)}
+    :root:is(:lang(zh),:lang(ja),:lang(ko)) #card :is(h2,#date,#newCue,#open,#cue){font-family:var(--script);font-style:normal;line-height:1.4}
+    :root:is(:lang(zh),:lang(ja),:lang(ko)) #cue {font-size:17px}
+    #chooser{display:none}
+    #chooser[open]{display:block}
+    [data-cove-theme=light] #card{filter:brightness(1.08)}
+    [data-cove-theme=dark] #card{filter:brightness(.93)}
+    #status:not(:empty){background:#0b281e;padding:13px;border:double 4px #d7a451;color:#fff2cf}
+  </style>
+</head>
+<body>
+  <main>
+    <button type="button" id="lang" data-action="toggle-language">English</button>
+    <section id="card" hidden>
+      <div id="pane" aria-live="polite"><img alt=""><div><h2></h2><div id="date"></div></div></div>
+      <p id="cue"></p>
+      <button type="button" id="newCue">Another question</button>
+      <nav><button type="button" aria-label="Previous saved pane">‹</button><span></span><button type="button" aria-label="Next saved pane">›</button></nav>
+      <button type="button" id="open" hidden>View live day</button>
+    </section>
+    <div id="status" role="status">Opening saved selection…</div>
+  </main>
+  <dialog id="chooser" aria-labelledby="chooserTitle">
+    <h3 id="chooserTitle"></h3>
+    <div id="choicesList" tabindex="0" role="listbox" aria-labelledby="chooserTitle"></div>
+    <button id="leaveChoice" type="button">Cancel</button>
+  </dialog>
+</body>
+</html>

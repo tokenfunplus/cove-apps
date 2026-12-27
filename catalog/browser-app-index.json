@@ -1355,6 +1355,88 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "cherry-float",
+        "name": "Cherry Float",
+        "description": "Mix floats for sixteen regulars, collect dessert seals and save café sets with measured recipes. Match your pantry, Chat or a reviewed Ask Cove selection.",
+        "version": "0.6.1",
+        "min_host_version": "0.1.0-beta.25",
+        "icon": "icon.png",
+        "entry": "index.html",
+        "capabilities": [
+          "chat.attach",
+          "ai.generate"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Make a Japanese melon cream soda with vanilla ice cream.",
+            "用家里的食材做两杯少糖蜜瓜奶油苏打。",
+            "メロンソーダを2杯、バニラアイスとチェリーをのせて、甘さ控えめで。",
+            "오렌지 홍차 두 잔에 바닐라 아이스크림과 웨하스를 넣고 덜 달게, 체리는 빼 주세요."
+          ]
+        },
+        "actions": [
+          {
+            "name": "floats.list",
+            "description": "Choose from 24 recent floats with saved batch sizes, measurements and steps.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "floats.list",
+          "fields": [
+            {
+              "name": "name",
+              "description": "The name on the saved float."
+            },
+            {
+              "name": "recipe",
+              "description": "Ingredients, quantities and assembly for the saved batch."
+            }
+          ]
+        },
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Lifestyle",
+      "artwork": "cherry-float",
+      "features": [
+        "Pour melon soda over ice, balance a scoop on top and finish with a cherry.",
+        "Serve sixteen regulars and pair their drinks with desserts to collect seals.",
+        "Start with ingredients you have or bring a recipe from Chat. Review the syrup, base and toppings before mixing.",
+        "Scale a favorite to twelve glasses and send the missing ingredients to a Chat draft."
+      ],
+      "sections": [
+        "Soda counter",
+        "Café shift",
+        "Pantry",
+        "Favorites"
+      ],
+      "download_url": "/apps/cove/cherry-float/0.6.1.coveapp",
+      "digest": "5478399074fe3e876ee928c981b8069e1c760c181d68075a0900428e1488713d",
+      "source_digest": "9cd9ddc31d65910574ebde2382f31c9f7cb15f971f82006d0f2e4dbfb177d04d",
+      "bytes": 8820241,
+      "package_blob_path": "mini-app-packages/cove/cherry-float/0.6.1/5478399074fe3e876ee928c981b8069e1c760c181d68075a0900428e1488713d/0.6.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "personal-tools",
         "app": "chirp-deck",
         "name": "Chirp Deck",
@@ -6683,6 +6765,278 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "liftoff",
+        "name": "Liftoff",
+        "version": "0.6.1",
+        "description": "Count down to special dates, review events from Chat or a browser selection, and prepare with a checklist. Launch completed plans to collect illustrated stamps.",
+        "min_host_version": "0.1.0-beta.26",
+        "icon": "icon.png",
+        "entry": "index.html",
+        "capabilities": [
+          "chat.attach",
+          "files.save",
+          "ai.generate"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Turn these dates into anniversary countdowns.",
+            "为纪念日安排准备清单，按倒数天数拆分步骤。",
+            "記念日までのカウントダウンと準備計画を作って。",
+            "이 날짜로 기념일 카운트다운과 준비 목록을 만들어 줘."
+          ]
+        },
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "missions.list",
+          "fields": [
+            {
+              "name": "title",
+              "description": "Name of the occasion."
+            },
+            {
+              "name": "target",
+              "description": "Occurrence in its named time zone, with the UTC instant."
+            },
+            {
+              "name": "countdown",
+              "description": "Remaining or elapsed time when the record was reviewed."
+            }
+          ]
+        },
+        "actions": [
+          {
+            "name": "missions.list",
+            "description": "Review saved anniversary countdowns and milestones, without private log entries.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "search": {
+                  "type": "string",
+                  "maxLength": 100,
+                  "description": "Filter by title."
+                },
+                "page": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000,
+                  "description": "Page of 24 recent records."
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        ],
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Productivity",
+      "artwork": "liftoff",
+      "features": [
+        "Set a countdown for a birthday, a trip or an anniversary. Turn the dial to change the display.",
+        "Pick dates from a web page or Chat and check the time zone before saving.",
+        "Work backward from the big day with a checklist. Ask Cove for a first draft and adjust each step.",
+        "Launch a finished mission, collect an illustrated stamp and save a countdown postcard."
+      ],
+      "sections": [
+        "Launchpad",
+        "Checklist",
+        "Flight log",
+        "Postcards"
+      ],
+      "download_url": "/apps/cove/liftoff/0.6.1.coveapp",
+      "digest": "92fd8f5b0458f74b377435f7eed66e326126a6b7fb1a47f19d611146ddf10133",
+      "source_digest": "e46cd56020bc3b87d097a6ce36e73cd208ffc1e017f8406e9191aa628870b5dd",
+      "bytes": 3272147,
+      "package_blob_path": "mini-app-packages/cove/liftoff/0.6.1/92fd8f5b0458f74b377435f7eed66e326126a6b7fb1a47f19d611146ddf10133/0.6.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "lightwell",
+        "name": "Lightwell",
+        "description": "Light a stained glass calendar, revisit your year in a gallery, make botanical prints and reflect on selected days with Cove.",
+        "version": "0.6.1",
+        "min_host_version": "0.1.0-beta.28",
+        "entry": "index.html",
+        "icon": "art/icon.png",
+        "capabilities": [
+          "chat.attach",
+          "files.save",
+          "ai.generate"
+        ],
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "suggestFor": [
+            "Reflect on my moods or save a private journal prompt in Lightwell.",
+            "回顾心情日历，为今天的日记写一个问题。",
+            "気分を振り返り、日記に残す質問を一つ作って。",
+            "기분을 돌아보고 오늘 일기에 쓸 질문을 하나 만들어 줘."
+          ],
+          "accepts": [
+            "text/plain"
+          ]
+        },
+        "actions": [
+          {
+            "name": "panes.review",
+            "description": "Choose from the 31 most recent saved dates and moods. Private notes are excluded.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "panes.review",
+          "fields": [
+            {
+              "name": "day",
+              "description": "Local calendar date of the selected pane, YYYY-MM-DD."
+            },
+            {
+              "name": "mood",
+              "description": "A personal color choice for the day."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Lifestyle",
+      "artwork": "lightwell",
+      "features": [
+        "Choose a color for today’s mood and light one pane of a stained glass window.",
+        "Add a private note or a tag. Revisit two days side by side or replay a month as its colors fill in.",
+        "Browse the year as a gallery of windows and turn a favorite month into a botanical print.",
+        "Choose days to reflect on with Cove. Only their dates and moods go to Chat."
+      ],
+      "sections": [
+        "Daily journal",
+        "Calendar",
+        "Year gallery",
+        "Prints"
+      ],
+      "download_url": "/apps/cove/lightwell/0.6.1.coveapp",
+      "digest": "e5876d3f84ce301f16ed6df5ff0219ab5eb1f2cf04951af2766bceaa6acff1a5",
+      "source_digest": "0ecc122f7531857ba1fc259d8963c083582dbe6a51572b41afaccc12d5250d74",
+      "bytes": 15206492,
+      "package_blob_path": "mini-app-packages/cove/lightwell/0.6.1/e5876d3f84ce301f16ed6df5ff0219ab5eb1f2cf04951af2766bceaa6acff1a5/0.6.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "lucky-dip",
+        "name": "Lucky Dip",
+        "version": "0.6.1",
+        "min_host_version": "0.1.0-beta.27",
+        "description": "Turn web or Chat lists into weighted draws. Filter for group preferences, vote, play a knockout, spin an outing and share the winning ticket with Chat.",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach",
+          "ai.generate"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Turn these restaurants into a random draw.",
+            "Split these people into random teams.",
+            "Run a knockout between these options.",
+            "Pick activities for our day trip."
+          ]
+        },
+        "actions": [
+          {
+            "name": "draws.list",
+            "description": "Review saved picks, itineraries, tournament winners or team assignments.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "draws.list",
+          "fields": [
+            {
+              "name": "set",
+              "description": "Name of the option set, distinct from the selected result."
+            },
+            {
+              "name": "result",
+              "description": "Exact random selection, team assignment, three-stop plan or winner. Answer from this result."
+            },
+            {
+              "name": "drawn",
+              "description": "Time of the draw in UTC."
+            }
+          ]
+        },
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          },
+          {
+            "type": "cove.browser-table/1"
+          }
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Entertainment",
+      "artwork": "lucky-dip",
+      "features": [
+        "Turn a list from Chat or a web page into a capsule machine. Set the odds and turn the dial.",
+        "Let a group vote on lunch or run a knockout to pick a winner.",
+        "Shuffle friends into balanced teams or spin up a three-stop outing.",
+        "Reopen a winning ticket in Chat and ask for a fresh set of alternatives."
+      ],
+      "sections": [
+        "Draw",
+        "Group picks",
+        "Knockout",
+        "Three Spins",
+        "History"
+      ],
+      "download_url": "/apps/cove/lucky-dip/0.6.1.coveapp",
+      "digest": "4e223f580c684c04ef4e64354532d6b1a6e0af812de2e69c001cb889a9efb9df",
+      "source_digest": "fd511e5d49c8d44fef4741d7b12c690b8a1ce4354d01a9c23a092e616b532bbe",
+      "bytes": 5090827,
+      "package_blob_path": "mini-app-packages/cove/lucky-dip/0.6.1/4e223f580c684c04ef4e64354532d6b1a6e0af812de2e69c001cb889a9efb9df/0.6.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "lumi",
         "name": "Lumi",
         "description": "Read an excerpt with a focus guide, local narration and adjustable type. Keep your place and discuss a selected passage.",
@@ -7806,6 +8160,93 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "packed",
+        "name": "PACKED!",
+        "version": "0.6.1",
+        "min_host_version": "0.1.0-beta.26",
+        "description": "Pick gear from 24 travel sets, plan by person and bag, review Ask Cove selections and find your belongings in a miniature hotel.",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach",
+          "ai.generate"
+        ],
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ],
+        "actions": [
+          {
+            "name": "library.resume",
+            "description": "Show only the current number packed and the total, without names.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "trips.review",
+            "description": "Choose recent saved packing lists with quantities and missing items.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "trips.review",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Trip name and checklist with packed and planned quantities."
+            }
+          ]
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Turn this itinerary into a packing list.",
+            "请根据这段行程生成旅行打包清单。",
+            "この旅程から持ち物リストを作って。",
+            "이 일정에 맞춰 여행 준비물 목록을 만들어 줘."
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Lifestyle",
+      "artwork": "packed",
+      "features": [
+        "Pick from 24 travel sets and snap each packed item into its own clear pocket.",
+        "Plan quantities around your trip length, weather and laundry days. Divide gear by traveler and bag.",
+        "Bring an itinerary from Chat or the web, review suggested items and ask Cove to spot gaps.",
+        "Search a miniature hotel for belongings before you head home."
+      ],
+      "sections": [
+        "Travel sets",
+        "Packing list",
+        "Bags",
+        "Hotel search"
+      ],
+      "download_url": "/apps/cove/packed/0.6.1.coveapp",
+      "digest": "c5417e3cacda239068bb18d081ed04cec7a1b72fa06cfed6dcd015f11884c651",
+      "source_digest": "a868aecf95ad75a70259d1549157aa036a1efeb00b2365bb844beb72f2e209d5",
+      "bytes": 14620735,
+      "package_blob_path": "mini-app-packages/cove/packed/0.6.1/c5417e3cacda239068bb18d081ed04cec7a1b72fa06cfed6dcd015f11884c651/0.6.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "personal",
         "app": "pageskiff",
         "name": "PageSkiff",
@@ -7892,6 +8333,102 @@
       "source_digest": "a19340b88cc006d2baac7cf577ecb32725ee49b2df2d380e59a1e38310c7d48f",
       "bytes": 5134996,
       "package_blob_path": "mini-app-packages/personal/pageskiff/1.0.2/f27c24fe9a769ceeec5940c389f9da8e712a1ca90e0760d4eae80504c0a086d2/1.0.2.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "paper-miles",
+        "name": "Paper Miles",
+        "description": "Explore 10 paper maps and 64 keepsakes in four languages. Bind your own travel journal with photos, notes and browser clippings.",
+        "version": "0.6.1",
+        "min_host_version": "0.1.0-beta.28",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach",
+          "files.save",
+          "camera.capture",
+          "ai.generate"
+        ],
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "suggestFor": [
+            "Make this itinerary into an illustrated travel journal.",
+            "把这段旅行回忆做成带照片的纪念页。",
+            "この旅程をイラスト付きの旅日記にして。",
+            "이 여행 추억을 사진이 담긴 한 페이지로 꾸며 줘."
+          ],
+          "accepts": [
+            "text/plain"
+          ]
+        },
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "pages.list",
+          "fields": [
+            {
+              "name": "place",
+              "description": "The place or page title."
+            },
+            {
+              "name": "caption",
+              "description": "A short handwritten caption."
+            },
+            {
+              "name": "date",
+              "description": "The optional travel date in YYYY-MM-DD."
+            },
+            {
+              "name": "kind",
+              "description": "Plan, example or recorded memory. An itinerary does not establish a visit."
+            },
+            {
+              "name": "story",
+              "description": "The saved memory or itinerary, without photos."
+            }
+          ]
+        },
+        "actions": [
+          {
+            "name": "pages.list",
+            "description": "Choose recently edited travel journal pages for review, without personal photos.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Lifestyle",
+      "artwork": "paper-miles",
+      "features": [
+        "Unfold ten paper maps, from Jiangnan to Iceland, and discover 64 keepsakes along the way.",
+        "Choose stops on a map and turn them into an editable itinerary.",
+        "Bind photos, notes and web clippings into a travel journal. Collect stamps in your passport.",
+        "Share a page with Cove to try a new caption. Your photos stay on your device."
+      ],
+      "sections": [
+        "Maps",
+        "Journeys",
+        "Passport",
+        "Postcards"
+      ],
+      "download_url": "/apps/cove/paper-miles/0.6.1.coveapp",
+      "digest": "decce388c5172fb3756b20872b0731422c1ba087dcb2a23d46e8437d7f4d5c92",
+      "source_digest": "3730a3f2f626f28c1f96514fb33068d854258bd9317c91ebc00d21bd61807b6c",
+      "bytes": 23145012,
+      "package_blob_path": "mini-app-packages/cove/paper-miles/0.6.1/decce388c5172fb3756b20872b0731422c1ba087dcb2a23d46e8437d7f4d5c92/0.6.1.coveapp"
     },
     {
       "manifest": {
@@ -12602,6 +13139,180 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "seven-threads",
+        "name": "Seven Threads",
+        "description": "Stitch a weekly time blanket, collect embroidered designs as you focus and turn the pages of your album. Review schedules from Ask Cove and plan next week with optional AI.",
+        "version": "0.6.1",
+        "min_host_version": "0.1.0-beta.28",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach",
+          "files.save",
+          "ai.generate"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "suggestFor": [
+            "Review a weekly plan with dated minutes in Seven Threads.",
+            "将每天的分钟数整理成下周计划。",
+            "日ごとの分数を週間プランに変換して。",
+            "날짜별 시간을 주간 계획으로 정리해 줘."
+          ],
+          "accepts": [
+            "text/plain"
+          ]
+        },
+        "actions": [
+          {
+            "name": "weeks.list",
+            "description": "Choose saved weeks to share by daily total, without notes or activity names.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "weeks.list",
+          "fields": [
+            {
+              "name": "week",
+              "description": "Monday of the recorded week in local calendar dates."
+            },
+            {
+              "name": "days",
+              "description": "Recorded durations Monday through Sunday. Zero indicates no time logged."
+            }
+          ]
+        },
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          },
+          {
+            "type": "cove.browser-table/1"
+          }
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Productivity",
+      "artwork": "seven-threads",
+      "features": [
+        "Choose a spool for an activity and start the timer. Watch your week take shape as a stitched blanket.",
+        "Add time by hand and compare each day with the minutes you planned.",
+        "Collect embroidered designs as you focus and turn through your album.",
+        "Ask Cove to help plan next week from daily totals. Activity names and notes stay private."
+      ],
+      "sections": [
+        "Weekly sampler",
+        "Timer",
+        "Schedule",
+        "Album"
+      ],
+      "download_url": "/apps/cove/seven-threads/0.6.1.coveapp",
+      "digest": "35753397846395017df6097526274e7eb47120b3f6e5761927b2c7d0bc96a45b",
+      "source_digest": "5615626e4e8540b6c62eae51df76e140d56b7dc724f4f464c1eb44ba50055390",
+      "bytes": 11008757,
+      "package_blob_path": "mini-app-packages/cove/seven-threads/0.6.1/35753397846395017df6097526274e7eb47120b3f6e5761927b2c7d0bc96a45b/0.6.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "shadowplay",
+        "name": "Shadowplay",
+        "version": "0.6.1",
+        "min_host_version": "0.1.0-beta.23",
+        "description": "Run a Chinese shadow theatre. Stage Zhao Yun and other Peking opera roles or a woodland duet. Cast voices, vote on endings and export a captioned movie.",
+        "icon": "art/icon.png",
+        "entry": "index.html",
+        "capabilities": [
+          "chat.attach",
+          "speech.record",
+          "speech.transcribe",
+          "speech.speak",
+          "files.open",
+          "files.save",
+          "ai.generate"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Turn this story into a shadow puppet play.",
+            "Stage this dialogue with Zhao Yun and Zhang Fei, or Fox and Rabbit.",
+            "Rehearse this script with a narrator and two characters.",
+            "Adapt a web passage into a short play with stage directions."
+          ]
+        },
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "plays.list",
+          "fields": [
+            {
+              "name": "title",
+              "description": "Name of a saved play. For long scripts, the detail shows the part number."
+            },
+            {
+              "name": "lines",
+              "description": "Ordered stage directions, duration in seconds, speaker and dialogue."
+            }
+          ]
+        },
+        "actions": [
+          {
+            "name": "plays.list",
+            "description": "Choose recent saved shadow plays or script sections for discussion.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Creativity",
+      "artwork": "shadowplay",
+      "features": [
+        "Stage a Peking opera scene with Zhao Yun and Zhang Fei, or bring Fox and Rabbit to the screen.",
+        "Record a line, move the puppets and adjust the light behind the screen.",
+        "Bring dialogue from Chat into rehearsal. Set the speaker, gesture and timing for each line.",
+        "Invite the audience to vote on an ending or save a captioned movie of your performance."
+      ],
+      "sections": [
+        "Stage",
+        "Opera",
+        "Script",
+        "Voices",
+        "Audience"
+      ],
+      "download_url": "/apps/cove/shadowplay/0.6.1.coveapp",
+      "digest": "4026776209ed037901685e04b1a6370bac741e186b8402e632c4617915cc9e48",
+      "source_digest": "617bbb4d8d07d2692117b2dc916890d45c9cfebedde812a1824fada24bcafcf4",
+      "bytes": 15986168,
+      "package_blob_path": "mini-app-packages/cove/shadowplay/0.6.1/4026776209ed037901685e04b1a6370bac741e186b8402e632c4617915cc9e48/0.6.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "min_host_version": "0.1.0-beta.29",
         "entry": "index.html",
         "icon": "icon.png",
@@ -13519,6 +14230,96 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "sunprint",
+        "version": "0.6.1",
+        "min_host_version": "0.1.0-beta.28",
+        "name": "Sunprint",
+        "description": "Explore 66 botanical specimens, 40 seasonal layouts and 12 print recipes. Turn a photo or passage into a cyanotype or a printable trio of bookmarks.",
+        "entry": "index.html",
+        "icon": "assets/icon.png",
+        "capabilities": [
+          "chat.attach",
+          "files.save",
+          "camera.capture",
+          "local.cutout",
+          "ai.generate"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Make a botanical cyanotype bookmark with these words.",
+            "Turn a photo into a blue sun print.",
+            "Design a fern print with a short inscription.",
+            "Sketch a seasonal botanical arrangement using these plant names."
+          ]
+        },
+        "actions": [
+          {
+            "name": "prints.list",
+            "description": "Review recent saved cyanotypes, their inscriptions and exposure times.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "prints.list",
+          "fields": [
+            {
+              "name": "format",
+              "description": "Paper cut and finished pixel dimensions."
+            },
+            {
+              "name": "exposure",
+              "description": "Simulated exposure in minutes and seconds."
+            },
+            {
+              "name": "subjects",
+              "description": "Names of specimens, photo layers and inscriptions visible in the design."
+            }
+          ]
+        },
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Creativity",
+      "artwork": "sunprint",
+      "features": [
+        "Arrange 66 botanical specimens on light-sensitive paper or start with a photo.",
+        "Compare five simulated exposures on a test strip. Slide across the print to reveal the rinsed blue image.",
+        "Try 40 seasonal layouts and 12 print recipes, then add lettering from Chat or a passage you selected.",
+        "Save a cyanotype or lay out three bookmarks on one printable sheet."
+      ],
+      "sections": [
+        "Specimens",
+        "Layouts",
+        "Test strip",
+        "Wash",
+        "Prints"
+      ],
+      "download_url": "/apps/cove/sunprint/0.6.1.coveapp",
+      "digest": "09c67a43bed0abe3fe1c8adc10ea75483ebbf00f169625f7f90a703ebb7f27d2",
+      "source_digest": "c1916f6b5d9b9b744568fdb4284d15391310b7bd38672d189757fab521da7108",
+      "bytes": 6590096,
+      "package_blob_path": "mini-app-packages/cove/sunprint/0.6.1/09c67a43bed0abe3fe1c8adc10ea75483ebbf00f169625f7f90a703ebb7f27d2/0.6.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "personal",
         "app": "the-edit",
         "name": "The Edit",
@@ -14083,6 +14884,93 @@
       "source_digest": "2c22fd08a30cee56aee9be8bde09cfe0f69e66a144d47d1c6cc6bc9302014580",
       "bytes": 5579232,
       "package_blob_path": "mini-app-packages/cove/wilding/1.4.0/b0e4940307f77fdc9b4febb1aa884a3f1a4a192e9d3d1d770e46a3e2ada69914/1.4.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "wind-up",
+        "name": "Wind Up!",
+        "version": "0.6.1",
+        "min_host_version": "0.1.0-beta.26",
+        "description": "Wind a brass key for a daily challenge, stage a puppet show together or open 24 puzzle locks. Turn lists from Chat or the browser into tickets, or write a show with optional Cove AI.",
+        "icon": "art/icon.png",
+        "entry": "index.html",
+        "capabilities": [
+          "chat.attach",
+          "ai.generate"
+        ],
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "suggestFor": [
+            "Give me a list of little daily challenges to try.",
+            "把我的想法变成五分钟能玩的小挑战。",
+            "毎日楽しめる写真のお題を一週間分ください。",
+            "여럿이 실내에서 할 수 있는 놀이를 추천해 주세요."
+          ],
+          "accepts": [
+            "text/plain"
+          ]
+        },
+        "actions": [
+          {
+            "name": "tickets.review",
+            "description": "Choose completed challenge tickets and reflections to revisit in Chat",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "tickets.review",
+          "fields": [
+            {
+              "name": "label",
+              "description": "Challenge title"
+            },
+            {
+              "name": "detail",
+              "description": "Local completion date, theme and estimated minutes when known"
+            },
+            {
+              "name": "content",
+              "description": "The completed task, instructions and optional personal reflection"
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Entertainment",
+      "artwork": "wind-up",
+      "features": [
+        "Turn a brass key for a daily challenge or shuffle the wheel for another ticket.",
+        "Stage a three-act puppet show with friends or try to open 24 puzzle locks.",
+        "Turn a list from Chat or the web into a deck of challenges. Pick the lines you want to keep.",
+        "Revisit a finished show and ask Cove for a sequel."
+      ],
+      "sections": [
+        "Daily challenge",
+        "Shows",
+        "Vault",
+        "My tasks",
+        "History"
+      ],
+      "download_url": "/apps/cove/wind-up/0.6.1.coveapp",
+      "digest": "e5247d2a4488677c7e06a545fbc1c2a15229b99afd1a2705fa8ddd2a284e4321",
+      "source_digest": "1f5d3c00aff882e4f79d8640d4e69d1dee7ed5cb072b65dfb7604c307be11e63",
+      "bytes": 11479720,
+      "package_blob_path": "mini-app-packages/cove/wind-up/0.6.1/e5247d2a4488677c7e06a545fbc1c2a15229b99afd1a2705fa8ddd2a284e4321/0.6.1.coveapp"
     },
     {
       "manifest": {
@@ -15240,6 +16128,51 @@
       ],
       "cove/paper-window": [
         "focus-time",
+        "habits-wellbeing"
+      ],
+      "cove/cherry-float": [
+        "cooking",
+        "casual-games"
+      ],
+      "cove/liftoff": [
+        "tasks-planning",
+        "personal-organization"
+      ],
+      "cove/lightwell": [
+        "habits-wellbeing",
+        "notes-journals"
+      ],
+      "cove/lucky-dip": [
+        "casual-games",
+        "tasks-planning"
+      ],
+      "cove/packed": [
+        "travel",
+        "tasks-planning",
+        "personal-organization"
+      ],
+      "cove/paper-miles": [
+        "travel",
+        "notes-journals",
+        "photo-video"
+      ],
+      "cove/seven-threads": [
+        "focus-time",
+        "notes-journals",
+        "habits-wellbeing"
+      ],
+      "cove/shadowplay": [
+        "music-audio",
+        "writing",
+        "photo-video"
+      ],
+      "cove/sunprint": [
+        "design-illustration",
+        "photo-video"
+      ],
+      "cove/wind-up": [
+        "casual-games",
+        "puzzles-trivia",
         "habits-wellbeing"
       ]
     }

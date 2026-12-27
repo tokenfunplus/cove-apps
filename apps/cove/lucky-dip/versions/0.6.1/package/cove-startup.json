@@ -1,0 +1,40 @@
+{
+  "format": "cove.startup/1",
+  "steps": [
+    [
+      {
+        "sql": "CREATE TABLE mixes (id TEXT PRIMARY KEY, recipe TEXT NOT NULL, rev INTEGER NOT NULL)"
+      },
+      {
+        "sql": "CREATE TABLE turns (seq INTEGER PRIMARY KEY, mix TEXT NOT NULL, name TEXT NOT NULL, result TEXT NOT NULL, color INTEGER NOT NULL, drawn INTEGER NOT NULL)"
+      },
+      {
+        "sql": "CREATE INDEX turns_mix ON turns(mix,seq)"
+      },
+      {
+        "sql": "CREATE TABLE prefs (name TEXT PRIMARY KEY, value TEXT NOT NULL)"
+      }
+    ],
+    [
+      {
+        "sql": "CREATE TABLE deliveries (delivery TEXT PRIMARY KEY, mix TEXT)"
+      },
+      {
+        "sql": "CREATE TABLE games (slot TEXT PRIMARY KEY, rev INTEGER NOT NULL, caption TEXT NOT NULL, snapshot TEXT NOT NULL)"
+      }
+    ],
+    [
+      {
+        "sql": "CREATE TABLE stamps (mix TEXT PRIMARY KEY, kept INTEGER NOT NULL)"
+      },
+      {
+        "sql": "INSERT INTO stamps(mix,kept) SELECT mix,COUNT(*) FROM turns WHERE mix LIKE 'play-%' GROUP BY mix"
+      }
+    ],
+    [
+      {
+        "sql": "ALTER TABLE turns ADD COLUMN literal INTEGER NOT NULL DEFAULT 0"
+      }
+    ]
+  ]
+}

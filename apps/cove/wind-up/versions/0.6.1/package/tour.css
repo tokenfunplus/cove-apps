@@ -1,0 +1,131 @@
+/* An enamel translation plate fastened to the canopy. */
+#language {
+  font: bold 13px/1.2 var(--display); color:#ffe7ac; padding:6px 14px; border:1px solid #f1c077; border-radius:30px;
+  background:var(--rivet) 5px center/5px 5px no-repeat,var(--rivet) right 5px center/5px 5px no-repeat,
+    linear-gradient(#29625b,#10423e 60%,#112d2c);
+  box-shadow:inset 0 0 0 1px #280a02,0 0 0 2px #70290d,0 2px 1px 2px #d3923d,0 5px 5px #2608009c;
+  text-shadow:0 1px 1px #041a12; min-height:30px;
+}
+#stage #language { position:absolute; left:1.6%; top:2%; z-index:3; font-size:clamp(12px,1.35cqw,18px); padding: .39em 1em; }
+#language:hover { filter:brightness(1.22); }
+#language:focus-visible { outline:3px solid var(--cove-accent,#fff); outline-offset:4px; }
+#language:active { translate:0 1px; }
+main.parchment #language { float:right;margin:0 8px 8px; font-size:12px; }
+main.parchment #name { clear:both; }
+main.parchment #number { overflow-wrap:normal; }
+#drawer .undoStub,.windClock {
+  background:linear-gradient(#ffeed591,#ffe7b990),var(--fibre); color:#542510; font:bold 15px var(--type);
+  display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; align-items:center;
+  padding:6px 12px; margin:0 auto 14px; border:2px solid #ad6f28; outline:1px solid #5d2309; box-shadow:var(--shadow);
+}
+.undoStub button,.windClock button { color:#82210e; font-weight:bold; min-height:32px; padding-inline:4px; text-underline-offset:4px; text-decoration:underline; }
+:root[lang=zh-CN] {
+  --type:"Songti SC","STSong","Noto Serif CJK SC","PingFang SC",serif;
+  --display:"Songti SC","STSong","Noto Serif CJK SC","PingFang SC",serif;
+  --print:"Songti SC","STSong","PingFang SC",serif;
+}
+:lang(zh-CN) #drawer:not(.room) #heading { font-weight:900;letter-spacing:.03em; }
+:lang(zh-CN) #drawer.souvenir .hero[data-finished=true]::after {content:'完成'}
+:lang(zh-CN) #drawer .list button small,:lang(zh-CN) #drawer .helper { line-height:1.45; }
+:lang(zh-CN) #drawer .kicker { letter-spacing:.04em; }
+:lang(zh-CN) #drawer .week small { white-space:nowrap; }
+:lang(zh-CN) #plunger span,:lang(zh-CN) #paperTitle { font-family:var(--print); font-weight:900; }
+@container (max-width:450px) {
+  #stage #language {font-size:11px; min-height:26px; top:3%; left:2.3%;}
+}
+:root[data-cove-theme=dark] {
+  color-scheme:dark;
+  --stock:linear-gradient(#edcc9770,#e3b5745c),var(--fibre);
+  --brass:linear-gradient(#ffe2a0,#dda553 25%,#bf7335 86%,#eabb6c);
+  --enamel:linear-gradient(#bf4227,#8c2016 42%,#761404 89%,#ba3a1d);
+}
+:root[data-cove-theme=dark] body {
+  background:radial-gradient(ellipse at center, #490d0800 18%,#090506de 88%),repeating-linear-gradient(92deg,#140504 0,#300b09 14px,#41130d 33px,#1f0506 50px,#0e0304 63px);
+}
+:root[data-cove-theme=dark] #stage {filter:brightness(.86) saturate(.95);}
+:root[data-cove-theme=dark] nav {background:linear-gradient(#461b11,#220e08 40%,#140907);color:var(--cove-text,#ffdfb2);}
+:root[data-cove-theme=dark] #drawer::backdrop { background:#0b0505cf; }
+:root[data-cove-theme=dark] #drawer:not(.room,.pool,.programs,.logbook,.souvenir) #content,
+:root[data-cove-theme=dark] #details,:root[data-cove-theme=dark] main.parchment {
+  background:linear-gradient(#f2d8a895,#d49b5d56),var(--stock);
+}
+:root[data-cove-theme=dark] #drawer textarea {background:linear-gradient(#f7e1bcba,#ffe3b0a3),var(--fibre);color:#281609;}
+:root[data-cove-theme=dark] #drawer .heading,:root[data-cove-theme=dark] #drawer .ledgerBook {filter:brightness(.93);}
+:root[data-cove-theme=dark] main.parchment {color:#30160b;}
+.windClock {
+  border-radius:12px; justify-content:center;gap:3px 12px; padding:7px 9px;
+  background:radial-gradient(ellipse at 45% 0%,#195d55,#092623 86%);
+  box-shadow:inset 0 0 0 1px #ffe6a2,0 3px 4px #2a0d0699;
+}
+.windClock span { color:#ffe091; letter-spacing:.05em; font:bold 18px/1.1 "Courier New",monospace; text-shadow:0 1px #000; }
+.windClock button {color:#ffedb8; text-decoration:none; border:1px solid #ecbd68; border-radius:6px; padding:3px 8px; font:600 15px var(--type);}
+.windClock button[data-action=timer-reset] {border:none; text-decoration:underline; font-size:14px;}
+.windClock.ticking span { color:#ffecc1; }
+.windClock.ticking button[data-action=timer] {background:var(--enamel);}
+#details .windClock { margin:10px auto 0; }
+#drawer .undoStub {max-width:440px;}
+#drawer .windClock button:focus-visible {outline-color:#fff8ce;}
+@media (max-width:390px) {
+  .windClock {gap:3px 6px;}
+  .windClock button {padding-inline:5px;}
+}
+.parchment .windClock button[data-action=timer] {
+  color:#421605; background:var(--brass);
+  border:1px solid #9c6226; box-shadow:inset 0 0 0 1px #ffe6a5,0 2px 1px #0b1a15;
+}
+.parchment .windClock.ticking button[data-action=timer] { background:var(--enamel);color:#ffeec9; }
+.parchment .windClock button[data-action=timer-reset] { color:#ffe4a4; background:none; box-shadow:none; }
+.parchment .windClock button:focus-visible {outline:3px solid #fff9bb;outline-offset:2px;}
+:root[data-cove-theme=dark] #drawer.souvenir #content {background:url(art/booth-rail.webp) center/100% 100%;}
+
+/* Four enamel language plates with a brass selection mark. */
+#cabinet {position:relative}
+#language::after {content:'▾';font:normal .89em Georgia,serif;margin-left:.44em;color:#ffd580}
+#language[aria-expanded=true]::after {content:'▴'}
+#language-menu {
+  position:absolute; z-index:20; padding:6px; width:174px; color:#49210f;
+  background:linear-gradient(90deg,#3e0d06,#87371c 45%,#481009);
+  border:2px solid #edb15d; border-radius:11px; box-shadow:0 0 0 2px #431505,inset 0 0 0 1px #fecc7288,0 6px 14px #150500aa;
+}
+#language-menu button {
+  display:block; text-align:left; width:100%;padding:7px 9px; min-height:39px;
+  background:var(--stock); color:#4b220f; font:bold 16px/1.4 var(--type);
+  border:0; border-radius:0; border-bottom:1px dashed #975a36; box-shadow:none; text-shadow:none;
+}
+#language-menu button:first-child {border-radius:5px 5px 0 0}
+#language-menu button:last-child {border-radius:0 0 5px 5px;border:0}
+#language-menu button::before {display:inline-block; width:1.4em;content:'✦';color:#be854b}
+#language-menu button[aria-checked=true] {background:var(--enamel);color:#fff1c4}
+#language-menu button[aria-checked=true]::before {content:'✓';color:#ffe297}
+#language-menu button:is(:hover,:focus-visible) {background:linear-gradient(#165951,#0d372f);color:#ffedc6;outline:1px solid #e6ab62;outline-offset:-2px}
+main.parchment #language-menu {
+  clear:both;display:grid;grid-template-columns:1fr 1fr;position:relative;width:100%;margin:10px auto;
+}
+main.parchment #language-menu button {border-radius:4px;font-size:14px; padding:6px 4px}
+:root[lang=ja] {
+  --type:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;
+  --display:var(--type); --print:var(--type);
+}
+:root[lang=ko] {
+  --type:"AppleMyungjo","Batang","Noto Serif CJK KR","Apple SD Gothic Neo",serif;
+  --display:var(--type); --print:var(--type); word-break:keep-all;
+}
+:root:is([lang=ko],[lang=ja]) #drawer:not(.room) #heading {font-weight:900;letter-spacing:.017em}
+:root[lang=ja] #drawer.souvenir .hero[data-finished=true]::after {content:'達成'}
+:root[lang=ko] #drawer.souvenir .hero[data-finished=true]::after {content:'완료'}
+:root:is([lang=ja],[lang=ko]) #drawer :is(.list button small,.helper) {line-height:1.49}
+:root:is([lang=ja],[lang=ko]) #drawer .kicker {letter-spacing:.02em}
+:root:is([lang=ja],[lang=ko]) #drawer .week small {white-space:nowrap}
+:root:is([lang=ja],[lang=ko]) :is(#plunger span,#paperTitle) {font-family:var(--print);font-weight:900}
+:root[lang=ja] #plunger span {font-size:2.94cqw;}
+:root:is([lang=ja],[lang=ko]) nav {column-gap:.28cqw}
+@container(max-width:440px) {
+  :root:is([lang=ja],[lang=ko]) nav {column-gap:0}
+  :root:is([lang=ja],[lang=ko]) nav button {font-size:13px}
+  #stage #language {padding-inline:10px}
+}
+:root:is([lang=ja],[lang=ko]) :is(.ticketRail button span,.prizeCard strong) { text-wrap:balance; }
+@container(max-width:332px) {
+  :root[lang=ja] nav button {font-size:12px}
+}
+:root:is([lang=ja],[lang=ko]) #drawer:not(.room) #heading {text-wrap:balance}

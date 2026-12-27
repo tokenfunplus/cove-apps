@@ -1,0 +1,41 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "paper-miles",
+  "name": "Paper Miles",
+  "description": "Explore 10 paper maps and 64 keepsakes in four languages. Bind your own travel journal with photos, notes and browser clippings.",
+  "version": "0.6.1",
+  "min_host_version": "0.1.0-beta.28",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": ["chat.attach", "files.save", "camera.capture", "ai.generate"],
+  "accepts": [{"type":"cove.browser-selection/1"}],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "suggestFor": [
+      "Make this itinerary into an illustrated travel journal.",
+      "把这段旅行回忆做成带照片的纪念页。",
+      "この旅程をイラスト付きの旅日記にして。",
+      "이 여행 추억을 사진이 담긴 한 페이지로 꾸며 줘."
+    ],
+    "accepts": ["text/plain"]
+  },
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "pages.list",
+    "fields": [
+      {"name": "place", "description": "The place or page title."},
+      {"name": "caption", "description": "A short handwritten caption."},
+      {"name": "date", "description": "The optional travel date in YYYY-MM-DD."},
+      {"name": "kind", "description": "Plan, example or recorded memory. An itinerary does not establish a visit."},
+      {"name": "story", "description": "The saved memory or itinerary, without photos."}
+    ]
+  },
+  "actions": [{
+    "name": "pages.list",
+    "description": "Choose recently edited travel journal pages for review, without personal photos.",
+    "inputSchema": {"type": "object", "properties": {}, "additionalProperties": false}
+  }]
+}

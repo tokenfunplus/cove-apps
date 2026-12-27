@@ -1,0 +1,83 @@
+/* The language marker is a double-ruled slip, kept within reach in the side panel. */
+#desk header #language {
+  font:600 13px/1.1 var(--book);padding:.46em .72em;min-height:31px;white-space:nowrap;
+  color:#7f3420;background:linear-gradient(#fff8e998,#ffe9c385),var(--grain);border:1px solid #b08457;
+  border-radius:3px;box-shadow:inset 0 0 0 2px #fff9e7,0 1px 2px #41260733;margin-inline:3px
+}
+#language[lang="zh-CN"] {font-family:"Songti SC","STSong",serif!important}
+#desk header #language:hover {background-color:#ffddb0;box-shadow:inset 0 0 0 2px #fff5dc,0 1px 4px #41260755}
+#desk header #language:focus-visible {outline-offset:3px}
+#desk header #language[aria-busy="true"] {cursor:progress}
+:root:is(:lang(zh),:lang(ja),:lang(ko)) {--book:Baskerville,"Songti SC","STSong","Noto Serif CJK SC",serif;--pen:"Snell Roundhand","Kaiti SC","STKaiti","KaiTi","Songti SC",serif}
+:root:is(:lang(zh),:lang(ja),:lang(ko)) :is(#name,#place,.cloth-cover .book-name,.entry-place input,.script-title input,#trip,#heading) {font-family:var(--book);font-style:normal;line-height:1.18}
+:root:is(:lang(zh),:lang(ja),:lang(ko)) #story {font-family:var(--book);font-weight:500}
+:root:is(:lang(zh),:lang(ja),:lang(ko)) .bench .leaf-title .small-caps {line-height:1.45}
+#sheet #error:not(:empty) {flex:none}
+#desk :is(#expand,#library) {min-width:0}
+@media(min-width:581px) and (max-width:1020px),(min-width:761px) and (max-height:632px) {
+  #desk:not(.exploring) header {gap:2px}
+  #desk:not(.exploring) header button {gap:4px;padding-inline:6px}
+  #desk:not(.exploring) header .wide {display:none}
+}
+@media(max-width:580px) {
+  #desk:not(.exploring) header {grid-template-columns:minmax(0,1fr) auto auto auto auto auto}
+  #desk:not(.exploring) .bookTitle {grid-column:1/4}
+  #desk:not(.exploring) header #language {grid-row:1;grid-column:6;padding:.48em .45em;min-height:30px}
+  #desk:not(.exploring) header #share {grid-column:5}
+  #desk:not(.exploring) header #expand {grid-column:6}
+  #desk:not(.exploring) header #favorite {grid-column:3}
+  #desk:not(.exploring) header #edit {grid-column:4}
+  #desk:not(.exploring) header #contents {grid-column:1/3}
+  #desk.exploring header {gap:1px}
+  #desk.exploring header button {padding-inline:4px;font-size:13px}
+}
+@media(max-width:415px) {
+  #desk:not(.exploring) header :is(#mapOpen,#visaOpen)>span:not([data-icon]) {display:none}
+  #desk.exploring header :is(#returnBook,#mapOpen,#visaOpen) .icon {display:none}
+  #desk header #language {padding-inline:.35em}
+}
+[data-cove-theme=dark] :is(#sheet[data-craft],.decision)[open]::backdrop {background:radial-gradient(ellipse,#473221a8,#171c1fe6)}
+[data-cove-theme=dark] #sheet[data-slip]::backdrop {background:#0e181acc}
+[data-cove-theme=dark] #sheet :is(.decision,.bar,.caption-tools,.right-leaf,.left-leaf) {color-scheme:light}
+[data-cove-theme=dark] :is(#sheet[open],#spread,#studio) {filter:brightness(.94)}
+[data-cove-theme=dark] #sheet[data-craft] {--tan:#70462a;--blue:#154269}
+#sheet .decision-actions,.decision .decision-actions{color:#173849}
+#sheet .choice small {hyphens:auto}
+#sheet .review select {max-width:100%;min-width:0}
+#sheet .fold-nav{
+  order:-1;display:grid;grid-template-columns:34px minmax(0,1fr) 34px auto auto auto;align-items:center;gap:6px;
+  background:linear-gradient(#ead5ad4d,#faedcc77),var(--grain);padding:5px 12px;flex:none;border-bottom:1px dashed #90643b77
+}
+#sheet .fold-nav button {padding:.33em .5em;min-height:32px;font:600 14px var(--book);color:#19416a}
+#sheet .fold-nav select {padding:.25em .6em;max-width:100%;font-size:14px}
+#sheet .fold-nav small {font-size:12px}
+#sheet .log-tear {display:flex;flex-wrap:wrap;align-items:center;gap:.72em;border:1px double #ae6c39;border-width:3px 0;padding:.9em 0}
+.log-tear h3 {flex:1 1 170px;text-wrap:balance;overflow-wrap:anywhere}
+#sheet .log-tear select {flex:1 1 155px}
+#logPages {padding-left:1.3em;border-left:1px dashed #af5b37;display:grid;gap:12px;min-width:0}
+#logPages h3 {position:relative;font:italic 600 18px var(--book)}
+#logPages h3:before{content:"";width:12px;height:12px;background:radial-gradient(circle at 36% 35%,#ffe6a5,#aa6429 65%,#643117);border-radius:50%;position:absolute;left:calc(-1.01em - 6px);top:4px}
+#logPages details {min-width:0;background:var(--letter);box-shadow:var(--edge);padding:11px 14px;overflow-wrap:anywhere;border:1px solid #bc935578}
+#logPages summary {display:flex;align-items:center;gap:1em;cursor:pointer}
+#logPages summary:after {content:"＋";color:var(--rust);margin-left:auto}
+#logPages details[open] summary:after {content:"−"}
+#logPages details[open] summary {border-bottom:1px dashed #85552d6b;padding-bottom:8px;margin-bottom:1em}
+#logPages summary img {width:24%;max-width:115px;aspect-ratio:1.5;object-fit:cover;box-shadow:0 2px 3px #51250759;border:4px solid ivory;rotate:-2deg}
+#logPages b {display:block;font:600 23px var(--book)}
+#logPages p {font:16px/1.7 var(--book);color:#472a15;white-space:pre-wrap;margin-block:.8em}
+#logPages em {font:italic 20px var(--book);color:#16476a}
+#logPages small {display:block;color:var(--rust);margin-bottom:.34em}
+#sheet .undo-photo {font:italic 600 15px/1.2 var(--book);color:#8e2f21;min-height:1.7em;padding:2px .35em;text-decoration:underline;text-underline-offset:3px}
+#sheet .undo-place{color:#8d3119;min-height:32px;background:#faefce9c;border:1px dashed #a86537}
+@media(max-width:525px){
+  #sheet .fold-nav {grid-template-columns:36px minmax(0,1fr) 36px minmax(58px,auto);column-gap:3px;row-gap:0;padding:3px 7px}
+  #sheet .fold-nav small {grid-row:2;grid-column:1/4;text-align:center}
+  #sheet .fold-nav button:last-child{grid-row:2;grid-column:4}
+  #sheet:has(.fold-nav) .sheethead {min-height:45px;padding:5px 9px}
+  #sheet:has(.fold-nav) #heading:before,#sheet:has(.fold-nav) .slip-decoration {display:none}
+  #sheet .log-tear {gap:7px}
+}
+#journal #inbox {display:flex;padding:.43em .9em;min-height:32px;border:1px dashed #9a6336;border-radius:2px;background:#ffe8b95c;color:#793117;font:italic 600 16px/1.18 var(--book);align-self:stretch;margin:9px 0 2px}
+#journal #inbox:hover {background:#ffdc9485}
+#sheet #body>.bar {flex-wrap:wrap}
+#sheet[data-slip] #body .review[hidden]{display:none!important}

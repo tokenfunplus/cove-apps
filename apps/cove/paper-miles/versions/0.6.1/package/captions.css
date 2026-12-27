@@ -1,0 +1,40 @@
+.caption-workshop {
+  min-width:0;
+  color:var(--ink);
+  border:1px dashed var(--rule);
+  border-radius:7px;
+  background:#b78d590d;
+}
+.caption-workshop summary { cursor:pointer; padding:9px 11px; font:600 14px/1.4 system-ui }
+.caption-workshop summary:focus-visible { outline:3px solid #1889bb; outline-offset:2px; border-radius:6px }
+.caption-workshop > summary { display:flex; align-items:center; gap:8px; list-style:none }
+.caption-workshop > summary::-webkit-details-marker { display:none }
+.caption-workshop > summary .icon:last-child { margin-left:auto; width:15px }
+.caption-workshop[open] > summary .icon:last-child { transform:rotate(180deg) }
+.caption-tools,.caption-cuts,.caption-options,.caption-ai[open] { display:grid; grid-template-columns:minmax(0,1fr); gap:7px }
+.caption-tools { padding:0 11px 11px }
+.caption-tools :is(.caption-cuts,.caption-options,small):empty { display:none }
+:is(.caption-cuts,.caption-options) button {
+  background:var(--field); padding:8px 11px;
+  min-width:0; font:italic 17px/1.32 Georgia,serif;
+  border-left:3px solid var(--rust); border-radius:2px 5px 5px 2px;
+  text-align:start; justify-content:flex-start; overflow-wrap:anywhere;
+  box-shadow:0 1px 2px #2b1a1329;
+}
+:is(.caption-cuts,.caption-options) button:hover { background:#b090681c }
+.caption-tools .caption-ai { border-top:1px dashed var(--rule); margin-top:3px }
+.caption-ai summary { padding:8px 0 2px; font-size:13px }
+.caption-ai textarea { min-height:82px }
+.caption-local { flex-direction:row; align-items:center; font-weight:500 }
+.caption-local input { margin:0 }
+.caption-actions,.caption-draft { display:flex; align-items:end; flex-wrap:wrap; gap:8px }
+.caption-draft { border-top:1px dashed var(--rule); padding-top:10px }
+.caption-draft label { flex:1 1 215px }
+.caption-tools button { max-width:100%; overflow-wrap:anywhere }
+.caption-tools :is(input,textarea) { color:var(--body) }
+
+:root:is(:lang(zh),:lang(ja),:lang(ko)) #sheet .caption-workshop summary {font-style:normal;letter-spacing:.02em}
+:root:is(:lang(zh),:lang(ja),:lang(ko)) #sheet .caption-workshop :is(.caption-cuts,.caption-options) button {font-style:normal;line-height:1.5}
+:root:is(:lang(zh),:lang(ja),:lang(ko)) #sheet .caption-workshop .caption-tools small {line-height:1.55}
+:root:is(:lang(zh),:lang(ja),:lang(ko)) #sheet .caption-workshop .caption-ai textarea {line-height:1.56}
+:root:is(:lang(zh),:lang(ja),:lang(ko)) #sheet .caption-workshop .caption-local {line-height:1.35}

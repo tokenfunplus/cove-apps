@@ -1,0 +1,21 @@
+:root[lang=ja]{--script:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;--serif:var(--script)}
+:root[lang=ko]{--script:"AppleMyungjo","Nanum Myeongjo","Noto Serif CJK KR",serif;--serif:var(--script);word-break:keep-all;overflow-wrap:anywhere}
+:root[lang=zh-CN]{--script:"Songti SC","STSong","Noto Serif CJK SC",serif;--serif:var(--script)}
+[data-action=toggle-language]::after{content:" ▾";font-size:.82em}
+#chooser #choicesList :is(:lang(ja),:lang(ko),:lang(zh)){line-height:1.4}
+#chooser[open]{overscroll-behavior:contain}
+#chooser{
+  width:min(92vw,366px);max-height:94svh;margin:auto;
+  background:#0a241c url(art/felt.png);color:#ffeabf;padding:0 14px 13px;
+  border:5px ridge #d7a355;border-radius:24px;box-shadow:0 10px 32px #120400cb,inset 0 0 28px #0008;
+  font:19px/1.2 var(--script);text-align:center;
+}
+#chooser::backdrop {background:#140901ad;backdrop-filter:blur(2px)}
+#chooser h3{font:italic 600 23px/1.18 var(--script);margin:14px 0 10px;display:flex;align-items:center;justify-content:center;gap:10px}
+#chooser h3::before{content:"";width:32px;height:32px;flex:none;background:var(--decal) var(--iris)/316% auto;border-radius:50%;border:1px solid #eec578}
+#choicesList{padding:4px 7px;overflow:auto;max-height:clamp(80px,calc(91svh - 156px),395px);scrollbar-color:#ba8545 transparent;scrollbar-width:thin;overscroll-behavior:contain}
+#choicesList [role=option]{text-align:left;position:relative;cursor:pointer;display:flex;align-items:center;min-height:42px;padding:7px 7px 7px 36px;border-radius:13px 4px;border:1px solid transparent;border-bottom-color:#c2914652}
+#choicesList [aria-selected=true]{color:#ffe59b;background:#155640}
+#choicesList [aria-selected=true]::before{content:"";position:absolute;left:5px;width:23px;height:23px;border-radius:50%;background:var(--decal) var(--check)/315% auto}
+#choicesList .cursor[role=option],#choicesList [role=option]:hover{border-color:#ffd279;background-color:#714119;color:#fff3d1}
+#leaveChoice{font:inherit;color:#ffebc1;min-width:105px;margin-top:12px;background:var(--case);border:3px double #ba8945;padding:6px 18px;border-radius:20px}

@@ -1,0 +1,297 @@
+/* The fifth cartridge adds a language switch without covering a working control. */
+#arcade {
+  width: min(790px, 96%);
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(80px, 0.72fr);
+}
+#arcade #language {
+  --h: 222;
+  white-space: nowrap;
+  font-size: 14px;
+}
+#arcade #language::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1.4px solid #41255f;
+  border-radius: 50%;
+  vertical-align: -1px;
+  background:
+    linear-gradient(transparent 43%, #422759 43% 56%, transparent 56%),
+    radial-gradient(ellipse 25% 65% at 50% 50%, transparent 72%, #422759 74% 96%, transparent 100%);
+}
+#arcade button:focus-visible,
+#quick button:focus-visible,
+#group:focus-visible,
+#selector button:focus-visible {
+  outline: 3px solid #ffed71;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 5px #331559;
+}
+#arcade button,
+#quick button {
+  min-width: 0;
+}
+#selector {
+  color: #30174d;
+  padding: 17px 13px 13px;
+  width: min(404px, 94vw);
+  border-radius: 27px;
+  background:
+    radial-gradient(ellipse 67% 32% at 22% 0%, #fff8, transparent),
+    linear-gradient(132deg, #ecbaff, #9050cf 34%, #ac83e0 44%, #7550af 85%, #d896ef);
+  border: 2px solid #4d2577;
+  box-shadow:
+    inset 0 2px 2px white,
+    inset 0 0 5px 4px #f4adffab,
+    0 2px 0 2px #e4abff,
+    0 8px 22px #301048a6;
+  max-height: 92dvh;
+  overflow: auto;
+}
+#selector::backdrop {
+  background: #2814339c;
+  backdrop-filter: blur(3px);
+}
+#selectorHeading {
+  text-align: center;
+  margin: 0 auto 14px;
+  width: 90%;
+  font:
+    850 17px/1.32 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  border-radius: 10px;
+  padding: 6px 12px;
+  overflow-wrap: anywhere;
+  color: #273505;
+  border: 2px solid #5a336b;
+  background:
+    repeating-linear-gradient(transparent 0 2px, #48581422 2px 3px), linear-gradient(#b1db0b, #eeff63);
+  box-shadow:
+    inset 0 2px 4px #273c15a6,
+    0 1px 1px 1px white,
+    0 0 0 3px #5a3184;
+}
+#selectorChoices {
+  background: linear-gradient(135deg, #d9b7ff, #aa83da);
+  box-shadow:
+    inset 0 3px 4px #44185f8c,
+    0 2px 0 #f5caff;
+  padding: 10px;
+  max-height: min(53dvh, 400px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 12px;
+  border-radius: 18px;
+  display: grid;
+  gap: 9px;
+}
+#selector button {
+  text-align: start;
+  min-height: 39px;
+  padding: 7px 13px;
+  border-radius: 20px;
+  border: 1px solid #71418c;
+  background: linear-gradient(white, #ead2ff 36%, #debfff 57%, #b389e4 96%);
+  font-weight: 750;
+  color: #30174d;
+  box-shadow:
+    inset 0 -2px 1px #6c26845c,
+    0 2px 0 1px #4e2e71;
+  overflow-wrap: anywhere;
+}
+#selector #selectorCancel {
+  background: linear-gradient(white, #ffbaff 32%, #ff7bbb 90%);
+  text-align: center;
+  width: 100%;
+  margin-top: 11px;
+}
+#selector button[aria-selected="true"] {
+  background: linear-gradient(white, #82ffea 42%, #24ceca);
+}
+#selector button[aria-selected="true"]::after {
+  content: "✓";
+  float: right;
+  font-weight: 950;
+}
+#selectorChoices button:hover {
+  filter: brightness(1.07);
+}
+#selector button:active {
+  transform: translateY(1px);
+}
+#sheet .chance-panel {
+  border: 1px solid #86559e;
+  background: linear-gradient(135deg, #faf4ff, #e8cafe);
+  border-radius: 14px;
+  padding: 8px 12px;
+  color: #38154d;
+  box-shadow:
+    0 2px 0 #8a569f,
+    inset 0 1px white;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.chance-panel > summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+.chance-panel p {
+  margin: 6px 0;
+  font-size: 13px;
+}
+.chance-panel div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-block: 6px;
+  border-top: 1px dashed #b78acf;
+  overflow-wrap: anywhere;
+}
+.chance-panel b {
+  flex: 1;
+  min-width: 0;
+}
+.chance-panel output {
+  font:
+    bold 13px ui-monospace,
+    monospace;
+  color: #213304;
+  border: 1px solid #9367a0;
+  border-radius: 7px;
+  background: #d9f761;
+  padding: 3px 6px;
+  box-shadow: inset 0 2px 4px #2c444644;
+}
+.chance-panel .spent {
+  opacity: 0.72;
+}
+.chance-panel .spent output {
+  background: #ead8ff;
+  color: #401f61;
+}
+html[lang="zh-CN"] #sheet:not(.cabinet) #heading {
+  letter-spacing: 0.08em;
+}
+html[lang="zh-CN"] #sheet .ticket strong,
+html[lang="zh-CN"] .record strong {
+  font-family: "Kaiti SC", "STKaiti", "PingFang SC", sans-serif;
+  line-height: 1.24;
+}
+html[lang="zh-CN"] .group-head .charm {
+  flex-shrink: 0;
+}
+html[data-cove-theme="dark"] #arcade {
+  background: linear-gradient(135deg, #5d348a, #432161);
+  border-color: #dba5ff;
+}
+html[data-cove-theme="dark"] #selectorChoices {
+  background: linear-gradient(155deg, #31154f, #482064);
+}
+html[data-cove-theme="dark"] #sheet .chance-panel {
+  background: linear-gradient(145deg, #4a2965, #321949);
+  color: #ffedff;
+}
+@media (max-width: 680px) {
+  #arcade {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) 76px;
+    width: min(96%, 475px);
+    gap: 7px;
+    margin-block: 0 9px;
+    padding: 6px;
+  }
+  #arcade button {
+    font-size: clamp(12px, 3.8vw, 14px);
+  }
+  #arcade #language {
+    grid-column: 3;
+    grid-row: 1/3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+  }
+  #arcade #language::before {
+    display: block;
+    margin: 0;
+    scale: 1.35;
+  }
+}
+@media (max-width: 355px) {
+  #arcade {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) 64px;
+    gap: 6px;
+  }
+  #arcade button,
+  #arcade #language {
+    font-size: 12px;
+  }
+  #arcade button::before {
+    margin-right: 2px;
+  }
+  #quick button {
+    white-space: nowrap;
+    max-width: 40%;
+    padding-inline: 10px;
+  }
+  #quick {
+    width: 96%;
+    gap: 6px;
+  }
+}
+@media (min-width: 681px) and (max-width: 760px) {
+  #arcade button {
+    font-size: 13px;
+  }
+  #arcade #language {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #selector *,
+  #arcade * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+#status {
+  top: max(10px, env(safe-area-inset-top));
+  bottom: auto;
+  border: 1px solid #ffe7ffcc;
+  background: linear-gradient(#614281, #311650 55%, #462063);
+  box-shadow:
+    inset 0 1px 3px #f8cdff70,
+    0 4px 14px #31074970;
+}
+#sheet .group-model input[type="checkbox"] {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  flex: none;
+  margin: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 1px solid #543576;
+  background: linear-gradient(#e4c5ff, #f6e2ff);
+  box-shadow:
+    inset 0 2px 4px #310c5477,
+    0 1px 1px white;
+  cursor: pointer;
+}
+#sheet .group-model input:checked {
+  background: linear-gradient(#c8ffff, #5cfadf 47%, #50d7d2);
+}
+#sheet .group-model input:checked::after {
+  content: "✓";
+  color: #342057;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+#quick:not([hidden]) ~ #carry #poolName span {
+  display: none;
+}

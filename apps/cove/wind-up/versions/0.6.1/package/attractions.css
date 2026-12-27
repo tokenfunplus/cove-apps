@@ -1,0 +1,231 @@
+/* Brass rail and velvet-lined desks */
+nav { gap: .9cqw; font-size:clamp(14px,1.47cqw,20px); }
+nav button { white-space:nowrap; }
+#vault,#prizes { color:#ffca70; }
+@container (max-width: 960px) {
+  nav { gap:.25cqw; padding-inline:6px; }
+  nav button { gap:4px; padding-inline:4px; }
+  .modes button { padding-inline:6px; }
+}
+@container (max-width: 810px) {
+  nav button svg:not(#audio svg) { display:none; }
+}
+@container (max-width: 650px) {
+  nav { display:grid; grid-template-columns:repeat(12,1fr); gap:3px 0; }
+  .modes { grid-column:span 5; }
+  nav #shows { grid-column:span 3; }
+  nav #vault, nav #prizes, nav #again,nav #past,nav #chatDraft { grid-column:span 2; }
+  nav #themes { grid-column:span 4; }
+  nav #audio { grid-column:span 2; }
+  nav:has(#chatDraft[hidden]) #past,nav:has(#chatDraft[hidden]) #again { grid-column:span 3; }
+  nav button { padding-inline:0; }
+  nav button { min-width:0; font-size:clamp(12px,3.8cqw,15px); }
+  nav #audio { min-width:30px; }
+}
+#drawer.room {
+  padding:6px; width:min(1430px,calc(100% - 18px)); max-height:96svh;
+  background:linear-gradient(120deg,#663214,#ce903a 15%,#6a3310 45%,#c0812b 76%,#50200e);
+  box-shadow:0 15px 36px #130704b0,inset 0 0 0 1px #f3bf61,inset 0 0 0 3px #481a0c;
+}
+.room .heading {
+  padding:9px 14px; margin:0; color:#ffe5a4; text-shadow:0 2px #260501;
+  background:radial-gradient(ellipse at top,#ab341c,#681509 78%);
+  box-shadow:inset 0 0 0 2px #4c1509,inset 0 0 0 3px #ba7629;
+  border:0; border-bottom:2px solid #de9c4a;
+}
+.room .heading::before { content:'✦'; font-size:24px; text-align:center; width:34px; }
+.room .heading h2 { text-align:center; font-size:clamp(20px,2.2vw,28px); }
+.room #error:not(:empty) { background:#ffe4bc; padding:9px; margin:0; }
+.roomShell { display:grid; grid-template-columns:minmax(0,2.15fr) minmax(390px,1fr); }
+.playDesk {
+  padding:clamp(14px,1.7vw,26px); min-width:0;
+  background:repeating-linear-gradient(12deg,#a1480d03 0 1px,transparent 2px 5px),radial-gradient(ellipse at 55% 30%,#fff5d8,#f2d4a0 97%);
+  box-shadow:inset 0 0 0 2px #6a2e0d,inset 0 0 0 5px #ffe9a7,inset 0 0 0 6px #b17735,inset 0 0 32px #81350054;
+  display:flex; flex-direction:column; justify-content:center;
+}
+.playDesk .actions { gap:7px; margin-top:12px; }
+.playDesk .actions button { padding-inline:9px; }
+.playDesk .kiosk .choices button { display:block; text-align:center; }
+.playDesk .choices img { display:block; margin:0 auto 4px; }
+.playDesk .kiosk .kicker { margin:14px 0 4px; }
+.trail { display:grid; text-align:center; grid-template-columns:repeat(16,1fr); gap:0; }
+.backdrop {
+  display:grid; align-content:center; overflow:hidden;
+  background:radial-gradient(ellipse,#35050055,#0c0303be),repeating-linear-gradient(90deg,#380b05,#7f170c 18px,#441307 45px,#240802 62px);
+}
+.sceneArt { width:100%; position:relative; aspect-ratio:3/2; overflow:hidden; isolation:isolate; user-select:none; container-type:inline-size; }
+.sceneArt > img:first-child { position:absolute; inset:0; width:100%; height:100%; }
+#drawer .sceneArt button {
+  background:none; border:0; border-radius:0; min-height:0; box-shadow:none; padding:0; color:inherit;
+}
+#drawer .sceneArt button:focus-visible { outline:3px solid #fff0ac; outline-offset:2px; }
+.glitter { position:absolute; width:3.4%; z-index:6; pointer-events:none; }
+.sceneArt img { pointer-events:none; }
+/* Moonlight Theatre */
+.limelight { position:absolute; inset:0; mix-blend-mode:screen; background:radial-gradient(ellipse 25% 55% at 50% 54%,var(--light),transparent); opacity:.66; }
+[data-light="0"] { --light:#eab158c9; }
+[data-light="1"] { --light:#4dc7e9; }
+[data-light="2"] { --light:#eb6a79; }
+[data-light="gold"] { --light:#ffca48; }
+.sceneArt .actor {
+  position:absolute; width:16%; height:48%; top:30%; transform-origin:50% 90%;
+  transition:left .56s ease,top .56s ease,width .56s ease,height .56s ease,filter .42s;
+}
+.actor[data-place=left] { left:18%; }
+.actor[data-place=right] { left:66%; }
+.actor[data-place=center] { left:38.7%; width:22.6%; height:67.8%; top:14%; z-index:2; }
+.actor::before {
+  content:''; position:absolute; height:13%; width:96%; left:4%; bottom:1.6%;
+  background:radial-gradient(ellipse,#130300dc,#2b10027d 45%,transparent 71%);
+}
+.actor::after {
+  content:''; position:absolute; left:29%; width:39%; bottom:74%; height:34cqw;
+  border-inline:max(.5px,.1cqw) solid #dfc59b66; z-index:-1; pointer-events:none;
+}
+.marionette {
+  position:absolute; inset:0; background:no-repeat center/100% 100%;
+  filter:drop-shadow(.5cqw .6cqw .4cqw #1e09038c); transform-origin:50% 90%;
+}
+.puppet0 { background-image:url(art/puppet0.webp); }
+.puppet1 { background-image:url(art/puppet1.webp); }
+.puppet2 { background-image:url(art/puppet2.webp); }
+.actor:not([data-place=center]) .marionette { filter:brightness(.81) drop-shadow(.4cqw .4cqw .3cqw #1e09038c); }
+button.actor:hover .marionette { filter:brightness(1.15) drop-shadow(0 0 .8cqw #ffc458bf); }
+.finale .actor .marionette { animation:bow .94s ease-out; }
+@keyframes bow { 44% { transform:rotate(11deg) translateY(3%); } }
+.stageRibbon {
+  position:absolute; top:84%; left:29%; width:42%; height:13%;
+  display:grid; align-content:center; text-align:center; color:#ffd78b;
+  background:linear-gradient(#6e150b,#440c04);
+  border:.28cqw solid #c68832; border-radius:50% / 19%;
+  box-shadow:0 .5cqw 1cqw #170500cc,inset 0 0 0 .28cqw #380600,inset 0 0 0 .36cqw #d39b50;
+}
+.stageRibbon span { text-transform:uppercase; letter-spacing:.12em; font:bold 1.39cqw var(--system); }
+.stageRibbon strong { color:#fff3ca; font:bold 3.05cqw/1.1 var(--type); text-shadow:0 .22cqw #2c0801; }
+.cueBox { text-align:center; }
+.cueBox .helper { margin-bottom:0; }
+.twist,.hintBox { background:#f1d19799; padding:10px 12px; border-block:1px dashed #bc843b; margin:10px auto; font-size:16px !important; }
+.playDesk .hero .kicker { margin-block:4px; }
+.playDesk .hero img { margin-top:0; }
+.playDesk .hero p:last-child { margin-bottom:0; }
+/* Owl Vault */
+.medal { display:inline-block; width:42px; aspect-ratio:1; flex-shrink:0; border-radius:50%; background:no-repeat center/100% 100%; box-shadow:0 2px 3px #2a0e0088; }
+.token0 { background-image:url(art/medal0.webp); }
+.token1 { background-image:url(art/medal1.webp); }
+.token2 { background-image:url(art/medal2.webp); }
+.token3 { background-image:url(art/medal3.webp); }
+.token4 { background-image:url(art/medal4.webp); }
+.token5 { background-image:url(art/medal5.webp); }
+.wheels { position:absolute; top:37.7%; height:33%; left:8.5%; width:83%; display:flex; justify-content:space-around; }
+.combination { display:flex; align-items:center; position:relative; flex:1; justify-content:center; }
+#drawer .sceneArt .brassDial {
+  position:relative; width:74%; aspect-ratio:1; border-radius:50%; touch-action:none;
+  background:conic-gradient(#ca8c38,#ffe8a2,#9c541b,#ffda76,#5d2f09,#fea537,#89430d,#efbf70,#ca8c38);
+  box-shadow:0 .6cqw .5cqw #100901e6,0 0 0 .3cqw #180e07,inset 0 0 0 .15cqw #ffe5a8;
+}
+.brassDial::after {
+  content:''; position:absolute; top:-5%; left:42%; width:16%; height:17%;
+  background:linear-gradient(100deg,#780609,#fc6542 45%,#890c08 55%); clip-path:polygon(0 0,100% 0,50% 100%);
+}
+.dialFace {
+  position:absolute; inset:4%; border-radius:50%;
+  background:repeating-conic-gradient(#ffd37a 0deg 1deg, transparent 1deg 6deg) center/100% 100%,#673707;
+  box-shadow:0 0 0 .25cqw #411c04; transition:transform .32s cubic-bezier(.17,.8,.22,1.18);
+}
+.dialFace::before { content:''; position:absolute; inset:3%; border-radius:50%; background:radial-gradient(ellipse,#793313,#3a0c05 50%,#250906); box-shadow:inset 0 0 0 .2cqw #c98738; }
+.dialFace .medal { position:absolute; top:37%; left:37%; width:26%; transform:rotate(var(--radial)) translateY(-124%); }
+.pivot { position:absolute; top:34%; left:34%; width:32%; height:32%; }
+#drawer .sceneArt .nudge { font:bold 5cqw/1 Georgia,serif; text-shadow:0 .3cqw #120600; color:#ffd58b; width:13%; height:60%; }
+#drawer .sceneArt .nudge:hover { color:white; }
+#drawer .sceneArt .keyhole { position:absolute; left:44.5%; width:11%; top:72.8%; height:15%; border-radius:50%; }
+.keyhole:hover { background:radial-gradient(#ffcc4433,transparent) !important; box-shadow:0 0 2cqw #f9a7329c !important; }
+.owlEye { position:absolute; left:44.45%; top:9%; width:5.7%; aspect-ratio:1; border-radius:50%; }
+.owlEye.right { left:49.95%; }
+.unlocked .owlEye { background:radial-gradient(#fffb8f,#ffb21777,transparent 68%); box-shadow:0 0 4cqw #fdd81099; }
+.unlocked .wheels,.unlocked .keyhole { display:none; }
+.reward,.keepsake { position:absolute; inset:36.5% 11% 31%; display:flex; align-items:center; flex-direction:column; justify-content:center; color:#ffe29a; text-shadow:0 .4cqw .4cqw #1e0804; }
+.reward .medal { width:14%; animation:unlock .55s ease-out; box-shadow:0 .5cqw .8cqw #1d0b04bd,0 0 3.5cqw #fc7; }
+@keyframes unlock { from { transform:rotateY(180deg) scale(.5); } }
+.reward strong,.keepsake strong { font-size:3.6cqw; line-height:1.2; }
+.reward span:last-child { font-size:2cqw; }
+.codeRow { display:flex; gap:2%; justify-content:center; align-items:center; margin:4px 0; }
+.codeRow .medal,.blankBadge { width:min(14.5%,42px); }
+.blankBadge { aspect-ratio:1; display:grid; place-items:center; border:1px dashed #a56b2a; border-radius:50%; background:#cc924229; font-weight:bold; }
+.diagram { padding:7px 0; margin:14px 0; border-block:1px dashed #bc8042; }
+.picked { margin:14px auto 0; display:flex; justify-content:space-evenly; }
+.picked > div { display:grid; justify-items:center; gap:4px; font:bold 14px var(--type); }
+.feedback { color:var(--red); font-size:16px; }
+.feedback:empty { display:none; }
+.puzzleDesk,.catalogue { text-align:center; }
+.puzzleDesk h3,.prizeInfo h3 { font-size:26px; }
+/* Prize cabinet */
+.rack { position:absolute; inset:28% 16.6% 23.8%; display:grid; grid-template:1fr 1fr / repeat(3,1fr); gap:5% 3%; }
+#drawer .sceneArt .prizeCard {
+  display:flex; position:relative; flex-direction:column; align-items:center; justify-content:center; gap:.35cqw;
+  min-width:0; min-height:0; color:#532313; transition:scale .18s;
+  background:radial-gradient(ellipse,#f5d28e,#bc793f);
+  box-shadow:0 .5cqw .7cqw #1b0701aa,inset 0 0 0 .35cqw #f7d08a,inset 0 0 0 .53cqw #7e3115;
+  border-radius:.6cqw;
+}
+#drawer .sceneArt .prizeCard.earned { background:radial-gradient(ellipse,#fff0bc,#ffc954); }
+#drawer .sceneArt .prizeCard[aria-pressed=true] { outline:.34cqw solid #fff8ba; outline-offset:.24cqw; box-shadow:0 0 2.1cqw #ffd577,inset 0 0 0 .35cqw #f7d08a,inset 0 0 0 .53cqw #7e3115; }
+.prizeCard > span:first-child { position:absolute; left:6%; top:7%; font: bold 1.5cqw var(--print); }
+.prizeCard img,.prizeCard .medal { width:6.95cqw; object-fit:contain; height:6.95cqw; }
+.prizeCard:not(.earned) .medal { filter:sepia(.94) brightness(.88); opacity:.72; }
+.prizeCard strong {
+  font-size:1.76cqw; line-height:1.04; padding-inline:4%;
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;
+}
+.prizeCard:hover { scale:1.04; }
+.prizeCard::after,.prizeCard::before {
+  content:''; position:absolute; border-radius:50%; width:1.5cqw; height:1.5cqw; top:45%;
+  background:#531f09; box-shadow:inset 0 .3cqw .3cqw #1f0805a6;
+}
+.prizeCard::before { left:-.77cqw; }
+.prizeCard::after { right:-.77cqw; }
+.rack .prizeCard strong { padding-inline:7%; }
+.keepsake img { width:16%; }
+.shelfPages { display:flex; justify-content:space-around; align-items:center; border-bottom:1px dashed #ae7639; padding-bottom:14px; }
+.shelfPages button { min-width:44px; }
+.catalogue .kicker { margin-block:20px 12px; }
+.catalogue .prizeInfo { min-height:225px; }
+.catalogue .prizeInfo p { margin-block:18px; }
+@media (max-width:900px) {
+  #drawer.room { width:min(650px,calc(100% - 8px)); padding:4px; }
+  .roomShell { display:block; }
+  .playDesk { padding:19px; }
+  .playDesk .actions button { padding-inline:6px; }
+  .playDesk .kiosk .choices button { padding:6px; }
+  .room .heading { padding:6px 10px; }
+  .room .heading::before { width:17px; }
+  .room .hero img { height:36px; width:46px; }
+  .room #content .hero { margin-block:7px; }
+  .room .hero p:not(.kicker) { font-size:17px; }
+  .sceneArt .stageRibbon span { font-size:1.82cqw; }
+  .catalogue .prizeInfo { min-height:auto; }
+  .puzzleDesk .diagram { margin:7px 0; padding:4px 0; }
+  .puzzleDesk .picked { margin-top:6px; }
+  .puzzleDesk .picked .medal { width:30px; }
+  .puzzleDesk .codeRow .medal,.blankBadge { width:min(14%,35px); }
+  .puzzleDesk h3,.prizeInfo h3 { font-size:22px; }
+  .puzzleDesk .actions { margin-top:8px; }
+  .puzzleDesk .kicker { margin-top:0; }
+}
+@media (max-width:410px) {
+  #drawer .playDesk { padding:14px; }
+  .room #content { font-size:16px; }
+  .playDesk .actions { gap:4px; }
+  .playDesk button { font-size:15px; }
+  .prizeCard strong { font-size:2cqw; }
+}
+#drawer.programs { width:min(1100px,calc(100% - 20px)); }
+.billGrid { display:grid; grid-template-columns:1fr 1fr; gap:0 30px; margin-top:20px; }
+.billGrid button { padding-inline:9px; }
+.billGrid button small { margin-top:4px; }
+.billGrid button img { width:40px; height:38px; }
+@media (max-width:740px) {
+  .billGrid { display:block; }
+  .billGrid button { width:100%; }
+  .programs .actions { display:grid; grid-template-columns:1fr 1fr; }
+  .programs .actions button { padding-inline:6px; }
+}

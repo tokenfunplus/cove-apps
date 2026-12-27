@@ -1,0 +1,59 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "cherry-float",
+  "name": "Cherry Float",
+  "description": "Mix floats for sixteen regulars, collect dessert seals and save café sets with measured recipes. Match your pantry, Chat or a reviewed Ask Cove selection.",
+  "version": "0.6.1",
+  "min_host_version": "0.1.0-beta.25",
+  "icon": "icon.png",
+  "entry": "index.html",
+  "capabilities": [
+    "chat.attach",
+    "ai.generate"
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "accepts": [
+      "text/plain"
+    ],
+    "suggestFor": [
+      "Make a Japanese melon cream soda with vanilla ice cream.",
+      "用家里的食材做两杯少糖蜜瓜奶油苏打。",
+      "メロンソーダを2杯、バニラアイスとチェリーをのせて、甘さ控えめで。",
+      "오렌지 홍차 두 잔에 바닐라 아이스크림과 웨하스를 넣고 덜 달게, 체리는 빼 주세요."
+    ]
+  },
+  "actions": [
+    {
+      "name": "floats.list",
+      "description": "Choose from 24 recent floats with saved batch sizes, measurements and steps.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "floats.list",
+    "fields": [
+      {
+        "name": "name",
+        "description": "The name on the saved float."
+      },
+      {
+        "name": "recipe",
+        "description": "Ingredients, quantities and assembly for the saved batch."
+      }
+    ]
+  },
+  "accepts": [
+    {
+      "type": "cove.browser-selection/1"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cherry Float · Saved recipe</title>
+  <link rel="stylesheet" href="cove-controls.css">
+  <script defer src="cove-controls.js"></script>
+  <script src="/cove-sdk.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {display:block;min-height:0;background:var(--paper);color:var(--ink)}
+    main {padding:14px;font-size:14px;overflow-wrap:anywhere}
+    select {font-size:15px;max-width:100%;width:100%;margin-bottom:10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:7px}
+    h1 {font:italic bold 21px var(--serif);color:var(--wine);margin-bottom:5px}
+    .eyebrow {letter-spacing:.08em}
+    .ticket-head{padding-bottom:0}
+    .ticket-head .mini{width:46px}
+    .counter{margin:5px 0;justify-content:flex-start;gap:4px}
+    .counter output{width:90px;font-size:16px}
+    .round{width:32px;height:32px}
+    .action {margin-top:12px}
+    .ingredient {font-size:14px}
+    #status {margin:4px 0;white-space:pre-wrap}
+    @media(max-width:260px){.ticket-head .mini{display:none}}
+  </style>
+  <script type="module" src="inline.js"></script>
+  <link rel="stylesheet" href="stationery.css">
+  <link rel="stylesheet" href="counter.css">
+</head>
+<body class="receipt-inline">
+  <main>
+    <div class="countermark">Cherry Float<button id="language" class="language" data-action="toggle-language" type="button" lang="en">English</button></div>
+    <select id="choice" aria-label="Saved float" hidden></select>
+    <section hidden>
+      <div class="ticket-head">
+        <div id="picture"></div>
+        <div>
+          <h1 dir="auto"></h1>
+          <small class="eyebrow">Try a batch</small>
+          <div class="counter">
+            <button class="round" id="minus" aria-label="One fewer glass">−</button>
+            <output></output>
+            <button class="round" id="plus" aria-label="One more glass">+</button>
+          </div>
+        </div>
+      </div>
+      <div id="amounts"></div>
+      <button class="action primary full" id="continue" hidden>Continue in panel</button>
+    </section>
+    <p id="status" role="status">Opening saved float…</p>
+  </main>
+</body>
+</html>

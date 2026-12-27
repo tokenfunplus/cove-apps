@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wind Up!</title>
+  <link rel="stylesheet" href="cove-controls.css">
+  <script defer src="cove-controls.js"></script>
+  <script src="/cove-sdk.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="attractions.css">
+  <link rel="stylesheet" href="station.css">
+  <link rel="stylesheet" href="picker.css">
+  <link rel="stylesheet" href="tour.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="library">
+    <symbol id="owl" viewBox="0 0 24 24"><circle cx="8" cy="10" r="3"/><circle cx="16" cy="10" r="3"/><path d="M3 4l5 2a10 10 0 0 1 8 0l5-2v8c0 5-3 9-9 9s-9-4-9-9ZM11 14l1 2 1-2"/></symbol>
+    <symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v6c0 11-12 11-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 5v4m-4 0h8"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+    <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h2c6 0 6 12 12 12h4m0-12h-4c-6 0-6 12-12 12H3M18 3l3 3-3 3m0 6 3 3-3 3"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M3 10a9 9 0 0 1 16-3l2 3m0-6v6h-6M21 14a9 9 0 0 1-16 3l-2-3m6 0H3v6"/></symbol>
+    <symbol id="pencil" viewBox="0 0 24 24"><path d="m4 15 12-12 5 5L9 20l-7 2Zm9-9 5 5M4 15l5 5M16 3l1-1c2-2 7 3 5 5l-1 1"/></symbol>
+    <symbol id="ticket" viewBox="0 0 24 24"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4ZM15 5v2m0 4v2m0 4v2"/></symbol>
+    <symbol id="starIcon" viewBox="0 0 24 24"><path d="m12 2 3 6.6 7 1-5.2 5 .9 7-5.7-3.4-6 3.4 1.1-7-5.1-5 7-1Z"/></symbol>
+    <symbol id="history" viewBox="0 0 24 24"><path d="M2 4v6h6M3 9a9 9 0 1 1 1 8m8-10v5l4 2"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M21 13a6 6 0 0 1-6 6H9l-6 3 1.1-5.5A6 6 0 0 1 3 13V9a6 6 0 0 1 6-6h6a6 6 0 0 1 6 6Z M8 9h8m-8 5h5"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Z M16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2ZM16 9l6 6m0-6-6 6"/></symbol>
+  </svg>
+  <main id="cabinet">
+    <h1 class="sr">Wind Up! Daily challenges</h1>
+    <div id="stage" aria-busy="true">
+      <div class="gears" aria-hidden="true"></div>
+      <img alt="" class="set" src="art/proscenium.png">
+      <img alt="" class="set" src="art/posts.png">
+      <img alt="" id="console" src="art/console.png">
+      <div id="jumbo" aria-hidden="true">
+        <img alt="" id="body" src="art/elephant.png">
+        <img alt="" id="ear" src="art/ear.png">
+        <img alt="" id="star" src="art/star.png">
+        <img alt="" id="bird" src="art/bird.png">
+      </div>
+      <div class="lights" aria-hidden="true"></div>
+      <button id="spin" class="toy" aria-label="Spin the challenge wheel" title="Spin the wheel" disabled>
+        <img alt="" id="wheel" src="art/wheel.png">
+      </button>
+      <img alt="" id="hub" src="art/hub.png">
+      <img alt="" id="pointer" src="art/pointer.png">
+      <button id="key" class="toy" aria-label="Wind the brass key for another ticket" title="Turn or tap to wind up" disabled>
+        <img src="art/key.png" alt="">
+      </button>
+      <img id="pin" alt="" src="art/pin.png">
+      <button id="slip" class="toy" disabled title="Read your ticket">
+        <span id="paper">
+          <span id="paperTitle"></span>
+          <img alt="" id="mark" src="art/stamp-0.png">
+          <span class="paid">DONE</span>
+        </span>
+      </button>
+      <button id="plunger" class="toy" disabled><span>Done</span></button>
+      <button id="peek" class="toy" aria-label="See challenge details" title="See challenge details" disabled></button>
+      <div id="shine"></div>
+      <button type="button" id="language" data-action="toggle-language" lang="en" disabled>English</button>
+    </div>
+    <div class="trim"></div>
+    <nav aria-label="Challenge controls">
+      <div class="modes">
+        <button id="daily" aria-pressed="true" disabled><svg><use href="#sun"/></svg>Daily</button>
+        <button id="random" aria-pressed="false" disabled><svg><use href="#shuffle"/></svg>Shuffle</button>
+      </div>
+      <button id="shows" aria-haspopup="dialog" disabled><svg><use href="#starIcon"/></svg><span>Shows</span></button>
+      <button id="vault" aria-haspopup="dialog" disabled><svg><use href="#owl"/></svg>Vault</button>
+      <button id="prizes" aria-haspopup="dialog" disabled><svg><use href="#cup"/></svg>Prizes</button>
+      <button id="themes" aria-haspopup="dialog" disabled><svg><use href="#ticket"/></svg><span>All themes</span><i></i></button>
+      <button id="myTasks" title="My pool · Add or edit tasks" aria-haspopup="dialog" disabled><svg><use href="#pencil"/></svg>My tasks</button>
+      <span class="divider"></span>
+      <button id="again" disabled><svg><use href="#swap"/></svg><span>Swap</span></button>
+      <button id="past" aria-haspopup="dialog" disabled><svg><use href="#history"/></svg>History</button>
+      <button id="chatDraft" aria-haspopup="dialog" hidden><svg><use href="#chat"/></svg>Chat</button>
+      <button id="audio" title="Mechanical sound" aria-label="Mechanical sound" aria-pressed="false"><svg><use href="#mute"/></svg></button>
+    </nav>
+    <section id="details" class="parchment" aria-labelledby="taskTitle">
+      <p class="kicker" id="meta"></p>
+      <h2 id="taskTitle"></h2>
+      <p id="tip"></p>
+      <div class="actions">
+        <button id="more">View ticket</button>
+        <button id="complete" class="primary">Done</button>
+      </div>
+    </section>
+    <div id="inbox" hidden><button id="incoming">Review incoming tickets</button></div>
+    <div id="offline" hidden></div>
+    <div id="progress" role="status">Setting the gears…</div>
+    <div id="announcement" class="sr" aria-live="polite"></div>
+  </main>
+  <dialog id="drawer" class="parchment" aria-labelledby="heading">
+    <div class="heading">
+      <h2 id="heading"></h2>
+      <button id="close" aria-label="Close">×</button>
+    </div>
+    <div id="content"></div>
+    <p id="error" role="alert"></p>
+  </dialog>
+</body>
+</html>

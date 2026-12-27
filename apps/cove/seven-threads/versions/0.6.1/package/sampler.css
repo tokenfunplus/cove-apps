@@ -1,0 +1,1453 @@
+/* Nine-sliced stitched cloth surrounds the live sheet. The corners and the scale
+   of the binding stay fixed as the amount of content changes. */
+#sheet {
+  --paper-text: #49301f;
+  --wheat: #d5ab75;
+  --red: #8e2619;
+  --rule: #93532685;
+  --soft-paper: #fff2d2ad;
+  --field: #fff7e4b8;
+  --ground: #eee0c5;
+  --muted: #513821;
+  --ink: #172e4d;
+  --brick: var(--red);
+  --pad: 6.8cqw;
+  --before: 10cqw;
+  --after: 15.2cqw;
+  --spread: 575px;
+  container-type: inline-size;
+  color: var(--ink);
+  background: var(--ground);
+  width: min(var(--spread), calc(100% - 22px));
+  max-height: calc(100dvh - 20px);
+  border: none;
+  padding: 0;
+  outline: 0;
+  border-radius: 16px;
+  box-shadow:
+    0 16px 43px #280e02a8,
+    0 2px 7px #36160998;
+  scrollbar-width: thin;
+  scrollbar-color: #8c4826 #dec199;
+}
+#sheet::backdrop {
+  background: #2d180a82;
+  backdrop-filter: blur(5px);
+}
+#sheet[data-size='week'] {
+  --spread: 1080px;
+}
+#sheet[data-size='entry'] {
+  scroll-padding-bottom: 64px;
+  --spread: 922px;
+}
+#sheet:is([data-size='plans'], [data-size='patterns'], [data-size='budget'], [data-size='schedule']) {
+  --spread: 1000px;
+}
+#sheet:is([data-size='gallery'], [data-size='rhythms']) {
+  --spread: 900px;
+}
+#sheet:is([data-size='threads'], [data-size='proposals']) {
+  --spread: 705px;
+}
+#sheet[data-plate='ledger'] {
+  --pad: 11.35cqw;
+  --before: 8.6cqw;
+  --after: 13.6cqw;
+}
+#sheet[data-plate='calendar'] {
+  --pad: 11.1cqw;
+  --before: 9.7cqw;
+  --after: 14cqw;
+}
+#cloth {
+  position: relative;
+  isolation: isolate;
+  padding: var(--before) var(--pad) var(--after);
+  text-shadow: 0 0.05em 0.06em #fff6dbde;
+}
+#cloth:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-image: url(art/ticket.webp) 174 112 244 fill / 11.33cqw 7.29cqw 15.88cqw stretch round;
+}
+[data-plate='calendar'] #cloth:before {
+  border-image: url(art/calendar.webp) 160 151 206 fill / 10.42cqw 9.83cqw 13.41cqw stretch round;
+}
+[data-plate='ledger'] #cloth:before {
+  border-image: url(art/ledger.webp) 242 164 192 fill / 15.76cqw 10.68cqw 12.5cqw stretch round;
+}
+#cloth header {
+  padding: 0 38px 0.8cqw;
+  margin: 0 0 clamp(12px, 1.45cqw, 20px);
+  justify-content: center;
+  gap: clamp(7px, 1.4cqw, 18px);
+  border-bottom: 2px dotted var(--rule);
+  position: relative;
+}
+#title,
+.script-name {
+  font-family: 'Snell Roundhand', 'Apple Chancery', Georgia, serif;
+  font-weight: bold;
+  font-size: clamp(27px, 5.25cqw, 52px);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  text-align: center;
+  line-height: 1.14;
+}
+#sheet[data-size='card'] #title {
+  font-size: clamp(26px, 6.5cqw, 38px);
+}
+#cloth .script-name {
+  font-size: clamp(24px, 3.9cqw, 39px);
+  line-height: 1.15;
+}
+.finial {
+  display: block;
+  flex: none;
+  width: clamp(50px, 8cqw, 86px);
+  aspect-ratio: 1;
+  filter: drop-shadow(0.5px 1px 0.6px #6b391d4d);
+  pointer-events: none;
+}
+#cloth #close {
+  position: absolute;
+  right: 0;
+  padding: 0;
+  width: 37px;
+  height: 37px;
+  box-shadow:
+    inset 0 0 0 2px #9c6a2b,
+    inset 0 -3px 5px #6c360cf2,
+    1px 3px 4px #65310c76;
+  background: radial-gradient(circle at 34% 22%, #fff4c6, #e8af51 36%, #b37228 70%, #f4cc78);
+  color: #522907;
+  border-radius: 50%;
+}
+#cloth #close svg {
+  stroke-width: 2.4;
+  filter: drop-shadow(0px 1px 0.2px #ffe9a0);
+}
+#cloth #close:hover {
+  filter: brightness(1.14);
+}
+#body {
+  gap: clamp(11px, 1.75cqw, 16px);
+  font:
+    16px/1.32 Georgia,
+    serif;
+  color: var(--ink);
+}
+#body p,
+#body small,
+#body .row small,
+#body .proposal-text {
+  font-family: Georgia, serif;
+  line-height: 1.36;
+  color: var(--muted);
+}
+#body p {
+  font-size: clamp(14px, 1.8cqw, 17px);
+  text-wrap: pretty;
+}
+#body > p:first-child,
+#body > p:only-of-type,
+#body > .key {
+  text-align: center;
+  text-wrap: balance;
+}
+#body .key {
+  font-size: clamp(22px, 4.4cqw, 29px);
+  color: var(--brick);
+  text-wrap: balance;
+}
+#body .toggle {
+  font:
+    600 15px/1.3 Georgia,
+    serif;
+}
+#body input:not([type='checkbox']),
+#body textarea,
+#body select,
+#body .proposal-text {
+  background:
+    linear-gradient(165deg, var(--field), var(--soft-paper)),
+    url(art/linen.png) 0 0/75px;
+  padding: 9px 12px;
+  font:
+    16px/1.34 Georgia,
+    serif;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  box-shadow:
+    inset 1px 2px 4px #6d3d1c3b,
+    0 1px 1px #fffde9b0;
+}
+#body input::placeholder,
+#body textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.9;
+}
+#body label,
+#body legend {
+  font:
+    600 15px/1.22 Georgia,
+    serif;
+}
+#body label {
+  gap: 5px;
+}
+#body textarea {
+  min-height: 61px;
+}
+#body .toggle input {
+  appearance: none;
+  font-size: 15px;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: 1px dashed #aa6943;
+  background: var(--soft-paper);
+  cursor: pointer;
+  box-shadow: inset 0 1px 3px #6138146b;
+}
+#body .toggle input:checked {
+  background:
+    linear-gradient(#254871dc, #132746e6),
+    url(art/linen.png) 0 0/62px;
+  border: 1px solid #2c4360;
+  outline: 1px dashed #f3d094;
+  outline-offset: -3px;
+  box-shadow:
+    0 2px 3px #3c17088c,
+    inset 0 1px 2px #ffffff73;
+}
+#body .toggle input:checked::before {
+  content: '';
+  display: block;
+  width: 46%;
+  height: 24%;
+  border-left: 2px solid #fff3d8;
+  border-bottom: 2px solid #fff3d8;
+  transform: translate(33%, 60%) rotate(-45deg);
+  filter: drop-shadow(0 1px 1px #3c1505);
+}
+#body .day-ribbon {
+  width: 100%;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px #45170380;
+}
+#body button {
+  font:
+    600 16px/1.2 Georgia,
+    serif;
+  text-shadow: inherit;
+}
+#body button:is(.line, .primary, .danger),
+#body .chips button,
+#body .thread button + button,
+#body .patch,
+#body .pattern-list button {
+  background:
+    linear-gradient(#fff6e587, #f9d8ac65),
+    url(art/linen.png) center/85px;
+  color: #482b19;
+  border-radius: 11px;
+  border: 1px solid #92552589;
+  box-shadow:
+    0 3px 4px #4f230b4d,
+    inset 0 2px 2px #fff8e8af,
+    inset 0 -2px 3px #a4521a47;
+  outline: 1px dashed #a4572ec7;
+  outline-offset: -5px;
+  min-height: 44px;
+  padding: 10px 14px;
+}
+#body .chips button {
+  font-size: 15px;
+  padding: 6px;
+  min-height: 37px;
+}
+#body button:is(.line, .primary, .danger):hover:not(:disabled),
+#body .chips button:hover,
+#body .thread button + button:hover,
+#body .patch:hover:not(:disabled),
+#body .pattern-list button:hover {
+  filter: brightness(1.07);
+  translate: 0 -1px;
+}
+#body button.danger {
+  color: #902611;
+}
+#body button.primary,
+#body .chips button[aria-pressed='true'] {
+  background:
+    linear-gradient(160deg, #1e3d68ce, #0b213feb),
+    url(art/linen.png) 0 0/74px;
+  color: #fff0ce;
+  outline-color: #efcf9c;
+  font-weight: bold;
+  font-style: italic;
+  border-color: #182941;
+  box-shadow:
+    inset 0 2px 3px #fff5e645,
+    inset 0 -3px 4px #07101fbd,
+    0 3px 5px #53220275;
+  text-shadow: 0 2px 2px #110e11;
+}
+#body button.primary {
+  font-size: 18px;
+}
+#body button.primary:hover:not(:disabled) {
+  filter: brightness(1.22);
+}
+#cloth :is(button, input, textarea, select, summary):focus-visible {
+  outline: 3px solid #af4419 !important;
+  outline-offset: 1px !important;
+  box-shadow: 0 0 0 5px #fff3d8;
+}
+#body .row,
+#body .thread,
+#body .proposal {
+  border-color: var(--rule);
+}
+#body .row strong {
+  font-weight: bold;
+  color: var(--red);
+}
+#body button.row {
+  border-radius: 6px;
+}
+#body button.row:hover,
+#body .thread:has(button:hover) {
+  background-color: #ffe5b46b;
+}
+#body .thread button + button {
+  min-height: 36px;
+  padding: 7px 14px;
+}
+#body .thread button.row {
+  background: none;
+}
+#body .row .thread-reel {
+  width: 88px;
+  height: auto;
+}
+#body .row > canvas:not(.thread-reel),
+#body .choices canvas,
+#body .patch canvas {
+  border-radius: 3px;
+  box-shadow: 0 2px 3px #5726067d;
+  outline: 1px solid #9367424a;
+}
+#body .choices button {
+  position: relative;
+  padding: 4px;
+  border-radius: 7px;
+}
+#body .choices button[aria-pressed='true'] {
+  background: #ffeaca94;
+  border-color: #95381f;
+  outline: 1px dashed #9f4b20;
+  outline-offset: 2px;
+}
+#body :is(.choices button, .pattern-list button, .patch)[aria-pressed='true']:after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: -6px;
+  right: -6px;
+  width: 19px;
+  height: 19px;
+  background: url(art/pin.png) center/115%;
+  border-radius: 100%;
+  filter: drop-shadow(0 2px 2px #4c2209aa);
+}
+#body .thread-reel {
+  clip-path: inset(4% 6% 4% 5% round 30% / 54%);
+  border-radius: 28%/50%;
+  box-shadow: none;
+}
+#body .actions,
+#body .pair {
+  gap: 11px;
+}
+#body .toggle {
+  display: flex;
+  align-items: center;
+}
+#body .chips {
+  gap: 8px;
+}
+#body .stitch-label {
+  display: block;
+  color: var(--red);
+  font:
+    bold clamp(13px, 1.6cqw, 17px)/1.3 Georgia,
+    serif;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#body .tool-rack {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+#body .tool-rack button {
+  flex: 1 1 22%;
+  padding-inline: 10px;
+  white-space: nowrap;
+}
+#body .week-review,
+.sewing-spread,
+.pattern-book,
+.forecast-sheet {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.29fr) minmax(0, 1fr);
+  gap: clamp(18px, 4cqw, 45px);
+}
+#body .week-review {
+  padding-block: 4px 12px;
+}
+.review-chart,
+.before-logging,
+.thread-filters,
+.pattern-preview,
+.empty-week,
+.budget-book,
+.entry-layout,
+.forecast-controls,
+.forecast-output,
+.forecast,
+.planner-layout {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(10px, 1.5cqw, 17px);
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  text-align: center;
+}
+#body .thread-total {
+  font:
+    bold italic clamp(23px, 3.2cqw, 35px)/1.1 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+#body .week-tapestry,
+.woven {
+  width: 100%;
+  gap: 3px;
+}
+.week-tapestry .column,
+.mini-bar {
+  width: 100%;
+  height: clamp(120px, 17cqw, 175px);
+  background: linear-gradient(#a6672107, #9153191c);
+  border-radius: 4px;
+  border-bottom: 1px dashed var(--rule);
+}
+#body .days button.review-day {
+  font-size: clamp(13px, 1.55cqw, 16px);
+  gap: 5px;
+}
+.review-day:hover .column {
+  background-color: #ffe4a691;
+  outline: 1px dashed #b26b2d;
+  outline-offset: -1px;
+}
+#body .column canvas {
+  filter: drop-shadow(1px 2px 2px #5e2c1273);
+  border-radius: 3px;
+}
+.vacant {
+  width: 100%;
+  font:
+    24px Georgia,
+    serif;
+  padding-block: 8px;
+  color: var(--rule);
+}
+#body .dayTime,
+#body .mini-day small {
+  font:
+    clamp(11px, 1.29cqw, 14px)/1.18 Georgia,
+    serif;
+  font-variant-numeric: tabular-nums;
+}
+#body .needle-note {
+  text-align: center;
+  font-size: clamp(13px, 1.6cqw, 16px);
+  text-wrap: balance;
+}
+.subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 6px;
+}
+#body .clear-thread {
+  min-height: 24px;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#body .thread-filters {
+  text-align: left;
+  justify-items: stretch;
+  gap: 6px;
+}
+.thread-totals {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+#body button.thread-detail {
+  display: grid;
+  grid-template-columns: 22% 1fr auto auto;
+  text-align: left;
+  align-items: center;
+  padding: 7px 3px;
+  gap: 8px;
+  border-block-start: 1px dashed var(--rule);
+  font-size: clamp(14px, 1.75cqw, 18px);
+}
+.thread-detail .thread-name {
+  overflow-wrap: anywhere;
+}
+#body .thread-detail strong {
+  font-variant-numeric: tabular-nums;
+  color: var(--red);
+  white-space: nowrap;
+}
+#body .thread-detail:hover,
+#body .thread-detail[aria-pressed='true'] {
+  background: var(--soft-paper);
+}
+#body .thread-detail[aria-pressed='true'] canvas {
+  rotate: -5deg;
+}
+#body .before-logging .finial,
+.empty-week .finial {
+  width: min(56%, 180px);
+}
+#body .entry-layout {
+  justify-items: stretch;
+  text-align: left;
+}
+.sewing-spread {
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.45fr);
+  align-items: stretch;
+  gap: 3cqw;
+}
+.record-fields {
+  display: grid;
+  gap: 11px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.sewing-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 23px 15px;
+  background:
+    linear-gradient(#fff3d9a6, #f7d0985e),
+    url(art/linen.png) 0 0 / 89px;
+  border-radius: 15px;
+  outline: 2px dashed #a34d2f;
+  outline-offset: -9px;
+  box-shadow:
+    inset 0 2px 4px #fffae7,
+    inset 0 -3px 4px #732b1963,
+    0 6px 9px #39150559;
+  color: #142948;
+}
+.sewing-card:before,
+.sewing-card:after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  width: 19px;
+  height: 19px;
+  background: url(art/pin.png) center/112%;
+  border-radius: 100%;
+  filter: drop-shadow(0px 3px 2px #3a170982);
+}
+.sewing-card:before {
+  left: 11px;
+}
+.sewing-card:after {
+  right: 11px;
+}
+#body .sewing-card .stitch-label {
+  color: #7b220e;
+  font-size: clamp(12px, 1.6cqw, 15px);
+  letter-spacing: 0.02em;
+  max-width: 88%;
+}
+.entry-thread {
+  width: 57%;
+  rotate: -6deg;
+  filter: drop-shadow(1px 4px 3px #5e2c128c);
+}
+.sewing-card > .thread-name {
+  font:
+    bold italic clamp(18px, 2.7cqw, 26px)/1.1 Georgia,
+    serif;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.entry-sample {
+  width: 87%;
+}
+.entry-sample canvas {
+  aspect-ratio: 512/146;
+  object-fit: cover;
+  border-radius: 5px;
+  box-shadow: 0 3px 5px #4b1a0180;
+}
+.sewing-card > canvas {
+  width: min(80%, 170px);
+}
+.sewing-card .length {
+  font-style: italic;
+  font-weight: bold;
+  color: #752e17;
+  text-transform: capitalize;
+}
+.rack {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  width: 88%;
+}
+#body button.thread-knot {
+  padding: 0;
+  min-height: 28px;
+  position: relative;
+}
+.thread-knot canvas {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 100%;
+  box-shadow:
+    inset 0 2px 2px #fff7dcad,
+    0 2px 3px #4c1b087c;
+}
+.thread-knot[aria-pressed='true'] canvas {
+  outline: 2px solid #8e2b10;
+  outline-offset: 2px;
+}
+#body .entry-notes:empty {
+  display: none;
+}
+#body .entry-notes p {
+  text-align: right;
+  font-size: 15px;
+}
+#body .entry-layout > .actions {
+  width: 65%;
+  justify-self: end;
+}
+#body .entry-layout .choices {
+  gap: 5px;
+  margin-top: 5px;
+}
+#body .entry-layout .choices canvas {
+  width: clamp(41px, 5.4cqw, 58px);
+  height: auto;
+  aspect-ratio: 1.7;
+}
+#body .record-fields textarea {
+  height: 66px;
+}
+#body .planner-layout .tool-rack {
+  width: 100%;
+}
+#body .meter,
+#body .meter canvas {
+  width: 100%;
+  height: 19px;
+  object-fit: fill;
+}
+#body .meter {
+  box-shadow: inset 0 1px 3px #420f0866;
+}
+#body .project .meter {
+  display: block;
+}
+#body .mini-day strong {
+  font-size: clamp(12px, 1.6cqw, 16px);
+}
+#body .plan-bar {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: stretch;
+  gap: 0;
+}
+#body .plan-bar canvas {
+  border-radius: 2px;
+}
+.pattern-book {
+  grid-template-columns: 1fr 1.1fr;
+  gap: 3cqw;
+  align-items: start;
+}
+#body .pattern-preview {
+  position: sticky;
+  top: 10px;
+}
+#body .pattern-preview > .thread-reel {
+  width: 32%;
+  rotate: -5deg;
+}
+#body .pattern-preview .actions {
+  width: 100%;
+}
+#body .pattern-preview .mini-bar {
+  height: 110px;
+}
+#body .pattern-list {
+  gap: 7px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#body .pattern-list .project {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 6px;
+  position: relative;
+  text-align: left;
+  align-items: center;
+  min-height: 77px;
+  padding: 10px 9px;
+  font-size: 14px;
+}
+#body .pattern-list button[aria-pressed='true'] {
+  outline: 2px dashed #98321d;
+  background: linear-gradient(#ebbc7699, #f8ce94a6), url(art/linen.png);
+}
+#body .pattern-list .row canvas {
+  width: 38px;
+  object-fit: cover;
+  height: 40px;
+}
+#body .pattern-list .row small {
+  font-size: 12px;
+}
+#body .pattern-list i {
+  display: none;
+}
+.budget-head,
+.budget-pick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  gap: 12px;
+}
+.budget-pick label {
+  flex: 0 0 30%;
+}
+#body .budget-book {
+  justify-items: stretch;
+  gap: 15px;
+}
+#body .target-grid {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+}
+#body .target-grid label {
+  font-size: 14px;
+}
+#body .target-grid input {
+  padding: 8px 4px;
+  text-align: center;
+}
+#body .budget-book .mini-day :is(small, strong) {
+  display: none;
+}
+#body .budget-book .mini-bar {
+  height: clamp(95px, 17cqw, 178px);
+}
+#body .mini-bar canvas {
+  object-fit: cover;
+  object-position: center bottom;
+  min-height: 0;
+}
+#body .forecast-sheet {
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 3cqw;
+}
+#body .forecast-sheet :is(.plan-fields, .plan-ai, .actions) {
+  width: 100%;
+}
+#body .forecast-sheet label {
+  text-align: left;
+}
+#body .forecast-sheet .toggle {
+  font-size: 13px;
+  gap: 7px;
+}
+#body .forecast-sheet .mini-bar {
+  height: 100px;
+}
+#body .forecast-sheet .plan-ai {
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+}
+#body .plan-ai .danger {
+  grid-column: 1/-1;
+}
+#body .mini-day strong,
+#body .mini-day small {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#body .comparison .mini-bar {
+  height: 100px;
+}
+#body .print {
+  max-width: 100%;
+  justify-self: center;
+}
+#body .patches {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+#body .patch {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 15px 10px;
+}
+#body .patch small,
+#body .pattern-list small {
+  color: #4b301c;
+}
+#body .patch-state {
+  color: #82230c;
+}
+#body .patch[aria-pressed='true'] {
+  outline: 2px dashed #7a2a14;
+  outline-offset: -5px;
+}
+#body .sequence canvas {
+  height: 61px;
+}
+#sheet[data-size='rhythms'] .rows {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 28px;
+}
+#sheet[data-size='rhythms'] .project:nth-child(2) {
+  border-top: 0;
+}
+#sheet[data-size='threads'] .thread,
+#sheet[data-size='threads'] .thread button.row {
+  flex-wrap: nowrap;
+}
+#body .proposal {
+  padding: 14px;
+  border: 1px dashed var(--rule);
+  border-radius: 11px;
+  background: #9e4b190d;
+}
+#body .swatches button {
+  gap: 9px;
+  padding: 8px;
+  align-items: start;
+}
+#body .prompt summary {
+  font:
+    600 15px Georgia,
+    serif;
+}
+#body .proposal-text {
+  font-size: 14px;
+}
+#body .project[aria-pressed='true'] {
+  color: var(--red);
+}
+#body .print {
+  max-height: 63dvh;
+  object-fit: contain;
+  width: auto;
+  max-width: 100%;
+}
+#body #error,
+#cloth #error {
+  text-shadow: inherit;
+}
+#sheet[data-size='card'] #body .choices {
+  gap: 7px;
+}
+#sheet[data-size='card'] #body .choices button {
+  min-width: 0;
+}
+#sheet[data-size='card'] #body .choices canvas {
+  max-width: 100%;
+}
+@container (max-width:780px) {
+  #body .week-review,
+  .pattern-book,
+  .forecast-sheet {
+    gap: 18px;
+  }
+  #body button.thread-detail {
+    font-size: 15px;
+    grid-template-columns: 21% minmax(0, 1fr) auto;
+  }
+  #body .thread-detail .share {
+    display: none;
+  }
+  #body .tool-rack button {
+    font-size: 15px;
+  }
+  #body .pattern-list .project {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+    justify-content: center;
+  }
+  #body .pattern-list .row canvas {
+    width: 62px;
+    height: 26px;
+  }
+  #body .patches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #body .target-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #body .record-fields .pair > * {
+    flex-basis: 110px;
+  }
+  #body .entry-layout .choices canvas {
+    width: 36px;
+  }
+  #body .forecast-sheet .plan-ai {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (max-width:690px) {
+  #body .week-review,
+  #body .sewing-spread,
+  #body .pattern-book,
+  #body .forecast-sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #body .week-review {
+    gap: 14px;
+  }
+  #body button.thread-detail {
+    grid-template-columns: clamp(52px, 15%, 74px) minmax(0, 1fr) auto auto;
+    padding-block: 5px;
+  }
+  #body .thread-detail .share {
+    display: block;
+  }
+  #body .thread-filters {
+    gap: 1px;
+  }
+  #body .tool-rack button {
+    flex: 1 1 38%;
+    white-space: normal;
+  }
+  #body .week-tapestry .column,
+  .mini-bar {
+    height: 101px;
+  }
+  .budget-head,
+  .budget-pick {
+    display: grid;
+    text-align: center;
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+  }
+  #body .budget-pick label {
+    text-align: left;
+  }
+  #body .pattern-preview {
+    position: static;
+  }
+  #body .pattern-preview .thread-reel {
+    display: none;
+  }
+  #body .entry-layout > .actions {
+    width: 100%;
+  }
+  #body .entry-notes p {
+    text-align: center;
+  }
+  .sewing-card {
+    display: grid;
+    grid-template-areas: 'reel name clock' 'reel length clock' 'sample sample rack';
+    grid-template-columns: 1fr 1.1fr 1.35fr;
+    gap: 5px 12px;
+    justify-items: center;
+    padding: 19px 24px;
+  }
+  .sewing-card .stitch-label {
+    display: none !important;
+  }
+  .sewing-card .entry-thread {
+    grid-area: reel;
+    width: 100%;
+  }
+  .sewing-card > .thread-name {
+    grid-area: name;
+    font-size: 17px;
+  }
+  .sewing-card > .length {
+    grid-area: length;
+    font-size: 13px;
+    text-align: center;
+  }
+  .sewing-card > canvas {
+    grid-area: clock;
+    width: 95%;
+  }
+  .sewing-card > .entry-sample {
+    grid-area: sample;
+    width: 100%;
+  }
+  .sewing-card > .entry-sample canvas {
+    height: 35px;
+    object-fit: cover;
+  }
+  .sewing-card .rack {
+    grid-area: rack;
+    width: 100%;
+  }
+  .sewing-card:before,
+  .sewing-card:after {
+    width: 14px;
+    height: 14px;
+  }
+  #body .sewing-spread {
+    gap: 12px;
+  }
+  #body .record-fields .pair {
+    flex-wrap: wrap;
+  }
+  #body .record-fields .pair > * {
+    flex-basis: 112px;
+  }
+  #body .needle-note,
+  #body .entry-notes p {
+    font-size: 14px;
+  }
+  #body .entry-layout .choices canvas {
+    width: clamp(33px, 9cqw, 52px);
+  }
+  #body .pattern-list .project {
+    min-height: 83px;
+  }
+  #sheet[data-size='rhythms'] .rows {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #sheet[data-size='rhythms'] .project:nth-child(2) {
+    border-top: 1px dashed var(--rule);
+  }
+  #body .forecast-sheet .mini-bar {
+    height: 90px;
+  }
+}
+@container (max-width:520px) {
+  #body .pair.import-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (max-width:495px) {
+  #cloth header {
+    padding-inline: 0 34px;
+    justify-content: flex-start;
+    gap: 7px;
+    padding-bottom: 6px;
+  }
+  #cloth #title {
+    font-size: clamp(22px, 6.8cqw, 31px);
+    text-align: left;
+  }
+  .finial {
+    width: clamp(34px, 11cqw, 53px);
+  }
+  #cloth #close {
+    min-width: 31px;
+    min-height: 31px;
+    width: 31px;
+    height: 31px;
+  }
+  #body .row {
+    gap: 6px;
+  }
+  #body .row > canvas {
+    width: 48px;
+  }
+  #body .row .thread-reel {
+    height: auto;
+  }
+  #body .row strong {
+    font-size: 14px;
+  }
+  #body button:is(.primary, .line, .danger) {
+    padding: 10px;
+    font-size: 15px;
+  }
+  #body .chips {
+    gap: 5px;
+  }
+  #body .chips button {
+    min-width: 36px;
+    padding: 6px 3px;
+    font-size: 14px;
+  }
+  #body .stitch-label {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+  #body .thread-total {
+    font-size: 21px;
+  }
+  #body .tool-rack {
+    gap: 7px;
+  }
+  #body .week-tapestry .column {
+    height: 80px;
+  }
+  #body .tool-rack button {
+    white-space: normal;
+    flex-basis: 40%;
+    font-size: 14px;
+  }
+  #body .thread-name {
+    font-size: 15px;
+  }
+  #body .thread-detail strong {
+    font-size: 14px;
+  }
+  #body .target-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #body .target-grid label {
+    font-size: 12px;
+  }
+  #body .mini-day small {
+    font-size: 10px;
+  }
+  #body .forecast-sheet .toggle {
+    font-size: 11px;
+  }
+  #body .patches {
+    gap: 6px;
+  }
+  #body .patch {
+    font-size: 14px;
+  }
+  #body .proposal {
+    padding: 8px;
+  }
+  #body .pair {
+    gap: 8px;
+  }
+  #body .available {
+    gap: 2px;
+  }
+  #body .comparison {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #body .choices {
+    gap: 4px;
+  }
+  #body .sewing-card {
+    grid-template-areas: 'reel name clock' 'sample sample sample';
+    padding: 17px 22px;
+    gap: 7px;
+  }
+  .sewing-card .rack,
+  .sewing-card .length {
+    display: none;
+  }
+  #body .sewing-card .entry-sample canvas {
+    height: 27px;
+  }
+  #body .days button.review-day {
+    font-size: 12px;
+    gap: 3px;
+  }
+  #body .dayTime {
+    font-size: 10px;
+  }
+  #body .swatches button {
+    padding: 4px 1px;
+    font-size: 14px;
+  }
+  #body .row small {
+    font-size: 12px;
+  }
+  #body .thread-filters .thread-detail {
+    gap: 5px;
+  }
+}
+@container (max-width:360px) {
+  #body .record-fields .pair:has(select) > label {
+    flex-basis: 100%;
+  }
+  #body .thread-detail .share {
+    display: none;
+  }
+  #body button.thread-detail {
+    grid-template-columns: 49px minmax(0, 1fr) auto;
+  }
+  #body .forecast-sheet .toggle {
+    font-size: 10px;
+  }
+  #body .toggle input {
+    width: 19px;
+    height: 19px;
+  }
+  #body .thread-totals .thread-name {
+    font-size: 14px;
+  }
+  #body .pattern-list .project {
+    padding: 9px 5px;
+    min-height: 78px;
+    font-size: 13px;
+  }
+  #body .pattern-list .project small {
+    font-size: 11px;
+  }
+  #body .pattern-list .row canvas {
+    width: 52px;
+    height: 23px;
+  }
+  #body .pattern-list {
+    gap: 8px;
+  }
+  #body .tool-rack button {
+    padding: 7px;
+    font-size: 13px;
+  }
+  #body .entry-layout .choices canvas {
+    width: 38px;
+  }
+  #body .proposal .pair {
+    flex-wrap: wrap;
+  }
+  #body .thread button + button {
+    padding: 6px 9px;
+  }
+}
+[data-cove-theme='dark'] #sheet {
+  --ink: #fff1d1;
+  --muted: #f9deba;
+  --red: #ffc488;
+  --rule: #e9ae70ab;
+  --field: #2b203add;
+  --soft-paper: #3a2c37ca;
+  --ground: #122335;
+  color-scheme: dark;
+}
+[data-cove-theme='dark'] #cloth {
+  text-shadow: 0 1px 2px #1b1015;
+}
+[data-cove-theme='dark'] #cloth:before {
+  filter: brightness(0.73) saturate(0.96);
+}
+[data-cove-theme='dark'] #cloth:after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: calc(var(--before) - 1.1cqw) calc(var(--pad) - 1.5cqw) calc(var(--after) - 1.7cqw);
+  background:
+    linear-gradient(#12273de6, #14273de8),
+    url(art/linen.png) center/88px;
+  border-radius: 1.7cqw;
+  outline: 1px dashed #e5b866ab;
+  outline-offset: -0.52cqw;
+  box-shadow:
+    0 4px 6px #3613007a,
+    inset 0 2px 3px #ffffff30,
+    inset 0 -4px 5px #07101dba;
+}
+[data-cove-theme='dark'] .finial {
+  filter: brightness(1.35) drop-shadow(0 1px 1px #210d01);
+}
+[data-cove-theme='dark'] #body .sewing-card,
+[data-cove-theme='dark']
+  #body
+  :is(
+    .line,
+    .patch,
+    .danger,
+    .pattern-list button,
+    .thread button + button,
+    .chips button:not([aria-pressed='true'])
+  ) {
+  text-shadow: 0 1px 1px #ffefce;
+}
+[data-cove-theme='dark'] #body .pattern-list button {
+  color: #222641;
+}
+[data-cove-theme='dark'] #body .patch .patch-state {
+  color: #842615;
+}
+[data-cove-theme='dark'] #body .proposal-text {
+  color: var(--ink);
+}
+[data-cove-theme='dark'] #body button.row:hover {
+  background-color: #9970464d;
+}
+#body .finial canvas,
+header .finial canvas {
+  height: auto;
+  max-width: 100%;
+}
+#body .thread-detail[aria-pressed='true'] {
+  border-radius: 7px;
+  outline: 1px dashed var(--rule);
+  outline-offset: 1px;
+}
+#body .thread-detail[aria-pressed='true'] strong {
+  color: var(--brick);
+}
+#body .thread-filters > .rows {
+  width: 100%;
+}
+#body .thread-detail > .share {
+  font-variant-numeric: tabular-nums;
+}
+#body .record-fields input,
+#body .record-fields select {
+  min-width: 0;
+}
+#body .meter canvas {
+  border: none;
+}
+#body .pattern-list button[aria-pressed='true'] {
+  color: #7e2314;
+}
+#body .clear-thread {
+  color: var(--red);
+}
+@container (min-width:691px) {
+  #body .entry-notes {
+    max-width: 85%;
+    justify-self: end;
+  }
+  #body .entry-layout > .actions {
+    width: 62%;
+  }
+  #body .planner-layout .tool-rack button {
+    flex-basis: 28%;
+  }
+}
+@container (max-width:495px) {
+  #body .entry-layout > .actions {
+    position: sticky;
+    bottom: 8px;
+    z-index: 1;
+    flex-wrap: nowrap;
+    gap: 5px;
+    padding: 4px;
+    border-radius: 10px;
+    background: var(--ground);
+    box-shadow: 0 2px 8px #5429093d;
+  }
+  #body .entry-layout > .actions > button {
+    padding: 9px 5px;
+    min-height: 42px;
+    font-size: clamp(13px, 4.2cqw, 16px);
+  }
+  #body .thread-detail {
+    border-radius: 0;
+  }
+  #body .thread-detail strong {
+    font-variant-numeric: tabular-nums;
+  }
+}
+@media (min-width: 760px) and (max-height: 800px) {
+  #sheet[data-size='entry'] {
+    --spread: 870px;
+  }
+  #body .sewing-card {
+    padding-block: 18px;
+    gap: 5px;
+  }
+  #body .entry-layout,
+  #body .record-fields,
+  #body .week-review,
+  #body .review-chart,
+  #body .planner-layout {
+    gap: 8px;
+  }
+  #body .entry-layout .record-fields label {
+    gap: 2px;
+  }
+  #body .record-fields input,
+  #body .record-fields select {
+    min-height: 36px;
+    padding: 6px 9px;
+  }
+  #body .record-fields textarea {
+    min-height: 48px;
+    height: 48px;
+  }
+  #body .entry-thread {
+    width: 50%;
+  }
+  #cloth header {
+    margin-bottom: 10px;
+    padding-bottom: 4px;
+  }
+  #cloth header .finial {
+    width: 60px;
+  }
+  #body .review-chart .column,
+  #body .review-chart .plan-bar {
+    height: 130px;
+  }
+  #body .pattern-list button {
+    min-height: 63px;
+  }
+  #body .week-review {
+    gap: 3cqw;
+  }
+}
+#body .plan-repair {
+  display: grid;
+  gap: 11px;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  border-block: 1px dashed var(--rule);
+  padding: 14px 0;
+}
+#body .plan-repair .mini-bar {
+  height: 54px;
+}
+#body .plan-repair p {
+  font-size: 15px;
+}
+#body .plan-repair + p {
+  margin-top: 9px;
+}
