@@ -62,6 +62,12 @@ effects. The camera session starts after review in an installed App.
 The App receives up to four original photos, including their backgrounds.
 Voice cues are optional. The store demo uses the built-in sample photos.
 
+Kissa 25 2.0.0 runs on Cove beta.26 and later. The six cafés each have
+daylight, dusk and night scenes. Follow local time or choose One visit to
+see sunset during a focus timer. Update the original personal/kissa-25 copy
+to keep settings and receipts. The store demo compresses one session and
+uses the built-in ambient sounds. Music credits are in package/credits.txt.
+
 After Hours 2.0.0, Blackwood Express 1.1.0, Sora Yu 1.1.0, The Edit 1.1.0
 and Kissa 25 1.1.0 require Cove beta.26. Each release includes an MP4
 walkthrough in the media catalog. The Kissa 25 update keeps its original
