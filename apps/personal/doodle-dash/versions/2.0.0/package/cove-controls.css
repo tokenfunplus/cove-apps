@@ -1,0 +1,62 @@
+/* Keep the native control semantics and keyboard shortcuts on every host. */
+.studio-menu input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 32px;
+  background: linear-gradient(var(--violet),var(--violet)) center / 100% 6px no-repeat;
+  border: 0;
+  cursor: pointer;
+}
+.studio-menu input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border: var(--line);
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 2px var(--ink);
+}
+.studio-menu input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: var(--line);
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 2px var(--ink);
+}
+.studio-menu input[type=checkbox] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--ink);
+  border-radius: 5px;
+  background: white;
+  cursor: pointer;
+}
+.studio-menu input[type=checkbox]:checked { background: var(--violet); }
+.studio-menu input[type=checkbox]:checked::after {
+  content: "";
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+.clip progress {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--soft);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.clip progress::-webkit-progress-bar { background: var(--soft); }
+.clip progress::-webkit-progress-value { background: var(--violet); }
+.clip progress::-moz-progress-bar { background: var(--violet); }
+@media (forced-colors: active) {
+  .studio-menu input[type=range], .studio-menu input[type=checkbox], .clip progress {
+    appearance: auto;
+  }
+  .studio-menu input[type=checkbox]:checked::after { content: none; }
+}
