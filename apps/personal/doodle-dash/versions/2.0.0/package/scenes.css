@@ -1,0 +1,167 @@
+/* The hands rest on the card while the head and brim follow the game. */
+#game .buddy[data-mood] { background: none; animation: none; }
+#game .buddy[data-mood]::before { content: none; }
+.mascot { display: block; width: 100%; height: 100%; overflow: visible; }
+.mascot .bob, .mascot .head { transform-origin: 140px 112px; }
+.mascot .head { animation: curious 5.6s ease-in-out infinite; }
+.mascot .eyelid { animation: blink 4.7s ease-in-out infinite; }
+.mascot .ask { transform-origin: 240px 80px; animation: thinking 5.6s ease-in-out infinite; }
+.mascot .pupil { transition: transform .075s linear; }
+.mascot :is(.idle-face,.miss-face,.panic-face,.win-face,.hint-face,.wink,.star-eye,.heart,.crown) { display: none; }
+[data-mood=idle] .idle-face, [data-mood=hint] :is(.hint-face,.wink), [data-mood=miss] .miss-face,
+[data-mood=panic] .panic-face, [data-mood=win] .win-face, [data-mood=win].hot :is(.star-eye,.heart),
+[data-mood=win].royal .crown { display: initial; }
+[data-mood=hint] .eyelid.right, [data-mood=win].hot .pupil, [data-mood=win].royal .costume { display: none; }
+[data-mood=hint] .head { transform: rotate(8deg); animation: pop-up .45s; }
+[data-mood=miss] .head { transform: rotate(10deg); animation: whoops .48s; }
+[data-mood=miss] .ask { animation: pop-up .3s; }
+[data-mood=panic] .head { animation: tremble .25s ease-in-out alternate infinite; }
+[data-mood=panic] .sweat { animation: sweat .85s infinite; transform-origin: 133px 60px; }
+[data-mood=panic] .pupil { scale: .7; }
+[data-mood=win] .bob { animation: pop-up .62s cubic-bezier(.4,0,.3,1); }
+[data-mood=win].hot .bob { animation-iteration-count: 2; }
+[data-mood=win] .wing { transform-box: fill-box; transform-origin: center; animation: high-five .55s ease both; }
+[data-mood=win] .wing.left { --tilt: -112deg; --shift: -12px; }
+[data-mood=win] .wing.right { --tilt: 112deg; --shift: 12px; }
+[data-mood=win] .cheers { animation: cheer .8s ease-in-out infinite alternate; transform-origin: 140px 60px; }
+@keyframes curious {
+  0%, 74%, 100% { transform: rotate(-5deg); }
+  29%, 63% { transform: translateY(-3px) rotate(-2deg); }
+  83% { transform: translateY(1px) rotate(4deg); }
+}
+@keyframes thinking { 0%,72%,100% { transform: rotate(14deg); } 83% { transform: translateY(-7px) rotate(-9deg); } }
+@keyframes blink { 0%,40%,44%,91%,95%,100% { transform: scaleY(1); } 42%,93% { transform: scaleY(.06); } }
+@keyframes pop-up { 0%,100% { transform: none; } 30% { transform: translateY(5px) scaleY(.89); } 58% { transform: translateY(-9px) scaleY(1.04); } }
+@keyframes high-five { 55% { transform: translate(var(--shift),-34px) rotate(var(--tilt)); } }
+@keyframes cheer { to { transform: scale(.92) rotate(-4deg); } }
+@keyframes whoops { 0% { transform: none; } 35% { transform: rotate(-11deg); } 68% { transform: rotate(14deg); } }
+@keyframes tremble { from { transform: translateX(2px) rotate(-3deg); } to { transform: translateX(-2px) rotate(3deg); } }
+@keyframes sweat { from { transform: scale(.9); } to { transform: scale(1.18); opacity: .25; } }
+
+@media (max-width:790px) {
+  #game:has(.palette) .buddy[data-mood] {
+    display: block; right: 2px; width: 61px; height: 30px; bottom: calc(100% - 8px);
+  }
+}
+@media (min-width:650px) and (max-height:540px) {
+  #game .buddy[data-mood], #game:has(.palette) .buddy[data-mood] {
+    display: block; right: 4px; left: auto; width: 61px; height: 30px; bottom: calc(100% - 7px);
+  }
+}
+
+/* Each world owns its scenery, frosting on the top of the notebook, and HUD accents. */
+:root[data-scene=space] {
+  --sky: #413b93; --gold: #ffe064; --soft: #edeaff; --violet: #644bdb; --scene-pop:#ad92ff;
+  --tint: #e9e6ff; --track: #a584ff; --scene-shade: #a8a2e4; --scene-label: #473999;
+}
+:root[data-scene=ocean] {
+  --sky: #6ce4ec; --gold: #ffda63; --soft:#d6f8f8; --violet:#17749f; --scene-pop: #76e2e5;
+  --tint:#cef8fa; --track: #36cbec; --scene-shade: #6fd4e0; --scene-label: #11657d;
+}
+:root[data-scene=candy] {
+  --sky: #ffbadb; --gold: #ffe485; --soft: #ffe5f1; --violet: #b23078; --scene-pop: #ff8bbc;
+  --tint:#ffe0ed; --track: #ff81b4; --scene-shade: #ec8dbd; --scene-label: #933162;
+}
+:root[data-scene=graffiti] {
+  --sky: #292343; --gold: #d2ff5f; --soft:#e6facb; --violet:#6947c9; --scene-pop:#8fffdc;
+  --tint:#e4dfff; --track: #b3ef56; --scene-shade: #b59dff; --scene-label: #3a5523;
+}
+[data-scene=space] #sky {
+  background:
+    radial-gradient(circle, #fff 1.8px, transparent 2px) 0 0 / 119px 137px,
+    radial-gradient(circle, #c4c7ff 1.5px, transparent 2px) 31px 47px / 71px 87px,
+    radial-gradient(circle, #a4efff 2px, transparent 2.6px) 17px 14px / 213px 148px,
+    radial-gradient(ellipse 45% 75% at 82% 56%, #994edaab, transparent),
+    radial-gradient(ellipse 50% 50% at 15% 9%, #3c649cbb, transparent),
+    linear-gradient(165deg, #191946, var(--sky) 58%, #6550ba);
+}
+[data-scene=space] #sky::before {
+  content: ''; position: absolute; width: 130vw; height: 12vh; top: 41%; left: -13%;
+  border: 3px dashed #d9e3ff5c; border-radius: 50%; transform: rotate(-21deg);
+}
+[data-scene=ocean] #sky {
+  background:
+    radial-gradient(circle, #d6fffd55 3px, transparent 4px) 65px 8px / 130px 97px,
+    repeating-linear-gradient(118deg,#fff0 0 4vw,#ffffff18 4vw 7vw, #fff0 7vw 11vw,#ffffff1a 11vw 12vw),
+    linear-gradient(#befaee, var(--sky) 18%, #1398c3 77%, #0075a8);
+}
+[data-scene=ocean] #sky::before {
+  content:''; position:absolute; inset:-3px 0 auto; height:43px;
+  background: radial-gradient(ellipse 66px 30px at 50% 0, #fffd 99%,transparent) 50% 0 / 120px 42px;
+  opacity:.65;
+}
+[data-scene=candy] #sky {
+  background:
+    radial-gradient(circle, #ffffff99 4px, transparent 5px) 35px 35px / 70px 70px,
+    radial-gradient(circle, #ffffff99 4px, transparent 5px) 0 0 / 70px 70px,
+    linear-gradient(110deg,transparent 40%, #fff5 55%, transparent 70%),
+    linear-gradient(var(--sky),#ff9ac8 60%, #ffccdf);
+}
+[data-scene=graffiti] #sky {
+  background:
+    linear-gradient(#222033 4px,transparent 4px) 0 0 / 119px 47px,
+    radial-gradient(ellipse at 20% 0,#72519f,transparent 52%),
+    radial-gradient(ellipse at 92% 75%,#405481,transparent 54%),var(--sky);
+}
+[data-scene=graffiti] #sky .horizon { height:100%; }
+[data-scene=graffiti] #sky::before, [data-scene=graffiti] #sky::after {
+  content:''; position:absolute; inset:-5% -20% auto; height:50%; transform:rotate(-17deg);
+  background: radial-gradient(circle,#e76de751 3px,transparent 4px) 0 0 / 15px 15px;
+  mask-image:linear-gradient(transparent 50%,#000 75%,transparent);
+}
+[data-scene=graffiti] #sky::after { top:auto; bottom:-13%; transform: rotate(12deg); filter:hue-rotate(155deg); }
+#sky .horizon { bottom:0; width:100%; height:clamp(89px,16vh,205px); }
+#sky .scene-left, #sky .scene-right, #sky .scene-base, #sky .scene-edge {
+  width:clamp(84px,10vw,198px); animation: drift 6s ease-in-out infinite alternate; overflow:visible;
+}
+#sky .scene-left { left: -1.5%; top: 21%; }
+#sky .scene-right { right:-1.1%; top: 11%; animation-delay:-2.4s; }
+#sky .scene-base { left: 0; bottom: 2%; animation-delay:-3.1s; }
+#sky .scene-edge { right: 0; bottom: 2%; }
+[data-scene=graffiti] #sky svg, [data-scene=ocean] #sky .scene-base { animation:none; }
+[data-scene=graffiti] #sky .scene-left { transform:rotate(-15deg); }
+@keyframes drift { from { transform:translateY(-5%) rotate(2deg); } to { transform:translateY(6%) rotate(-6deg); } }
+:root[data-scene]:not([data-scene=sky]) :is(aside .card,.stats > div) {
+  background: linear-gradient(172deg,var(--tint),white 48%);
+}
+:root[data-scene]:not([data-scene=sky]) :is(.pad:not(.studio-full),.lobby,.summary) {
+  background: linear-gradient(var(--tint),#fff 47px), white;
+}
+:root[data-scene]:not([data-scene=sky]) .pad:not(.studio-full) {
+  box-shadow: 0 5px var(--scene-shade), 0 8px var(--shadow), 0 16px #25234530;
+}
+:root[data-scene]:not([data-scene=sky]) :is(.bar,.foot) .tag:first-child { color:var(--scene-label); }
+:root[data-scene]:not([data-scene=sky]) .rings i { background:var(--scene-pop); box-shadow:inset 3px 0 #fff9; }
+:root[data-scene]:not([data-scene=sky]) .bar:not(.hurry) .meter div {
+  background: repeating-linear-gradient(-55deg,#fff4 0 7px,transparent 7px 16px),var(--track);
+}
+:root[data-scene]:not([data-scene=sky]) .stats > div {
+  box-shadow: inset 0 -5px var(--tint), var(--lift);
+}
+:root:is([data-scene=space],[data-scene=graffiti]) .logo h1 {
+  filter: drop-shadow(0 .085em var(--ink)) drop-shadow(0 0 6px #b29cff99);
+}
+:root:is([data-scene=space],[data-scene=graffiti]) #game > .link,
+:root:is([data-scene=space],[data-scene=graffiti]) .studio-header b,
+:root:is([data-scene=space],[data-scene=graffiti]) .studio-header #time b { color:white; }
+:root[data-scene=graffiti] .logo h1 { transform:skewX(-10deg); }
+:root[data-scene=graffiti] .logo h1 em { text-shadow:3px 2px #f45fa7; }
+:root[data-scene=candy] .rings i:nth-child(odd) { background:#97f5d1; }
+:root[data-cove-theme=dark]:not([data-scene=sky]) #sky { filter: brightness(.75) saturate(.93); }
+:root[data-cove-theme=dark][data-scene=ocean] { --sky:#076087; }
+:root[data-cove-theme=dark][data-scene=candy] { --sky:#965691; }
+
+@media (max-width:790px) {
+  #sky .horizon { height:85px; }
+  #sky .scene-right { top:9%; right:-3vw; width:20vw; }
+  #sky .scene-left { top:1.5%; left:48%; width:min(13vw,61px); }
+  #sky .scene-base, #sky .scene-edge { bottom:-3px; width:min(20vw,120px); }
+  #sky .scene-edge { right:3%; }
+  #sky .scene-base { left:2%; }
+  :root[data-scene]:not([data-scene=sky]) .pad:not(.studio-full) {
+    background: linear-gradient(var(--tint),#fff 37px);
+  }
+}
+@media (max-width:365px) {
+  #sky .scene-left { width:11vw; }
+}

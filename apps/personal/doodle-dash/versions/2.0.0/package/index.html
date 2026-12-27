@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Doodle Dash</title>
+  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="scenes.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="comic.css">
+  <link rel="stylesheet" href="festival.css">
+  <link rel="stylesheet" href="finish.css">
+  <link rel="stylesheet" href="artist.css">
+  <link rel="stylesheet" href="host.css">
+  <script src="/cove-sdk.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="puzzles.js"></script>
+  <script defer src="pen.js"></script>
+  <script defer src="store.js"></script>
+  <script defer src="play.js"></script>
+  <script defer src="words.js"></script>
+  <script defer src="phrases.js"></script>
+  <script defer src="language.js"></script>
+  <script defer src="game.js"></script>
+  <script defer src="scenes.js"></script>
+  <script defer src="studio.js"></script>
+  <script defer src="comic.js"></script>
+  <script defer src="challenge.js"></script>
+  <script defer src="host.js"></script>
+  <script defer src="finish.js"></script>
+  <script defer src="artist.js"></script>
+  <script defer src="draw.js"></script>
+  <script defer src="duo.js"></script>
+</head>
+<body>
+  <div id="sky" aria-hidden="true"></div>
+  <div id="shell">
+    <header>
+      <div class="logo"><span id="pencil"></span><h1>Doodle <em>Dash</em></h1></div>
+      <nav aria-label="Game modes">
+        <button data-mode="guess"><i data-icon="search"></i> Guess</button>
+        <button data-mode="draw"><i data-icon="pen"></i> Draw</button>
+        <button data-mode="duo"><i data-icon="duo"></i> Duo</button>
+        <button data-mode="daily"><i data-icon="calendar"></i> Daily</button>
+      </nav>
+      <div class="tools">
+        <button data-act="language" aria-label="Language" title="Language"></button>
+        <button data-act="sound" aria-label="Sound effects" title="Sound effects"></button>
+        <button data-act="gallery" aria-label="Sketchbook" title="Sketchbook"><i data-icon="book"></i></button>
+        <button data-act="help" aria-label="How to play" title="How to play"><i data-icon="help"></i></button>
+      </div>
+    </header>
+    <div id="notice" role="status" hidden></div>
+    <main id="game"><div class="card loading">Sharpening pencils…</div></main>
+  </div>
+  <dialog aria-labelledby="title"><div id="sheet"></div></dialog>
+  <div id="toast" role="status" hidden></div>
+  <div id="confetti" aria-hidden="true"></div>
+</body>
+</html>

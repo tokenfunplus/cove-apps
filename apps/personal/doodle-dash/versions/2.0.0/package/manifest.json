@@ -1,0 +1,21 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "personal",
+  "app": "doodle-dash",
+  "name": "Doodle Dash",
+  "description": "Draw with Cove, collect daily stickers and play across a Mac and a paired tablet or phone.",
+  "version": "2.0.0",
+  "min_host_version": "0.1.0-beta.29",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "views": {"panel": "index.html"},
+  "capabilities": ["images.recognize", "ai.generate", "files.save", "chat.attach", "speech.speak"],
+  "actions": [
+    {"name":"sketches.list","description":"Review a selected drawing or recent Sketchbook saves","inputSchema":{"type":"object","properties":{},"additionalProperties":false}}
+  ],
+  "assistant": {
+    "guide":"agent.md",
+    "contextAction":"sketches.list",
+    "fields":[{"name":"drawing","description":"Prompt, optional score and a simplified line drawing for further illustration."}]
+  }
+}

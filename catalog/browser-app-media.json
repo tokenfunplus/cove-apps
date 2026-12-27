@@ -7505,6 +7505,74 @@
           "bytes": 9877197
         }
       }
+    },
+    "personal/doodle-dash": {
+      "screenshots": {
+        "2.0.0": [
+          {
+            "path": "/mini-apps/personal/doodle-dash/2.0.0/guess-0baa63a2f81e.webp",
+            "width": 1600,
+            "height": 1000,
+            "alt": "A pencil draws a rocket as the purple mascot watches the guessing board.",
+            "caption": "Race the pencil through five rounds of visual clues.",
+            "sha256": "0baa63a2f81e35b8a2dd208c5d8faa23743bb6e1f28d42b98b472451be5425aa",
+            "bytes": 128148
+          },
+          {
+            "path": "/mini-apps/personal/doodle-dash/2.0.0/draw-63d7dc6213ad.webp",
+            "width": 1600,
+            "height": 1000,
+            "alt": "A colorful sketch on the drawing pad with a row of colors and the brush controls.",
+            "caption": "Switch between marker, crayon, chalk and neon.",
+            "sha256": "63d7dc6213adbe710fe4d49619341085a8cef587f15f35c674d1db9185721521",
+            "bytes": 193710
+          },
+          {
+            "path": "/mini-apps/personal/doodle-dash/2.0.0/finish-18ac4d4d0f0d.webp",
+            "width": 1600,
+            "height": 1000,
+            "alt": "The Doodle pet preview adds a cat to the original line on the sketchpad.",
+            "caption": "Compare the original with the new lines before keeping them.",
+            "sha256": "18ac4d4d0f0d6c72f3b86ed334419d50fd2ca900f3543aed39f67512435b734f",
+            "bytes": 112262
+          },
+          {
+            "path": "/mini-apps/personal/doodle-dash/2.0.0/daily-40f06f290573.webp",
+            "width": 1600,
+            "height": 1000,
+            "alt": "The daily challenge shows a prize sticker and seven spaces for the week’s collection.",
+            "caption": "Solve two of the three daily puzzles to collect a sticker.",
+            "sha256": "40f06f2905731b56271cb5b7d36da5df0cfd29a69715493d0b7eddf091c4f88e",
+            "bytes": 153940
+          },
+          {
+            "path": "/mini-apps/personal/doodle-dash/2.0.0/comic-87fc07e24c07.webp",
+            "width": 1600,
+            "height": 1000,
+            "alt": "A match comic displays five illustrated results beside the final score.",
+            "caption": "Flip back through the round and replay a favorite drawing.",
+            "sha256": "87fc07e24c0717b1122d54d594e0357f4bd50af5b07412c71cd399e6f41f1603",
+            "bytes": 196762
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/personal/doodle-dash/2.0.0/cover-fc265d0b4822.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "The purple Doodle Dash mascot draws a striped cat with an oversized yellow pencil.",
+        "sha256": "fc265d0b48225eb5e944129158d556bd13a4149b42c654d63315986704b951e7",
+        "bytes": 379786
+      },
+      "videos": {
+        "2.0.0": {
+          "path": "/mini-apps/personal/doodle-dash/2.0.0/gameplay-fee4186002d5.mp4",
+          "alt": "A rocket takes shape, the guessing board changes scenes and a doodled cat appears on the drawing pad.",
+          "caption": "Watch a guessing round, a sketch and the daily sticker challenge.",
+          "sha256": "fee4186002d56be1e1b90a42b1ecaed3aa7b2d7b245ee6b358fceeedeb69eb86",
+          "bytes": 11682881
+        }
+      }
     }
   }
 }

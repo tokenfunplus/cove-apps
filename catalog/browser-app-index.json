@@ -2575,6 +2575,72 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "doodle-dash",
+        "name": "Doodle Dash",
+        "description": "Draw with Cove, collect daily stickers and play across a Mac and a paired tablet or phone.",
+        "version": "2.0.0",
+        "min_host_version": "0.1.0-beta.29",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "views": {
+          "panel": "index.html"
+        },
+        "capabilities": [
+          "images.recognize",
+          "ai.generate",
+          "files.save",
+          "chat.attach",
+          "speech.speak"
+        ],
+        "actions": [
+          {
+            "name": "sketches.list",
+            "description": "Review a selected drawing or recent Sketchbook saves",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "sketches.list",
+          "fields": [
+            {
+              "name": "drawing",
+              "description": "Prompt, optional score and a simplified line drawing for further illustration."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Entertainment",
+      "artwork": "doodle-dash",
+      "features": [
+        "Guess a drawing before the pencil stops. Forty puzzles turn upside down, lose their color or hide in a moving spotlight.",
+        "Pass one screen to a friend or pair a phone or tablet with your Mac. Swap drawing and guessing roles over six rounds.",
+        "Sketch with marker, crayon, chalk or neon. Try a built-in flourish or ask a local Cove model to add lines, guess your drawing or make a themed deck.",
+        "Solve two of three daily puzzles to earn a sticker. Flip through the match comic, export a time-lapse or take a drawing into a Chat draft."
+      ],
+      "sections": [
+        "Guess",
+        "Drawing studio",
+        "Duo",
+        "Daily challenge",
+        "Sketchbook"
+      ],
+      "download_url": "/apps/personal/doodle-dash/2.0.0.coveapp",
+      "digest": "96da01ccdb8d2c876751366c30aefebb0efaab8b014e7b2e0fced36578ac5243",
+      "source_digest": "6ff9482ad32b277ea163f9ac3a72d0ae2e9ee73da232edc732048082363397d0",
+      "bytes": 208015,
+      "package_blob_path": "mini-app-packages/personal/doodle-dash/2.0.0/96da01ccdb8d2c876751366c30aefebb0efaab8b014e7b2e0fced36578ac5243/2.0.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "cove",
         "app": "dosefolio",
         "name": "Dosefolio",
@@ -16235,6 +16301,11 @@
       "personal/poco-steps": [
         "casual-games",
         "notes-journals"
+      ],
+      "personal/doodle-dash": [
+        "casual-games",
+        "puzzles-trivia",
+        "design-illustration"
       ],
       "personal/fuu-post": [
         "casual-games"
