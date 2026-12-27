@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Shadowplay</title>
+    <link rel="stylesheet" href="cove-controls.css">
+    <script defer src="cove-controls.js"></script>
+    <script src="/cove-sdk.js"></script>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="rooms.css" />
+    <link rel="stylesheet" href="atelier.css" />
+    <link rel="stylesheet" href="opera.css" />
+  </head>
+  <body>
+    <main inert aria-busy="true">
+      <section id="theater" aria-label="Shadowplay">
+        <div class="proscenium">
+          <canvas
+            id="stage"
+            width="1536"
+            height="800"
+            tabindex="0"
+            role="application"
+            aria-label="Puppet stage. F for Fox, R for Rabbit, G for a guest. Move with arrows, turn the head with A or D. Press question mark for help."
+          ></canvas>
+          <button
+            id="scenes"
+            class="inlay"
+            aria-label="Scenes"
+            title="Choose a backdrop and adjust the lamp"
+          >
+            <img src="art/scenes.png" alt="" />
+          </button>
+          <div id="caption" hidden><b></b><span dir="auto"></span></div>
+          <div id="notice" role="status" hidden></div>
+        </div>
+        <div class="deck">
+          <button
+            class="inlay"
+            id="mic"
+            aria-label="Record or type a line"
+            title="Record, transcribe or type a line"
+          >
+            <img src="art/mic.png" alt="" />
+          </button>
+          <button class="inlay" id="play" aria-label="Play" title="Play · Space">
+            <img src="art/play.png" alt="" />
+          </button>
+          <div class="wave">
+            <canvas id="wave" height="160" width="720" aria-hidden="true"></canvas
+            ><input
+              id="seek"
+              type="range"
+              aria-label="Play timeline"
+              min="0"
+              max="18"
+              step="0.05"
+              value="0"
+            />
+          </div>
+          <output for="seek" id="time">00:18</output>
+          <button id="save" disabled class="inlay" aria-label="Save" title="Save to your library">
+            <img src="art/save.png" alt="" />
+          </button>
+        </div>
+        <nav aria-label="Theater tools">
+          <button data-open="audience" title="Branching plays and your ticket collection">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M9 3h6M8 5h8M8 18h8M12 18v4M9 20h6M8 5C1 7 1 16 8 18M16 5C23 7 23 16 16 18M10 5Q6 12 10 18M14 5Q18 12 14 18"
+              /></svg
+            >Audience
+          </button>
+          <button data-open="chest" title="Choose a guest, costumes and props">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 11V8Q3 4 7 4h10q4 0 4 4v3M3 11v8h18v-8H3M7 4v15M17 4v15M10 10h4v4h-4z" /></svg
+            >Backstage
+          </button>
+          <button data-open="script" aria-expanded="false">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M5 3h14a2 2 0 0 1 2 2v4h-4M7 17V5a2 2 0 0 0-4 0v12m14-8v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2h10v2a2 2 0 0 0 2 2M10 8h4m-4 4h4"
+              /></svg
+            >Script
+          </button>
+          <button data-open="voices">
+            <svg viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4" /></svg
+            >Voices
+          </button>
+          <button data-open="library">
+            <svg viewBox="0 0 24 24"><path d="M3 4h4v16H3zM10 4h3v16h-3zm5 1 3-1 4 15-3 1z" /></svg
+            >Library
+          </button>
+          <button data-open="chat">
+            <svg viewBox="0 0 24 24">
+              <path d="M21 11a9 8 0 1 1-17-3 9 8 0 0 1 17 3ZM4 14l-2 7 7-3M9 11h.1m3 0h.1m3 0h.1" /></svg
+            >Chat
+          </button>
+          <button
+            data-music-toggle
+            aria-pressed="false"
+            aria-label="Music · Play Lantern Overture"
+            title="Lantern Overture"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M8 18V6L20 3V15 M8 9L20 6" />
+              <ellipse cx="5" cy="18" rx="3" ry="2.5" />
+              <ellipse cx="17" cy="15" rx="3" ry="2.5" />
+              <path class="cross" d="M2 2L22 22" /></svg
+            ><span>Music off</span>
+          </button>
+          <button data-open="help" aria-label="Stage help" title="Keyboard and puppetry guide">?</button>
+        </nav>
+        <div id="tickets"><button id="ticket" hidden></button><button id="clip" hidden></button></div>
+        <div id="program">
+          <button id="opera" data-open="opera">Opera</button><button id="duet">Duet</button
+          ><span dir="auto" id="now"></span><span id="place"></span
+          ><button data-action="toggle-language">简体中文</button>
+        </div>
+        <div id="connection" role="alert" hidden>Phone disconnected. Saving paused.</div>
+        <div id="inbox" hidden><button id="receive">Review incoming script</button></div>
+      </section>
+      <section id="desk" class="paper" aria-label="Script editor" hidden>
+        <header>
+          <div class="ink-stamp" aria-hidden="true"></div>
+          <h1 id="title" dir="auto"></h1>
+          <button id="closeDesk" aria-label="Close editor">×</button>
+        </header>
+        <div id="cues" role="group" aria-label="Script lines"></div>
+        <div class="toolbar">
+          <button id="add">+ Line</button>
+          <button id="duplicate">Copy</button>
+          <button id="earlier" aria-label="Move line earlier">↑</button>
+          <button id="later" aria-label="Move line later">↓</button>
+          <button id="remove">Remove</button>
+          <button id="undo" disabled>Undo</button>
+        </div>
+        <div class="cue-cap">
+          <label id="lineLabel" for="words">Dialogue</label>
+          <button data-open="booth" id="take">Add voice</button>
+        </div>
+        <textarea id="words" rows="3" maxlength="240" dir="auto"></textarea>
+        <div class="three">
+          <label>Speaker<select id="who"></select></label>
+          <label>Action<select id="motion"></select></label>
+          <label>Seconds<input id="seconds" type="number" min="1" max="60" /></label>
+        </div>
+        <div class="two">
+          <label>Scene<select id="scene"></select></label>
+          <label for="light"
+            >Light <output id="lamp" aria-hidden="true"></output><input id="light" type="range" min="45" max="125"
+          /></label>
+        </div>
+        <div class="toolbar">
+          <button class="primary" id="rehearse">Rehearse line</button>
+          <button id="reset">Reset pose</button>
+          <button id="paste">Import</button>
+          <button data-open="studio">Direct</button>
+        </div>
+        <p class="hint">
+          Drag the puppets or their rods to pose this line. Use Library to switch plays.
+        </p>
+      </section>
+    </main>
+    <dialog class="paper" aria-labelledby="heading">
+      <header>
+        <h1 id="heading"></h1>
+        <button id="dismiss" aria-label="Close">×</button>
+      </header>
+      <aside id="plate" aria-label="Programme">
+        <div class="frieze"><span id="folio-tag"></span></div>
+        <div class="vignette"></div>
+        <div class="plate-info"><b id="folio-title" dir="auto"></b><small id="folio-state"></small></div>
+        <div id="plate-extra"></div>
+      </aside>
+      <div id="sheet"></div>
+      <div id="message" role="status"></div>
+    </dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

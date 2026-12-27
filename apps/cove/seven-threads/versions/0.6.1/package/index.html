@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Seven Threads</title>
+    <link rel="stylesheet" href="cove-controls.css">
+    <script src="/cove-sdk.js"></script>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="scenes.css" />
+    <link rel="stylesheet" href="sampler.css" />
+    <link rel="stylesheet" href="pickers.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <p id="loading" role="status">Threading the needle…</p>
+    <main hidden>
+      <h1 class="sr">Seven Threads</h1>
+      <div id="notice" hidden></div>
+      <div class="stage">
+        <section class="loom" aria-label="Weekly sampler">
+          <canvas width="1068" height="1024" id="frame" aria-hidden="true"></canvas>
+          <div id="firstStitch" hidden></div>
+          <div id="days"></div>
+          <button
+            type="button"
+            data-music-toggle
+            aria-label="Music · A Quiet Stitch"
+            aria-pressed="false"
+            title="Play A Quiet Stitch"
+          >
+            <i data-icon="music"></i><span>Music</span><small>Off</small>
+          </button>
+          <canvas width="1068" height="1024" id="needle" aria-hidden="true"></canvas>
+        </section>
+        <section class="box" aria-label="Thread box and timer">
+          <canvas width="468" height="1024" id="tray" aria-hidden="true"></canvas>
+          <div id="spools" role="group" aria-label="Choose an activity"></div>
+          <button id="clock"><canvas width="409" height="182" aria-hidden="true"></canvas></button>
+          <button id="stitch"><canvas width="409" height="185" aria-hidden="true"></canvas></button>
+        </section>
+        <button type="button" id="language" data-action="toggle-language" data-language-toggle>English</button>
+        <div class="weekNav">
+          <button id="prev" aria-label="Previous week" title="Previous week"><i data-icon="left"></i></button>
+          <button id="range" title="Go to a date"></button>
+          <button id="next" aria-label="Next week" title="Next week"><i data-icon="right"></i></button>
+          <button id="sample" title="Put away the sample and start your week">
+            Sample <i data-icon="close"></i>
+          </button>
+          <button id="today" hidden>This week</button>
+        </div>
+        <nav aria-label="Sampler tools">
+          <button id="studio"><i data-icon="hoop"></i>Studio</button>
+          <button id="album"><i data-icon="album"></i>Album</button>
+          <button id="planner" title="Plan your week and review progress">
+            <i data-icon="check"></i>Planner
+          </button>
+          <button id="log"><i data-icon="plus"></i>Log time</button>
+          <button id="schedule"><i data-icon="calendar"></i>Schedule</button>
+          <button id="threads"><i data-icon="spool"></i>Threads</button>
+          <button id="summary"><i data-icon="book"></i>Summary</button>
+          <button id="export"><i data-icon="export"></i>Export</button>
+        </nav>
+      </div>
+    </main>
+    <section hidden id="scenes" aria-label="Embroidery studio and album"></section>
+    <div id="toast" role="status" hidden></div>
+    <dialog id="sheet" aria-labelledby="title">
+      <div id="cloth">
+        <header>
+          <h2 id="title" tabindex="-1"></h2>
+          <button id="close" aria-label="Close"><i data-icon="close"></i></button>
+        </header>
+        <div id="body"></div>
+        <div id="error" role="alert" hidden></div>
+      </div>
+    </dialog>
+  </body>
+</html>

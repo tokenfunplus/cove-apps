@@ -1,0 +1,45 @@
+* {box-sizing:border-box}
+body {margin:0;background:transparent;color:#2b1b0e;font:15px "Avenir Next",system-ui,sans-serif}
+main {border-radius:12px;overflow:hidden;background:#ffefc2}
+#head,nav,footer {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 12px}
+#head {background:#efa621 url(art/grain.png);font-size:18px;font-weight:850}
+#total {background:#261d17;color:#ffefc2;padding:4px 8px;border-radius:8px}
+button,select {border:1px solid #ae7539;font:inherit;font-weight:700;border-radius:8px;min-height:36px;cursor:pointer;padding:6px 10px;background:#fffbeb;color:inherit}
+#kits {font-style:italic;font-weight:850;flex:1;min-width:64px;width:0}
+[hidden] {display:none!important}
+#items {display:grid;gap:6px;padding:10px 10px 0}
+#items button {display:flex;align-items:center;gap:8px;text-align:left;line-height:1.25}
+#items span {flex:1;overflow-wrap:anywhere;max-height:2.5em;overflow:auto}
+img {width:30px;height:30px;object-fit:contain}
+button[aria-pressed=true] {background:#f3e0b2;color:#655336}
+button[aria-pressed=true] span {text-decoration:line-through}
+button[aria-pressed=true] strong {color:#00645e}
+p {font-size:13px;margin:8px 12px;color:#644122}
+#continue {color:#ffefc2;background:#a81b0b url(art/print.png)}
+button:focus-visible,select:focus-visible {outline:3px solid #027066;outline-offset:1px}
+
+main {background:#f1b030 url(art/grain.png);border:1px solid #8c4b13;box-shadow:inset 0 0 0 2px #ffe3a3;border-radius:17px}
+.top {display:flex;justify-content:end;position:relative;isolation:isolate;height:46px;padding:10px 13px 0;
+  font:italic 850 20px/1 "Helvetica Neue",Arial;text-transform:uppercase;color:#702009}
+.top:before {content:"";position:absolute;inset:1px auto 0 0;width:180px;
+  background:url(art/top.png) top left/375px auto no-repeat;mask-image:linear-gradient(90deg,black 87%,transparent);z-index:-1}
+#head {margin:0 3px;border-block:2px solid #fff3b0;background:#aa1507 url(art/print.png);padding:6px 9px}
+#total {transform:skewX(-6deg);border:2px solid #ffe19a;font:italic 800 19px/1.1 "Helvetica Neue",Arial}
+#kits {background:linear-gradient(#fff4d8,#ffe3b1);box-shadow:inset 0 0 0 2px #ffefc3,0 2px #603219;
+  color:#331b0e;font:italic 800 18px/1 "Helvetica Neue",Arial}
+#items {gap:7px}
+#items button {min-height:57px;padding:5px 10px 5px 6px;background:linear-gradient(95deg,#f9d070,#ffefc1);border:1px solid #a95b19;
+  box-shadow:inset 0 0 0 2px #ffefa9,0 2px 2px #73311177;font:italic 750 17px "Helvetica Neue",Arial}
+#items .mold {display:grid;place-items:center;width:45px;height:45px;background:url(art/well.png) center/100% 100%;border-radius:17%;box-shadow:0 2px 3px #753c195c}
+#items .mold img {width:36px;height:36px;filter:drop-shadow(0 2px 2px #541d0c94)}
+#items strong {background:#2e2014;color:#ffecbc;padding:6px 9px;border-radius:6px;font-size:14px}
+#items [aria-pressed=true] strong {background:#00564c;color:#fff9cf}
+#items [aria-pressed=true] {color:#0c544d}
+nav {padding-bottom:2px;font:italic 800 16px Arial}
+nav button {width:39px;height:35px;border-radius:50%;padding:0;background:linear-gradient(#fffcdb,#ffd284);box-shadow:0 2px #8e4312;font:800 25px/.94 Arial}
+#note {text-align:center;color:#552708;font:650 13px/1.23 "Avenir Next",system-ui}
+footer {background:url(art/print.png);border-block:2px solid #ffdf94;padding:6px 10px;flex-wrap:nowrap}
+footer button {font:italic 800 15px/1.1 "Helvetica Neue",Arial;padding:10px 15px 13px;background:transparent url(art/rail.png) center/100% 100% no-repeat;
+  border:0;filter:drop-shadow(0 2px 1px #57140594)}
+#continue {color:#fff3c0;background:transparent url(art/tealkey.png) center/100% 100% no-repeat}
+@media(max-width:299px){.top b {display:none}footer button {font-size:13px;padding-inline:10px}}

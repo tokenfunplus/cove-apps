@@ -1,0 +1,692 @@
+/* The removable control panel uses the same acrylic, fasteners and keys as the machine. */
+#sheet:not(.cabinet) {
+  --ink: #2c144c;
+  --label: #513369;
+  --well: #fbf6ff;
+  --edge: #8762b9;
+  --panel: linear-gradient(140deg, #f2e9ffef, #dbceffef 55%, #e6d2ffeb);
+  --field: linear-gradient(180deg, #e6d6fa, #fffaff 25%, #f7f4ff 94%, #fefcff);
+  --field-glow: #fffc;
+  --frost: #faf4ff76;
+  --accent: #7042a9;
+  --key: 267;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --rail: clamp(7px, 2vw, 11px);
+  color-scheme: light;
+  color: var(--ink);
+  border: 2px solid #f0dcff;
+  border-radius: 28px;
+  background:
+    linear-gradient(97deg, transparent 8%, #f8eaff44 9%, transparent 12% 64%, #fff4 64.4%, transparent 65.2%),
+    radial-gradient(ellipse at 37% 0%, #e4afff85, transparent 67%),
+    repeating-linear-gradient(90deg, #dab4ff20 0 1px, transparent 2px 78px, #ecdfff30 79px 82px),
+    linear-gradient(108deg, #7742d3e8, #7052c5ea 47%, #914ce6ee 78%, #573594f7);
+  box-shadow:
+    0 0 0 2px #5f279d,
+    0 4px 0 2px #49237a,
+    0 17px 44px #130137a1,
+    inset 0 0 0 2px #7848c1,
+    inset 0 0 0 3px #dca9ff,
+    inset 0 0 0 5px #ffffff26,
+    inset 0 8px 9px #fff9,
+    inset 0 -6px 12px #4b038d8c;
+}
+#sheet:not(.cabinet)::backdrop {
+  background: radial-gradient(ellipse at 48% 35%, #28154254, #1c0735a6);
+  backdrop-filter: blur(8px) saturate(1.12);
+}
+[data-cove-theme="dark"] #sheet:not(.cabinet) {
+  color-scheme: dark;
+  --ink: #fff4ff;
+  --label: #e4d3fc;
+  --well: #322052;
+  --edge: #a28acc;
+  --panel: linear-gradient(145deg, #3b2657fa, #241a42f7 56%, #372653f5);
+  --field: linear-gradient(#1d1234, #362451 62%, #36274f);
+  --field-glow: #b995ff54;
+  --frost: #b390f028;
+  --accent: #e5b4ff;
+}
+#sheet:not(.cabinet) > header {
+  padding: 17px 16px 14px 40px;
+  gap: 35px;
+  background: transparent;
+}
+#sheet:not(.cabinet) #heading {
+  position: relative;
+  border: 2px solid #392545;
+  border-radius: 11px;
+  color: #112600;
+  background:
+    radial-gradient(#253d0025 0.65px, transparent 0.9px) 0 0 / 3px 3px,
+    linear-gradient(166deg, #fff2, transparent 45%),
+    linear-gradient(#94a205, #c9ee06 52%, #e5fd29);
+  font: 900 clamp(15px, 3.8vw, 19px) / 1.22 var(--mono);
+  letter-spacing: 0.042em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  padding: 7px 4px;
+  box-shadow:
+    inset 0 3px 5px #3a2905ab,
+    inset 0 -1px 1px #fff6,
+    0 1px 1px 1px #fff7ed,
+    0 0 0 3px #7c5e9d,
+    0 0 0 4px #deb5ff,
+    0 3px 4px 4px #451477ad;
+}
+#sheet:not(.cabinet) #heading::before,
+#sheet:not(.cabinet) #heading::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 17px;
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: url("acrylic.png") 5.06% 7.11% / 2844% 1896% no-repeat;
+  box-shadow:
+    0 1px 0 1px #e7b5ff,
+    0 0 0 3px #4513779e,
+    0 0 3px 4px #eabbff99;
+}
+#sheet:not(.cabinet) #heading::before {
+  left: -25px;
+}
+#sheet:not(.cabinet) #heading::after {
+  right: -25px;
+}
+#sheet:not(.cabinet) #body {
+  min-height: 0;
+  margin-inline: var(--rail);
+  padding: 15px;
+  background: var(--panel);
+  border-radius: 18px;
+  border: 1px solid #4b217c;
+  box-shadow:
+    0 1px 0 1px #eddaffae,
+    0 -1px 3px 1px #480e79a8,
+    inset 0 3px 6px #502d7c4f,
+    inset 0 0 0 2px #ffffff52;
+  scrollbar-color: #9f74c8 transparent;
+}
+#sheet:not(.cabinet) #footer {
+  border: 0;
+  padding: 13px calc(var(--rail) + 5px) 17px;
+  gap: 10px;
+  color: #fff;
+}
+#sheet:not(.cabinet) #message:not(:empty) {
+  font-size: 13px;
+  line-height: 1.4;
+  background: #2b154ebd;
+  box-shadow:
+    inset 0 2px 4px #14072d,
+    0 1px 1px #f8dfffbb;
+  border-radius: 11px;
+  color: #fff8d7;
+  padding: 7px 12px;
+  max-height: 21vh;
+  overflow: auto;
+}
+#sheet:not(.cabinet) #message:empty:only-child {
+  display: none;
+}
+#sheet:not(.cabinet) #footer:not(:has(button:not([hidden]), #message:not(:empty))) {
+  padding: 6px 0;
+}
+#sheet:not(.cabinet) :where(.help, .source summary) {
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 560;
+}
+#sheet:not(.cabinet) .help + .source {
+  margin-block: 8px;
+}
+#sheet:not(.cabinet) :where(#body, #footer) :focus-visible,
+#sheet:not(.cabinet) #close:focus-visible {
+  outline: 3px solid #fbdd57;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 5px #301560;
+}
+
+/* Rounded translucent keys with a stripe of reflected light above the legend. */
+#sheet:not(.cabinet) :where(#footer, .toolbar, .rules, .modes, .bulk, .find-tickets) button,
+#sheet:not(.cabinet) button:is(:where(#close, #nextRound), .surprise, .remove) {
+  --cap: hsl(var(--key) 92% 82%);
+  --base: hsl(var(--key) 70% 69%);
+  color: #2e1549;
+  border: 1px solid hsl(var(--key) 45% 30%);
+  border-radius: 24px;
+  min-height: 37px;
+  padding: 6px 15px;
+  font-weight: 750;
+  line-height: 1.18;
+  text-shadow: 0 1px 0 #fff9;
+  background:
+    radial-gradient(ellipse 62% 38% at 47% 3%, #fffd, transparent 94%),
+    linear-gradient(170deg, #fff4, transparent 48%),
+    linear-gradient(#fff, var(--cap) 21%, hsl(var(--key) 90% 84%) 52%, var(--base) 91%, var(--cap));
+  box-shadow:
+    inset 0 2px 2px white,
+    inset 0 -2px 3px #3514543b,
+    0 2px 0 1px hsl(var(--key) 43% 39%),
+    0 3px 1px 2px #2d104a5e,
+    0 -1px 0 2px #f9d5ff91;
+}
+#sheet:not(.cabinet) :is(button.primary, #close) {
+  --key: 330;
+}
+#sheet:not(.cabinet) :is(button.play-key, #nextRound, #footer [aria-pressed="true"]) {
+  --key: 177;
+}
+#sheet:not(.cabinet) button.theme-key {
+  --key: 35;
+}
+#sheet:not(.cabinet) #close {
+  padding: 0;
+  font: 800 24px/1 system-ui;
+  border-radius: 50%;
+  min-height: 0;
+  flex: 0 0 38px;
+  height: 38px;
+}
+#sheet:not(.cabinet) #nextRound {
+  margin: 12px auto 4px;
+}
+#sheet:not(.cabinet) button.warning,
+#sheet:not(.cabinet) button.remove {
+  --key: 349;
+  color: #651436;
+}
+#sheet:not(.cabinet) button.remove {
+  height: 30px;
+  width: 30px;
+  min-height: 30px;
+  min-width: 30px;
+  padding: 0;
+  font: 700 20px/1 system-ui;
+}
+#sheet:not(.cabinet) :where(.toolbar, .rules) button.link {
+  font-size: 13px;
+  min-height: 32px;
+  padding: 5px 11px;
+}
+#sheet:not(.cabinet) :where(.toolbar, .rules) button.link:not(.warning) {
+  --key: 259;
+}
+#sheet:not(.cabinet) .modes button {
+  min-height: 42px;
+}
+#sheet:not(.cabinet) :is(.rules, .toolbar) {
+  gap: 8px;
+  margin: 12px 0;
+}
+#sheet:not(.cabinet) :is(.modes, .shelf, .routes) {
+  gap: 12px 10px;
+}
+#sheet:not(.cabinet) :is(.mix, .route, .game-choice) {
+  position: relative;
+  min-width: 0;
+  color: #2c1644;
+  border: 1px solid #7e53b2;
+  text-shadow: 0 1px 0 #fff8;
+  border-radius: 16px;
+  background:
+    linear-gradient(126deg, transparent 58%, #fffd 58.4%, #fff4 61%, transparent 71%),
+    radial-gradient(ellipse at 36% 0%, white, transparent 62%),
+    linear-gradient(169deg, #fceeff, #e4d5ff 61%, #c6b5f6);
+  box-shadow:
+    inset 0 2px 1px #fff,
+    inset 0 -2px 4px #7a44b95c,
+    0 2px 0 #8453ac,
+    0 4px 5px #3811664d;
+}
+#sheet:not(.cabinet) :is(.mix, .route, .game-choice) strong {
+  font-weight: 750;
+}
+#sheet:not(.cabinet) :is(.mix, .route) span {
+  min-width: 0;
+}
+#sheet:not(.cabinet) :is(.game-choice.faceoff, .mix[aria-pressed="true"]) {
+  background:
+    radial-gradient(ellipse at 27% 0%, white, transparent 58%),
+    linear-gradient(155deg, #ffdef3, #ffa7cc 64%, #ff83b5);
+  border-color: #9d3574;
+  box-shadow:
+    inset 0 2px 1px #fff,
+    inset 0 -2px 4px #c53e7e91,
+    0 2px 0 #a23876,
+    0 4px 5px #83105755;
+}
+#sheet:not(.cabinet) .route:has(.resume) {
+  background: linear-gradient(164deg, #f9ffff, #b2ffed 56%, #9be3f1);
+  border-color: #318e9b;
+}
+#sheet:not(.cabinet) button:not(:disabled):active {
+  transform: translateY(2px);
+  box-shadow: inset 0 3px 6px #44186466;
+}
+@media (hover: hover) {
+  #sheet:not(.cabinet) button:not(:disabled):hover {
+    filter: brightness(1.055) saturate(1.15);
+  }
+  #sheet:not(.cabinet) :is(.mix, .route):hover {
+    border-color: #903fbb;
+  }
+}
+
+/* The first twelve set keys share the game's enamel charm sheet. */
+#sheet.sets:not(.cabinet) .mix:nth-child(-n + 12) .ball,
+#sheet.theme:not(.cabinet) .mix .ball {
+  display: block;
+  width: clamp(23px, 8vw, 36px);
+  height: auto;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 3px 2px #40235763);
+  background: url("charms.webp") var(--pin, 0% 0%) / 400% 400% no-repeat;
+  border-radius: 0;
+  transform: none;
+  box-shadow: none;
+}
+#sheet.sets:not(.cabinet) .mix:nth-child(1) {
+  --pin: 99.4% 0%;
+}
+#sheet.sets:not(.cabinet) .mix:nth-child(2) {
+  --pin: 0% 0%;
+}
+#sheet.sets:not(.cabinet) .mix:nth-child(3) {
+  --pin: 0% 33.33%;
+}
+#sheet.sets:not(.cabinet) .mix:nth-child(4) {
+  --pin: 66% 0%;
+}
+#sheet.sets:not(.cabinet) .mix:nth-child(5) {
+  --pin: 33.33% 66.66%;
+}
+#sheet.sets:not(.cabinet) .mix:nth-child(6) {
+  --pin: 33.33% 0%;
+}
+#sheet.sets:not(.cabinet) .mix:nth-child(7) {
+  --pin: 99.4% 100%;
+}
+#sheet.sets:not(.cabinet) .mix:nth-child(8) {
+  --pin: 66% 33.33%;
+}
+#sheet.sets:not(.cabinet) .mix:nth-child(9) {
+  --pin: 66% 100%;
+}
+#sheet.sets:not(.cabinet) .mix:nth-child(10) {
+  --pin: 99.4% 66.66%;
+}
+#sheet.sets:not(.cabinet) .mix:nth-child(11) {
+  --pin: 99.4% 33.33%;
+}
+#sheet.sets:not(.cabinet) .mix:nth-child(12) {
+  --pin: 0% 66.66%;
+}
+#sheet.theme:not(.cabinet) .mix:nth-child(1) {
+  --pin: 99.4% 33.33%;
+}
+#sheet.theme:not(.cabinet) .mix:nth-child(2) {
+  --pin: 66% 66.66%;
+}
+#sheet.theme:not(.cabinet) .mix:nth-child(3) {
+  --pin: 66% 100%;
+}
+#sheet.theme:not(.cabinet) .mix:nth-child(4) {
+  --pin: 33.33% 33.33%;
+}
+#sheet.theme:not(.cabinet) .mix:nth-child(5) {
+  --pin: 66% 33.33%;
+}
+#sheet.theme:not(.cabinet) .mix:nth-child(6) {
+  --pin: 99.4% 100%;
+}
+
+/* Recessed text fields and mechanical switches keep native keyboard behavior. */
+#sheet:not(.cabinet) :where(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) {
+  font-weight: 580;
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 11px;
+  background: var(--field);
+  box-shadow:
+    inset 0 2px 4px #30105c30,
+    0 1px 0 var(--field-glow);
+  min-width: 0;
+}
+#sheet:not(.cabinet) :is(input, textarea)::placeholder {
+  color: var(--label);
+  opacity: 0.8;
+}
+#sheet:not(.cabinet) :is(input, select, textarea)[aria-invalid="true"] {
+  border-color: #d02c5c;
+  box-shadow: 0 0 0 2px #e337776b;
+}
+#sheet:not(.cabinet) select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 31px;
+  text-overflow: ellipsis;
+  background:
+    linear-gradient(45deg, transparent 50%, #351454 51%) right 16px center / 5px 5px no-repeat,
+    linear-gradient(-45deg, transparent 50%, #351454 51%) right 11px center / 5px 5px no-repeat,
+    linear-gradient(#f3caff, #c7a4fd) right center / 27px 100% no-repeat,
+    var(--field);
+}
+#sheet:not(.cabinet) .themeForm {
+  gap: 7px 9px;
+}
+#sheet:not(.cabinet) .themeForm select {
+  width: 100%;
+}
+#sheet:not(.cabinet) .bulk {
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  padding: 8px 9px 12px;
+  background: var(--frost);
+}
+#sheet:not(.cabinet) .rules {
+  min-height: 36px;
+  font-size: 14px;
+}
+#sheet:not(.cabinet) :is(.rules, .themeMode, .pool) input[type="checkbox"] {
+  appearance: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 7px;
+  width: 21px;
+  height: 21px;
+  background: var(--field);
+  border: 1px solid var(--edge);
+  box-shadow:
+    inset 0 2px 3px #34066155,
+    0 1px 0 var(--field-glow);
+}
+#sheet:not(.cabinet) :is(.rules, .themeMode, .pool) input[type="checkbox"]:checked {
+  border-color: #077278;
+  background: linear-gradient(#8fffeb, #11dfce 72%, #72f0fa);
+}
+#sheet:not(.cabinet) .pool input:checked::before {
+  content: "";
+  width: 5px;
+  height: 10px;
+  transform: translateY(-1px) rotate(45deg);
+  border: solid #0b344c;
+  border-width: 0 3px 3px 0;
+}
+#sheet:not(.cabinet) :is(.rules, .themeMode) input[type="checkbox"] {
+  flex: none;
+  width: 39px;
+  border-radius: 22px;
+  background: linear-gradient(#72488f, #9375b7);
+}
+#sheet:not(.cabinet) :is(.rules, .themeMode) input[type="checkbox"]::before {
+  content: "";
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translateX(-8px);
+  background: radial-gradient(circle at 38% 26%, white 14%, #f7eaff 46%, #aa89d0 90%);
+  box-shadow: 0 1px 2px #2b144c99;
+}
+#sheet:not(.cabinet) :is(.rules, .themeMode) input:checked::before {
+  transform: translateX(8px);
+}
+#sheet:not(.cabinet) .pool label {
+  min-height: 40px;
+  background: var(--frost);
+  box-shadow:
+    inset 0 1px 0 var(--field-glow),
+    0 1px 1px #54245e27;
+}
+#sheet:not(.cabinet) .pool label:not(:has(:checked)) {
+  color: var(--label);
+  background: transparent;
+  border-style: dashed;
+  box-shadow: none;
+  opacity: 1;
+}
+#sheet:not(.cabinet) .stop.locked {
+  padding: 12px 15px;
+  background: var(--frost);
+  border: 1px solid var(--edge);
+  border-radius: 13px;
+  box-shadow:
+    inset 0 1px 0 var(--field-glow),
+    0 2px 3px #38184125;
+}
+#sheet:not(.cabinet) .stop.locked small {
+  color: var(--accent);
+}
+#sheet:not(.cabinet) .stop.locked strong {
+  color: var(--ink);
+}
+#sheet:not(.cabinet) .source pre {
+  color: var(--ink);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  box-shadow: inset 0 2px 4px #21032c55;
+}
+#sheet:not(.cabinet) :is(.field, .find-tickets, .stops label, .themeForm) > * {
+  min-width: 0;
+}
+
+/* Ticket stock, cut-out edge perforations and a narrow foil stub. */
+#sheet:not(.cabinet) :is(.ticket, .record) {
+  --stub: #bd3269;
+  position: relative;
+  border: 0;
+  color: #311b29;
+  border-radius: 4px;
+  padding-inline: 24px;
+  background:
+    repeating-linear-gradient(73deg, #b4744907 0 1px, transparent 1px 3px),
+    linear-gradient(114deg, #edc8b1, #fff4db 24%, #ffeed7 68%, #f6cdbe);
+  box-shadow:
+    inset 0 2px 2px #fff8,
+    inset 0 -2px 2px #a86d543a;
+  -webkit-mask:
+    radial-gradient(circle at 0 50%, transparent 3px, #000 3.7px) left / 51% 12px repeat-y,
+    radial-gradient(circle at 100% 50%, transparent 3px, #000 3.7px) right / 51% 12px repeat-y;
+  mask:
+    radial-gradient(circle at 0 50%, transparent 3px, #000 3.7px) left / 51% 12px repeat-y,
+    radial-gradient(circle at 100% 50%, transparent 3px, #000 3.7px) right / 51% 12px repeat-y;
+}
+#sheet:not(.cabinet) :is(.record, .ticket)::before {
+  content: "";
+  position: absolute;
+  inset: 3px auto 3px 8px;
+  width: 6px;
+  border-inline: 1px solid var(--stub);
+  background: linear-gradient(125deg, transparent, #fff6 47%, transparent 60%), var(--stub);
+  box-shadow: inset 2px 0 #ffffff85;
+}
+#sheet:not(.cabinet) .record:nth-child(3n + 2) {
+  --stub: #00897c;
+}
+#sheet:not(.cabinet) .record:nth-child(3n) {
+  --stub: #8541bc;
+}
+#sheet:not(.cabinet) .ticket {
+  text-align: center;
+  padding-block: 12px;
+}
+#sheet:not(.cabinet) .ticket::after {
+  content: "";
+  display: block;
+  height: 10px;
+  width: 72px;
+  margin: 4px auto;
+  background: repeating-linear-gradient(
+    90deg,
+    #532337 0 1px,
+    transparent 1px 3px,
+    #532337 3px 6px,
+    transparent 6px 9px,
+    #532337 9px 11px,
+    transparent 11px 12px
+  );
+}
+#sheet:not(.cabinet) .ticket small:first-child {
+  font: bold 14px/1.4 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom: 1px dashed #976251;
+}
+#sheet:not(.cabinet) .ticket small:last-child {
+  border-top: 1px dashed #976251;
+}
+#sheet:not(.cabinet) :is(.ticket, .record) small {
+  font-size: 12px;
+  font-weight: 650;
+  color: #754332;
+}
+#sheet:not(.cabinet) .ticket strong.long {
+  font-size: 16px;
+  line-height: 1.5;
+}
+#sheet:not(.cabinet) .tickets {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  filter: drop-shadow(0 2px 2px #31113b42);
+}
+#sheet:not(.cabinet) .record {
+  min-width: 0;
+  padding-block: 12px;
+}
+#sheet:not(.cabinet) .record:focus-visible {
+  outline: 3px solid #7332a4;
+  outline-offset: -5px;
+}
+#sheet:not(.cabinet) .tickets > .help {
+  filter: none;
+  padding: 10px;
+  text-align: center;
+}
+#sheet.result:not(.cabinet) #body {
+  background: radial-gradient(ellipse at 50% -10%, #7650ab, #241039 80%);
+  box-shadow:
+    inset 0 4px 12px #10052c,
+    0 1px 0 #eabfff,
+    0 0 0 3px #644d91;
+}
+#sheet.result:not(.cabinet) .help {
+  color: #f0eaff;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+#sheet:not(.cabinet) #body .ticket + .help {
+  margin-top: 12px;
+}
+#sheet:not(.cabinet) .lineup button {
+  box-shadow:
+    inset 0 2px 1px #fff,
+    0 2px #57357b;
+}
+
+@media (max-width: 460px) {
+  #sheet:not(.cabinet) {
+    border-radius: 23px;
+    width: calc(100vw - 14px);
+  }
+  #sheet:not(.cabinet) > header {
+    padding: 13px 11px 12px 29px;
+    gap: 28px;
+  }
+  #sheet:not(.cabinet) #heading::before,
+  #sheet:not(.cabinet) #heading::after {
+    width: 13px;
+  }
+  #sheet:not(.cabinet) #heading::before {
+    left: -19px;
+  }
+  #sheet:not(.cabinet) #heading::after {
+    right: -19px;
+  }
+  #sheet:not(.cabinet) #close {
+    height: 34px;
+    flex-basis: 34px;
+  }
+  #sheet:not(.cabinet) #body {
+    padding: 11px 9px 13px;
+    border-radius: 15px;
+  }
+  #sheet:not(.cabinet) #footer {
+    padding: 11px 10px 14px;
+    gap: 7px;
+  }
+  #sheet:not(.cabinet) #footer button,
+  #sheet:not(.cabinet) :is(.modes, .toolbar, .find-tickets) button {
+    padding: 5px 10px;
+    font-size: 13px;
+  }
+  #sheet:not(.cabinet) #body .mix {
+    gap: 6px;
+    padding: 8px;
+  }
+  #sheet:not(.cabinet) .mix strong {
+    font-size: 13px;
+  }
+  #sheet:not(.cabinet) :is(.shelf, .modes) {
+    gap: 10px 7px;
+  }
+  #sheet:not(.cabinet) .field select {
+    max-width: 47%;
+  }
+  #sheet:not(.cabinet) .field > input {
+    padding-inline: 7px;
+  }
+  #sheet:not(.cabinet) .rules {
+    font-size: 13px;
+  }
+  #sheet:not(.cabinet) .rules .help {
+    margin-left: 0;
+  }
+  #sheet:not(.cabinet) .ticket strong.long {
+    font-size: 15px;
+  }
+  #sheet.setup:not(.cabinet) .charm {
+    width: 62px;
+  }
+  #sheet:not(.cabinet) .route {
+    padding: 10px 8px;
+  }
+}
+@media (max-width: 365px) {
+  #sheet:not(.cabinet) #footer button {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  #sheet:not(.cabinet) .mix small {
+    line-height: 1.25;
+  }
+  #sheet:not(.cabinet) #body .mix {
+    gap: 5px;
+    padding-inline: 5px;
+  }
+  #sheet:not(.cabinet) :is(.toolbar, .find-tickets) {
+    gap: 5px;
+  }
+  #sheet:not(.cabinet) .themeForm {
+    display: block;
+  }
+  #sheet:not(.cabinet) .themeForm > :is(select, input, textarea) {
+    margin-block: 5px;
+  }
+  #sheet:not(.cabinet) :is(.ticket, .record) {
+    padding-inline: 20px 12px;
+  }
+}
+@media (forced-colors: active) {
+  #sheet:not(.cabinet) :is(.rules, .themeMode, .pool) input[type="checkbox"],
+  #sheet:not(.cabinet) select {
+    appearance: auto;
+  }
+  #sheet:not(.cabinet) :is(.rules, .themeMode, .pool) input[type="checkbox"]::before {
+    display: none;
+  }
+}

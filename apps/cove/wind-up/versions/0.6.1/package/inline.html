@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wind Up! Saved tickets</title>
+  <link rel="stylesheet" href="cove-controls.css">
+  <script defer src="cove-controls.js"></script>
+  <script src="/cove-sdk.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { display:block; min-height:0; background:var(--cove-bg,transparent); }
+    .parchment { padding:17px 20px; border-radius:9px; }
+    h2 { font-size:21px; }
+    #bodyText { max-height:230px; white-space:pre-wrap; overflow:auto; }
+    .actions { gap:6px; margin-top:10px; }
+    .actions button { font-size:15px; padding:6px; }
+    img { float:right; width:45px; margin:0 0 4px 8px; border-radius:9px; }
+  </style>
+  <link rel="stylesheet" href="station.css">
+  <link rel="stylesheet" href="tour.css">
+  <script type="module" src="inline.js"></script>
+</head>
+<body>
+  <main class="parchment">
+    <img src="art/icon.png" alt="">
+    <button id="language" data-action="toggle-language" lang="en">English</button>
+    <p id="number" class="kicker">Saved ticket</p>
+    <h2 id="name"></h2>
+    <p id="info" class="helper"></p>
+    <div id="bodyText" tabindex="0" hidden></div>
+    <div class="actions">
+      <button id="prev" hidden>Previous</button>
+      <button id="flip" hidden>Read</button>
+      <button id="next" hidden>Next</button>
+      <button id="panel" class="primary wide" hidden>Try in panel</button>
+    </div>
+    <small id="status" role="status"></small>
+  </main>
+</body>
+</html>

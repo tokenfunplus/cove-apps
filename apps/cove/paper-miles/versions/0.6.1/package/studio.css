@@ -1,0 +1,258 @@
+/* All atlas pins and impression spaces are anchored to the printed paper. */
+#returnBook,.exploring header :is(#library,#contents,#favorite,#edit,#share) {display:none}
+.exploring #returnBook {display:inline-flex;margin-right:auto}
+.exploring header [aria-pressed=true] {color:var(--rust);background:#aa532619}
+#studio {container-type:inline-size;position:relative;color:var(--ink);outline:none;box-shadow:none}
+#studio:focus-visible {outline:none;box-shadow:none}
+#studio :is(h1,h2,h3) {font-family:var(--book);line-height:1.03;letter-spacing:-.015em}
+#studio :is(b,small,strong) {display:block}
+#studio :is(.arrival-desk,.atlas-desk) {width:100%;aspect-ratio:3/2;position:relative;border-radius:1.1cqw;box-shadow:0 .15cqw .1cqw #74310ea6,0 .5cqw 1cqw #31170651;isolation:isolate;font-size:clamp(13px,1.24cqw,18px)}
+#studio button {font-size:inherit}
+#studio button:focus-visible {outline-offset:-1px}
+#studio .letterpress {font:650 .75em/1.2 system-ui;letter-spacing:.13em;color:#943922;text-transform:uppercase}
+.arrival-desk {background:url("art/passport.webp") center/100% 100%}
+.visa-left,.visa-right {position:absolute;text-align:center}
+.visa-left {top:11%;left:12.5%;width:35%;transform:rotate(-.7deg)}
+#studio .passport-title h1 {font-size:4.55cqw;font-weight:500}
+.passport-title .letterpress {display:block;margin-bottom:.1cqw}
+.book-tabs,.stamp-picker,.ink-pots,.leaf-controls {display:flex;align-items:center;justify-content:center;gap:.65cqw}
+.book-tabs {margin:0 auto .4cqw;gap:1.2cqw}
+.book-tabs button {padding:.45cqw .15cqw;border-radius:0;border-bottom:.16cqw solid transparent;min-height:2.3cqw}
+.book-tabs [aria-pressed=true] {color:var(--rust);border-color:currentColor}
+.stamp-picker {width:93%;margin:auto}
+#studio .selected-die {gap:1cqw;text-align:left;justify-content:space-between;padding:.55cqw .9cqw;min-width:0;flex:1;background:var(--grain);border:1px solid #a6724282;box-shadow:0 .16cqw #c69967,0 .3cqw .5cqw #5f381d47;border-radius:.32cqw}
+#studio .selected-die:hover,.wallet-ticket:hover {filter:brightness(1.035)}
+.selected-die>svg:first-child {width:5.1cqw;height:5.1cqw;transform:rotate(-8deg);flex:none}
+.selected-die>div,.wallet-ticket span,.stub-title {flex:1;min-width:0}
+.selected-die strong,.wallet-ticket b,.stamp-slot b,#studio .stub-title :is(h2,p) {white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.selected-die strong {font:600 1.46em/1.22 var(--book)}
+.selected-die small,.wallet-ticket small {font-size:.8em;color:#6e422d}
+.ink-pots {margin-top:.86cqw;font:italic 1em var(--book)}
+#studio .ink-pots button {background:radial-gradient(circle at 42% 38%,var(--pigment) 30%,#130c07 78%);width:2.25cqw;min-height:0;height:2.25cqw;border-radius:50%;padding:0;box-shadow:0 .15cqw .24cqw #33160678,inset 0 .15cqw .16cqw #351505bf;border:.15cqw solid #e5be76}
+#studio .ink-pots button[aria-pressed=true] {outline:.13cqw solid var(--pigment);outline-offset:.16cqw}
+.ink-pots span {margin-left:.9cqw}
+.visa-right {top:12%;left:53.3%;width:33.5%;height:73%;display:flex;flex-direction:column;gap:.85cqw}
+#studio .visa-heading h2 {font-size:2.65cqw;font-weight:550}
+.visa-heading p {font:italic 1.08em/1.4 var(--book);color:#66412c;margin-top:.25cqw}
+.visa-grid,.ticket-wallet,.stamp-detail {min-height:0;flex:1}
+.visa-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,1fr)}
+#studio .stamp-slot {position:relative;min-height:0;padding:0;gap:0;flex-direction:column;color:#725333;line-height:1.05}
+.stamp-slot:nth-child(2n+1) {border-right:1px dashed #83633347;border-radius:0}
+.stamp-slot:nth-child(-n+4) {border-bottom:1px dashed #83633347;border-radius:0}
+.emboss {width:8.7cqw;aspect-ratio:1;border-radius:50%;color:#8b6a469e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.13em;border:1px dashed #90765778;box-shadow:0 0 0 .25cqw #fdf7e537,0 0 0 .34cqw #86582b26;font:1em var(--book)}
+.emboss span {font-size:1.5em}
+.stamp-slot:hover:not(:disabled) .emboss,.stamp-slot.ready .emboss {background:#bf5b371a;border-color:currentColor;color:var(--rust)}
+#studio .has-stamp {mix-blend-mode:multiply;color:var(--inked);font-family:var(--book)}
+.has-stamp svg {height:69%;width:auto;aspect-ratio:1;transform:rotate(var(--tilt));margin-bottom:.12cqw;opacity:.93}
+.has-stamp b {font-size:1.08em;max-width:95%;text-transform:uppercase;letter-spacing:.06em}
+.has-stamp small {font:600 .69em/1.4 monospace}
+.has-stamp em {position:absolute;right:12%;top:4%;font:1.4em var(--book);color:#b97c1c}
+.leaf-controls {font:600 1.06em var(--book)}
+#studio .leaf-controls button {padding:.45cqw .75cqw;min-height:2.2cqw}
+#studio .field-tab {position:absolute;bottom:9%;left:19%;background:linear-gradient(170deg,#1d5061,#143944);color:#fff6dc;border:1px solid #ddbb7c;box-shadow:0 0 0 .25cqw #103441,0 .4cqw .5cqw #200d05a1;transform:rotate(1.5deg);border-radius:.18cqw;min-height:0;padding:.7cqw 1.5cqw;font:600 1.27em var(--book)}
+#studio .field-tab:hover {transform:translateY(-4%) rotate(-1.4deg)}
+#studio .handle {position:absolute;right:.1%;top:1.5%;height:24%;width:8.65%;border-radius:40%;cursor:grab;touch-action:none}
+#studio .handle:hover {background:#ffdf7614;box-shadow:0 0 2cqw #ffe3a744}
+.rubber-stamp {position:fixed;transform:translate(-50%,-83%) rotate(-12deg);width:10cqw;pointer-events:none;filter:drop-shadow(.5cqw 1.8cqw .7cqw #34160688);z-index:20}
+.ticket-wallet {display:flex;flex-direction:column;gap:.38em;padding:.35em;overflow:auto;scrollbar-width:thin}
+#studio .wallet-ticket {text-align:left;flex:none;background:linear-gradient(#fffbee86,#f9ecce66),var(--grain);box-shadow:0 2px 3px #57361736;border:1px solid #98745455;border-radius:.2em;padding:.46em .72em;gap:.88em}
+.wallet-ticket>img,.wallet-ticket>svg:first-child {width:4.05em;height:3.4em;object-fit:cover}
+.wallet-ticket b {font:600 1.24em/1.25 var(--book)}
+.stamp-detail {position:relative;overflow:auto}
+.stamp-detail img {width:92%;height:47%;margin:3% auto 5%;object-fit:cover;border:.5cqw solid #fffcf0;box-shadow:0 .38cqw .6cqw #50250752;transform:rotate(-2deg)}
+.stamp-detail>svg,.treasure>svg {position:absolute;right:0;top:30%;width:8cqw;height:8cqw;transform:rotate(12deg);border-radius:50%;background:var(--grain);box-shadow:.1cqw .15cqw .4cqw #39200b33}
+#studio .stamp-detail h3 {font-size:2.2em;overflow-wrap:anywhere}
+.stamp-detail p {font:italic 1.25em/1.4 var(--book);margin:.5em 0;overflow-wrap:anywhere}
+.pressed svg {animation:press .48s cubic-bezier(.12,.61,.13,.99)}
+.fanned {animation:fan .38s ease-out;transform-origin:left center}
+@keyframes press {0% {scale:2.3;opacity:0} 45% {scale:.9;opacity:1} 80% {scale:1.06}}
+@keyframes fan {from {transform:perspective(64cqw) rotateY(-57deg);opacity:.1}}
+.atlas-sheet {position:absolute;inset:0;background:url("art/japan-atlas.webp") center/100% 100%;border-radius:inherit;box-shadow:inset 0 0 0 .15cqw #fff4d79c,inset 0 0 1.5cqw #65310749}
+[data-land=europe] .atlas-sheet {background-image:url("art/europe-atlas.webp")}
+.atlas-sheet:before {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 15%,#663e1824 24.9%,#45210551 25%,#fff4d83d 25.15%,transparent 38%,#33160038 49.82%,#381d1170 50%,#ffffe64a 50.1%,transparent 69%,#411b012e 74.9%,#ffefc64d 75%,transparent 82%),linear-gradient(0deg,#29190555,transparent 21%,transparent 86%,#26150633)}
+.atlas-sheet>svg {position:absolute;inset:0;width:100%;height:100%;fill:none}
+#studio .atlas-pin {position:absolute;transform:translate(-50%,-50%) rotate(-3deg);background:var(--grain);padding:.24em .72em .24em .28em;min-height:0;gap:.46em;box-shadow:inset 0 0 0 1px #ffefbf,inset 0 0 0 .16em #b47e42,0 .16em #b0743b,.12em .47em .52em #2013079e;border-radius:2em .35em .35em 2em;max-width:23%;transition:transform .25s ease}
+#studio .atlas-pin:nth-child(2n) {transform:translate(-50%,-50%) rotate(2deg)}
+#studio .atlas-pin:hover {transform:translate(-50%,-63%)}
+#studio .atlas-pin i {font:700 1em var(--book);display:grid;place-items:center;width:2em;height:2em;flex:none;border-radius:50%;box-shadow:inset .09em .15em .25em #ffffff70,.08em .12em .08em #5c311e9d;border:.09em solid #ffdb9e;color:#fff4da;background:radial-gradient(at 30% 22%,#316494,#062445)}
+#studio .atlas-pin b {font:650 1.28em/1.2 var(--book);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#studio .atlas-pin em {font:2em/1 var(--book);position:absolute;right:-.38em;top:-.48em;color:#ffbd35;-webkit-text-stroke:.04em #8b430c;text-shadow:.03em .14em .08em #4b1d0c72}
+#studio .atlas-pin.planned i {background:#ad7332}
+#studio .atlas-pin[aria-pressed=true] {background:linear-gradient(#bf231a,#9a1b0e),var(--grain);color:#fff4d3;transform:translate(-50%,-54%) rotate(-4deg) scale(1.14);z-index:1}
+#studio .atlas-pin[aria-pressed=true] i {background:radial-gradient(at 30% 28%,#fff1ca,#ebb351 55%,#bb520f);color:#632810}
+.atlas-pin[aria-pressed=true]:after {content:"";position:absolute;top:96%;left:43%;border:.65em solid transparent;border-top-color:#ad2713}
+.map-select,#studio .tally {display:flex;align-items:center;position:absolute;top:2.6%;border:1px solid #edca88;min-height:0;padding:.58em 1.05em;background:linear-gradient(#184966,#123550);color:#fff4d8;font:600 1.25em/1.2 var(--book);box-shadow:0 0 0 .18em #123652,0 .35em .48em #341701ab;border-radius:.3em;gap:.52em}
+.map-select {left:2.1%;max-width:45%;transform:rotate(-1.5deg)}
+.map-select select {border:none;background:none;box-shadow:none;appearance:none;min-width:0;width:auto;padding:0;height:auto;min-height:0;font:inherit;color:inherit;text-overflow:ellipsis;cursor:pointer}
+.map-select option {color:#103759;background:#fff5d9}
+#studio .tally {right:2%;background:linear-gradient(#b23021,#941908);box-shadow:0 0 0 .18em #991d10,0 .35em .48em #34170199;transform:rotate(1.6deg)}
+.map-select:hover,#studio .tally:hover {filter:brightness(1.1)}
+.station-slip,.keepsake {background:linear-gradient(125deg,#fffeed7a,#fff2d43d),var(--grain);box-shadow:inset 0 0 0 .25em #fff3dc,inset 0 0 0 .33em #cc9555,0 .16em #c28b45,0 .48em .84em #381603b8}
+.station-slip {position:absolute;bottom:2.5%;width:77%;left:11.5%;display:flex;align-items:center;min-height:14%;padding:.85em .5em;gap:.9em;transform:rotate(-.75deg);border-radius:.32em}
+.station-slip>img {width:14%;aspect-ratio:1.65;object-fit:cover;border:.22em solid #fffaec;box-shadow:.02em .16em .24em #49240061;transform:rotate(3.5deg)}
+#studio .stub-title h2 {font-size:2.13em;margin:.04em 0 .03em}
+.stub-title p {font:italic 1.19em/1.25 var(--book);color:#5f3b26}
+.stub-buttons,.reward-pair {display:flex;align-items:center;justify-content:center;gap:.5em}
+.stub-buttons {border-left:.12em dashed #97633180;padding:1em 0 1em 1.25em}
+#studio :is(.primary,.secondary) {font:600 1.16em/1.15 var(--book);padding:.64em .88em;border-radius:.3em}
+#studio .primary {color:#fff4d9;background:linear-gradient(#1c5069,#163c54);box-shadow:inset 0 0 0 2px #edc47f,0 0 0 1px #103758,.08em .2em .18em #562a0c58}
+#studio .secondary {background:#fffbef75;border:1px solid #a5784e96}
+#studio :is(.primary,.secondary):hover {filter:brightness(1.1)}
+.keepsake {position:absolute;left:4%;top:12%;width:38%;max-height:69%;padding:2em 1.8em 1.55em;transform:rotate(-1.4deg);border-radius:.3em;overflow:auto;scrollbar-width:thin;z-index:3;animation:arrive .28s ease-out}
+.keepsake.east {left:auto;right:4%;transform:rotate(1deg)}
+.keepsake>.ticket-close {position:absolute;right:.65em;top:.65em}
+#studio .keepsake h2 {font-size:2.43em;margin:.18em 0 .42em;overflow-wrap:anywhere}
+.clue {font:italic 1.55em/1.25 var(--book)}
+#studio .read-hint,#studio .replay {text-decoration:underline;color:#913323;font:italic 1.2em var(--book);padding:.4em 0}
+.answers {display:grid;gap:.4em;margin-top:.65em;counter-reset:answers}
+#studio .answers button {counter-increment:answers;border-radius:.2em;border:1px solid #986b477d;background:#fffdf57a;text-align:left;justify-content:start;padding:.4em .7em;font:600 1.25em var(--book)}
+.answers button:before {content:counter(answers,upper-alpha);font:600 .82em/1.7em var(--book);width:1.7em;text-align:center;border-radius:50%;background:#a43120;color:ivory;margin-right:.35em}
+#studio .answers button:hover {background:#fff9e8}
+.answers button[disabled] {text-decoration:line-through}
+.answer-status {color:var(--rust);font-size:.9em;margin-top:.55em}
+.find-story {font:1.13em/1.36 var(--book);color:#402715;white-space:pre-line;margin:.6em 0 .9em}
+.treasure {width:95%;position:relative;margin:.9em 0 1em}
+.treasure img {width:100%;height:9.8cqw;object-fit:cover;border:.36em solid #fffdf0;box-shadow:0 .24em .4em #4b260e62;transform:rotate(1.3deg)}
+.treasure>svg {right:-5%;top:35%;animation:press .48s ease}
+.reward-pair {justify-content:start}
+.keepsake.collector {display:flex;flex-direction:column}
+@keyframes arrive {from {translate:0 1.4em;opacity:.25}}
+@media(max-width:940px){
+  header button {padding-inline:6px}
+  .station-slip {width:90%;left:5%;gap:.52em;padding-block:.63em}
+  .stub-buttons {padding:.48em 0 .48em .65em}
+  #studio .selected-die {gap:.38em}
+  #studio .selected-die strong {font-size:1.22em}
+  .stamp-picker>button:not(.selected-die){padding-inline:3px}
+}
+.map-select {flex-direction:row}
+@media(max-width:760px) {
+  #studio :is(.arrival-desk,.atlas-desk) {aspect-ratio:auto;font-size:clamp(13px,3.5cqw,16px);border-radius:8px}
+  #studio .atlas-desk {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7em .6em;padding-top:.38em;box-shadow:none}
+  #studio .atlas-sheet {position:relative;grid-column:1/-1;grid-row:2;aspect-ratio:3/2;box-shadow:0 2px 5px #47251068}
+  #studio .map-select,#studio .tally {position:relative;transform:none;inset:auto;grid-row:1;flex-direction:row;margin:0 2px;padding:.64em .55em;gap:.36em;min-width:0;max-width:none;justify-content:center;font-size:1.09em}
+  .map-select>.icon:first-child,.tally .icon {display:none}
+  .map-select select {flex:1}
+  #studio .atlas-pin {max-width:22%;padding:.16em .46em .16em .18em;font-size:max(10px,2.12cqw);gap:.33em}
+  #studio .atlas-pin:before {position:absolute;content:"";inset:-.55em -.35em}
+  #studio .station-slip {position:relative;bottom:auto;left:auto;transform:none;grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:.6em .45em;width:100%;padding:1.05em .45em}
+  .station-slip>button {padding:.3em}
+  .station-slip>img {width:19cqw;aspect-ratio:1.26}
+  #studio .stub-title h2 {font-size:1.75em}
+  .stub-title .letterpress {letter-spacing:.06em}
+  .stub-buttons {grid-row:2;grid-column:1/-1;border:none;border-top:1px dashed #9f60358c;padding:.86em 0 0}
+  #studio .keepsake {position:relative;inset:auto;grid-row:3;grid-column:1/-1;width:100%;min-width:0;max-height:none;transform:none;padding:1.6em 1.55em 1.38em}
+  #studio .atlas-desk:has(.keepsake) .station-slip {grid-row:4}
+  .treasure img {height:27cqw}
+  .treasure>svg {width:22cqw;height:22cqw}
+  .keepsake .ticket-wallet {max-height:54vh}
+  #studio .arrival-desk {background:url("art/passport.webp") 6% 0/185% auto no-repeat,#573820;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+  #studio .visa-left {position:relative;inset:auto;height:59cqw;width:68%;padding-top:10cqw}
+  #studio .passport-title h1 {font-size:8cqw}
+  .book-tabs {margin:0 auto .6cqw;gap:1em}
+  .book-tabs button {min-height:2.2em;border-width:2px}
+  .stamp-picker {width:100%;gap:.35em}
+  .selected-die>svg:first-child {width:10cqw;height:10cqw}
+  #studio .selected-die {border-radius:4px;padding:1.1cqw 1.4cqw;gap:1.4cqw}
+  .selected-die .icon {width:14px}
+  .ink-pots {gap:.7em;margin-top:2.2cqw}
+  #studio .ink-pots button {width:6.5cqw;height:6.5cqw;min-height:25px;min-width:25px;border-width:1px}
+  #studio .ink-pots button[aria-pressed=true] {outline:2px solid var(--pigment);outline-offset:1px}
+  #studio .field-tab {top:65cqw;bottom:auto;left:29%;padding:.5em .9em;border-radius:4px;font-size:1.05em}
+  #studio .visa-right {position:relative;margin:23cqw 0 4cqw;inset:auto;width:95%;height:clamp(435px,121cqw,670px);padding:1.3em 1em .75em;background:url("art/passport.webp") 84% center/237% 117%;border:.35em solid #173c3e;border-radius:1em;box-shadow:0 -.36em .55em #28100058;gap:.8em}
+  #studio .visa-heading h2 {font-size:1.96em}
+  .emboss {width:20cqw}
+  .stamp-detail>svg {width:22cqw;height:22cqw}
+  #studio .handle {display:none}
+  #studio .leaf-controls button {padding:.54em 1em}
+}
+@media(max-width:580px){
+  #desk:not(.exploring) header {display:grid;grid-template-columns:minmax(0,1fr) repeat(3,auto) auto;height:auto;gap:0;margin-block:5px}
+  .bookTitle {grid-row:1;grid-column:1/4;max-width:100%}
+  #desk:not(.exploring) #mapOpen {grid-row:1;grid-column:4}
+  #desk:not(.exploring) #visaOpen {grid-row:1;grid-column:5}
+  #desk:not(.exploring) header button {font-size:13px;padding:6px;gap:4px}
+  #desk:not(.exploring) .bookTitle {font-size:16px}
+  header .wide {display:inline}
+  #contents {justify-self:start}
+  #desk:not(.exploring) #share {justify-self:end}
+}
+@media(max-width:430px){
+  #studio .atlas-pin {max-width:28%}
+  #studio .atlas-pin b {display:none}
+  #studio .atlas-pin {border-radius:50%;padding:.23em}
+  #studio .atlas-pin i {font-size:12px}
+  #studio .atlas-pin:before {inset:-.63em}
+  #studio .atlas-pin[aria-pressed=true]:after {left:50%;transform:translateX(-50%)}
+  #studio .visa-right {height:465px}
+  #studio .visa-left {width:72%}
+  #studio .ink-pots {background:#fff4ddc7;border-radius:3em;padding:.32em 0}
+  #studio .field-tab {top:65cqw}
+}
+
+/* Long forms keep their action rail beside the title, above the scrolling stack. */
+#sheet:not([data-craft]):has(#body :is(.scenes,.review)) .sheethead {order:-3;border-bottom:0;padding-bottom:6px}
+#sheet:not([data-craft]):has(#body :is(.scenes,.review)) #foot {order:-2;border:0;border-bottom:1px dashed var(--rule);padding-block:5px 11px}
+#sheet:not([data-craft]):has(#body :is(.scenes,.review)) #error {order:-1}
+#sheet:not([data-craft]):has(#body :is(.scenes,.review)) #foot .primary {font:600 17px var(--book);border:1px solid #e2b06d;box-shadow:0 0 0 1px #163955,0 2px 3px #50251251}
+#sheet:not([data-craft]):has(#body :is(.scenes,.review)) #foot .primary .icon {width:16px}
+@media(max-width:400px) {
+  #sheet:not([data-craft]):has(#body .scenes) #foot .icon {display:none}
+}
+
+/* The inks and paper stay warm in both host themes. */
+#studio,#journal {--ink:#103759;--rust:#a83023;--secondary:#644631;--rule:#67482637;color-scheme:light}
+#studio .ink-pots button:focus-visible {box-shadow:0 0 0 4px #fff,0 0 0 7px #1889bb}
+#studio .passport-title span {letter-spacing:.16em}
+@media(max-width:430px){
+  #studio .passport-title span {letter-spacing:.09em}
+  #studio .visa-heading p {font-size:1em}
+}
+/* Personal journeys use the painted scenery as a book index. */
+.index-ribbon {
+  position:absolute;top:11.1%;left:50%;transform:translateX(-50%) rotate(-.8deg);white-space:nowrap;
+  background:var(--grain);color:#733521;border:1px solid #b5874a;padding:.36em 1.3em;
+  font:italic 600 clamp(14px,1.48cqw,24px)/1.15 var(--book);border-radius:.15em;
+  box-shadow:inset 0 0 0 2px #fff2d3,inset 0 0 0 3px #be9662,.15em .22em .3em #52271182
+}
+@media(max-width:760px) {
+  .index-ribbon {top:2%;font-size:clamp(12px,3.4cqw,16px);padding:.38em .89em}
+}
+
+/* Give each ideograph a full upright face on the paper stock. */
+html:is(:lang(zh),:lang(ja),:lang(ko)) #studio :is(.index-ribbon,.ink-pots,.visa-heading p,.stub-title p,.clue,.replay,.read-hint,.selected-die small) {font-style:normal}
+html:is(:lang(zh),:lang(ja),:lang(ko)) #studio :is(.clue,.find-story,.answer-status,.visa-heading p) {line-height:1.58}
+html:is(:lang(zh),:lang(ja),:lang(ko)) #studio .clue {font-size:1.34em}
+html:is(:lang(zh),:lang(ja),:lang(ko)) #studio .letterpress {letter-spacing:.055em}
+html:is(:lang(zh),:lang(ja),:lang(ko)) #studio .passport-title .letterpress {letter-spacing:.14em}
+html:is(:lang(zh),:lang(ja),:lang(ko)) #studio .book-tabs button {letter-spacing:.04em}
+@media(max-width:760px){
+  html:is(:lang(zh),:lang(ja),:lang(ko)) #studio .field-tab {left:50%;translate:-50% 0}
+  html:is(:lang(zh),:lang(ja),:lang(ko)) #studio .atlas-pin b {font-size:1.12em}
+  html:is(:lang(zh),:lang(ja),:lang(ko)) #studio .ink-pots {gap:.52em;white-space:nowrap}
+  html:is(:lang(zh),:lang(ja),:lang(ko)) #studio .ink-pots span {font-size:.94em}
+  html:is(:lang(zh),:lang(ja),:lang(ko)) #studio .stub-title .letterpress {letter-spacing:0}
+}
+@media(max-width:360px){
+  html:is(:lang(zh),:lang(ja),:lang(ko)) #studio .selected-die small {font-size:.77em}
+  html:is(:lang(zh),:lang(ja),:lang(ko)) #studio .visa-left {width:76%;padding-top:8cqw}
+  html:is(:lang(zh),:lang(ja),:lang(ko)) #studio .atlas-pin b {font-size:1em}
+}
+@media(max-width:400px){
+  #studio .tally {font-size:.97em;padding-inline:.2em}
+  #studio .reward-pair {flex-wrap:wrap}
+  #studio .stub-buttons :is(.primary,.secondary) {padding-inline:.6em}
+  #studio .keepsake .letterpress {display:block;padding-right:3em}
+}
+#studio .plan-route {
+ position:absolute;top:2.9%;left:58%;transform:translateX(-50%) rotate(.7deg);max-width:21%;min-height:36px;
+ color:#713419;font:600 1.06em/1.12 var(--book);padding:.75em 1.1em;white-space:normal;
+ border-radius:.28em;background:var(--grain);border:1px solid #af7440;
+ box-shadow:inset 0 0 0 2px #fff5cf,inset 0 0 0 3px #bf9c65,0 .25em .4em #351c0a56
+}
+#studio .plan-route:hover{color:#971b14;background-color:#fff7df}
+#studio .atlas-desk:has(.plan-route) .map-select{max-width:42%}
+@media (max-width:760px) {
+ #studio .atlas-desk:has(.plan-route) .map-select{max-width:100%}
+ #studio .atlas-desk .plan-route{position:relative;inset:auto;transform:none;max-width:100%;grid-column:1/-1;order:5;width:100%}
+}

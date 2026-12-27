@@ -1,0 +1,39 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "wind-up",
+  "name": "Wind Up!",
+  "version": "0.6.1",
+  "min_host_version": "0.1.0-beta.26",
+  "description": "Wind a brass key for a daily challenge, stage a puppet show together or open 24 puzzle locks. Turn lists from Chat or the browser into tickets, or write a show with optional Cove AI.",
+  "icon": "art/icon.png",
+  "entry": "index.html",
+  "capabilities": ["chat.attach", "ai.generate"],
+  "accepts": [{"type": "cove.browser-selection/1"}],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "suggestFor": [
+      "Give me a list of little daily challenges to try.",
+      "把我的想法变成五分钟能玩的小挑战。",
+      "毎日楽しめる写真のお題を一週間分ください。",
+      "여럿이 실내에서 할 수 있는 놀이를 추천해 주세요."
+    ],
+    "accepts": ["text/plain"]
+  },
+  "actions": [{
+    "name": "tickets.review",
+    "description": "Choose completed challenge tickets and reflections to revisit in Chat",
+    "inputSchema": {"type": "object", "properties": {}, "additionalProperties": false}
+  }],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "tickets.review",
+    "fields": [
+      {"name": "label", "description": "Challenge title"},
+      {"name": "detail", "description": "Local completion date, theme and estimated minutes when known"},
+      {"name": "content", "description": "The completed task, instructions and optional personal reflection"}
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PACKED!</title>
+  <link rel="stylesheet" href="cove-controls.css">
+  <script defer src="cove-controls.js"></script>
+  <link rel="stylesheet" href="packed.css">
+  <link rel="stylesheet" href="scenes.css">
+  <link rel="stylesheet" href="counter.css">
+  <link rel="stylesheet" href="ticket.css">
+  <script src="/cove-sdk.js"></script>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <div id="loading" role="status">Opening your kit…</div>
+  <main id="app" hidden>
+    <h1 class="sr">PACKED! Travel checklist</h1>
+    <section id="beside" hidden><button id="piece" type="button"></button><button type="button" id="inspect">By bag</button></section>
+    <div class="board">
+      <header>
+        <span class="brand" aria-hidden="true"></span>
+        <button id="meter" title="Packing progress and quick pack" aria-haspopup="dialog"></button>
+        <button id="trips" aria-haspopup="dialog"><span></span></button>
+      </header>
+      <section id="tray" aria-label="Packing list"></section>
+      <footer>
+        <button id="edit" aria-haspopup="dialog"><span></span><b>Edit kit</b></button>
+        <button id="chat" title="Cove Chat · Import a list or review what’s missing" aria-label="Cove Chat" aria-haspopup="dialog"><span>Cove Chat</span></button>
+        <button id="add" aria-haspopup="dialog">Add item</button>
+      </footer>
+      <nav id="pages" aria-label="Kit trays" hidden>
+        <button id="prev" aria-label="Previous tray">‹</button>
+        <span></span>
+        <button id="next" aria-label="Next tray">›</button>
+      </nav>
+    </div>
+    <section id="play" hidden></section>
+    <nav id="stations" aria-label="Travel stations"></nav>
+    <div id="notice" hidden><span></span><button id="refresh" hidden>Reload kit</button></div>
+    <button id="incoming" hidden>Review suggestions</button>
+  </main>
+  <dialog id="sheet" aria-labelledby="heading">
+    <div class="mast"><div id="brand-strip" aria-hidden="true"></div><h2 id="heading"></h2>
+      <span id="series" aria-hidden="true"></span><button type="button" id="close" aria-label="Close">×</button></div>
+    <div id="paper"></div>
+    <div id="alert" role="alert" hidden></div>
+    <div id="actions"></div>
+  </dialog>
+  <div id="status" role="status" class="sr"></div>
+  <div id="toast" hidden><span></span><button id="undo">Undo</button></div>
+</body>
+</html>

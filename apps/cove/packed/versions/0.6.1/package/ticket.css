@@ -1,0 +1,99 @@
+/* Extra controls are integrated into the row of embossed station keys. */
+#stations {grid-template-columns:repeat(4,minmax(0,1fr)) .72fr}
+#stations button {min-width:0}
+#stations [data-action=toggle-language],.top [data-action=toggle-language] {
+  color:#fff6d2;background:#006157 url(art/tealkey.png) center / 100% 100%;border:0;
+  text-shadow:0 1px 2px #003b38;box-shadow:0 2px 3px #220f0899;line-height:1.12;font-weight:850;font-style:normal;
+}
+#stations [data-action=toggle-language] {font-size:1.64cqw}
+#stations [data-action=toggle-language]:after {border-color:#ffe6aa69}
+.top {gap:5px;align-items:center;padding:0 8px}
+.top b {font-size:14px}
+.top:before {width:129px;background-size:305px}
+.top [data-action=toggle-language] {padding:6px 11px;font-size:13px;min-height:33px}
+@media(max-width:375px){.top b {display:none}}
+@media(max-width:589px){
+  #stations {grid-template-columns:repeat(5,minmax(0,1fr));gap:.5cqw}
+  #stations button {font-size:3.18cqw}
+  #stations [data-action=toggle-language]{font-size:3.25cqw;letter-spacing:0}
+  #stations [data-action=toggle-language]:before{content:"文 / A";font-size:4cqw;position:static;background:none;opacity:1;mix-blend-mode:normal}
+  #stations button:focus-visible {outline-width:2px}
+}
+#beside {display:flex;align-items:stretch;gap:6px;margin:5px 6px 8px;font:800 14px/1.14 "Helvetica Neue",system-ui}
+#beside button {min-height:50px;border:1px solid #9a5417;border-radius:10px;box-shadow:inset 0 0 0 2px #fff1be,0 2px 1px #411909}
+#piece {flex:1;min-width:0;display:flex;align-items:center;gap:8px;text-align:left;padding:4px 10px 5px 6px;background:#ffde90 url(art/grain.png)}
+#piece img {width:36px;height:36px;object-fit:contain;filter:drop-shadow(0 2px 1px #76350080)}
+.piece-copy {flex:1;min-width:0}
+.piece-copy b,.piece-copy small {display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.piece-copy small {font:800 11px/1.5 system-ui;letter-spacing:.02em;color:#712704}
+#piece strong {padding:7px 10px;font:italic 900 16px "Helvetica Neue",Arial;color:#fff1c7;background:url(art/redkey.png) center / 100% 100%}
+#inspect {background:linear-gradient(#fff7da,#f9d181);padding:6px 13px}
+#beside button:focus-visible,.choice-book button:focus-visible,.top button:focus-visible {outline:3px solid #009084;outline-offset:1px}
+.choice-book {padding:0 9px 9px;width:min(360px,91vw);max-height:88dvh;border-radius:19px;box-shadow:0 9px 45px #350e00ba;
+ border:3px solid #ffdd7b;background:#e79a17 url(art/grain.png);color:#49220a;font:750 16px/1.2 "Avenir Next",system-ui}
+.choice-book::backdrop {background:#220d0388;backdrop-filter:blur(2px)}
+.choice-book>div:first-child{display:flex;gap:9px;align-items:center;padding:9px 10px 9px 15px;background:#b1160d url(art/print.png);
+ color:#fff2cf;margin:10px -9px;border-block:2px solid #ffeaa9}
+.choice-book h2 {flex:1;margin:0;font:italic 850 23px "Helvetica Neue",system-ui}
+.choice-book button {background:linear-gradient(#fff7df,#ffe1a8);border:1px solid #9b500b;
+ box-shadow:inset 0 0 0 2px #fff5d5,0 2px 1px #8e471b;color:#4d2408}
+.choice-book [role=listbox]{display:grid;gap:7px;overflow:auto;max-height:calc(88dvh - 100px);padding:5px}
+.choice-book [role=option] {text-align:left;font-size:16px;padding:10px 16px;min-height:45px;font-weight:800;border-radius:10px;overflow-wrap:anywhere}
+.choice-book [aria-selected=true] {background:linear-gradient(#087e6f,#005449);color:#fff1c5}
+.choice-book [aria-selected=true]::after {content:"✓";float:right}
+.draft-check .draft-slip {display:grid;grid-template-columns:64px 1fr;align-items:center;gap:12px;
+ padding:10px;background:linear-gradient(#fff6d6ef,#ffe3a3ef),url(art/grain.png);border-radius:12px;border:2px solid #ac590a}
+.draft-check .mold {display:grid;place-items:center;height:74px;border:2px solid #fff6d4;
+ border-radius:12px;background:#efb344;box-shadow:inset 1px 2px 5px #6135009c,1px 2px 2px #8f4f0cab}
+.draft-check img {width:52px;height:63px;object-fit:contain}
+.draft-check p {margin:0;font-size:15px;line-height:1.35}
+.draft-buttons {display:grid;gap:8px;margin:11px 3px 4px}
+.draft-buttons button {font-size:16px;font-weight:800;min-height:42px;border-radius:10px}
+.draft-buttons button.keep {background:linear-gradient(#078377,#00473c);color:#fff4d0;box-shadow:inset 0 0 0 2px #499e89,0 2px 1px #754218}
+.choice-book [aria-label][type=button]{border-radius:50%;height:36px;width:36px;font:bold 22px Arial;padding:0 0 3px}
+:root[data-cove-theme=dark] {color-scheme:dark}
+:root[data-cove-theme=dark] #sheet #paper,:root[data-cove-theme=dark] #sheet #actions {background-color:#efc47b}
+:root[data-cove-theme=dark] #stations button:not([aria-pressed=true],[data-action]){background:linear-gradient(#65402b,#402114);color:#ffe5b3;text-shadow:0 1px #170700}
+:root[data-cove-theme=dark] #stations button:not([aria-pressed=true]):after{border-color:#ffd98c73}
+:root[data-cove-theme=dark] #head,:root[data-cove-theme=dark] main:not(#app) footer{background-color:#76150c}
+:root[data-cove-theme=dark] #app,:root[data-cove-theme=dark] #sheet,:root[data-cove-theme=dark] main:not(#app) {color-scheme:light}
+:lang(zh-CN) #sheet #heading,:lang(zh-CN) #play strong,:lang(zh-CN) #stations button {letter-spacing:.015em}
+:lang(zh-CN) #sheet .mast,:lang(zh-CN) #sheet #heading {font-style:normal}
+:lang(zh-CN) .strip small {line-height:1.26}
+:lang(zh-CN) #play .details button,:lang(zh-CN) #play .details strong {line-height:1.28}
+
+@media(max-width:589px){
+  #app[data-panel=true]:has(#beside:not([hidden])){width:min(100%,max(300px,calc(51dvh - 34px)))}
+  #app[data-panel=true] #stations {margin-bottom:8px}
+}
+
+#sheet .row .chapter span {flex:0 1 auto}
+#sheet #paper .bag-group .chapter {gap:6px}
+@media(max-width:380px){#sheet #paper .bag-group .chapter {font-size:16px}}
+@media(max-width:589px){#toast:has(#undo:not([hidden])){bottom:68px}}
+
+@media(max-width:385px){
+  #sheet #paper .route-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  #sheet #paper .route-grid button {flex-direction:column;text-align:center;justify-content:center;font-size:12px;letter-spacing:-.25px;padding:6px 1px;gap:4px}
+}
+@media(max-width:335px){
+  #sheet #paper .route-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #sheet #paper .route-grid button {font-size:13px;letter-spacing:0}
+}
+#stations [data-action=toggle-language],.top [data-action=toggle-language]{text-transform:none;white-space:nowrap}
+@media(min-width:590px){
+  #stations [data-action=toggle-language]::before{content:"";position:static;opacity:1;mix-blend-mode:normal;
+    display:block;width:.95em;height:.95em;border-radius:50%;border:.1em solid currentColor;background:linear-gradient(transparent 43%,currentColor 43% 55%,transparent 55%),radial-gradient(ellipse 32% 64%,transparent 60%,currentColor 62% 82%,transparent 85%)}
+}
+html:lang(ko) :is(button,h2,p,.chapter,small){word-break:keep-all;overflow-wrap:anywhere}
+html:is(:lang(ko),:lang(ja)) #stations button{letter-spacing:-.04em}
+html:is(:lang(ko),:lang(ja)) .gear span{white-space:normal;line-height:1.12;text-align:center}
+html:is(:lang(ko),:lang(ja)) #sheet #actions button{white-space:normal;line-height:1.15}
+@media(max-width:410px){
+  html:is(:lang(ja),:lang(ko)) #sheet #actions button{padding-inline:10px;font-size:14px}
+  html:is(:lang(ja),:lang(ko)) #sheet #actions{gap:5px}
+  html:is(:lang(ja),:lang(ko)) #sheet .mast h2{font-size:19px}
+  html:is(:lang(ja),:lang(ko)) #sheet #series{display:none}
+  html:is(:lang(ja),:lang(ko)) #sheet #paper .bag-group .chapter{font-size:14px}
+  html:is(:lang(ja),:lang(ko)) .top~footer button{font-size:13px;padding-inline:10px}
+}

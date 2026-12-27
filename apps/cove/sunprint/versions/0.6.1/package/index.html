@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sunprint</title>
+  <link rel="stylesheet" href="cove-controls.css">
+  <script defer src="cove-controls.js"></script>
+  <script src="/cove-sdk.js"></script>
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="scenes.css">
+  <link rel="stylesheet" href="folio.css">
+  <link rel="stylesheet" href="paper.css">
+  <link rel="stylesheet" href="language.css">
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 10h11a6 6 0 010 12h-5M10 4l-6 6 6 6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 7h17l-2 14H3L1 7h3V3h14v4M8 11h6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5h13v13"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M5 8l7 7 7-7"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 1C11 4 4.7 11 4.7 15a7.3 7.3 0 1 0 14.6 0C19.3 11 13 4 12 1ZM8 15q0 3 3 4"/></symbol>
+  <symbol id="i-stack" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></symbol>
+</svg>
+<main id="studio" inert>
+  <header>
+    <h1><img src="assets/wordmark.png" alt="Sunprint"></h1>
+    <button type="button" id="language" data-action="toggle-language" lang="en">English ⌄</button>
+    <div class="places">
+    <button id="gather" title="Gather specimens and play field clues">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22 17 7M5 18Q0 6 20 3Q22 23 5 18ZM9 15H15M12 12V8"/></svg>
+      Gather
+    </button>
+    <button id="wash" title="Test, develop and tone your print"><svg><use href="#i-drop"/></svg>Wash</button>
+    <button type="button" id="book" title="Daily studies, specimens, bookmark sets and layout ideas">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q6 2 2 5V19Q6 16 12 20Q18 16 22 19V5Q17 2 12 6V20"/></svg>
+      Fieldbook
+    </button>
+    </div>
+    <nav aria-label="Studio">
+      <button id="undo" title="Undo (⌘ Z)" aria-label="Undo"><svg><use href="#i-undo"/></svg></button>
+      <button id="redo" title="Redo (⇧ ⌘ Z)" aria-label="Redo"><svg style="transform:scaleX(-1)"><use href="#i-undo"/></svg></button>
+      <button id="format" title="Change paper size"><span id="paperName">Sheet</span><svg><use href="#i-down"/></svg></button>
+      <button id="layers" title="Layers" aria-label="Layers"><svg><use href="#i-stack"/></svg></button>
+      <button id="type" title="Lettering and Chat draft" aria-label="Lettering">Aa</button>
+      <button id="prints"><svg><use href="#i-book"/></svg>Prints</button>
+      <button id="help" title="Studio guide" aria-label="Studio guide">?</button>
+    </nav>
+  </header>
+  <section id="plate" aria-label="Contact printing frame">
+    <div class="glass"></div>
+    <div class="bed">
+      <button class="sample" id="shorter" hidden><canvas id="light"></canvas><span></span></button>
+      <button class="sample" id="longer" hidden><canvas id="dark"></canvas><span></span></button>
+      <div id="paper">
+        <canvas id="raw" aria-hidden="true"></canvas>
+        <canvas id="blue" aria-hidden="true"></canvas>
+        <div id="outline" hidden></div>
+        <div id="move" tabindex="0" role="group" aria-label="Print. Press Enter to select a layer, arrow keys to move, plus and minus to scale, brackets to rotate."></div>
+        <div class="split">
+          <input id="compare" aria-label="Compare plants with rinsed print" title="Drag to compare" type="range" min="0" max="100" value="79">
+          <div class="metal"></div>
+        </div>
+      </div>
+    </div>
+    <img class="clip left" src="assets/clip.png" alt="">
+    <img class="clip right" src="assets/clip.png" alt="">
+  </section>
+  <aside id="controls" aria-label="Print settings">
+    <button id="other" title="Switch to companion print">
+      <span class="preview"><canvas id="mini"></canvas></span>
+      <img src="assets/cord.png" class="cord" alt="">
+      <span class="switch scrap"><span id="otherName">Bookmark</span><svg><use href="#i-arrow"/></svg></span>
+    </button>
+    <div class="exposure scrap">
+      <label for="sun">Exposure</label>
+      <output id="time" for="sun">04:30</output>
+      <input id="sun" aria-label="Exposure" type="range" min="30" max="750" value="270" step="15">
+    </div>
+    <button id="rinse" class="scrap"><svg><use href="#i-drop"/></svg>Rinse print</button>
+    <button id="add" class="scrap" title="Add a specimen, photo or lettering" aria-label="Add to print"></button>
+    <button id="test" class="scrap" title="Compare five exposures"><span class="chips"></span>Test strip</button>
+
+  </aside>
+  <div id="deliveries">
+    <button id="quick" hidden>Try words beside Chat</button>
+    <button id="incoming" class="primary" hidden>Review from Chat</button>
+    <button id="web" class="primary" hidden>Review selection</button>
+  </div>
+  <section id="inspector" class="note" hidden aria-label="Edit layer">
+    <div class="line"><h2 id="layerName"></h2><button id="done" class="primary">Done</button></div>
+    <label>Scale <output id="factor"></output><input type="range" id="scale" min="4" max="600" step="1"></label>
+    <label>Rotation <output id="degrees"></output><input type="range" id="angle" min="-180" max="180"></label>
+    <div id="photoTools" hidden>
+      <label>Photo process <select id="mode" aria-label="Photo process"><option value="positive">Continuous tone</option><option value="negative">Negative</option><option value="stencil">Block dark shapes</option><option value="silhouette">Opaque silhouette</option></select></label>
+      <label id="contrastRow"><span id="contrastName">Contrast</span> <output id="gain"></output><input type="range" min="5" max="200" id="contrast"></label>
+      <div class="row"><button id="fit">Fit</button><button id="fill">Fill</button><button id="cutout" hidden>Cut out in Cove</button></div>
+    </div>
+    <button id="editText" hidden>Edit lettering</button>
+    <button id="reserve" hidden>Clear behind text</button>
+    <div class="row">
+      <button id="flip">Flip</button><button id="center">Center</button><button id="duplicate">Duplicate</button>
+      <button id="front">Bring to front</button><button id="remove" class="danger">Remove</button>
+    </div>
+    <p>Drag the layer or nudge it with the arrow keys.</p>
+  </section>
+</main>
+<main id="scene" hidden></main>
+<input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+<dialog id="box" aria-labelledby="heading">
+  <div id="folio">
+  <div id="ornament" aria-hidden="true"></div>
+  <button class="close" id="close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="lid"><div id="imprint"></div><h2 id="heading"></h2></div>
+  <div id="content"></div>
+  <p id="notice" role="status"></p>
+  </div>
+</dialog>
+<div id="toast" role="status">Preparing the press…</div>
+<script type="module" src="studio.js"></script>
+</body>
+</html>

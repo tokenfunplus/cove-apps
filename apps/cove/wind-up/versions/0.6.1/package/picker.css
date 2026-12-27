@@ -1,0 +1,141 @@
+/* An inset paper strip with a brass lever. The menu stays inside the open drawer. */
+#drawer .picker {
+  --ticket-ink:#422108;
+  --ticket-paper:linear-gradient(#fff6dfbd,#ffe8b9b0),var(--fibre);
+  --ticket-line:#895122;
+  --ticket-mark:#972113;
+  --ticket-rule:#a965364d;
+  --ticket-focus:#005660;
+  display:block;
+  min-width:0;
+  max-width:100%;
+  color-scheme:light;
+}
+:root[data-cove-theme="dark"] #drawer .picker {
+  --ticket-ink:#ffe9b5;
+  --ticket-paper:linear-gradient(#392014f5,#29150df5),var(--fibre);
+  --ticket-line:#dea05d;
+  --ticket-mark:#ffc065;
+  --ticket-rule:#efbc7566;
+  --ticket-focus:#152f3a;
+  color-scheme:dark;
+}
+#drawer .picker label { display:block; cursor:pointer; }
+#drawer .picker-control {
+  display:block;
+  position:relative;
+  margin:5px 0 13px;
+}
+#drawer .overview .picker-control { margin-bottom:0; }
+#drawer .picker-control select.picker-source {
+  position:absolute;
+  inset:0;
+  margin:0;
+  width:100%;
+  height:100%;
+  min-width:0;
+  padding:0;
+  opacity:0;
+  pointer-events:none;
+}
+#drawer button.picker-trigger {
+  --lever:36px;
+  position:relative;
+  width:100%;
+  min-height:43px;
+  text-align:left;
+  font:700 16px/1.22 var(--display);
+  overflow-wrap:anywhere;
+  padding:8px calc(var(--lever) + 8px) 8px 12px;
+  color:var(--ticket-ink);
+  background:var(--ticket-paper);
+  border:1px solid var(--ticket-line);
+  border-radius:5px;
+  box-shadow:inset 0 2px 5px #54230445,inset 0 0 0 1px #fff1b773,0 2px 0 #754013,0 3px 4px #59250742;
+}
+#drawer button.picker-trigger::before {
+  content:'';
+  position:absolute;
+  inset:0 0 0 auto;
+  width:var(--lever);
+  background:var(--brass);
+  border-left:1px solid #945010;
+  border-radius:0 4px 4px 0;
+  box-shadow:inset 0 0 0 1px #ffeaa4,inset 0 -3px 2px #97460d7d;
+}
+#drawer button.picker-trigger::after {
+  content:'';
+  position:absolute;
+  top:50%;
+  right:calc(var(--lever) / 2 - 5px);
+  width:8px; height:8px;
+  border:solid #5e2507;
+  border-width:0 2px 2px 0;
+  transform:translateY(-70%) rotate(45deg);
+  filter:drop-shadow(1px 1px 0 #fff3b5);
+}
+#drawer button.picker-trigger[aria-expanded=true]::after {
+  transform:translateY(-25%) rotate(225deg);
+}
+#drawer button.picker-trigger:hover:enabled::before { filter:brightness(1.08); }
+#drawer button.picker-trigger:focus-visible {
+  outline:3px solid var(--ticket-focus);
+  outline-offset:2px;
+  box-shadow:0 0 0 5px #fff3c3;
+}
+#drawer .picker:has(.picker-trigger[aria-expanded=true]) { position:relative; z-index:20; }
+#drawer .picker-list {
+  position:absolute;
+  display:block;
+  top:calc(100% + 6px);
+  padding:4px;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:var(--ticket-line) transparent;
+  background:var(--ticket-paper);
+  color:var(--ticket-ink);
+  border:2px solid var(--ticket-line);
+  border-radius:6px;
+  box-shadow:inset 0 0 0 1px #f7c46e,0 0 0 1px #502207,0 6px 16px #35100278;
+}
+#drawer .picker-list.opens-up { top:auto; bottom:calc(100% + 6px); }
+#drawer .picker-option {
+  position:relative;
+  display:flex;
+  align-items:center;
+  min-height:41px;
+  padding:8px 10px 8px 34px;
+  font:700 16px/1.25 var(--display);
+  cursor:pointer;
+  user-select:none;
+}
+#drawer .picker-option + .picker-option { border-top:1px dashed var(--ticket-rule); }
+#drawer .picker-option[aria-selected=true] { color:var(--ticket-mark); }
+#drawer .picker-option[aria-selected=true]::before {
+  content:'';
+  position:absolute;
+  top:calc(50% - 8px);
+  left:13px;
+  width:6px;
+  height:12px;
+  border:solid currentColor;
+  border-width:0 3px 3px 0;
+  transform:rotate(43deg);
+}
+#drawer .picker-option.is-active {
+  color:#fff2c5;
+  background:linear-gradient(#175d53,#093d39);
+  border-radius:4px;
+  box-shadow:inset 0 0 0 1px #09332c,inset 0 0 0 2px #f0b762;
+  text-shadow:0 1px 1px #190f04;
+}
+#drawer .picker-option[aria-disabled=true] { opacity:.56; cursor:default; }
+@container (max-width:420px) {
+  #drawer .formGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #drawer :is(.formGrid,.overview) button.picker-trigger {
+    --lever:24px;
+    padding-inline:6px 29px;
+    font-size:14px;
+  }
+}

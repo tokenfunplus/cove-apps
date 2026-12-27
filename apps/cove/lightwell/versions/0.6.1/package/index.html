@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="cove-controls.css">
+  <script defer src="cove-controls.js"></script>
+  <link rel="stylesheet" href="choices.css">
+  <title>Lightwell</title>
+  <script src="/cove-sdk.js"></script>
+  <link rel="stylesheet" href="atelier.css">
+  <link rel="stylesheet" href="collection.css">
+  <link rel="stylesheet" href="rooms.css">
+  <link rel="stylesheet" href="bookbindery.css">
+  <link rel="stylesheet" href="local.css">
+  <script type="module" src="lightwell.js"></script>
+</head>
+<body>
+  <main id="atelier" inert>
+    <button id="language" type="button" data-action="toggle-language">English</button>
+    <button id="dayCue" type="button" hidden></button>
+    <button id="takeBack" type="button" hidden></button>
+    <div id="window">
+      <canvas id="glass" width="1052" height="1024" tabindex="0" role="img" aria-label="Stained glass calendar" aria-describedby="glass-help"></canvas>
+      <span id="glass-help" class="sr">Use the left and right arrows to change days, or Enter to open the calendar.</span>
+      <div id="glint" hidden></div>
+      <output id="hover" aria-hidden="true" hidden></output>
+    </div>
+    <section id="cabinet" aria-label="Daily journal">
+      <div id="board">
+        <h1><span class="sr">Lightwell</span></h1>
+        <div class="date-strip">
+          <button type="button" id="previous" aria-label="Previous day" title="Previous day"></button>
+          <button type="button" id="date" title="Open calendar"><span id="dateText"></span><small id="weekday"></small></button>
+          <button type="button" id="next" aria-label="Next day" title="Next day"></button>
+        </div>
+        <div id="stones" role="group" aria-label="Preview a mood"></div>
+        <img id="divider" src="art/divider.png" alt="">
+        <button type="button" id="feeling" aria-live="polite" title="Describe this feeling"></button>
+        <button type="button" id="light" class="jewel"><span>Light a pane</span></button>
+        <nav id="tools" aria-label="Journal tools">
+          <button type="button" id="note" title="Private note">
+            <svg viewBox="0 0 48 44" aria-hidden="true"><path d="M8 37 13 25 38 3Q41 2 45 8L21 32ZM13 25 21 32M32 9 39 16M6 40H39M15 29 9 36M19 27 34 13"/></svg>
+            <span>Journal</span>
+          </button>
+          <button type="button" id="calendar" title="Browse calendar"><img src="art/book.png" alt=""><span>Calendar</span></button>
+          <button type="button" id="review" title="Monthly review and export">
+            <svg viewBox="0 0 48 44" aria-hidden="true"><path d="M24 2Q26 20 41 22 26 24 24 42 22 24 7 22 22 20 24 2ZM37 3V13M32 8H42M9 30V40M4 35H14"/><path d="M24 17 27 22 24 27 21 22Z" fill="currentColor"/></svg>
+            <span>Review</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+    <nav class="shelf" aria-label="Collection">
+      <button type="button" id="gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10a9 9 0 0 1 18 0v11ZM9 21V10l3-9 3 9v11M3 10h18M3 10l5-6 4 6 4-6 5 6"/></svg>Windows</button>
+      <i></i>
+      <button type="button" id="library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h5v17H2zm6-2h5v19H8zm6 4 4-1 4 15-4 1zM2 8h5M8 17h5"/></svg>Yearbook</button>
+    </nav>
+    <nav class="shelf destinations" aria-label="Explore">
+      <button type="button" id="openHall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20V9a3 3 0 0 1 6 0v11zm6 0V7a4 4 0 0 1 8 0v13zm8 0V9a3 3 0 0 1 6 0v11z"/></svg>Year gallery</button>
+      <i></i>
+      <button type="button" id="openPress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 10C0 10 3 0 9 5c1-6 7-5 6 1 7-1 7 6-1 5 3 6-6 7-3-1Zm1 4v8M12 22Q4 23 2 15Q8 15 12 22ZM12 22Q21 22 22 15Q16 15 12 22Z"/></svg>Flower press</button>
+    </nav>
+    <button type="button" id="incoming" hidden></button>
+    <button type="button" id="clipDelivery" hidden>Review browser passage</button>
+    <div role="status" id="notice" hidden></div>
+  </main>
+  <div id="startup" role="status">Opening Lightwell…</div>
+
+  <dialog id="book" aria-labelledby="heading">
+    <div id="endpaper" aria-hidden="true"></div>
+    <header>
+      <button type="button" id="back" aria-label="Back" hidden>‹</button>
+      <h2 id="heading"></h2>
+      <button type="button" id="close" aria-label="Close">×</button>
+    </header>
+    <div id="pages">
+      <section id="hall" hidden>
+        <div class="frieze"><button id="olderHall" aria-label="Previous year">‹</button>
+          <span>Year gallery <i>✦</i> <span id="hallYear"></span></span>
+          <button id="newerHall" aria-label="Next year">›</button></div>
+        <button id="hallLeft" aria-label="Earlier windows">‹</button><button id="hallRight" aria-label="Later windows">›</button>
+        <div id="arches" aria-live="polite"></div>
+        <div id="hallDock">
+          <div id="hallMonths" aria-label="Choose a month"></div>
+          <div id="hallLenses" aria-label="Highlight a color"></div>
+          <div id="hallEnd"><small id="hallCaption" aria-live="polite"></small><button id="makeYear">Year print</button></div>
+        </div>
+      </section>
+      <section id="annual" hidden>
+        <canvas width="1720" height="1730" id="poster" aria-label="Annual print of your twelve windows"></canvas>
+        <div id="mount">
+          <h3>Year print</h3><p id="proofYear" class="intro"></p>
+          <p id="plateInfo"></p>
+          <button id="labelMonths" aria-pressed="false">Add pane counts</button>
+          <button id="saveYear" class="primary"></button>
+          <button id="returnHall" class="link">Back to the gallery</button>
+        </div>
+      </section>
+      <section id="press" hidden>
+        <div id="desk">
+          <div id="easel"><canvas width="780" height="980" id="paper" tabindex="0" aria-label="Your botanical print. Drag a specimen or use arrow keys. Press Tab for more controls."></canvas></div>
+          <div id="tray">
+            <div class="pressHeading"><b>Flower press</b><button id="albumLink">Album</button></div>
+            <nav id="drawers" aria-label="Flower press">
+              <button id="arrange">Arrange</button><button id="inscribe">Lettering</button><button id="studyLink">Studies</button>
+            </nav>
+            <div id="compose">
+              <div id="stock" class="segmented"></div><div id="tiles"></div>
+              <div class="row"><button id="undo">Undo</button><button id="redo">Redo</button><button id="blank">Clear</button></div>
+              <div id="pieceTools">
+                <div class="row"><button id="prevPiece" aria-label="Previous specimen">‹</button><strong id="pieceLabel"></strong><button id="nextPiece" aria-label="Next specimen">›</button></div>
+                <label>Size<input type="range" min="100" max="540" id="scale"></label>
+                <label>Turn<input type="range" min="-180" max="180" id="rotate"></label>
+                <div class="row"><button id="front">To front</button><button id="removePiece">Remove</button></div>
+              </div>
+              <p id="pressHint"></p>
+            </div>
+            <div id="lettering" hidden>
+              <p class="question" id="inspire"></p>
+              <label>Title<input type="text" id="workTitle" maxlength="42" dir="auto" autocomplete="off"></label>
+              <label>Inscription<textarea rows="3" id="inscription" maxlength="90" dir="auto"></textarea></label>
+              <div id="papers"></div>
+              <button id="seal"></button><button id="redate" hidden></button>
+              <p id="sealHint"></p>
+            </div>
+            <div id="lessons" hidden>
+              <div id="studyGrid"></div>
+              <p id="brief" class="question"></p><div id="ingredients"></div>
+              <div class="row"><button id="template">Try layout</button><button id="beginStudy">Start blank</button></div>
+              <p id="progress"></p>
+            </div>
+            <div id="collect" hidden>
+              <div id="albumGrid"></div>
+              <div class="row"><button id="earlierPrints">Newer</button><span id="albumNum"></span><button id="laterPrints">Older</button></div>
+              <p id="collectionHint"></p><button id="resume">Return to workbench</button>
+            </div>
+            <div id="proof" hidden>
+              <p id="workDate"></p><h3 id="proofTitle"></h3><p id="proofCaption" dir="auto"></p>
+              <p id="proofList"></p><p id="milestone"></p>
+              <button id="exportPrint" class="primary"></button>
+              <p id="exportHint"></p>
+              <div class="row"><button id="remix">Edit a copy</button><button id="newStudy">Next study</button></div>
+              <button id="deletePrint">Remove print</button>
+              <div id="deleteCheck" hidden>
+                <p>Remove this print from your album? Your calendar stays intact.</p>
+                <div class="row"><button id="leavePrint">Keep</button><button id="confirmDelete" class="danger">Remove</button></div>
+              </div>
+            </div>
+            <div id="saveTools"><button class="primary" id="savePrint">Keep in album</button><small id="draftHint" role="status"></small></div>
+          </div>
+        </div>
+      </section>
+      <section id="write" hidden>
+        <div class="leaf">
+        <div class="leafHead">
+          <span class="seal irisSeal" aria-hidden="true"></span>
+          <h3 id="ledgerDay"></h3>
+          <button id="jumpInk" class="paperJump" type="button">Write</button>
+        </div>
+        <div class="between journalHead">
+          <div><img id="noteGem" alt=""><strong id="noteMood"></strong></div>
+          <button id="star" type="button" aria-pressed="false">☆ Favorite</button>
+        </div>
+        <div id="inkStones" role="group" aria-label="Change the color for this day"></div>
+        <div class="chips" id="nuances" role="group" aria-label="A more specific feeling"></div>
+        <div class="lineLabel">Energy <span id="energyLabel">Optional</span></div>
+        <div class="levels" id="energy" role="group" aria-label="Energy"></div>
+        <div class="lineLabel">Part of the day <span id="tagCount">Up to three</span></div>
+        <div id="subjects" class="chips" role="group" aria-label="Part of the day"></div>
+        </div>
+        <div class="leaf">
+        <div class="leafHead"><span class="seal nib" aria-hidden="true"></span><h3>Private journal</h3></div>
+        <div class="promptCard"><p id="prompt" class="intro"></p>
+          <button type="button" id="another" title="Another question" aria-label="Another question">↻</button></div>
+        <div class="walkTools"><button type="button" id="journalWalks" class="link">Explore window walks</button><button type="button" id="removeWalk" class="link" hidden>Remove exercise</button></div>
+        <label class="sr" for="entry">Private note</label>
+        <textarea id="entry" rows="6" maxlength="1200" placeholder="A moment, a thought, a few words…" dir="auto"></textarea>
+        <div class="between"><small>Stays in this copy of Lightwell.</small><small id="length"></small></div>
+        <button type="button" id="saveNote" class="primary"></button>
+        <p class="muted" id="editHelp"></p>
+        <div class="pair">
+          <button type="button" id="revert">Discard edits</button>
+          <button type="button" id="remove" class="danger">Clear pane</button>
+        </div>
+        </div>
+      </section>
+      <section id="clear" hidden>
+        <div id="erasePane"></div>
+        <p class="intro" id="clearText"></p>
+        <p>This will also erase the private note for that day. This cannot be undone.</p>
+        <div class="pair"><button type="button" id="keep">Keep pane</button><button type="button" id="erase" class="danger">Erase entry</button></div>
+      </section>
+      <section id="conflict" hidden>
+        <p>Another window changed this entry. Your unsaved edits are still here.</p>
+        <h3>Saved now</h3><p class="sample" id="theirVersion"></p>
+        <h3>Your edit</h3><p class="sample" id="myVersion"></p>
+        <div class="pair"><button type="button" id="useNew">Use saved</button><button type="button" id="useMine">Keep editing mine</button></div>
+      </section>
+      <div id="monthBar" hidden>
+        <button type="button" id="prevMonth" aria-label="Previous month">‹</button>
+        <div><select id="chooseMonth" aria-label="Month"></select><select id="chooseYear" aria-label="Year"></select></div>
+        <button type="button" id="nextMonth" aria-label="Next month">›</button>
+      </div>
+      <section id="almanac" hidden>
+        <div id="week" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+        <div id="dates" role="group" aria-label="Days of the month"></div>
+        <div class="between"><small id="litCount"></small><button type="button" id="today">Today</button></div>
+        <p class="muted">Pick any past day to fill it in, or leave the glass clear.</p>
+        <button type="button" class="primary" id="toMonth">Monthly review</button>
+      </section>
+      <section id="month" hidden>
+        <div class="quotation"><p id="summary" class="intro"></p></div>
+        <div id="clearMonth" hidden><button id="pickFirst" type="button">Choose a day</button></div>
+        <div id="bars" aria-label="Saved mood counts"></div>
+        <p id="totals" class="muted"></p>
+        <div id="threads"></div>
+        <div class="pair"><button type="button" id="replay">Replay month</button><button type="button" id="toYear">Yearbook</button></div>
+        <button type="button" id="reflect" class="primary">Reflect on selected days</button>
+        <div class="pair"><button type="button" id="viewArt">Window print</button><button type="button" id="toCalendar">Calendar</button></div>
+        <button type="button" id="twoDays">Compare two days</button>
+        <button type="button" id="context" class="link">Choose recent panes for Chat</button>
+      </section>
+      <section id="pairing" hidden>
+        <div id="pairEmpty" hidden>
+          <p>Light two days to place their colors side by side. They can be months apart.</p>
+          <button class="primary" id="pickSecond">Find a day</button>
+        </div>
+        <div id="pairedDates" hidden>
+          <p>Choose any two of your last 366 saved days. Only dates and colors enter the draft.</p>
+          <div><img id="firstJewel" alt=""><select id="firstPane" aria-label="First date"></select></div>
+          <div><img id="secondJewel" alt=""><select id="secondPane" aria-label="Second date"></select></div>
+          <p id="pairedQuestion" aria-live="polite"></p>
+          <button id="nextPairQuestion" class="link">Another question</button>
+          <button class="primary" id="draftPair">Write a reflection</button>
+        </div>
+      </section>
+      <section id="windows" hidden>
+        <p id="galleryIntro" class="intro"></p>
+        <div id="collection"></div>
+        <p class="muted" id="galleryHint">Preview a new window with this month’s saved colors. You can switch back at any time.</p>
+        <button type="button" class="link" id="windowWalks">Window walks · Seven little exercises for each scene</button>
+      </section>
+      <section id="walks" hidden>
+        <p class="intro">One small exercise at a time. Start anywhere and return whenever you like.</p>
+        <div id="walkList"></div>
+      </section>
+      <section id="trail" hidden>
+        <p class="muted" id="walkDate"></p>
+        <div id="tasks"></div>
+      </section>
+      <section id="exhibit" hidden>
+        <canvas id="sample" width="1052" height="1024"></canvas>
+        <p class="intro" id="sceneDescription"></p>
+        <button type="button" id="keepScene" class="primary"></button>
+      </section>
+      <section id="year" hidden>
+        <div class="yearStrip between">
+          <button type="button" id="yearPrev" aria-label="Previous year">‹</button>
+          <strong id="yearNumber"></strong>
+          <button type="button" id="yearNext" aria-label="Next year">›</button>
+        </div>
+        <div id="yearStats"></div>
+        <div id="yearGrid" aria-label="Monthly windows"></div>
+        <div id="yearLegend"></div>
+        <button id="yearHall" type="button" class="primary">Visit the year gallery</button>
+        <p class="muted" id="yearHint"></p>
+        <div class="pair"><button type="button" id="find">Find entries</button><button type="button" id="favorites">★ Favorites</button></div>
+        <button type="button" class="link" id="myClippings">Private passages from Ask Cove</button>
+      </section>
+      <section id="archive" hidden>
+        <label for="query">Search private notes across all years</label>
+        <input id="query" type="search" maxlength="120" autocomplete="off" placeholder="A name, place or phrase…" dir="auto">
+        <div class="filters"><select id="chooseFeeling" aria-label="Mood"></select><select id="chooseSubject" aria-label="Life tags"></select></div>
+        <label class="check"><input type="checkbox" id="onlyStars"> Favorites only</label>
+        <button type="button" id="search" class="primary">Find entries</button>
+        <button type="button" id="resetQuery" class="link">Clear filters</button>
+        <div id="results"></div>
+        <button type="button" id="more" class="link" hidden>Load earlier days</button>
+      </section>
+      <section id="story" hidden>
+        <canvas id="storyGlass" width="1052" height="1024"></canvas>
+        <div class="between">
+          <button type="button" id="stepBack" aria-label="Previous saved day">‹</button>
+          <div id="storyLabel" aria-live="polite"></div>
+          <button type="button" id="stepForward" aria-label="Next saved day">›</button>
+        </div>
+        <input type="range" id="scrub" min="1" value="1" aria-label="Day in replay">
+        <p id="storyDetail" class="muted"></p>
+        <details id="storyNote"><summary>Private note</summary><p dir="auto"></p></details>
+        <div class="pair"><button type="button" id="play">Play</button><button type="button" id="visit">View pane</button></div>
+      </section>
+      <section id="memories" hidden>
+        <p id="memoryMonth" class="intro"></p>
+        <div id="journal"></div>
+      </section>
+      <section id="print" hidden>
+        <img id="portrait" alt="Monthly stained glass print">
+        <p id="printCaption"></p>
+        <button type="button" class="primary" id="export">Export PNG</button>
+        <p id="noExport" class="muted" hidden>To export a PNG, allow file saving in Cove on a supported device.</p>
+      </section>
+      <section id="select" hidden>
+        <p>Choose the dates and moods to include. Private notes stay out of the reflection.</p>
+        <label for="focus">What would you like to explore?</label>
+        <select id="focus"><option value="moments">A moment to remember</option><option value="contrast">What changed between days</option><option value="tomorrow">One small idea for tomorrow</option></select>
+        <div id="choices"></div>
+        <div id="selectionCount" role="status"></div>
+        <button type="button" id="prepare" class="primary" disabled>Review selection</button>
+      </section>
+      <section id="draft" hidden>
+        <div class="leaf">
+        <div class="leafHead"><span class="seal moonSeal" aria-hidden="true"></span><h3>Reflection</h3></div>
+        <div id="inkPalette" tabindex="0" aria-label="Selected dates and colors"></div>
+        <p class="muted">Only the text below goes to the on-device model if you choose to generate a reflection. Cove may retain the result in its task history.</p>
+        <pre id="input" class="sample" tabindex="0"></pre>
+        <button type="button" id="generate">Generate on device</button>
+        <button type="button" id="stop" hidden>Cancel generation</button>
+        </div>
+        <div class="leaf">
+        <div class="leafHead"><span class="seal letterSeal" aria-hidden="true"></span><h3>Chat draft</h3></div>
+        <label for="reply" class="sr">Editable Chat draft</label>
+        <textarea id="reply" rows="6" maxlength="3800" dir="auto"></textarea>
+        <button type="button" id="compare" class="link" hidden>Restore previous draft</button>
+        <button type="button" id="toNote" class="link">Use in a private note</button>
+        <button type="button" id="attach" class="primary">Add to Chat draft</button>
+        <p class="muted" id="draftInfo">Only the edited draft is added. You decide when to send it in Chat.</p>
+        </div>
+      </section>
+      <section id="clippings" hidden>
+        <p class="muted">Private passages saved from Ask Cove. Choose a passage to add to the current journal entry.</p>
+        <div id="shelfList"></div>
+        <button type="button" class="link" id="olderClips" hidden>Earlier passages</button>
+      </section>
+      <section id="clip" hidden>
+        <p id="clipOrigin"></p>
+        <label for="passage">Review or shorten the passage</label>
+        <textarea dir="auto" id="passage" rows="7" maxlength="12000"></textarea>
+        <p class="muted" id="clipInfo"></p>
+        <button type="button" class="primary" id="saveClip">Save to private collection</button>
+        <button type="button" class="link" id="skipClip">Discard selection</button>
+        <button type="button" class="link" id="retryReceipt" hidden>Confirm receipt with Ask Cove</button>
+        <button type="button" class="link" id="dropClip" hidden>Remove saved passage</button>
+      </section>
+      <section id="receive" hidden>
+        <p id="source"></p>
+        <p class="sample" id="suggestion" dir="auto"></p>
+        <textarea id="excerpt" rows="5" maxlength="12000" dir="auto" aria-labelledby="source" aria-describedby="excerptCount" hidden></textarea>
+        <small id="excerptCount" class="muted" role="status" hidden></small>
+        <button type="button" class="link" id="resetExcerpt" hidden></button>
+        <button type="button" id="accept" class="primary"></button>
+        <button type="button" id="dismiss" class="link">Dismiss</button>
+      </section>
+    </div>
+    <p id="writeAccess" role="status" hidden></p>
+    <p id="status" role="status" hidden></p>
+  </dialog>
+  <dialog id="chooser" aria-labelledby="chooserTitle">
+    <h3 id="chooserTitle"></h3>
+    <div id="choicesList" tabindex="0" role="listbox" aria-labelledby="chooserTitle"></div>
+    <button id="leaveChoice" type="button">Cancel</button>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Seven Threads · Saved week</title>
+    <link rel="stylesheet" href="cove-controls.css">
+    <script src="/cove-sdk.js"></script>
+    <link rel="stylesheet" href="inline.css" />
+    <link rel="stylesheet" href="pickers.css" />
+    <script type="module" src="inline.js"></script>
+  </head>
+  <body>
+    <main>
+      <article hidden aria-label="Saved daily totals">
+        <header>
+          <h1 id="week"></h1>
+          <button type="button" id="language" data-action="toggle-language" data-language-toggle>English</button>
+          <strong id="total"></strong>
+        </header>
+        <div id="frame" role="group" aria-label="Choose a day to see its saved total">
+          <canvas width="1068" height="868" aria-hidden="true"></canvas>
+        </div>
+        <footer>
+          <output aria-live="polite" aria-atomic="true">
+            <span id="day"></span>
+            <strong id="time"></strong>
+          </output>
+          <button id="open" hidden></button>
+        </footer>
+      </article>
+      <p role="status">Opening the saved week…</p>
+    </main>
+  </body>
+</html>

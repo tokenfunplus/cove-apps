@@ -1,0 +1,40 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "lightwell",
+  "name": "Lightwell",
+  "description": "Light a stained glass calendar, revisit your year in a gallery, make botanical prints and reflect on selected days with Cove.",
+  "version": "0.6.1",
+  "min_host_version": "0.1.0-beta.28",
+  "entry": "index.html",
+  "icon": "art/icon.png",
+  "capabilities": ["chat.attach", "files.save", "ai.generate"],
+  "accepts": [{"type":"cove.browser-selection/1"}],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "suggestFor": [
+      "Reflect on my moods or save a private journal prompt in Lightwell.",
+      "回顾心情日历，为今天的日记写一个问题。",
+      "気分を振り返り、日記に残す質問を一つ作って。",
+      "기분을 돌아보고 오늘 일기에 쓸 질문을 하나 만들어 줘."
+    ],
+    "accepts": ["text/plain"]
+  },
+  "actions": [
+    {
+      "name": "panes.review",
+      "description": "Choose from the 31 most recent saved dates and moods. Private notes are excluded.",
+      "inputSchema": {"type":"object","properties":{},"additionalProperties":false}
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "panes.review",
+    "fields": [
+      {"name": "day", "description": "Local calendar date of the selected pane, YYYY-MM-DD."},
+      {"name": "mood", "description": "A personal color choice for the day."}
+    ]
+  }
+}

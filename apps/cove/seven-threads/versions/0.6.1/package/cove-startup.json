@@ -1,0 +1,96 @@
+{
+  "format": "cove.startup/1",
+  "steps": [
+    [
+      {
+        "sql": "CREATE TABLE threads(id TEXT PRIMARY KEY, name TEXT NOT NULL, shade INTEGER NOT NULL)"
+      },
+      {
+        "sql": "CREATE TABLE stitches(id TEXT PRIMARY KEY, date TEXT NOT NULL, activity TEXT NOT NULL REFERENCES threads(id), seconds INTEGER NOT NULL CHECK(seconds>0), note TEXT NOT NULL, motif TEXT NOT NULL)"
+      },
+      {
+        "sql": "CREATE INDEX stitches_by_day ON stitches(date)"
+      },
+      {
+        "sql": "CREATE TABLE watch(id INTEGER PRIMARY KEY, revision INTEGER NOT NULL, activity TEXT REFERENCES threads(id), date TEXT, start INTEGER, ms INTEGER NOT NULL)"
+      },
+      {
+        "sql": "INSERT INTO watch(id,revision,ms) VALUES(1,0,0)"
+      },
+      {
+        "sql": "CREATE TABLE settings(id TEXT PRIMARY KEY, value TEXT NOT NULL)"
+      },
+      {
+        "sql": "INSERT INTO threads(id,name,shade) VALUES(?,?,?)",
+        "params": [
+          "s0",
+          "Work",
+          0
+        ]
+      },
+      {
+        "sql": "INSERT INTO threads(id,name,shade) VALUES(?,?,?)",
+        "params": [
+          "s1",
+          "Walk",
+          1
+        ]
+      },
+      {
+        "sql": "INSERT INTO threads(id,name,shade) VALUES(?,?,?)",
+        "params": [
+          "s2",
+          "Read",
+          2
+        ]
+      },
+      {
+        "sql": "INSERT INTO threads(id,name,shade) VALUES(?,?,?)",
+        "params": [
+          "s3",
+          "Rest",
+          3
+        ]
+      },
+      {
+        "sql": "INSERT INTO threads(id,name,shade) VALUES(?,?,?)",
+        "params": [
+          "s4",
+          "Make",
+          4
+        ]
+      }
+    ],
+    [
+      {
+        "sql": "ALTER TABLE stitches ADD COLUMN startMinute INTEGER"
+      },
+      {
+        "sql": "ALTER TABLE watch ADD COLUMN focus INTEGER NOT NULL DEFAULT 0"
+      },
+      {
+        "sql": "ALTER TABLE watch ADD COLUMN rest INTEGER NOT NULL DEFAULT 0"
+      },
+      {
+        "sql": "ALTER TABLE watch ADD COLUMN rounds INTEGER NOT NULL DEFAULT 1"
+      },
+      {
+        "sql": "CREATE TABLE budgets(week TEXT NOT NULL, activity TEXT NOT NULL REFERENCES threads(id), minutes TEXT NOT NULL, PRIMARY KEY(week,activity))"
+      },
+      {
+        "sql": "CREATE TABLE deliveries(id TEXT PRIMARY KEY, outcome TEXT NOT NULL)"
+      }
+    ],
+    [
+      {
+        "sql": "ALTER TABLE watch ADD COLUMN design TEXT"
+      },
+      {
+        "sql": "ALTER TABLE stitches ADD COLUMN design TEXT"
+      },
+      {
+        "sql": "CREATE INDEX stitches_by_design ON stitches(design,seconds)"
+      }
+    ]
+  ]
+}

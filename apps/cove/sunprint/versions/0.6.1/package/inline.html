@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sunprint proofs</title>
+  <link rel="stylesheet" href="cove-controls.css">
+  <script defer src="cove-controls.js"></script>
+  <script src="/cove-sdk.js"></script>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;color:#0a2645;background:#eddabd url(assets/cotton.jpg);font:14px system-ui}
+    main{padding:14px}
+    section{display:flex;align-items:center;gap:14px}
+    img{max-width:42%;max-height:170px;object-fit:contain;box-shadow:-2px 4px 6px #4326075c}
+    h2{font:600 23px Baskerville,serif;margin:0 0 6px;overflow-wrap:anywhere}
+    p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+    button,textarea{font:inherit;border:1px solid #765c44a3;border-radius:4px;background:#fff6e9;color:inherit;padding:8px}
+    textarea{display:block;width:100%;margin:6px 0}
+    label{display:block;margin-top:12px}
+    button{cursor:pointer}
+    nav{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+    #carry{background:#0b335e;color:white}
+    [hidden]{display:none}
+    :focus-visible{outline:3px solid #bf7610}
+    body{background:#6e4d34;font:16px/1.24 Baskerville,Georgia,serif}
+    main{padding:38px 9.5% 42px;position:relative;isolation:isolate}
+    main:before{content:"";position:absolute;inset:0;z-index:-1;border-image:url(assets/folio.webp) 273 207 315 175 fill / 82px 9% 98px 9%}
+    main:after{content:"";position:absolute;width:56px;height:56px;background:url(assets/pen.webp) center/contain no-repeat;right:12%;bottom:23%;rotate:17deg;pointer-events:none;filter:drop-shadow(-1px 3px 1px #40241455)}
+    header{font:600 10px system-ui;letter-spacing:.13em;text-transform:uppercase;border-bottom:3px double #6f4e3175;padding-bottom:8px;margin-bottom:15px;color:#70431f}
+    img{rotate:-3deg}
+    textarea{font:italic 17px/1.5 Baskerville,Georgia,serif;border:none;border-radius:0;background:repeating-linear-gradient(transparent 0 calc(1.5em - 1px),#80664c55 calc(1.5em - 1px) 1.5em) 0 8px,#fff9e9c7;box-shadow:-1px 2px 2px #58391447}
+    button{background:url(assets/label.png) center/100% 100%;border:0;filter:drop-shadow(-1px 2px 2px #43210967);padding-inline:12px}
+    button:disabled{opacity:.45;cursor:default}
+    #carry{background:transparent url(assets/indigo.png) center/100% 100%;color:#ffeddb}
+    h2{font-weight:500}
+    main:after{display:none}
+    :lang(zh-CN) body{font-family:"Songti SC","STSong",serif;line-height:1.45}
+    :root[data-cove-theme=dark] main:before{filter:sepia(.16) brightness(.87)}
+    :root[data-cove-theme=dark] body{background:var(--cove-bg,#311d0d)}
+    header{display:flex;align-items:center;justify-content:space-between;gap:.44em}
+    #language{width:6em;flex:none;text-transform:none;font:14px Baskerville,serif;white-space:nowrap;min-height:35px}
+    #trial{font-style:italic;color:#fff8e7;text-align:center;background:url(assets/pigment.jpg) center/cover;padding:9px 12px;margin:.4em 0;overflow-wrap:anywhere;white-space:pre-wrap}
+    #words-count{display:block;text-align:right;font:12px system-ui;color:#6b431d;margin:.15em 0 .55em}
+    #words-count.invalid{color:#8a2400;font-weight:700}
+    button{min-height:38px}
+    #tools{display:flex;flex-wrap:wrap;gap:.55em}
+    section>div{min-width:0}
+    img{max-height:148px}
+    main{padding-block:24px 30px}
+    main:before{border-image-width:70px 9% 76px 9%}
+    textarea[aria-invalid=true]{outline:2px solid #8a2400}
+    header span{overflow-wrap:anywhere}
+  </style>
+  <link rel="stylesheet" href="language.css">
+</head>
+<body>
+<main>
+  <header><span>Sunprint   /   Saved impressions</span><button id="language" data-action="toggle-language" lang="en">English ⌄</button></header>
+  <section><img alt="Saved print" hidden><div><h2>Sunprint</h2><p id="facts"></p></div></section>
+  <label>Try a different inscription<textarea rows="2" maxlength="384"></textarea></label>
+  <small id="words-count" aria-live="polite"></small>
+  <p id="trial" hidden></p>
+  <div id="tools"><button id="carry" hidden>Review in Sunprint</button><button id="reset" hidden>Reset</button></div>
+  <nav hidden><button id="previous">Previous</button><span></span><button id="next">Next</button></nav>
+  <p role="status"></p>
+</main>
+<script type="module" src="card.js"></script>
+</body>
+</html>

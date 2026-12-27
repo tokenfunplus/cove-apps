@@ -1,0 +1,77 @@
+/* The original field carries the form value. Its menu lives on a separate ticket. */
+select,input[type=date] {-webkit-appearance:none;appearance:none;cursor:pointer}
+input[type=date]::-webkit-calendar-picker-indicator {display:none}
+#sheet select,#sheet input[type=date] {
+  padding-inline-end:1.35em!important;
+  background-image:linear-gradient(45deg,transparent 50%,#754525 51%),linear-gradient(135deg,#754525 50%,transparent 51%),linear-gradient(#fff9e43b,#e7ba7826)!important;
+  background-size:5px 5px,5px 5px,100% 100%!important;
+  background-position:right 11px center,right 6px center,center!important;
+  background-repeat:no-repeat!important;
+}
+#sheet :is(select,input[type=date]):disabled {cursor:default}
+#paper-picker {
+  --pick-ink:#173d54; --pick-red:#963423; --pick-gold:#956333;
+  --pick-book:Baskerville,Georgia,serif;
+  --pick-paper:linear-gradient(118deg,#fff8de9e,#fff7e4b3),url("art/pulp.webp");
+  color-scheme:light; color:var(--pick-ink); min-width:0; width:min(410px,95vw);
+  margin:auto; padding:0; max-height:94dvh; overflow:hidden; border-radius:5px;
+  border:1px solid #98683d; background:var(--pick-paper);
+  box-shadow:inset 0 0 0 3px #fffcdb, inset 0 0 0 4px #bb935e,0 3px #c0955e,0 5px #ffefbc,0 6px #98683d,0 16px 40px #20120785;
+}
+:root:is(:lang(zh),:lang(ja),:lang(ko)) #paper-picker {--pick-book:"Songti SC","STSong","Noto Serif CJK SC",serif}
+#paper-picker::backdrop {background:#1e190f6e;backdrop-filter:blur(4px)}
+:root[data-cove-theme=dark] #paper-picker::backdrop {background:#04131d99}
+#paper-picker .pick-head {position:relative;flex:none;padding:17px 43px 12px;text-align:center;border-bottom:2px dashed #99683368}
+#paper-picker .pick-head:before,#paper-picker .pick-head:after {
+  content:"";position:absolute;top:calc(50% - 7px);width:14px;height:14px;left:19px;
+  border-radius:50%;background:radial-gradient(circle at 39% 35%,#fff2bf,#c78229 48%,#763e16 70%);
+  box-shadow:0 1px 2px #51230499,inset 0 0 0 1px #8b521b,inset 0 0 0 2px #ffc365;
+}
+#paper-picker .pick-head:after {left:auto;right:19px}
+#paper-picker .pick-mark {font:700 10px/1.4 system-ui;letter-spacing:.23em;text-transform:uppercase;color:var(--pick-red)}
+#paper-picker .pick-title {font:italic 600 29px/1.15 var(--pick-book);color:inherit;margin:3px 0 0;overflow-wrap:anywhere}
+:root:is(:lang(zh),:lang(ja),:lang(ko)) #paper-picker .pick-title {font:600 24px/1.3 var(--pick-book)}
+#paper-picker .pick-body {min-height:0;overflow:auto;padding:13px 16px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#83572b80 transparent}
+#paper-picker button {border-radius:4px;touch-action:manipulation;min-height:39px;color:inherit;background:transparent}
+#paper-picker button:enabled:hover {background:#c6792f22}
+#paper-picker button:focus-visible {outline:3px solid #1b697d;outline-offset:1px}
+#paper-picker button:disabled {opacity:.42;cursor:default}
+#paper-picker .pick-list {display:grid;gap:8px}
+#paper-picker .pick-option {
+  justify-content:flex-start;min-width:0;text-align:start;gap:12px;padding:8px 12px;
+  border:1px solid #ae7c4969;background:linear-gradient(#fffced7f,#fffbeb39);
+  box-shadow:0 2px 1px #66350724,inset 0 0 0 1px #fff9dd;
+  font:600 19px/1.32 var(--pick-book);overflow-wrap:anywhere;
+}
+#paper-picker .pick-art {width:56px;height:37px;object-fit:cover;transform:rotate(-3deg);border:2px solid #fffcec;box-shadow:0 1px 3px #45200a82}
+#paper-picker .pick-option::after {content:"";width:.9em;height:.9em;border:1px solid #89572f;flex:none;border-radius:50%;margin-left:auto}
+#paper-picker .pick-option[aria-selected=true] {color:var(--pick-red);border-color:#a74424;background-color:#e1ac6f35}
+#paper-picker .pick-option[aria-selected=true]::after {box-shadow:inset 0 0 0 3px #fff2d5;background:var(--pick-red)}
+#paper-picker .pick-strip,#paper-picker .pick-foot {display:flex;align-items:center;justify-content:space-between;gap:7px}
+#paper-picker .pick-strip {margin-bottom:10px}
+#paper-picker .pick-month {font:600 23px/1.24 var(--pick-book);text-align:center}
+#paper-picker .pick-strip button {min-width:39px;font:26px/1 var(--pick-book);padding:4px 7px;box-shadow:inset 0 0 0 1px #97653769,0 2px 2px #6b401f26}
+#paper-picker :is(.pick-week,.pick-grid) {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+#paper-picker .pick-week {font:600 13px/1.45 system-ui;color:#7a4529;border-bottom:1px solid #bb845060;padding-bottom:7px;margin-bottom:6px}
+#paper-picker .pick-day {min-width:0;min-height:37px;font:17px/1.25 Georgia,serif;padding:5px 0}
+#paper-picker .pick-day[aria-current=date] {box-shadow:inset 0 0 0 1px #9d3926;color:var(--pick-red);font-weight:700}
+#paper-picker .pick-day[aria-pressed=true],#paper-picker .pick-today {
+  color:#fff5dc;background:#17455a;box-shadow:inset 0 0 0 2px #13384c,inset 0 0 0 3px #dfb867,0 2px 2px #3e190562
+}
+#paper-picker :is(.pick-day[aria-pressed=true],.pick-today):hover {background:#225e70}
+#paper-picker .pick-foot {padding:11px 16px 14px;border-top:2px dashed #94623561;flex:none}
+#paper-picker .pick-foot button {font:600 17px/1.2 var(--pick-book);padding:8px 11px}
+#paper-picker .pick-cancel {margin-right:auto;color:var(--pick-red)}
+#paper-picker .pick-clear {border:1px solid #99613d69}
+@media(max-width:360px) {
+  #paper-picker .pick-foot {padding-inline:10px;gap:4px}
+  #paper-picker .pick-foot button {padding-inline:8px;font-size:16px}
+  #paper-picker .pick-body {padding-inline:12px}
+}
+@media(max-height:500px) {
+  #paper-picker .pick-head {padding-block:8px}
+  #paper-picker .pick-title {font-size:22px}
+  #paper-picker .pick-mark {display:none}
+  #paper-picker .pick-foot {padding-block:6px}
+  #paper-picker .pick-day {min-height:30px}
+}

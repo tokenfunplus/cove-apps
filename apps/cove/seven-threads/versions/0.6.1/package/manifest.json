@@ -1,0 +1,63 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "seven-threads",
+  "name": "Seven Threads",
+  "description": "Stitch a weekly time blanket, collect embroidered designs as you focus and turn the pages of your album. Review schedules from Ask Cove and plan next week with optional AI.",
+  "version": "0.6.1",
+  "min_host_version": "0.1.0-beta.28",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "chat.attach",
+    "files.save",
+    "ai.generate"
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "suggestFor": [
+      "Review a weekly plan with dated minutes in Seven Threads.",
+      "将每天的分钟数整理成下周计划。",
+      "日ごとの分数を週間プランに変換して。",
+      "날짜별 시간을 주간 계획으로 정리해 줘."
+    ],
+    "accepts": [
+      "text/plain"
+    ]
+  },
+  "actions": [
+    {
+      "name": "weeks.list",
+      "description": "Choose saved weeks to share by daily total, without notes or activity names.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "weeks.list",
+    "fields": [
+      {
+        "name": "week",
+        "description": "Monday of the recorded week in local calendar dates."
+      },
+      {
+        "name": "days",
+        "description": "Recorded durations Monday through Sunday. Zero indicates no time logged."
+      }
+    ]
+  },
+  "accepts": [
+    {
+      "type": "cove.browser-selection/1"
+    },
+    {
+      "type": "cove.browser-table/1"
+    }
+  ]
+}

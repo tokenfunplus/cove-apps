@@ -1,0 +1,9 @@
+#language{white-space:nowrap;line-height:1.2;letter-spacing:0}
+.language-paper{position:fixed;z-index:999;display:grid;min-width:158px;padding:7px;border:3px double #ac7a3f;background:#e9d8ba url(assets/cotton.jpg);box-shadow:-4px 7px 13px #29160466;max-height:92svh;overflow:auto}
+.language-paper button{display:flex;align-items:center;gap:7px;justify-content:flex-start;font:17px/1.25 Baskerville,"Songti SC","Hiragino Mincho ProN","AppleMyungjo",serif;padding:8px 12px;color:#102e49;min-height:42px;background:none;border:none;box-shadow:none;filter:none;transform:none!important;border-radius:0}
+.language-paper button:before{content:"";width:15px;height:15px}
+.language-paper [aria-checked=true]:before{background:url(assets/brass.png) center/contain}
+.language-paper button:is(:focus,:hover){outline:1px solid #ceb985;outline-offset:-2px;color:#fff6df;background:#113254 url(assets/pigment.jpg) center/cover}
+.language-paper[hidden]{display:none}
+:root:lang(ja){--serif:Baskerville,"Hiragino Mincho ProN","Yu Mincho",serif}
+:root:lang(ko){--serif:Baskerville,"AppleMyungjo","Nanum Myeongjo",serif;word-break:keep-all;overflow-wrap:anywhere}

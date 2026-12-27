@@ -1,0 +1,1243 @@
+{
+  "format": "cove.startup/1",
+  "steps": [
+    [
+      {
+        "sql": "CREATE TABLE journeys (id TEXT PRIMARY KEY, title TEXT NOT NULL, created INTEGER NOT NULL)"
+      },
+      {
+        "sql": "CREATE TABLE memories (id TEXT PRIMARY KEY, journey TEXT NOT NULL, place TEXT NOT NULL, caption TEXT NOT NULL, visited TEXT NOT NULL, story TEXT NOT NULL, scene TEXT NOT NULL, photos TEXT NOT NULL, favorite INTEGER NOT NULL, position INTEGER NOT NULL, modified INTEGER NOT NULL)"
+      },
+      {
+        "sql": "CREATE INDEX book_order ON memories(journey, position)"
+      },
+      {
+        "sql": "CREATE TABLE ledger (id INTEGER PRIMARY KEY, revision INTEGER NOT NULL CHECK(revision >= 0), current TEXT NOT NULL)"
+      },
+      {
+        "sql": "INSERT INTO ledger VALUES(1,0,'shore')"
+      },
+      {
+        "sql": "INSERT INTO journeys VALUES('japan','A Year in Japan',1)"
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "tower",
+          "japan",
+          "Tokyo",
+          "The long way home.",
+          "2025-01-17",
+          "The first lantern came on at half past four. By the time we reached the end of the lane, all the others had followed.\n\nWe let three trains go by and walked back under the tower, sharing a paper bag of hot chestnuts. There was still one in the pocket of my coat in March.",
+          "tower",
+          "[]",
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "lake",
+          "japan",
+          "Hakone",
+          "A mountain in a teacup.",
+          "2025-04-09",
+          "A gust turned the lake the color of green glass. We stood by the big red gate while the clouds slowly unwound from Fuji.\n\nI tipped my thermos lid to take a sip. For just a second the white peak was there too, upside down in the tea.",
+          "lake",
+          "[]",
+          0,
+          2,
+          1
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "shore",
+          "japan",
+          "Kamakura",
+          "The train to the sea.",
+          "2025-06-12",
+          "Between two houses, a sudden square of blue. Everyone on the tram leaned toward the same window.\n\nWe got off a stop early and followed the hydrangeas down to the shore. I put the ticket between the pages of my book. Even now, opening it brings back that little brass bell.",
+          "shore",
+          "[]",
+          0,
+          3,
+          10
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "hills",
+          "japan",
+          "Biei",
+          "Half past lavender.",
+          "2025-07-21",
+          "The bicycle had one good gear, which was exactly one too few for these hills. We pushed it up the last stretch beside a field of purple.\n\nAt the top we lay in the grass and watched two balloons trade places without making a sound.",
+          "hills",
+          "[]",
+          0,
+          4,
+          3
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "ferry",
+          "japan",
+          "Naoshima",
+          "An island, slowly.",
+          "2025-09-03",
+          "The last ferry got smaller and smaller until it could have been a white thread on the water. A woman in a straw hat waved long after the rest of us stopped.\n\nI bought a lemon soda and stayed on the pier until the bottle was warm.",
+          "ferry",
+          "[]",
+          0,
+          5,
+          4
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "maple",
+          "japan",
+          "Kyoto",
+          "Stairs full of gold.",
+          "2025-11-15",
+          "There were leaves in the gutter, leaves on every step and one bright red leaf on the shoulder of the man ahead of me.\n\nAt the top he turned to photograph the roofs. I took a picture of his coat instead.",
+          "maple",
+          "[]",
+          0,
+          6,
+          5
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "forest",
+          "japan",
+          "Nara",
+          "A very polite thief.",
+          "2025-11-17",
+          "A spotted deer bowed. I bowed back. While we were exchanging courtesies a smaller one lifted the paper map out of my bag.\n\nWe traded it for a cracker. The bite marks now point the way to the grove.",
+          "forest",
+          "[]",
+          0,
+          7,
+          6
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "snow",
+          "japan",
+          "Kanazawa",
+          "The hush after snow.",
+          "2025-12-23",
+          "Overnight the garden lost its edges. We crossed the wooden bridge, stepping into footprints the gardener had left before dawn.\n\nFrom the tea room I watched the snow slide off one pine branch. A whole year folded into that tiny sound.",
+          "snow",
+          "[]",
+          0,
+          8,
+          7
+        ]
+      }
+    ],
+    [
+      {
+        "sql": "ALTER TABLE memories ADD COLUMN kind TEXT NOT NULL DEFAULT 'notes'"
+      },
+      {
+        "sql": "ALTER TABLE memories ADD COLUMN source TEXT NOT NULL DEFAULT ''"
+      },
+      {
+        "sql": "ALTER TABLE memories ADD COLUMN planned TEXT NOT NULL DEFAULT ''"
+      },
+      {
+        "sql": "ALTER TABLE memories ADD COLUMN quest TEXT NOT NULL DEFAULT ''"
+      },
+      {
+        "sql": "ALTER TABLE memories ADD COLUMN collected TEXT NOT NULL DEFAULT ''"
+      },
+      {
+        "sql": "ALTER TABLE ledger ADD COLUMN pinned TEXT NOT NULL DEFAULT ''"
+      },
+      {
+        "sql": "CREATE TABLE deliveries (id TEXT PRIMARY KEY, outcome TEXT NOT NULL)"
+      },
+      {
+        "sql": "UPDATE memories SET kind='example' WHERE id IN ('tower','lake','shore','hills','ferry','maple','forest','snow') AND journey='japan'"
+      }
+    ],
+    [
+      {
+        "sql": "CREATE TABLE impressions(id TEXT PRIMARY KEY, slot INTEGER UNIQUE, ink TEXT NOT NULL, angle INTEGER NOT NULL)"
+      },
+      {
+        "sql": "CREATE TABLE finds(id TEXT PRIMARY KEY, found TEXT NOT NULL)"
+      },
+      {
+        "sql": "INSERT INTO journeys VALUES('europe','One Line Across Europe',0)"
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "lisbon",
+          "europe",
+          "Lisbon",
+          "The first inch",
+          "2026-05-02",
+          "My niece Bea folded a long strip of paper into eight little squares. She gave me a red pencil with her teeth marks in it. “Draw me one road all the way to the sea.”\n\nOn a hill in Lisbon, a yellow tram brushed the bougainvillea. One pink petal rode away on its roof. I drew a line along the shiny inside edge of the rail, right up to the first fold.",
+          "lisbon",
+          "[]",
+          0,
+          1,
+          0,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "paris",
+          "europe",
+          "Paris",
+          "At the blue hour",
+          "2026-05-05",
+          "The rail came out of the fold as the railing of a Paris bridge. Across the river the Eiffel Tower lit up, and for a few minutes its legs were the same blue as the air between them.\n\nI wanted one round lamp. I traced the brass button that had come off my coat, holes and all. Bea spotted the four little dots in the photo and asked why the moon needed stitching.",
+          "paris",
+          "[]",
+          0,
+          2,
+          0,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "amsterdam",
+          "europe",
+          "Amsterdam",
+          "The moon gets spokes",
+          "2026-05-08",
+          "In Amsterdam the moon grew spokes. A bicycle leaned over the canal with a basket of tulips hanging off the front. I drew its wheel rolling straight out of Paris.\n\nA gust unfolded the whole strip. I caught Lisbon under my elbow and borrowed a green hair clip from my fringe to hold the squares together. The last tulip came out sideways. Bea voted to keep it.",
+          "amsterdam",
+          "[]",
+          0,
+          3,
+          0,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "zermatt",
+          "europe",
+          "Zermatt",
+          "Up on tiptoe",
+          "2026-05-12",
+          "The tulip stem climbed out of the third square and became a ridge above Zermatt. From the red train I could see a curl of snow hanging off the peak like the tip of a whipped egg white.\n\nThe carriage jolted. A dark smudge swallowed the summit. I pinched my kneaded eraser to a point and lifted out a white cap, one dab at a time. Halfway across and we had our first snow.",
+          "zermatt",
+          "[]",
+          0,
+          4,
+          0,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "prague",
+          "europe",
+          "Prague",
+          "A bridge for a tear",
+          "2026-05-16",
+          "The middle fold split in my pocket. On Charles Bridge I opened the two halves on a stone ledge. The low sun had turned the river the color of apricot jam.\n\nI found a striped bandage in my bag and stuck it across the tear. Its soft middle made a perfect hump for the bridge. I ran the line over it. Bea asked if the map would have a scar.",
+          "prague",
+          "[]",
+          0,
+          5,
+          0,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "venice",
+          "europe",
+          "Venice",
+          "Two minutes of gold",
+          "2026-05-20",
+          "In Venice the hump sloped down into the curved prow of a gondola. A stripe of sunset slid along the black paint and disappeared under a low arch. I wanted that stripe.\n\nAt supper I smoothed out the gold wrapper from my last chocolate. I tore off a thread of it for the boat. When I tipped the page toward the lamp, the sun came back.",
+          "venice",
+          "[]",
+          0,
+          6,
+          0,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "cinque",
+          "europe",
+          "Cinque Terre",
+          "A sail full of doors",
+          "2026-05-24",
+          "The gondola left a wake all the way to Cinque Terre. A white sailboat crossed below the bright houses. For a second every green shutter on the hill seemed to fit inside its sail.\n\nI used the corner of my bus ticket to draw the triangle and filled it with rows of tiny doors. One square left. Bea sent a message asking exactly how high the line would finish.",
+          "cinque",
+          "[]",
+          0,
+          7,
+          0,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "santorini",
+          "europe",
+          "Santorini",
+          "A ninth square",
+          "2026-05-28",
+          "Between two blue domes in Santorini I drew the sea. With my little tape measure I checked the height of the horizon. Three centimeters from the bottom. I sent Bea the number.\n\nThat evening we held our drawings up to the camera. A ninth square slid into view. My horizon ran straight into the edge of our kitchen table. She had drawn two bowls of soup, still steaming.",
+          "santorini",
+          "[]",
+          0,
+          8,
+          0,
+          "example"
+        ]
+      }
+    ],
+    [
+      {
+        "sql": "ALTER TABLE journeys ADD COLUMN cloth TEXT NOT NULL DEFAULT ''"
+      },
+      {
+        "sql": "ALTER TABLE journeys ADD COLUMN cover TEXT NOT NULL DEFAULT ''"
+      },
+      {
+        "sql": "UPDATE journeys SET cloth='teal',cover='shore' WHERE id='japan'"
+      },
+      {
+        "sql": "UPDATE journeys SET cloth='wine',cover='paris' WHERE id='europe'"
+      }
+    ],
+    [
+      {
+        "sql": "ALTER TABLE ledger ADD COLUMN locale TEXT NOT NULL DEFAULT 'en'"
+      }
+    ],
+    [
+      {
+        "sql": "INSERT INTO journeys (id,title,created,cloth,cover) VALUES (?,?,?,?,?)",
+        "params": [
+          "jiangnan",
+          "A Boat for Jiangnan",
+          -1,
+          "moss",
+          "nanjing"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "nanjing",
+          "jiangnan",
+          "Nanjing",
+          "A very small launch",
+          "2026-03-03",
+          "Grandpa folded a paper boat out of the last page of his desk calendar. He asked me to take it down to the water in every town.\n\nBy the Qinhuai River I set it on the stone railing. Six lanterns came on across the water. In the photograph, all six hung neatly over the bow.",
+          "nanjing",
+          "[]",
+          0,
+          1,
+          -1,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "yangzhou",
+          "jiangnan",
+          "Yangzhou",
+          "Breakfast on deck",
+          "2026-03-05",
+          "At breakfast in Yangzhou, steam rolled out of a bamboo basket and softened the sides of the boat. I propped them apart with a chopstick sleeve.\n\nBy the time we reached Slender West Lake, the paper had dried around it. Grandpa called to ask how much I was charging for a seat on the new bench.",
+          "yangzhou",
+          "[]",
+          0,
+          2,
+          -1,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "wuxi",
+          "jiangnan",
+          "Wuxi",
+          "One berth taken",
+          "2026-03-07",
+          "A gust off Lake Tai sent the boat tumbling across the picnic cloth. We caught it in a bowl of cherries. The crew clearly needed ballast.\n\nI buffed a cherry stone on my sleeve and settled it on the bench. At the next gust our first passenger slid along to the window seat.",
+          "wuxi",
+          "[]",
+          0,
+          3,
+          -1,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "suzhou",
+          "jiangnan",
+          "Suzhou",
+          "A second sky",
+          "2026-03-09",
+          "The passenger looked hot. In Suzhou a woman hemming scarves by the canal let me choose a scrap from the basket at her feet. I picked a silk square the color of a duck egg.\n\nI tucked two corners under the bench. That evening the boat had a blue awning and the canal had two skies.",
+          "suzhou",
+          "[]",
+          0,
+          4,
+          -1,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "wuzhen",
+          "jiangnan",
+          "Wuzhen",
+          "Tied up for the night",
+          "2026-03-11",
+          "In Wuzhen, rain drummed on the tiled roofs until the last real boat went home. We had a dry berth on the inside windowsill.\n\nI tied the bow to the window latch with a cotton thread from my mending kit. Each time a drop struck the sill, the little blue roof nodded in its sleep.",
+          "wuzhen",
+          "[]",
+          0,
+          5,
+          -1,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "hangzhou",
+          "jiangnan",
+          "Hangzhou",
+          "The return crossing",
+          "2026-03-13",
+          "Grandpa met me under a willow by West Lake. He inspected the awning, tried the bench with one finger and took a walnut shell out of his jacket.\n\nInside was a second cherry stone with two dots for eyes. “The return ferry,” he said. We sat there on the bank until both passengers had changed boats.",
+          "hangzhou",
+          "[]",
+          0,
+          6,
+          -1,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO journeys (id,title,created,cloth,cover) VALUES (?,?,?,?,?)",
+        "params": [
+          "silkroad",
+          "Silk Road in Six Colors",
+          -2,
+          "ochre",
+          "xian"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "xian",
+          "silkroad",
+          "Xi’an",
+          "Brick by brick",
+          "2026-09-03",
+          "My sister was weaving a scarf for our mother. She sent me west with six blank cards and strict instructions to bring back colors she could match in wool.\n\nAt dusk on the Xi’an city wall I rubbed a charcoal stick sideways across the first card. A little of the white showed through. Exactly right for old brick.",
+          "xian",
+          "[]",
+          0,
+          1,
+          -2,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "tianshui",
+          "silkroad",
+          "Tianshui",
+          "The shy side",
+          "2026-09-05",
+          "We ate apples on the bus back from Maijishan. Mine had a red cheek and a pale shoulder where a leaf must have rested all summer.\n\nIn Tianshui I dried a curl of apple peel on the windowsill. The red went a little rusty overnight. My sister knew a yarn that did just that in the shade.",
+          "tianshui",
+          "[]",
+          0,
+          2,
+          -2,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "lanzhou",
+          "silkroad",
+          "Lanzhou",
+          "After the last drop",
+          "2026-09-07",
+          "I spent the morning in Lanzhou trying to mix the yellow of the river. My watercolors kept coming out too bright. I put them away and went for noodles.\n\nA splash of broth dried on the paper napkin beside my bowl. I held it up against the water below the iron bridge. Lunch had done it.",
+          "lanzhou",
+          "[]",
+          0,
+          3,
+          -2,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "zhangye",
+          "silkroad",
+          "Zhangye",
+          "Between the stripes",
+          "2026-09-09",
+          "At Zhangye everyone pointed at the red and orange bands. My sister, squinting into the video call, wanted the thin stripe of violet between them.\n\nThe only purple I had was a grape sticker on my lunch box. I peeled it off and sliced it into slivers. One sliver between two painted hills made the whole valley deeper.",
+          "zhangye",
+          "[]",
+          0,
+          4,
+          -2,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "jiayuguan",
+          "silkroad",
+          "Jiayuguan",
+          "A hole in the wall",
+          "2026-09-11",
+          "The wind at Jiayuguan blew my fifth card against a railing. When I pried it loose, the corner had a ragged little hole. Through it I could see a piece of very blue sky.\n\nI framed the hole with a luggage tag from my suitcase and sent a picture. My sister took the phone straight to the yarn shop.",
+          "jiayuguan",
+          "[]",
+          0,
+          5,
+          -2,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "dunhuang",
+          "silkroad",
+          "Dunhuang",
+          "The sixth stripe",
+          "2026-09-13",
+          "At Dunhuang I kept the last card blank until moonrise. By then the dunes had turned the soft white of the wool tassel hanging from my bag. I snipped off a strand.\n\nMother rang when the scarf arrived. She was wearing it indoors, walking slowly past the mirror, first east and then west.",
+          "dunhuang",
+          "[]",
+          0,
+          6,
+          -2,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO journeys (id,title,created,cloth,cover) VALUES (?,?,?,?,?)",
+        "params": [
+          "iceland",
+          "Iceland, Hush by Hush",
+          -3,
+          "navy",
+          "reykjavik"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "reykjavik",
+          "iceland",
+          "Reykjavík",
+          "A tune for Kit",
+          "2026-02-03",
+          "My sister sent a picture of baby Kit wide awake at three in the morning. “Bring us back a lullaby.” I took my recorder down to the old harbor.\n\nA little boat bumped the pier twice, rested, then bumped twice more. I tapped a blue teaspoon against my coffee cup to come in on the third beat.",
+          "reykjavik",
+          "[]",
+          0,
+          1,
+          -3,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "thingvellir",
+          "iceland",
+          "Þingvellir",
+          "A bird in my boot",
+          "2026-02-05",
+          "Between the tall dark walls at Þingvellir my boots made a splendid drum. So did everybody else’s. I waited for a gap in the walkers and tried a softer step.\n\nOn the recording there’s a little chirp after every footfall. I found the bird at lunch. It was the silver buckle on my left boot.",
+          "thingvellir",
+          "[]",
+          0,
+          2,
+          -3,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "geysir",
+          "iceland",
+          "Geysir",
+          "Hold your breath",
+          "2026-02-07",
+          "At Strokkur a blue bubble swelled up, burst, and sent a great white fountain into the air. My recording caught a whole row of people drawing breath together.\n\nI wound my little egg timer to see how long we’d wait for the next one. It rang. Thirty heads turned toward me. The fountain went up behind them.",
+          "geysir",
+          "[]",
+          0,
+          3,
+          -3,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "gullfoss",
+          "iceland",
+          "Gullfoss",
+          "A pocket waterfall",
+          "2026-02-09",
+          "Gullfoss was much too loud for a nursery. Even with the volume down I could feel the falls in my teeth. I put the recorder in my pocket and walked back through the spray.\n\nMy yellow raincoat turned out to be an excellent musician. Inside it, that whole river sounded like rice pouring into a bowl.",
+          "gullfoss",
+          "[]",
+          0,
+          4,
+          -3,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "vik",
+          "iceland",
+          "Vík",
+          "A very long shhh",
+          "2026-02-11",
+          "From the hill above Vík I could see the white edge of the sea folding over the black shore. Each wave made a lovely long shhh. The wind kept blowing into the microphone.\n\nI slipped a striped mitten over it. That evening Kit’s little hand waved at the screen in a remarkably similar pair.",
+          "vik",
+          "[]",
+          0,
+          5,
+          -3,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "jokulsarlon",
+          "iceland",
+          "Jökulsárlón",
+          "The last note",
+          "2026-02-13",
+          "Ice clicked against ice on the lagoon. I tucked my recorder into its fleece pouch and sent six little sounds to my sister. For once the house at her end went quiet.\n\nIn the morning a recording came back. First the boat, then a tiny snore in exactly the right place. Kit had taken over my part.",
+          "jokulsarlon",
+          "[]",
+          0,
+          6,
+          -3,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO journeys (id,title,created,cloth,cover) VALUES (?,?,?,?,?)",
+        "params": [
+          "nile",
+          "Shadows on the Nile",
+          -4,
+          "teal",
+          "aswan"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "aswan",
+          "nile",
+          "Aswan",
+          "Room for one more",
+          "2026-01-03",
+          "At the landing in Aswan my son spent all his pocket money on a wooden crocodile. The boatman asked how many of us were going downstream. “Three,” said Sami, quite firmly.\n\nHe stood his new friend on the deck at sunset. Its shadow reached the far rail. We agreed that only the shadow needed a ticket.",
+          "aswan",
+          "[]",
+          0,
+          1,
+          -4,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "komombo",
+          "nile",
+          "Kom Ombo",
+          "A double at noon",
+          "2026-01-05",
+          "By the temple at Kom Ombo, Sami’s crocodile had lost its long tail. At noon the shadow barely poked out from under its belly.\n\nSami held a pocket mirror behind the toy. Another snout appeared, close enough for a kiss. He made me write down the precise time our party grew to four.",
+          "komombo",
+          "[]",
+          0,
+          2,
+          -4,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "edfu",
+          "nile",
+          "Edfu",
+          "Flying lessons",
+          "2026-01-07",
+          "After seeing the stone falcon at Edfu, Sami wanted to teach his crocodile to fly. Two folded corners from a breakfast menu made a respectable pair of wings.\n\nHe fastened them with a paper clip. On the cabin wall the shadow flew right over my pillow, with a tiny silver loop where its heart should be.",
+          "edfu",
+          "[]",
+          0,
+          3,
+          -4,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "luxor",
+          "nile",
+          "Luxor",
+          "One balloon delayed",
+          "2026-01-09",
+          "We woke before breakfast in Luxor to watch the balloons rise over the far bank. Sami counted eleven in the air and one on the ground.\n\nThe twelfth was a tea strainer balanced upside down over the crocodile. Sunlight through the mesh covered its wooden back in tiny scales. Our pilot slept through takeoff.",
+          "luxor",
+          "[]",
+          0,
+          4,
+          -4,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "giza",
+          "nile",
+          "Giza",
+          "Measuring a giant",
+          "2026-01-11",
+          "At Giza we waited until the tip of a pyramid’s shadow touched the path. Sami lined up the crocodile beside it and reached for my shoelace.\n\nHe tied a knot for every length of the little shadow. By the fifth knot he had run out of lace. The pyramid’s shadow, he reported, was more than one left shoe long.",
+          "giza",
+          "[]",
+          0,
+          5,
+          -4,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "cairo",
+          "nile",
+          "Cairo",
+          "The last showing",
+          "2026-01-13",
+          "In Cairo we hung a bedsheet between two chairs. Sami borrowed my keychain torch and gave the whole voyage a second run. The crocodile sailed, flew and finally swallowed a pyramid.\n\nJust before bed he shone the beam across my open hand. The long tail reached my wrist. “He remembers Aswan,” he whispered.",
+          "cairo",
+          "[]",
+          0,
+          6,
+          -4,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO journeys (id,title,created,cloth,cover) VALUES (?,?,?,?,?)",
+        "params": [
+          "morocco",
+          "Morocco by Ear",
+          -5,
+          "wine",
+          "tangier"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "tangier",
+          "morocco",
+          "Tangier",
+          "The first note",
+          "2026-04-03",
+          "My brother asked for a recording of Morocco to play in his little barbershop. I went down to Tangier harbor for the ferry horn. A gust filled the microphone with thunder.\n\nBack in my room I blew across the mouth of a glass bottle. My brother sent a voice message straight back. “When does she sail?”",
+          "tangier",
+          "[]",
+          0,
+          1,
+          -5,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "chefchaouen",
+          "morocco",
+          "Chefchaouen",
+          "Paws on blue steps",
+          "2026-04-05",
+          "A white cat came down the blue steps of Chefchaouen so softly that even with my ear beside the recorder I heard nothing. I promised my brother a cat anyway.\n\nI slipped a pair of wool gloves over my hands and walked my fingers across the table. He guessed a kitten on the very first try.",
+          "chefchaouen",
+          "[]",
+          0,
+          2,
+          -5,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "fes",
+          "morocco",
+          "Fez",
+          "A dent in the beat",
+          "2026-04-07",
+          "In Fez the coppersmiths were tapping out a rhythm I could still feel in my teeth at dinner. I tried to copy it with a teaspoon on my soup bowl.\n\nThe waiter lent me a dented saucer. “Try the other side.” One high note, two low ones. At home my brother started cutting hair in time.",
+          "fes",
+          "[]",
+          0,
+          3,
+          -5,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "merzouga",
+          "morocco",
+          "Merzouga",
+          "A pocketful of dunes",
+          "2026-04-09",
+          "At Merzouga a thin skin of sand slid down the dune before our feet. The sound was so close to a whisper I caught myself whispering back.\n\nA few grains had ridden home in the seams of my trousers. I tipped them into a matchbox. One slow tilt and the dune slid down again.",
+          "merzouga",
+          "[]",
+          0,
+          4,
+          -5,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "marrakesh",
+          "morocco",
+          "Marrakesh",
+          "High pour",
+          "2026-04-11",
+          "In Marrakesh the tea came down from such a height it made a little waterfall in the glass. I kept missing the first bright splash.\n\nOn my fourth try the tea seller wrapped a silver spoon in a towel and handed it to me. I tapped the glass once for luck. My brother used that ping to call the next customer.",
+          "marrakesh",
+          "[]",
+          0,
+          5,
+          -5,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "essaouira",
+          "morocco",
+          "Essaouira",
+          "Leave that bit in",
+          "2026-04-13",
+          "On the sea wall at Essaouira I pulled a fuzzy sock over the recorder to keep the wind out. The waves came through beautifully. So did a very familiar snip, snip, snip.\n\nBehind me a fisherman was trimming a net. I offered to cut that part. “Leave it,” my brother said. “That’s where I come in.”",
+          "essaouira",
+          "[]",
+          0,
+          6,
+          -5,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO journeys (id,title,created,cloth,cover) VALUES (?,?,?,?,?)",
+        "params": [
+          "rockies",
+          "Six Rocky Mountain Blues",
+          -6,
+          "moss",
+          "canmore"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "canmore",
+          "rockies",
+          "Canmore",
+          "Two coats of sky",
+          "2026-10-03",
+          "We’d just signed the lease on our first flat. On the bus into Canmore, Jo asked what color we should paint our kitchen. Above the Three Sisters the answer looked obvious.\n\nI held a white paint card up to the window. By the time I’d written “Breakfast Blue” on the back, a cloud had eaten the sample.",
+          "canmore",
+          "[]",
+          0,
+          1,
+          -6,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "banff",
+          "rockies",
+          "Banff",
+          "Blue with a lid on",
+          "2026-10-05",
+          "In Banff the Bow River ran a milky green under the bridge. Right in the shadow of the rail it turned the soft blue of our old enamel pot.\n\nJo dug out the spare key to the flat and scratched a second stripe on the card. We called this one “Soup at Six.” I started to miss a kitchen we’d never cooked in.",
+          "banff",
+          "[]",
+          0,
+          2,
+          -6,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "louise",
+          "rockies",
+          "Lake Louise",
+          "The good china",
+          "2026-10-07",
+          "A red canoe passed across Lake Louise. In its wake the water went from pale turquoise to the blue inside my grandmother’s best teacups. She always saved those for visitors.\n\nI drew a wavy line with my turquoise crayon. Jo wrote “Company” beside it, then added our two names to the guest list.",
+          "louise",
+          "[]",
+          0,
+          3,
+          -6,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "moraine",
+          "rockies",
+          "Moraine Lake",
+          "Try a little pepper",
+          "2026-10-09",
+          "At Moraine Lake ten peaks stood over a blue so strong I could almost taste it. Jo said a whole room that color might keep us up at night.\n\nWe tore a square the size of a kitchen tile out of a pepper packet. One row behind the stove seemed just enough. “A Pinch of Midnight,” said Jo.",
+          "moraine",
+          "[]",
+          0,
+          4,
+          -6,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "peyto",
+          "rockies",
+          "Peyto Lake",
+          "A wolf at the window",
+          "2026-10-11",
+          "From the lookout Peyto Lake had a long nose and two pointed ears. I closed one eye and held up a little curtain ring. A bright blue wolf peered back through the brass.\n\nWe tried “Wolf Blue” on the card. Jo gave it a nose and whiskers. That settled the question of curtains.",
+          "peyto",
+          "[]",
+          0,
+          5,
+          -6,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "jasper",
+          "rockies",
+          "Jasper",
+          "The color of home",
+          "2026-10-13",
+          "At dusk in Jasper we spread the samples across a picnic table. The mountains faded to blue behind Jo. Then the wind flipped the card over and we both started laughing.\n\nJo’s faded bandanna, holding down the corner, was exactly right. At the paint shop back home we asked for two tins of “Jo’s Left Pocket.”",
+          "jasper",
+          "[]",
+          0,
+          6,
+          -6,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO journeys (id,title,created,cloth,cover) VALUES (?,?,?,?,?)",
+        "params": [
+          "peru",
+          "A Stowaway in Peru",
+          -7,
+          "plum",
+          "lima"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "lima",
+          "peru",
+          "Lima",
+          "A passenger in wool",
+          "2026-07-03",
+          "In Lima I reached for a clean sock and met a pair of black bead eyes. My son had packed his knitted hedgehog and a note. “Please take Pip’s holiday pictures.”\n\nI sat Pip on the café table, with the Pacific way down below. His first photograph shows him eating a whole yellow paraglider for lunch.",
+          "lima",
+          "[]",
+          0,
+          1,
+          -7,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "paracas",
+          "peru",
+          "Paracas",
+          "A seat by the sea",
+          "2026-07-05",
+          "Off Paracas the sea lions sprawled over the rocks like guests who’d arrived too early for breakfast. Pip wanted a nap of his own. The boat had other ideas.\n\nI tucked him into a red glasses case on my lap. In the picture it looks like a velvet sofa with an astonishing number of neighbors.",
+          "paracas",
+          "[]",
+          0,
+          2,
+          -7,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "arequipa",
+          "peru",
+          "Arequipa",
+          "Room for a volcano",
+          "2026-07-07",
+          "In Arequipa I lined up the top of Misti with Pip’s head. The volcano made a fine pointed hat. His left ear, unfortunately, had come loose on the boat.\n\nA woman at the market sold me a wooden spool of brown thread. I stitched the ear back a little higher. Now he looks permanently curious.",
+          "arequipa",
+          "[]",
+          0,
+          3,
+          -7,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "puno",
+          "peru",
+          "Puno",
+          "Captain of a saucer",
+          "2026-07-09",
+          "Over breakfast in Puno I balanced a saucer against the window. Lake Titicaca reached right to its rim. Pip climbed aboard with a coffee stirrer for an oar.\n\nMy son studied the picture for a long time. “He’s going in circles,” came the reply. I ordered another coffee and equipped the captain properly.",
+          "puno",
+          "[]",
+          0,
+          4,
+          -7,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "cusco",
+          "peru",
+          "Cusco",
+          "Twelve little corners",
+          "2026-07-11",
+          "In Cusco we went to see the stone with twelve angles. I counted eleven, lost my place, and started again. Pip watched from my shirt pocket.\n\nBack at the guesthouse I cut the shape out of a biscuit box. My son counted thirteen corners in the photograph. He’d included the little nose sticking over the top.",
+          "cusco",
+          "[]",
+          0,
+          5,
+          -7,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "machupicchu",
+          "peru",
+          "Machu Picchu",
+          "Two small backs",
+          "2026-07-13",
+          "Clouds kept lifting out of the folds of Machu Picchu. For the last photograph I fastened Pip to my shoulder with a green safety pin and handed the camera to the woman behind us.\n\nAll you can see is two backs facing the terraces. My son chose that one for his wall. “I wondered where you were.”",
+          "machupicchu",
+          "[]",
+          0,
+          6,
+          -7,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO journeys (id,title,created,cloth,cover) VALUES (?,?,?,?,?)",
+        "params": [
+          "zealand",
+          "South Island, Take Two",
+          -8,
+          "navy",
+          "christchurch"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "christchurch",
+          "zealand",
+          "Christchurch",
+          "Same bench, longer legs",
+          "2026-11-03",
+          "My brother Dan brought six photographs from our childhood trip to the South Island. We had a week to take them all again before Mum’s birthday.\n\nIn Christchurch we found the bench beside the Avon. We even had the same orange lunchbox. To get our feet to dangle as they used to, we had to sit on the backrest.",
+          "christchurch",
+          "[]",
+          0,
+          1,
+          -8,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "tekapo",
+          "zealand",
+          "Lake Tekapo",
+          "One missing front tooth",
+          "2026-11-05",
+          "In the second photograph Dan grinned in front of the stone church at Lake Tekapo. His two front teeth had been taking turns falling out that summer.\n\nWe got the church and the blue water just right. Dan slipped a square of black licorice over one tooth. I ruined three pictures laughing and kept the fourth for Mum.",
+          "tekapo",
+          "[]",
+          0,
+          2,
+          -8,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "aoraki",
+          "zealand",
+          "Aoraki / Mount Cook",
+          "A peak between elbows",
+          "2026-11-07",
+          "In Mum’s picture we made a triangle with our arms and Aoraki fitted neatly inside. This morning the clouds hung almost down to our elbows.\n\nDan folded a white napkin into a sharp little peak. Just as the shutter clicked, the clouds parted. We’ve got a picture of the mountain with its baby.",
+          "aoraki",
+          "[]",
+          0,
+          3,
+          -8,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "wanaka",
+          "zealand",
+          "Wānaka",
+          "The other way round",
+          "2026-11-09",
+          "The lake at Wānaka lay so still that the hills met their twins without a seam. In our old print the two of us seemed to be walking on air.\n\nI turned it upside down. There, at the very bottom, was the frayed edge of Mum’s camera strap. We borrowed Dan’s shoelace to put the fringe back in.",
+          "wanaka",
+          "[]",
+          0,
+          4,
+          -8,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "queenstown",
+          "zealand",
+          "Queenstown",
+          "Close the gap",
+          "2026-11-11",
+          "In Queenstown we rode up over the lake in a gondola. The fifth picture had always puzzled me. Why were we squashed into one corner when there was a perfectly good seat beside us?\n\nDan pulled a creased boarding pass from behind the print. On it Mum had written, “Leave room for the view.” We shuffled closer.",
+          "queenstown",
+          "[]",
+          0,
+          5,
+          -8,
+          "example"
+        ]
+      },
+      {
+        "sql": "INSERT INTO memories (id, journey, place, caption, visited, story, scene, photos, favorite, position, modified,kind) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+        "params": [
+          "milford",
+          "zealand",
+          "Milford Sound",
+          "Three in the frame",
+          "2026-11-13",
+          "Rain drew a hundred waterfalls down the cliffs at Milford Sound. In the last print we stood under a red umbrella. Mum’s hand came in from the edge to hold it steady.\n\nWe left that corner empty. On her birthday Mum reached across the album to point it out. Dan took the seventh photograph.",
+          "milford",
+          "[]",
+          0,
+          6,
+          -8,
+          "example"
+        ]
+      }
+    ]
+  ]
+}

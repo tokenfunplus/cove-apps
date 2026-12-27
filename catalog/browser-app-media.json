@@ -6362,6 +6362,596 @@
           "bytes": 9456508
         }
       }
+    },
+    "cove/cherry-float": {
+      "screenshots": {
+        "0.6.1": [
+          {
+            "path": "/mini-apps/cove/cherry-float/0.6.1/shot-01-0fa999056063.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A green float and three bottles of syrup at a wood-paneled café counter.",
+            "caption": "Build a float from the syrup up.",
+            "sha256": "0fa999056063232032a7930e0dcb125043e1b0f319ee10df185f5f7fe46a9d32",
+            "bytes": 682418
+          },
+          {
+            "path": "/mini-apps/cove/cherry-float/0.6.1/shot-02-0eafae082aca.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "The ferry pilot holds an order beside the café window.",
+            "caption": "Listen to what Kai wants.",
+            "sha256": "0eafae082aca3a4e9d1676d0902a7638576759ac7f69c2dea1b4281b8cbdcc21",
+            "bytes": 625526
+          },
+          {
+            "path": "/mini-apps/cove/cherry-float/0.6.1/shot-03-e53183a9d0a8.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Six miniature desserts in an illuminated glass cabinet.",
+            "caption": "Pick a dessert from the display.",
+            "sha256": "e53183a9d0a8fef4f433a17c374f24f09e6efd658cd3803350bf387afc7c4bb9",
+            "bytes": 781366
+          },
+          {
+            "path": "/mini-apps/cove/cherry-float/0.6.1/shot-04-8033bf985cda.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A blue float, a melon boat and their saved recipe.",
+            "caption": "Keep the recipe for the whole set.",
+            "sha256": "8033bf985cdaec9e68b24093f7df929d11d8b8a7029f4a5c9badf0b9fbf50fa2",
+            "bytes": 720114
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/cherry-float/0.6.1/cover-093c0aafdad9.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "An emerald cream soda, a cherry and cut-glass syrup bottles under a stained-glass café lamp.",
+        "sha256": "093c0aafdad9dd626ff0e458fdb17d43ae6eda1a4c432b02c0f385611b16b78d",
+        "bytes": 414294
+      },
+      "videos": {
+        "0.6.1": {
+          "path": "/mini-apps/cove/cherry-float/0.6.1/demo-097bc00bf103.mp4",
+          "alt": "The café serves Kai a blue float and a little boat made of melon.",
+          "caption": "Read the ferry pilot’s order, mix his float and plate a matching dessert.",
+          "sha256": "097bc00bf103b0c0cb14077b34b358526e65b7295d62b4bbfb096d627578b9d3",
+          "bytes": 6461466
+        }
+      }
+    },
+    "cove/liftoff": {
+      "screenshots": {
+        "0.6.1": [
+          {
+            "path": "/mini-apps/cove/liftoff/0.6.1/shot-01-eedc39a7e4e8.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A rocket and flip clock in a cream-colored countdown console.",
+            "caption": "Put a date on the launchpad.",
+            "sha256": "eedc39a7e4e88bab9cfc2ccc15414993923e1752e4c99aa3cf961a0804322b73",
+            "bytes": 492980
+          },
+          {
+            "path": "/mini-apps/cove/liftoff/0.6.1/shot-02-633bfe095ad1.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Four illustrated worlds in the planet museum.",
+            "caption": "Choose a destination for the occasion.",
+            "sha256": "633bfe095ad166cb216e0c6bf9dbfafef42411902c0affcc7e8a5774d17d5f38",
+            "bytes": 545516
+          },
+          {
+            "path": "/mini-apps/cove/liftoff/0.6.1/shot-03-b4ac04c9039d.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "The Amora mission form with date, time and itinerary controls.",
+            "caption": "Plan the steps before launch.",
+            "sha256": "b4ac04c9039d92e1f88f68285bfaf975022e93fd24329775747fe24c161abc80",
+            "bytes": 385464
+          },
+          {
+            "path": "/mini-apps/cove/liftoff/0.6.1/shot-04-3a6df3da1fcf.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "An illustrated souvenir from the trip to Amora.",
+            "caption": "Save a stamp from the journey.",
+            "sha256": "3a6df3da1fcf988c9496e5306f054977070d581460ca4012a88b16edee6b5a19",
+            "bytes": 477744
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/liftoff/0.6.1/cover-0c6a6c68c18d.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "A silver rocket lifts off beside a mechanical countdown on a cream and orange console.",
+        "sha256": "0c6a6c68c18df5fbff68b0cf456e4f94e1bfa7f82ddc1a5504672e9d955d6453",
+        "bytes": 322008
+      },
+      "videos": {
+        "0.6.1": {
+          "path": "/mini-apps/cove/liftoff/0.6.1/demo-bed368e3422b.mp4",
+          "alt": "An anniversary becomes a mission to Amora, from setting the date to collecting a stamp.",
+          "caption": "Set a date in Tokyo, finish the checklist and launch.",
+          "sha256": "bed368e3422b52b557f034d47aeafc3960f2a017abe31ce8cad7b1f6b1edc56b",
+          "bytes": 5830966
+        }
+      }
+    },
+    "cove/lightwell": {
+      "screenshots": {
+        "0.6.1": [
+          {
+            "path": "/mini-apps/cove/lightwell/0.6.1/shot-01-0e83e4d3d326.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "An illustrated stained-glass window above a row of mood colors.",
+            "caption": "Choose a color for today.",
+            "sha256": "0e83e4d3d326b57df1b683a453dc8b663a8157fbc6ff2c0199c00e26f42ae300",
+            "bytes": 1131940
+          },
+          {
+            "path": "/mini-apps/cove/lightwell/0.6.1/shot-02-91032f7e5dcb.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A journal panel with mood shades and space for a note.",
+            "caption": "Save one detail worth remembering.",
+            "sha256": "91032f7e5dcbfd0d3d9b067501d8b7aa2faac399e816ac25e5a9f3d9fcefbb98",
+            "bytes": 609326
+          },
+          {
+            "path": "/mini-apps/cove/lightwell/0.6.1/shot-03-30b05cccd6fb.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A glowing owl in a stained-glass arch.",
+            "caption": "Try a different window for the month.",
+            "sha256": "30b05cccd6fbec87e435982837d7b36f3c3c0ed7eceb9985450e5c7d25da5049",
+            "bytes": 1129816
+          },
+          {
+            "path": "/mini-apps/cove/lightwell/0.6.1/shot-04-c8e39c59dde2.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A collection of arched windows in the gallery.",
+            "caption": "Look back through the gallery.",
+            "sha256": "c8e39c59dde29036c38c8ec5f0ad38b49927aef3ecf6c00797db42ff4b6a7ed7",
+            "bytes": 1126128
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/lightwell/0.6.1/cover-f38f0f0be6dd.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "A white heron stands among purple irises in a sunlit stained-glass window.",
+        "sha256": "f38f0f0be6ddbc8d4ec3c519da1e317b9f2534c2eb8eafc1d8c8e019d532aae8",
+        "bytes": 763202
+      },
+      "videos": {
+        "0.6.1": {
+          "path": "/mini-apps/cove/lightwell/0.6.1/demo-fdccba99d3ad.mp4",
+          "alt": "Two days light up in different colors before a new owl window opens in the gallery.",
+          "caption": "Give today a color and see it beside yesterday.",
+          "sha256": "fdccba99d3add7e85e33fc4b78da4449d4fba61cf18fd5683481841234b3cb79",
+          "bytes": 8309258
+        }
+      }
+    },
+    "cove/lucky-dip": {
+      "screenshots": {
+        "0.6.1": [
+          {
+            "path": "/mini-apps/cove/lucky-dip/0.6.1/shot-01-5cb7cd5c9edf.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A translucent purple capsule machine with a lunch ticket under the dial.",
+            "caption": "Turn the dial for one pick.",
+            "sha256": "5cb7cd5c9edf2f8873d2f852c2c41272f6028ae69e7728fe79087ea94610e875",
+            "bytes": 536396
+          },
+          {
+            "path": "/mini-apps/cove/lucky-dip/0.6.1/shot-02-0854a026cc88.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A shelf of themed plans for the three reels.",
+            "caption": "Choose what the reels decide.",
+            "sha256": "0854a026cc8899dd4edc63c8098211c97cb80a02b421780db3644be9416f6122",
+            "bytes": 448392
+          },
+          {
+            "path": "/mini-apps/cove/lucky-dip/0.6.1/shot-03-9d2ebaf9354c.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Three dinner reels with a hold control on each pick.",
+            "caption": "Hold a favorite and reroll the rest.",
+            "sha256": "9d2ebaf9354cb3c5f74e35d1824f180e43bc282cbab92ae727c44550757e99b9",
+            "bytes": 476904
+          },
+          {
+            "path": "/mini-apps/cove/lucky-dip/0.6.1/shot-04-a83657bf6a22.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Two lunch options face off on a neon knockout board.",
+            "caption": "Pick one winner at a time.",
+            "sha256": "a83657bf6a2286f3a81901d8ea636c278f19575c3d371c27d7158fb47d5ffb9d",
+            "bytes": 403200
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/lucky-dip/0.6.1/cover-7f3ba451787b.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "A noodle ticket pops out of a turquoise capsule beside a translucent orange dial.",
+        "sha256": "7f3ba451787bb713076ea5f96ce56d27ecd63371a4971e046a7ee520924dc7d0",
+        "bytes": 364338
+      },
+      "videos": {
+        "0.6.1": {
+          "path": "/mini-apps/cove/lucky-dip/0.6.1/demo-82b8a0f5700f.mp4",
+          "alt": "A capsule machine spins, a dinner plan takes shape and three lunches enter a knockout round.",
+          "caption": "Let a capsule pick lunch or settle it in a head-to-head contest.",
+          "sha256": "82b8a0f5700f67d19f490594c549e7f5c3a1ff02a1d5278fa77a110c29bef398",
+          "bytes": 5052841
+        }
+      }
+    },
+    "cove/packed": {
+      "screenshots": {
+        "0.6.1": [
+          {
+            "path": "/mini-apps/cove/packed/0.6.1/shot-01-c3e79d5b4a4a.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A Kyoto packing list with travel gear in clear molded pockets.",
+            "caption": "See the missing piece before you leave.",
+            "sha256": "c3e79d5b4a4a0d1716794458aca83c6aa5cc4d6cfef3d4b9347f06d456d2dfab",
+            "bytes": 746398
+          },
+          {
+            "path": "/mini-apps/cove/packed/0.6.1/shot-02-b93d0917b838.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Camera gear on the rotating luggage display.",
+            "caption": "Add a photography kit.",
+            "sha256": "b93d0917b8382223e6698361dabdee873ee13e22b378e2aa61dda261e8ccbd9f",
+            "bytes": 665824
+          },
+          {
+            "path": "/mini-apps/cove/packed/0.6.1/shot-03-2141c9545b39.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A passport page for a packed trip.",
+            "caption": "Collect the trip stamp.",
+            "sha256": "2141c9545b3965fbecf6c1253edf2ce2e617b63a37531ebf948c43cb3714d777",
+            "bytes": 792862
+          },
+          {
+            "path": "/mini-apps/cove/packed/0.6.1/shot-04-88e7d45b63be.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A hotel scavenger hunt for the return trip.",
+            "caption": "Check the room for anything left behind.",
+            "sha256": "88e7d45b63be7f0200af47182d26831a66b1590dc1afd9a0670527de517b8e06",
+            "bytes": 641064
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/packed/0.6.1/cover-29714f5aa9b2.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "A camera, a passport, sunglasses and a red suitcase in the clear pockets of a yellow toy pack.",
+        "sha256": "29714f5aa9b2d1db857ecf27679dfe2c3f3ca6c202bb38f1b8c09dd11fb3a2bf",
+        "bytes": 484074
+      },
+      "videos": {
+        "0.6.1": {
+          "path": "/mini-apps/cove/packed/0.6.1/demo-d0a89d29842b.mp4",
+          "alt": "A trip fills up with camera gear, earns a stamp and ends with a hotel sweep.",
+          "caption": "Pack for a photo trip and check the room before heading home.",
+          "sha256": "d0a89d29842b4f7b19a1fd5e153e5277cf2db8663680c0a1de194c1694758693",
+          "bytes": 6740537
+        }
+      }
+    },
+    "cove/paper-miles": {
+      "screenshots": {
+        "0.6.1": [
+          {
+            "path": "/mini-apps/cove/paper-miles/0.6.1/shot-01-6a1a98b98adf.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A red train passes hydrangeas on a pop-up spread of Kamakura.",
+            "caption": "Open a memory by the sea.",
+            "sha256": "6a1a98b98adf1bd73c3a34b532bf8bd812d9efe427d53c6a587fc5feb2673e08",
+            "bytes": 829820
+          },
+          {
+            "path": "/mini-apps/cove/paper-miles/0.6.1/shot-02-8de8002fc741.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A gallery of illustrated maps in the travel atlas.",
+            "caption": "Choose a map for the next chapter.",
+            "sha256": "8de8002fc741bbf7cfaeb3de7887ff9a8f047dd0bb7a66db00bee00223be4431",
+            "bytes": 693876
+          },
+          {
+            "path": "/mini-apps/cove/paper-miles/0.6.1/shot-03-71715ec50db5.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Canals, flowering trees and bridges on the Jiangnan map.",
+            "caption": "Follow the pins through Jiangnan.",
+            "sha256": "71715ec50db5e77586449e2da649185c1009f94f86983d49c179e80d16ea336a",
+            "bytes": 1130432
+          },
+          {
+            "path": "/mini-apps/cove/paper-miles/0.6.1/shot-04-ab65ea97c265.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "An illustrated map of Peru with stops along the route.",
+            "caption": "Trace a new route in Peru.",
+            "sha256": "ab65ea97c2654c222366a387cbb9eaec13f9b06ba8bc1909ce44f5f9cc52c5ca",
+            "bytes": 1092170
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/paper-miles/0.6.1/cover-e8cab239d976.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "A red seaside train rounds a paper headland above the open pages of a travel journal.",
+        "sha256": "e8cab239d97654431de8d1dbb3efabe9585a67849eea4cf6f2028e4a952c0bcc",
+        "bytes": 636154
+      },
+      "videos": {
+        "0.6.1": {
+          "path": "/mini-apps/cove/paper-miles/0.6.1/demo-d0349f753fe0.mp4",
+          "alt": "A coastal journal opens onto the canals of Jiangnan and a route through Peru.",
+          "caption": "Find a keepsake in Jiangnan, then plan the next leg in Peru.",
+          "sha256": "d0349f753fe0642726001d7e38d6275396cc74d422687559b6d9d7619b7ef1a2",
+          "bytes": 7823252
+        }
+      }
+    },
+    "cove/seven-threads": {
+      "screenshots": {
+        "0.6.1": [
+          {
+            "path": "/mini-apps/cove/seven-threads/0.6.1/shot-01-6711f6813528.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A weekly sampler of colored stitches and a row of thread controls.",
+            "caption": "See a week in stitches.",
+            "sha256": "6711f68135281c9f5e3be75fa8d95506e9cae22056140f3453fa206ab4d94599",
+            "bytes": 1371668
+          },
+          {
+            "path": "/mini-apps/cove/seven-threads/0.6.1/shot-02-3d67c479f703.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "An assortment of needlework designs in the focus studio.",
+            "caption": "Pick a design for a quiet moment.",
+            "sha256": "3d67c479f7037c22c4866e54dfed14d01b2f04e8b2fbd84985e2b839fd84d76d",
+            "bytes": 1153984
+          },
+          {
+            "path": "/mini-apps/cove/seven-threads/0.6.1/shot-03-d5c7ecb9b1c2.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A crescent moon embroidery with a focus timer.",
+            "caption": "Watch the moon fill in.",
+            "sha256": "d5c7ecb9b1c2e4ac2ca63a2a67a56de200826a825d3aaecd36027c826566995b",
+            "bytes": 1262548
+          },
+          {
+            "path": "/mini-apps/cove/seven-threads/0.6.1/shot-04-c8e750e87fe0.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A finished embroidery and a record of the short focus session.",
+            "caption": "Keep the time you spent on it.",
+            "sha256": "c8e750e87fe0e4b57b9d9860e71bad408fd478ec99ac130ccee1366db9c12f08",
+            "bytes": 1271752
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/seven-threads/0.6.1/cover-d8c462e8f35c.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "Seven bands of red, gold, green and blue stitches grow across a wooden loom.",
+        "sha256": "d8c462e8f35cbae3c2eac98e31551564e98a88e51b4a669168b146f87b454f3d",
+        "bytes": 794414
+      },
+      "videos": {
+        "0.6.1": {
+          "path": "/mini-apps/cove/seven-threads/0.6.1/demo-6571f10d6a7c.mp4",
+          "alt": "A crescent moon fills with stitches during a short focus timer, then the session is saved.",
+          "caption": "Watch a twenty-second break become a stitched moon.",
+          "sha256": "6571f10d6a7cd375c98045cdf98c802c74c939c95ac4cc903a4da5a46722cfba",
+          "bytes": 6941342
+        }
+      }
+    },
+    "cove/shadowplay": {
+      "screenshots": {
+        "0.6.1": [
+          {
+            "path": "/mini-apps/cove/shadowplay/0.6.1/shot-01-b276fdb39799.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A fox and a rabbit face each other above a sound wave on a golden stage.",
+            "caption": "Give two puppets a conversation.",
+            "sha256": "b276fdb397994074a8fe42bc5d5b9feabefe573318951bc4ee86ce9336631c43",
+            "bytes": 900044
+          },
+          {
+            "path": "/mini-apps/cove/shadowplay/0.6.1/shot-02-c93e87c25da3.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A boat scene in the Chinese opera repertoire.",
+            "caption": "Browse the illustrated playbills.",
+            "sha256": "c93e87c25da30b5fc28a9c2dfb46bbad8c24cadfd2bb1e8903549a8c386e2647",
+            "bytes": 613290
+          },
+          {
+            "path": "/mini-apps/cove/shadowplay/0.6.1/shot-03-edd0a05ca8d4.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Costumed figures in a gallery beside the shadow stage.",
+            "caption": "Meet the players behind the screen.",
+            "sha256": "edd0a05ca8d4a68d5a1cc7d090ded650aef29f5c27e671847cb3672b284f4d0a",
+            "bytes": 657682
+          },
+          {
+            "path": "/mini-apps/cove/shadowplay/0.6.1/shot-04-ccab8f1b557a.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Zhao Yun and Zhang Fei perform before a lantern with subtitles.",
+            "caption": "Watch the two warriors trade lines.",
+            "sha256": "ccab8f1b557a762c5a7770dd8e8737a5c9bafdb846112e8d0f224b7a70d217de",
+            "bytes": 754468
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/shadowplay/0.6.1/cover-601cf2dc1f99.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "Zhao Yun and Zhang Fei face each other in a backlit shadow theatre beneath a pine tree.",
+        "sha256": "601cf2dc1f99a173522c3d3a66c2a33e7fb006541d9606fdb05217f0fbc0f447",
+        "bytes": 666028
+      },
+      "videos": {
+        "0.6.1": {
+          "path": "/mini-apps/cove/shadowplay/0.6.1/demo-23392d7a6544.mp4",
+          "alt": "Shadow puppets take the stage after a tour of the opera cast and sets.",
+          "caption": "Choose a cast and watch A Lamp at Changban come to life.",
+          "sha256": "23392d7a6544e36710797d59c2110d521daf062f8b41621feed0613461e05cc9",
+          "bytes": 8157452
+        }
+      }
+    },
+    "cove/sunprint": {
+      "screenshots": {
+        "0.6.1": [
+          {
+            "path": "/mini-apps/cove/sunprint/0.6.1/shot-01-208ef2ea38be.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "White botanical silhouettes on deep blue paper in the printing studio.",
+            "caption": "Start with a botanical composition.",
+            "sha256": "208ef2ea38be44024cbf2dee4b5adf67f725b1b40d0ef384d2d2a804341adfc3",
+            "bytes": 980288
+          },
+          {
+            "path": "/mini-apps/cove/sunprint/0.6.1/shot-02-a4cb81d3d0ba.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "The herbarium menu shows garden walks for different seasons.",
+            "caption": "Find a bloom in the collection.",
+            "sha256": "a4cb81d3d0ba4bf5b5f985fd30bc07b4164c1211541415dd07aabca3e415c4ed",
+            "bytes": 534184
+          },
+          {
+            "path": "/mini-apps/cove/sunprint/0.6.1/shot-03-bbc9d95143da.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A tulip specimen beside its field note.",
+            "caption": "Remember the first bloom after rain.",
+            "sha256": "bbc9d95143dad87e9de6bf135c9073edb8477e109dddbddf22a8e6c667791739",
+            "bytes": 807930
+          },
+          {
+            "path": "/mini-apps/cove/sunprint/0.6.1/shot-04-b201c9cdbb2d.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A developed blue print with a tulip.",
+            "caption": "Save the finished print.",
+            "sha256": "b201c9cdbb2d6f49f61aa6f6acfcf3a1309c1fefbc5b0a802502ae4aa77c14b6",
+            "bytes": 745600
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/sunprint/0.6.1/cover-837f7d23f98d.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "A blue botanical print and a matching bookmark dry beside fern leaves and a glass of water.",
+        "sha256": "837f7d23f98dee7430f4b51b9414bb95a8fd598fc9e9d38522e0cf6cd8fd4eae",
+        "bytes": 633958
+      },
+      "videos": {
+        "0.6.1": {
+          "path": "/mini-apps/cove/sunprint/0.6.1/demo-b877896d50c1.mp4",
+          "alt": "A tulip from the collection is placed on glass and developed into a blue print.",
+          "caption": "Take a tulip from the specimen drawer to a finished cyanotype.",
+          "sha256": "b877896d50c1b4fd1a5e31d47a71638c454e4029426d6fa46599bb9bbe6ca97f",
+          "bytes": 4922880
+        }
+      }
+    },
+    "cove/wind-up": {
+      "screenshots": {
+        "0.6.1": [
+          {
+            "path": "/mini-apps/cove/wind-up/0.6.1/shot-01-d89a71e8203d.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A mechanical circus beneath a striped canopy with a winding key.",
+            "caption": "Wind up the little circus.",
+            "sha256": "d89a71e8203da0adc81b80bef5691eebfd746c661fb6cd30fbc232b9f2043314",
+            "bytes": 914952
+          },
+          {
+            "path": "/mini-apps/cove/wind-up/0.6.1/shot-02-499885522cd8.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A task ticket drawn by the machine.",
+            "caption": "Try one small challenge.",
+            "sha256": "499885522cd87242c44c5a65a44e709a601d284431045f3a9906cff9ca93e287",
+            "bytes": 341528
+          },
+          {
+            "path": "/mini-apps/cove/wind-up/0.6.1/shot-03-ebb8825c0257.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "The owl vault with a combination puzzle.",
+            "caption": "Work out the vault combination.",
+            "sha256": "ebb8825c0257267890e3b1cbaacc0c5bd5195c7d87063e06b1dbe4a123f2ccfc",
+            "bytes": 896024
+          },
+          {
+            "path": "/mini-apps/cove/wind-up/0.6.1/shot-04-2291d493f627.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A playbill of themed circus shows.",
+            "caption": "Choose a show for the next break.",
+            "sha256": "2291d493f627fa9fd532c3896cb158616e562fec67fbb9b1b58527814b8c386f",
+            "bytes": 832338
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/wind-up/0.6.1/cover-1ba903736bfe.webp",
+        "width": 1672,
+        "height": 941,
+        "alt": "A toy elephant balances a bird next to a brass wheel under the lights of a striped circus tent.",
+        "sha256": "1ba903736bfe19e8a5df062c1e63342c30595c55e6612434ce0a676dab84546d",
+        "bytes": 554188
+      },
+      "videos": {
+        "0.6.1": {
+          "path": "/mini-apps/cove/wind-up/0.6.1/demo-cca6db3e30e0.mp4",
+          "alt": "A wind-up circus draws a task, opens the owl vault and starts a show.",
+          "caption": "Turn the key for a challenge, then step backstage.",
+          "sha256": "cca6db3e30e0f64b550fd23a8e527b50ced6311825980971d700169766dc780d",
+          "bytes": 7797231
+        }
+      }
     }
   }
 }

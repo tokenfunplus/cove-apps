@@ -1,0 +1,251 @@
+#sheet.tree {
+  --mint: #83ffe6;
+  --rose: #ff9bd7;
+  --tree-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  background:
+    radial-gradient(ellipse at top left, #52205e 0, transparent 50%),
+    radial-gradient(ellipse at right, #13366e 0, transparent 46%), #170f36;
+  color: #f7f2ff;
+}
+#sheet.tree #body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  gap: 10px;
+  padding: 8px clamp(10px, 3vw, 28px);
+}
+#sheet.tree #footer {
+  display: flex;
+  justify-content: center;
+}
+#sheet.tree #body > .help {
+  color: #eddbff;
+  margin: 0;
+}
+#sheet.tree .tree-info,
+#sheet.tree .tree-jumps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+}
+#sheet.tree .tree-info strong {
+  font-size: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#sheet.tree .tree-info span {
+  color: var(--mint);
+  white-space: nowrap;
+  font: bold 13px var(--tree-mono);
+}
+#sheet.tree .tree-info span::before {
+  content: " / ";
+}
+#sheet.tree .tree-jumps button {
+  min-width: 32px;
+  padding: 5px clamp(5px, 1.5vw, 16px);
+  min-height: 34px;
+  font: bold 13px var(--tree-mono);
+  color: #e1d9ff;
+  background: linear-gradient(#50376c, #30224e);
+  border: 1px solid #a587e8;
+  box-shadow:
+    inset 0 1px 0 #ffeaff44,
+    0 2px 0 #150d2b;
+}
+#sheet.tree .tree-jumps button[aria-pressed="true"] {
+  background: linear-gradient(#cbfff7, var(--mint) 45%, #38bdd3);
+  border-color: #8cf5ff;
+  color: #141743;
+  box-shadow:
+    0 0 14px #17f8ee4a,
+    inset 0 1px 0 white;
+}
+#sheet.tree .tree-board {
+  --spacing: clamp(28px, 4vw, 50px);
+  flex: 1;
+  min-height: 158px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #b282f7 #221846;
+  border-radius: 18px;
+  border: 2px solid #7762ac;
+  background:
+    radial-gradient(#ac93ff33 1px, transparent 1.5px) 0 0 / 15px 15px,
+    #0b0721;
+  box-shadow:
+    inset 0 5px 18px #02001ebf,
+    0 0 0 2px #301e50;
+}
+#sheet.tree .tree-map {
+  display: flex;
+  width: max-content;
+  margin-inline: auto;
+  min-height: 100%;
+  padding: 7px 18px;
+  gap: var(--spacing);
+}
+#sheet.tree .tree-round {
+  display: flex;
+  flex-direction: column;
+  width: clamp(188px, 22vw, 242px);
+}
+#sheet.tree .tree-slot {
+  position: relative;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: clamp(102px, calc(25vh - 85px), 126px);
+  flex: 1 0 0;
+  --wire: #614e8e;
+}
+#sheet.tree .tree-slot.route-lit {
+  --wire: #6cffe5;
+}
+#sheet.tree .tree-round:not(:last-child) .tree-slot::after,
+#sheet.tree .tree-round:not(:first-child) .tree-slot::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border: solid var(--wire);
+  border-width: 0;
+  width: calc(var(--spacing) / 2);
+  box-sizing: border-box;
+  top: 50%;
+}
+#sheet.tree .tree-round:not(:first-child) .tree-slot::before {
+  right: 100%;
+  border-top-width: 2px;
+}
+#sheet.tree .tree-round:not(:last-child) .tree-slot::after {
+  left: 100%;
+  height: calc(50% + 1px);
+  border-right-width: 2px;
+}
+#sheet.tree .tree-round:not(:last-child) .tree-slot:nth-child(odd)::after {
+  border-top-width: 2px;
+  border-radius: 0 9px 0 0;
+}
+#sheet.tree .tree-round:not(:last-child) .tree-slot:nth-child(even)::after {
+  top: 0;
+  border-bottom-width: 2px;
+  border-radius: 0 0 9px 0;
+}
+#sheet.tree .tree-card {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 9px 11px;
+  color: #eee8ff;
+  font-size: 14px;
+  border: 1px solid #7763a2;
+  background: linear-gradient(150deg, #372a61, #19133d);
+  border-radius: 13px;
+  box-shadow:
+    inset 0 2px 1px #ffffff15,
+    0 3px 0 #03021c;
+}
+#sheet.tree .tree-card.live {
+  background: linear-gradient(125deg, #73205f, #1d1d54 56%, #105173);
+  border-color: var(--rose);
+  box-shadow:
+    inset 0 2px 1px #ffffff25,
+    0 0 15px #ff52ae6b;
+}
+#sheet.tree .tree-card[aria-pressed="true"] {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+#sheet.tree button:focus-visible {
+  outline: 3px solid #ffed99;
+  outline-offset: 3px;
+}
+#sheet.tree .tree-card small {
+  display: flex;
+  justify-content: space-between;
+  font: 700 11px/1.4 var(--tree-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #d1b9fa;
+  margin-bottom: 3px;
+}
+#sheet.tree .tree-card.live small {
+  color: var(--rose);
+}
+#sheet.tree .tree-player {
+  display: flex;
+  text-align: left;
+  gap: 5px;
+  align-items: center;
+  line-height: 1.8;
+}
+#sheet.tree .tree-player + .tree-player {
+  border-top: 1px solid #977abc66;
+}
+#sheet.tree .tree-player bdi {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#sheet.tree .tree-player b {
+  font-family: var(--tree-mono);
+}
+#sheet.tree .tree-player.waiting {
+  font-size: 13px;
+  font-weight: 550;
+  color: #bcacd9;
+}
+#sheet.tree .won {
+  color: var(--mint);
+}
+#sheet.tree .tree-detail {
+  flex: none;
+  text-align: center;
+  min-height: 60px;
+  max-height: 18vh;
+  overflow: auto;
+}
+#sheet.tree .tree-detail small {
+  color: #d7bcff;
+  font: bold 12px var(--tree-mono);
+}
+#sheet.tree .tree-names {
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 16px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+#sheet.tree .tree-names b {
+  color: var(--rose);
+  white-space: nowrap;
+  font-family: var(--tree-mono);
+}
+@media (max-height: 520px) {
+  #sheet.tree .tree-info {
+    display: none;
+  }
+  #sheet.tree #body {
+    gap: 6px;
+  }
+}
+@media (max-width: 350px) {
+  #sheet.tree .tree-jumps {
+    gap: 4px;
+  }
+  #sheet.tree .tree-detail small {
+    font-size: 11px;
+  }
+  #sheet.tree #footer button {
+    padding-inline: 10px;
+  }
+}

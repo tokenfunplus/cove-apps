@@ -1,0 +1,48 @@
+.theme h2 {
+  font-size: 16px;
+  margin: 0;
+}
+.theme .shelf {
+  margin-top: 10px;
+}
+.themeForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+  gap: 5px 8px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--edge);
+  align-items: center;
+}
+.themeForm > :not(h2, select) {
+  grid-column: 1 / -1;
+}
+.themeForm > label {
+  font-size: 14px;
+  font-weight: 690;
+}
+.themeForm select {
+  font-size: 14px;
+  max-width: 160px;
+}
+.themeForm textarea {
+  margin-bottom: 0;
+  field-sizing: content;
+  min-height: 4em;
+  max-height: 10em;
+}
+.themeMode {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  cursor: pointer;
+}
+@media (max-width: 410px) {
+  .themeForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .themeForm select {
+    max-width: 100%;
+  }
+}

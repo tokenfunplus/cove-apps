@@ -1,0 +1,380 @@
+/* The counter combines the original backing card with a folded instruction sheet. */
+#sheet {
+  --chocolate:#38200c;--ruby:#981d10;--jewel:#005a53;--cream:#fff0c9;
+  --face:italic 800 18px/1.06 "Helvetica Neue",Arial,sans-serif;
+  --label:800 12px/1.15 "Courier New",monospace;
+  --backing:#efaa23 url(art/grain.png);
+  --insert:#ffebbe;
+  --texture:linear-gradient(92deg,#c8893412,#fff2d05c 40%,#fff2d02e 90%,#9c581718),
+    repeating-linear-gradient(0deg,#b6732506 0 1px,#fff5ca10 1px 3px);
+  width:min(588px,96vw);max-height:95dvh;
+  padding:0 11px 10px;gap:0;isolation:isolate;
+  border:2px solid #703c11;border-radius:26px;
+  background:var(--backing);color:var(--chocolate);
+  box-shadow:inset 0 0 0 2px #ffe299,inset 0 0 0 3px #c68122,inset 0 0 13px 2px #92490188,
+    0 4px 0 #984916,0 8px 9px #15080094,0 24px 68px #2609008a;
+  font-family:"Avenir Next",system-ui,sans-serif;
+}
+#sheet:is([data-form="add-item"],[data-form="edit-item"],[data-form="new-trip"]){width:min(752px,96vw)}
+#sheet:is([data-form="plan-a-trip"],[data-form="trip-planner"],[data-form="your-packing-plan"]){width:min(850px,96vw)}
+#sheet:is([data-form="edit-kit"],[data-form="view-kit"],[data-form="by-bag"]){width:min(688px,96vw)}
+#sheet[data-family="caution"]{width:min(478px,96vw)}
+#sheet::backdrop {background:radial-gradient(circle,#38170477,#190a01bd);backdrop-filter:blur(5px)}
+#sheet .mast {
+  position:relative;flex:none;isolation:isolate;display:flex;align-items:center;margin:0 -9px;
+  background:none;color:#fff2cd;min-height:84px;padding:32px 62px 10px 21px;border:0;
+}
+#brand-strip {position:absolute;inset:0 auto auto 0;width:99px;height:27px;background:url(art/top.png) left top/224px auto no-repeat;
+  mask-image:linear-gradient(to right,black 92%,transparent);z-index:-2}
+.mast:before {content:"";position:absolute;inset:27px 0 6px;z-index:-1;background:#b6220f url(art/print.png);
+  border-block:2px solid #ffe4a4;box-shadow:0 2px 0 #ac5717,0 -1px #b46812}
+.mast:after {content:"";position:absolute;z-index:-1;width:74px;height:23px;top:2px;left:50%;translate:-50%;
+  background:url(art/top.png) 50% 8%/490px auto no-repeat;border-radius:22px;mask-image:radial-gradient(ellipse 54px 28px,black 65%,transparent)}
+#sheet #series {position:absolute;top:7px;right:19px;letter-spacing:.09em;color:#713414;
+  font:var(--label);text-transform:uppercase}
+#sheet #heading {font:italic 850 clamp(24px,4.5vw,33px)/1.17 "Helvetica Neue",sans-serif;
+  text-shadow:1px 2px #60160c;letter-spacing:-.043em;min-width:0}
+#sheet #close {position:absolute;right:12px;bottom:13px;width:38px;height:38px;
+  display:grid;place-items:center;color:#571802;border:1px solid #693112;
+  background:radial-gradient(circle at 40% 23%,#ffffee,#ffe0a0 65%,#edb855 76%,#be7229);
+  box-shadow:inset 0 0 0 2px #fff0bd,0 2px 0 #5e1d07,0 3px 5px #3e0e00a0;
+  text-shadow:0 1px #fff;font:800 29px/.9 Arial}
+#sheet #paper {
+  display:flex;gap:12px;min-height:0;padding:17px;background:var(--texture),var(--insert);
+  border:1px solid #a35c18;border-bottom:0;border-radius:9px 9px 0 0;
+  box-shadow:inset 0 1px 0 2px #fffae4,inset 0 0 12px #99481940,0 -1px 4px #5625054a;
+  scrollbar-color:#bb6e23 #f5cb81;scrollbar-gutter:auto;
+}
+#sheet #paper>* {min-width:0}
+#sheet #paper:last-child {border-radius:9px}
+#sheet #actions {position:relative;align-items:center;justify-content:flex-end;flex:none;
+  padding:10px 13px 12px;gap:9px;border:1px solid #b47432;border-top:2px dashed #b77a39;
+  background:linear-gradient(#fff0c6,#f8d494),#fff0c6;box-shadow:inset 0 -2px #fff7d5,0 3px 3px #652c0766;
+  border-radius:0 0 12px 12px}
+#sheet #actions:empty {display:none}
+#sheet #actions:not(:has(.summary))::before {content:"";position:absolute;left:15px;top:50%;translate:0 -50%;
+  width:66px;height:23px;opacity:.38;pointer-events:none;
+  background:repeating-linear-gradient(90deg,#552405 0 1px,transparent 1px 3px,#552405 3px 6px,transparent 6px 8px,#552405 8px 10px,transparent 10px 12px,#552405 12px 13px,transparent 13px 14px)}
+#sheet button:not(#close,.check,.link){
+  position:relative;min-width:0;min-height:43px;border:1px solid #a16527;border-radius:10px;
+  padding:9px 15px;color:var(--chocolate);font:var(--face);font-size:16px;
+  text-shadow:0 1px #ffeec4;background:linear-gradient(#fffbeb,#ffe8b4 52%,#ffda8c);
+  box-shadow:inset 0 1px 0 1px #ffffe4,inset 0 -2px 0 #df9d4a,0 2px 0 #99581a,0 3px 4px #632e0b44;
+  transition:filter .14s,transform .14s
+}
+#sheet :is(button.primary,button.danger):not(#close),#sheet #actions button:not(#close,.link),
+#sheet #paper .bag-group>button:not(.list-button){
+  font-size:17px;min-height:48px;background:transparent url(art/tealkey.png) center/100% 100% no-repeat;
+  color:#fff0c4;filter:drop-shadow(0 2px 1px #5a220684);box-shadow:none;border:0;
+  text-shadow:0 1px 2px #043531;padding:9px 20px 12px;z-index:1
+}
+#sheet #actions button.primary:not(#close),#sheet #actions button.danger:not(#close),
+#sheet #paper button.primary:not(#close) {background-image:url(art/redkey.png);text-shadow:0 1px 2px #651100}
+#sheet #actions button:not(.primary,.danger,#close,.link) {background-image:url(art/rail.png);color:#54260c;text-shadow:0 1px #fff8db;
+  padding:9px 23px 11px;filter:drop-shadow(0 2px 1px #78340e6b)}
+#sheet #actions button:hover:not(:disabled),#sheet #paper button:hover:not(:disabled){filter:brightness(1.06) saturate(1.09);transform:translateY(-1px)}
+#sheet #actions button:active:not(:disabled),#sheet #paper button:active:not(:disabled){transform:translateY(2px)}
+#sheet #paper button:disabled:not(.list-button,.check),#sheet #actions button:disabled{filter:grayscale(.8);opacity:.63}
+#sheet button:focus-visible,#sheet :is(select,input,textarea):focus-visible {outline:3px solid var(--jewel);outline-offset:2px;z-index:2}
+#sheet #close:focus-visible {outline-color:#fff}
+#sheet .link.red {font:italic 800 15px "Helvetica Neue",Arial;letter-spacing:0;color:#951d10;align-self:center;
+  padding:7px 15px;border:1px dashed #9e2018;border-radius:4px;text-decoration:none}
+#sheet #alert {font-weight:750;font-size:14px;background:#872012 url(art/warning.png) no-repeat 10px center/auto 28px;
+  color:#fff3d5;padding:11px 14px 11px 48px}
+#sheet [aria-invalid=true] {outline:3px solid #bb210e!important;outline-offset:1px}
+#sheet .hint {font-size:14px;line-height:1.42;font-weight:550;color:#674121}
+#sheet .hint:empty {display:none}
+#sheet h3 {font:var(--face);color:#742409;font-size:21px}
+#sheet h3.chapter {display:flex;align-items:center;gap:9px;line-height:1.16}
+#sheet .chapter:after {content:"";height:1px;flex:1;border-top:1px dashed #a36732}
+#sheet .chapter b {display:grid;place-items:center;font:italic 850 15px "Helvetica Neue",Arial;color:#fff2cb;
+  background:#a4200f url(art/print.png);min-width:34px;height:24px;border-radius:7px;transform:skewX(-8deg)}
+#sheet .field {display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:4px;min-width:0}
+#sheet .caption {font:800 12px/1.25 "Avenir Next",system-ui;text-transform:uppercase;letter-spacing:.035em;color:#733219}
+#sheet :is(input,textarea,select):not([type=checkbox]) {
+  appearance:none;font:600 16px/1.24 "Avenir Next",system-ui;color:#221b16;
+  border:1px solid #af743a;border-radius:6px;padding:10px 12px;
+  background:#fff8df;box-shadow:0 1px 0 #fffceb,inset 0 2px 4px #6a370f25}
+#sheet input::placeholder,#sheet textarea::placeholder {font-weight:500;color:#7e6959;font-size:14px}
+#sheet textarea:not([type]) {line-height:24px;resize:vertical;min-height:100px;padding:8px 11px 9px 22px;
+  background:linear-gradient(to right,transparent 0 14px,#ce514d70 14px 15px,transparent 15px),
+    repeating-linear-gradient(#fff8dc 0 23px,#46829440 23px 24px) 0 8px/100% 24px}
+#sheet .row:has(.field) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:12px}
+#sheet .selector {position:relative;display:block}
+#sheet .selector select {padding-right:34px;cursor:pointer;font-weight:750;background:linear-gradient(#fff7d9,#ffe0a6);
+  box-shadow:inset 0 1px 1px #fffaf0,0 2px 0 #b67f39}
+#sheet .selector:after {content:"";position:absolute;top:50%;right:12px;translate:0 -35%;
+  border-inline:6px solid transparent;border-top:7px solid #733319;pointer-events:none}
+#sheet .dial-bank {display:grid;grid-template-columns:38px minmax(37px,1fr) 38px;border-radius:10px;padding:3px;
+  background:#573216;box-shadow:inset 0 1px 4px #2f1a0c,0 1px #fff5c9}
+#sheet .dial-bank input[type=number] {appearance:textfield;border:none;border-radius:3px;
+  background:linear-gradient(#39281e,#231912 48%,#180f09 51%,#37291c);
+  text-align:center;color:#fff0be;box-shadow:none;font:italic 800 23px/1.1 "Helvetica Neue",Arial;padding:2px}
+#sheet input[type=number]::-webkit-inner-spin-button,#sheet input[type=number]::-webkit-outer-spin-button {appearance:none}
+#sheet .dial-bank button.dial {min-height:37px;padding:0;border-radius:7px;font:800 22px/1 Arial;box-shadow:inset 0 2px #fff9d8,inset 0 -2px #c18236}
+#sheet #paper .mold {
+  --size:49px;position:relative;display:grid;place-items:center;flex:none;width:var(--size);height:var(--size);isolation:isolate;
+  border-radius:18%;background:#efac26 url(art/well.png) center/100% 100%;
+  box-shadow:0 2px 3px #7137096b
+}
+#sheet #paper .mold img{height:81%;width:81%;position:absolute;inset:9.5%;object-fit:contain;filter:drop-shadow(.5px 2px 1.2px #170b027a) drop-shadow(1px 3px 3px #71360069)}
+#sheet #paper .mold:after {content:"";position:absolute;inset:2%;pointer-events:none;border-radius:19%;
+  background:linear-gradient(115deg,#fff0 14%,#fff4 16%,#fff0 27%,#fff0 73%,#fff2 82%,#fff0 91%);
+  box-shadow:inset 1px 1px 1px #fff9cbad,inset -1px -1px 2px #fff9cb91}
+#sheet .dispatch,#sheet #paper .travel-ticket {display:flex;align-items:center;text-align:left;gap:13px;
+  min-height:98px;padding:9px 15px 9px 11px;color:var(--chocolate);background:var(--backing);border:1px solid #aa5a11;
+  box-shadow:inset 0 0 0 3px #ffe08a,inset 0 0 0 4px #ce7b12,0 3px 0 #a0500f,0 4px 6px #873f0a4d;
+  border-radius:14px}
+#sheet #paper .dispatch .mold,#sheet #paper .travel-ticket .mold {--size:77px;box-shadow:0 2px 3px #773c089c}
+#sheet #paper .travel-ticket>div:not(.mold),#sheet .print-copy {min-width:0;flex:1;padding:4px 0 4px 14px;border-left:2px dashed #9242079c}
+#sheet .print-copy strong,#sheet .travel-ticket strong {display:block;font:italic 850 26px/1.05 "Helvetica Neue",Arial;letter-spacing:-.04em;overflow-wrap:anywhere}
+#sheet .print-copy small,#sheet .travel-ticket small {display:block;font:650 14px/1.3 "Avenir Next",system-ui;overflow-wrap:anywhere;margin-top:5px}
+#sheet .dispatch button {font-size:14px}
+#sheet progress {appearance:none;height:11px;display:block;background:#794011;border-radius:10px;overflow:hidden;
+  border:1px solid #834414;margin-top:6px;box-shadow:0 1px #fff0c0}
+#sheet progress::-webkit-progress-bar {background:#7d4114}
+#sheet progress::-webkit-progress-value {background:repeating-linear-gradient(115deg,#ffefbd 0 3px,#008175 3px 12px)}
+#sheet #paper .danger-slip {border-block:8px solid transparent;
+  border-image:repeating-linear-gradient(115deg,#372213 0 12px,#ffba24 12px 24px) 8;border-radius:3px;padding:16px 14px}
+#sheet #paper .danger-slip .mold {--size:100px}
+#sheet #paper .empty-slip {border:2px dashed #a16120;background:#ffe4a6;box-shadow:none}
+#sheet [type=checkbox] {display:grid;place-items:center;appearance:none;width:27px;height:27px;background:#fff1c5;
+  padding:0;margin:0;border:2px solid #956126;border-radius:7px;box-shadow:inset 0 2px 4px #6c2b1560,0 1px #fff5d4;cursor:pointer}
+#sheet [type=checkbox]:checked {background:linear-gradient(#16786e,#004c47);border-color:#00453a;box-shadow:inset 1px 1px 3px #fff7,0 2px 0 #523716}
+#sheet [type=checkbox]:checked:after {content:"✓";color:#fff6c7;font:bold 20px/1 Arial}
+
+/* Accessory blister and miniature sample rack. */
+.worktop {display:grid;grid-template-columns:34% minmax(0,1fr);gap:20px;align-items:center}
+.stock {display:grid;gap:15px;min-width:0}
+#sheet #paper .catalog-preview {
+  position:relative;display:grid;justify-items:center;align-items:center;gap:0;padding:14px 10px 10px;
+  background:var(--backing);border-radius:14px;box-shadow:inset 0 0 0 2px #a9510d,inset 0 0 0 4px #ffdf89,0 3px 6px #5e2a078c}
+#sheet #paper .catalog-preview .mold {--size:168px}
+#sheet #paper .catalog-preview .mold img {animation:land .35s both}
+#sheet #paper .serial,#sheet #paper .punch-count {position:absolute;top:9px;z-index:2;padding:4px 10px;
+  border-radius:7px;transform:skewX(-8deg);font:800 15px/1 "Helvetica Neue",Arial;
+  border:2px solid #ffdf91;box-shadow:0 2px 4px #54260085}
+#sheet #paper .serial {left:8px;background:#a72412;color:#fff3c9}
+#sheet #paper .punch-count {right:8px;background:#251a13;color:#fff3c9}
+#sheet .part-title {background:url(art/rail.png) center/100% 100% no-repeat;padding:10px 10%;
+  display:block;max-width:100%;min-width:0;text-align:center;overflow-wrap:anywhere;width:100%;
+  font:var(--face);font-size:17px;filter:drop-shadow(0 2px 2px #872e0554)}
+#sheet .rack {display:grid;min-width:0;gap:10px;padding:14px;background:var(--backing);
+  box-shadow:0 2px 3px #81401188,inset 0 0 0 2px #a15915,inset 0 0 0 4px #ffdf88;border-radius:14px}
+#sheet .rack-head {display:flex;align-items:center;justify-content:space-between;gap:8px}
+#sheet .rack-head h3 {color:#371d0e;text-transform:uppercase;letter-spacing:-.03em}
+#sheet .rack-head small {font:var(--label);text-transform:uppercase}
+#sheet .catalog-tabs {display:grid;gap:6px;grid-template-columns:repeat(6,minmax(0,1fr));padding:2px 0}
+#sheet #paper .catalog-tabs button {padding:6px 2px;min-height:35px;font-size:14px;border-radius:7px}
+#sheet #paper .catalog-tabs button[aria-pressed=true] {background:linear-gradient(#a02d15,#8f1408);color:#fff4c8;text-shadow:0 1px #5d2411;
+  box-shadow:inset 0 2px 4px #461708,0 1px 0 #ffd279}
+#sheet .collection {grid-template-columns:repeat(11,minmax(0,1fr));gap:5px;padding:0}
+#sheet #paper .collection button {display:grid;place-items:center;min-height:0;aspect-ratio:1;
+  background:url(art/well.png) center/100% 100%;border:0;box-shadow:0 2px 4px #70300780;padding:5px;border-radius:18%;isolation:isolate}
+#sheet #paper .collection img {height:100%;width:100%;object-fit:contain;position:absolute;inset:0;padding:12%;filter:drop-shadow(0 2px 1px #2c100392) drop-shadow(1px 2px 2px #4b250c57)}
+#sheet #paper .collection button[aria-pressed=true] {outline:3px solid #fff0ad;outline-offset:-2px;
+  box-shadow:0 0 0 3px #a51e0b,0 2px 6px #822504}
+#sheet #paper :is(.collection,.presets,.route-grid,.forecast) button[aria-pressed=true]:after {content:"✓";position:absolute;right:-3px;bottom:-3px;
+  display:grid;place-items:center;transform:rotate(5deg);font:900 13px/1 Arial;background:var(--ruby);color:#fff4cb;
+  border:1.5px solid #ffffda;width:19px;height:19px;border-radius:50%;box-shadow:0 1px 2px #67350178}
+#sheet .collection button:focus-visible {outline:3px solid var(--jewel)!important;outline-offset:0!important}
+#sheet #paper .tools {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#sheet #paper .tools button {display:flex;gap:8px;justify-content:flex-start;align-items:center;text-align:left;padding:5px 10px}
+#sheet #paper .tools img {width:32px;height:34px}
+#sheet #paper .list-button {padding:6px 11px 6px 6px;gap:12px;min-height:53px;max-width:100%;font-weight:750;line-height:1.12;
+  color:#45230d;border:1px solid #bd8744;background:var(--texture),#fff4cd;
+  box-shadow:inset 0 0 0 2px #fff9df,0 2px 0 #c28843,0 3px 5px #74360020}
+#sheet .list-button>span:not(.mold) {min-width:0;flex:1;overflow-wrap:anywhere}
+#sheet .bag-label {font:var(--label);letter-spacing:.02em;text-transform:uppercase}
+#sheet #paper .list-button[aria-pressed=true],#sheet #paper .list-button[aria-current=true],
+#sheet #paper .edit-row:has(.check[aria-pressed=true]) .list-button {border-color:#587257;
+  background:linear-gradient(105deg,#ffeeae,#fdf1c7 55%,#e8e9b8);box-shadow:0 2px #7a774a}
+#sheet #paper .list-button>small,#sheet #paper .list-button>strong:not(:first-child),#sheet #paper .bag-group>.row>strong {
+  color:#fff1bf;font:italic 750 15px/1 "Helvetica Neue",Arial;letter-spacing:.025em;min-width:46px;
+  background:linear-gradient(#3c3024,#251812);border:2px solid #ffe5a7;padding:6px 8px;border-radius:8px;text-align:center;
+  box-shadow:0 1px 3px #4e260678;white-space:nowrap;text-shadow:none}
+#sheet #paper .list-button[aria-pressed=true]>strong,#sheet #paper .list-button[aria-current=true]>small,
+#sheet #paper .edit-row:has(.check[aria-pressed=true]) small:not(.bag-label){background:linear-gradient(#0c7367,#01493d)}
+#sheet .check {width:40px;height:40px;border-radius:12px;border:2px solid #994b1b;box-shadow:inset 0 3px 4px #9c500e4d,0 2px #fff5c7;
+  color:#fff2bf;background:linear-gradient(#f2bd6d,#fff1b1)}
+#sheet #paper .check[aria-pressed=true],#sheet #paper .check[aria-pressed=mixed] {background:linear-gradient(#0f8579,#00544b);color:#fff2bf;
+  border:2px double #fff0ad;box-shadow:inset 0 2px 3px #fff5,0 2px 2px #59331199}
+#sheet #paper .check[aria-pressed=mixed] {background:linear-gradient(#e03c29,#930d08)}
+#sheet #paper .task {gap:13px;padding:10px 13px;font-size:17px}
+#sheet #paper .task strong {font:800 24px Arial;color:#9f3415;display:grid;place-items:center;
+  border:2px solid #ab642c;border-radius:50%;min-width:33px;height:33px;background:#ffefb9;box-shadow:inset 0 2px 3px #984d1c44}
+#sheet #paper .task[aria-pressed=true] strong {background:var(--jewel);color:var(--cream);border-color:#fcce7c}
+#sheet #paper .task[aria-pressed=true] {color:#174d3d}
+#sheet #paper .bag-group {padding:14px;gap:10px;background:var(--texture),#f9d68e;
+  border:1px solid #bf8034;box-shadow:inset 0 0 0 2px #ffeabe,0 2px 0 #c48542}
+#sheet .bag-group .row>.list-button {flex:1}
+#sheet #paper .bag-group .row>button:not(.list-button){flex:none;padding:5px 10px;width:36px}
+#sheet #paper .row:has(.mold):not(:has(.list-button)) {border-bottom:1px dashed #b67a32;padding-bottom:8px}
+#sheet #paper .row:has(.mold) strong {white-space:nowrap}
+#sheet .presets {grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#sheet #paper .presets button {display:block;min-height:0;padding:9px 5px 10px;
+  background:var(--backing);border:1px solid #be6e1a;box-shadow:inset 0 0 0 2px #ffda70,0 2px 0 #9c521b,0 3px 6px #64350550}
+#sheet #paper .presets button[aria-pressed=true] {outline:3px solid var(--ruby);outline-offset:1px}
+.choice {display:grid;justify-items:center;gap:6px;text-align:center}
+#sheet #paper .choice .mold {--size:95px}
+.choice-name b,.choice-name small {display:block}
+.choice-name b {font-size:17px}
+.choice-name small {margin-top:3px;font:var(--label)}
+#sheet .packing-slip {padding:11px 14px;border:1px dashed #c2813b;border-radius:7px;
+  background:#fff7d8;color:#673015;font-weight:650}
+
+/* Fold-out planner and receiving slips. */
+#sheet .foldout {display:grid;grid-template-columns:1fr 1.12fr;gap:20px}
+#sheet .fold {display:flex;flex-direction:column;gap:10px;min-width:0}
+#sheet .fold+.fold {border-left:2px dashed #b77430;padding-left:18px}
+#sheet .fold .chapter:not(:first-child){margin-top:9px}
+#sheet .fold .hint {font-size:13px}
+#sheet #paper .forecast button,#sheet #paper .route-grid button {position:relative;display:flex;gap:6px;align-items:center;
+  min-height:70px;padding:5px 7px;font-size:16px;line-height:1.05}
+#sheet #paper .forecast button {flex-direction:column;justify-content:center;gap:5px;font-size:15px;padding-block:8px}
+#sheet #paper .forecast .mold {--size:45px}
+#sheet #paper .route-grid .mold {--size:58px}
+#sheet #paper :is(.forecast,.route-grid) button[aria-pressed=true] {background:var(--backing);border-color:#8b3a0b;
+  box-shadow:inset 0 0 0 2px #ffda8d,0 2px 0 #9d4b0b,0 0 0 2px #a14a18}
+#sheet #paper .bag-group>button:not(.list-button) {justify-self:end;min-height:38px;font-size:15px}
+#sheet #paper .review-tools {justify-content:flex-start}
+#sheet #paper .review-tools button {flex:0 1 auto;min-height:35px;padding:6px 14px}
+#sheet .manifest-list {display:grid;gap:9px;grid-template-columns:minmax(0,1fr)}
+#sheet[data-form="your-packing-plan"] .manifest-list {grid-template-columns:repeat(2,minmax(0,1fr))}
+#sheet #paper .candidate {display:grid;grid-template-columns:28px 54px minmax(0,1fr) 60px;align-items:center;
+  padding:8px 10px;gap:4px 8px;margin:0;background:#ffedc7;border:1px dashed #b16e32;border-radius:8px;
+  box-shadow:0 1px 1px #aa672657}
+#sheet #paper .candidate:has(input:checked) {background:#ffdb89;border-style:solid}
+#sheet #paper .candidate:not(:has(input:checked)) .mold {filter:grayscale(.7);opacity:.76}
+#sheet #paper .candidate input:not([type=checkbox]) {grid-area:1 / 3;padding:7px 8px;width:100%;min-width:0;font-size:15px}
+#sheet #paper .candidate input[type=number] {grid-area:1 / 4;text-align:center;padding-inline:3px;font-weight:850;font-variant-numeric:tabular-nums}
+#sheet .candidate .mold {grid-area:1/2/3/3}
+#sheet .candidate input[type=checkbox] {grid-area:1/1/3/2}
+#sheet #paper .candidate small {grid-column:3/-1;line-height:1.25;font-size:12px}
+#sheet #actions .summary {width:auto;margin-right:auto;background:url(art/tag.png) center/100% 100% no-repeat;
+  color:#492810;font:800 13px/1 "Helvetica Neue",Arial;padding:16px 13px 16px 30px;filter:drop-shadow(0 1px 1px #6330007a)}
+#sheet #actions .summary.red {color:#800b06;text-decoration:underline}
+#sheet .add-plan {background:#f9d184;gap:12px;line-height:1.32}
+#sheet .add-plan span {flex:1}
+#sheet .stamp {margin:3px auto}
+#sheet #paper .challenge-grid button {gap:12px}
+#sheet #paper .challenge-grid img {width:66px}
+#sheet .hint+.hint {margin-top:-6px}
+#sheet[data-family="caution"] .mast:before {background:repeating-linear-gradient(115deg,#9e1708 0 15px,#871001 15px 30px)}
+#sheet[data-family="caution"] #actions button.danger:not(#close) {padding-inline:27px}
+#sheet[data-family="airmail"] .hint {border-left:3px solid #b56522;padding-left:9px}
+#sheet #paper .catalog-preview .mold img[data-art=gift] {width:70%;height:70%;inset:15%}
+#sheet .review-paper .hint {font-size:14px}
+#sheet .log-ticket>button {font-size:14px}
+#sheet .print-copy {overflow-wrap:anywhere}
+#sheet[data-form="edit-kit"] .chapter b {font-style:normal}
+#sheet #paper button:focus-visible,#sheet #actions button:focus-visible {outline:3px solid var(--jewel);outline-offset:2px}
+@media(max-width:775px){
+  #sheet .foldout {grid-template-columns:1fr}
+  #sheet .fold+.fold {border:0;padding-left:0}
+  #sheet[data-form="your-packing-plan"] .manifest-list {grid-template-columns:minmax(0,1fr)}
+  #sheet .collection {grid-template-columns:repeat(9,minmax(0,1fr))}
+  #sheet #paper .catalog-preview .mold {--size:145px}
+}
+@media(max-width:650px) {
+  #sheet .tools {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #sheet .presets {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #sheet .catalog-tabs {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #sheet #actions:before {display:none}
+  #sheet #actions .summary {margin:0 auto;width:100%;background:none;padding:2px 0}
+  .worktop {grid-template-columns:1fr;gap:11px}
+  #sheet #paper .catalog-preview {display:flex;justify-content:flex-start;padding:7px 11px;gap:8px}
+  #sheet #paper .catalog-preview .mold {--size:100px}
+  #sheet #paper .part-title {flex:1;max-width:70%;margin-top:28px;font-size:16px;padding:11px 17px}
+  #sheet #paper .serial {left:auto;right:93px;top:13px}
+  #sheet #paper .punch-count {right:14px;top:13px}
+  #sheet .collection {grid-template-columns:repeat(7,minmax(0,1fr))}
+  #sheet .stock {gap:10px}
+}
+@media(max-width:490px){
+  #sheet {padding:0 7px 7px;border-radius:17px;max-height:97dvh}
+  #sheet .mast {margin:0 -6px;min-height:75px;padding:31px 52px 10px 11px}
+  #sheet #heading {font-size:23px}
+  #sheet #series {font-size:10px;right:10px}
+  #sheet #brand-strip {width:99px}
+  #sheet .mast:after {height:22px;background-size:450px auto;mask-image:radial-gradient(ellipse 43px 17px,black 60%,transparent)}
+  #sheet #close {height:32px;width:32px;right:8px;bottom:11px;font-size:23px}
+  #sheet #paper {padding:10px;gap:10px}
+  #sheet #actions {padding:8px;gap:6px}
+  #sheet #actions button:not(#close,.link) {padding:8px 13px 10px;font-size:15px;min-height:43px}
+  #sheet #actions button:not(.primary,.danger,#close,.link) {padding:8px 14px 10px}
+  #sheet #paper .collection {grid-template-columns:repeat(6,minmax(0,1fr))}
+  #sheet #paper .choice .mold {--size:76px}
+  #sheet .choice-name b {font-size:15px}
+  #sheet #paper .catalog-preview .mold {--size:82px}
+  #sheet #paper .part-title {font-size:14px}
+  #sheet .rack {padding:11px 9px}
+  #sheet #paper .catalog-tabs button {font-size:14px;min-height:34px}
+  #sheet .row:has(.field) {gap:8px}
+  #sheet .dial-bank {grid-template-columns:33px minmax(34px,1fr) 33px}
+  #sheet .caption {font-size:11px;letter-spacing:0}
+  #sheet :is(input,select):not([type=checkbox]) {font-size:15px;padding-left:8px}
+  #sheet .stock .selector select {padding-right:23px}
+  #sheet .selector:after {right:8px}
+  #sheet #paper .mold {--size:41px}
+  #sheet .dispatch,#sheet #paper .travel-ticket {padding:8px;gap:8px;min-height:72px}
+  #sheet #paper .dispatch .mold,#sheet #paper .travel-ticket .mold {--size:57px}
+  #sheet #paper .travel-ticket>div:not(.mold),#sheet .print-copy {padding-left:8px}
+  #sheet .print-copy strong,#sheet .travel-ticket strong {font-size:21px}
+  #sheet .print-copy small,#sheet .travel-ticket small {font-size:12px}
+  #sheet #paper .candidate {grid-template-columns:23px 37px minmax(0,1fr) 40px;padding:6px;gap:4px 6px}
+  #sheet #paper .candidate .mold {--size:37px}
+  #sheet [type=checkbox] {width:23px;height:23px}
+  #sheet #paper .candidate input:not([type=checkbox]) {font-size:14px;padding:8px 5px}
+  #sheet #paper .candidate small {font-size:11px}
+  #sheet #paper .list-button {gap:7px;padding:5px;font-size:15px;min-height:50px}
+  #sheet #paper .list-button>small,#sheet #paper .list-button>strong:not(:first-child) {font-size:13px;padding:6px;min-width:32px}
+  #sheet .check {width:34px;height:34px}
+  #sheet .edit-row {gap:7px}
+  #sheet #paper .tools {gap:7px}
+  #sheet #paper .tools button {padding:5px;gap:5px;font-size:14px}
+  #sheet #paper .tools img {width:25px;height:28px}
+  #sheet #paper .bag-group {padding:8px}
+  #sheet #paper .bag-group .row .mold {display:none}
+  #sheet .forecast {gap:5px}
+  #sheet #paper .forecast button {padding:6px 1px;font-size:13px}
+  #sheet #paper .forecast .mold {--size:38px}
+  #sheet #paper .route-grid .mold {--size:40px}
+  #sheet #paper .route-grid button {font-size:13px;gap:6px;padding:4px;min-height:53px;overflow-wrap:anywhere}
+  #sheet #paper .challenge-grid button {font-size:13px;gap:5px;padding:6px}
+  #sheet #paper .challenge-grid img {width:35px}
+  #sheet #paper .log-ticket>button {padding:6px;font-size:14px;min-height:35px}
+  #sheet #paper .danger-slip .mold {--size:65px}
+  #sheet h3,#sheet h3.chapter {font-size:18px}
+}
+@media(max-width:374px){
+  #sheet #paper .collection {grid-template-columns:repeat(5,minmax(0,1fr))}
+  #sheet .caption {font-size:10px}
+  #sheet #paper .candidate .mold {display:none}
+  #sheet #paper .candidate {grid-template-columns:24px minmax(0,1fr) 46px}
+  #sheet #paper .candidate input:not([type=checkbox]) {grid-area:1 / 2}
+  #sheet #paper .candidate input[type=number] {grid-area:1 / 3}
+  #sheet #paper .candidate small {grid-column:2/-1}
+  #sheet #paper .tools button {font-size:13px}
+}
+
+#sheet .move-label {flex:1;min-width:0;overflow-wrap:anywhere}
+#sheet[data-form="move-gear"] .list-button:before {content:"";box-sizing:border-box;display:grid;place-items:center;
+  border:2px solid #91550d;border-radius:6px;background:#fff5d1;height:24px;width:24px;flex:none;color:#fff}
+#sheet[data-form="move-gear"] .list-button[aria-pressed=true]:before {content:"✓";background:#005b50;border-color:#00392f}
+#sheet .restorer {display:flex;align-items:center;gap:12px;padding:9px 12px;background:#ffdc8a;border:1px dashed #9f5c1f;border-radius:9px}
+#sheet .restorer span {min-width:0;flex:1;overflow-wrap:anywhere;font-weight:750}
+#sheet #paper button.primary {align-self:flex-end;min-width:155px;max-width:100%}
+#sheet #paper .move {background:transparent url(art/tag.png) center/100% 100% no-repeat;border:none;box-shadow:none;
+  filter:drop-shadow(0 2px 1px #79390277);min-width:165px;align-self:flex-end;padding:10px 20px 10px 32px}
+
+#sheet #paper .bag-group .piece-controls>button:not(.list-button) {padding:0;width:42px;font:900 24px/1 Arial}
+#sheet #paper .list-button[aria-pressed=mixed]>strong {background:linear-gradient(#c6361a,#871000)}
+#sheet #actions button.undo-count:not(.primary,.danger,#close,.link) {
+  background-image:url(art/tealkey.png);color:#fff0c4;text-shadow:0 1px 2px #043531
+}
+@media(max-width:430px) {
+  #sheet #paper .bag-group .piece-controls>button:not(.list-button){width:37px}
+  #sheet #paper .piece-controls .list-button {padding-inline:7px;gap:5px;font-size:14px}
+  #sheet[data-form="by-bag"] #actions:has(.undo-count) button:not(#close,.link) {font-size:14px;padding-inline:9px}
+}

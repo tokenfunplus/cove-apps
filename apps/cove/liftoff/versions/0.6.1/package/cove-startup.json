@@ -1,0 +1,36 @@
+{
+  "format": "cove.startup/1",
+  "steps": [
+    [
+      {
+        "sql": "CREATE TABLE missions (id TEXT PRIMARY KEY, title TEXT NOT NULL, theme INTEGER NOT NULL, date TEXT NOT NULL, time TEXT NOT NULL, zone TEXT NOT NULL, yearly INTEGER NOT NULL, later INTEGER NOT NULL, note TEXT NOT NULL, favorite INTEGER NOT NULL, archived INTEGER NOT NULL, updated INTEGER NOT NULL)"
+      },
+      {
+        "sql": "CREATE TABLE selection (slot INTEGER PRIMARY KEY, mission TEXT NOT NULL)"
+      }
+    ],
+    [
+      {
+        "sql": "ALTER TABLE missions ADD COLUMN revision TEXT NOT NULL DEFAULT ''"
+      }
+    ],
+    [
+      {
+        "sql": "CREATE TABLE plans (mission TEXT NOT NULL, cycle TEXT NOT NULL, items TEXT NOT NULL, memory TEXT NOT NULL, stamp INTEGER NOT NULL, revision TEXT NOT NULL, PRIMARY KEY (mission,cycle))"
+      },
+      {
+        "sql": "CREATE TABLE receipts (delivery TEXT PRIMARY KEY, outcome TEXT NOT NULL)"
+      }
+    ],
+    [
+      {
+        "sql": "CREATE TABLE landings (id TEXT PRIMARY KEY, mission TEXT NOT NULL, cycle TEXT NOT NULL, theme INTEGER NOT NULL, title TEXT NOT NULL, arrived INTEGER NOT NULL, total INTEGER NOT NULL, star INTEGER NOT NULL, UNIQUE(mission,cycle))"
+      }
+    ],
+    [
+      {
+        "sql": "CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)"
+      }
+    ]
+  ]
+}

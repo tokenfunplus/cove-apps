@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liftoff</title>
+  <link rel="stylesheet" href="cove-controls.css">
+  <script defer src="cove-controls.js"></script>
+  <script src="/cove-sdk.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="station.css">
+  <link rel="stylesheet" href="instruments.css">
+  <link rel="preload" as="image" href="art/museum.webp" fetchpriority="low">
+  <link rel="preload" as="image" href="art/worlds.webp" fetchpriority="low">
+  <link rel="stylesheet" href="flight.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main id="app" inert>
+    <h1 class="sr">Liftoff</h1>
+    <div id="panelTools"><button id="fastNew">+ New date</button><button id="fastAgenda">Checklist</button><button id="fastImport">Import</button></div>
+    <div class="cabinet">
+      <section class="port" aria-label="Launchpad">
+        <button id="launch" title="Launch a test flight" aria-label="Launch a test flight">
+          <canvas width="814" height="998"></canvas>
+          <span id="cheer" hidden></span>
+        </button>
+      </section>
+      <section class="board" aria-label="Mission controls">
+        <button id="prev" aria-label="Previous mission" title="Previous mission"></button>
+        <button id="title" title="Open flight log"><span id="badge"></span><bdi id="name">Liftoff</bdi></button>
+        <button id="next" aria-label="Next mission" title="Next mission"></button>
+        <button id="drums" title="Show date and mission details">
+          <span class="drum"></span><span class="drum"></span><span class="drum"></span>
+        </button>
+        <button id="knob" aria-label="Change display mode" title="Turn to change the display"></button>
+        <div id="lamps" role="group" aria-label="Display mode">
+          <button aria-label="Countdown" title="Countdown"></button>
+          <button aria-label="Total hours" title="Total hours"></button>
+          <button aria-label="Target date" title="Target date"></button>
+        </div>
+        <button id="edit" aria-label="Edit mission" title="Edit mission"></button>
+        <button id="ignite">Set date</button>
+        <button id="favorite" aria-label="Favorite" title="Favorite"></button>
+      </section>
+    </div>
+    <div id="station" tabindex="-1" role="region" hidden>
+      <section id="control" class="stationView" aria-label="Mission control" hidden>
+        <div class="radar">
+          <div class="sweep"></div><div class="track"></div>
+          <div class="radarCount"><span>READY</span><strong id="ratio"></strong><span id="radarState"></span></div>
+          <div id="points"></div>
+        </div>
+        <div class="telemetry">
+          <select id="missionPicker" aria-label="Choose mission"></select>
+          <div class="signal"><span id="stepNumber"></span><span id="stepDate"></span></div>
+          <div id="stepText" role="status" dir="auto"></div>
+          <div class="signal bottom"><button id="stepState"></button><button id="controlPlan">Edit plan ↗</button></div>
+        </div>
+        <div class="bank">
+          <button id="backStep" class="key" aria-label="Previous step">◀</button>
+          <button id="flip" class="key hot">Complete step</button>
+          <button id="forwardStep" class="key" aria-label="Next step">▶</button>
+        </div>
+      </section>
+      <section id="museum" class="stationView" aria-label="Planet museum" hidden>
+        <div class="starTitle"><span>THE LIFTOFF PLANETARIUM</span><h2 id="sectorTitle"></h2></div>
+        <div id="chart">
+          <svg viewBox="0 0 1200 450" preserveAspectRatio="none" aria-hidden="true"><path d="M0 188 C 164 -20 276 119 442 172 S 818 395 1210 92"/></svg>
+          <div id="planetKeys"></div>
+        </div>
+        <div id="sectors" role="group" aria-label="Sky sector"></div>
+        <div class="carved">
+          <button class="engraved" id="sectorLeft" aria-label="Previous sector">◀</button>
+          <button class="engraved" id="albumOpen"></button>
+          <button class="engraved" id="sectorRight" aria-label="Next sector">▶</button>
+        </div>
+      </section>
+      <section id="guide" class="stationView spread" aria-label="Planet field guide" hidden>
+        <div class="postcardCover">
+          <div class="terrain" id="travelArt"></div>
+          <div class="posterTitle"><span id="travelTheme"></span><h2 id="travelName"></h2><p id="travelPlace"></p></div>
+        </div>
+        <div class="journal">
+          <div id="guideHead"><span id="catalogNo"></span><i id="globe" class="planet"></i></div>
+          <p id="lore"></p>
+          <hr>
+          <small>TRY THIS ON EARTH</small>
+          <h3 id="tripTitle"></h3>
+          <p id="tripIdea"></p>
+          <details id="tripSteps"><summary>Four steps · one week</summary><ol></ol></details>
+          <button id="bookTrip" class="key hot">Plan this adventure</button>
+          <footer><button id="prevWorld" class="key" aria-label="Previous world">◀</button>
+          <button id="mapBack">All worlds</button><button id="nextWorld" class="key" aria-label="Next world">▶</button></footer>
+        </div>
+      </section>
+      <section id="touchdown" class="stationView" aria-label="Landing" hidden>
+        <div id="landscape" class="terrain"></div>
+        <div id="arrival"><small>PLAN COMPLETE</small><h2 id="portOfCall"></h2><span id="arrivedAt"></span></div>
+        <div id="seal"></div>
+        <div id="landingActions"><button id="landBack" class="key">Mission control</button><button id="openStamp" class="key hot">View stamp</button></div>
+      </section>
+      <section id="album" class="stationView" aria-label="Stamp collection" hidden>
+        <div class="collectionHead">
+          <h2>Space mail</h2>
+          <div class="collectionTabs"><button id="allStamps">All stamps</button><button id="starred">Favorites</button></div>
+        </div>
+        <div id="stamps"></div>
+        <div class="albumFoot"><button id="albumLeft" class="key" aria-label="Previous page">◀</button><button id="atlasBack">Planet museum</button><button id="albumRight" class="key" aria-label="Next page">▶</button></div>
+      </section>
+      <section id="stampDetail" class="stationView spread" aria-label="Commemorative stamp" hidden>
+        <div class="stampDesk"><div id="keepsake"></div></div>
+        <div class="journal">
+          <small id="stampType"></small>
+          <h2 id="stampPlace"></h2>
+          <h3 id="stampName" dir="auto"></h3>
+          <p id="stampFacts"></p><hr>
+          <small>MISSION MEMORY</small>
+          <p id="stampMemo" dir="auto"></p>
+          <div class="stampButtons"><button id="starStamp" class="key">Favorite</button><button id="recordMemory" class="key hot">Add memory</button></div>
+          <button id="stampPrint" hidden>Save illustrated stamp · PNG ↓</button>
+          <footer><button id="albumBack">← Space mail</button><button id="visitAgain">Field guide →</button></footer>
+        </div>
+      </section>
+    </div>
+    <div class="strip">
+      <span id="stationName" hidden></span>
+      <button id="details" title="Mission details">
+        <span class="tag" id="state">T−</span>
+        <span id="when"></span>
+      </button>
+      <button id="language" data-action="toggle-language" lang="en">English</button>
+      <nav aria-label="Flight deck">
+        <button id="goPad" hidden>← Launchpad</button>
+        <button id="goControl"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><circle cx="10" cy="10" r="4"/><path d="M10 10l7-7"/></svg>Mission control</button>
+        <button id="goMuseum"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5"/><ellipse cx="10" cy="10" rx="10" ry="2.5" transform="rotate(-25 10 10)"/></svg>Museum</button>
+        <button id="new"><svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg>New</button>
+        <button id="log"><svg viewBox="0 0 20 20"><path d="M4 2.5h12v15H4a2 2 0 0 1 0-4h12M2 15.5v-11a2 2 0 0 1 2-2M6 6h6M6 9h4"/></svg>Flight log</button>
+        <button id="share"><svg viewBox="0 0 20 20"><path d="M10 12V2m-4 4 4-4 4 4M6 8H3v10h14V8h-3"/></svg>Share</button>
+      </nav>
+    </div>
+    <button id="incoming" hidden>Review from Chat</button>
+    <button id="mail" hidden>Review dates</button>
+    <button id="replyPlan" hidden>Review plan</button>
+  </main>
+  <p role="status" id="message">Opening Liftoff…</p>
+  <dialog id="sheet" aria-labelledby="heading">
+    <header>
+      <div class="wordmark" aria-hidden="true">Liftoff<span>✦</span></div>
+      <div class="plaque"><span class="serial" id="serial"></span><h2 id="heading"></h2></div>
+      <div class="grille" aria-hidden="true"></div>
+      <span class="beacon" aria-hidden="true"></span>
+      <button id="close" aria-label="Close">×</button>
+    </header>
+    <section id="editor" hidden>
+      <div id="missionForm">
+        <div id="source" hidden>
+          <label>From Chat<select id="choices" aria-label="Suggested event"></select></label>
+          <p id="quote" dir="auto"></p>
+          <small id="hint"></small>
+        </div>
+        <aside id="seed" hidden>Your checklist opens in Mission control after saving. Dates and steps are editable.</aside>
+        <section class="themeBay" aria-label="Mission theme selector">
+          <div class="viewPort" id="themeScene">
+            <span class="flightCode" id="themeCode"></span>
+            <strong id="worldTitle"></strong>
+            <span id="worldSubtitle"></span>
+          </div>
+          <div class="engraving"><span>Mission theme</span><i></i><span>01 — 12</span></div>
+          <div class="themes" id="themes" role="group" aria-label="Mission themes"></div>
+        </section>
+        <section class="timeBay" aria-label="Target and clock">
+          <label>Mission name<input id="titleInput" required maxlength="80" autocomplete="off" dir="auto" placeholder="A day to remember"></label>
+          <div class="clockRack">
+            <div class="pair">
+              <label>Date<input type="date" id="date" min="1000-01-01" max="9999-12-31" required></label>
+              <label>Time<input type="time" id="time" required></label>
+            </div>
+            <div class="jog">
+              <button id="dayBack" aria-label="Previous day">−1 d</button>
+              <button id="dayNext" aria-label="Next day">+1 d</button>
+              <button id="weekNext" aria-label="Next week">+7 d</button>
+              <button id="timePrev" aria-label="Subtract 15 minutes">−15 m</button>
+              <button id="timeNext" aria-label="Add 15 minutes">+15 m</button>
+            </div>
+          </div>
+          <div class="zoneControls">
+            <label>Time zone<select id="zone" required></select></label>
+            <button id="findZone" aria-expanded="false" aria-controls="zoneSearch">Find city</button>
+          </div>
+          <label class="check" id="keepLine"><input type="checkbox" id="keepInstant"> Keep the same instant when changing zones</label>
+          <small id="zoneHint">Changes keep the local clock time by default. For yearly flights, conversion applies to the first date.</small>
+          <div id="zoneSearch" hidden>
+            <label>City or region<input type="search" id="city" autocomplete="off" placeholder="Try Tokyo or New York"></label>
+            <div id="matches"></div>
+            <small id="zoneHelp"></small>
+          </div>
+          <label id="fold" hidden>Repeated time<select id="later"></select></label>
+          <div class="repeatBar">
+            <label class="check"><input id="yearly" type="checkbox"> Repeat every year</label>
+            <button id="undoTime" disabled>↶ Undo</button>
+          </div>
+          <div class="readout"><p id="forecast" role="status"></p><small id="comparison"></small><button id="fixTime" hidden>Use next valid time</button></div>
+          <label class="notes">Private log<textarea rows="2" id="note" dir="auto" maxlength="1200"></textarea></label>
+        </section>
+        <div class="bar dock">
+          <button type="button" id="archive">Archive</button>
+          <div class="deckID" aria-hidden="true"><i></i> FL–06 <i></i></div>
+          <button class="primary" id="save">Save mission</button>
+        </div>
+      </div>
+    </section>
+    <section id="history" hidden>
+      <div class="tabs" id="tabs">
+        <button>All</button><button>Favorites</button><button>Past</button><button>Archive</button><button>Samples</button><button id="checkTab">Checklist</button>
+      </div>
+      <div class="registry"><div class="regCount"><strong id="logCount">00</strong><span>Flights</span></div><input type="search" id="search" placeholder="Find a mission" aria-label="Find a mission" dir="auto"></div>
+      <div id="rows"></div>
+      <div class="bar dock"><button id="import">Import dates</button><button id="create" class="primary">+ New mission</button></div>
+    </section>
+    <section id="info" hidden>
+      <div class="ticket" id="briefScreen">
+        <span class="stamp" id="stamp"></span>
+        <h3 id="subject" dir="auto"></h3>
+        <strong id="counter"></strong>
+        <p id="itinerary"></p>
+        <span id="origin"></span>
+      </div>
+      <p class="runNote">The countdown runs while Liftoff is open. Export to your calendar for reminders.</p>
+      <button id="toPlan">Launch plan &amp; memories →</button>
+      <p id="memo" dir="auto"></p>
+      <aside id="idea"></aside>
+      <div class="bar"><button id="amend">Edit</button><button id="flight" class="primary">Test flight</button></div>
+    </section>
+    <section id="sharing" hidden>
+      <div class="photoSlot"><canvas id="postcard" width="1440" height="800" aria-label="Countdown postcard"></canvas>
+      <button id="png" hidden>Download postcard</button></div>
+      <div class="sender">
+      <label>Countdown preview<textarea id="draft" rows="4" maxlength="2500" dir="auto"></textarea></label>
+      <div class="bar"><button id="review">Review records</button><button id="append" class="primary">Add to draft</button></div>
+      <small id="shareHint"></small>
+      </div>
+      <div id="file">
+        <h3>Calendar ticket</h3>
+        <p id="calendarInfo"></p>
+        <button id="export">Download .ics.txt</button>
+      </div>
+    </section>
+    <section id="planner" hidden>
+      <p id="planLoading">Loading plan…</p>
+      <div id="planBody">
+        <div class="taskBay">
+        <select id="cycle" aria-label="Plan date"></select>
+        <div class="ticket dashboard">
+          <h3 dir="auto" id="planName"></h3>
+          <small id="planWhen"></small>
+          <div class="meter"><progress id="planProgress" value="0" max="6"></progress><b id="planCount"></b></div>
+          <div id="lampline" aria-hidden="true"></div>
+          <p id="focus"></p>
+        </div>
+        <small id="planStatus" role="status"></small>
+        <section id="routePreview" hidden aria-label="Route preview">
+          <div class="engraving">Route preview<i></i><span id="routeIndex"></span></div>
+          <div class="routeDial">
+            <button id="prevRoute" aria-label="Previous route">◀</button>
+            <strong id="routeName" aria-live="polite"></strong>
+            <button id="nextRoute" aria-label="Next route">▶</button>
+          </div>
+          <ol id="routeList"></ol>
+          <button id="adoptRoute">Customize these steps</button>
+        </section>
+        <div id="planItems"></div>
+        <button id="undoStep" hidden>↶ Restore removed step</button>
+        <div id="editActions" class="bar">
+          <button id="addStep">+ Step</button>
+          <button id="cancelPlan">Cancel</button>
+          <button class="primary" id="savePlan">Save plan</button>
+        </div>
+        <div class="bar">
+          <button id="editPlan">Edit steps</button>
+          <button id="checklistDraft">Continue in Chat</button>
+          <button id="saveSample" class="primary">Save this mission</button>
+        </div>
+        </div>
+        <div class="operations">
+        <div id="reviewDraft" hidden>
+          <label>Editable prompt<textarea id="planChat" rows="6" maxlength="3900" dir="auto"></textarea></label>
+          <small>Only this text goes to your draft. Choose Liftoff under the Chat answer to review revised steps here.</small>
+          <button id="sendPlan" class="primary">Add to Chat draft</button>
+        </div>
+        <div id="aiWrap">
+          <details id="aiBox">
+            <summary>Plan with Cove AI</summary>
+            <small id="aiScope"></small>
+            <label>Goal and constraints<textarea id="aiGoal" dir="auto" rows="3" maxlength="480" placeholder="A quiet picnic for two, indoors if it rains. Budget $40."></textarea></label>
+            <label class="check" id="engine"><input type="checkbox" id="localOnly" checked> On-device model only</label>
+            <small id="modelLabel"></small>
+            <div class="bar"><button class="primary" id="generate">Generate plan</button><button id="stopAI" hidden>Cancel</button></div>
+            <small role="status" id="aiStatus"></small>
+          </details>
+        </div>
+        <details id="pickRoute">
+          <summary id="newRoute">Choose a route</summary>
+          <div id="routes">
+            <button data-route="full">Full countdown<small>Six steps from planning to launch</small></button>
+            <button data-route="surprise">A little surprise<small>Four steps with a personal twist</small></button>
+            <button data-route="short">Essentials<small>Just three actions</small></button>
+            <button id="blank">Build my own<small>Start with a blank step</small></button>
+          </div>
+          <button id="usePrevious">Reuse last plan</button>
+          <small>Dates are local to the mission. New routes replace steps only when you save.</small>
+        </details>
+        <button id="consoleLink" hidden>Track in Mission control →</button>
+        <div id="keep">
+          <h3>Mission memory</h3>
+          <small id="stampDate"></small>
+          <textarea id="memory" aria-label="Private memory" dir="auto" maxlength="800" rows="3"></textarea>
+          <div class="bar"><button id="stampFlight">Celebrate</button><button id="stampMemory" class="primary">Save memory</button></div>
+          <small>Private to this copy. Kept separately for each occurrence.</small>
+        </div>
+        </div>
+      </div>
+    </section>
+    <section id="reply" hidden>
+      <div class="radioWindow"><b>Incoming plan</b></div>
+      <label>Apply to<select id="chatTarget"></select></label>
+      <aside id="chatSteps"></aside>
+      <small id="replyHint"></small>
+      <div class="bar"><button id="dismissPlan">Dismiss</button><button id="applyReply" class="primary">Edit steps</button></div>
+    </section>
+    <section id="paste" hidden>
+      <div class="radioWindow"><b>Signal receiver</b></div>
+      <p>Paste a schedule, one event per line. Include a year, local time and time zone if known.</p>
+      <button id="setup" hidden>Connect Ask Cove</button>
+      <label>Event list<textarea id="pasted" rows="7" maxlength="12000" dir="auto" placeholder="2030-05-19 09:00 Asia/Tokyo · Race day"></textarea></label>
+      <div class="bar"><button id="exampleDates">Try a schedule</button><button id="parse" class="primary">Review dates</button></div>
+    </section>
+    <section id="batch" hidden>
+      <div class="batchSource">
+      <div class="radioWindow"><b id="countDates"></b></div>
+      <details id="snippet"><summary id="domain"></summary><p id="raw" dir="auto"></p></details>
+      <small>Only checked events are saved. Expand a row to correct a name, date or local time. Up to 32 per import.</small>
+      <details id="corrections">
+        <summary>Adjust selected dates</summary>
+        <label>Set wall-clock zone<select id="bulkZone"></select></label>
+        <label>Fill missing times<input id="bulkTime" type="time"></label>
+        <div class="bar"><button id="applyZone">Apply to selected</button></div>
+      </details>
+      <div class="bar" id="selectKeys"><button id="selectPage">Select page</button><button id="selectNone">Clear selection</button></div>
+      </div>
+      <div class="eventList">
+      <p id="duplicates" role="status" class="readout" hidden>New matches were unchecked. Select them again only if you want another copy.</p>
+      <div id="batchRows"></div>
+      <div class="bar" id="pagination"><button id="earlier">Back</button><span id="batchIndex"></span><button id="more">More</button></div>
+      <label class="check"><input type="checkbox" id="verified"> I checked dates, times and zones.</label>
+      </div>
+      <div class="bar dock"><button id="decline">Dismiss</button><button id="commitList" class="primary">Save selected</button></div>
+    </section>
+    <section id="decision" hidden>
+      <div class="interlock"><i aria-hidden="true"></i><p id="question"></p></div>
+      <div class="bar"><button id="cancel">Cancel</button><button id="accept" class="primary">Confirm</button></div>
+    </section>
+    <p id="alert" role="alert" hidden></p>
+  </dialog>
+</body>
+</html>

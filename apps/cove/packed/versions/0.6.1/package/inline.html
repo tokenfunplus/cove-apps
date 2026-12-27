@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saved packing list</title>
+  <link rel="stylesheet" href="cove-controls.css">
+  <script defer src="cove-controls.js"></script>
+  <link rel="stylesheet" href="inline.css">
+  <link rel="stylesheet" href="ticket.css">
+  <script src="/cove-sdk.js"></script>
+  <script type="module" src="inline.js"></script>
+</head>
+<body>
+  <main>
+    <div class="top"><button type="button" data-action="toggle-language">English</button><b>Trial kit</b></div>
+    <div id="head"><select id="kits" aria-label="Saved trips"></select><strong id="total"></strong></div>
+    <section id="items"></section>
+    <nav hidden><button id="prev" aria-label="Previous items">‹</button><span id="page"></span><button id="next" aria-label="Next items">›</button></nav>
+    <p id="note" role="status">Opening saved list…</p>
+    <footer><button id="reset" hidden>Reset</button><button id="continue" hidden>Review in panel</button></footer>
+  </main>
+</body>
+</html>

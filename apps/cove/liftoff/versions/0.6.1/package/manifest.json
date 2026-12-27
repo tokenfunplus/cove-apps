@@ -1,0 +1,76 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "liftoff",
+  "name": "Liftoff",
+  "version": "0.6.1",
+  "description": "Count down to special dates, review events from Chat or a browser selection, and prepare with a checklist. Launch completed plans to collect illustrated stamps.",
+  "min_host_version": "0.1.0-beta.26",
+  "icon": "icon.png",
+  "entry": "index.html",
+  "capabilities": [
+    "chat.attach",
+    "files.save",
+    "ai.generate"
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "accepts": [
+      "text/plain"
+    ],
+    "suggestFor": [
+      "Turn these dates into anniversary countdowns.",
+      "为纪念日安排准备清单，按倒数天数拆分步骤。",
+      "記念日までのカウントダウンと準備計画を作って。",
+      "이 날짜로 기념일 카운트다운과 준비 목록을 만들어 줘."
+    ]
+  },
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "missions.list",
+    "fields": [
+      {
+        "name": "title",
+        "description": "Name of the occasion."
+      },
+      {
+        "name": "target",
+        "description": "Occurrence in its named time zone, with the UTC instant."
+      },
+      {
+        "name": "countdown",
+        "description": "Remaining or elapsed time when the record was reviewed."
+      }
+    ]
+  },
+  "actions": [
+    {
+      "name": "missions.list",
+      "description": "Review saved anniversary countdowns and milestones, without private log entries.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "search": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Filter by title."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "Page of 24 recent records."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  ],
+  "accepts": [
+    {
+      "type": "cove.browser-selection/1"
+    }
+  ]
+}

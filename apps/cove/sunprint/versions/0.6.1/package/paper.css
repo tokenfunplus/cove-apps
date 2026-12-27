@@ -1,0 +1,189 @@
+:root{color-scheme:light;--accent:#774822;--desk-edge:#674126;--night:transparent}
+:root[data-cove-theme=dark]{color-scheme:dark;--night:#39211933;--desk-edge:#2b190d}
+:root:lang(zh){--serif:"Baskerville","Iowan Old Style","Songti SC","STSong","Noto Serif CJK SC",serif}
+:root:lang(zh) #imprint,:root:lang(zh) .engraved,:root:lang(zh) #box .kicker{letter-spacing:.12em;font-size:.76em}
+:root:lang(zh) #box p{line-height:1.51}
+:root:lang(zh) #scene .field-clue{line-height:1.48}
+:root:lang(zh) #inspector h2{font-size:1.31em}
+#language{font:500 clamp(13px,1.15cqw,19px)/1.25 var(--serif);color:#603916;padding:.56em .9em;min-height:32px;background:url(assets/label.png) center/100% 100%;filter:drop-shadow(-2px 3px 3px #47281666);white-space:nowrap}
+header{gap:.35em}
+header nav{gap:.09em;flex-shrink:0}
+header h1{min-width:15%;flex-shrink:2}
+#quick{background:url(assets/label.png) center/100% 100%;color:var(--ink);font:500 15px/1 var(--serif)!important;box-shadow:none!important;filter:drop-shadow(-1px 3px 2px #45230888)}
+#quick:before{content:"✳";color:var(--accent)}
+#deliveries #incoming,#deliveries #web{background:url(assets/indigo.png) center/100% 100%!important;font:500 16px/1.2 var(--serif);box-shadow:none;filter:drop-shadow(-1px 3px 2px #45230888)}
+#studio .places{flex-shrink:0}
+#box .paper-choice,#inspector .paper-choice{font:500 1em/1.3 var(--serif);color:var(--ink);width:100%;display:flex;align-items:center;justify-content:space-between;gap:.5em;margin:.31em 0 .58em;min-height:42px;text-align:left;line-break:auto;overflow-wrap:anywhere;padding:.46em .7em;border:0;border-radius:0;background:linear-gradient(#fff8eccc,#fff3d7b0),url(assets/cotton.jpg);box-shadow:-2px 3px 4px #48271133,inset 0 -1px #ac7d518f;filter:none}
+#box .paper-choice:after,#inspector .paper-choice:after{content:"";width:.48em;height:.48em;flex:none;rotate:45deg;transform:translate(-.15em,-.15em);border:solid var(--accent);border-width:0 1.5px 1.5px 0}
+.paper-list{position:fixed;z-index:100;overflow:auto;overscroll-behavior:contain;padding:.27em;background:linear-gradient(#fff9e58a,#f6e1bf66),url(assets/cotton.jpg);font:500 clamp(16px,1.65vw,20px)/1.28 var(--serif);color:var(--ink);border:3px double #94673596;box-shadow:-4px 7px 17px #33180775;scrollbar-width:thin;scrollbar-color:#885f34 #f6e5ca}
+.paper-list [role=option]{display:flex;gap:.42em;align-items:center;cursor:pointer;min-height:42px;padding:.44em .6em .44em .32em;overflow-wrap:anywhere}
+.paper-list [role=option]:before{content:"";display:block;min-width:.94em;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1px #986e447a}
+.paper-list [aria-selected=true]:before{background:url(assets/brass.png) center/contain no-repeat;filter:drop-shadow(-1px 2px 1px #46230399)}
+.paper-list .pointed{outline:1px solid #ac8455;outline-offset:-1px;background:url(assets/pigment.jpg) center/cover;color:#fff6de}
+#box .gifts{display:flex;align-items:center;gap:1em;flex-wrap:wrap;margin-block:-.12em .92em}
+#box .gifts button{background:none;padding:0;font:italic 1em var(--serif);border:0;line-height:1.15;min-height:31px;color:var(--accent);text-decoration:underline;text-underline-offset:.22em;text-decoration-color:#ac8455a3}
+#box .gifts button:first-child:before{content:"✳";font-size:.9em}
+#studio header button,#box #content button,#scene button,#studio #inspector button{transform:none!important}
+#box #content button:active,#scene button:active,#studio button:active{filter:brightness(.94)}
+#studio :focus-visible,#scene :focus-visible,#box #content :focus-visible{outline:3px solid #96611b;outline-offset:2px;box-shadow:0 0 0 2px #fff1cf}
+#box #content button[aria-pressed=true]:focus-visible,#scene button[aria-pressed=true]:focus-visible{outline:3px double #936224}
+#studio #other:focus-visible{box-shadow:none;outline:none}
+#studio #other:focus-visible .switch{outline:3px double #936224}
+:root[data-cove-theme=dark] #studio,:root[data-cove-theme=dark] #scene{background-blend-mode:multiply;background-color:#d8bf9f;box-shadow:inset 0 0 9cqw #240f046a}
+:root[data-cove-theme=dark] #folio:before{filter:sepia(.13) brightness(.89)}
+:root[data-cove-theme=dark] #box::backdrop{background:color-mix(in srgb,var(--cove-bg,#231b17) 61%,transparent)}
+:root[data-cove-theme=dark] .paper-list{background-color:#372815;background-blend-mode:multiply;color:#ffedce;border-color:#c6a66b}
+:root[data-cove-theme=dark] .paper-list [role=option]:before{box-shadow:inset 0 0 0 1px #d9be9299}
+:root[data-cove-theme=dark] #studio nav{background:#ffeed0a0;box-shadow:0 0 10px 4px #ffeed0a0}
+:root[data-cove-theme=dark] #box input::placeholder,:root[data-cove-theme=dark] textarea::placeholder{color:#735b43}
+:root[data-cove-theme=dark] input,:root[data-cove-theme=dark] textarea{color-scheme:light}
+#box .archive-grid h3,#box .work-slip, #box .row button{overflow-wrap:anywhere;min-width:0;max-width:100%}
+@media(min-width:770px) and (max-width:1040px){
+ header nav{font-size:1.75cqw}
+ header .places button,header #book{font-size:1.68cqw}
+ #language{font-size:1.51cqw}
+}
+@media(max-width:769px){
+ header{display:grid;grid-template-columns:1fr auto;gap:.34em;padding:.45em .55em 0}
+ header h1{width:min(48cqw,180px)}
+ header #language{min-height:36px;min-width:78px;font-size:14px;justify-self:end}
+ header nav,header .places{grid-column:1/-1;justify-content:space-between;width:100%}
+ #studio .places button{flex:1;font-size:clamp(14px,4.1cqw,18px)}
+ #studio nav{font-size:clamp(15px,4.7cqw,20px)}
+ #studio #help{margin-left:.16em}
+ :root:lang(zh) #studio nav{font-size:clamp(14px,4.1cqw,18px)}
+ #studio #format{max-width:none}
+ #studio #paperName{white-space:normal}
+ #studio:has(#deliveries button:not([hidden])){padding-top:0}
+ #deliveries{position:relative;inset:auto;width:100%;padding:.4em;order:1}
+ header{order:0}
+ #plate,#controls,#inspector{order:2}
+ #box .paper-choice{font-size:17px}
+ #box .gifts{gap:.6em}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* Keep printing controls beside the paper choice on landscape desks. */
+@media(min-width:870px){
+ #box .set-stock{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:1.1em}
+ #box .set-stock .engraved{grid-column:1}
+ #box .set-stock .paper-choice{grid-column:1;margin:0}
+ #box .set-stock .row{grid-column:2;grid-row:2;margin:0}
+}
+@media(min-width:870px) and (max-height:810px){
+ #box:is([data-desk=set],[data-desk=lettering]){font-size:17px}
+ #box:is([data-desk=set],[data-desk=lettering]) #folio{padding-block:56px 65px}
+ #box:is([data-desk=set],[data-desk=lettering]) .lid{margin-bottom:.56em}
+ #box:is([data-desk=set],[data-desk=lettering]) #heading{font-size:37px}
+ #box:is([data-desk=set],[data-desk=lettering]) .row button{font-size:17px;padding:.54em .62em}
+ #box:is([data-desk=set],[data-desk=lettering]) .row{gap:.38em;margin:.34em 0}
+ #box:is([data-desk=set],[data-desk=lettering]) .engraved{margin:.36em 0;font-size:.75em}
+ #box[data-desk=lettering] .bank,#box[data-desk=lettering] .gifts{margin-bottom:.59em}
+ #box[data-desk=set] .set-preview canvas{max-height:285px}
+ #box[data-desk=set] .slot-tools{display:grid;grid-template-columns:auto auto;column-gap:.6em;align-items:center}
+ #box[data-desk=set] .slot-tools>*{grid-column:1/-1}
+ #box[data-desk=set] .slot-tools .paper-choice{grid-column:1;margin:.23em 0}
+ #box[data-desk=set] .slot-tools .paper-choice+.row{grid-column:2;margin:0}
+ #box[data-desk=set] .slot-tools textarea{margin-bottom:.26em}
+ #box[data-desk=set] #content>p:last-child{margin:.45em 0 0;font-size:.93em}
+}
+#box[data-desk=set] #ornament{right:3.3%;width:8%}
+@media(min-width:870px) and (max-height:810px){
+ #box[data-desk=set] .set-preview canvas{max-height:255px}
+ #box[data-desk=set] #folio{padding-bottom:58px}
+}
+
+/* Anchor the label to the wordmark regardless of translated tool widths. */
+header #language{width:6em;flex:none}
+@media(min-width:770px){
+ header{justify-content:flex-start}
+ header h1{flex:none}
+ header #language{margin-inline:1.76cqw}
+ header nav{margin-inline-start:auto}
+}
+
+#box .walk-list>.engraved{grid-column:1/-1}
+#scene .toners{display:grid;grid-template-columns:repeat(4,1fr);gap:.5em .74em}
+#scene .toners button{min-width:0;width:2.15em}
+@media(min-width:770px){
+ #scene[data-step=dry] .wash-ticket{top:17%}
+}
+header #language{padding:.4em .45em;width:6.35em;min-height:34px}
+:root:is(:lang(ko),:lang(ja)) #studio nav{font-size:clamp(12px,1.44cqw,24px)}
+:root:is(:lang(ko),:lang(ja)) #studio .places button{font-size:clamp(12px,1.45cqw,24px)}
+:root:is(:lang(ko),:lang(ja)) #scene .field-clue{line-height:1.4}
+@media(max-width:769px){
+ :root:is(:lang(ko),:lang(ja)) #studio nav{font-size:clamp(13px,4.18cqw,19px)}
+ :root:is(:lang(ko),:lang(ja)) #studio .places button{font-size:clamp(13px,4cqw,17px)}
+ #scene .toners button{width:2.4em}
+}
+
+/* The plant index and proof cards share the paper, clips and ink of the press. */
+#box .plant-bar,#box .mix-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:.55em}
+#box .plant-bar.album-controls{grid-template-columns:1.18fr 1fr 1fr}
+#box #content :is(.mix-tools,.plant-bar) :is(input,.paper-choice){margin:0;font-size:.96em;min-width:0;height:100%}
+#box .plant-bar{margin-block:.75em .4em}
+#box .plant-line{display:flex;justify-content:space-between;gap:.68em;align-items:center;flex-wrap:wrap;margin:.5em 0 1em}
+#box .plant-line .bank{flex:auto;max-width:20em;margin:0}
+#box .tally{font:italic 1.1em var(--serif);color:#744625;white-space:nowrap}
+#box .plant-line>button{font:1em var(--serif);text-decoration:underline;background:none;border:none;color:#734927}
+#box .grid.specimens{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:1.3em}
+#box .specimens button{min-height:0}
+#box .specimens>p{grid-column:1/-1}
+#box .specimens.impressions canvas{filter:drop-shadow(-1px 2px 1px #1f20284d)}
+#box .mix-tools{margin:.62em 0}
+#box .mix-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85em .67em}
+#box .mix-grid button{font:1em var(--serif);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:start;gap:.28em;background:linear-gradient(#fffefa73,#fffbea55),url(assets/cotton.jpg);border:0;box-shadow:-2px 4px 5px #59382356;padding:.45em}
+#box .mix-grid button:nth-child(odd){rotate:-1deg}
+#box .mix-grid button[aria-pressed=true]{outline:2px solid #9c662b;outline-offset:1px}
+#box .mix-grid button[aria-pressed=true] span{background:url(assets/indigo.png) center/100% 100%;color:white;width:100%;padding:.24em .1em}
+#box .mix-grid canvas{width:100%;height:clamp(94px,14svh,161px);object-fit:contain}
+#box .mix-grid span{text-align:center}
+#box .mix-grid small{margin-top:auto}
+#box[data-desk=recipes] .plate-mat{min-height:0}
+#box[data-desk=recipes] .proof canvas{max-height:32svh}
+#box[data-desk=recipes] .board .row{justify-content:center}
+#box .bank.mix-pages{margin:.7em 0 1em}
+#box .collection-switch{display:grid;grid-template-columns:repeat(2,1fr);margin-top:1em}
+#box .slot-tools .mix-tools{gap:.42em;grid-template-columns:1.3fr 1fr}
+#box .slot-tools .mix-tools .paper-choice{grid-column:auto}
+#box .slot-tools .mix-tools+.row{margin:.22em 0}
+#box .slot-tools .mix-tools+.row button{font-size:.9em}
+#box .plan-controls .mix-tools{margin:.68em 0 .94em}
+#box .recipe-grid button{min-width:0}
+#box .recipe-grid strong{overflow-wrap:anywhere}
+#box .book-tabs button{white-space:normal;min-width:0}
+#box .plan-controls .paper-choice{min-width:0}
+#box .grid.specimens button{overflow-wrap:anywhere}
+#box .slot-tools .mix-tools{margin:.22em 0}
+@media(min-width:870px) and (max-height:810px){
+ #box[data-desk=set] .slot-tools{display:block}
+ #box[data-desk=set] .slot-tools .mix-tools .paper-choice{margin:0}
+ #box[data-desk=set] .slot-tools .mix-tools+.row button{min-height:34px}
+ #box[data-desk=set] .slot-tools textarea{height:4em}
+ #box[data-desk=set] .slot-tools>.row button{font-size:16px}
+}
+@media(max-width:810px){
+ #box .grid.specimens{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #box .plant-bar.album-controls{grid-template-columns:1fr 1fr}
+ #box .plant-bar.album-controls input{grid-column:1/-1}
+ #box .grid.specimens button{padding:.55em .33em}
+}
+@media(max-width:579px){
+ #box .grid.specimens{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #box .plant-bar:not(.album-controls){grid-template-columns:1fr}
+ #box .plant-bar .paper-choice{width:100%}
+ #box .plant-line .bank{flex-basis:100%}
+ #box .plant-line .bank button{font-size:.95em}
+ #box .mix-tools,#box .slot-tools .mix-tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:.36em}
+ #box #content .mix-tools .paper-choice{padding:.47em .52em}
+ #box .plant-line{gap:.44em}
+ #box[data-desk=recipes] .spread{display:flex;flex-direction:column;gap:.2em}
+ #box[data-desk=recipes] .board,#box[data-desk=recipes] .work-slip{width:100%}
+ #box[data-desk=recipes] .work-slip>p{display:none}
+ #box[data-desk=recipes] .board{margin-top:.6em}
+ #box[data-desk=recipes] .proof canvas{max-height:24svh}
+ #box .mix-grid button{font-size:.97em}
+ #box .mix-grid canvas{height:99px}
+ #box .plan-controls .mix-tools .paper-choice{font-size:16px}
+}
