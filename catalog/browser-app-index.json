@@ -2246,6 +2246,47 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "signal-arcade",
+        "app": "dead-signal",
+        "version": "2.1.0",
+        "name": "Roarcast: Dead Signal",
+        "description": "Defend the last radio tower alone or in local co-op. Chain charged strikes, awaken ten hosts and choose your route through Nightline in this comic survival brawler.",
+        "min_host_version": "0.1.0-beta.30",
+        "entry": "index.html",
+        "icon": "badge.webp",
+        "capabilities": []
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.30",
+      "category": "Entertainment",
+      "artwork": "dead-signal",
+      "features": [
+        "Keep the last radio relay on air. Play solo or share a keyboard with a friend and defend each other.",
+        "Tune between six music stations that change the fight. Dash on the beat and release a charged strike.",
+        "Watch for incoming air strikes. Collect parts to repair the tower, build barricades or set up turrets.",
+        "Pick a route through six Nightline stops. Trade for supplies, rescue survivors and unlock new abilities for ten hosts.",
+        "Face 12 bosses in Last Stand, try the same daily challenge as other players or see how long you last in Endless.",
+        "Play offline in English, Simplified Chinese or Japanese. Link milestones across the three games to complete the Pier Nine comic."
+      ],
+      "sections": [
+        "Nightline",
+        "Last Stand",
+        "Quick Set",
+        "Daily Mix",
+        "Endless",
+        "Studio",
+        "Awaken",
+        "Bosses"
+      ],
+      "download_url": "/apps/signal-arcade/dead-signal/2.1.0.coveapp",
+      "digest": "73dd415e1ccb8becbd8ba5eb187e3fa40f9a1266ef6408f627a033ce7d7decf1",
+      "source_digest": "e01b6357265e1b342b484288f3cdc33b149033640dc4dd171bc88e75c67ff9bc",
+      "bytes": 4926568,
+      "package_blob_path": "mini-app-packages/signal-arcade/dead-signal/2.1.0/73dd415e1ccb8becbd8ba5eb187e3fa40f9a1266ef6408f627a033ce7d7decf1/2.1.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "cove",
         "app": "diff",
         "name": "Diff",
@@ -7350,6 +7391,49 @@
       "source_digest": "e2542bab4ce3ae6338e71d92a3304e204289f2eb31d7b968985b0b0cfc880feb",
       "bytes": 308863,
       "package_blob_path": "mini-app-packages/cove/marquee/1.1.1/2fcff83c889664faa398d8504e45fb4c9ec70f790d2a6dd39db31020f09ed5cb/1.1.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "signal-arcade",
+        "app": "midnight-diner",
+        "version": "2.1.0",
+        "name": "Roarcast: Midnight Diner",
+        "description": "Cook for 24 monsters at a neon izakaya. Juggle three stoves, invent a signature dish and face four seasonal rivals across 30 story nights.",
+        "min_host_version": "0.1.0-beta.30",
+        "entry": "index.html",
+        "icon": "badge.webp",
+        "capabilities": [
+          "speech.speak"
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.30",
+      "category": "Entertainment",
+      "artwork": "midnight-diner",
+      "features": [
+        "Keep an alley diner open for 30 nights. Get to know 24 monster guests and serve friends in pairs for extra tips.",
+        "Practice eight cooking games. Flip skewers, stack a burger, toss fried rice to the beat and scoop dumplings as they rise.",
+        "Run up to three stations at once in Hot Line. Slow down time or call a helper when the orders pile up.",
+        "Combine two ingredients and a finish in the Flavor Lab. Follow clues to uncover 12 secret recipes.",
+        "Train your crew, take on four seasonal rivals and compete in the daily Pier 9 Cup.",
+        "Play offline in English, Simplified Chinese or Japanese. Link milestones across the three games to complete the Pier Nine comic."
+      ],
+      "sections": [
+        "Night service",
+        "Practice",
+        "Hot Line",
+        "Flavor Lab",
+        "Cookbook",
+        "Pier 9 Cup",
+        "Staff",
+        "Diary"
+      ],
+      "download_url": "/apps/signal-arcade/midnight-diner/2.1.0.coveapp",
+      "digest": "943b16ff353abb66fff1970e48af37e50479f3de8e7c0414db78bf73ef54142c",
+      "source_digest": "35555bc9cd10560966739be36bec49aa8e092eb3d231ad9fd434291070a91ea1",
+      "bytes": 4970300,
+      "package_blob_path": "mini-app-packages/signal-arcade/midnight-diner/2.1.0/943b16ff353abb66fff1970e48af37e50479f3de8e7c0414db78bf73ef54142c/2.1.0.coveapp"
     },
     {
       "manifest": {
@@ -13544,6 +13628,48 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "signal-arcade",
+        "app": "smash-league",
+        "version": "2.1.0",
+        "name": "Roarcast: Smash League",
+        "description": "Sign monsters and climb three leagues. Parry hits, chain airborne moves, awaken your squad and smash through 16 arenas against a friend or the CPU.",
+        "min_host_version": "0.1.0-beta.30",
+        "entry": "index.html",
+        "icon": "badge.webp",
+        "capabilities": [
+          "speech.speak"
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.30",
+      "category": "Entertainment",
+      "artwork": "smash-league",
+      "features": [
+        "Pull back and let go. Bounce a monster off the walls, ignite fuel drums and chain up to three follow-up moves in midair.",
+        "Read your rival’s aim, then parry, dodge or store the impact for your next shot.",
+        "Sign a captain and win six matches in each of three leagues. Draft upgrades and discover eight fusions.",
+        "Visit 16 arenas on World Tour, hunt eight bosses or race the shot limit in Neon Relay.",
+        "Play against a friend on one device. Watch your best shot in slow motion or turn it into a three-panel comic.",
+        "Play offline in English, Simplified Chinese or Japanese. Link milestones across the three games to complete the Pier Nine comic."
+      ],
+      "sections": [
+        "Career",
+        "World Tour",
+        "Boss Hunt",
+        "Couch Clash",
+        "Neon Relay",
+        "Daily Break",
+        "Replay"
+      ],
+      "download_url": "/apps/signal-arcade/smash-league/2.1.0.coveapp",
+      "digest": "547e8ad74d70e81048e70dc70e530da95903beeb5b4f3c4ec5820bdfdf07b8f5",
+      "source_digest": "095c77f8b4a4483656aff6c8f9a2b8ccc89c74c759f712e59ec4de1a1952dc50",
+      "bytes": 7334796,
+      "package_blob_path": "mini-app-packages/signal-arcade/smash-league/2.1.0/547e8ad74d70e81048e70dc70e530da95903beeb5b4f3c4ec5820bdfdf07b8f5/2.1.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "personal",
         "app": "sora-yu",
         "name": "Sora Yu",
@@ -16184,6 +16310,16 @@
       "cove/hourwire": [
         "tasks-planning",
         "focus-time"
+      ],
+      "signal-arcade/dead-signal": [
+        "casual-games",
+        "strategy-games"
+      ],
+      "signal-arcade/midnight-diner": [
+        "casual-games"
+      ],
+      "signal-arcade/smash-league": [
+        "casual-games"
       ],
       "signal-arcade/riot-rush": [
         "casual-games"
