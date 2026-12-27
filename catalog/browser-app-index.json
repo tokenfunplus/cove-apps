@@ -11734,6 +11734,51 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "signal-arcade",
+        "app": "riot-rush",
+        "version": "3.0.0",
+        "name": "Roarcast: Riot Rush",
+        "description": "An arcade brawler with seven fighters, seven districts and a hidden cathedral. Parry bosses, combine nine status effects and chase SSS ranks solo or in local co-op.",
+        "min_host_version": "0.1.0-beta.30",
+        "entry": "index.html",
+        "icon": "badge.webp",
+        "capabilities": []
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.30",
+      "category": "Entertainment",
+      "artwork": "riot-rush",
+      "features": [
+        "Fight as seven heroes including Echo, a fox who shrinks foes with a sonic wave.",
+        "Master perfect parries, wall bounces, aerial juggles and guard breaks. Hard bosses answer repeated punches with a spin.",
+        "Test nine conditions in the Dojo. Switch targets between yourself and your sparring partner.",
+        "Complete the timed vault to reveal Silent Cathedral, a new side story with Mute Owl.",
+        "Build a run around bleeding attacks, explosions, healing or a support drone. Unlock individual finishers, relic weapons and Prism skins.",
+        "Earn D to SSS style grades. Compare local best scores by fighter, mode, party size and difficulty.",
+        "Play offline in English, Simplified Chinese or Japanese, solo or with a friend on one keyboard."
+      ],
+      "sections": [
+        "Fighter select",
+        "Campaign",
+        "Co-op",
+        "Armory",
+        "Dojo",
+        "Collection",
+        "Daily Run",
+        "Survival",
+        "Boss Rush",
+        "Records",
+        "Silent Cathedral"
+      ],
+      "download_url": "/apps/signal-arcade/riot-rush/3.0.0.coveapp",
+      "digest": "c2181d115093c8cb47aac5db64eec3d8c4d871cb8029c8aefe7e88c83d1a161d",
+      "source_digest": "6ff269a7c11850c205a8e7aa10c8747b1f6869213f8483a3b2df502427c4f1bd",
+      "bytes": 5464364,
+      "package_blob_path": "mini-app-packages/signal-arcade/riot-rush/3.0.0/c2181d115093c8cb47aac5db64eec3d8c4d871cb8029c8aefe7e88c83d1a161d/3.0.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "cove",
         "app": "ripple",
         "version": "1.1.0",

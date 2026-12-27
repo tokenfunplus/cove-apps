@@ -1,0 +1,133 @@
+@font-face{font-family:Blast;src:url("display.woff2") format("woff2");font-display:swap}
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b0920;color:white;font-family:Blast,Impact,sans-serif}
+body{background:radial-gradient(ellipse at center,#29205a 5%,#0c0a20 78%)}
+main{width:100%;height:100%;height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#screen{position:relative;width:min(100%,177.77778vh);aspect-ratio:16/9;flex:none;box-shadow:0 0 80px #050110}
+canvas,#targets,#status{position:absolute;inset:0;width:100%;height:100%;outline:none}
+#targets{pointer-events:none}
+#caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+button{appearance:none;border:none;cursor:pointer;font:inherit;color:inherit;outline:none}
+#targets button{position:absolute;pointer-events:auto;background:none;transform:skew(-6deg);border-radius:8px}
+#targets button:focus-visible{outline:3px solid white;outline-offset:1px}
+#status{display:grid;place-items:center;background:#120e2e;color:#ffda36;font-size:clamp(18px,3vw,42px)}
+[hidden]{display:none!important}
+:lang(zh) button,:lang(ja) button,html:lang(zh) body,html:lang(ja) body{
+  font-family:"Hiragino Sans","PingFang SC","Noto Sans CJK JP","Microsoft YaHei",sans-serif;
+  font-style:normal;font-weight:900
+}
+button{padding:0;white-space:nowrap}
+button:focus-visible,#targets button.current{outline:3px solid #fff;outline-offset:1px}
+#targets button.current{box-shadow:0 0 0 6px #170f36,0 0 28px #55eafa}
+#pocket,#pocketInfo,#lab,#padHint,#saveError{position:relative;z-index:3;font-size:clamp(14px,3.7vw,19px)}
+#lab,#saveError,#pocket,#pocketActions{display:flex;gap:8px;align-items:center}
+#pocket button,#lab button,#pocketActions button,#saveError button{
+  color:white;padding:0 12px;min-height:44px;border:2px solid #988ed2;border-radius:6px;
+  background:linear-gradient(163deg,#37315f,#211a40);box-shadow:0 3px 0 #0a0820;text-shadow:0 2px #0a0625;
+}
+#pocket button:active,#lab button:active,#pocketActions button:active{transform:translateY(2px);box-shadow:none}
+#pocketPause,#pocketActions button.primary,#lab #practiceEffect,#saveError button{
+  color:#120a31;background:linear-gradient(155deg,#fffba3,#ffcc16);border-color:#ffdf50;text-shadow:none
+}
+#pocketActions button.active{border-color:#52e6ff;color:#5fe7ff}
+#pocket,#pocketInfo{width:min(94%,620px);margin:8px auto;flex-shrink:0}
+#pocket>div{flex:1}
+#pocketHero{display:block;color:#fff;letter-spacing:.4px}
+.meter{margin-top:4px;height:9px;border:1px solid #7566aa;background:#100b25;transform:skew(-10deg);overflow:hidden}
+.meter i{display:block;height:100%;transform-origin:left;background:linear-gradient(180deg,#bdffa3,#20dc80)}
+.meter+.meter{height:6px}
+#pocketEnergy{background:#34e5ff}
+#pocketInfo{padding:6px 6px 10px;line-height:1.3;max-height:52vh;min-height:0;flex-shrink:1;overflow-y:auto;touch-action:pan-y}
+#pocketInfo *{touch-action:pan-y}
+#pocketTitle{color:#ffdf38;font-size:1.2em;letter-spacing:.04em}
+#pocketCopy{color:#e5e2ff;font-size:1em;white-space:pre-line;line-height:1.44;margin:3px 0}
+#pocketActions{flex-wrap:wrap}
+#pocketActions:not(:empty){margin-top:12px}
+#pocketActions button{flex:1 1 auto;max-width:100%;white-space:normal}
+#pocketActions button.choice{flex-basis:100%;text-align:left}
+#lab{justify-content:center;margin:10px auto;flex:none}
+#lab button{font-size:clamp(13px,3.6vw,16px);min-height:38px;padding:0 9px}
+#lab #practiceEffect{min-width:8em}
+@media(max-width:500px){
+  #lab{width:98%;display:grid;grid-template-columns:1.35fr .82fr .88fr 1.28fr;gap:4px}
+  #lab button,#lab #practiceEffect{padding:0 2px;min-width:0;font-size:clamp(12px,3.6vw,15px)}
+}
+#padHint,#saveError{position:absolute;bottom:max(2px,env(safe-area-inset-bottom));font-size:clamp(13px,1.3vw,18px);padding:5px 14px;border-radius:6px;background:#130d2ef5;max-width:98%;text-align:center}
+#padHint{color:#80efff;pointer-events:none}
+#saveError{color:#fff4d7;border:2px solid #ef5274;bottom:auto;top:max(3px,env(safe-area-inset-top));z-index:4}
+#saveError button{min-height:34px}
+#pad{
+  --d:clamp(36px,min(7.5vw,15vh),84px);
+  pointer-events:none;position:absolute;bottom:max(2vh,env(safe-area-inset-bottom));
+  width:min(100%,177.77778vh);height:calc(2.65 * var(--d));z-index:2
+}
+#pad button,#stick,#stick i{
+  border:3px solid #0b071e;pointer-events:auto;position:absolute;display:grid;place-items:center;
+  border-radius:50%;width:var(--d);height:var(--d);background:linear-gradient(#ff6f65,#e31334 75%);
+  box-shadow:inset 0 3px 0 #fff7,inset 0 -5px 0 #0004,0 2px 0 1px #090922,0 0 0 1.5px #fff9
+}
+#pad button{
+  bottom:calc(var(--row,0) * var(--d) + 7%);right:calc(max(3%,env(safe-area-inset-right)) + var(--col,0) * var(--d));
+  font-size:calc(.228 * var(--d));font-style:italic;text-shadow:1px 2px 0 #090721;opacity:.9
+}
+#pad [data-key=hit]{width:calc(1.16 * var(--d));height:calc(1.16 * var(--d));font-size:calc(.37 * var(--d));--row:.02}
+#pad [data-key=jump]{--col:1.32;background:linear-gradient(#23dbff,#1c56ee)}
+#pad [data-key=combo]{--col:2.51;background:linear-gradient(#ffc348,#ff5d21);font-size:calc(.2 * var(--d))}
+#pad [data-key=parry]{--col:3.7;background:linear-gradient(#c0f8ff,#1775b2)}
+#pad [data-key=rush]{--row:1.37;--col:.11;background:linear-gradient(#fff469,#ff9308);color:#1c0b34;text-shadow:none;filter:grayscale(.85);opacity:.62}
+#pad [data-key=dash]{--row:1.19;--col:1.32;background:linear-gradient(#b172ff,#6620d5)}
+#pad [data-key=weapon]{--row:1.19;--col:2.51;background:linear-gradient(#42ebbe,#047655)}
+#pad [data-key=special]{--row:1.19;--col:3.7;background:linear-gradient(#fe8cdf,#aa106a);font-size:calc(.185 * var(--d))}
+#pad.ready [data-key=rush]{filter:drop-shadow(0 0 7px gold);opacity:1}
+#pad.cooling [data-key=weapon],#pad.recharging [data-key=special],#pad.recovering [data-key=parry]{opacity:.58;filter:grayscale(.75)}
+#pad button.down{transform:scale(.91);filter:brightness(1.5)}
+#stick{width:calc(2.34 * var(--d));height:calc(2.34 * var(--d));left:max(4%,env(safe-area-inset-left));bottom:6%;background:#0c153b90;box-shadow:0 0 0 2px #fffb,inset 0 0 0 4px #28255090}
+#stick:before{content:"";width:85%;height:85%;background:#fff8;clip-path:polygon(50% 0,58% 10%,42% 10%,50% 0,100% 50%,90% 58%,90% 42%,100% 50%,50% 100%,42% 90%,58% 90%,50% 100%,0 50%,10% 42%,10% 58%,0 50%)}
+#stick i{pointer-events:none;background:radial-gradient(circle at 40% 25%,#fff,#e0ecff 30%,#7693c9 85%);opacity:.9}
+html:lang(ja) #pad button{font-size:calc(.185 * var(--d))}
+html:lang(ja) #pad [data-key=hit]{font-size:calc(.29 * var(--d))}
+html:lang(ja) #pad [data-key=jump],html:lang(ja) #pad [data-key=dash]{font-size:calc(.168 * var(--d))}
+@media(min-aspect-ratio:5/4){
+  main.training #screen{width:min(100%,calc((100dvh - 60px) * 16 / 9))}
+  main.training #pad{bottom:60px}
+}
+@media(max-aspect-ratio:5/4){
+  #pad{position:relative;bottom:auto;width:100%;--d:min(12.1vw,10vh,86px);margin-top:clamp(4px,2vh,22px);flex:none}
+  #stick{left:3%}
+  #lab{margin:3px auto}
+}
+@media(max-aspect-ratio:4/5){
+  main{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+  main:not(.fighting) #screen{width:min(100%,70.37dvh);aspect-ratio:760/1080}
+  main.fighting #screen{width:100%}
+  #pocketInfo{margin:5px auto}
+  #pad{margin-top:clamp(4px,4vh,38px)}
+}
+@media(max-height:700px) and (max-aspect-ratio:4/5){
+  #pad{margin-top:3px}
+  #pocket{margin:3px auto}
+  #pocketInfo{padding:3px}
+}
+@media(max-height:440px) and (min-aspect-ratio:5/4){
+  #lab button{min-height:31px}
+  #lab{margin:7px auto}
+  main.training #screen{width:min(100%,calc((100dvh - 46px) * 16 / 9))}
+  main.training #pad{bottom:45px}
+}
+/* Keep all touch anchors fixed when dialogue or a status timer changes. */
+@media(max-aspect-ratio:4/5){
+  main.playing #pocketInfo{height:clamp(86px,15dvh,126px);flex:none}
+  main.playing #pocketTitle{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+  main.playing #pocketCopy{font-size:.96em}
+}
+@media(max-aspect-ratio:4/5) and (max-height:520px){
+  main.playing #pocketInfo{height:calc(100dvh - 89vw - 125px);min-height:36px}
+}
+@media(min-aspect-ratio:17/10){
+  #pad{width:min(100%,220vh)}
+}
+#pocket{height:58px}
+#pocket>div{min-width:0}
+#pocketHero{letter-spacing:0;font-size:clamp(12px,3.45vw,17px);line-height:1.2}
+#pocket button{min-width:44px;padding:0 10px}
+@media(max-width:374px){#pocket button{padding:0 6px}}
