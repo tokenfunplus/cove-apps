@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {runInNewContext} from "node:vm";
 
-const entry=new URL("../versions/2.0.0/package/",import.meta.url);
-const source=readFileSync(new URL("legends.js",entry),"utf8")+"\n"+readFileSync(new URL("battle.js",entry),"utf8");
+const entry=new URL("../versions/3.0.0/package/",import.meta.url);
+const source=readFileSync(new URL("legends.js",entry),"utf8")+"\n"+readFileSync(new URL("battle.js",entry),"utf8")+"\n"+readFileSync(new URL("encore.js",entry),"utf8");
 function sandbox(){
   const math=Object.create(Math);
   let seed=275;
@@ -28,7 +28,7 @@ test("default kit, purchase, equip and independent saved loadouts",()=>{
   const profile=R.profile({coins:-142,kit:[[3,7]],ranks:[999],xp:[-12,240000]});
   assert.equal(profile.kit[0].join(), "0,4");
   assert.equal(profile.ranks[0],5);
-  assert.equal(profile.xp.join(),"0,1440,0,0,0,0");
+  assert.equal(profile.xp.join(),"0,1440,0,0,0,0,0");
   assert.equal(R.outfit(profile,1,2,true),false);
   assert.equal(R.outfit(profile,1,2),false);
   profile.coins=500;
@@ -221,7 +221,7 @@ test("lightning strikes rivals, but players can jump over ground danger",()=>{
 test("co-op shared progress survives a knockout and both players must be out to lose",()=>{
   const g=new R.Run(0,()=>{},false,2);
   g.earn(g.p,9,160);
-  assert.equal(g.profile.xp.join(),"160,0,160,0,0,0");
+  assert.equal(g.profile.xp.join(),"160,0,160,0,0,0,0");
   g.lives=0;
   for(const p of g.players){
     p.safe=0;g.damage(999,1,p);tick(g,100);

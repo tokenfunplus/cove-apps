@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {runInNewContext} from "node:vm";
 
-const root=new URL("../versions/2.0.0/package/",import.meta.url);
-const source=["legends.js","battle.js"].map(name=>readFileSync(new URL(name,root),"utf8")).join("\n");
+const root=new URL("../versions/3.0.0/package/",import.meta.url);
+const source=["legends.js","battle.js","encore.js"].map(name=>readFileSync(new URL(name,root),"utf8")).join("\n");
 const {R,L}=runInNewContext(source+";({R:Rush,L:Legends})");
 
 function tick(g,n,first={},second={}){
