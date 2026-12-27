@@ -9105,6 +9105,85 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "product-image-studio",
+        "name": "Product Image Studio",
+        "description": "Collect product details from Ask Cove, style local photos and draft listings from reviewed facts.",
+        "version": "0.5.1",
+        "min_host_version": "0.1.0-beta.28",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "camera.capture",
+          "chat.attach",
+          "files.save",
+          "images.removeBackground",
+          "images.recognize",
+          "local.cutout"
+        ],
+        "actions": [
+          {
+            "name": "entries.recent",
+            "description": "Choose recent product image studio records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "entries.recent",
+          "fields": [
+            {
+              "name": "content",
+              "description": "A bounded excerpt of a reviewed saved entry."
+            }
+          ]
+        },
+        "views": {
+          "panel": "index.html",
+          "suggestFor": [
+            "Draft a product listing from these details",
+            "Turn product specifications into store copy",
+            "Review SKU measurements and materials",
+            "Prepare product photos for an online store"
+          ],
+          "accepts": [
+            "text/plain"
+          ]
+        },
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Creativity",
+      "artwork": "product-image-studio",
+      "features": [
+        "Collect product details or choose a variant from a web table with Ask Cove in Chrome. Try it with a sample listing.",
+        "Describe a local photo, append a color check and review title suggestions based on verified facts.",
+        "Style a photo on your Mac, compare backgrounds and export three image sizes."
+      ],
+      "sections": [
+        "Collect product details",
+        "Review copy",
+        "Style a photo"
+      ],
+      "download_url": "/apps/cove/product-image-studio/0.5.1.coveapp",
+      "digest": "aca96492ef45a49afb1077a31b807846da74cd9431f8e55585f25f197bb877bc",
+      "source_digest": "5a68f0355eb2c3f4555cccf3fd957741bb1c2ec222159b2c13848a7aaa080b26",
+      "bytes": 80116,
+      "package_blob_path": "mini-app-packages/cove/product-image-studio/0.5.1/aca96492ef45a49afb1077a31b807846da74cd9431f8e55585f25f197bb877bc/0.5.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "pull",
         "name": "PULL",
         "description": "Gather related tabs in a temporary window and return them when done. Requires tab management in both Cove and Ask Cove for Chrome.",

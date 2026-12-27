@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFile } from "node:fs/promises";
 import { selectionType, tableType, practice, validateCapture, details, combineFacts, sourceLabel }
-  from "../apps/cove/product-image-studio/versions/0.5.0/package/web-facts.js";
-import { reviewCopy } from "../apps/cove/product-image-studio/versions/0.5.0/package/listing.js";
+  from "../apps/cove/product-image-studio/versions/0.5.1/package/web-facts.js";
+import { reviewCopy } from "../apps/cove/product-image-studio/versions/0.5.1/package/listing.js";
 
-const root = new URL("../apps/cove/product-image-studio/versions/0.5.0/package/", import.meta.url);
+const root = new URL("../apps/cove/product-image-studio/versions/0.5.1/package/", import.meta.url);
 
 test("Product Image Studio accepts text and optional tables while preserving its existing storage schema", async () => {
   const get = path => readFile(new URL(path,root), "utf8");
@@ -95,4 +95,16 @@ test("Panel prompt budget counts Unicode code points and JSON escapes before mod
   assert.throws(() => listingPrompt("x", full, true), /panel limit/);
   assert.ok(listingPrompt("x", full, false));
   assert.throws(() => listingPrompt("x", {facts:'"'.repeat(4400)}, true), /panel limit/);
+});
+
+test("a missing final brace is recoverable only after all three quoted values", async () => {
+  const { parseObject } = await import(new URL("kit.js",root));
+  const draft = {listingTitle:"CALA Cedar Bath Oil 100ml", alt:'Amber "Cedar" bottle', description:"CALA Cedar Bath Oil 100ml"};
+  const complete = JSON.stringify(draft, null, 2);
+  assert.deepEqual(parseObject(complete.slice(0,-1)), draft);
+  for (const text of [
+    complete.slice(0,-3), complete.slice(0,-1) + ",", complete + complete.slice(0,-1),
+    '{"listingTitle":"CALA","alt":"Bottle"', '{"description":"Oil","listingTitle":"CALA","alt":""',
+    '{"description":42,"listingTitle":"CALA","alt":"Bottle"', "[" + complete.slice(0,-1),
+  ]) assert.throws(() => parseObject(text), /valid form/);
 });

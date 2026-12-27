@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { DatabaseSync } from "node:sqlite";
 import { chromium } from "playwright-core";
-import { selectionType, practice } from "../apps/cove/product-image-studio/versions/0.5.0/package/web-facts.js";
+import { selectionType, practice } from "../apps/cove/product-image-studio/versions/0.5.1/package/web-facts.js";
 
-const root = new URL("../apps/cove/product-image-studio/versions/0.5.0/package/", import.meta.url);
+const root = new URL("../apps/cove/product-image-studio/versions/0.5.1/package/", import.meta.url);
 const db = new DatabaseSync(":memory:");
 const browser = await chromium.launch({channel:"chrome",args:["--disable-background-networking"]});
 try {
