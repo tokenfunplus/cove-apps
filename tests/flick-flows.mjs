@@ -10,6 +10,12 @@ export default async function test(w, opt) {
     await w.f.waitForFunction((n) => reel().frames.length === n && !locking, n);
   };
   const state = () => w.f.evaluate(() => JSON.stringify(reel()));
+  const unavailable = async () => {
+    const sheet = w.f.locator("#sheet");
+    await sheet.getByText(/Enable Save files for Flick in Cove/).waitFor();
+    assert.equal(await sheet.locator(".choice:visible").count(), 0);
+    await s("close");
+  };
   await w.f.waitForFunction(
     () =>
       $("#scene") &&
@@ -19,9 +25,15 @@ export default async function test(w, opt) {
   if (opt.denied) {
     const before = await state();
     await tap("export");
-    await s("still");
-    if (await w.f.locator("#sheet [data-act=ok]").count()) await s("ok");
-    await w.f.waitForFunction(() => !$("#status").hidden);
+    // Installed Mac pages can still advertise the method after grant revocation.
+    if (await w.f.evaluate(() => can("media.export"))) {
+      await s("still");
+      await s("ok");
+      await w.f.waitForFunction(() => !$("#status").hidden);
+      assert.match(await w.f.locator("#status").innerText(), /Save files/);
+    } else {
+      await unavailable();
+    }
     assert.equal(await state(), before);
     assert.equal(
       await page.getByRole("button", { name: "Download file" }).count(),
@@ -154,13 +166,12 @@ export default async function test(w, opt) {
   await w.f.waitForFunction(() => !sheetOpen());
   await tap("shoot");
   await tap("export");
-  await s("video");
   if (opt.preview && !(await w.f.evaluate(() => can("media.export")))) {
-    await w.f.waitForFunction(() => !$("#status").hidden);
-    await s("close");
+    await unavailable();
     console.log("Preview correctly reports unavailable export.");
     return;
   }
+  await s("video");
   await w.page.waitForTimeout(1000);
   console.log(
     "Export",
@@ -300,6 +311,9 @@ export default async function test(w, opt) {
   await tap("room");
   await s("language");
   await s("language:0");
+  await w.f.waitForFunction(
+    () => document.documentElement.lang === "en" && !busy,
+  );
   console.log(
     "Stored snapshots, backup, acting, sound and locale reopen passed.",
   );

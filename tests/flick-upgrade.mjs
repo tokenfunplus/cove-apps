@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 
 export async function upgrade({ previous, archive, install, workspace }) {
-  const id = await install(previous, "1.0.0");
+  const id = await install(previous, ["1.0.0", "1.5.0"]);
   let w = await workspace(id);
   const tap = (key) => w.click('[data-act="' + key + '"]');
   const ok = () => w.click("#sheet [data-act=ok]");
@@ -54,7 +54,7 @@ export async function upgrade({ previous, archive, install, workspace }) {
 
   // Use the target copy for upgrade. Installing a fresh app could mask a
   // broken migration or a photo library disconnected from the original.
-  assert.equal(await install(archive, "1.5.0", id), id);
+  assert.equal(await install(archive, ["1.5.1"], id), id);
   w = await workspace(id);
   await selectedPhoto();
   assert.deepEqual(await read(), before);

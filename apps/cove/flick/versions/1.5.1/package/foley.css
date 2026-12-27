@@ -1,0 +1,217 @@
+#mixer {
+  --rail: 128px;
+  display: block;
+  color: var(--ink);
+}
+.foleySources {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 2px 0 14px;
+}
+.foleySources .key {
+  font-size: 12px;
+}
+.foleySources svg {
+  color: var(--flame);
+  width: 16px;
+}
+#soundLanes {
+  position: relative;
+  padding: 8px 10px;
+  color: #e9ebe1;
+  background: #1e2421;
+  border-radius: 13px;
+  box-shadow:
+    inset 0 3px 6px #0008,
+    0 1px var(--high);
+  max-height: 206px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+#soundLanes.foleyBlank {
+  display: grid;
+  min-height: 116px;
+  place-items: center;
+  text-align: center;
+  background:
+    linear-gradient(0deg, transparent 49%, #73f4ae35 50%, transparent 51%),
+    repeating-linear-gradient(90deg, transparent 0 30px, #d6f1d110 30px 31px),
+    #1c211f;
+}
+.foleyMessage {
+  max-width: 90%;
+  font: 12px/1.6 var(--mono);
+  padding: 8px 12px;
+  background: #1d2320;
+  border: 1px dashed #a3afa373;
+  border-radius: 6px;
+  color: #b5ccbe;
+}
+.foleyLane {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  height: 45px;
+  align-items: center;
+  cursor: pointer;
+  margin: 4px 0;
+  position: relative;
+}
+.foleyLane.active > span {
+  background: #f96326;
+  color: #1a1b1a;
+}
+.foleyLane > span {
+  font: 10px/1.35 var(--mono);
+  color: #a0beb1;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  background: #303d37;
+  border-radius: 6px 0 0 6px;
+  gap: 6px;
+  padding: 0 8px;
+  height: 100%;
+}
+.foleyLane b {
+  font: 600 12px/1.3 system-ui;
+  color: #edf7ef;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.foleyLane.active b {
+  color: #211d14;
+}
+.foleyLane canvas {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 45px;
+  background:
+    repeating-linear-gradient(90deg, #dfdfdf15 0 1px, transparent 1px 10%),
+    linear-gradient(#0d120f61, #282f2d);
+  border-radius: 0 6px 6px 0;
+}
+#foleyScan {
+  pointer-events: none;
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  left: calc(var(--rail) + 10px);
+  right: 10px;
+}
+#foleyNeedle {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1px;
+  background: #ffce87;
+}
+.foleyBlank #foleyNeedle {
+  display: none;
+}
+.foleyTiming {
+  margin: 9px 0;
+  font: 600 12px var(--mono);
+}
+#sheet .foleyTiming small {
+  font: 12px/1.3 system-ui;
+  color: var(--faint);
+}
+#foleyStrip {
+  background: var(--press);
+  border-radius: 13px;
+  padding: 10px 12px;
+  border: 1px solid var(--edge);
+  box-shadow: inset 0 1px 3px #0001;
+}
+#foleyStrip strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 48%;
+  font-size: 13px;
+}
+#foleyFaders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 20px;
+  margin-top: 8px;
+}
+#foleyFaders > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#foleyFaders span {
+  width: 58px;
+  font-size: 12px;
+  font-weight: 600;
+}
+#foleyFaders b {
+  min-width: 53px;
+  text-align: right;
+  font: 600 11px/1.2 var(--mono);
+}
+.foleyImport {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px dashed var(--edge);
+  border-radius: 11px;
+  margin: 12px 0 8px;
+  padding: 10px;
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+#sheet .foleyImport small {
+  display: block;
+  font-size: 11px;
+  color: var(--faint);
+  margin-top: 3px;
+}
+#mixer.acceptSound .foleyImport {
+  background: var(--tint);
+  border-color: var(--fire);
+}
+@media (max-width: 620px) {
+  #mixer {
+    --rail: 94px;
+  }
+  .foleySources {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  #foleyFaders {
+    grid-template-columns: 1fr;
+  }
+  .foleyImport {
+    gap: 6px;
+  }
+  #soundLanes {
+    max-height: 155px;
+  }
+  #foleyStrip strong {
+    max-width: 95%;
+  }
+  .foleyLane > span {
+    font-size: 0;
+    gap: 0;
+  }
+  #foleyStrip .row {
+    gap: 5px;
+  }
+  #sheet .foleyTiming small {
+    display: none;
+  }
+}
+@media (max-width: 440px) {
+  #foleyStrip strong {
+    min-width: 0;
+    flex: 1;
+    max-width: none;
+  }
+  #foleyStrip .row .push {
+    display: none;
+  }
+}

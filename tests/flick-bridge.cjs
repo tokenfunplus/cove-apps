@@ -2,7 +2,139 @@
 const { chromium } = require("playwright-core"),
   assert = require("node:assert/strict"),
   { resolve } = require("node:path");
-const root = resolve(__dirname, "../apps/cove/flick/versions/1.5.0/package");
+const root = resolve(__dirname, "../apps/cove/flick/versions/1.5.1/package");
+
+async function checkExportMenu(page, tap) {
+  await page.waitForFunction(() => !!window.updateContext && !!current());
+  const before = await page.evaluate(() => JSON.stringify(reel()));
+  await page.evaluate(() => {
+    window.savedNames = [];
+    cove.media.export = async ({ name }) => {
+      savedNames.push(name);
+      return { downloaded: true };
+    };
+  });
+  const publish = (settings) =>
+    page.evaluate(
+      ({
+        formats,
+        helper,
+        granted = true,
+        connected = true,
+        legacy = false,
+      }) => {
+        Object.assign(ctx, {
+          surface: "page",
+          phone: true,
+          phoneCanEdit: false,
+          connected,
+          mediaExportFormats: formats,
+        });
+        cove.supports = (method) => {
+          if (method === "media.export") return granted;
+          if (method === "media.supportsExport") return !!helper && !legacy;
+          return true;
+        };
+        if (helper) cove.media.supportsExport = (type) => helper.includes(type);
+        else delete cove.media.supportsExport;
+        updateContext(ctx);
+      },
+      settings,
+    );
+  const choices = async (...expected) => {
+    const menu = page.locator("#sheet");
+    for (const action of expected)
+      await menu.locator('[data-act="' + action + '"]').waitFor();
+    if (!expected.length)
+      await menu
+        .locator(".choice:visible")
+        .first()
+        .waitFor({ state: "hidden" });
+    assert.equal(await menu.locator("#headline").innerText(), "Export reel");
+    assert.doesNotMatch(await menu.innerText(), /Local HTTPS/);
+    const visible = await menu
+      .locator(".choice:visible")
+      .evaluateAll((items) => items.map((item) => item.dataset.act));
+    assert.deepEqual(visible.sort(), expected.sort());
+  };
+
+  // A beta.29 Mac can export movies. Old phone pages only guarantee stills.
+  const images = ["still", "contact", "archive:0"];
+  await tap("export");
+  await choices("video", ...images);
+  const movies = () =>
+    page.evaluate(() =>
+      ["video/mp4", "video/webm"].map((mime) => canExport(mime)),
+    );
+  assert.deepEqual(await movies(), [true, true]);
+  await publish({});
+  await choices(...images);
+  assert.deepEqual(await movies(), [false, false]);
+  assert.match(
+    await page.locator("#sheet").innerText(),
+    /Film export is unavailable here/,
+  );
+  // A current SDK attached to an older page has a helper but no format data.
+  await publish({ helper: [], legacy: true });
+  await choices(...images);
+  await publish({ formats: ["video/webm", "image/png"] });
+  await choices("video", "still");
+  assert.deepEqual(await movies(), [false, true]);
+  const webm = await page.evaluate(
+    async () => (await filmEncoder(reel(), false)).mime,
+  );
+  assert.match(webm, /^video\/webm(;|$)/);
+  await publish({ formats: [] });
+  await choices();
+  assert.match(
+    await page.locator("#sheet").innerText(),
+    /No compatible export formats/,
+  );
+  await publish({ helper: ["video/mp4", "image/jpeg"] });
+  await choices("video", "contact");
+  assert.deepEqual(await movies(), [true, false]);
+  await publish({ helper: ["video/mp4"], connected: false });
+  await choices();
+  assert.match(await page.locator("#sheet").innerText(), /Reconnect to Cove/);
+  await publish({ helper: ["video/mp4"], granted: false });
+  await choices();
+  assert.match(await page.locator("#sheet").innerText(), /Enable Save files/);
+
+  // Exporting to the phone is independent of saving photos back to the Mac.
+  await publish({ formats: ["image/png"] });
+  await choices("still");
+  await tap("still");
+  await page.waitForFunction(
+    () => $("#headline")?.textContent === "Ready to save",
+  );
+  await tap("ok");
+  await page.waitForFunction(() => !busy && !sheetOpen());
+  const saved = await page.evaluate(() => savedNames);
+  assert.equal(saved.length, 1);
+  assert.match(saved[0], /\.png$/);
+
+  await tap("export");
+  await tap("still");
+  await page.waitForFunction(
+    () => $("#headline")?.textContent === "Ready to save",
+  );
+  // Revoke this format just before Save, before the next UI notification.
+  await page.evaluate(() => {
+    ctx.mediaExportFormats = [];
+  });
+  await tap("ok");
+  await page.waitForFunction(() => !busy && !$("#status").hidden);
+  assert.match(
+    await page.locator("#status").innerText(),
+    /format is no longer available/,
+  );
+  assert.deepEqual(await page.evaluate(() => savedNames), saved);
+  assert.equal(await page.evaluate(() => JSON.stringify(reel())), before);
+  console.log(
+    "Live export formats, phone fallback and save-time checks passed.",
+  );
+}
+
 (async () => {
   const browser = await chromium.launch({
     channel: "chrome",
@@ -29,7 +161,7 @@ const root = resolve(__dirname, "../apps/cove/flick/versions/1.5.0/package");
       let row = null;
       window.cove = {
         ready: Promise.resolve(),
-        supports: () => true,
+        supports: (method) => method !== "media.supportsExport",
         ui: {
           getContext: () => context,
           onContextChange: (fn) => (window.updateContext = fn),
@@ -73,6 +205,8 @@ const root = resolve(__dirname, "../apps/cove/flick/versions/1.5.0/package");
         .last()
         .click();
     await page.goto("file://" + root + "/index.html");
+    await checkExportMenu(page, tap);
+    await page.reload();
     await tap("incoming");
     await tap("model");
     await tap("local");

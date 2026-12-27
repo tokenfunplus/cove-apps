@@ -5,7 +5,7 @@ import test from "node:test";
 import { runInNewContext } from "node:vm";
 
 const packageRoot = new URL(
-  "../apps/cove/flick/versions/1.5.0/package/",
+  "../apps/cove/flick/versions/1.5.1/package/",
   import.meta.url,
 );
 const source = ["core.js", "theatre.js", "foley.js", "vault.js"]

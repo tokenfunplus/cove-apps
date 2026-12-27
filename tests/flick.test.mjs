@@ -4,18 +4,115 @@ import { readFileSync, readdirSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import { runInNewContext } from "node:vm";
 const folder = new URL(
-  "../apps/cove/flick/versions/1.5.0/package/",
+  "../apps/cove/flick/versions/1.5.1/package/",
   import.meta.url,
 );
 const read = (name) => readFileSync(new URL(name, folder), "utf8");
-const load = (cove) =>
+const load = (cove, browser = {}) =>
   runInNewContext(
     read("core.js") +
       "\n" +
       read("cinema.js") +
-      "\n({ticks, runs, seconds, example, blank, report, check, photoSet, migration, writable, write})",
-    { window: { cove }, crypto: { randomUUID }, TextEncoder, structuredClone },
+      "\n({ticks, runs, seconds, example, blank, report, check, photoSet, migration, writable, write, canExport, filmEncoder})",
+    {
+      window: { cove, ...browser },
+      outputSize: () => [1280, 720],
+      crypto: { randomUUID },
+      TextEncoder,
+      structuredClone,
+    },
   );
+test("Flick · only unknown legacy formats use the compatibility defaults", () => {
+  const ctx = {};
+  const cove = {
+    ui: { getContext: () => ctx },
+    supports: (key) => key === "media.export",
+    media: { export() {} },
+  };
+  const { canExport } = load(cove);
+  const formats = [
+    "image/png",
+    "image/jpeg",
+    "application/zip",
+    "video/mp4",
+    "video/webm",
+  ];
+  const allowed = () => formats.filter(canExport);
+  assert.deepEqual(allowed(), formats);
+  Object.assign(ctx, { phone: true, connected: true, phoneCanEdit: false });
+  assert.deepEqual(allowed(), formats.slice(0, 3));
+  ctx.mediaExportFormats = ["image/jpeg", "video/webm"];
+  assert.deepEqual(allowed(), ctx.mediaExportFormats);
+  ctx.mediaExportFormats = [];
+  assert.deepEqual(allowed(), []);
+  ctx.mediaExportFormats = formats;
+  cove.media.supportsExport = (type) => type === "video/mp4";
+  cove.supports = () => true;
+  assert.deepEqual(allowed(), ["video/mp4"]);
+  ctx.connected = false;
+  assert.deepEqual(allowed(), []);
+  ctx.connected = true;
+  cove.supports = (key) => key !== "media.export";
+  assert.deepEqual(allowed(), []);
+  assert.deepEqual(
+    formats.filter(load().canExport),
+    formats.filter((type) => type !== "application/zip"),
+  );
+  for (const file of ["cinema.js", "language.js"])
+    assert.doesNotMatch(read(file), /HTTPS/i);
+});
+test("Flick · intersect bare host formats with audio and silent browser encoders", async () => {
+  const probes = [];
+  let available = ["video/webm"];
+  const cove = {
+    ui: { getContext: () => ({ phone: true, connected: true }) },
+    supports: () => true,
+    media: {
+      export() {},
+      supportsExport(type) {
+        assert.doesNotMatch(type, /;/);
+        return available.includes(type);
+      },
+    },
+  };
+  const browser = {
+    VideoFrame: class {},
+    VideoEncoder: {
+      async isConfigSupported({ codec }) {
+        probes.push(codec);
+        return { supported: true };
+      },
+    },
+    AudioData: class {},
+    AudioEncoder: { isConfigSupported: async () => ({ supported: false }) },
+    HTMLCanvasElement: class {
+      captureStream() {}
+    },
+    MediaRecorder: {
+      isTypeSupported(mime) {
+        probes.push(mime);
+        return mime.startsWith("video/webm;");
+      },
+    },
+  };
+  const { filmEncoder } = load(cove, browser);
+  const p = { fps: 8 };
+  assert.equal((await filmEncoder(p, true)).mime, "video/webm;codecs=vp8,opus");
+  assert.equal((await filmEncoder(p, false)).mime, "video/webm;codecs=vp8");
+  assert.deepEqual(probes, [
+    "video/webm;codecs=vp8,opus",
+    "video/webm;codecs=vp8",
+  ]);
+  available = ["video/mp4"];
+  assert.equal((await filmEncoder(p, false)).config.codec, "avc1.42001f");
+  assert.equal(await filmEncoder(p, true), undefined);
+  available.push("video/webm");
+  assert.equal((await filmEncoder(p, true)).mime, "video/webm;codecs=vp8,opus");
+  available = [];
+  probes.length = 0;
+  assert.equal(await filmEncoder(p, false), undefined);
+  assert.deepEqual(probes, []);
+});
 test("Flick · full pose banks, editable examples and startup migration", () => {
   const { example, seconds, migration } = load();
   const poses = { window: {} };

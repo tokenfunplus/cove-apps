@@ -1,10 +1,10 @@
-# Flick 1.5.0
+# Flick 1.5.1
 
 A stop-motion studio for Cove 0.1.0-beta.29 or later.
 
 ## Start here
 
-- In Cove, open **My apps → Import app**, choose `Flick.coveapp`, review permissions and open the app. To upgrade an existing 1.0 project, select the existing copy during import. Use **Studio menu → Language** for English, Simplified Chinese, Korean or Japanese.
+- In Cove, open **My apps → Import app**, choose `Flick.coveapp`, review permissions and open the app. To upgrade, select the existing copy during import. Use **Studio menu → Language** for English, Simplified Chinese, Korean or Japanese.
 - For a quick tour, open **My first film** from the studio menu. Add the three groups of poses and play the twelve-frame result. **Reels → Five little visitors** loads the editable five-character film with eight Foley layers. Original daylight and moonlit fox reels remain available.
 - Open `Flick.html` in Chrome for a one-file preview without Cove. Drop pictures or a project into the window to start. It works offline. Save a project or film before closing. Changes to the preview last for this session only.
 
@@ -37,14 +37,16 @@ Use the wheel next to the timecode to scrub. Drag a filmstrip image to reorder i
 Edits save in the installed copy. Up to 16 reels, 144 positions per reel and 32 session undo steps per reel, subject to available storage. Concurrent changes may require a reload or saving a separate copy. **Reels → Projects** includes the latest ten rolling snapshots and can recover uncommitted photo uploads. Recovery creates a new reel. Photos needed by a snapshot remain protected. Clearing unused photos also clears undo history.
 
 - **Back up reel** includes working photos, sound, captions and editable data. Save every numbered JSON part together. Cove reviews each download and limits text files to 1 MiB. Flick supports up to 200 parts. Drop all parts on Flick together or open them individually. Review before saving a separate copy. A database-only host backup omits the actual photo files.
-- **Export** produces a film, still or contact sheet. Installed copies can also export groups of 36 JPEG frames in a ZIP. A film includes titles, transitions and holds for one pass through the reel. A frame ZIP has one image per timeline position. On compatible browsers a film uses H.264 with optional AAC. A recording fallback may use WebM and needs a visible window. On a phone use Local HTTPS for film export. The host's single video limit is 32 MiB.
+- **Export** produces a film, still or contact sheet. Installed copies can also export groups of 36 JPEG frames in a ZIP. A film includes titles, transitions and holds for one pass through the reel. A frame ZIP has one image per timeline position. On compatible browsers a film uses H.264 with optional AAC. A recording fallback may use WebM and needs a visible window. The host's single video limit is 32 MiB.
+- Flick checks each export format with `cove.media.supportsExport` and checks the browser's encoders separately. With an older SDK it reads `mediaExportFormats` from the current host context. If neither is available, Mac hosts from beta.29 support both film formats. Older phone pages offer PNG stills, JPEG contact sheets and ZIP frame sets when export is enabled. Flick refreshes the available formats when the host context changes and checks the selected format again before saving.
+
 ## Verification and rebuilding
 
 From the repository root with Node 22+, Chrome, playwright-core and the Cove CLI available, run the following. Keep generated files in the temporary directory. The installed test starts a local service with a fresh profile, a virtual camera and disposable data. Set `COVE_LOCAL_SERVICE` or `COVEAPP` to override the macOS defaults.
 
 ```sh
 root="$PWD"
-app="$root/apps/cove/flick/versions/1.5.0/package"
+app="$root/apps/cove/flick/versions/1.5.1/package"
 out="$(mktemp -d)"
 export COVE_DATA_DIR="$(mktemp -d)"
 node --test tests/flick*.test.mjs
@@ -61,7 +63,7 @@ node "$root/tests/flick-theatre.cjs" "$out/Flick.html"
 
 The bridge test simulates the phone, model and Chat surfaces. For a hardware check, pair a phone, enable camera and editing, take and approve one exposure, align and save it, and check the Mac timeline. Repeat with cancellation. For a provider check, review a short storyboard request, generate a plan, review the returned lines and inspect the Chat draft before sending.
 
-To verify upgrade compatibility, run the installed test with the new archive followed by `--upgrade-from /path/to/Flick-1.0.coveapp`. Use the patched Local Service with `COVE_REQUIRE_CAMERA_REFERENCE=1` to require live alignment. The camera and permission regression uses temporary synthetic media. The optional `FLICK_GALLERY=1` flag writes screenshots of the simulated Chat fixtures for local review.
+To verify upgrade compatibility, run the installed test with the new archive followed by `--upgrade-from /path/to/Flick-1.5.0.coveapp`. The same check accepts a 1.0.0 archive. Use the patched Local Service with `COVE_REQUIRE_CAMERA_REFERENCE=1` to require live alignment. The camera and permission regression uses temporary synthetic media. The optional `FLICK_GALLERY=1` flag writes screenshots of the simulated Chat fixtures for local review.
 
 ## Artwork
 
@@ -70,7 +72,7 @@ See `development/flick/atelier/README.md` for the five sets and articulated cast
 The packaged images are ready to use. Only rebuild them when editing the miniature sets. The modeling scripts create the character, materials, lighting and movements from scratch. Use Blender 5.2 with Cycles, Node, sharp 0.35.5 and lucide 1.8.0. Make the build dependencies available to Node outside of the app. Start at the repository root with Blender on PATH. A high-resolution still may be rendered separately with `SIZE=300` in a scratch copy of the art directory.
 
 ```sh
-export F="$PWD/apps/cove/flick/versions/1.5.0/package"
+export F="$PWD/apps/cove/flick/versions/1.5.1/package"
 cd development/flick
 mkdir -p felt
 blender -b --factory-startup --python-exit-code 1 -P theatre.py -- $(seq 0 23)
