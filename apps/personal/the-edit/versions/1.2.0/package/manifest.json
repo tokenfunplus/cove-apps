@@ -1,0 +1,18 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "personal",
+  "app": "the-edit",
+  "name": "The Edit",
+  "description": "Browse 292 looks across eight styles. Mix 195 wardrobe pieces with your own photos and plan a week of outfits.",
+  "version": "1.2.0",
+  "min_host_version": "0.1.0-beta.26",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "images.removeBackground"
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html"
+  }
+}

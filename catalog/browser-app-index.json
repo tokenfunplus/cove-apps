@@ -14483,6 +14483,47 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "the-edit",
+        "name": "The Edit",
+        "description": "Browse 292 looks across eight styles. Mix 195 wardrobe pieces with your own photos and plan a week of outfits.",
+        "version": "1.2.0",
+        "min_host_version": "0.1.0-beta.26",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "images.removeBackground"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.26",
+      "category": "Lifestyle",
+      "artwork": "the-edit",
+      "features": [
+        "Try Korean, Japanese, modern Chinese, American, French, Italian, Nordic and retro Hong Kong styles.",
+        "Filter looks by style, season, occasion or item, and recreate outfits in 46 styling challenges.",
+        "Pin a favorite piece and change the weather or occasion to see new combinations that keep it in the outfit.",
+        "Add your own pieces, save looks and plan a week of outfits. Cove can help cut out a garment from a photo on your device."
+      ],
+      "sections": [
+        "Wardrobe",
+        "Style guide",
+        "Lookbook",
+        "Week planner"
+      ],
+      "download_url": "/apps/personal/the-edit/1.2.0.coveapp",
+      "digest": "34796ef5f745be6b0f9add66b57e9e1a8e9b4b8b2d631f4a5bb7fee45469184a",
+      "source_digest": "660e256f0391dbe5a7d0351df6d8fb122651009e4a3ef43c980c8157391a4ff7",
+      "bytes": 12700857,
+      "package_blob_path": "mini-app-packages/personal/the-edit/1.2.0/34796ef5f745be6b0f9add66b57e9e1a8e9b4b8b2d631f4a5bb7fee45469184a/1.2.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "quiet-practice",
         "app": "tide",
         "name": "Tide",
