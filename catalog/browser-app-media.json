@@ -355,7 +355,7 @@
     },
     "cove/product-image-studio": {
       "cover": {
-        "path": "/mini-apps/cove/product-image-studio/0.5.1/cover-64b59b40ca37.webp",
+        "path": "/mini-apps/cove/product-image-studio/0.5.2/cover-64b59b40ca37.webp",
         "width": 1460,
         "height": 762,
         "alt": "A citrus soda can and selected product details in a browser window.",
@@ -554,6 +554,62 @@
           },
           {
             "path": "/mini-apps/cove/product-image-studio/0.5.1/compare-e427fc64fa11.webp",
+            "width": 1320,
+            "height": 872,
+            "alt": "A movable divider shows the original transparent background and a studio backdrop behind a can of soda.",
+            "caption": "Slide across the original and styled views before exporting three image sizes.",
+            "sha256": "e427fc64fa114247948cf06fd1f2006ea3cc38a2c28531945cab56b0fe779a43",
+            "bytes": 146122
+          }
+        ],
+        "0.5.2": [
+          {
+            "path": "/mini-apps/cove/product-image-studio/0.5.2/browser-b78d70dae36b.webp",
+            "width": 1756,
+            "height": 944,
+            "alt": "Product Image Studio receives selected product details in the Ask Cove side panel.",
+            "caption": "Select the details on a product page and review the facts in Ask Cove.",
+            "sha256": "b78d70dae36b2ea5daaf3f7472b023ac0e5a111c8df36424d4931ff322330a1b",
+            "bytes": 161996
+          },
+          {
+            "path": "/mini-apps/cove/product-image-studio/0.5.2/sku-review-b4dd8ca20d68.webp",
+            "width": 1320,
+            "height": 806,
+            "alt": "A CALA bath oil mockup next to an editable preview of a 100 ml SKU and its packaging details.",
+            "caption": "Try the sample table. Choose a variant and review its details before adding them to your listing.",
+            "sha256": "b4dd8ca20d680d89bc85ec04ab40beb592f16595538a3eaa5c2d067d0f15983f",
+            "bytes": 96826
+          },
+          {
+            "path": "/mini-apps/cove/product-image-studio/0.5.2/ask-cove-guide-3551e7270458.webp",
+            "width": 1320,
+            "height": 872,
+            "alt": "Ask Cove setup guide with a two-variant product example and buttons for pairing or offline practice.",
+            "caption": "Connect Ask Cove in Chrome or try a product table offline.",
+            "sha256": "3551e7270458384bcb335db60560e60b69afbc8e36ac6702e744221d666d7d25",
+            "bytes": 109756
+          },
+          {
+            "path": "/mini-apps/cove/product-image-studio/0.5.2/studio-light-5d4bb4cbad0b.webp",
+            "width": 1320,
+            "height": 872,
+            "alt": "A turquoise citrus soda can against a warm backdrop, surrounded by lighting presets and framing controls.",
+            "caption": "Choose a look, frame your photo and fine-tune the light and shadow.",
+            "sha256": "5d4bb4cbad0bdf4df679a1b718d435bf3d07c3bcbf0509e4e607d555b24df4d9",
+            "bytes": 137046
+          },
+          {
+            "path": "/mini-apps/cove/product-image-studio/0.5.2/listing-copy-2ea16ae57305.webp",
+            "width": 1320,
+            "height": 872,
+            "alt": "Product details and image notes beside a can of yuzu soda and a reviewed title, alt text and description.",
+            "caption": "Review the title, alt text and description alongside your photo and verified facts.",
+            "sha256": "2ea16ae573055b719a9dfe107882c6855f16a1fa2da5d4eea3f4ae07fb10b12b",
+            "bytes": 119224
+          },
+          {
+            "path": "/mini-apps/cove/product-image-studio/0.5.2/compare-e427fc64fa11.webp",
             "width": 1320,
             "height": 872,
             "alt": "A movable divider shows the original transparent background and a studio backdrop behind a can of soda.",
