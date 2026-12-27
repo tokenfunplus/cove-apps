@@ -118,6 +118,26 @@ preview packages for development hosts with SDK 1.5. They add local OCR for
 images and PDFs, foreground removal, and audio transcription respectively.
 Install the optional local model in Cove for these operations.
 
+## The Edit 1.2.0
+
+The Edit includes 292 looks, 195 pieces and 46 styling challenges. The eight
+styles each have 32 new seasonal looks alongside the original collections.
+The gallery shows 16 looks per page. Filter by style, season or occasion,
+or open an item in the wardrobe to see how it is worn. The gallery also
+offers five three-day wardrobes per style, one classic and four seasonal.
+Each uses ten pieces and can fill three open days without replacing plans.
+
+The package retains the beta.26 host requirement, publisher, permissions,
+existing garment IDs, portrait references and challenge progress. Update the
+same installed copy to keep personal photos, saved outfits and plans.
+The built-in images use lossy WebP. Startup loads the current look and
+its pieces. Personal images and saved JPEG dimensions are unchanged.
+
+Run `node --test tests/the-edit.test.mjs` to check image decoding, size and
+catalog compatibility. With Chrome installed, set `COVEAPP_CLI` to the beta.26
+CLI and `COVE_LOCAL_SERVICE` to a compatible local service, then run
+`node tests/the-edit-upgrade.mjs` for fresh installation, upgrade and export.
+
 ## Check the repository
 
 Use Node 22 or newer and pnpm 10.11.0:
