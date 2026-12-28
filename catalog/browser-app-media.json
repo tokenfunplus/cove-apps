@@ -7767,6 +7767,83 @@
           "bytes": 6329622
         }
       }
+    },
+    "personal/longway": {
+      "screenshots": {
+        "2.3.1": [
+          {
+            "path": "/mini-apps/personal/longway/2.3.1/coast-13539349bfca.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "Two travelers and a fox walk above the sea at sunset.",
+            "caption": "Walk together along Saltwater Reach.",
+            "sha256": "13539349bfca0c045ffd6d03dfac9683fd536c759eb939a16dfc97f2dc488d72",
+            "bytes": 144654
+          },
+          {
+            "path": "/mini-apps/personal/longway/2.3.1/cart-78567e7ed46e.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "A striped wagon stands beside the golden trees of Cider Hill.",
+            "caption": "Stop at Mora’s wagon to trade.",
+            "sha256": "78567e7ed46e91ad307a9e6db0f2243bdcc4b226e6a318ca363dff2a30181c37",
+            "bytes": 161044
+          },
+          {
+            "path": "/mini-apps/personal/longway/2.3.1/camp-2ae3fe69d56a.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "Three travelers sit by a fire under the lanterns of Lantern Gorge.",
+            "caption": "Stay for a story by the fire.",
+            "sha256": "2ae3fe69d56af139df86720663df030067a4603ca9dccbea8980170d2124d95b",
+            "bytes": 167484
+          },
+          {
+            "path": "/mini-apps/personal/longway/2.3.1/postcard-f4abdb5224b9.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "Mora sends a picture of the lavender fields in Violet Downs.",
+            "caption": "A postcard arrives after you part.",
+            "sha256": "f4abdb5224b93ac129fa16bf085f22cdea528f47c2c9e633d6ef13949be0edd1",
+            "bytes": 73276
+          },
+          {
+            "path": "/mini-apps/personal/longway/2.3.1/letter-41bfbffc02b4.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "A reply to Mora promises a slice of lemon cake by the lake.",
+            "caption": "Write back in your own words.",
+            "sha256": "41bfbffc02b4e369346087e7c9f0440b60e1865e9b9adf93974df4c52d4676d5",
+            "bytes": 62078
+          },
+          {
+            "path": "/mini-apps/personal/longway/2.3.1/reunion-f4076601a8b5.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "Mora walks beside the player in Pine Hollow and remembers the promise of dessert.",
+            "caption": "Meet again and pick up the conversation.",
+            "sha256": "f4076601a8b56e04b7e78abc46e8425b3d9b7b8d321b8b2ef7866eab5cd0c81f",
+            "bytes": 161274
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/personal/longway/2.3.1/cover-783ffd47d2cb.webp",
+        "width": 1280,
+        "height": 720,
+        "alt": "A traveler in a straw hat and a fox follow a path past purple flowers and a windmill.",
+        "sha256": "783ffd47d2cbe961265a9520435a99192bfae7d25f58547b9e9df2cbf1ec4941",
+        "bytes": 169272
+      },
+      "videos": {
+        "2.3.1": {
+          "path": "/mini-apps/personal/longway/2.3.1/walk-2e47cdf137d3.mp4",
+          "alt": "A fox and a traveler cross a meadow, a cliff and a snowy pass before joining friends in the forest and at camp.",
+          "caption": "From the first windmill to a fire under the lanterns.",
+          "sha256": "2e47cdf137d3683947dedab7843c7f7a012f76f67de454623877b958224ef9e2",
+          "bytes": 6192678
+        }
+      }
     }
   }
 }

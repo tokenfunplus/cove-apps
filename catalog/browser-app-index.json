@@ -7283,6 +7283,79 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "longway",
+        "name": "Longway",
+        "version": "2.3.1",
+        "description": "Walk with four wanderers, trade illustrated letters and hear old friends remember what you wrote.",
+        "min_host_version": "0.1.0-beta.29",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "files.save",
+          "chat.attach",
+          "ai.generate",
+          "speech.speak"
+        ],
+        "views": {
+          "panel": "index.html",
+          "page": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Write a letter from my walk.",
+            "Go for a quiet walk with the fox."
+          ]
+        },
+        "actions": [
+          {
+            "name": "walk.pages",
+            "description": "Choose a distance summary or a recent encounter. Personal letters and postcards stay private.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "guide.md",
+          "contextAction": "walk.pages",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Trail progress or the chosen encounter and its outcome."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Entertainment",
+      "artwork": "longway",
+      "features": [
+        "Follow a fox through ten landscapes. Gather wildflowers, trade with Mora and choose how 123 encounters unfold.",
+        "Share tea at the fire and walk with four travelers. Their stories unfold each time your paths cross.",
+        "Write back to illustrated postcards. A friend may bring up your letter when you meet again.",
+        "Play offline in English, Simplified Chinese or Japanese. Optionally let a local Cove model write campfire conversations and postcards."
+      ],
+      "sections": [
+        "On the trail",
+        "Fireside friends",
+        "Letters from afar",
+        "Local storytelling"
+      ],
+      "download_url": "/apps/personal/longway/2.3.1.coveapp",
+      "digest": "17bc2a34c4dd817ac1515d9097861f98478a5f5e1e76b7764edbed7b1d07febd",
+      "source_digest": "056e15450a83c5e333272c5fc484f84ed7138cb6c7cdebb3b14a20b2ba3fef6a",
+      "bytes": 8341349,
+      "package_blob_path": "mini-app-packages/personal/longway/2.3.1/17bc2a34c4dd817ac1515d9097861f98478a5f5e1e76b7764edbed7b1d07febd/2.3.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "cove",
         "app": "lucky-dip",
         "name": "Lucky Dip",
@@ -16540,6 +16613,10 @@
       "personal/driftborn": [
         "casual-games",
         "strategy-games"
+      ],
+      "personal/longway": [
+        "casual-games",
+        "notes-journals"
       ],
       "personal/fuu-post": [
         "casual-games"
