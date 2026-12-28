@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Driftborn</title>
+<script src="/cove-sdk.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game">
+ <canvas id="ocean" aria-hidden="true"></canvas>
+ <section id="hud" hidden>
+  <div id="biotrack"><span id="orb"></span><div class="vitals"><div class="line"><b id="level"></b><small id="health"></small></div><div class="bar"><i id="hp"></i></div><div class="bar xp"><i id="xp"></i></div></div></div>
+  <div id="where"><b></b><small></small></div>
+  <nav id="actions"></nav>
+  <button id="bearing" data-act="chart" hidden><i></i><span><b></b><small></small></span></button>
+  <div id="callout"></div>
+  <div id="streak"></div>
+  <div id="signs"></div>
+  <div id="moves"></div>
+  <div id="rec"></div>
+ </section>
+ <div id="layer"></div>
+ <div id="toast" role="status"></div><div id="fault" role="alert" hidden></div>
+</main>
+<script src="water.js"></script><script src="fauna.js"></script><script src="coastal.js"></script><script src="abyssal.js"></script>
+<script src="species.js"></script><script src="sonar.js"></script><script src="instinct.js"></script><script src="sea.js"></script><script src="voyage.js"></script><script src="landmarks.js"></script><script src="vision.js"></script>
+<script src="lexicon.js"></script><script src="chart.js"></script><script src="game.js"></script>
+</body></html>

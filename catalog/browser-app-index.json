@@ -3074,6 +3074,46 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "driftborn",
+        "name": "Driftborn",
+        "description": "Start as a tiny luminous swimmer. Survive among 100 species, explore 12 relics and outwit the guardians of four ocean layers. Play in English, Chinese, Japanese or Korean.",
+        "version": "1.1.1",
+        "min_host_version": "0.1.0-beta.26",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.26",
+      "category": "Entertainment",
+      "artwork": "driftborn",
+      "features": [
+        "Play in Simplified Chinese, Japanese, English or Korean. Use the globe on the title screen or pause and open Settings to switch languages without losing your dive.",
+        "Start small in Sunlit Bay. Catch stray swimmers, slip past larger hunters and find a way down through four ocean layers.",
+        "Swim through rings, pulse open shells and dash through crystals. Light two relics in a region to choose a new adaptation.",
+        "Combine nine organ upgrades with the traits you discover. Break each guardian’s orbit of golden cores before you go in for the bite.",
+        "Watch 100 species hunt in slow motion in the field guide. Resume your dive, try an endless run or race the three-minute daily challenge."
+      ],
+      "sections": [
+        "Survival",
+        "Sea chart",
+        "Symbiosis",
+        "Field guide"
+      ],
+      "download_url": "/apps/personal/driftborn/1.1.1.coveapp",
+      "digest": "ae7a5f7e562ebba1af4009b1ef1c2cba2fd6f8eed8d4e6e311a330e3c2471460",
+      "source_digest": "8906aa38d60c25f99fbd0cd125fb29c9cd594cba2c443c7e828abc6e2b794155",
+      "bytes": 8891011,
+      "package_blob_path": "mini-app-packages/personal/driftborn/1.1.1/ae7a5f7e562ebba1af4009b1ef1c2cba2fd6f8eed8d4e6e311a330e3c2471460/1.1.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "cove",
         "app": "duskbell-keep",
         "name": "Duskbell Keep",

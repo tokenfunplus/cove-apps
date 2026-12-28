@@ -1,0 +1,22 @@
+// Localized field notes in display order.
+const Species = (() => [
+  {name:['星芽','Starbud','星の芽','별싹'],note:['以微光为食。冲刺可摆脱减速，脉冲能吸来附近的食物。','It feeds on light. Dash to break a slow, or pulse to draw in nearby food.','光を食べて育つ。減速はダッシュで振り切り、近くの餌はパルスで集めよう。','작은 빛을 먹고 자라요. 돌진으로 감속을 풀고 파동으로 먹이를 모아요.']},
+  {name:['藻灯籽','Sunseed','ヒカリノミ','햇살씨'],note:['用绿膜收集日光。你游近时，它也不会逃。','Its green skin collects sunlight. It keeps drifting even when you draw close.','緑の膜で日差しを集める。近づいても逃げない。','초록빛 막으로 햇빛을 모아요. 가까이 가도 달아나지 않아요.']},
+  {name:['琉璃铃','Glassbell','ルリスズ','유리방울'],note:['成群的蓝铃会四散而逃。对准队伍中央冲刺。','Blue bells scatter when startled. Dash through the middle of the shoal.','驚くと散り散りになる。群れの真ん中を狙ってダッシュ。','놀라면 사방으로 흩어져요. 무리 한가운데로 돌진하세요.']},
+  {name:['金线虾','Goldstitch','キヌイトエビ','금실새우'],note:['尾巴一弹一停，像金线穿水。趁它减速时追上去。','Its tail stitches gold through the water. Catch it in the lull between flicks.','尾が引く金の糸を追い、ひと蹴りごとの隙を狙う。','꼬리가 물속에 금실을 수놓아요. 꼬리질이 멎을 때 따라잡으세요.']},
+  {name:['桃花水母','Peachbell','モモクラゲ','복사꽃해파리'],note:['花瓣收拢前会停住。侧游躲开随后射出的刺。','A pulse of its petals fires a dart. Slip sideways when it stops.','花びらが止まると針が飛ぶ。横へ泳いでかわそう。','꽃잎을 닫기 전에 멈춰요. 옆으로 헤엄쳐 가시를 피하세요.']},
+  {name:['紫棘球','Thistle Orb','ムラサキイガ','보라가시공'],note:['小小的刺球也有毒。先用脉冲震晕，再吞下。','Even small ones sting. Stun one with a pulse before you swallow it.','小さくても毒がある。パルスで気絶させてから食べよう。','작은 가시공에도 독이 있어요. 파동으로 기절시킨 뒤 삼키세요.']},
+  {name:['绯梭','Scarlet Lance','ヒイロヤリ','다홍화살'],note:['一旦出击就无法拐弯。守卫形态有三枚环绕的护核。','It cannot turn mid-charge. Its guardian form has three orbiting cores.','突進中は曲がれない。守護者になると三つの核をまとう。','돌진 중에는 방향을 바꿀 수 없어요. 수호자가 되면 핵 세 개가 주위를 돌아요.']},
+  {name:['嫩叶海马','Leaf Pony','ワカバタツ','새잎해마'],note:['叶鳍忽快忽慢。发现一只，附近可能还有两只。','Its leaf fins beat in bursts. Where you spot one, look for two more.','葉のひれを緩急つけて動かす。一匹見つけたら仲間も探そう。','잎사귀 지느러미를 불규칙하게 흔들어요. 한 마리 곁에 두 마리가 더 있을 수 있어요.']},
+  {name:['琥珀百足','Ambercoil','コハクムカデ','호박빛지네'],note:['会抢先吃掉小生物。它饱餐后，身旁会留下碎屑。','It hunts smaller drifters. Follow at a distance and gather the scraps it leaves.','小さな獲物を追う。少し離れて、食べ残しを拾おう。','작은 생물을 먼저 삼켜요. 멀찍이 따라가며 남긴 먹이를 주우세요.']},
+  {name:['潮纹鳐','Tidewing','シオナミエイ','물결가오리'],note:['宽鳍下藏着惊人的爆发力。它停住时避开正前方。','Its broad fins power a sudden charge. Leave its path when it holds still.','大きなひれで一気に突進する。止まったら正面を離れよう。','넓은 지느러미로 힘차게 돌진해요. 멈추면 정면을 피하세요.']},
+  {name:['紫囊盏','Violet Bladder','フジブクロ','자줏빛독잔'],note:['毒囊能远射。靠近后用脉冲同时清除毒弹、震晕本体。','A pulse at close range clears its shots and stuns the venom sac.','近くでパルスを放てば、毒弾を消しながら本体を気絶させられる。','가까이에서 파동을 써서 독탄을 없애고 본체를 기절시키세요.']},
+  {name:['棱光龟','Prismback','プリズムガメ','프리즘거북'],note:['金壳折射微光。它游得慢，等长大些再回来。','Its shell splits the light. Slow enough to leave and hunt again once you grow.','甲羅が光を虹色に分ける。泳ぎは遅い。大きくなってから狙おう。','등껍질이 빛을 여러 색으로 나눠요. 느리니 더 자란 뒤 사냥해도 돼요.']},
+  {name:['赤影乌贼','Shade Squid','アカカゲイカ','붉은그림자갑오징어'],note:['常静候猎物。守卫形态会射出一圈飞刺，从空隙穿过。','It waits in ambush. Slip between the darts of its guardian form’s circular volley.','じっと獲物を待つ。守護者の放つ針の輪は隙間を抜けよう。','매복해 먹이를 기다려요. 수호자가 원형으로 쏘는 가시 사이를 빠져나가세요.']},
+  {name:['冰轮螺','Frostwheel','コオリマキ','얼음바퀴고둥'],note:['螺壳如水晶。体型相近时，用脉冲震晕它更易吞噬。','Its shell gleams like crystal. A pulse makes it easier to swallow at a similar size.','水晶のような殻を持つ。同じ大きさならパルスで食べやすくなる。','수정 같은 껍질이 빛나요. 크기가 비슷하면 파동으로 기절시켜 삼키세요.']},
+  {name:['铜梳鳗','Coppercomb','アカガネウナギ','구리빗장어'],note:['梳齿般的鳍有时结队出现。别为追一条撞上同伴。','Its comb fins sometimes travel in company. Check behind it before chasing.','櫛のようなひれが目印。追う前に、近くの仲間を確かめよう。','빗살 지느러미를 흔들며 무리 지어 다니기도 해요. 쫓기 전에 뒤를 살피세요.']},
+  {name:['绛伞群母','Rose Siphon','ベニガサ','진홍우산해파리'],note:['有毒，三发齐射。用脉冲打断蓄力，趁机撤退。','Its venomous fan fires three shots. Interrupt the windup with a pulse and retreat.','毒を持ち三発同時に放つ。パルスで構えを崩し、距離を取ろう。','독가시 세 발을 쏴요. 힘을 모을 때 파동으로 끊고 물러나세요.']},
+  {name:['烬灯鮟鱇','Cinder Maw','オキビアンコウ','잿불아귀'],note:['灯饵下藏着巨口。守卫形态会一边突进一边向四周射击。','A lure hangs above its jaws. As a guardian it charges and fires in all directions.','灯の下には大きな口。守護者になると突進しながら全方向へ撃つ。','입 위에 빛을 매달고 있어요. 수호자가 되면 돌진하면서 사방에 탄을 쏴요.']},
+  {name:['月蓝龙','Moonwake','ツキアオリュウ','달빛룡'],note:['追击时游速骤增。等它锁定方向，再横向冲刺。','It gains speed in pursuit. Let it line up a charge, then dash across its path.','追うほどに速く泳ぐ。狙いを定めたら横へダッシュ。','추격할수록 빨라져요. 돌진할 방향이 정해지면 옆으로 피하세요.']},
+  {name:['深渊王冠','Abyssal Crown','深淵の王冠','심연의 왕관'],note:['吞下六枚护核，十秒内触碰本体。迟一步，它就会再生一枚。','Eat all six cores and reach its body within ten seconds, before a core regrows.','六つの核を食べ、十秒以内に本体へ。遅れると核が一つ再生する。','핵 여섯 개를 먹고 10초 안에 본체에 닿으세요. 늦으면 핵이 하나 재생돼요.']}
+])()
