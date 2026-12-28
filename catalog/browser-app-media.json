@@ -7636,6 +7636,74 @@
           "bytes": 11682881
         }
       }
+    },
+    "personal/driftborn": {
+      "screenshots": {
+        "1.1.0": [
+          {
+            "path": "/mini-apps/personal/driftborn/1.1.0/twilight-0a5690a8d173.webp",
+            "width": 1318,
+            "height": 653,
+            "alt": "A glowing swimmer dodges long pink tentacles in the Violet Rift.",
+            "caption": "Wait for the hunter to turn, then dash past its tentacles.",
+            "sha256": "0a5690a8d173a78b0caf33ae7415ed7e34d99273256a7e94c6c5db8cd513a614",
+            "bytes": 126544
+          },
+          {
+            "path": "/mini-apps/personal/driftborn/1.1.0/bond-ec8b0752b8a4.webp",
+            "width": 1318,
+            "height": 653,
+            "alt": "Two forms of Starbud show Leaf Mantle and Thorn Bloom side by side.",
+            "caption": "Hide and heal with a pulse, or stun attackers when they hit you.",
+            "sha256": "ec8b0752b8a416b634a635d5bf34279fd1715d83772a7350efee940d37501c0e",
+            "bytes": 64662
+          },
+          {
+            "path": "/mini-apps/personal/driftborn/1.1.0/chart-c3fbd3ac8d89.webp",
+            "width": 1318,
+            "height": 653,
+            "alt": "The sea chart shows the relics and adaptations of Ember Deep.",
+            "caption": "Pick a route through 12 relic sites across four regions.",
+            "sha256": "c3fbd3ac8d8940964d182768a0873ff9596d171226f01f9050f2f595584a49fc",
+            "bytes": 68002
+          },
+          {
+            "path": "/mini-apps/personal/driftborn/1.1.0/last-6746cfe6f383.webp",
+            "width": 1318,
+            "height": 653,
+            "alt": "A spiked guardian turns inside a ring of golden cores.",
+            "caption": "Take out the golden cores to expose the guardian.",
+            "sha256": "6746cfe6f383739e743ba1475227a37a69f23e93075caaa51522f9452eee84c6",
+            "bytes": 162418
+          },
+          {
+            "path": "/mini-apps/personal/driftborn/1.1.0/chase-30d1f3b31286.webp",
+            "width": 1318,
+            "height": 653,
+            "alt": "A blue Moonwake opens its jaws in the field guide’s observation view.",
+            "caption": "Feed a Moonwake and watch its jaws open in slow motion.",
+            "sha256": "30d1f3b3128609110bc95424a8301eb180cc8bd5608439ebdbcd248907037a5a",
+            "bytes": 39266
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/personal/driftborn/1.1.0/cover-e6b575a619a6.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": "Starbud glides through a sunlit reef, its golden core shining among translucent fins and lanternfish.",
+        "sha256": "e6b575a619a68cbfa142522742e7976a752a55a468efc300ffe8f5d13d2e20df",
+        "bytes": 431154
+      },
+      "videos": {
+        "1.1.0": {
+          "path": "/mini-apps/personal/driftborn/1.1.0/demo-13f608ffe96c.mp4",
+          "alt": "A dive through four ocean layers, an encounter with the last guardian and a close look at feeding in the field guide.",
+          "caption": "From your first bite in the shallows to a hunt in Ember Deep.",
+          "sha256": "13f608ffe96cf9e2a227ae22e71121bced9e2f85f289ff201f8c98b00469c640",
+          "bytes": 6329622
+        }
+      }
     }
   }
 }

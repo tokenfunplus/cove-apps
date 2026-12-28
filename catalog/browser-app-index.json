@@ -3035,6 +3035,45 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "driftborn",
+        "name": "Driftborn",
+        "description": "Start as a tiny luminous swimmer. Hunt, adapt and outwit the guardians of four ocean layers. Hunt among 100 species, explore 12 relics and grow living wings, spines or a second heart.",
+        "version": "1.1.0",
+        "min_host_version": "0.1.0-beta.26",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.26",
+      "category": "Entertainment",
+      "artwork": "driftborn",
+      "features": [
+        "Start small in Sunlit Bay. Catch stray swimmers, slip past larger hunters and find a way down through four ocean layers.",
+        "Swim through rings, pulse open shells and dash through crystals. Light two relics in a region to choose a new adaptation.",
+        "Combine nine organ upgrades with the traits you discover. Break each guardian’s orbit of golden cores before you go in for the bite.",
+        "Watch 100 species hunt in slow motion in the field guide. Resume your dive, try an endless run or race the three-minute daily challenge."
+      ],
+      "sections": [
+        "Survival",
+        "Sea chart",
+        "Symbiosis",
+        "Field guide"
+      ],
+      "download_url": "/apps/personal/driftborn/1.1.0.coveapp",
+      "digest": "4d10034f33568dc535723f4618a495dec67238c54836be09ee0802dc21dd28df",
+      "source_digest": "6cffcb494ace2bafe9855528eeda513d1e295140fa700d677aa777fdb091ade4",
+      "bytes": 8878603,
+      "package_blob_path": "mini-app-packages/personal/driftborn/1.1.0/4d10034f33568dc535723f4618a495dec67238c54836be09ee0802dc21dd28df/1.1.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "cove",
         "app": "duskbell-keep",
         "name": "Duskbell Keep",
@@ -16457,6 +16496,10 @@
         "casual-games",
         "puzzles-trivia",
         "design-illustration"
+      ],
+      "personal/driftborn": [
+        "casual-games",
+        "strategy-games"
       ],
       "personal/fuu-post": [
         "casual-games"
