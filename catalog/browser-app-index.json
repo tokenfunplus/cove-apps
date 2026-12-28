@@ -1612,6 +1612,86 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "clean-copy",
+        "name": "Clean Copy",
+        "description": "Repair PDF line breaks, deduplicate lists, clean transcripts or mask sensitive details locally. Review the result before copying, exporting or adding it to Chat.",
+        "version": "1.2.1",
+        "min_host_version": "0.1.0-beta.30",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach",
+          "files.open",
+          "files.save"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "suggestFor": [
+            "Fix line breaks and split words in text copied from a PDF.",
+            "Remove timestamps and merge speakers in a transcript.",
+            "给粘贴的清单去重并排序。",
+            "分享前遮盖邮箱、电话和敏感编号。"
+          ],
+          "accepts": [
+            "text/plain"
+          ]
+        },
+        "actions": [
+          {
+            "name": "copies.list",
+            "description": "Review recently saved text. Only copies saved with their original include it.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "copies.list",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Cleaned plain text, optionally followed by a separately labeled original."
+            }
+          ]
+        },
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.30",
+      "category": "Utilities",
+      "artwork": "clean-copy",
+      "features": [
+        "Paste text from a PDF and check split words in context before joining lines.",
+        "Remove duplicates, sort a list and strip old numbering before adding your own.",
+        "Clean up timestamps and sound cues, then group consecutive lines by speaker.",
+        "Mask contact details or phrases on this device. Review the result before copying, saving a text file or adding it to Chat."
+      ],
+      "sections": [
+        "PDF repair",
+        "Lists",
+        "Transcripts",
+        "Redaction",
+        "Saved copies"
+      ],
+      "download_url": "/apps/cove/clean-copy/1.2.1.coveapp",
+      "digest": "a7e58a6c14e872c34e84e786c4f0ba3ecc84a2393386ec2e009d2ff2a321faad",
+      "source_digest": "563be1b26f94347c82bca6ad7a9d0b891138745bc2feabd03d2026d56a226689",
+      "bytes": 678775,
+      "package_blob_path": "mini-app-packages/cove/clean-copy/1.2.1/a7e58a6c14e872c34e84e786c4f0ba3ecc84a2393386ec2e009d2ff2a321faad/1.2.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "cozy-cove",
         "name": "Cozy Cove",
         "version": "0.5.2",
@@ -13034,6 +13114,189 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "save-point",
+        "name": "Save Point",
+        "version": "1.2.1",
+        "min_host_version": "0.1.0-beta.30",
+        "description": "Save your next step, plan a project on a quest board, run a focus timer and draft daily or weekly progress recaps. Resume any checkpoint or turn an excerpt into a step.",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach",
+          "ai.generate"
+        ],
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ],
+        "actions": [
+          {
+            "name": "checkpoints.list",
+            "description": "Choose a recent checkpoint with or without its note. Saved links are excluded.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "library.resume",
+            "description": "Show the number of active projects without names, steps or links.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "checkpoints.list",
+          "fields": [
+            {
+              "name": "project",
+              "description": "Name of a project at the time of review."
+            },
+            {
+              "name": "step",
+              "description": "The user's intended next action. It may still be unfinished."
+            },
+            {
+              "name": "saved",
+              "description": "Time the checkpoint was saved, in UTC."
+            },
+            {
+              "name": "note",
+              "description": "Optional text included only for a checkpoint selected with its note."
+            }
+          ]
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "suggestFor": [
+            "Save where I left off in this project and what I should do next.",
+            "Plan my tasks, start a focus session and recap this week.",
+            "帮我记下工作进度，回来后继续。",
+            "帮我列出任务，开始专注，回顾这周的进展。"
+          ],
+          "accepts": [
+            "text/plain"
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.30",
+      "category": "Productivity",
+      "artwork": "save-point",
+      "features": [
+        "Leave a next step, a note and a link so you can pick up where you stopped.",
+        "Start a task board from a checklist, a template or a passage you selected in Chrome.",
+        "Choose a task and set a focus timer. Pause for a break and resume when you are ready.",
+        "Review completed tasks, checkpoints and focus time for a day or a week. Add your recap to a Chat draft."
+      ],
+      "sections": [
+        "Checkpoints",
+        "Quest board",
+        "Focus timer",
+        "Progress recap"
+      ],
+      "download_url": "/apps/cove/save-point/1.2.1.coveapp",
+      "digest": "7105fd90f748daef8741c63b0017ac3fd8645f3e14b0d46dd109dd3dbe2b7198",
+      "source_digest": "7547ced157a6c809eb86cdb6bc047326ad00ff014435314448bb3425d2482ea2",
+      "bytes": 433085,
+      "package_blob_path": "mini-app-packages/cove/save-point/1.2.1/7105fd90f748daef8741c63b0017ac3fd8645f3e14b0d46dd109dd3dbe2b7198/1.2.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "scroll-stitch",
+        "version": "1.2.1",
+        "min_host_version": "0.1.0-beta.30",
+        "name": "Scroll Stitch",
+        "description": "Stitch screenshots, arrange photos in grids or comparisons, hide private details and split long images into numbered PNGs.",
+        "icon": "icon.png",
+        "entry": "index.html",
+        "capabilities": [
+          "files.save",
+          "chat.attach",
+          "local.layout"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Stitch screenshots and cover private names in a chat.",
+            "Build a photo collage or compare before and after pictures.",
+            "Split my long screenshot into numbered PNG files.",
+            "把几张聊天截图拼成长图并遮住名字。"
+          ]
+        },
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ],
+        "actions": [
+          {
+            "name": "proofs.list",
+            "description": "Review saved, flattened previews with their dimensions and number of masks.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "proofs.list",
+          "fields": [
+            {
+              "name": "dimensions",
+              "description": "Final image size in pixels before slicing."
+            },
+            {
+              "name": "masks",
+              "description": "Number of solid covers applied. A count does not guarantee privacy."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.30",
+      "category": "Creativity",
+      "artwork": "scroll-stitch",
+      "features": [
+        "Join overlapping screenshots and adjust each seam to remove repeated lines and fixed bars.",
+        "Arrange photos in a grid or compare two images side by side.",
+        "Place opaque covers over private details and check the result at full size before sharing.",
+        "Export one PNG or split a long image by height or count into numbered PNGs in a ZIP file."
+      ],
+      "sections": [
+        "Stitch screenshots",
+        "Photo collage",
+        "Hide details",
+        "Split a scroll",
+        "Saved previews"
+      ],
+      "download_url": "/apps/cove/scroll-stitch/1.2.1.coveapp",
+      "digest": "1dc2786b63035b5e350b96939d2ed89d50654a2780347d7ea07a10347aeabe53",
+      "source_digest": "8007c0eaf068b76573d8dc45afeb42e34f943b58a12bd5f274150c1e53ce588a",
+      "bytes": 754987,
+      "package_blob_path": "mini-app-packages/cove/scroll-stitch/1.2.1/1dc2786b63035b5e350b96939d2ed89d50654a2780347d7ea07a10347aeabe53/1.2.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "second-take",
         "name": "Second Take",
         "description": "Practice a talk or interview. Compare timed takes, inspect pauses in approved audio and get feedback on specific lines.",
@@ -16824,6 +17087,18 @@
         "casual-games",
         "puzzles-trivia",
         "habits-wellbeing"
+      ],
+      "cove/save-point": [
+        "tasks-planning",
+        "focus-time"
+      ],
+      "cove/clean-copy": [
+        "writing",
+        "files-conversion"
+      ],
+      "cove/scroll-stitch": [
+        "photo-video",
+        "files-conversion"
       ]
     }
   }

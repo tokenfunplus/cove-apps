@@ -1,0 +1,38 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "scroll-stitch",
+  "version": "1.2.1",
+  "min_host_version": "0.1.0-beta.30",
+  "name": "Scroll Stitch",
+  "description": "Stitch screenshots, arrange photos in grids or comparisons, hide private details and split long images into numbered PNGs.",
+  "icon": "icon.png",
+  "entry": "index.html",
+  "capabilities": ["files.save", "chat.attach", "local.layout"],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "accepts": ["text/plain"],
+    "suggestFor": [
+      "Stitch screenshots and cover private names in a chat.",
+      "Build a photo collage or compare before and after pictures.",
+      "Split my long screenshot into numbered PNG files.",
+      "把几张聊天截图拼成长图并遮住名字。"
+    ]
+  },
+  "accepts": [{"type": "cove.browser-selection/1"}],
+  "actions": [{
+    "name": "proofs.list",
+    "description": "Review saved, flattened previews with their dimensions and number of masks.",
+    "inputSchema": {"type": "object", "properties": {}, "additionalProperties": false}
+  }],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "proofs.list",
+    "fields": [
+      {"name": "dimensions", "description": "Final image size in pixels before slicing."},
+      {"name": "masks", "description": "Number of solid covers applied. A count does not guarantee privacy."}
+    ]
+  }
+}

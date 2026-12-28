@@ -1,0 +1,47 @@
+{
+  "format": "cove.startup/1",
+  "steps": [
+    [
+      {
+        "sql": "CREATE TABLE projects (id TEXT PRIMARY KEY, name TEXT NOT NULL, slug TEXT NOT NULL UNIQUE, ver INTEGER NOT NULL, archived INTEGER NOT NULL DEFAULT 0)"
+      },
+      {
+        "sql": "CREATE TABLE points (id TEXT PRIMARY KEY, project TEXT NOT NULL REFERENCES projects(id), ver INTEGER NOT NULL, stamp INTEGER NOT NULL, step TEXT NOT NULL, note TEXT NOT NULL, link TEXT NOT NULL, UNIQUE(project,ver))"
+      },
+      {
+        "sql": "CREATE TABLE clippings (id TEXT PRIMARY KEY, stamp INTEGER NOT NULL, body TEXT NOT NULL, link TEXT NOT NULL)"
+      },
+      {
+        "sql": "CREATE TABLE options (name TEXT PRIMARY KEY, value TEXT NOT NULL)"
+      }
+    ],
+    [
+      {
+        "sql": "ALTER TABLE points ADD COLUMN caption TEXT"
+      }
+    ],
+    [
+      {
+        "sql": "ALTER TABLE projects ADD COLUMN board_rev TEXT NOT NULL DEFAULT ''"
+      },
+      {
+        "sql": "ALTER TABLE projects ADD COLUMN board_stamp INTEGER NOT NULL DEFAULT 0"
+      },
+      {
+        "sql": "CREATE TABLE quests (project TEXT NOT NULL REFERENCES projects(id), pos INTEGER NOT NULL, task TEXT NOT NULL, done INTEGER NOT NULL, PRIMARY KEY(project,pos))"
+      },
+      {
+        "sql": "CREATE INDEX quest_done ON quests(done)"
+      },
+      {
+        "sql": "CREATE INDEX point_stamp ON points(stamp)"
+      },
+      {
+        "sql": "CREATE TABLE focus_log (id TEXT PRIMARY KEY, ended INTEGER NOT NULL, seconds INTEGER NOT NULL, project TEXT NOT NULL)"
+      },
+      {
+        "sql": "CREATE TABLE focus_clock (slot INTEGER PRIMARY KEY, state TEXT NOT NULL)"
+      }
+    ]
+  ]
+}

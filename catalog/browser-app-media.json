@@ -7844,6 +7844,246 @@
           "bytes": 6192678
         }
       }
+    },
+    "cove/save-point": {
+      "screenshots": {
+        "1.2.1": [
+          {
+            "path": "/mini-apps/cove/save-point/1.2.1/filled-588824aa611d.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A duck plants a flag at sunset above a draft task to add ferry times to slide 7.",
+            "caption": "Leave yourself one clear next step.",
+            "sha256": "588824aa611d3feefcf0e5ec282f8bcecd6c0e2d13ac52c40c4899238fd633cc",
+            "bytes": 285694
+          },
+          {
+            "path": "/mini-apps/cove/save-point/1.2.1/dark-db6080ca65cb.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A campfire scene shows the saved task and a note about weekend crossings.",
+            "caption": "Pick up the project with your notes at hand.",
+            "sha256": "db6080ca65cbfc9f344e92efb7ac834ce4fa1d87f4e6559c06bc51ffe46b5641",
+            "bytes": 342758
+          },
+          {
+            "path": "/mini-apps/cove/save-point/1.2.1/board-1e6a9a28bbae.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Two of five tasks are checked off on a job application board.",
+            "caption": "Start with a checklist and pick your next task.",
+            "sha256": "1e6a9a28bbaee160bb759678e0a3130555ce28f1d29b384c0d615667c58a4ddb",
+            "bytes": 185646
+          },
+          {
+            "path": "/mini-apps/cove/save-point/1.2.1/focus-c51bc8d2f97d.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A campfire timer is set for 25 minutes of résumé editing.",
+            "caption": "Choose how long to focus on a single task.",
+            "sha256": "c51bc8d2f97dd83304af594e7bbeed3dcade37435d374c42e9615c7a1bd5eea8",
+            "bytes": 238982
+          },
+          {
+            "path": "/mini-apps/cove/save-point/1.2.1/recap-02416b6abec4.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A weekly recap lists completed tasks, checkpoints and focus time.",
+            "caption": "Review your week and add a summary to a Chat draft.",
+            "sha256": "02416b6abec4bf7cd82550a08da78dab49a88ef5db416b3efb2a021ea14bd164",
+            "bytes": 201718
+          },
+          {
+            "path": "/mini-apps/cove/save-point/1.2.1/panel-0b26a24ca1be.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "An island itinerary checkpoint appears next to Chat in a narrow panel.",
+            "caption": "Resume a project without leaving Chat.",
+            "sha256": "0b26a24ca1bec5bc50f7eb5aecf0a92e659cc26533f7a835b708c1c4ba19a14b",
+            "bytes": 258750
+          },
+          {
+            "path": "/mini-apps/cove/save-point/1.2.1/card-8e076a3523c2.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A Chat card shows the saved step with controls to read its note or use a copy.",
+            "caption": "Return to the checkpoint you shared.",
+            "sha256": "8e076a3523c2cb5bcd69c7f4990d70fa45c159f34e96549ba1bf6bce511c1f10",
+            "bytes": 163812
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/save-point/1.2.1/cover-3dfae69454f4.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "A pixel-art duck carries a red flag above a purple valley at sunset.",
+        "sha256": "3dfae69454f45bbb938cb1b4e4349c718320ad2247afaa6e142776b43209bcc8",
+        "bytes": 278224
+      }
+    },
+    "cove/clean-copy": {
+      "screenshots": {
+        "1.2.1": [
+          {
+            "path": "/mini-apps/cove/clean-copy/1.2.1/review-a6fa9150710c.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "The split word phytoplankton has been rejoined in the PDF review pane beside a red sun and crane.",
+            "caption": "Check a broken word in its sentence.",
+            "sha256": "a6fa9150710c7496e65067250229a353c79ef21bdcb0f614336bebe332d3d63c",
+            "bytes": 653754
+          },
+          {
+            "path": "/mini-apps/cove/clean-copy/1.2.1/list-done-26cd46abbb96.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A numbered list contains six names after three duplicates were removed.",
+            "caption": "Turn spreadsheet cells into a sorted list.",
+            "sha256": "26cd46abbb9661dd07fb46bd5497bef7dcf700c61818d23e6021f66050e5e480",
+            "bytes": 782052
+          },
+          {
+            "path": "/mini-apps/cove/clean-copy/1.2.1/transcript-8b6c0a04029f.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A meeting transcript shows time codes, speaker names and a laughter cue.",
+            "caption": "Remove timestamps and group lines by speaker.",
+            "sha256": "8b6c0a04029f2ba5b6daa1e2f93f965f7f71c7073f4d58c0054923fbcba8c457",
+            "bytes": 760406
+          },
+          {
+            "path": "/mini-apps/cove/clean-copy/1.2.1/redact-ace1b8aec564.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "The preview masks the venue, phone number and email address on a visitor pass.",
+            "caption": "Review masked details before copying or exporting.",
+            "sha256": "ace1b8aec5643c7060d0c300f63af17eed33a281d565c828255d868e5a4de7dc",
+            "bytes": 779860
+          },
+          {
+            "path": "/mini-apps/cove/clean-copy/1.2.1/dark-e02d73c14427.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "The dark editor displays repaired paragraphs and separate bullet points.",
+            "caption": "Keep lists intact when fixing line breaks.",
+            "sha256": "e02d73c14427c04a76a8e598b535a09b8b661ebff2808be41f406dadfd938dfc",
+            "bytes": 573390
+          },
+          {
+            "path": "/mini-apps/cove/clean-copy/1.2.1/panel-37681005710b.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A hyphenated word and its surrounding sentence appear in the narrow Chat panel.",
+            "caption": "Decide which hyphens to keep beside Chat.",
+            "sha256": "37681005710be8b9b36a4bae138ec8eac9d82bf19e401a7bc926741567ae4ef1",
+            "bytes": 300230
+          },
+          {
+            "path": "/mini-apps/cove/clean-copy/1.2.1/compare-b1f3dfab7492.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A saved Chat card shows a split word next to the repaired version.",
+            "caption": "Compare the original and cleaned passage in Chat.",
+            "sha256": "b1f3dfab7492596da3f06b9e2e412daa84a8f210d873c703284f7c8e6724b7b9",
+            "bytes": 247438
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/clean-copy/1.2.1/cover-1cf2c389d91e.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "A white crane crosses a vermilion sun above waves on golden paper.",
+        "sha256": "1cf2c389d91e507e0b63e37c2727d20bf3d1ed620ccd2588d06b75fe12d999fe",
+        "bytes": 1347646
+      }
+    },
+    "cove/scroll-stitch": {
+      "screenshots": {
+        "1.2.1": [
+          {
+            "path": "/mini-apps/cove/scroll-stitch/1.2.1/page-751bc1049695.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A red sailboat floats above four tools for joining, arranging, covering and splitting images.",
+            "caption": "Start with screenshots, a photo set or one long image.",
+            "sha256": "751bc104969535d243083fcc43545ad1ca1428ea3ef655c05ae1a9f8b6f14527",
+            "bytes": 931414
+          },
+          {
+            "path": "/mini-apps/cove/scroll-stitch/1.2.1/seam-497efaaff5d1.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Two chat screenshots meet at an adjustable join with independent trim controls.",
+            "caption": "Trim repeated lines at each join.",
+            "sha256": "497efaaff5d152a468affa237f206c565839e6ea0b2ee3f0f690289a6eb9167b",
+            "bytes": 715416
+          },
+          {
+            "path": "/mini-apps/cove/scroll-stitch/1.2.1/collage-2e3057a2a378.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Four mountain scenes form a grid with controls for photo order and margins.",
+            "caption": "Arrange photos and adjust the spacing.",
+            "sha256": "2e3057a2a37866e02bf064098b4fc83083ae9025aed1d5107027ff5a88a7678c",
+            "bytes": 730718
+          },
+          {
+            "path": "/mini-apps/cove/scroll-stitch/1.2.1/redact-e6fa4ef91205.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "An opaque rectangle covers the passenger name on an example ferry pass.",
+            "caption": "Hide a name before sharing a ticket.",
+            "sha256": "e6fa4ef912053249873c4ef6e0021d3e968dc38f9a9b53b07d55cfac77c764d8",
+            "bytes": 739122
+          },
+          {
+            "path": "/mini-apps/cove/scroll-stitch/1.2.1/split-af31501f6ad7.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "Four numbered thumbnails show a travel plan divided into equal parts.",
+            "caption": "Split a long image into numbered PNG files.",
+            "sha256": "af31501f6ad7eeebbd712d8047b3884536f7dc36341b666ba97f996cbc2368a9",
+            "bytes": 697666
+          },
+          {
+            "path": "/mini-apps/cove/scroll-stitch/1.2.1/dark-a7264061a514.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "The export preview shows solid covers over chat names next to a Save PNG button.",
+            "caption": "Inspect each covered area before saving.",
+            "sha256": "a7264061a514f8650d796122eb65397dfb29f58b82987ac57799d7c90583a791",
+            "bytes": 708548
+          },
+          {
+            "path": "/mini-apps/cove/scroll-stitch/1.2.1/panel-e6d56d0b4f39.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "The narrow Chat panel shows the first join between two screenshots.",
+            "caption": "Adjust a join without leaving Chat.",
+            "sha256": "e6d56d0b4f397528671950040a1aa1d4d090ce20544d7aee4e2551f7c879f288",
+            "bytes": 255012
+          },
+          {
+            "path": "/mini-apps/cove/scroll-stitch/1.2.1/card-01747b6b0d5e.webp",
+            "width": 2880,
+            "height": 1620,
+            "alt": "A saved Chat card displays a flattened thumbnail of a long conversation with names covered.",
+            "caption": "Reopen the preview you shared in Chat.",
+            "sha256": "01747b6b0d5e65470e53d626786bb98c7bd0afa4d6e13a3818d070c9ac83f637",
+            "bytes": 436508
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/scroll-stitch/1.2.1/cover-ed14727bf25d.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "A red sail crosses jade water between blue-green mountains and a stone bridge.",
+        "sha256": "ed14727bf25d306a199db4ad3a736c4390c9f62efa9551c581aaf65a8c4c7380",
+        "bytes": 1546618
+      }
     }
   }
 }

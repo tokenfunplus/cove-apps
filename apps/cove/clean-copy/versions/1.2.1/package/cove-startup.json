@@ -1,0 +1,21 @@
+{
+  "format": "cove.startup/1",
+  "steps": [
+    [
+      {
+        "sql": "CREATE TABLE preferences (id INTEGER PRIMARY KEY, data TEXT NOT NULL)",
+        "params": []
+      },
+      {
+        "sql": "CREATE TABLE copies (id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL, final TEXT NOT NULL, original TEXT, joins INTEGER NOT NULL)",
+        "params": []
+      }
+    ],
+    [
+      {
+        "sql": "ALTER TABLE copies ADD COLUMN redacted INTEGER NOT NULL DEFAULT 0",
+        "params": []
+      }
+    ]
+  ]
+}

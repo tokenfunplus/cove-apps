@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Save Point</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="inline.css">
+  <script src="/cove-sdk.js"></script>
+  <script type="module" src="inline.js"></script>
+  <link rel="stylesheet" href="cove-controls.css">
+  <script defer src="cove-controls.js"></script>
+</head>
+<body>
+  <main id="card">
+    <header><h1 id="name"></h1><button type="button" id="mini-lang">中文</button></header>
+    <section id="snapshot"><div id="art"></div><div id="read"><b class="pixel" id="mode"></b><p id="text" tabindex="0" aria-labelledby="mode" dir="auto"></p></div></section>
+    <p id="at"></p>
+    <div class="row">
+      <button id="view" type="button" hidden></button>
+      <button id="branch" type="button" class="primary" hidden></button>
+    </div>
+    <nav id="pages" hidden><button type="button" id="prev">←</button><button type="button" id="pos" aria-expanded="false" aria-controls="selection"></button><button type="button" id="next">→</button></nav>
+    <div id="selection" hidden></div>
+    <p id="message" role="status"></p>
+  </main>
+</body>
+</html>

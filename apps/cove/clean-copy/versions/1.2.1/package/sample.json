@@ -1,0 +1,20 @@
+{
+  "examples": [
+    {
+      "title": "Repair a PDF excerpt",
+      "text": "Meet me at the\ngar-\nden gate.\n\n• North entrance\n• Bring a ticket\n\nCheck the split word and keep the bulleted list intact."
+    },
+    {
+      "title": "Combine two packing lists",
+      "text": "1. Charger\n2. Walking shoes\n3. Passport\n\n• Passport\n• Raincoat\n• Charger\n\nStrip the markers and remove duplicates to leave four items."
+    },
+    {
+      "title": "Turn a meeting transcript into dialogue",
+      "text": "[00:03] Ava: Doors open at ten.\n[00:08] Ava: Can we set up at nine?\n[00:13] Leo: Yes, I’ll bring the signs.\n\nRemove timestamps and merge Ava’s lines."
+    },
+    {
+      "title": "Mask contact details before sharing",
+      "text": "Please update order #KP-8426.\nEmail: ava@example.com\nCall +1 (202) 555-0147 after noon.\n\nPreview the three replacements and check for anything missed. Add names or other phrases to mask them too."
+    }
+  ]
+}
