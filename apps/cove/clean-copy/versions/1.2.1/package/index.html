@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean Copy</title>
+<script src="/cove-sdk.js"></script>
+<link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cove-controls.css">
+  <script defer src="cove-controls.js"></script>
+</head>
+<body>
+<div class="scene" aria-hidden="true"><div class="sky"></div><div class="sea"></div></div>
+<main>
+  <header>
+    <div class="logo"><h1>Clean Copy</h1><span class="seal" aria-hidden="true">浄</span></div>
+    <p data-t="intro"></p>
+  </header>
+  <section class="sheet">
+    <nav id="modes">
+      <button id="modePdf" data-mode="pdf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7l-5-5v5h5M8 11h8m-8 4h8m-8 3h5"/></svg>
+        <span data-t="pdf"></span><small data-t="pdfHint"></small>
+      </button>
+      <button id="modeList" data-mode="list">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5h11M10 12h11M10 19h11M2 5l1.7 1.6L7 3m-5 9 1.7 1.6L7 10m-5 9 1.7 1.6L7 17"/></svg>
+        <span data-t="list"></span><small data-t="listHint"></small>
+      </button>
+      <button id="modeTranscript" data-mode="transcript">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4m4-8v12m4-16v20m4-14v8m4-11v14m4-9v4"/></svg>
+        <span data-t="transcript"></span><small data-t="transcriptHint"></small>
+      </button>
+      <button id="modeRedact" data-mode="redact">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 5v6c0 5 4.2 9 8.5 11 4.3-2 8.5-6 8.5-11V5L12 2Z"/><path d="M8 12h8" stroke-width="3"/></svg>
+        <span data-t="redact"></span><small data-t="redactHint"></small>
+      </button>
+    </nav>
+    <div class="row top">
+      <button id="import" hidden data-t="open"></button>
+      <button id="example" data-t="example"></button>
+      <button id="rules" data-t="rules"></button>
+      <button id="saved" data-t="saved" hidden></button>
+      <button id="lang" lang="zh-Hans">中文</button>
+    </div>
+    <section class="incoming" id="incoming" hidden>
+      <p id="from"></p><p id="quote"></p>
+      <div class="row"><button id="take" class="primary" data-t="load"></button><button id="skip" data-t="dismiss"></button></div>
+    </section>
+    <div class="row tabs" role="group">
+      <button id="sourceTab" data-t="before"></button>
+      <button id="reviewTab"><span data-t="review"></span><small id="editCount"></small></button>
+      <button id="resultTab" data-t="after"></button>
+      <button id="focus" aria-pressed="false">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 18 18" aria-hidden="true">
+          <path d="M2 7V2h5m4 0h5v5m0 4v5h-5m-4 0H2v-5"/>
+          <path d="M7 2v5H2m14 0h-5V2m0 14v-5h5M2 11h5v5"/>
+        </svg><span id="focusLabel"></span>
+      </button>
+    </div>
+    <div id="sourceView" class="pane">
+      <textarea id="source" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" dir="auto"></textarea>
+      <div class="row tools"><span id="size"></span><button id="reuse" hidden data-t="reuse"></button><button id="nextMatch" hidden></button><button id="maskSelection" data-t="maskSelection" hidden></button><button id="protect" data-t="protect"></button><button id="clear" data-t="clear"></button></div>
+      <div id="listControls" class="controls" hidden>
+        <div class="selects">
+          <label><span data-t="split"></span><select id="listSplit"><option value="lines" data-t="rows"></option><option value="cells" data-t="cells"></option></select></label>
+          <label><span data-t="order"></span><select id="listOrder"><option value="original" data-t="same"></option><option value="asc" data-t="asc"></option><option value="desc" data-t="desc"></option></select></label>
+          <label><span data-t="style"></span><select id="listStyle"><option value="plain" data-t="plainList"></option><option value="number" data-t="number"></option><option value="bullet" data-t="bullet"></option></select></label>
+        </div>
+        <div class="checks">
+          <label><input type="checkbox" id="trim" checked><span data-t="trim"></span></label>
+          <label><input type="checkbox" id="markers"><span data-t="markers"></span></label>
+          <label><input type="checkbox" id="dedupe" checked><span data-t="dedupe"></span></label>
+          <label><input type="checkbox" id="ignoreCase" checked><span data-t="ignoreCase"></span></label>
+        </div>
+      </div>
+      <div id="transcriptControls" class="controls" hidden>
+        <div class="selects">
+          <label><span data-t="speakers"></span><select id="speakers"><option value="merge" data-t="merge"></option><option value="keep" data-t="keepNames"></option><option value="drop" data-t="dropNames"></option></select></label>
+          <div class="checks">
+            <label><input type="checkbox" id="timestamps" checked><span data-t="timestamps"></span></label>
+            <label><input type="checkbox" id="cues"><span data-t="cues"></span></label>
+          </div>
+        </div>
+      </div>
+      <div id="redactControls" class="controls" hidden>
+        <p data-t="localMasks"></p>
+        <div class="selects">
+          <label><span data-t="extraMasks"></span><textarea id="literals" rows="2" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" dir="auto"></textarea></label>
+          <label><span data-t="maskStyle"></span><select id="redactionStyle"><option value="labels" data-t="labels"></option><option value="blocks" data-t="blocks"></option></select></label>
+        </div>
+      </div>
+    </div>
+    <div id="reviewView" class="pane" hidden>
+      <div class="row filters">
+        <button id="allEdits"><span data-t="all"></span> <span id="total"></span></button>
+        <button id="pendingEdits"><span data-t="pending"></span> <span id="pendingCount"></span></button>
+        <button id="pickedEdits"><span data-t="picked"></span> <span id="pickedCount"></span></button>
+      </div>
+      <div class="row pager"><button id="prev" aria-label="Previous change">←</button><button id="position"></button><button id="next" aria-label="Next change">→</button></div>
+      <div class="comparison"><div id="beforeLine" dir="auto"></div><span class="flow" aria-hidden="true">➝</span><div id="afterLine" dir="auto"></div></div>
+      <div id="context" dir="auto"></div>
+      <div class="row decision"><p id="cue"></p><button id="undoDecision" data-t="reset"></button></div>
+      <div class="row options"><button id="join"></button><button id="hyphen" data-t="hyphen"></button><button id="stop" data-t="break"></button></div>
+    </div>
+    <div id="resultView" class="pane" hidden>
+      <textarea id="result" readonly dir="auto" spellcheck="false"></textarea>
+      <div id="redactionReview" hidden>
+        <p data-t="missed"></p>
+        <label><input type="checkbox" id="confirmRedaction"><span data-t="reviewed"></span></label>
+      </div>
+      <div class="row tools"><span id="changes"></span><button id="export" data-t="export" hidden></button><button id="save" data-t="save" hidden></button></div>
+    </div>
+    <div class="row bottom">
+      <div id="feedback"><span id="summary"></span><button id="jumpPending" hidden></button><span id="status" role="status"></span></div>
+      <button id="draft" hidden data-t="draft"></button>
+      <button class="primary" id="go"></button>
+    </div>
+  </section>
+  <div class="disclosure"><span id="hint" data-t="hint"></span></div>
+</main>
+<dialog id="exampleLibrary" aria-labelledby="exampleTitle">
+  <h2 id="exampleTitle"></h2>
+  <div id="examples"></div>
+  <div class="row end"><button data-close data-t="cancel"></button></div>
+</dialog>
+<dialog id="settings" aria-labelledby="settingsTitle">
+  <h2 id="settingsTitle" data-t="rules"></h2>
+  <label><input type="checkbox" id="lines"><span data-t="lines"></span></label>
+  <label><input type="checkbox" id="words"><span data-t="words"></span></label>
+  <label><input type="checkbox" id="sentences"><span data-t="sentences"></span></label>
+  <label><input type="checkbox" id="verse"><span data-t="verse"></span></label>
+  <p data-t="fixed"></p>
+  <div class="row end"><button data-close data-t="cancel"></button><button class="primary" id="apply" data-t="apply"></button></div>
+</dialog>
+<dialog id="shelf" aria-labelledby="shelfTitle">
+  <h2 id="shelfTitle" data-t="saved"></h2>
+  <p data-t="shelfHelp"></p><div id="records"></div>
+  <div class="row end"><button data-close data-t="close"></button><button class="primary" id="reviewChat" data-t="share" hidden></button></div>
+</dialog>
+<dialog id="storing" aria-labelledby="saveTitle">
+  <h2 id="saveTitle" data-t="save"></h2><p data-t="explain"></p>
+  <label id="pairRow"><input id="pair" type="checkbox"><span data-t="pair"></span></label>
+  <p id="budget" role="status"></p>
+  <div class="row end"><button data-close data-t="cancel"></button><button id="confirmSave" class="primary" data-t="save"></button></div>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle"></h2><p id="warning"></p>
+  <div class="row end"><button data-close data-t="cancel"></button><button class="primary" id="proceed"></button></div>
+</dialog>
+<script src="clean.js"></script>
+<script src="store.js"></script>
+<script src="tools.js"></script>
+<script src="examples.js"></script>
+<script src="app.js"></script>
+</body></html>

@@ -32,6 +32,8 @@ importers:
 
   apps/cove/cherry-float: {}
 
+  apps/cove/clean-copy: {}
+
   apps/cove/cozy-cove: {}
 
   apps/cove/cue-room: {}
@@ -129,6 +131,10 @@ importers:
   apps/cove/rowfold: {}
 
   apps/cove/same-angle: {}
+
+  apps/cove/save-point: {}
+
+  apps/cove/scroll-stitch: {}
 
   apps/cove/second-take: {}
 

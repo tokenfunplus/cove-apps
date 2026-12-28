@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Scroll Stitch</title>
+  <link rel="stylesheet" href="silk.css">
+  <link rel="preload" href="art/river.webp" as="image">
+  <script src="/cove-sdk.js"></script>
+  <script defer src="stitch.js"></script>
+  <script defer src="album.js"></script>
+  <script defer src="host.js"></script>
+  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="cove-controls.css">
+  <script defer src="cove-controls.js"></script>
+</head>
+<body>
+  <input type="file" hidden id="files" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" multiple>
+  <main id="app" aria-busy="true"></main>
+  <output id="status" role="status" hidden></output>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+</body>
+</html>

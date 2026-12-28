@@ -1,0 +1,56 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "clean-copy",
+  "name": "Clean Copy",
+  "description": "Repair PDF line breaks, deduplicate lists, clean transcripts or mask sensitive details locally. Review the result before copying, exporting or adding it to Chat.",
+  "version": "1.2.1",
+  "min_host_version": "0.1.0-beta.30",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "chat.attach",
+    "files.open",
+    "files.save"
+  ],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "suggestFor": [
+      "Fix line breaks and split words in text copied from a PDF.",
+      "Remove timestamps and merge speakers in a transcript.",
+      "给粘贴的清单去重并排序。",
+      "分享前遮盖邮箱、电话和敏感编号。"
+    ],
+    "accepts": [
+      "text/plain"
+    ]
+  },
+  "actions": [
+    {
+      "name": "copies.list",
+      "description": "Review recently saved text. Only copies saved with their original include it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "copies.list",
+    "fields": [
+      {
+        "name": "content",
+        "description": "Cleaned plain text, optionally followed by a separately labeled original."
+      }
+    ]
+  },
+  "accepts": [
+    {
+      "type": "cove.browser-selection/1"
+    }
+  ]
+}

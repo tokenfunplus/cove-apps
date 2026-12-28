@@ -1,0 +1,36 @@
+<!doctype html><html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clean Copy</title>
+<script src="/cove-sdk.js"></script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="inline.css">
+  <link rel="stylesheet" href="cove-controls.css">
+  <script defer src="cove-controls.js"></script>
+</head>
+<body>
+<article id="card">
+  <div class="title"><h1>Clean Copy</h1><span id="count"></span></div>
+  <div class="row controls">
+    <button id="toggle" hidden>Original</button>
+    <button id="compare" hidden aria-controls="compareView"></button>
+    <button id="expand">A+</button><button id="lang" lang="zh-Hans">中文</button>
+  </div>
+  <div id="words" tabindex="0" dir="auto"></div>
+  <section id="compareView" hidden>
+    <div id="pairs">
+      <div><b id="oldLabel"></b><div id="old" dir="auto"></div></div>
+      <div><b id="newLabel"></b><div id="new" dir="auto"></div></div>
+    </div>
+    <div class="row" id="changeNav">
+      <button id="earlier">←</button><span id="changeCount" role="status"></span><button id="later">→</button>
+    </div>
+  </section>
+  <div class="row actions">
+    <button id="prev" hidden>←</button><span id="at"></span><button id="next" hidden>→</button>
+    <button id="open" class="primary" hidden>Open in panel</button>
+  </div>
+  <span id="status" role="status"></span>
+</article>
+<script src="clean.js"></script><script src="inline.js"></script></body></html>

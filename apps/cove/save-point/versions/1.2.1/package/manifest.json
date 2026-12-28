@@ -1,0 +1,39 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "save-point",
+  "name": "Save Point",
+  "version": "1.2.1",
+  "min_host_version": "0.1.0-beta.30",
+  "description": "Save your next step, plan a project on a quest board, run a focus timer and draft daily or weekly progress recaps. Resume any checkpoint or turn an excerpt into a step.",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": ["chat.attach", "ai.generate"],
+  "accepts": [{"type":"cove.browser-selection/1"}],
+  "actions": [
+    {"name":"checkpoints.list","description":"Choose a recent checkpoint with or without its note. Saved links are excluded.","inputSchema":{"type":"object","properties":{},"additionalProperties":false}},
+    {"name":"library.resume","description":"Show the number of active projects without names, steps or links.","inputSchema":{"type":"object","properties":{},"additionalProperties":false}}
+  ],
+  "assistant": {
+    "guide":"agent.md",
+    "contextAction":"checkpoints.list",
+    "fields":[
+      {"name":"project","description":"Name of a project at the time of review."},
+      {"name":"step","description":"The user's intended next action. It may still be unfinished."},
+      {"name":"saved","description":"Time the checkpoint was saved, in UTC."},
+      {"name":"note","description":"Optional text included only for a checkpoint selected with its note."}
+    ]
+  },
+  "views": {
+    "page":"index.html",
+    "panel":"index.html",
+    "inline":"inline.html",
+    "suggestFor":[
+      "Save where I left off in this project and what I should do next.",
+      "Plan my tasks, start a focus session and recap this week.",
+      "帮我记下工作进度，回来后继续。",
+      "帮我列出任务，开始专注，回顾这周的进展。"
+    ],
+    "accepts":["text/plain"]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "channel": "stable",
+  "host_version": "0.1.0-beta.30",
+  "category": "Utilities",
+  "artwork": "clean-copy",
+  "features": [
+    "Paste text from a PDF and check split words in context before joining lines.",
+    "Remove duplicates, sort a list and strip old numbering before adding your own.",
+    "Clean up timestamps and sound cues, then group consecutive lines by speaker.",
+    "Mask contact details or phrases on this device. Review the result before copying, saving a text file or adding it to Chat."
+  ],
+  "sections": [
+    "PDF repair",
+    "Lists",
+    "Transcripts",
+    "Redaction",
+    "Saved copies"
+  ]
+}
