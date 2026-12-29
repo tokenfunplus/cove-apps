@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Longway</title>
+    <link rel="stylesheet" href="cove-controls.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="/cove-sdk.js"></script>
+  </head>
+  <body class="inline">
+    <small>LONGWAY &nbsp; / &nbsp; JOURNAL</small>
+    <p id="saved"></p>
+    <button class="primary" id="live">Back to the trail</button>
+    <script>
+      const lang = (navigator.language || "").split("-")[0];
+      const words = {
+        zh: [
+          "\u624b\u5e10",
+          "\u56de\u5230\u8def\u4e0a",
+          "\u6253\u5f00\u65c5\u7a0b",
+          "\u8bf7\u91cd\u65b0\u6253\u5f00 Longway\u3002",
+        ],
+        ja: [
+          "\u65c5\u65e5\u8a18",
+          "\u65c5\u306b\u623b\u308b",
+          "\u65c5\u3092\u958b\u304f",
+          "Longway \u3092\u958b\u304d\u76f4\u3057\u3066\u304f\u3060\u3055\u3044\u3002",
+        ],
+      }[lang];
+      if (words) {
+        document.documentElement.lang = lang;
+        document.querySelector("small").textContent = "LONGWAY  /  " + words[0];
+        document.getElementById("live").textContent = words[1];
+      }
+      cove.ready
+        .then(() => {
+          const pages = cove.ui.getContext().snapshot;
+          document.getElementById("saved").textContent =
+            pages?.items?.map((e) => e.content).join("\n\n") ||
+            pages?.text ||
+            words?.[2] ||
+            "Open your journey.";
+          document.getElementById("live").onclick = () => cove.ui.openPanel();
+          cove.ui.setInlineHeight(Math.min(480, document.body.scrollHeight + 10));
+        })
+        .catch(() => {
+          document.getElementById("saved").textContent = words?.[3] || "Reopen Longway to see this page.";
+        });
+    </script>
+  </body>
+</html>

@@ -7897,15 +7897,71 @@
             "sha256": "f4076601a8b56e04b7e78abc46e8425b3d9b7b8d321b8b2ef7866eab5cd0c81f",
             "bytes": 161274
           }
+        ],
+        "2.5.0": [
+          {
+            "path": "/mini-apps/personal/longway/2.5.0/terraces-81faf38272e0.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "A traveler and a fox walk under pink cherry trees between rows of tea.",
+            "caption": "Follow the falling petals through Blossom Terraces.",
+            "sha256": "81faf38272e08548bbc9780c4ef973325a9db96132dca9faf880edf1b0fc54c1",
+            "bytes": 173822
+          },
+          {
+            "path": "/mini-apps/personal/longway/2.5.0/mooncap-e5e440a9334a.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "Lanterns and golden spores glow under giant purple mushrooms.",
+            "caption": "Find a flower in Mooncap Wood after dark.",
+            "sha256": "e5e440a9334a9b21a7fb4aa2fc27756cc7a6e3ba856331bfd155dba09e573dbb",
+            "bytes": 153292
+          },
+          {
+            "path": "/mini-apps/personal/longway/2.5.0/starfall-c94c87f5fc45.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "A crescent moon hangs over a crystal arch and a hilltop observatory.",
+            "caption": "Climb Starfall Ridge by moonlight.",
+            "sha256": "c94c87f5fc45a98b5470ea9b443a3d6165a35ef21285801d5612c7e3fad8e5f8",
+            "bytes": 107804
+          },
+          {
+            "path": "/mini-apps/personal/longway/2.5.0/camp-1408f01566a8.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "Mora offers a shortcut in exchange for a story by the campfire.",
+            "caption": "Trade stories beside the fire in Lantern Gorge.",
+            "sha256": "1408f01566a820ea0f5d499978b05495cac99d28158a3ef5a50a5200244efaff",
+            "bytes": 182578
+          },
+          {
+            "path": "/mini-apps/personal/longway/2.5.0/satchel-560bfe8d4ce2.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "A model balloon sits among the 42 illustrated keepsakes in the satchel.",
+            "caption": "Collect a little piece of every landscape.",
+            "sha256": "560bfe8d4ce2872ffe055e74b34aa61b99d093537881c909532cba82f5200e4b",
+            "bytes": 114948
+          },
+          {
+            "path": "/mini-apps/personal/longway/2.5.0/postcard-ce3ca261ae69.webp",
+            "width": 1440,
+            "height": 900,
+            "alt": "Nell writes about baking with tea leaves on a postcard from Blossom Terraces.",
+            "caption": "Read a letter from an old friend and write back.",
+            "sha256": "ce3ca261ae6917a9bbb1f90e4be7eca79c7b6fe67504ca71fe530ccc46c58919",
+            "bytes": 91184
+          }
         ]
       },
       "cover": {
-        "path": "/mini-apps/personal/longway/2.3.1/cover-783ffd47d2cb.webp",
+        "path": "/mini-apps/personal/longway/2.5.0/cover-e392bf694e19.webp",
         "width": 1280,
         "height": 720,
-        "alt": "A traveler in a straw hat and a fox follow a path past purple flowers and a windmill.",
-        "sha256": "783ffd47d2cbe961265a9520435a99192bfae7d25f58547b9e9df2cbf1ec4941",
-        "bytes": 169272
+        "alt": "A traveler and fox pass sunflowers beneath striped balloons, with a wagon around the bend.",
+        "sha256": "e392bf694e19d2414ca9ba34b3ed0de9815a011e25edca87cc361bcd511e970a",
+        "bytes": 226630
       },
       "videos": {
         "2.3.1": {
@@ -7914,6 +7970,13 @@
           "caption": "From the first windmill to a fire under the lanterns.",
           "sha256": "2e47cdf137d3683947dedab7843c7f7a012f76f67de454623877b958224ef9e2",
           "bytes": 6192678
+        },
+        "2.5.0": {
+          "path": "/mini-apps/personal/longway/2.5.0/walk-cceaa19de868.mp4",
+          "alt": "A fox leads the way through sunflowers, cherry blossoms, glowing mushrooms and a crystal arch before three travelers gather by a fire.",
+          "caption": "Follow the balloons, catch a shooting star and share a fire.",
+          "sha256": "cceaa19de868927572da9394ebbf2e5779991ecbd43130d97b60296e4fc1c12d",
+          "bytes": 12451207
         }
       }
     },

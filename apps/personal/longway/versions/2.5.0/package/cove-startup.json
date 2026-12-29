@@ -1,0 +1,11 @@
+{
+  "format": "cove.startup/1",
+  "steps": [
+    [
+      {
+        "sql": "CREATE TABLE journey(id INTEGER PRIMARY KEY, body TEXT NOT NULL, revision INTEGER NOT NULL)",
+        "params": []
+      }
+    ]
+  ]
+}
