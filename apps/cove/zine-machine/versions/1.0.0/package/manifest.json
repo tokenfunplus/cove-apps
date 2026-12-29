@@ -1,0 +1,28 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "zine-machine",
+  "name": "Zine Machine",
+  "version": "1.0.0",
+  "description": "Make a pocket comic from six photos and a punchline. Flip through eight pages, then print and fold a single sheet.",
+  "icon": "icon.png",
+  "entry": "index.html",
+  "min_host_version": "0.1.0-beta.30",
+  "capabilities": ["chat.attach", "ai.generate", "files.save", "local.orient", "camera.capture"],
+  "accepts": [{"type":"cove.browser-selection/1"}],
+  "actions": [{
+    "name": "zines.list",
+    "description": "Review the most recent saved eight-page comics for feedback on dialogue and comic timing.",
+    "inputSchema": {"type":"object","properties":{},"additionalProperties":false}
+  }],
+  "assistant": {
+    "guide":"agent.md",
+    "contextAction":"zines.list",
+    "fields":[{"name":"pages","description":"Dialogue in reading order, including cover and back cover."}]
+  },
+  "views": {
+    "page":"index.html","panel":"index.html","inline":"inline.html",
+    "accepts":["text/plain"],
+    "suggestFor":["Turn these lines into an eight-page comic zine.","把这段对话做成八页漫画小志。","会話から8ページのミニ漫画を作る。","대화로 8쪽 만화책 만들기"]
+  }
+}

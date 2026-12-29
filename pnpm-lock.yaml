@@ -34,6 +34,8 @@ importers:
 
   apps/cove/clean-copy: {}
 
+  apps/cove/cloudworks: {}
+
   apps/cove/cozy-cove: {}
 
   apps/cove/cue-room: {}
@@ -51,6 +53,8 @@ importers:
         version: 1.62.1
 
   apps/cove/dosefolio: {}
+
+  apps/cove/doughlight: {}
 
   apps/cove/duskbell-keep: {}
 
@@ -163,6 +167,8 @@ importers:
   apps/cove/wilding: {}
 
   apps/cove/wind-up: {}
+
+  apps/cove/zine-machine: {}
 
   apps/ear-studio/pitch: {}
 

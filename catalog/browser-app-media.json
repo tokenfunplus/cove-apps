@@ -8282,6 +8282,183 @@
         "sha256": "ed14727bf25d306a199db4ad3a736c4390c9f62efa9551c581aaf65a8c4c7380",
         "bytes": 1546618
       }
+    },
+    "cove/cloudworks": {
+      "screenshots": {
+        "1.0.0": [
+          {
+            "path": "/mini-apps/cove/cloudworks/1.0.0/movie-night-498bc6201126.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The dark weather box shows a rain cloud to the right of a mountain. The cinema gauge reads zero, the orchard gauge reads 2 mm, and the mission is complete.",
+            "caption": "Reverse the wind to water the orchard and save movie night.",
+            "sha256": "498bc6201126f58dbb905bad95911be36746ddef566e5d67710546efa2f307b1",
+            "bytes": 730358
+          },
+          {
+            "path": "/mini-apps/cove/cloudworks/1.0.0/rain-shadow-guide-589e6d8f81c3.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The light field guide shows a cutaway of Blossom Ridge and two observations. Rain shadow is open beside the illustrated village, orchard and a button to try its settings in free play.",
+            "caption": "Open the field guide to see how a rain shadow forms.",
+            "sha256": "589e6d8f81c32e073098dfc9b1653ac1dbf1c2bcee8bbff88e964e82394709ad",
+            "bytes": 433580
+          },
+          {
+            "path": "/mini-apps/cove/cloudworks/1.0.0/chat-panel-98fe067b65be.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The dark Chat panel shows the miniature orchard and cinema beside an example conversation about changing the wind. Chat replies in this example are simulated locally.",
+            "caption": "Try the experiment beside your conversation.",
+            "sha256": "98fe067b65be6fab5a545ea8975a466317e1d8b4d0684ebd8e3dd11cfcdda2fa",
+            "bytes": 488430
+          },
+          {
+            "path": "/mini-apps/cove/cloudworks/1.0.0/saved-trial-fecf3214522b.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A saved comparison in a light Chat answer shows two wind directions, site gauges and a trial height control. The example uses a local simulated response.",
+            "caption": "Try a lower ridge without changing the original experiment.",
+            "sha256": "fecf3214522b28f44c1ff591e858a4150c2747f3b3c379c5869667ec11e4a4f4",
+            "bytes": 365752
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/cloudworks/1.0.0/weather-box-9d72a6fc53d5.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "A swallow in a yellow scarf pulls the lever on a brass weather box. Rain falls on a flowering orchard while the village glows in the sunset.",
+        "sha256": "9d72a6fc53d5d96287e48b02362ab5d0479717ad3ad259d7b2d7071f2a955a20",
+        "bytes": 1427790
+      },
+      "videos": {
+        "1.0.0": {
+          "path": "/mini-apps/cove/cloudworks/1.0.0/turn-the-wind-a60ca61ce541.mp4",
+          "alt": "A Cloudworks recording shows the wind carrying a cloud uphill, rain falling on the orchard, the cinema screen lighting up, a comparison, the field guide and a water drop returning to sea. Visit the other three habitats and adjust the music level.",
+          "caption": "Turn the wind, follow a drop and bring snow to the valley.",
+          "sha256": "a60ca61ce541aa96b294bd9f0f940fe208434a515f687867e2f1af0d0b836162",
+          "bytes": 10502966
+        }
+      }
+    },
+    "cove/doughlight": {
+      "screenshots": {
+        "1.0.0": [
+          {
+            "path": "/mini-apps/cove/doughlight/1.0.0/weighing-slip-d95758e82e4e.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "An engraved kitchen scale and a smiling starter jar sit above four editable quantities. The paper slip beside them lists scaled focaccia ingredients and a total of 542.5 g.",
+            "caption": "Only 280 g of flour? Read 224 g of water on the new weighing slip.",
+            "sha256": "d95758e82e4ee2069f0c58de9046418f2e489e6f33ec740ddab3abd505acb2f5",
+            "bytes": 877486
+          },
+          {
+            "path": "/mini-apps/cove/doughlight/1.0.0/rise-check-8e811b9120bf.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A dark woodcut bakery with a red starting band on a sample jar. A live percentage shows the change in height. The baker compares dough at 22°C with three illustrated stages of fermentation.",
+            "caption": "Mark the rise and check the bubbles before deciding what comes next.",
+            "sha256": "8e811b9120bf7d7c93e29157370bd15e4cc0a7949b485f2a82bc98b04e471d72",
+            "bytes": 1225112
+          },
+          {
+            "path": "/mini-apps/cove/doughlight/1.0.0/chat-panel-459ecccda0f3.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The dark Cove panel shows focaccia weights and baker’s percentages alongside a sample conversation about Sunday breakfast.",
+            "caption": "Keep the scaled formula beside your conversation.",
+            "sha256": "459ecccda0f31401d981b545859ba7bc715ca2dadd010731f2821a5bbb006180",
+            "bytes": 926052
+          },
+          {
+            "path": "/mini-apps/cove/doughlight/1.0.0/saved-formula-b220183b181b.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A saved Chat card keeps the 280 g baseline visible while the baker tries a new flour weight of 350 g.",
+            "caption": "Try a larger batch without touching the saved recipe.",
+            "sha256": "b220183b181b4be64add6c0acb3daad5f835767bcdcd9341e686ffc71f438763",
+            "bytes": 341014
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/doughlight/1.0.0/dawn-d3e2813c2d22.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "A smiling jar of starter pops its lid beside a golden loaf in a woodcut bakery at sunrise.",
+        "sha256": "d3e2813c2d22e951ebe41881e41fd4dfa719616b63a2c00ee2de69af9d70dd64",
+        "bytes": 3574534
+      },
+      "videos": {
+        "1.0.0": {
+          "path": "/mini-apps/cove/doughlight/1.0.0/sunday-morning-72b5fe23590d.mp4",
+          "alt": "The baker sets the clock, scales a focaccia on an illustrated kitchen scale, checks a sample jar, shifts the finish to 09:15 and compares two crumb photos and rise times.",
+          "caption": "Make Sunday focaccia, measure the rise and give the dough fifteen more minutes.",
+          "sha256": "72b5fe23590dc3b86e385ea4e691476d3315fe679461b9c8b95edb3a107f403b",
+          "bytes": 6137920
+        }
+      }
+    },
+    "cove/zine-machine": {
+      "screenshots": {
+        "1.0.0": [
+          {
+            "path": "/mini-apps/cove/zine-machine/1.0.0/ink-proofs-b25af2034821.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "Four proofs of Paw Press show the same cat leaping from a copy machine in pink, blue, red and violet inks.",
+            "caption": "Compare four ink pairs on your cover before printing.",
+            "sha256": "b25af20348215608cc26bb8b727b182e64c1f9f3176631a6d7c51961bcf7c1bb",
+            "bytes": 879932
+          },
+          {
+            "path": "/mini-apps/cove/zine-machine/1.0.0/script-pad-c0958eb341bf.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "Six illustrated dialogue fields open beside a saved cat comic in Chat. Page six is highlighted yellow for the reveal.",
+            "caption": "Try a different punchline without changing the saved comic.",
+            "sha256": "c0958eb341bf6138e2822604b71ea74f293df8ab33436aadb6b638db83b86bfd",
+            "bytes": 738080
+          },
+          {
+            "path": "/mini-apps/cove/zine-machine/1.0.0/saved-comic-9706bd299c35.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "Pages six and seven of the interactive Chat comic reveal a close-up of a cat's tongue, then a sleeping cat with a cloud of Zs.",
+            "caption": "Turn the page to find out who licked the lens.",
+            "sha256": "9706bd299c35182f37d074d393fae7ee213fcc734d58e28cb220e5bf98a6fe11",
+            "bytes": 655290
+          },
+          {
+            "path": "/mini-apps/cove/zine-machine/1.0.0/print-sheet-d69d38cb11e3.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A blue travel comic is imposed on a landscape sheet. The top row is upside down. The print controls offer A4, Letter and a folding guide.",
+            "caption": "Print one sheet, make one cut and fold a pocket book.",
+            "sha256": "d69d38cb11e3475fbb3be3d1726de1aedb65dfce6771d429840842b797213649",
+            "bytes": 1745906
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/zine-machine/1.0.0/copier-cat-350da5a78959.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "A photocopier spits out an accordion of pink and black comics. A girl hugs her tuxedo cat under the hand-lettered Zine Machine logo.",
+        "sha256": "350da5a78959c0e98776e87474e10a3688597492c342f3b1e20915ea96264ab2",
+        "bytes": 2885320
+      },
+      "videos": {
+        "1.0.0": {
+          "path": "/mini-apps/cove/zine-machine/1.0.0/six-shots-a820edd176fb.mp4",
+          "alt": "The author adds six cat photos, edits two lines, drags a caption and stamps Zs over the sleeping cat. They flip through the comic, save a PDF and open the six folding diagrams.",
+          "caption": "Six photos, a sleepy punchline and one sheet of paper.",
+          "sha256": "a820edd176fb2d3cc00f415317c4c7ceb145931db1323bab28cac2b5c2446c02",
+          "bytes": 5669922
+        }
+      }
     }
   }
 }
