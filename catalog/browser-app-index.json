@@ -7634,6 +7634,81 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "longway",
+        "name": "Longway",
+        "version": "2.6.0",
+        "description": "Meet four friends in fourteen landscapes. Plan a walk, trade little notes and keep a private journal with each traveler.",
+        "min_host_version": "0.1.0-beta.29",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "files.save",
+          "chat.attach",
+          "ai.generate",
+          "speech.speak",
+          "speech.transcribe",
+          "images.generate"
+        ],
+        "views": {
+          "panel": "index.html",
+          "page": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Write a letter from my walk.",
+            "Go for a quiet walk with the fox."
+          ]
+        },
+        "actions": [
+          {
+            "name": "walk.pages",
+            "description": "Choose a distance summary, a shared adventure or an encounter. Letters and postcards stay private.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "guide.md",
+          "contextAction": "walk.pages",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Trail progress, an adventure with a friend or the chosen encounter and its outcome."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Entertainment",
+      "artwork": "longway",
+      "features": [
+        "Walk with a fox through fourteen landscapes, from cherry blossoms to a ridge under shooting stars. Choose how 155 encounters unfold.",
+        "Choose where to meet a friend. Walk side by side and weave each new landscape into a scarf in their colors.",
+        "Trade folded notes, write back to postcards and pick up a private conversation on a later visit. Each friend keeps a separate notebook.",
+        "Play offline in English, Simplified Chinese or Japanese. In Cove, dictate a draft, chat on device or paint a shared memory to print."
+      ],
+      "sections": [
+        "On the trail",
+        "Walking together",
+        "Between us",
+        "Local storytelling"
+      ],
+      "download_url": "/apps/personal/longway/2.6.0.coveapp",
+      "digest": "6f2b25212f320dacdde6cec280d26b82e7559d7c21992fff4f16c6ae6a0b47f4",
+      "source_digest": "537fe5782a45c9618c728892e8f8dcd86de9dce8b3c9df6536e26e3e1ee50d70",
+      "bytes": 13867964,
+      "package_blob_path": "mini-app-packages/personal/longway/2.6.0/6f2b25212f320dacdde6cec280d26b82e7559d7c21992fff4f16c6ae6a0b47f4/2.6.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "cove",
         "app": "lucky-dip",
         "name": "Lucky Dip",
