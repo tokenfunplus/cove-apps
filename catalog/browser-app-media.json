@@ -7953,15 +7953,71 @@
             "sha256": "ce3ca261ae6917a9bbb1f90e4be7eca79c7b6fe67504ca71fe530ccc46c58919",
             "bytes": 91184
           }
+        ],
+        "2.6.0": [
+          {
+            "path": "/mini-apps/personal/longway/2.6.0/together-5dbb844364e2.webp",
+            "width": 1424,
+            "height": 890,
+            "alt": "Walking under cherry trees, Nell asks if she can copy a stripe from the traveler’s scarf in icing.",
+            "caption": "Meet Nell beneath the cherry trees and walk the next 160 m together.",
+            "sha256": "5dbb844364e2b725454b09399288f50b07b0554ef37faaf15c65b75dea118f91",
+            "bytes": 197890
+          },
+          {
+            "path": "/mini-apps/personal/longway/2.6.0/notebook-e9fc7695406d.webp",
+            "width": 1440,
+            "height": 1080,
+            "alt": "A notebook page shows Nell’s question about fresh bread and her reply about the birds that followed the crumbs.",
+            "caption": "Choose a piece of bread. Unfold Nell’s note tomorrow or 180 m down the trail.",
+            "sha256": "e9fc7695406d1433d1c17a6f715c6bb6a544c77253dfe01ee604bd644d9aedc5",
+            "bytes": 76432
+          },
+          {
+            "path": "/mini-apps/personal/longway/2.6.0/scarf-ad2321a9fe28.webp",
+            "width": 1440,
+            "height": 1080,
+            "alt": "Nell’s Berry jam scarf shows a stripe for each of the eleven places visited together.",
+            "caption": "Wear the colors of the places you’ve visited together.",
+            "sha256": "ad2321a9fe283ef74decb91d9644d396278ae6ca70ebfc37fa053d0c248871c1",
+            "bytes": 124556
+          },
+          {
+            "path": "/mini-apps/personal/longway/2.6.0/camp-b46ea1edda6f.webp",
+            "width": 1424,
+            "height": 890,
+            "alt": "Otto, Mora, a traveler and a fox sit by the fire in Lantern Gorge after dark.",
+            "caption": "Listen to the talk by the fire or open a notebook just for two.",
+            "sha256": "b46ea1edda6fbf2df1811977ea171d725e8578ce0c11359727c10251b356f07e",
+            "bytes": 203098
+          },
+          {
+            "path": "/mini-apps/personal/longway/2.6.0/print-aebc9d57281c.webp",
+            "width": 1440,
+            "height": 1080,
+            "alt": "A print from Blossom Terraces pairs Nell’s portrait with her account of two petals falling into two cups of tea.",
+            "caption": "Save a print of a walk you’ll both remember.",
+            "sha256": "aebc9d57281c8bfa1669b813224593a717aac45c93fb0d1969240ee3e6265afa",
+            "bytes": 113880
+          },
+          {
+            "path": "/mini-apps/personal/longway/2.6.0/walk-531f7f1edf5a.webp",
+            "width": 1424,
+            "height": 890,
+            "alt": "Ivo, a traveler and a fox pass lanterns under giant mushrooms in Mooncap Wood.",
+            "caption": "Take the night path through Mooncap Wood with Ivo.",
+            "sha256": "531f7f1edf5af1e7799f818b8d67f3337655ae6b7e3bb3f22e84cd5a5099c34e",
+            "bytes": 159436
+          }
         ]
       },
       "cover": {
-        "path": "/mini-apps/personal/longway/2.5.0/cover-e392bf694e19.webp",
-        "width": 1280,
-        "height": 720,
-        "alt": "A traveler and fox pass sunflowers beneath striped balloons, with a wagon around the bend.",
-        "sha256": "e392bf694e19d2414ca9ba34b3ed0de9815a011e25edca87cc361bcd511e970a",
-        "bytes": 226630
+        "path": "/mini-apps/personal/longway/2.6.0/cover-1d66361b7ae5.webp",
+        "width": 1728,
+        "height": 972,
+        "alt": "A fox and two travelers follow a path under cherry blossoms toward a pavilion.",
+        "sha256": "1d66361b7ae5ad93fb79c6b72b5517eed11891c134d1bf7cfe6641a7bd829050",
+        "bytes": 213374
       },
       "videos": {
         "2.3.1": {
@@ -7977,6 +8033,13 @@
           "caption": "Follow the balloons, catch a shooting star and share a fire.",
           "sha256": "cceaa19de868927572da9394ebbf2e5779991ecbd43130d97b60296e4fc1c12d",
           "bytes": 12451207
+        },
+        "2.6.0": {
+          "path": "/mini-apps/personal/longway/2.6.0/trail-5c30e516b1d9.mp4",
+          "alt": "A fox and a traveler in a striped scarf walk with Nell beneath cherry blossoms, Otto by a lighthouse, Mora across a bridge and Ivo past a windmill before resting by the fire in Mooncap Wood.",
+          "caption": "Four friends, four stretches of trail and a fire beneath the mushrooms.",
+          "sha256": "5c30e516b1d9a91e181547a5c92421a28f9c55f0328b02b3bf65afea4125d336",
+          "bytes": 10566477
         }
       }
     },

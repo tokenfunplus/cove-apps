@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Longway</title>
+    <link rel="stylesheet" href="cove-controls.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="/cove-sdk.js"></script>
+  </head>
+  <body>
+    <canvas
+      id="road"
+      aria-label="A traveler and a fox on a woodland trail. Drag to look around. Double-click to center."
+    ></canvas>
+    <div id="hud">
+      <header>
+        <button id="place" data-act="map"></button>
+        <div id="tools"></div>
+      </header>
+      <footer>
+        <div id="walk"></div>
+        <div id="inventory"></div>
+      </footer>
+      <div id="prompt"></div>
+      <button id="post" hidden></button>
+      <button id="shop" data-act="shop" aria-label="Visit the traveling merchant"></button>
+      <span id="voice" hidden aria-hidden="true"><i></i><i></i><i></i></span><button id="talk" data-act="circle" hidden></button>
+      <button id="walkingFriend" hidden></button>
+      <button id="cart" hidden data-act="shop:wares" title="Trade with Mora" aria-label="Trade with Mora"></button>
+      <button id="bloom" hidden aria-label="Pick a wildflower"></button
+      ><button id="foxFriend" hidden aria-label="Greet your fox"></button>
+    </div>
+    <div id="camera" hidden></div>
+    <dialog id="sheet" aria-labelledby="heading"></dialog>
+    <div id="notice" role="status"></div>
+    <div id="status" role="alert" hidden></div>
+    <div id="opening"><span>Longway</span><small>PACKING THE SATCHEL</small></div>
+    <script src="three.js"></script>
+    <script src="journey.js"></script>
+    <script src="tales.js"></script>
+    <script src="keepsakes.js"></script>
+    <script src="terrain.js"></script>
+    <script src="traveler.js"></script>
+    <script src="horizon.js"></script>
+    <script src="visitors.js"></script>
+    <script src="caravan.js"></script>
+    <script src="fireside.js"></script>
+    <script src="camp-languages.js"></script>
+    <script src="tales-a.js"></script>
+    <script src="tales-b.js"></script>
+    <script src="languages.js"></script>
+    <script src="traveler-tales.js"></script>
+    <script src="post.js"></script>
+    <script src="correspondence.js"></script>
+    <script src="friends.js"></script>
+    <script src="friend-lines.js"></script>
+    <script src="camp-ai.js"></script>
+    <script src="roadside.js"></script>
+    <script src="world.js"></script>
+    <script src="sound.js"></script>
+    <script src="badges.js"></script>
+    <script src="icons.js"></script>
+    <script src="store.js"></script>
+    <script src="errands.js"></script>
+    <script src="voices.js"></script>
+    <script src="mementos.js"></script>
+    <script src="promises.js"></script>
+    <script src="print-card.js"></script>
+    <script src="duets.js"></script>
+    <script src="notebook.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
