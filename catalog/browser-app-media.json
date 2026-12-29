@@ -8459,6 +8459,65 @@
           "bytes": 5669922
         }
       }
+    },
+    "cove/peel-club": {
+      "screenshots": {
+        "1.0.0": [
+          {
+            "path": "/mini-apps/cove/peel-club/1.0.0/sticker-desk-db564679364e.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "Peel Club’s light studio shows Sunny the orange cat beside the sticker book, border swatches and three preview finishes.",
+            "caption": "Pick a pet or bring a photo. Adjust the border, then pull the corner to save it.",
+            "sha256": "db564679364ebdbe4b6978e129f56901b14d4d01e4bd5ad36c722ce92b010038",
+            "bytes": 1145810
+          },
+          {
+            "path": "/mini-apps/cove/peel-club/1.0.0/print-shop-9091d3e1b7f9.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A dark print workspace shows an A4 sheet of cats, puppies, cherries, pudding and pink gingham labels, with controls for sticker size and placement.",
+            "caption": "Set the width in millimeters and fill a sheet with contour cuts.",
+            "sha256": "9091d3e1b7f91747ee2d3a65289588470567100841e71fedcf0a638ca869f063",
+            "bytes": 543602
+          },
+          {
+            "path": "/mini-apps/cove/peel-club/1.0.0/chat-panel-fd64bb32737b.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "Beside a conversation with a local test model, the narrow label maker previews Snack patrol in jelly lettering inside a pink gingham frame.",
+            "caption": "Try a line from Chat on a glossy label.",
+            "sha256": "fd64bb32737b39c5e70d9997c81931137e563511c8f277698b83eb6831d73c6b",
+            "bytes": 428672
+          },
+          {
+            "path": "/mini-apps/cove/peel-club/1.0.0/saved-sticker-f27836aadd5a.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A saved Chat card in dark mode shows Pickles, short caption suggestions and a button to carry a trial into the editor.",
+            "caption": "Revisit a saved sticker and test a new caption without changing the original.",
+            "sha256": "f27836aadd5a2aae2cf22088e81f11047df8adee0e6ddf2c52315eab1689e93c",
+            "bytes": 359054
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/peel-club/1.0.0/sunny-e2e6cdfcadd4.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "An orange kitten in red heart sunglasses lifts off a lavender craft desk, revealing shimmering foil under a curled corner.",
+        "sha256": "e2e6cdfcadd43fe325cd17d1049f5cd64f92d963d605e48fa08fda771baba259",
+        "bytes": 1437936
+      },
+      "videos": {
+        "1.0.0": {
+          "path": "/mini-apps/cove/peel-club/1.0.0/one-peel-e98ffb0d4354.mp4",
+          "alt": "A kitten peels away and gets a name tag. A tap on a pink stereo turns on the sound. A puppy photo gets a transparent background and pink lettering. A Midnight Snack label joins the pets on a sheet ready to print.",
+          "caption": "From a sofa photo to a printable sticker sheet.",
+          "sha256": "e98ffb0d4354ae0f7cf30f643dd609367453d8a29bd08597f038704912178749",
+          "bytes": 6136902
+        }
+      }
     }
   }
 }

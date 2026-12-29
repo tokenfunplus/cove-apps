@@ -9580,6 +9580,82 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "peel-club",
+        "version": "1.0.0",
+        "min_host_version": "0.1.0-beta.30",
+        "name": "Peel Club",
+        "description": "Cut photos into stickers, letter and collect them, save transparent PNGs and arrange true-size printable PDF sheets.",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "files.save",
+          "camera.capture",
+          "images.removeBackground",
+          "local.cutout",
+          "ai.generate",
+          "chat.attach"
+        ],
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ],
+        "actions": [
+          {
+            "name": "album.pick",
+            "description": "Review stickers on the visible album page or the latest designs, with captions, finishes and saved artwork.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "album.pick"
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Turn this catchphrase into a photo sticker.",
+            "Write tiny sticker captions for my pet photos and make a sticker sheet."
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.30",
+      "category": "Creativity",
+      "artwork": "peel-club",
+      "features": [
+        "Turn a photo into a sticker. Trim the background, then refine the edges with the wand, lasso or brush.",
+        "Fit a catchphrase into one of six illustrated frames, or layer lettering and artwork on your own cutout.",
+        "Pull up a corner to peel the sticker into your album. Organize designs into sets and remix a favorite.",
+        "Save transparent PNGs or lay out a PDF sheet in millimeters for A4, A5, US Letter or 4 × 6 inch paper.",
+        "Switch between English, Simplified Chinese, Japanese and Korean."
+      ],
+      "sections": [
+        "Refine edges",
+        "Layers",
+        "Label maker",
+        "My album",
+        "Print sheet"
+      ],
+      "download_url": "/apps/cove/peel-club/1.0.0.coveapp",
+      "digest": "7762b2f2d92f424de3723111fe36e09b8868c2d590ae482741e4c5b367260e3d",
+      "source_digest": "ac1ac2d1a1a8fa3bc03c6f5361256093a1bbb1e5fc29813b8bdc198d0f701e94",
+      "bytes": 6089763,
+      "package_blob_path": "mini-app-packages/cove/peel-club/1.0.0/7762b2f2d92f424de3723111fe36e09b8868c2d590ae482741e4c5b367260e3d/1.0.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "fieldwork",
         "app": "petal-press",
         "name": "Petal Press",
@@ -17727,6 +17803,10 @@
         "notes-journals"
       ],
       "cove/zine-machine": [
+        "design-illustration",
+        "photo-video"
+      ],
+      "cove/peel-club": [
         "design-illustration",
         "photo-video"
       ]

@@ -1,0 +1,24 @@
+{
+  "format": "cove.startup/1",
+  "steps": [
+    [
+      {
+        "sql": "CREATE TABLE club (k TEXT PRIMARY KEY, v TEXT NOT NULL)"
+      },
+      {
+        "sql": "CREATE TABLE stickers (id TEXT PRIMARY KEY, name TEXT NOT NULL, series TEXT NOT NULL, design TEXT NOT NULL, thumb TEXT NOT NULL, created INTEGER NOT NULL)"
+      },
+      {
+        "sql": "CREATE TABLE deliveries (id TEXT PRIMARY KEY, phrase TEXT NOT NULL)"
+      },
+      {
+        "sql": "CREATE TABLE photos (id TEXT PRIMARY KEY)"
+      }
+    ],
+    [
+      {
+        "sql": "ALTER TABLE deliveries DROP COLUMN phrase"
+      }
+    ]
+  ]
+}
