@@ -1,0 +1,1746 @@
+#shelf {
+  --lib-gold: light-dark(#a66b08, #f9cb74);
+  --lib-star: light-dark(#ffd171, #eeb955);
+  --lib-teal: var(--teal, #28958a);
+  --lib-danger: light-dark(#b33d53, #ffabb8);
+  --lib-soft: color-mix(in srgb, var(--violet-paper) 68%, var(--panel));
+  --lib-rule: color-mix(in srgb, var(--border) 78%, transparent);
+  width: min(704px, calc(100% - 20px));
+  max-height: calc(100dvh - 24px);
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--panel);
+  box-shadow:
+    0 22px 80px #191b3833,
+    0 4px 16px #191b3812;
+  font:
+    14px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "PingFang SC",
+    sans-serif;
+  color: var(--ink);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+#shelf::backdrop {
+  background: #161a324f;
+  backdrop-filter: blur(5px);
+}
+#shelf .lib-icon {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  flex: none;
+}
+#shelf button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.35;
+  border-radius: 9px;
+  padding: 8px 12px;
+  min-height: 36px;
+  transition:
+    color 0.14s,
+    background 0.14s,
+    box-shadow 0.14s;
+}
+#shelf button:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 1px;
+}
+#shelf .dialoghead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 20px;
+}
+#shelf #shelfTitle {
+  font:
+    680 24px/1.25 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "PingFang SC",
+    sans-serif;
+  letter-spacing: -0.035em;
+  margin: 0;
+  flex: 1;
+}
+#shelf .lib-mark {
+  display: grid;
+  place-items: center;
+  width: 41px;
+  height: 41px;
+  color: var(--violet);
+  background: var(--lib-soft);
+  border-radius: 13px;
+}
+#shelf .lib-mark .lib-icon {
+  width: 23px;
+  height: 23px;
+  stroke-width: 2;
+}
+#shelf .close {
+  width: 33px;
+  min-height: 33px;
+  color: var(--muted);
+  border: 0;
+  background: transparent;
+}
+#shelf .close .lib-icon {
+  width: 19px;
+  height: 19px;
+}
+#shelf .close:hover {
+  background: var(--inset);
+  color: var(--ink);
+}
+#shelf input:not([type="checkbox"]) {
+  background: color-mix(in srgb, var(--inset) 44%, var(--panel));
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  font-size: 14px;
+  color: var(--ink);
+  width: 100%;
+  padding: 11px 13px;
+  line-height: 1.45;
+}
+#shelf input:not([type="checkbox"]):focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--violet) 62%, var(--border));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--violet) 9%, transparent);
+  background: var(--panel);
+}
+#shelf .lib-search {
+  position: relative;
+  margin-bottom: 14px;
+}
+#shelf .lib-search .lib-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+  pointer-events: none;
+}
+#shelf .lib-search:focus-within .lib-icon {
+  color: var(--accent);
+}
+#shelf #shelfSearch {
+  padding-left: 42px;
+}
+#shelf :is(.lib-tabs, .lib-nav, .lib-actions, .lib-chips, .lib-context, .lib-version, .lib-name) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+#shelf :is(.lib-nav, .lib-actions) {
+  justify-content: flex-end;
+}
+#shelf .lib-tabs {
+  gap: 5px;
+  margin-bottom: 5px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--lib-rule);
+}
+#shelf .lib-tabs button {
+  min-height: 34px;
+  padding: 7px 12px;
+  border: 0;
+  color: var(--muted);
+  background: transparent;
+}
+#shelf .lib-tabs button:hover {
+  background: var(--inset);
+  color: var(--ink);
+}
+#shelf .lib-tabs button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--violet-paper);
+  font-weight: 650;
+}
+#shelf .lib-tabs button[aria-pressed="true"] .lib-icon {
+  stroke-width: 2.05;
+}
+#shelf :is(.lib-context, .lib-version) {
+  justify-content: space-between;
+  gap: 12px;
+}
+#shelf .lib-context {
+  padding: 12px 15px;
+  margin: 12px 0 3px;
+  border-radius: 12px;
+  background: var(--lib-soft);
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--violet);
+}
+#shelf :is(.lib-context, .lib-version) > span {
+  flex: 1 1 130px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#shelf .lib-context button {
+  color: var(--violet);
+  border-color: transparent;
+}
+#shelf .lib-status {
+  margin: 12px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+#shelf .lib-status:empty {
+  display: none;
+}
+#shelf .lib-empty {
+  padding: 30px 14px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 17px;
+  font-size: 14px;
+}
+#shelf .lib-blank {
+  width: 84px;
+  height: 67px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  color: var(--violet);
+}
+#shelf .lib-blank::before,
+#shelf .lib-blank::after {
+  content: "";
+  position: absolute;
+  inset: 8px 11px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--orange) 20%, var(--panel));
+  transform: translate(-6px, -4px) rotate(-11deg);
+  z-index: -1;
+}
+#shelf .lib-blank::after {
+  background: var(--violet-paper);
+  border: 2px solid var(--panel);
+  transform: translate(3px, 1px) rotate(6deg);
+}
+#shelf .lib-blank .lib-icon {
+  width: 26px;
+  height: 26px;
+  transform: translate(3px, 1px) rotate(6deg);
+}
+#shelf .lib-results {
+  max-height: min(54dvh, 506px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 0 10px;
+  margin: 0 -10px;
+}
+#shelf .lib-row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  position: relative;
+  padding: 6px 0;
+}
+#shelf .lib-row + .lib-row {
+  border-top: 1px solid var(--lib-rule);
+}
+#shelf .lib-row:has(.lib-open:hover) {
+  background: color-mix(in srgb, var(--violet-paper) 38%, transparent);
+  border-radius: 12px;
+}
+#shelf .lib-open {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 17px;
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 4px;
+  min-width: 0;
+  font-weight: 400;
+  color: var(--ink);
+  background: transparent;
+}
+#shelf .lib-open:is(:hover, :focus-visible) strong {
+  color: var(--violet);
+}
+#shelf .lib-sheet {
+  --lib-tint: var(--violet);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 84px;
+  aspect-ratio: 1;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  border-radius: 14px;
+  color: var(--lib-tint);
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--lib-tint) 16%, transparent) 0.75px, transparent 1px)
+      center / 10px 10px,
+    linear-gradient(
+      140deg,
+      color-mix(in srgb, var(--lib-tint) 7%, var(--panel)),
+      color-mix(in srgb, var(--lib-tint) 16%, var(--panel))
+    );
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lib-tint) 12%, transparent);
+}
+#shelf .lib-row:nth-child(3n + 2) .lib-sheet {
+  --lib-tint: var(--lib-teal);
+}
+#shelf .lib-row:nth-child(3n) .lib-sheet,
+#shelf .lib-sheet:has(.lib-icon) {
+  --lib-tint: var(--orange);
+}
+#shelf .lib-sheet .lib-icon {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.45;
+}
+#shelf .lib-preview {
+  width: 90%;
+  height: 90%;
+  min-height: 0;
+  min-width: 0;
+  display: block;
+  --teal: var(--lib-teal);
+}
+#shelf .lib-text {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+#shelf .lib-name {
+  gap: 6px 9px;
+}
+#shelf .lib-text strong {
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: -0.018em;
+}
+#shelf :is(.lib-current, .lib-linked, .lib-kicker) {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 5px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--violet);
+  font-weight: 600;
+}
+#shelf .lib-current {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--lib-soft);
+}
+#shelf .lib-current::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+#shelf .lib-linked {
+  color: var(--lib-teal);
+}
+#shelf .lib-linked .lib-icon {
+  width: 13px;
+  height: 13px;
+}
+#shelf .lib-kicker {
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+#shelf .lib-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+#shelf .lib-meta .lib-icon {
+  width: 13px;
+  height: 13px;
+}
+#shelf .lib-stats {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+#shelf :is(.lib-snippet, .lib-match) {
+  color: var(--accent);
+  font-size: 13px;
+  line-height: 1.45;
+}
+#shelf .lib-match {
+  font-weight: 550;
+  font-size: 12px;
+}
+#shelf .lib-actions button {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 550;
+  border-radius: 10px;
+}
+#shelf .lib-actions button:hover {
+  background: var(--lib-soft);
+  color: var(--violet);
+  border-color: transparent;
+}
+#shelf .lib-actions .lib-star {
+  min-width: 36px;
+  padding: 6px;
+  border: 0;
+  background: transparent;
+}
+#shelf .lib-star .lib-icon {
+  width: 19px;
+  height: 19px;
+}
+#shelf .lib-star:is([aria-pressed="true"], :hover) {
+  color: var(--lib-gold);
+  background: color-mix(in srgb, var(--lib-star) 16%, var(--panel));
+}
+#shelf .lib-star[aria-pressed="true"] .lib-icon {
+  fill: var(--lib-star);
+  stroke-width: 1.45;
+}
+#shelf .lib-chips {
+  gap: 5px;
+  margin: 1px 0;
+}
+#shelf .lib-chips span {
+  display: block;
+  max-width: 100%;
+  color: var(--violet);
+  background: var(--lib-soft);
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 550;
+}
+#shelf .lib-chips span:nth-child(even) {
+  color: var(--lib-teal);
+  background: var(--teal-paper, var(--inset));
+}
+#shelf .lib-nav:not(:empty) {
+  margin-top: 16px;
+}
+#shelf .lib-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 20px;
+}
+#shelf .lib-card .lib-sheet {
+  width: 80px;
+}
+#shelf .lib-card strong {
+  font-size: 19px;
+}
+#shelf .lib-details label {
+  margin: 14px 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+#shelf .lib-details .lib-meta {
+  margin-top: 6px;
+}
+#shelf .lib-details .lib-nav {
+  justify-content: space-between;
+}
+#shelf .lib-details .primary {
+  background: var(--button);
+  color: var(--on-button);
+}
+#shelf .lib-details .primary:hover {
+  filter: brightness(0.95);
+}
+#shelf .lib-history {
+  margin-top: 23px;
+  padding-top: 18px;
+  border-top: 1px solid var(--lib-rule);
+}
+#shelf .lib-history h3 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+#shelf .lib-history h3 .lib-icon {
+  width: 19px;
+  height: 19px;
+  color: var(--violet);
+}
+#shelf .lib-history p {
+  margin-bottom: 13px;
+}
+#shelf .lib-version {
+  padding: 9px 0 9px 22px;
+  position: relative;
+}
+#shelf .lib-version:before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border);
+}
+#shelf .lib-version:last-child:before {
+  bottom: 50%;
+}
+#shelf .lib-version:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(50% - 4px);
+  width: 9px;
+  height: 9px;
+  background: var(--panel);
+  box-shadow:
+    inset 0 0 0 2px var(--violet),
+    0 0 0 3px var(--panel);
+  border-radius: 50%;
+}
+#shelf .lib-version strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+#shelf .lib-version button {
+  color: var(--violet);
+  border-color: transparent;
+  background: var(--lib-soft);
+}
+#shelf .lib-version button:hover {
+  border-color: var(--violet);
+}
+#shelf .lib-delete {
+  color: var(--lib-danger);
+  border: 0;
+  margin-top: 16px;
+  background: transparent;
+}
+#shelf :is(.lib-delete, .lib-actions .lib-discard):hover {
+  background: color-mix(in srgb, var(--lib-danger) 10%, var(--panel));
+  color: var(--lib-danger);
+}
+@media (max-width: 580px) {
+  #shelf {
+    padding: 15px;
+    border-radius: 17px;
+  }
+  #shelf .lib-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px;
+    padding-bottom: 10px;
+  }
+  #shelf .lib-tabs button {
+    justify-content: flex-start;
+    font-size: 12px;
+    padding: 7px;
+  }
+  #shelf .lib-open {
+    gap: 11px;
+    padding: 8px 0;
+  }
+  #shelf .lib-sheet {
+    width: 64px;
+    border-radius: 11px;
+  }
+  #shelf .lib-actions {
+    flex-direction: column;
+    gap: 4px;
+  }
+  #shelf .lib-actions button {
+    font-size: 12px;
+    padding: 5px 7px;
+    min-height: 32px;
+  }
+  #shelf .lib-text strong {
+    font-size: 14px;
+  }
+  #shelf .lib-stats {
+    font-size: 12px;
+  }
+  #shelf .lib-meta {
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 420px) {
+  #shelf {
+    width: calc(100% - 14px);
+    padding: 13px;
+  }
+  #shelf .dialoghead {
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+  #shelf #shelfTitle {
+    font-size: 20px;
+  }
+  #shelf .lib-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+  }
+  #shelf .lib-tabs button {
+    padding-inline: 5px;
+  }
+  #shelf .lib-sheet {
+    width: 48px;
+    align-self: flex-start;
+  }
+  #shelf .lib-card .lib-sheet {
+    width: 58px;
+  }
+  #shelf .lib-open {
+    gap: 9px;
+  }
+  #shelf .lib-row {
+    gap: 5px;
+  }
+  #shelf .lib-search {
+    margin-bottom: 9px;
+  }
+  #shelf #shelfSearch {
+    font-size: 13px;
+    padding-right: 6px;
+  }
+  #shelf .lib-actions button {
+    width: 34px;
+  }
+  #shelf .lib-actions .lib-button-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  #shelf .lib-meta .lib-icon {
+    display: none;
+  }
+  #shelf .lib-details button {
+    padding-inline: 9px;
+    font-size: 12px;
+  }
+  #shelf .lib-version {
+    padding-left: 18px;
+    gap: 8px;
+  }
+  #shelf .lib-version button {
+    padding: 6px 8px;
+    min-height: 31px;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #shelf button {
+    transition: none;
+  }
+}
+
+/* Keep folders in view while the reader scrolls or moves a saved map. */
+#shelf .lib-graph-entry {
+  background: var(--lib-soft);
+  color: var(--accent);
+  border: 0;
+}
+#shelf
+  :is(
+    .lib-folders,
+    .lib-folder-tray,
+    .lib-graph-controls,
+    .lib-version-entry,
+    .lib-comparison,
+    .lib-check-all,
+    .lib-change-label,
+    .lib-filed
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+#shelf .lib-folders {
+  padding: 4px 0 7px;
+  border-bottom: 1px solid var(--lib-rule);
+}
+#shelf .lib-folder-tray {
+  flex: 1;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 3px;
+}
+#shelf :is(.lib-folder, .lib-folder-add, .lib-icon-button) {
+  min-height: 32px;
+  color: var(--muted);
+  padding: 6px 9px;
+  font-size: 12px;
+  border: 1px solid var(--lib-rule);
+  border-radius: 9px;
+  background: var(--panel);
+  flex: none;
+}
+#shelf .lib-folder-add {
+  color: var(--accent);
+  border-style: dashed;
+}
+#shelf .lib-folder .lib-button-text {
+  max-width: 125px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#shelf .lib-folder small {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+#shelf
+  :is(
+    .lib-folder:hover,
+    .lib-folder-add:hover,
+    .lib-icon-button:hover,
+    .lib-folder[aria-pressed="true"]
+  ) {
+  color: var(--accent);
+  background: var(--lib-soft);
+  border-color: color-mix(in srgb, var(--violet) 45%, var(--border));
+}
+#shelf .lib-folder.lib-drop {
+  background: var(--button);
+  color: var(--on-button);
+}
+#shelf .lib-dragging {
+  opacity: 0.55;
+}
+#shelf [draggable="true"] .lib-sheet {
+  cursor: grab;
+}
+#shelf .lib-filed {
+  color: var(--lib-teal);
+  font-size: 12px;
+  font-weight: 550;
+}
+#shelf .lib-filed .lib-icon {
+  width: 13px;
+  height: 13px;
+}
+#shelf .lib-details .cv-choice {
+  width: 100%;
+  justify-content: space-between;
+  min-height: 40px;
+  font-size: 14px;
+}
+#shelf .lib-location {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 550;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  margin-bottom: 2px;
+}
+#shelf mark {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--lib-star) 46%, transparent);
+  border-radius: 3px;
+}
+#shelf .lib-extra {
+  grid-column: 1/-1;
+  font-size: 12px;
+  color: var(--accent);
+  margin: -7px 0 8px 105px;
+}
+#shelf .lib-extra summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 550;
+  min-height: 24px;
+  padding-top: 3px;
+}
+#shelf .lib-hit {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  background: var(--inset);
+  color: var(--ink);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+  border: 0;
+  margin: 5px 0 0;
+}
+#shelf .lib-hit:hover {
+  background: var(--lib-soft);
+}
+#shelf .lib-hit-card {
+  min-width: 0;
+}
+#shelf .lib-hit-more {
+  margin-top: 7px;
+  font-size: 12px;
+}
+
+/* Version comparison keeps the original source visible beside each edit. */
+#shelf .lib-version {
+  flex: 1;
+  min-width: 0;
+}
+#shelf .lib-version-entry:not(:last-child) .lib-version::before {
+  bottom: 0;
+}
+#shelf .lib-version-entry:last-child .lib-version::before {
+  bottom: 50%;
+}
+#shelf .lib-compare {
+  background: var(--panel);
+}
+#shelf .lib-comparison {
+  flex-wrap: wrap;
+  gap: 10px;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+#shelf .lib-comparison strong {
+  font-size: 17px;
+}
+#shelf .lib-check-all {
+  margin: 0 0 0 auto;
+  cursor: pointer;
+  color: var(--muted);
+}
+#shelf .lib-change-list {
+  max-height: 50dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 1px 4px;
+}
+#shelf .lib-change {
+  display: block;
+  margin: 5px 0 10px;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+#shelf .lib-change:is(:hover, :focus-within) {
+  border-color: var(--violet);
+}
+#shelf .lib-change:has(input:checked) {
+  background: var(--lib-soft);
+  border-color: var(--accent);
+}
+#shelf .lib-change-label {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--accent);
+  padding-bottom: 10px;
+}
+#shelf .lib-change-label[data-state="added"] {
+  color: var(--lib-teal);
+}
+#shelf .lib-change-label[data-state="removed"] {
+  color: var(--lib-danger);
+}
+#shelf .lib-sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+#shelf .lib-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+#shelf .lib-side + .lib-side {
+  padding-left: 12px;
+  border-left: 1px solid var(--lib-rule);
+}
+#shelf .lib-side q {
+  white-space: pre-wrap;
+  max-height: 140px;
+  overflow: auto;
+  scrollbar-width: thin;
+  color: var(--muted);
+}
+#shelf .lib-swatch {
+  display: inline-block;
+  vertical-align: baseline;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+/* A neighborhood can be read and traversed with a keyboard at any width. */
+#shelf .lib-graph-controls {
+  flex-wrap: wrap;
+}
+#shelf .lib-graph-controls .cv-choice {
+  flex: 1 1 128px;
+  justify-content: space-between;
+}
+#shelf .lib-graph-panel {
+  margin-top: 16px;
+}
+#shelf .lib-graph {
+  position: relative;
+  isolation: isolate;
+  height: clamp(326px, 49dvh, 440px);
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--muted) 22%, transparent) 0.75px, transparent 1px)
+      center/15px 15px,
+    radial-gradient(ellipse at center, var(--lib-soft), var(--page) 73%);
+  border-radius: 16px;
+  border: 1px solid var(--lib-rule);
+}
+#shelf .lib-graph.lib-isolated {
+  height: 180px;
+}
+#shelf .lib-graph > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#shelf .lib-graph-panel .linked {
+  --edge-color: var(--lib-teal);
+}
+#shelf .lib-graph-panel .named {
+  --edge-color: var(--violet);
+}
+#shelf .lib-graph-panel .matched {
+  --edge-color: var(--orange);
+}
+#shelf .lib-edge {
+  fill: none;
+  stroke: var(--edge-color);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.65;
+}
+#shelf .lib-edge.matched {
+  stroke-dasharray: 3 5;
+}
+#shelf :is(.lib-hub, .lib-satellite) {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--lib-rule);
+  box-shadow:
+    0 4px 12px var(--depth),
+    0 1px 4px var(--depth);
+  border-radius: 13px;
+  overflow-wrap: anywhere;
+  z-index: 1;
+}
+#shelf .lib-hub {
+  flex-direction: column;
+  left: 50%;
+  top: 50%;
+  width: 26%;
+  padding: 11px 9px;
+  gap: 9px;
+  border-color: var(--violet);
+}
+#shelf .lib-hub .lib-sheet {
+  align-self: center;
+  width: min(72px, 94%);
+}
+#shelf .lib-satellite {
+  width: 28.5%;
+  padding: 4px;
+  gap: 2px;
+  border-top: 3px solid var(--edge-color);
+}
+#shelf .lib-node {
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 7px 5px;
+  gap: 5px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+}
+#shelf .lib-node span {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--edge-color);
+  font-size: 11px;
+}
+#shelf :is(.lib-hub, .lib-node) strong {
+  font-weight: 650;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+#shelf :is(.lib-hub, .lib-node):hover {
+  background: var(--lib-soft);
+  color: var(--accent);
+}
+#shelf .lib-pivot {
+  padding: 5px;
+  min-height: 30px;
+  min-width: 30px;
+  border: none;
+}
+#shelf .lib-graph-legend {
+  display: flex;
+  gap: 6px 15px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+#shelf .lib-graph-legend span::before {
+  display: inline-block;
+  content: "";
+  margin-right: 5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--edge-color);
+}
+@media (max-width: 580px) {
+  #shelf .lib-extra {
+    margin-left: 75px;
+  }
+  #shelf .lib-satellite {
+    flex-direction: column;
+    gap: 0;
+    width: 29.5%;
+    padding: 3px;
+  }
+  #shelf .lib-graph:not(.lib-isolated) {
+    height: 365px;
+  }
+  #shelf .lib-node {
+    width: 100%;
+    font-size: 12px;
+    align-items: center;
+    text-align: center;
+    gap: 3px;
+    padding: 5px 2px;
+  }
+  #shelf .lib-hub {
+    width: 25%;
+    font-size: 12px;
+    padding: 7px 4px;
+  }
+  #shelf .lib-version-entry {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+  }
+  #shelf .lib-version-entry .lib-compare {
+    align-self: flex-end;
+    margin-bottom: 9px;
+    font-size: 12px;
+    min-height: 30px;
+    padding: 5px 8px;
+  }
+  #shelf .lib-graph-entry .lib-button-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  #shelf .lib-graph-entry {
+    min-width: 33px;
+    min-height: 33px;
+    padding: 6px;
+  }
+  #shelf .lib-change {
+    padding: 10px;
+  }
+  #shelf .lib-sides {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+  #shelf .lib-side + .lib-side {
+    padding: 7px 0 0;
+    border: 0;
+    border-top: 1px solid var(--lib-rule);
+  }
+}
+@media (max-width: 420px) {
+  #shelf .lib-extra {
+    margin-left: 57px;
+  }
+  #shelf .lib-folders,
+  #shelf .lib-folder-tray {
+    gap: 4px;
+  }
+  #shelf .lib-folder {
+    padding-inline: 6px;
+  }
+  #shelf .lib-folder-tray:not(:empty) + .lib-folder-add .lib-button-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #shelf .lib-graph-controls button {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  #shelf .lib-graph-legend {
+    font-size: 11px;
+  }
+  #shelf .lib-folder .lib-button-text {
+    max-width: 84px;
+  }
+  #shelf .lib-comparison {
+    font-size: 14px;
+  }
+  #shelf #restoreSelection {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  #shelf #shelfTitle {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* The library remains a native dialog for focus isolation and Escape.
+   Its main collection fills the workspace, while details keep a reading width. */
+#shelf:has(.lib-home) {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: 100%;
+  max-height: 100dvh;
+  border: 0;
+  border-radius: 0;
+  background: var(--page);
+  box-shadow: none;
+}
+#shelf .lib-home {
+  display: grid;
+  grid-template-columns: clamp(200px, 19vw, 254px) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+  font-family: var(--display);
+}
+#shelf .lib-top {
+  grid-column: 1 / -1;
+  margin: 0;
+  background: var(--panel);
+  border-bottom: 1px solid var(--lib-rule);
+  padding: 14px clamp(16px, 2vw, 30px);
+}
+#shelf .lib-top #shelfTitle {
+  font: 700 21px/1.15 var(--display);
+}
+#shelf .lib-top .lib-mark {
+  border-radius: 12px;
+  background: var(--button);
+  color: var(--on-button);
+  width: 37px;
+  height: 37px;
+}
+#shelf .lib-start,
+#shelf .lib-lead,
+#shelf .lib-style {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+#shelf .lib-top .close {
+  margin-left: 6px;
+  border-radius: 50%;
+  background: var(--inset);
+  flex: none;
+}
+#shelf .lib-aside,
+#shelf .lib-main {
+  overflow: auto;
+  scrollbar-width: thin;
+  min-width: 0;
+  overscroll-behavior: contain;
+}
+#shelf .lib-aside {
+  background: var(--panel);
+  border-right: 1px solid var(--lib-rule);
+  padding: 21px 14px;
+}
+#shelf .lib-caption {
+  font: 650 11px/1.4 var(--display);
+  color: var(--muted);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  margin: 23px 12px 7px;
+}
+#shelf .lib-caption:first-child {
+  margin-top: 0;
+}
+#shelf .lib-aside :is(.lib-tabs, .lib-shortcuts, .lib-folder-tray) {
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: stretch;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+#shelf .lib-aside :is(.lib-tabs, .lib-shortcuts) button,
+#shelf .lib-folder {
+  text-align: left;
+  padding: 9px 12px;
+  gap: 10px;
+  min-height: 37px;
+  justify-content: flex-start;
+  font-weight: 550;
+  font-size: 13px;
+  border: none;
+  background: none;
+  color: var(--muted);
+}
+#shelf .lib-aside :is(.lib-tabs, .lib-shortcuts) button:hover,
+#shelf .lib-folder:hover {
+  background: var(--inset);
+  color: var(--ink);
+}
+#shelf .lib-aside .lib-tabs button[aria-pressed="true"],
+#shelf .lib-aside .lib-folder[aria-pressed="true"] {
+  color: var(--accent);
+  font-weight: 650;
+  background: var(--violet-paper);
+}
+#shelf .lib-aside .lib-folders {
+  flex-wrap: wrap;
+  padding: 0;
+  border-bottom: 0;
+}
+#shelf .lib-aside .lib-folder-tray {
+  flex: 1 0 100%;
+  overflow: visible;
+}
+#shelf .lib-folder small {
+  margin-left: auto;
+}
+#shelf .lib-folder .lib-button-text {
+  min-width: 0;
+  max-width: none;
+}
+#shelf .lib-aside .lib-folder.lib-drop {
+  background: var(--button);
+  color: var(--on-button);
+}
+#shelf .lib-aside .lib-folder-add {
+  flex: 1;
+}
+#shelf .lib-main {
+  padding: clamp(20px, 3vw, 46px);
+  padding-top: clamp(20px, 2.35vw, 36px);
+}
+#shelf .lib-lead {
+  justify-content: space-between;
+  margin: 24px 0 16px;
+}
+#shelf .lib-collection {
+  margin: 0;
+  font: 700 clamp(21px, 2.1vw, 28px)/1.2 var(--display);
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+#shelf .lib-style {
+  gap: 1px;
+  padding: 3px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--muted) 9%, var(--page));
+}
+#shelf .lib-style button {
+  border: none;
+  background: none;
+}
+#shelf .lib-style button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--panel);
+  box-shadow: 0 1px 3px #21193d14;
+}
+#shelf .lib-style button:hover {
+  color: var(--ink);
+}
+#shelf .lib-main .lib-results {
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+  margin: 0;
+}
+#shelf .lib-main .lib-open {
+  text-align: left;
+}
+#shelf .lib-main .lib-open:disabled {
+  opacity: 1;
+  pointer-events: none;
+}
+#shelf .lib-main .lib-open .lib-stats {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#shelf [data-layout="gallery"] .lib-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(256px, 100%), 1fr));
+  gap: clamp(14px, 1.65vw, 24px);
+}
+#shelf [data-layout="gallery"] .lib-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 6px;
+  border-radius: 18px;
+  background: var(--panel);
+  border: 1px solid var(--lib-rule);
+  box-shadow: 0 2px 5px #191b3808;
+  transition:
+    box-shadow 0.18s,
+    border-color 0.18s;
+}
+#shelf [data-layout="gallery"] .lib-row:has(.lib-open:is(:hover, :focus-visible)) {
+  border-color: color-mix(in srgb, var(--violet) 50%, var(--border));
+  box-shadow: 0 8px 20px #15193711;
+}
+#shelf [data-layout="gallery"] .lib-open {
+  flex: auto;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  gap: 0;
+}
+#shelf [data-layout="gallery"] .lib-sheet {
+  width: 100%;
+  height: clamp(136px, 12vw, 184px);
+  aspect-ratio: auto;
+  border-radius: 13px;
+  background-size:
+    13px 13px,
+    100% 100%;
+}
+#shelf [data-layout="gallery"] .lib-preview {
+  width: 87%;
+  height: 81%;
+}
+#shelf [data-layout="gallery"] .lib-text {
+  gap: 6px;
+  align-content: start;
+  width: 100%;
+  padding: 15px 12px 12px;
+}
+#shelf [data-layout="gallery"] .lib-name strong {
+  font: 650 17px/1.3 var(--display);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#shelf [data-layout="gallery"] .lib-actions {
+  flex-direction: row;
+  justify-content: flex-end;
+  margin: 0 10px 4px;
+  padding-top: 7px;
+  border-top: 1px solid var(--lib-rule);
+}
+#shelf [data-layout="gallery"] .lib-actions :is(.lib-link, .lib-edit, .lib-restore, .lib-discard) {
+  border-color: transparent;
+  min-height: 31px;
+  padding: 5px 7px;
+}
+#shelf [data-layout="gallery"] .lib-actions .lib-star {
+  margin-right: auto;
+}
+#shelf [data-layout="gallery"] .lib-actions button {
+  width: auto;
+  min-height: 33px;
+}
+#shelf [data-layout="gallery"] .lib-actions .lib-button-text {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+}
+#shelf [data-layout="gallery"] .lib-extra {
+  margin: 4px 10px 8px;
+}
+#shelf .lib-tip {
+  margin: 8px 0 14px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+#shelf .lib-lenses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0;
+}
+#shelf .lib-lenses button {
+  font-size: 12px;
+  border: 1px solid var(--lib-rule);
+  color: var(--muted);
+  min-height: 33px;
+  padding: 7px 11px;
+  border-radius: 18px;
+}
+#shelf .lib-lenses button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--violet-paper);
+  color: var(--accent);
+}
+#shelf .lib-graph-panel .nodeLink {
+  --edge-color: var(--violet);
+}
+#shelf .lib-graph-panel .time {
+  --edge-color: var(--orange);
+}
+#shelf .lib-graph-panel .sharedSource {
+  --edge-color: var(--lib-teal);
+}
+#shelf .lib-graph-panel .project {
+  --edge-color: var(--accent);
+}
+#shelf .lib-connections .lib-context {
+  margin: 17px 0;
+  overflow-wrap: anywhere;
+}
+#shelf .lib-endpoints {
+  margin-bottom: 20px;
+  max-height: 34dvh;
+  overflow: auto;
+}
+#shelf .lib-endpoint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--lib-rule);
+}
+#shelf .lib-visit {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  text-align: left;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  border: none;
+  background: transparent;
+  overflow-wrap: anywhere;
+}
+#shelf .lib-visit:hover {
+  background: var(--lib-soft);
+}
+#shelf .lib-visit small {
+  grid-column: 2;
+}
+#shelf .lib-link-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+#shelf .lib-link-form :is(.cv-choice, select) {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+#shelf .lib-link-form label {
+  margin-top: 4px;
+  font-weight: 600;
+}
+#shelf .lib-link-form button.primary {
+  margin-top: 8px;
+  justify-self: end;
+}
+@media (max-width: 760px) {
+  #shelf .lib-home {
+    display: flex;
+    flex-direction: column;
+  }
+  #shelf .lib-top {
+    gap: 9px;
+    padding: 11px 14px;
+  }
+  #shelf .lib-top #shelfTitle {
+    font-size: 18px;
+  }
+  #shelf .lib-top .lib-mark {
+    width: 32px;
+    height: 32px;
+  }
+  #shelf .lib-start {
+    gap: 5px;
+  }
+  #shelf .lib-aside {
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--lib-rule);
+    border-right: none;
+    flex: none;
+    max-height: 35dvh;
+  }
+  #shelf .lib-caption {
+    display: none;
+  }
+  #shelf .lib-aside :is(.lib-tabs, .lib-shortcuts, .lib-folder-tray) {
+    flex-flow: row nowrap;
+    align-items: center;
+    overflow: auto;
+    padding: 2px;
+    gap: 4px;
+    scrollbar-width: thin;
+  }
+  #shelf .lib-aside :is(.lib-tabs, .lib-shortcuts) button,
+  #shelf .lib-folder {
+    padding: 6px 8px;
+    font-size: 12px;
+    min-height: 32px;
+    gap: 6px;
+    flex: none;
+  }
+  #shelf .lib-aside .lib-graph-entry .lib-button-text {
+    position: static;
+    width: auto;
+    height: auto;
+    white-space: nowrap;
+    overflow: visible;
+    clip-path: none;
+  }
+  #shelf .lib-aside .lib-folders {
+    flex-wrap: nowrap;
+  }
+  #shelf .lib-aside .lib-folder-tray {
+    flex: 1 1 0;
+  }
+  #shelf .lib-aside .lib-folder .lib-button-text {
+    max-width: 110px;
+  }
+  #shelf .lib-aside .lib-folder-add {
+    flex: none;
+  }
+  #shelf .lib-main {
+    padding: 16px;
+    flex: auto;
+  }
+  #shelf .lib-lead {
+    margin: 18px 0 13px;
+  }
+  #shelf [data-layout="gallery"] .lib-results {
+    grid-template-columns: repeat(auto-fill, minmax(min(225px, 100%), 1fr));
+  }
+  #shelf [data-layout="gallery"] .lib-actions {
+    margin-inline: 5px;
+    gap: 3px;
+  }
+  #shelf [data-layout="gallery"] .lib-actions button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 510px) {
+  #shelf .lib-top {
+    gap: 6px;
+    padding: 10px;
+  }
+  #shelf .lib-top .lib-mark {
+    display: none;
+  }
+  #shelf .lib-top .close {
+    margin-left: 0;
+  }
+  #shelf .lib-start button {
+    padding: 7px;
+    font-size: 12px;
+  }
+  #shelf .lib-start .lib-templates .lib-button-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  #shelf .lib-main {
+    padding: 13px;
+  }
+}
+@media (max-width: 320px) {
+  #shelf .lib-start .primary .lib-button-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+}
+#shelf .lib-history-cover {
+  max-width: 100%;
+  height: 76px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+@media (max-width: 550px) {
+  #shelf .lib-aside .lib-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 2px;
+  }
+  #shelf .lib-aside .lib-tabs button {
+    flex-direction: column;
+    padding: 6px 1px;
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.18;
+    gap: 5px;
+    min-width: 0;
+  }
+  #shelf .lib-aside .lib-tabs .lib-button-text {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #shelf .lib-aside .lib-shortcuts {
+    justify-content: space-between;
+  }
+  #shelf .lib-aside .lib-shortcuts button {
+    padding-inline: 6px;
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 365px) {
+  #shelf .lib-aside .lib-shortcuts button {
+    padding-inline: 4px;
+    font-size: 11px;
+    gap: 3px;
+  }
+  #shelf .lib-aside .lib-shortcuts .lib-icon {
+    display: none;
+  }
+}
+#shelf .lib-short-label {
+  display: none;
+}
+@media (max-width: 550px) {
+  #shelf .lib-aside .lib-tabs button:has(.lib-short-label) .lib-button-text {
+    display: none;
+  }
+  #shelf .lib-aside .lib-tabs .lib-short-label {
+    display: inline;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #shelf button,
+  #shelf [data-layout="gallery"] .lib-row {
+    transition: none;
+  }
+}
+
+/* Reflow the graph as a vertical tree before titles stop fitting. */
+@media (max-width: 480px) {
+  #shelf .lib-graph:not(.lib-isolated),
+  #shelf .lib-graph.lib-isolated {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    gap: 9px;
+    padding: 10px;
+  }
+  #shelf .lib-graph > svg {
+    display: none;
+  }
+  #shelf .lib-graph .lib-hub,
+  #shelf .lib-graph .lib-satellite {
+    position: relative;
+    transform: none;
+    left: auto !important;
+    top: auto !important;
+    flex-direction: row;
+    padding: 4px 7px;
+    width: auto;
+  }
+  #shelf .lib-graph .lib-hub {
+    width: 100%;
+    text-align: left;
+    justify-content: flex-start;
+  }
+  #shelf .lib-hub .lib-sheet {
+    width: 40px;
+  }
+  #shelf .lib-graph .lib-satellite {
+    margin-left: 19px;
+    border-top: 1px solid var(--lib-rule);
+    border-left: 3px solid var(--edge-color);
+    border-radius: 9px;
+  }
+  #shelf .lib-graph .lib-satellite::before {
+    content: "";
+    position: absolute;
+    width: 12px;
+    left: -15px;
+    bottom: 50%;
+    height: calc(100% + 13px);
+    border-left: 1.5px solid var(--edge-color);
+    border-bottom: 1.5px solid var(--edge-color);
+    border-bottom-left-radius: 5px;
+  }
+  #shelf .lib-graph .lib-hub + .lib-satellite::before {
+    height: calc(50% + 10px);
+  }
+  #shelf .lib-graph .lib-node {
+    align-items: flex-start;
+    text-align: left;
+    gap: 2px;
+    padding: 3px;
+  }
+  #shelf .lib-graph .lib-node span {
+    font-size: 11px;
+  }
+}
