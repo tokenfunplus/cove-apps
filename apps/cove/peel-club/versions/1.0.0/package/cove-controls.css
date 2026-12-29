@@ -1,0 +1,10 @@
+button,input[type=text],input[type=search],#caption{appearance:none}
+input{caret-color:currentColor}
+.pc-sheet .ps-field input[type=number]{appearance:none;font-variant-numeric:tabular-nums}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none;margin:0}
+input::-webkit-search-decoration,input::-webkit-search-cancel-button{appearance:none}
+input[type=range]::-moz-range-thumb{
+  width:16px;height:16px;border:2px solid white;border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#ffb0d6,#f82577 56%,#bc0052);
+  box-shadow:0 1px 3px #3900236b
+}

@@ -1,0 +1,29 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "peel-club",
+  "version": "1.0.0",
+  "min_host_version": "0.1.0-beta.30",
+  "name": "Peel Club",
+  "description": "Cut photos into stickers, letter and collect them, save transparent PNGs and arrange true-size printable PDF sheets.",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": ["files.save", "camera.capture", "images.removeBackground", "local.cutout", "ai.generate", "chat.attach"],
+  "accepts": [{"type":"cove.browser-selection/1"}],
+  "actions": [{
+    "name":"album.pick",
+    "description":"Review stickers on the visible album page or the latest designs, with captions, finishes and saved artwork.",
+    "inputSchema":{"type":"object","properties":{},"additionalProperties":false}
+  }],
+  "assistant":{"guide":"agent.md","contextAction":"album.pick"},
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "accepts":["text/plain"],
+    "suggestFor": [
+      "Turn this catchphrase into a photo sticker.",
+      "Write tiny sticker captions for my pet photos and make a sticker sheet."
+    ]
+  }
+}

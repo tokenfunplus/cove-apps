@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peel Club</title>
+<link rel="stylesheet" href="club.css">
+<link rel="stylesheet" href="inline.css">
+<link rel="stylesheet" href="cove-controls.css">
+<script src="/cove-sdk.js"></script>
+<script src="press.js" defer></script>
+<script src="inline.js" defer></script>
+</head>
+<body>
+<main id="saved-card">
+  <div id="empty" role="status"><img alt="Peel Club" src="art/logo.webp"></div>
+  <section id="proof" hidden>
+    <button id="language" type="button"></button>
+    <nav hidden>
+      <button id="prev" type="button"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+      <b id="position" aria-live="polite"></b>
+      <button id="next" type="button"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+    </nav>
+    <div id="scene">
+      <img class="star" alt="" src="art/charms2.webp">
+      <img class="cherry" alt="" src="art/charms0.webp">
+      <div id="front">
+        <canvas width="700" height="700" id="sticker" role="img"></canvas>
+      </div>
+      <div id="notes" tabindex="0" hidden></div>
+    </div>
+    <div class="under">
+      <button id="flip" aria-expanded="false" aria-controls="notes" type="button"></button>
+      <button id="switch" type="button" hidden></button>
+    </div>
+  </section>
+  <section id="letter" hidden>
+    <header>
+      <div>
+        <h1 dir="auto" id="name"></h1>
+        <p dir="auto" id="detail"></p>
+      </div>
+      <img src="art/charms1.webp" alt="">
+    </header>
+    <div id="tools">
+      <label for="caption"><span data-msg="add"></span><span id="counter"></span></label>
+      <input id="caption" dir="auto" maxlength="24" autocomplete="off">
+      <div id="suggestions"></div>
+      <div id="finishes" role="group">
+        <button type="button" data-finish="holo"><i></i><span data-msg="holo"></span></button>
+        <button type="button" data-finish="gloss"><i></i><span data-msg="gloss"></span></button>
+        <button type="button" data-finish="matte"><i></i><span data-msg="matte"></span></button>
+      </div>
+      <small data-msg="preview"></small>
+    </div>
+    <footer>
+      <button type="button" id="reset"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 3 8"/></svg></button>
+      <button type="button" id="open" class="primary" hidden>
+        <span></span><svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+      </button>
+    </footer>
+    <p role="status" id="status"></p>
+  </section>
+</main>
+</body>
+</html>
