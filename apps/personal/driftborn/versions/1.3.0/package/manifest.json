@@ -1,0 +1,13 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "personal",
+  "app": "driftborn",
+  "name": "Driftborn",
+  "description": "Explore twelve seascapes and 140 species. Wake four underwater sanctuaries, befriend companions and master Night Tide with an original score.",
+  "version": "1.3.0",
+  "min_host_version": "0.1.0-beta.26",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [],
+  "views": {"page": "index.html", "panel": "index.html"}
+}
