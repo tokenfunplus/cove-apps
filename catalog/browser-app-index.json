@@ -1025,6 +1025,94 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "branchline",
+        "name": "Branchline",
+        "description": "Build visual maps, follow evidence across sources and plan projects on a local whiteboard.",
+        "version": "4.0.0",
+        "min_host_version": "0.1.0-beta.29",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "ai.generate",
+          "chat.attach",
+          "web.readPage",
+          "files.save",
+          "files.open",
+          "images.extractText",
+          "speech.transcribe"
+        ],
+        "actions": [
+          {
+            "name": "map.branches",
+            "description": "Review selected branches and their original quotations. Large branches are split into smaller selections.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "map.branches",
+          "fields": [
+            {
+              "name": "route",
+              "description": "Topic of a branch in the selected map."
+            },
+            {
+              "name": "stops",
+              "description": "Ideas on the branch, each paired with a verbatim source excerpt."
+            }
+          ]
+        },
+        "views": {
+          "panel": "index.html",
+          "page": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Turn this passage into a mind map with the original quotes.",
+            "Map the key ideas from this answer and group them by topic.",
+            "将选中的原文整理成思维导图。",
+            "把这段会议记录拆分成主题和要点，保留原句。"
+          ]
+        },
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Reading & research",
+      "artwork": "branchline",
+      "features": [
+        "Turn articles, meeting notes and selected passages into mind maps with links to the original text.",
+        "Arrange ideas freely or use a tree, split map or outline. Drag to connect ideas and edit several at once.",
+        "Collect maps, sticky notes, images and documents on a local whiteboard.",
+        "Link ideas across saved maps and explore shared topics and sources in the knowledge graph.",
+        "Review suggestions on the map before accepting them. On-device generation requires a configured local model.",
+        "Turn ideas into tasks or present them in a custom sequence with optional speaker notes."
+      ],
+      "sections": [
+        "Source inspection",
+        "Local whiteboard",
+        "Linked maps"
+      ],
+      "download_url": "/apps/cove/branchline/4.0.0.coveapp",
+      "digest": "974bb90b827c2d361a47457cf321bdf1e726840ca27bbb0e4127136ada75fabb",
+      "source_digest": "a5fbd530f614368a6c3c55dd7ddfd3ea94ed68a686a7e6ad7a3e7de211f56948",
+      "bytes": 254501,
+      "package_blob_path": "mini-app-packages/cove/branchline/4.0.0/974bb90b827c2d361a47457cf321bdf1e726840ca27bbb0e4127136ada75fabb/4.0.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "calca",
         "name": "Calca",
         "description": "Turn a description into editable calculations, compare up to three plans and bring the results to Chat.",

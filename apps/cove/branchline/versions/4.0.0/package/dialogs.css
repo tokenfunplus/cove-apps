@@ -1,0 +1,453 @@
+/* Task dialogs. The map library has a separate layout. */
+dialog:not(#shelf) {
+  --gutter: clamp(14px, 4vw, 24px);
+  --field-line: color-mix(in srgb, var(--border) 85%, var(--muted));
+  --ring: color-mix(in srgb, var(--violet) 16%, transparent);
+  --cv-brand: var(--button);
+  --cv-check: var(--on-button);
+  width: min(510px, 100% - 20px);
+  max-height: calc(100dvh - 20px);
+  padding: 0 var(--gutter) var(--gutter);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow:
+    0 24px 80px -18px #0d143745,
+    0 5px 20px #0d143716;
+  overscroll-behavior: contain;
+  scroll-padding-block: 74px 20px;
+  scrollbar-width: thin;
+  overflow-wrap: anywhere;
+}
+dialog:not(#shelf)::backdrop {
+  background: rgba(17, 23, 45, 0.36);
+  backdrop-filter: blur(5px);
+}
+html[data-cove-theme="dark"] dialog:not(#shelf)::backdrop {
+  background: #03071291;
+}
+dialog:is(#editor, #mergeDialog, #study, #exportDialog, #chatReview) {
+  width: min(580px, 100% - 20px);
+}
+dialog:not(#shelf) .dialoghead {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  margin: 0 calc(-1 * var(--gutter)) 17px;
+  padding: 16px var(--gutter);
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+  gap: 10px;
+}
+dialog:not(#shelf) .dialoghead h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font: 680 19px/1.28 var(--display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+dialog:not(#shelf) .close {
+  flex: none;
+  width: 32px;
+  min-height: 32px;
+  border-color: transparent;
+  background: var(--inset);
+  color: var(--muted);
+  font: 400 21px/1 var(--display);
+  border-radius: 50%;
+}
+dialog:not(#shelf) .close:hover {
+  color: var(--ink);
+  background: var(--border);
+}
+
+/* Decorative icons inherit the theme color in both appearances. */
+#editorTitle {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.85'%3E%3Cpath d='M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10z M13 3v7h7 M8 13h8 M8 17h5'/%3E%3C/svg%3E");
+}
+#mapEditorTitle {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-linejoin='round' stroke-width='1.85'%3E%3Cpath d='M3 21l5-1L21 7l-4-4L4 16z M14 6l4 4'/%3E%3C/svg%3E");
+}
+#findTitle {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-linecap='round' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E");
+}
+#addTitle {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-linecap='round' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12h8 M12 8v8'/%3E%3C/svg%3E");
+}
+#mergeHeading {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Cpath d='M5 21V18Q5 15 8 13L12 10V3 M19 21V18Q19 15 16 13L12 10 M7 8l5-5 5 5'/%3E%3C/svg%3E");
+}
+#exportTitle {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Cpath d='M12 3v12 M7 10l5 5 5-5 M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4'/%3E%3C/svg%3E");
+}
+#studyTitle {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.85'%3E%3Cpath d='M10 3Q11 11 19 12Q11 13 10 21Q9 13 1 12Q9 11 10 3z M19 2v6 M16 5h6 M19 17v4 M17 19h4'/%3E%3C/svg%3E");
+}
+#chatTitle {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.85'%3E%3Cpath d='M20 3H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2v4l5-4h9a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z M7 9h10 M7 13h6'/%3E%3C/svg%3E");
+}
+dialog:not(#shelf) h2::before {
+  content: "";
+  flex: none;
+  width: 21px;
+  height: 21px;
+  background: var(--violet);
+  -webkit-mask: var(--glyph) center/contain no-repeat;
+  mask: var(--glyph) center/contain no-repeat;
+}
+
+/* Fields and keyboard focus, including Cove's enhanced select controls. */
+dialog:not(#shelf) :is(label:not(.mode-option, .share-option, .nested-mode), legend) {
+  font-size: 12.5px;
+  line-height: 1.4;
+  letter-spacing: 0.005em;
+  margin-block: 15px 6px;
+  color: var(--ink);
+}
+dialog:not(#shelf) :is(input:not([type="checkbox"], [type="radio"]), textarea, button.cv-choice) {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--field-line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ink);
+  line-height: 1.5;
+  font-size: 14px;
+}
+dialog:not(#shelf) textarea {
+  display: block;
+}
+dialog:not(#shelf) textarea[readonly] {
+  background: var(--inset);
+  border-color: var(--border);
+  line-height: 1.65;
+  font-size: 13px;
+}
+dialog:not(#shelf) button.cv-choice:enabled:hover {
+  border-color: var(--violet);
+}
+dialog:not(#shelf) button.cv-choice::after {
+  color: var(--muted);
+}
+dialog:not(#shelf)
+  :is(input:not([type="checkbox"], [type="radio"]), textarea, button.cv-choice):is(
+    :focus,
+    [aria-expanded="true"]
+  ) {
+  border-color: var(--violet);
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+dialog#editor textarea[aria-invalid="true"] {
+  border-color: var(--coral);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--coral) 14%, transparent);
+}
+dialog:not(#shelf) :is(.dialogactions, .study-actions) button {
+  max-width: 100%;
+  min-height: 37px;
+  overflow-wrap: anywhere;
+}
+dialog:not(#shelf) [role="status"] {
+  min-height: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+dialog:not(#shelf) [role="status"]:empty {
+  margin: 0;
+}
+dialog:not(#shelf) :is(#addStatus, #exportStatus, #findStatus):not(:empty) {
+  margin-top: 10px;
+}
+
+/* Source editor */
+dialog#editor {
+  padding-bottom: 0;
+  scroll-padding-bottom: 94px;
+}
+dialog#editor .dialoghead {
+  margin-bottom: 0;
+}
+dialog#editor .editor-actions {
+  margin-top: 16px;
+  padding-block: 14px;
+}
+#editor #editorLanguage {
+  padding: 4px 10px;
+  border-color: transparent;
+  font-weight: 600;
+  font-size: 12px;
+  white-space: nowrap;
+}
+#editor #inputText {
+  height: clamp(110px, 21dvh, 182px);
+  margin-bottom: 4px;
+  line-height: 1.65;
+}
+#editor .inputmeta {
+  flex-wrap: wrap;
+}
+#editor #length {
+  font: 12px/1.5 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+#editor #urlToggle {
+  min-height: 30px;
+  padding: 3px 6px;
+  margin-inline-start: -5px;
+  font-size: 12.5px;
+  border: 0;
+  color: var(--violet);
+}
+#editor #urlToggle:hover {
+  background: var(--violet-paper);
+}
+#editor #method {
+  margin-top: 13px;
+}
+#editor #method legend {
+  margin: 0 0 8px;
+}
+#editor .mode-options {
+  gap: 10px;
+}
+#editor .mode-option,
+#chatReview .share-option {
+  align-items: start;
+  gap: 10px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--panel);
+}
+#editor .mode-option:has(input:enabled):hover,
+#chatReview .share-option:hover {
+  border-color: color-mix(in srgb, var(--violet) 55%, var(--border));
+}
+#editor .mode-option:has(input:checked),
+#chatReview .share-option:has(input:checked) {
+  background: var(--violet-paper);
+  border-color: var(--violet);
+}
+#editor .mode-option:has(input:checked) strong,
+#chatReview .share-option:has(input:checked) span {
+  color: var(--violet);
+}
+#editor :is(.mode-option, .nested-mode) input,
+#chatReview .share-option input {
+  margin: 1px 0 0;
+}
+#editor .nested-mode {
+  gap: 10px;
+  margin: 15px 0 0;
+  cursor: pointer;
+  font-size: 13px;
+}
+#editor :is(.mode-option, .nested-mode) small,
+#mapEditor #subtopicHelp {
+  font-size: 12px;
+  font-weight: 450;
+  line-height: 1.45;
+  margin-top: 4px;
+}
+#editor .source-note {
+  background: var(--violet-paper);
+  color: var(--violet);
+}
+
+/* Idea editing, search, and exports */
+#mapEditor #editEvidence,
+#addDialog #newQuote {
+  margin-block: 16px;
+  border-left: 3px solid var(--tone);
+  border-radius: 3px 10px 10px 3px;
+  background: var(--inset);
+  padding: 11px 14px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+#mapEditor .dialogactions,
+#exportDialog .dialogactions {
+  margin-top: 18px;
+}
+#mapEditor #removeBranch {
+  margin-inline-end: auto;
+  color: var(--coral);
+}
+#addDialog #commitIdea {
+  display: block;
+  margin: 16px 0 0 auto;
+}
+#findDialog .result-list:not(:empty) {
+  margin-top: 12px;
+  padding: 4px;
+}
+#findDialog .record {
+  border: 0;
+  padding: 10px 9px;
+  border-radius: 9px;
+}
+#findDialog .record:hover {
+  background: var(--violet-paper);
+}
+#exportDialog #markdown {
+  height: clamp(140px, 39dvh, 360px);
+  font: 12.5px/1.7 var(--mono);
+  padding: 14px;
+}
+#exportDialog .dialogactions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+/* Source previews, merge destinations, and branch tools */
+#mergeDialog #mergeInfo {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-size: 14px;
+}
+#mergeDialog .dialogactions {
+  margin-top: 16px;
+}
+#mergeDialog .merge-row,
+#study :is(.study-source, .revision) {
+  min-width: 0;
+  padding: 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--page);
+}
+#mergeDialog .merge-row details {
+  margin-bottom: 7px;
+}
+#mergeDialog summary,
+#study summary {
+  line-height: 1.45;
+  cursor: pointer;
+  color: var(--ink);
+  border-radius: 4px;
+}
+#mergeDialog summary::marker,
+#study summary::marker {
+  color: var(--violet);
+}
+#mergeDialog summary:hover,
+#study summary:hover {
+  color: var(--violet);
+}
+#mergeDialog summary:focus-visible,
+#study summary:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+#study h3 {
+  margin: 0;
+  font: 650 16px/1.4 var(--display);
+  letter-spacing: -0.015em;
+}
+#study .study-modes {
+  gap: 7px;
+}
+#study .study-modes button {
+  min-height: 34px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  border-radius: 18px;
+}
+#study .study-modes button[aria-pressed="true"] {
+  background: var(--violet-paper);
+  color: var(--violet);
+  border-color: var(--violet);
+}
+#study .study-source pre {
+  margin: 8px 0 2px;
+}
+#study .study-result:not(:empty) {
+  padding: 4px;
+  margin-inline: -4px;
+}
+#study .saved-notes:not(:empty) {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+#study [role="status"]:empty,
+#chatReview [role="status"]:empty {
+  margin-block: -5px;
+}
+#chatReview .share-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  scrollbar-width: thin;
+}
+#chatReview .share-option {
+  padding: 10px 12px;
+}
+#chatReview .share-option:has(input:checked) span {
+  font-weight: 600;
+}
+
+@media (max-width: 440px), (max-height: 620px) {
+  dialog:not(#shelf) {
+    --gutter: 14px;
+    border-radius: 15px;
+  }
+  dialog:not(#shelf) .dialoghead {
+    gap: 6px;
+    padding-block: 11px;
+    margin-bottom: 12px;
+  }
+  dialog:not(#shelf) .dialoghead h2 {
+    font-size: 17px;
+    gap: 7px;
+  }
+  dialog:not(#shelf) :is(label:not(.mode-option, .share-option, .nested-mode), legend) {
+    margin-top: 11px;
+  }
+  #editor .mode-options {
+    gap: 7px;
+  }
+  #editor .mode-option {
+    padding: 10px;
+  }
+  #editor .editor-actions {
+    padding-block: 10px;
+  }
+  #editor .nested-mode {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 365px) {
+  dialog:not(#shelf) {
+    --gutter: 12px;
+    width: calc(100% - 12px);
+  }
+  dialog:not(#shelf) .dialoghead h2::before {
+    display: none;
+  }
+  #editor #editorLanguage {
+    padding-inline: 4px;
+  }
+  #study .study-modes button {
+    padding-inline: 9px;
+  }
+  #exportDialog .dialogactions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  dialog:not(#shelf) :is(.dialogactions, .study-actions) button {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+}
+@media (max-height: 390px) {
+  dialog:not(#shelf) .dialoghead,
+  dialog#editor .editor-actions {
+    position: static;
+  }
+  dialog:not(#shelf) {
+    scroll-padding-block: 10px;
+  }
+}

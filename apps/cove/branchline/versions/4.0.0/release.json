@@ -1,0 +1,19 @@
+{
+  "channel": "stable",
+  "host_version": "0.1.0-beta.29",
+  "category": "Reading & research",
+  "artwork": "branchline",
+  "features": [
+    "Turn articles, meeting notes and selected passages into mind maps with links to the original text.",
+    "Arrange ideas freely or use a tree, split map or outline. Drag to connect ideas and edit several at once.",
+    "Collect maps, sticky notes, images and documents on a local whiteboard.",
+    "Link ideas across saved maps and explore shared topics and sources in the knowledge graph.",
+    "Review suggestions on the map before accepting them. On-device generation requires a configured local model.",
+    "Turn ideas into tasks or present them in a custom sequence with optional speaker notes."
+  ],
+  "sections": [
+    "Source inspection",
+    "Local whiteboard",
+    "Linked maps"
+  ]
+}

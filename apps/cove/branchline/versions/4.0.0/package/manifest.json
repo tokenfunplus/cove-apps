@@ -1,0 +1,64 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "branchline",
+  "name": "Branchline",
+  "description": "Build visual maps, follow evidence across sources and plan projects on a local whiteboard.",
+  "version": "4.0.0",
+  "min_host_version": "0.1.0-beta.29",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "ai.generate",
+    "chat.attach",
+    "web.readPage",
+    "files.save",
+    "files.open",
+    "images.extractText",
+    "speech.transcribe"
+  ],
+  "actions": [
+    {
+      "name": "map.branches",
+      "description": "Review selected branches and their original quotations. Large branches are split into smaller selections.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "map.branches",
+    "fields": [
+      {
+        "name": "route",
+        "description": "Topic of a branch in the selected map."
+      },
+      {
+        "name": "stops",
+        "description": "Ideas on the branch, each paired with a verbatim source excerpt."
+      }
+    ]
+  },
+  "views": {
+    "panel": "index.html",
+    "page": "index.html",
+    "inline": "inline.html",
+    "accepts": [
+      "text/plain"
+    ],
+    "suggestFor": [
+      "Turn this passage into a mind map with the original quotes.",
+      "Map the key ideas from this answer and group them by topic.",
+      "\u5c06\u9009\u4e2d\u7684\u539f\u6587\u6574\u7406\u6210\u601d\u7ef4\u5bfc\u56fe\u3002",
+      "\u628a\u8fd9\u6bb5\u4f1a\u8bae\u8bb0\u5f55\u62c6\u5206\u6210\u4e3b\u9898\u548c\u8981\u70b9\uff0c\u4fdd\u7559\u539f\u53e5\u3002"
+    ]
+  },
+  "accepts": [
+    {
+      "type": "cove.browser-selection/1"
+    }
+  ]
+}
