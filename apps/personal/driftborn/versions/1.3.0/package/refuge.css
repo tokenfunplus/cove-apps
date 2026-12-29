@@ -1,0 +1,102 @@
+/* Use the same artwork for the sanctuary chart and its playable arena. */
+#start .havenEntry svg,#start .havenEntry b{color:#ffe5ab}
+#portal{position:absolute;top:clamp(84px,17vh,166px);left:50%;transform:translateX(-50%);font-weight:600;background:#09283bea;border-color:#ffd787af;color:#ffebbd;box-shadow:0 0 34px #ffc77438}
+#portal svg{width:17px}
+#portal:active{transform:translateX(-50%) scale(.96)}
+.havens .course,.sanctuaryArt{isolation:isolate}
+.sanctuaryArt:before{background-image:url(water/shrines.webp);background-size:202% 202%}
+.havens .course:after{background:linear-gradient(to top,#001426ee 1%,#05233c90 34%,#0016210c 75%)}
+.havens .course{border-radius:18px;border-color:#b2efe04d}
+.havens .course:before{transition:transform .55s}
+.havens .course:hover:before{transform:scale(1.05)}
+.crest,.seal{position:absolute;top:14px;border-radius:40px;background:#001a2b96;border:1px solid #fce6ad99;color:#fff0bc;width:34px;height:34px;display:grid;place-items:center;font:500 15px var(--serif)}
+.crest{left:16px}.seal{right:16px;background:#00342b99}
+.havens .routeFoot>.gold{display:flex;gap:5px;align-items:center}
+.havens .courseName{gap:0}
+.havens .courseName small{color:#fdf2c9;font-weight:600}
+.sanctuaryBox .timeBanner{min-height:137px;margin-top:12px}
+.sanctuaryBox .timeBanner div{font-size:13px}
+.sanctuaryBox .timeBanner b{font-weight:550;letter-spacing:.02em;font-size:27px}
+.sanctuaryBox>.over{display:none}
+.sanctuaryBox p.gold{color:var(--gold);font-size:13px}
+.sanctuaryBox .nightHint{font-size:13px;line-height:1.52;color:#d4cafa;margin-block:10px}
+.sanctuaryBox .choice{margin-top:14px;gap:9px}
+.sanctuaryBox .quiet{border-color:#cbb4ff7a;color:#e3dbff}
+.sanctuaryBox .memberLine{margin:16px 0 9px;font-size:14px;flex-wrap:wrap;gap:3px}
+.friends{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.friend{border-radius:16px;border:1px solid var(--edge);background:#032139;position:relative}
+.friend canvas{width:100%;height:63px}
+.invite{margin-top:7px;color:var(--mint)}
+.sanctuary #signs small{max-width:21vw;overflow-wrap:anywhere}
+.friend[aria-pressed=true]{border-color:#79ffdb;box-shadow:inset 0 0 20px #4fffd047;background:#0c4146}
+.perk{display:flex;align-items:center;justify-content:space-between;color:#bed7e3;font-size:13px;gap:10px;margin-top:7px;min-height:30px}
+.perk .smalllink{color:var(--mint);text-decoration:underline;font-size:12px}
+.palLink canvas{width:49px;height:39px}
+.palRow{margin-top:9px;display:flex;align-items:center;gap:8px;text-align:left}
+.palRow canvas{width:54px;height:54px}
+.palRow span{display:grid;gap:2px;flex:1}
+.palRow small{color:#bed7e3;font-size:12px}
+#hud.sanctuary #rec{bottom:3.2vh;max-width:calc(100% - 355px)}
+#hud.sanctuary #where b{font-size:19px;font-family:var(--serif);color:#fff1ce;line-height:1.3}
+#hud.sanctuary #where small{font-variant-numeric:tabular-nums}
+.sanctuary .vitals{min-width:100px}
+@media(max-width:900px){
+ #start footer .origin>svg{display:none}
+ #start footer .chartEntry,#start footer .origin,#start footer .record{gap:6px}
+ #start footer button b{font-size:13px}
+ #start footer .origin canvas{width:36px;height:36px}
+ #start footer .chartEntry svg{width:21px}
+}
+@media(max-width:740px){
+ #start footer{left:4px;right:4px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;gap:1px}
+ #start footer button{flex-direction:column;justify-content:flex-start;min-width:0;min-height:62px;padding:4px 0;text-align:center;white-space:normal;line-height:1.25;gap:6px}
+ #start footer .origin canvas,#start footer button>svg{width:23px;height:23px;order:-1}
+ #start footer button span{gap:0}
+ #start footer button small{display:none}
+ #start footer button b{font-size:clamp(10px,2.94vw,13px);overflow-wrap:anywhere;max-width:19vw}
+ #start footer .origin span b{max-width:19vw}
+ .crest,.seal{width:25px;height:25px;font-size:11px;top:10px}
+ .crest{left:12px}.seal{right:12px}.seal svg{width:16px}
+ #hud.sanctuary #rec{max-width:92%;bottom:calc(7vh + 42px)}
+ #hud.sanctuary #where{width:123px}
+ #hud.sanctuary #where b{font-size:15px}
+ #hud.sanctuary .vitals{min-width:80px}
+ #hud.sanctuary .vitals b{white-space:normal;line-height:1.12;max-width:60%}
+ #portal{top:24vh}
+}
+@media(max-width:570px){
+ .havens .course{min-height:clamp(80px,12.5vh,126px)}
+ .havens .course:before{top:-8%;bottom:-14%}
+ .havens .course:after{background:linear-gradient(65deg,#001626eb,#03203552 54%,transparent)}
+ .havens .courseName{padding-left:0;padding-bottom:1px}
+ .havens .course>svg{display:block;width:17px}
+ .havens .crest{display:none}
+ .havens .routeFoot{justify-content:space-between;margin-top:9px}
+ .havens .courseName b{font-size:22px}
+ .friend canvas{height:55px}
+ .sanctuaryBox .timeBanner{min-height:100px}
+ .sanctuaryBox .timeBanner b{font-size:24px}
+}
+@media(max-height:610px) and (min-aspect-ratio:87/100){
+ #hud.sanctuary #rec{max-width:calc(100% - 285px);bottom:9px;font-size:11px;padding:5px 10px}
+ #hud.sanctuary #where b{font-size:14px}
+ #start footer .origin canvas,#start footer button>svg{width:20px;height:20px}
+ #start footer button b{font-size:11px}
+ #start footer button{min-height:41px}
+ #portal{top:21vh}
+ .sanctuaryBox .timeBanner{min-height:78px}
+ .sanctuaryBox .timeBanner div{padding:8px 12px}
+}
+@media(max-width:570px) and (max-height:680px){
+ .box.sanctuaryBox,.box.havens{padding:13px 15px}
+ .sanctuaryBox .memberLine{margin-top:9px}
+ .sanctuaryBox .perk{margin-top:4px}
+ .sanctuaryBox .timeBanner{min-height:78px;margin-top:7px}
+ .sanctuaryBox .timeBanner div{padding:9px 12px}
+ .sanctuaryBox .choice{margin-top:9px;gap:7px}
+ .sanctuaryBox .choice .primary{min-height:43px}
+ .sanctuaryBox .choice .quiet{height:42px}
+ .sanctuaryBox p,.sanctuaryBox p.nightHint{margin:7px 0}
+ .sanctuaryBox .friend canvas{height:48px}
+}
+@media(prefers-reduced-motion:reduce){.havens .course:hover:before{transform:none}}

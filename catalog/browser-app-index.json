@@ -3279,6 +3279,46 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "driftborn",
+        "name": "Driftborn",
+        "description": "Explore twelve seascapes and 140 species. Wake four underwater sanctuaries, befriend companions and master Night Tide with an original score.",
+        "version": "1.3.0",
+        "min_host_version": "0.1.0-beta.26",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html"
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.26",
+      "category": "Entertainment",
+      "artwork": "driftborn",
+      "features": [
+        "Echo a lyre, bring lanterns home, align mirrored swimmers and dash through orbiting sparks. Clear each sanctuary to unlock Night Tide.",
+        "Meet 140 species in twelve seascapes. Invite one of 20 sanctuary residents to swim beside you and help on story dives.",
+        "Guide lost hatchlings home, discover twelve relics and time a pulse to interrupt each of the four guardians.",
+        "Race your best ghost on four courses. Try a three-minute daily challenge or keep swimming in an endless dive.",
+        "Listen to three original tracks and play in English, Simplified Chinese, Japanese or Korean. Change languages from the title screen or while paused."
+      ],
+      "sections": [
+        "Sanctuaries",
+        "Companions",
+        "Tide runs",
+        "Field guide"
+      ],
+      "download_url": "/apps/personal/driftborn/1.3.0.coveapp",
+      "digest": "26aed4160702f3402da022ce782a3726c2ffd9f02c9b73d6dd0e5ee4108cbf9c",
+      "source_digest": "330689ac52be93be9bd71cbef801b02128fe961d1c56419df4b12401d9601daf",
+      "bytes": 13990113,
+      "package_blob_path": "mini-app-packages/personal/driftborn/1.3.0/26aed4160702f3402da022ce782a3726c2ffd9f02c9b73d6dd0e5ee4108cbf9c/1.3.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "cove",
         "app": "duskbell-keep",
         "name": "Duskbell Keep",

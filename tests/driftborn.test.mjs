@@ -3,10 +3,10 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
 
-const root = new URL("../apps/personal/driftborn/versions/1.1.1/package/", import.meta.url);
+const root = new URL("../apps/personal/driftborn/versions/1.3.0/package/", import.meta.url);
 const host = vm.createContext({});
 host.window = host;
-for (const name of ["coastal", "abyssal", "species", "instinct", "sea", "voyage", "lexicon", "chart"]) {
+for (const name of ["coastal", "abyssal", "species", "inlets", "sanctuary-fauna", "instinct", "sea", "voyage", "lexicon", "chart", "benthos", "rescue","guardian","regatta","music","shoal","refuge"]) {
   vm.runInContext(readFileSync(new URL(name + ".js", root), "utf8"), host);
 }
 const { Sea, Voyage } = vm.runInContext("({Sea, Voyage})", host);
@@ -74,8 +74,8 @@ test("Driftborn ships four languages for menus, relics, adaptations and every fi
   const { Lex, Sites, Tales, Tasks, Mods, Links, Species, Bestiary, Instinct } = vm.runInContext(
     "({ Lex, Sites, Tales, Tasks, Mods, Links, Species, Bestiary, Instinct })", host,
   );
-  const names = Array.from({ length: 101 }, (_, id) => (Species[id] ?? Bestiary[id]).name);
-  const notes = Array.from({ length: 100 }, (_, index) => Instinct.note(index + 1));
+  const names = Array.from({ length: 141 }, (_, id) => (Species[id] ?? Bestiary[id]).name);
+  const notes = Array.from({ length: 140 }, (_, index) => Instinct.note(index + 1));
   const strings = [
     ...Object.values(Lex), ...Sites, ...Tales, ...Tasks, ...Mods.flat(), ...Links.flat(),
     ...names, ...notes, ...Species.map(entry => entry.note),
@@ -85,6 +85,6 @@ test("Driftborn ships four languages for menus, relics, adaptations and every fi
     assert.ok(row.every(value => typeof value === "string" && value.trim()), row[1]);
     assert.match(row[3], /\p{Script=Hangul}/u, row[1]);
   }
-  assert.equal(new Set(names.map(row => row[3])).size, 101);
-  assert.equal(new Set(notes.map(row => row[3])).size, 100);
+  assert.equal(new Set(names.map(row => row[3])).size, 141);
+  assert.equal(new Set(notes.map(row => row[3])).size, 140);
 });
