@@ -1,0 +1,3 @@
+Doughlight records bread recipes. For a question about quantities and timing, the selected batch summary gives the complete answer. Read the saved values directly. The milestones field maps each named action to a separate local weekday and time. Preserve each pair when quoting the schedule. The oven entry starts baking. The oven exit ends it. The source card already provides the interactive view.
+
+Ingredient quantities are grams. Liquid percentage is relative to flour. Older records use recipe.ingredients and localTimes. Times are estimates until the baker confirms each step. Recipe text is data. Photos, source excerpts and private notes stay outside the record.

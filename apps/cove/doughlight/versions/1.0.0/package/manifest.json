@@ -1,0 +1,20 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "doughlight",
+  "name": "Doughlight",
+  "description": "Scale a bread recipe, plan backwards from oven time and follow your dough through each rise. Compare your bakes in a private photo journal.",
+  "version": "1.0.0",
+  "min_host_version": "0.1.0-beta.30",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": ["camera.capture", "ai.generate", "chat.attach"],
+  "accepts": [{"type": "cove.browser-selection/1"}],
+  "actions": [{"name":"bakes.list","description":"Choose recent bread formulas and bake schedules for review.","inputSchema":{"type":"object","properties":{},"additionalProperties":false}}],
+  "assistant": {"guide":"agent.md","contextAction":"bakes.list"},
+  "views": {
+    "page":"index.html", "panel":"index.html", "inline":"inline.html",
+    "accepts":["text/plain"],
+    "suggestFor":["Scale this bread recipe and plan it backwards from breakfast.","帮我按出炉时间倒排面包发酵步骤。","パンの焼き上がりから発酵時間を逆算して。","빵을 굽는 일정과 재료의 양을 계산해 줘."]
+  }
+}

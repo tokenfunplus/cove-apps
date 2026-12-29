@@ -1,0 +1,483 @@
+/* Shared field notes, used by the comparison sheet and the frozen Chat card. */
+.report,
+.inline #card {
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  container: report / inline-size;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.report .report-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.report .report-figure {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+.report .report-label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 5px;
+  gap: 6px;
+  font: 600 17px/1.2 var(--serif);
+}
+.report .report-label b {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--paper);
+  font: 700 13px/1 var(--serif);
+  flex: none;
+}
+.report .report-figure + .report-figure .report-label b {
+  background: var(--green);
+}
+.report .report-figure .report-profile {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 320/136;
+  max-height: 154px;
+  display: block;
+  fill: none;
+  stroke: none;
+  stroke-width: 1;
+}
+.report .report-wind {
+  color: #fff3cf;
+  background: #17384c;
+  padding: 2px 3px 5px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.report .report-gauges {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  padding: 10px 0;
+}
+.report .report-reading + .report-reading {
+  border-inline-start: 1px solid var(--line);
+}
+.report .report-reading strong {
+  font-weight: 550;
+}
+.report .report-amount {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  line-height: 1.3;
+  font-weight: 650;
+  font-size: 22px;
+  color: var(--green);
+}
+.report .report-amount small {
+  font-size: 13px;
+  font-weight: 500;
+}
+.report .report-cover {
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 9px;
+  font-size: 12px;
+  justify-content: center;
+  margin-top: 3px;
+}
+.report .report-cover span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.report .report-icon,
+.inline .report-language svg {
+  width: 1.22em;
+  height: 1.22em;
+  display: inline-block;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.report .report-amount .report-icon {
+  width: 0.8em;
+  height: 0.8em;
+  align-self: center;
+}
+.report .report-inputs {
+  margin: 10px 0 0;
+  text-align: center;
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 13px;
+  color: var(--ink);
+}
+.report .report-inputs :is(th, td) {
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+  padding: 4px;
+}
+.report .report-inputs thead th {
+  font-weight: 650;
+  color: var(--muted);
+}
+.report .report-inputs tbody th {
+  font-weight: 500;
+}
+.report .report-inputs tbody .report-diff {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  font-weight: 700;
+}
+.report .report-inputs tbody .report-diff th {
+  font-weight: 700;
+}
+.report .report-foot {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0 5px;
+}
+.report .report-foot img {
+  width: 62px;
+  flex: none;
+}
+.report .report-change {
+  font-weight: 650;
+  font-size: 13px;
+  color: var(--accent);
+}
+.report .report-time {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+@container report (max-width:485px) {
+  .report .report-label {
+    font-size: 15px;
+  }
+  .report .report-wind {
+    font-size: 12px;
+  }
+  .report .report-pair {
+    gap: 6px;
+  }
+  .report .report-gauges {
+    grid-template-columns: 1fr;
+    padding: 0 6px;
+  }
+  .report .report-reading {
+    padding: 5px 0;
+  }
+  .report .report-reading + .report-reading {
+    border-inline-start: none;
+    border-top: 1px solid var(--line);
+  }
+  .report .report-reading strong {
+    font-size: 13px;
+  }
+  .report .report-amount {
+    font-size: 18px;
+  }
+  .report .report-cover {
+    gap: 2px 6px;
+    margin-top: 1px;
+  }
+  .report .report-foot img {
+    width: 44px;
+  }
+  .report .report-inputs {
+    font-size: 12px;
+  }
+  .report .report-inputs :is(th, td) {
+    padding: 4px 1px;
+  }
+}
+@container report (max-width:320px) {
+  .report .report-label {
+    font-size: 13px;
+    gap: 3px;
+  }
+  .report .report-label b {
+    width: 18px;
+    height: 18px;
+    font-size: 12px;
+  }
+  .report .report-foot {
+    gap: 6px;
+  }
+  .report .report-foot img {
+    width: 36px;
+  }
+}
+
+/* Natural card height drives Cove's inline frame, never the reverse. */
+body.inline {
+  padding: 0;
+  margin: 0;
+  display: block;
+  height: auto;
+  overflow: auto;
+  background: var(--paper);
+}
+.inline #card {
+  width: 100%;
+  max-width: 760px;
+  padding: 12px;
+  background: var(--paper);
+  position: relative;
+  margin: auto;
+  box-sizing: border-box;
+}
+.inline .report-card-head,
+.inline .report-btns,
+.inline #card-languages,
+.inline .report-trial {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.inline #card [hidden] {
+  display: none;
+}
+.inline .report-card-head,
+.inline #card-languages {
+  margin-bottom: 9px;
+}
+.inline .report-btn {
+  padding: 7px 10px;
+  color: var(--ink);
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  min-height: 33px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+}
+.inline .report-btn[aria-pressed='true'],
+.inline .report-btn[data-act='continue']:enabled,
+.inline [data-changed='false'] .report-btn[data-act='restore'],
+.inline .report-btn[data-act='open'] {
+  background: var(--green);
+  color: var(--paper);
+  border-color: transparent;
+}
+.inline .report-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.inline .report-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.inline .report-language {
+  margin-inline-start: auto;
+  font-size: 12px;
+}
+.inline .report-trial {
+  color: var(--ink);
+  font-size: 13px;
+  padding: 7px 0 3px;
+  margin: 7px 0 0;
+  border-top: 1px solid var(--line);
+}
+.inline #trial-height {
+  flex: 1;
+  min-width: 45px;
+  width: 45px;
+  accent-color: var(--accent);
+  margin: 0;
+}
+.inline #trial-reading {
+  font-weight: 650;
+  text-align: end;
+  min-width: 46px;
+}
+.inline #card-action {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 6px 10px;
+}
+.inline .report-trial {
+  grid-column: 1/-1;
+}
+.inline .report-btns:last-child {
+  justify-content: flex-end;
+}
+.inline #card-alert:not(:empty) {
+  color: var(--ink);
+  font-size: 13px;
+  margin-top: 10px;
+}
+.inline .report-foot {
+  padding: 7px 0 1px;
+}
+.inline .report-change {
+  color: var(--ink);
+}
+@container report (max-width:540px) {
+  .inline #card-action {
+    display: flex;
+    flex-direction: column;
+  }
+  .inline .report-btns button {
+    flex: 1;
+  }
+}
+@container report (max-width:340px) {
+  .inline .report-btn {
+    padding: 6px;
+    font-size: 12px;
+  }
+  .inline .report-trial {
+    font-size: 12px;
+    gap: 4px;
+  }
+}
+.inline .report-trial b {
+  color: var(--accent);
+  padding-right: 7px;
+  border-right: 1px solid var(--line);
+}
+.inline .report-foot img {
+  width: 42px;
+}
+.inline .report-foot {
+  gap: 7px;
+}
+.inline .report-question {
+  font-size: 13px;
+}
+@container report (max-width:480px) {
+  .inline .report-foot img,
+  .inline .report-question {
+    display: none;
+  }
+}
+@media (max-width: 265px) {
+  .inline #card {
+    padding: 6px;
+  }
+  .inline .report-card-head {
+    gap: 3px;
+  }
+  .inline .report-language svg {
+    display: none;
+  }
+  .inline .report-btn {
+    padding: 5px 4px;
+  }
+  .inline .report-inputs :is(th, td) {
+    padding: 2px 1px;
+  }
+  .inline .report .report-label {
+    flex-direction: column;
+    font-size: 12px;
+  }
+  .inline .report-reading {
+    padding: 3px 0;
+  }
+  .inline .report-cover {
+    font-size: 11px;
+  }
+  .inline .report-time {
+    font-size: 11px;
+  }
+}
+/* Both sets of readings occupy the same grid tracks. Keep them in layout
+   so tab changes do not move the host's Chat scroll position or trial dials. */
+.inline .report {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto min-content auto auto auto;
+}
+.inline .report-pair,
+.inline .report-figure {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: 1 / 5;
+  row-gap: 0;
+}
+.inline .report-pair {
+  grid-column: 1;
+}
+.inline .report-inputs {
+  grid-area: 3 / 1 / 5 / 2;
+  margin: 0;
+  background: var(--paper);
+  z-index: 1;
+}
+.inline .report-inputs :is(th, td) {
+  padding-block: 2px;
+}
+.inline [data-mode='gauges'] .report-inputs,
+.inline [data-mode='inputs'] :is(.report-wind, .report-gauges) {
+  visibility: hidden;
+}
+.inline [data-mode='inputs'] .report-figure {
+  border-bottom-color: transparent;
+}
+.inline .report-wind {
+  align-content: center;
+}
+.inline .report-foot img {
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+@container report (min-width:486px) {
+  .inline .report-amount {
+    font-size: 26px;
+    padding-block: 4px;
+  }
+  .inline .report-cover {
+    font-size: 13px;
+  }
+}
+@container report (max-width:340px) {
+  .inline .report-inputs tbody :is(th, td) {
+    font-weight: 600;
+  }
+  .inline .report-wind {
+    line-height: 1.25;
+    font-size: 11px;
+  }
+}
+.inline #card-languages {
+  position: absolute;
+  top: 48px;
+  right: 10px;
+  max-width: calc(100% - 20px);
+  z-index: 2;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  box-shadow: 0 5px 18px #14243c26;
+}
+@container report (max-width:275px) {
+  .inline .report-inputs tbody tr:first-child td {
+    height: 3.2em;
+  }
+}

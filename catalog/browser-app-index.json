@@ -1777,6 +1777,79 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "cloudworks",
+        "name": "Cloudworks",
+        "version": "1.0.0",
+        "min_host_version": "0.1.0-beta.30",
+        "description": "Turn the wind in a glass weather box. Send rain to an orchard, make fog or snow and compare two experiments in Chat.",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "suggestFor": [
+            "Show how wind and mountains change where it rains.",
+            "Compare two miniature weather experiments."
+          ]
+        },
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "weather.compare",
+          "fields": [
+            {
+              "name": "A",
+              "description": "Earlier conditions and modeled one-hour readings at both sites."
+            },
+            {
+              "name": "B",
+              "description": "Current conditions and one-hour readings to compare with A."
+            }
+          ]
+        },
+        "actions": [
+          {
+            "name": "weather.compare",
+            "description": "Review the two weather experiments on the workbench",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.30",
+      "category": "Education",
+      "artwork": "cloudworks",
+      "features": [
+        "Water the orchard without soaking the outdoor cinema. Turn the wind and watch the rain move across the ridge.",
+        "Rotate a glass weather box, slice through a cloud or follow a drop from the sky to the ground.",
+        "Try 16 missions across four landscapes and explore 12 experiments in the illustrated field guide.",
+        "Save two runs and compare their rain gauges in Chat. The simulation is for learning about weather.",
+        "Switch between English, Simplified Chinese, Japanese and Korean."
+      ],
+      "sections": [
+        "Weather box",
+        "Missions",
+        "Weather field guide",
+        "My boxes",
+        "Compare"
+      ],
+      "download_url": "/apps/cove/cloudworks/1.0.0.coveapp",
+      "digest": "66f83c06613d70d119a21b062f0cd077d4e0491e350dc34e5892d24740ca0f01",
+      "source_digest": "f16d8252d312e7473e6a15c26932e89f65d66690981ce9e1d0d2ab44af4f0d04",
+      "bytes": 6478057,
+      "package_blob_path": "mini-app-packages/cove/cloudworks/1.0.0/66f83c06613d70d119a21b062f0cd077d4e0491e350dc34e5892d24740ca0f01/1.0.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "cozy-cove",
         "name": "Cozy Cove",
         "version": "0.5.2",
@@ -3196,6 +3269,81 @@
       "source_digest": "5d49374850d1da947484f334fa170360bd84788541a573c11d636662f1295d9d",
       "bytes": 665249,
       "package_blob_path": "mini-app-packages/cove/dosefolio/1.1.3/0175bfccfe138767b83994586cb80791059416eb4ad1732cf9daa79a5b7fa500/1.1.3.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "doughlight",
+        "name": "Doughlight",
+        "description": "Scale a bread recipe, plan backwards from oven time and follow your dough through each rise. Compare your bakes in a private photo journal.",
+        "version": "1.0.0",
+        "min_host_version": "0.1.0-beta.30",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "camera.capture",
+          "ai.generate",
+          "chat.attach"
+        ],
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ],
+        "actions": [
+          {
+            "name": "bakes.list",
+            "description": "Choose recent bread formulas and bake schedules for review.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "bakes.list"
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Scale this bread recipe and plan it backwards from breakfast.",
+            "帮我按出炉时间倒排面包发酵步骤。",
+            "パンの焼き上がりから発酵時間を逆算して。",
+            "빵을 굽는 일정과 재료의 양을 계산해 줘."
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.30",
+      "category": "Lifestyle",
+      "artwork": "doughlight",
+      "features": [
+        "Pick a time for warm bread and turn the bakery clock to see when to start mixing, even the night before.",
+        "Choose from 12 bread recipes or keep a recipe of your own. Scale the ingredients to the flour you have.",
+        "Check the rise against the illustrated jar and adjust the timer when the dough needs longer.",
+        "Compare two bakes in your private photo journal. Share a selected formula and schedule in Chat without the photos.",
+        "Switch between English, Simplified Chinese, Japanese and Korean."
+      ],
+      "sections": [
+        "Recipes",
+        "Kitchen scale",
+        "Baking schedule",
+        "Rise check",
+        "Journal"
+      ],
+      "download_url": "/apps/cove/doughlight/1.0.0.coveapp",
+      "digest": "909b5356fa5c7dceb1e7a164598c5af95e091ffb0a5ea3e8e00cbf99a8869a20",
+      "source_digest": "b472dbe46bc09978ab7b2284f213db43dfbdbbaea41b0d8bfad7d4f20ea7f54d",
+      "bytes": 6478646,
+      "package_blob_path": "mini-app-packages/cove/doughlight/1.0.0/909b5356fa5c7dceb1e7a164598c5af95e091ffb0a5ea3e8e00cbf99a8869a20/1.0.0.coveapp"
     },
     {
       "manifest": {
@@ -16433,6 +16581,89 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "zine-machine",
+        "name": "Zine Machine",
+        "version": "1.0.0",
+        "description": "Make a pocket comic from six photos and a punchline. Flip through eight pages, then print and fold a single sheet.",
+        "icon": "icon.png",
+        "entry": "index.html",
+        "min_host_version": "0.1.0-beta.30",
+        "capabilities": [
+          "chat.attach",
+          "ai.generate",
+          "files.save",
+          "local.orient",
+          "camera.capture"
+        ],
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ],
+        "actions": [
+          {
+            "name": "zines.list",
+            "description": "Review the most recent saved eight-page comics for feedback on dialogue and comic timing.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "zines.list",
+          "fields": [
+            {
+              "name": "pages",
+              "description": "Dialogue in reading order, including cover and back cover."
+            }
+          ]
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Turn these lines into an eight-page comic zine.",
+            "把这段对话做成八页漫画小志。",
+            "会話から8ページのミニ漫画を作る。",
+            "대화로 8쪽 만화책 만들기"
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.30",
+      "category": "Creativity",
+      "artwork": "zine-machine",
+      "features": [
+        "Turn six photos into an eight-page pocket comic, or start with one of nine illustrated stories.",
+        "Try four ink pairs, move speech bubbles and stamp sound effects onto the page.",
+        "Flip through the comic in Chat and try a different punchline while keeping the original issue intact.",
+        "Print on one A4 or Letter sheet, make one cut and follow the illustrated folds to finish your book.",
+        "Switch between English, Simplified Chinese, Japanese and Korean."
+      ],
+      "sections": [
+        "Art drawer",
+        "Ink proofs",
+        "Flip through",
+        "Layout and fold",
+        "Bookshelf"
+      ],
+      "download_url": "/apps/cove/zine-machine/1.0.0.coveapp",
+      "digest": "814472fc035b0be3b06f752077b3b85ab123d806095d34a729617eba88efd6b6",
+      "source_digest": "c12969881f371980fea53d529d1f4097b56aef580d2c7014a082ceb6f32a2215",
+      "bytes": 8684114,
+      "package_blob_path": "mini-app-packages/cove/zine-machine/1.0.0/814472fc035b0be3b06f752077b3b85ab123d806095d34a729617eba88efd6b6/1.0.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "japanese-review-book",
         "name": "Japanese Review Book",
         "description": "Turn study material into your own questions, review what is due, and keep your progress on this Mac.",
@@ -17486,6 +17717,18 @@
       "cove/scroll-stitch": [
         "photo-video",
         "files-conversion"
+      ],
+      "cove/cloudworks": [
+        "educational-games",
+        "reference"
+      ],
+      "cove/doughlight": [
+        "cooking",
+        "notes-journals"
+      ],
+      "cove/zine-machine": [
+        "design-illustration",
+        "photo-video"
       ]
     }
   }

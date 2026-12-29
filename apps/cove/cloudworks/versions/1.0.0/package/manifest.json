@@ -1,0 +1,36 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "cloudworks",
+  "name": "Cloudworks",
+  "version": "1.0.0",
+  "min_host_version": "0.1.0-beta.30",
+  "description": "Turn the wind in a glass weather box. Send rain to an orchard, make fog or snow and compare two experiments in Chat.",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": ["chat.attach"],
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "suggestFor": [
+      "Show how wind and mountains change where it rains.",
+      "Compare two miniature weather experiments."
+    ]
+  },
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "weather.compare",
+    "fields": [
+      {"name":"A","description":"Earlier conditions and modeled one-hour readings at both sites."},
+      {"name":"B","description":"Current conditions and one-hour readings to compare with A."}
+    ]
+  },
+  "actions": [
+    {
+      "name": "weather.compare",
+      "description": "Review the two weather experiments on the workbench",
+      "inputSchema": {"type": "object", "properties": {}, "additionalProperties": false}
+    }
+  ]
+}

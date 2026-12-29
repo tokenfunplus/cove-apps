@@ -1,0 +1,21 @@
+button,dialog,textarea,input[type=number]{appearance:none}
+input[type=number]::-webkit-outer-spin-button{appearance:none;margin:0}
+
+/* The recipe steps and the inline card already draw their own arrows. */
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+:is(.formulaList,.review>.stack>details,.ed-wrap details)>summary::before{
+ content:"";display:inline-block;width:7px;height:7px;margin:0 10px 2px 2px;
+ border:solid var(--red);border-width:0 2px 2px 0;transform:rotate(-45deg)
+}
+:is(.formulaList,.review>.stack>details,.ed-wrap details)[open]>summary::before{transform:rotate(45deg)}
+
+#radioVolume{
+ appearance:none;cursor:pointer;padding:0;
+ background:linear-gradient(#f1ce8b,#f1ce8b) center/100% 4px no-repeat
+}
+#radioVolume::-webkit-slider-thumb{
+ appearance:none;width:16px;height:20px;border-radius:4px;border:1px solid #7b410c;
+ background:linear-gradient(90deg,#d48b24,#ffedbb 42%,#e9a131);box-shadow:0 2px 3px #0006
+}
+#radioVolume::-moz-range-thumb{width:16px;height:20px;border-radius:4px;border:1px solid #7b410c;background:#ffcd73}

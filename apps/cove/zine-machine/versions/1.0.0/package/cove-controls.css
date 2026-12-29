@@ -1,0 +1,8 @@
+button,dialog,input,textarea{appearance:none}
+input,textarea{caret-color:currentColor}
+.track input::-moz-range-track{background:transparent}
+.track input::-moz-range-thumb{
+ width:18px;height:24px;border:1px solid var(--ink);border-radius:4px;
+ background:linear-gradient(transparent 41%,var(--ink) 41% 57%,transparent 57%),var(--pink);
+ box-shadow:0 2px var(--ink)
+}

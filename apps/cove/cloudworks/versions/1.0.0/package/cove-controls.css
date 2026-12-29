@@ -1,0 +1,44 @@
+button, dialog, input[type='text'] {
+  appearance: none;
+}
+
+/* Keep the instrument dials and mixer on their own tracks. */
+#timeline, #trial-height {
+  appearance: none;
+  height: 24px;
+  background: linear-gradient(var(--line), var(--line)) center / 100% 5px no-repeat;
+}
+#timeline {
+  --line: #967451;
+}
+:is(#timeline, #trial-height)::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid #805422;
+  background: radial-gradient(circle at 38% 30%, #fff3ca, #e6ab52 55%, #b1752a);
+  box-shadow: 0 1px 3px #4b2d15b3;
+}
+:is(#timeline, #trial-height)::-moz-range-thumb {
+  background: var(--gold);
+  border: 1px solid #805422;
+  border-radius: 50%;
+}
+.track progress {
+  appearance: none;
+  border: none;
+  height: 7px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--line);
+}
+.track progress::-webkit-progress-bar {
+  background: transparent;
+}
+.track progress::-webkit-progress-value {
+  background: var(--green);
+}
+.track progress::-moz-progress-bar {
+  background: var(--green);
+}
