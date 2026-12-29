@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { recipes, tr } from "../apps/cove/sizzle/versions/0.1.12/package/core.js";
+import { recipes, tr } from "../apps/cove/sizzle/versions/0.1.13/package/core.js";
 import {
   mealContext, parseHandoff, draftText,
-} from "../apps/cove/sizzle/versions/0.1.12/package/sharing.js";
+} from "../apps/cove/sizzle/versions/0.1.13/package/sharing.js";
 
 const menu = { dishes: recipes.slice(0, 4), servings: 3, limit: 60, lang: "en" };
 const decode = item => JSON.parse(item.content);
@@ -123,7 +123,7 @@ test("oversized items produce actionable feedback without truncating a recipe", 
   assert.ok(parseHandoff({ snapshot: { items: [items[0]] } }));
 });
 
-import { mealReply, mealNames } from "../apps/cove/sizzle/versions/0.1.12/package/meal-card.js";
+import { mealReply, mealNames } from "../apps/cove/sizzle/versions/0.1.13/package/meal-card.js";
 
 test("the visible choice and its exact label come from one menu without private kitchen data", () => {
   const choice = { lang:"en", names:["Rice", "Peas"], servings:2, minutes:15, flavor:"garlic",

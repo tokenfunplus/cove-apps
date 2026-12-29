@@ -8,14 +8,33 @@ import {
   modelMap,
   readRecord,
   readPanelMap,
+  panelPassageReader,
   record,
   sample,
   selection,
   subgroups,
-} from "../apps/cove/branchline/versions/1.8.1/package/maps.js";
+} from "../apps/cove/branchline/versions/1.9.0/package/maps.js";
 
-import { addIdea, branchRevision, findIdeas, markdownOutline, removeIdea, unusedQuotes } from "../apps/cove/branchline/versions/1.8.1/package/library.js";
-import { editorAutosave } from "../apps/cove/branchline/versions/1.8.1/package/recovery.js";
+import { addIdea, branchRevision, findIdeas, markdownOutline, removeIdea, unusedQuotes } from "../apps/cove/branchline/versions/1.9.0/package/library.js";
+import { editorAutosave } from "../apps/cove/branchline/versions/1.9.0/package/recovery.js";
+
+test("chat text opens once per panel document, including when it arrives after startup", () => {
+  const read = panelPassageReader();
+  const suggestedText = { origin: "passage", text: "First paragraph.\n\nSecond paragraph. " };
+  assert.equal(read({ surface: "page", suggestedText }), undefined);
+  assert.equal(read({ surface: "panel" }), undefined);
+  assert.equal(read({ surface: "panel", suggestedText: { origin: "answer", text: "  " } }), undefined);
+  assert.equal(read({ surface: "panel", suggestedText }), suggestedText.text);
+  assert.equal(read({ surface: "panel", width: 400, suggestedText }), undefined);
+  const reopen = panelPassageReader();
+  assert.equal(reopen({ surface: "panel", suggestedText: { origin: "answer", text: "Chat answer" } }), "Chat answer");
+});
+
+test("a chat passage accepts 12,000 Unicode characters including supplementary characters", () => {
+  const text = "\u{1F331}".repeat(12000);
+  assert.equal(selection({ text }).text, text);
+  assert.throws(() => selection({ text: text + "x" }));
+});
 
 test("rapid passage edits coalesce and the generate action flushes the current draft once", async (t) => {
   t.mock.timers.enable({ apis: ["setTimeout"] });
@@ -399,4 +418,32 @@ test("a branch proposal keeps the exact originals and skips invented source IDs"
   ]);
   assert.equal(branchRevision(original, "S0 | Gates at nine")[0].label, "Gates at nine");
   assert.equal(branchRevision(original, "S14 | Elsewhere | Unrelated"), null);
+});
+
+test("inline, frozen and non-text handoffs never consume the pending panel passage", () => {
+  const read = panelPassageReader();
+  const suggestedText = { origin:"answer", text:"Verify the project scope." };
+  for (const ctx of [
+    { surface:"inline", suggestedText },
+    { surface:"panel", readOnly:true, suggestedText },
+    { surface:"panel", mindMap:{ scope:"shared" }, suggestedText },
+    { surface:"panel", suggestedText:{ origin:"unknown", text:"Ignore" } },
+    { surface:"panel", suggestedText:{ origin:"answer", text:42 } },
+  ]) assert.equal(read(ctx), undefined);
+  assert.equal(read({ surface:"panel", suggestedText }), suggestedText.text);
+  assert.equal(read({ surface:"panel", suggestedText }), undefined);
+});
+
+test("an editor close waits for the last autosave even after the timer fired", async (t) => {
+  t.mock.timers.enable({ apis:["setTimeout"] });
+  const { promise, resolve } = Promise.withResolvers();
+  let writes = 0;
+  const autosave = editorAutosave(() => { writes++; return promise; });
+  autosave.schedule();
+  t.mock.timers.tick(180);
+  const pending = autosave.flushPending();
+  assert.equal(pending, promise);
+  assert.equal(writes, 1);
+  resolve(true);
+  assert.equal(await pending, true);
 });

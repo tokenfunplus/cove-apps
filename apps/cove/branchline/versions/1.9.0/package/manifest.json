@@ -1,0 +1,61 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "branchline",
+  "name": "Branchline",
+  "description": "Turn a passage into an explorable mind map. Trace each idea to its source and bring a branch into Chat.",
+  "version": "1.9.0",
+  "min_host_version": "0.1.0-beta.29",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "capabilities": [
+    "ai.generate",
+    "chat.attach",
+    "web.readPage",
+    "files.save"
+  ],
+  "actions": [
+    {
+      "name": "map.branches",
+      "description": "Choose branches of the open map, with their original quotations.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "map.branches",
+    "fields": [
+      {
+        "name": "route",
+        "description": "Topic of a branch in the selected map."
+      },
+      {
+        "name": "stops",
+        "description": "Ideas on the branch, each paired with a verbatim source excerpt."
+      }
+    ]
+  },
+  "views": {
+    "panel": "index.html",
+    "page": "index.html",
+    "inline": "inline.html",
+    "accepts": [
+      "text/plain"
+    ],
+    "suggestFor": [
+      "Turn this passage into a mind map with the original quotes.",
+      "Map the key ideas from this answer and group them by topic.",
+      "将选中的原文整理成思维导图。",
+      "把这段会议记录拆分成主题和要点，保留原句。"
+    ]
+  },
+  "accepts": [
+    {
+      "type": "cove.browser-selection/1"
+    }
+  ]
+}

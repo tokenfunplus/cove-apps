@@ -1,9 +1,9 @@
 import test from "node:test";
-import { readIntent, proposeMenu } from "../apps/cove/sizzle/versions/0.1.12/package/planner-intent.js";
+import { readIntent, proposeMenu } from "../apps/cove/sizzle/versions/0.1.13/package/planner-intent.js";
 import assert from "node:assert/strict";
-import { kitchen } from "../apps/cove/sizzle/versions/0.1.12/package/kitchen.js";
-import { restoreCooking } from "../apps/cove/sizzle/versions/0.1.12/package/cooking.js";
-import { recipes, groceries, measuredAmount } from "../apps/cove/sizzle/versions/0.1.12/package/core.js";
+import { kitchen } from "../apps/cove/sizzle/versions/0.1.13/package/kitchen.js";
+import { restoreCooking } from "../apps/cove/sizzle/versions/0.1.13/package/cooking.js";
+import { recipes, groceries, measuredAmount } from "../apps/cove/sizzle/versions/0.1.13/package/core.js";
 import {
   addPurchases,
   shoppingLine,
@@ -12,9 +12,9 @@ import {
   purchase,
   preferences,
   inventoryAfterEdit,
-} from "../apps/cove/sizzle/versions/0.1.12/package/stock.js";
-import { clockStatus } from "../apps/cove/sizzle/versions/0.1.12/package/timer.js";
-import { mealContext, parseHandoff } from "../apps/cove/sizzle/versions/0.1.12/package/sharing.js";
+} from "../apps/cove/sizzle/versions/0.1.13/package/stock.js";
+import { clockStatus } from "../apps/cove/sizzle/versions/0.1.13/package/timer.js";
+import { mealContext, parseHandoff } from "../apps/cove/sizzle/versions/0.1.13/package/sharing.js";
 
 const food = (key, qty, unit = "pc") => ({ key, qty, unit });
 const recipe = (...ingredients) => ({ servings: 2, ingredients });

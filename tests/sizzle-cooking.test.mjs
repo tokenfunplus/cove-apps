@@ -5,10 +5,10 @@ import {
   plan,
   kitchen,
   pauseOrResume,
-} from "../apps/cove/sizzle/versions/0.1.12/package/schedule.js";
-import { recipes } from "../apps/cove/sizzle/versions/0.1.12/package/recipes.js";
-import { plannerPantry } from "../apps/cove/sizzle/versions/0.1.12/package/planner.js";
-import { restoreCooking } from "../apps/cove/sizzle/versions/0.1.12/package/cooking.js";
+} from "../apps/cove/sizzle/versions/0.1.13/package/schedule.js";
+import { recipes } from "../apps/cove/sizzle/versions/0.1.13/package/recipes.js";
+import { plannerPantry } from "../apps/cove/sizzle/versions/0.1.13/package/planner.js";
+import { restoreCooking } from "../apps/cove/sizzle/versions/0.1.13/package/cooking.js";
 
 const minute = 60_000;
 const dish = (...steps) => ({
@@ -245,7 +245,7 @@ test("following the live timers matches the estimate for every built-in recipe p
     }
 });
 
-import { forServings, batchLabel } from "../apps/cove/sizzle/versions/0.1.12/package/schedule.js";
+import { forServings, batchLabel } from "../apps/cove/sizzle/versions/0.1.13/package/schedule.js";
 
 test("portion-aware prep, timers and hot sequences share one schedule", () => {
   const fried = recipes.find((d) => d.id === "fried-rice");
@@ -281,8 +281,8 @@ test("scaled schedules cover every step for all built-in recipes at every suppor
   }
 });
 
-import { batchIngredients } from "../apps/cove/sizzle/versions/0.1.12/package/cooking.js";
-import { clockStatus } from "../apps/cove/sizzle/versions/0.1.12/package/timer.js";
+import { batchIngredients } from "../apps/cove/sizzle/versions/0.1.13/package/cooking.js";
+import { clockStatus } from "../apps/cove/sizzle/versions/0.1.13/package/timer.js";
 test("per-batch amounts add up, with whole eggs, and the compact timer follows the second batch", () => {
   const fried = recipes.find((d) => d.id === "fried-rice");
   const steps = forServings(fried, 5).steps;

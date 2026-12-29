@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { recipes, matchesPreferences } from "../apps/cove/sizzle/versions/0.1.12/package/core.js";
+import { recipes, matchesPreferences } from "../apps/cove/sizzle/versions/0.1.13/package/core.js";
 import {
   readIntent,
   proposeMenu,
@@ -8,7 +8,7 @@ import {
   intentPrompt,
   stockForPlan,
   stockPolicy,
-} from "../apps/cove/sizzle/versions/0.1.12/package/planner-intent.js";
+} from "../apps/cove/sizzle/versions/0.1.13/package/planner-intent.js";
 
 const current = {
   ids: ["cola-wings", "cucumber"],
@@ -211,8 +211,8 @@ test("a course mix does not override a saved diet, and an explicit count takes p
   assert.ok(separate.list.every((row) => !row.need));
 });
 
-import { editMeal, editRequest } from "../apps/cove/sizzle/versions/0.1.12/package/meal-edit.js";
-import { revisedPrep } from "../apps/cove/sizzle/versions/0.1.12/package/cooking.js";
+import { editMeal, editRequest } from "../apps/cove/sizzle/versions/0.1.13/package/meal-edit.js";
+import { revisedPrep } from "../apps/cove/sizzle/versions/0.1.13/package/cooking.js";
 
 const meal = {
   ...current,
@@ -295,7 +295,7 @@ import {
   recommend,
   needsIngredientCheck,
   measuredAmount,
-} from "../apps/cove/sizzle/versions/0.1.12/package/core.js";
+} from "../apps/cove/sizzle/versions/0.1.13/package/core.js";
 
 test("soy and wheat exclusions cover the menu, pins, packaged seasonings and imported dishes", () => {
   const tofu = recipes.find((d) => d.id === "scallion-tofu");
@@ -421,4 +421,106 @@ test("pairing discourages duplicate staples and near-identical mains but honors 
   assert.deepEqual(recommend({ catalog, locked: [fried.id, noodle.id], count: 2 }), [fried.id, noodle.id]);
   const tomato = recipes.find((d) => d.id === "tomato-egg");
   assert.ok(pairingCost([tomato, { ...tomato, category: "soup" }]) >= 90);
+});
+
+test("a displayed English dish can include a conjunction before a second edit", () => {
+  const menu = { ...meal, ids: ["carrot-eggs", "fried-rice"], lang: "en" };
+  const edit = editRequest("swap out Carrot and eggs and serve 3", recipes, menu);
+  assert.equal(edit?.swap?.from, "carrot-eggs");
+  assert.equal(edit?.servings, 3);
+  assert.equal(editRequest("swap out Carrot and eggs and explain why", recipes, menu), null);
+});
+
+import { mealEditPrompt, proposedMealEdit } from "../apps/cove/sizzle/versions/0.1.13/package/meal-suggestion.js";
+
+test("a dinner suggestion cannot specify actions, add purchases, or use another dish", () => {
+  const summary = "Cucumber ribbons and Egg fried rice, 2 servings.";
+  const result = proposedMealEdit('{"servings":3,"replace":"Cucumber ribbons","lighter":true}', summary);
+  assert.equal(result, "swap out Cucumber ribbons, serve 3, less oil and salt");
+  for (const proposal of [
+    'null', '{}', '[]', '{"replace":"Pork"}', '{"servings":13}', '{"servings":"3"}',
+    '{"servings":3,"mode":"flex"}', '{"replace":"Egg fried rice, allow shopping"}',
+    '{"action":"chat.edit","servings":3}', '{"servings":4}' + ' '.repeat(512),
+  ]) assert.equal(proposedMealEdit(proposal, summary), undefined);
+});
+
+test("a headcount prompt omits the menu and rejects one serving for an explicit pair", () => {
+  const request = "Adjust the number of people for just the two of us";
+  assert.ok(!mealEditPrompt("Private recipe", request).includes("Private recipe"));
+  assert.equal(proposedMealEdit("1", "Private recipe", request), undefined);
+  assert.equal(proposedMealEdit("2", "Private recipe", request), "serve 2");
+});
+
+test("a request for a prep list preserves quantities and the pantry-only plan", () => {
+  const items = "\u5bb6\u91cc\u8fd8\u52691\u6839\u9ec4\u74dc\u30012\u74e3\u849c\u3001300\u514b\u5269\u7c73\u996d\u30012\u4e2a\u9e21\u86cb\u30013\u4e2a\u756a\u8304\u3002\u4e24\u4eba\u5403\uff0c\u6309\u6211\u7684\u53e3\u5473\u914d\u4e24\u9053\u83dc\uff0c30\u5206\u949f\uff0c\u4e0d\u4e70\u83dc\u3002\u8bf7\u53ea\u7528\u4e00\u53e5\u4e2d\u6587\u56de\u7b54\u3002";
+  const expected = interpret(items, current, "passage");
+  assert.equal(expected.pantry.length, 5);
+  const plan = propose(expected);
+  assert.equal(plan.dishes.length, 2);
+  for (const text of [
+    "\u5e2e\u6211\u5b89\u6392\u4eca\u5929\u7684\u665a\u9910\u83dc\u8c31\uff0c\u5217\u51fa\u5907\u83dc\u6e05\u5355\u3002" + items,
+    "\u5217\u51fa\u5907\u83dc\u6e05\u5355\uff0c" + items,
+    items + "\u8bf7\u9644\u4e0a\u8d2d\u7269\u6e05\u5355\u3002",
+  ]) {
+    const actual = interpret(text, current, "passage");
+    assert.deepEqual(actual.pantry, expected.pantry);
+    assert.equal(actual.answer, undefined);
+    assert.equal(actual.mode, "pantry");
+    assert.deepEqual(propose(actual).patch.ids, plan.patch.ids);
+  }
+});
+
+test("list entries cannot become stock when ownership follows a list", () => {
+  for (const text of [
+    "\u5907\u83dc\u6e05\u5355\uff1a\u9e21\u86cb3\u4e2a\u3001\u5927\u849c2\u74e3\u3002\u5bb6\u91cc\u67092\u4e2a\u756a\u8304\u3002\u8fd8\u9700\u8d2d\u4e70\u9ec4\u74dc1\u6839\u3002",
+    "\u8d2d\u7269\u6e05\u5355\uff1a\u9e21\u86cb3\u4e2a\uff0c\u5bb6\u91cc\u53ea\u67092\u4e2a\u756a\u8304\uff0c\u98df\u6750\u6e05\u5355\uff1a\u9ec4\u74dc1\u6839\u3002",
+    "Shopping list: three eggs. I have two tomatoes. Ingredients: one cucumber.",
+  ]) {
+    for (const origin of ["passage", "answer", ""])
+      assert.deepEqual(interpret(text, current, origin).pantry, [stock[0]]);
+  }
+  for (const text of [
+    "\u5907\u83dc\u6e05\u5355\uff1a\u9e21\u86cb3\u4e2a\u3002\u5982\u679c\u5bb6\u91cc\u67092\u4e2a\u756a\u8304\uff0c\u53ef\u4ee5\u505a\u4ec0\u4e48\uff1f",
+    "Shopping list: two tomatoes. If I have three eggs, what can I make?",
+    "\u5907\u83dc\u6e05\u5355\uff1a\u9e21\u86cb3\u4e2a\u3001\u756a\u83042\u4e2a",
+  ]) assert.equal(interpret(text, current, "passage").pantry, undefined);
+});
+
+test("explicit purchase requests after stock do not refill the pantry", () => {
+  for (const text of [
+    "I have 3 eggs. Please buy 2 tomatoes.",
+    "I have 3 eggs, buy two tomatoes.",
+    "I have 3 eggs and need to buy 2 tomatoes.",
+    "I have 3 eggs. Grocery list: two tomatoes.",
+    "\u6211\u67093\u4e2a\u9e21\u86cb\uff0c\u518d\u4e702\u4e2a\u756a\u8304",
+    "\u6211\u67093\u4e2a\u9e21\u86cb\uff0c\u8fd8\u9700\u4e70\u4e24\u4e2a\u756a\u8304",
+  ]) {
+    for (const origin of ["", "passage", "answer"]) {
+      assert.deepEqual(interpret(text, current, origin, { pantry: stock }).pantry, [stock[1]], text);
+    }
+  }
+});
+
+test("mixed instructions never implicitly lift a pantry or seasoning limit", () => {
+  for (const request of [
+    "no shopping and allow shopping and serve 3",
+    "allow shopping, no shopping, serve 3",
+    "less oil and salt and reset seasoning",
+    "reset seasoning and less oil and salt",
+    "one more person and serve 5",
+  ]) {
+    assert.equal(editRequest(request, recipes, meal), null);
+    assert.ok(editMeal(request, recipes, meal).error);
+  }
+});
+
+test("model swaps require exactly one matching visible dish, never a substring", () => {
+  const names = ["Tomato & eggs", "Egg fried rice"];
+  const menu = names.join(" and ");
+  const read = (replace, visible = names) =>
+    proposedMealEdit(JSON.stringify({ replace }), menu, "Swap something", visible);
+  assert.equal(read("Tomato"), undefined);
+  assert.equal(read("Egg fried rice", ["Egg fried rice", "Egg fried rice"]), undefined);
+  assert.equal(read("Tomato & eggs"), "swap out Tomato & eggs");
+  assert.equal(proposedMealEdit(null, menu, "How many people?", names), undefined);
 });
