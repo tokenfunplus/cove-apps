@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Loop Soup</title>
+  <link rel="icon" href="icon.png"><link rel="stylesheet" href="diner.css">
+  <link rel="stylesheet" href="cove-controls.css">
+  <script src="/cove-sdk.js"></script>
+  <script defer src="en.js"></script><script defer src="languages.js"></script>
+  <script defer src="cat.js"></script><script defer src="codec.js"></script>
+  <script defer src="art/specials.js"></script><script defer src="art/reactions.js"></script>
+  <script defer src="film.js"></script><script defer src="store.js"></script>
+  <link rel="stylesheet" href="countertop.css">
+  <script defer src="art/countertop.js"></script>
+  <script defer src="counter.js"></script><script defer src="editor.js"></script><script defer src="quick.js"></script><script defer src="serve.js"></script>
+  <link rel="stylesheet" href="quick.css">
+</head>
+<body>
+  <div class="checker"></div>
+  <main id="app" hidden>
+    <header>
+      <h1><img src="art/logo.webp" alt="Loop Soup"></h1>
+      <nav id="files"></nav><div id="recent" hidden></div>
+      <nav id="utility"></nav>
+    </header>
+    <section id="suggestion" aria-live="polite" hidden></section>
+    <div class="studio">
+      <section class="workbench">
+        <section class="projector">
+          <div class="window">
+            <canvas id="movie" width="960" height="540"></canvas>
+            <div id="filmGate" aria-hidden="true"><i></i><div><span></span></div></div>
+          </div>
+          <div id="controls"></div>
+        </section>
+        <section class="track">
+          <div class="tracktop" id="tracktop"></div>
+          <div id="roll">
+            <canvas id="thumbs" width="1440" height="96"></canvas>
+            <div id="trim"></div><b id="needle"></b>
+            <button type="button" role="slider" id="forkA" class="fork"></button>
+            <button type="button" role="slider" id="forkB" class="fork"></button>
+          </div>
+          <div id="marks"></div>
+        </section>
+        <nav id="menu"></nav>
+      </section>
+      <section class="menu">
+        <div class="special">
+          <div class="headline"><div id="tag"></div><h2 id="title"></h2><div id="hint"></div></div>
+          <button type="button" id="chef"><img src="art/chef.webp" alt=""></button>
+        </div>
+        <div class="ticket">
+          <div id="counterSlip"></div>
+          <div id="cook"></div>
+        </div>
+        <div id="finish"></div>
+      </section>
+    </div>
+  </main>
+  <input type="file" id="local" multiple hidden accept="video/*,image/jpeg,image/png,image/webp,.mov,.mp4,.webm,.m4v">
+  <audio id="music" src="art/diner.mp3" preload="none" loop></audio>
+  <div id="drop" hidden></div>
+  <dialog id="sheet" aria-labelledby="heading"></dialog>
+  <div id="status" role="status" hidden></div>
+</body>
+</html>
