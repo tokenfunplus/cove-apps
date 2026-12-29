@@ -7521,6 +7521,79 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "personal",
+        "app": "longway",
+        "name": "Longway",
+        "version": "2.5.0",
+        "description": "Roam fourteen landscapes with a fox. Follow eight melodies, collect keepsakes and exchange letters with four wanderers.",
+        "min_host_version": "0.1.0-beta.29",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "capabilities": [
+          "files.save",
+          "chat.attach",
+          "ai.generate",
+          "speech.speak"
+        ],
+        "views": {
+          "panel": "index.html",
+          "page": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Write a letter from my walk.",
+            "Go for a quiet walk with the fox."
+          ]
+        },
+        "actions": [
+          {
+            "name": "walk.pages",
+            "description": "Choose a distance summary, a shared adventure or an encounter. Letters and postcards stay private.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "guide.md",
+          "contextAction": "walk.pages",
+          "fields": [
+            {
+              "name": "content",
+              "description": "Trail progress, an adventure with a friend or the chosen encounter and its outcome."
+            }
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.29",
+      "category": "Entertainment",
+      "artwork": "longway",
+      "features": [
+        "Walk with a fox through fourteen landscapes, from cherry blossoms to a ridge under shooting stars. Choose how 155 encounters unfold.",
+        "Follow eight original themes. Trade with Mora, collect 42 keepsakes and help four travelers find 24 personal mementos.",
+        "Write back to illustrated postcards and save full-size prints. Old friends can recognize what you wear and remember what you wrote.",
+        "Play offline in English, Simplified Chinese or Japanese. Choose Cove voices for the travelers or let a local model write their conversations and cards."
+      ],
+      "sections": [
+        "On the trail",
+        "Fireside friends",
+        "Letters from afar",
+        "Local storytelling"
+      ],
+      "download_url": "/apps/personal/longway/2.5.0.coveapp",
+      "digest": "f1929c28cf9d0ddc8e4d4490ad9d5012a2d1e53b252eeee36ca14f93e4564a5a",
+      "source_digest": "24c17acf9361dedadbd9770d346f5a8f799ab90472bb232110ceb1248752fed6",
+      "bytes": 13838479,
+      "package_blob_path": "mini-app-packages/personal/longway/2.5.0/f1929c28cf9d0ddc8e4d4490ad9d5012a2d1e53b252eeee36ca14f93e4564a5a/2.5.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "cove",
         "app": "lucky-dip",
         "name": "Lucky Dip",
