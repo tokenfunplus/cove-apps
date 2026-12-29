@@ -15,7 +15,7 @@ import {
   recommend,
   matchesPreferences,
   estimate,
-} from "../apps/cove/sizzle/versions/0.1.12/package/core.js";
+} from "../apps/cove/sizzle/versions/0.1.13/package/core.js";
 
 const lookup = (id) => recipes.find((dish) => dish.id === id);
 const dishes = (ids) => ids.map(lookup);

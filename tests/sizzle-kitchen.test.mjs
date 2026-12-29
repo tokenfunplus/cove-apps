@@ -2,15 +2,15 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync, existsSync } from "node:fs";
-import { connect, migrations } from "../apps/cove/sizzle/versions/0.1.12/package/store.js";
-import { recipes } from "../apps/cove/sizzle/versions/0.1.12/package/core.js";
-import { plannerPantry } from "../apps/cove/sizzle/versions/0.1.12/package/planner.js";
-import { mealContext, parseHandoff } from "../apps/cove/sizzle/versions/0.1.12/package/sharing.js";
-import { thumbnails } from "../apps/cove/sizzle/versions/0.1.12/package/assets/thumbs.js";
-import { kitchen, bookPages } from "../apps/cove/sizzle/versions/0.1.12/package/kitchen.js";
-import { prop, props, photo } from "../apps/cove/sizzle/versions/0.1.12/package/photo.js";
+import { connect, migrations } from "../apps/cove/sizzle/versions/0.1.13/package/store.js";
+import { recipes } from "../apps/cove/sizzle/versions/0.1.13/package/core.js";
+import { plannerPantry } from "../apps/cove/sizzle/versions/0.1.13/package/planner.js";
+import { mealContext, parseHandoff } from "../apps/cove/sizzle/versions/0.1.13/package/sharing.js";
+import { thumbnails } from "../apps/cove/sizzle/versions/0.1.13/package/assets/thumbs.js";
+import { kitchen, bookPages } from "../apps/cove/sizzle/versions/0.1.13/package/kitchen.js";
+import { prop, props, photo } from "../apps/cove/sizzle/versions/0.1.13/package/photo.js";
 
-const root = new URL("../apps/cove/sizzle/versions/0.1.12/package/", import.meta.url);
+const root = new URL("../apps/cove/sizzle/versions/0.1.13/package/", import.meta.url);
 
 function store(t) {
   const db = new DatabaseSync(":memory:");

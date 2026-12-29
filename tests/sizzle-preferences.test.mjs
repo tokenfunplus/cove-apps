@@ -7,20 +7,20 @@ import {
   matchesPreferences,
   estimate,
   ingredientKeys,
-} from "../apps/cove/sizzle/versions/0.1.12/package/core.js";
+} from "../apps/cove/sizzle/versions/0.1.13/package/core.js";
 import {
   readIntent,
   plannerPantry,
   proposeMenu,
-} from "../apps/cove/sizzle/versions/0.1.12/package/planner-intent.js";
-import { mealNotes, rankPicks, tasteFor } from "../apps/cove/sizzle/versions/0.1.12/package/picks.js";
+} from "../apps/cove/sizzle/versions/0.1.13/package/planner-intent.js";
+import { mealNotes, rankPicks, tasteFor } from "../apps/cove/sizzle/versions/0.1.13/package/picks.js";
 import {
   consumeStock,
   inventoryAfterEdit,
   preferences,
-} from "../apps/cove/sizzle/versions/0.1.12/package/stock.js";
-import { prop } from "../apps/cove/sizzle/versions/0.1.12/package/photo.js";
-import { mealContext } from "../apps/cove/sizzle/versions/0.1.12/package/sharing.js";
+} from "../apps/cove/sizzle/versions/0.1.13/package/stock.js";
+import { prop } from "../apps/cove/sizzle/versions/0.1.13/package/photo.js";
+import { mealContext } from "../apps/cove/sizzle/versions/0.1.13/package/sharing.js";
 const dish = (id) => recipes.find((d) => d.id === id);
 const food = (key, qty, unit = "pc", first = false) => ({ key, qty, unit, ...(first ? { first } : {}) });
 const request = (s, home = {}) => readIntent(s, { catalog: recipes, home });

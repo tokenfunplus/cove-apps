@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { checkedDraft, parseRecipeText } from "../apps/cove/sizzle/versions/0.1.12/package/editor.js";
-import { mealContext, parseHandoff } from "../apps/cove/sizzle/versions/0.1.12/package/sharing.js";
+import { checkedDraft, parseRecipeText } from "../apps/cove/sizzle/versions/0.1.13/package/editor.js";
+import { mealContext, parseHandoff } from "../apps/cove/sizzle/versions/0.1.13/package/sharing.js";
 
 const data = {
   name: "Test recipe", category: "side", servings: 1,
