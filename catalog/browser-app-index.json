@@ -7858,6 +7858,81 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "loop-soup",
+        "name": "Loop Soup",
+        "version": "1.1.0",
+        "min_host_version": "0.1.0-beta.30",
+        "entry": "index.html",
+        "icon": "icon.png",
+        "description": "Turn one line, a short video or a burst of photos into a replaying reaction clip. Pick a mood and save a size-checked silent MP4 or WebM.",
+        "capabilities": [
+          "camera.capture",
+          "files.save",
+          "chat.attach"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Turn this line into a reaction video caption.",
+            "Make a seamless loop from a short video.",
+            "Trim my video to fit a file size limit.",
+            "Make a looping animation from a photo burst."
+          ]
+        },
+        "accepts": [
+          {
+            "type": "cove.browser-selection/1"
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "loops.review"
+        },
+        "actions": [
+          {
+            "name": "loops.review",
+            "description": "Review recent saved cuts with a sampled flipbook.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.30",
+      "category": "Creativity",
+      "artwork": "loop-soup",
+      "features": [
+        "Give the diner cat a punchline. Pick a mood to make it freeze, flare up or skid backward.",
+        "Bring in a short video or up to 36 photos. Drag the forks to trim, then compare the first and last frames to smooth out the loop.",
+        "Choose one, two or three plays. Set a size limit and check the actual file size before saving a silent MP4 or WebM.",
+        "Turn selected text from a web page into a caption, or share a saved cut with a flipbook preview in Cove Chat.",
+        "Switch between English, Simplified Chinese, Japanese and Korean."
+      ],
+      "sections": [
+        "Make a reaction",
+        "Text & stickers",
+        "Check seam",
+        "Format & size",
+        "My loops"
+      ],
+      "download_url": "/apps/cove/loop-soup/1.1.0.coveapp",
+      "digest": "fba10cccf0c435f4541ed6acac602687c5ae128531abf3d0f2b76a8072c99ee9",
+      "source_digest": "89bc47950d539d383da3a65e42f266dc68c5fa535a608180769759929e593b0c",
+      "bytes": 2331095,
+      "package_blob_path": "mini-app-packages/cove/loop-soup/1.1.0/fba10cccf0c435f4541ed6acac602687c5ae128531abf3d0f2b76a8072c99ee9/1.1.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "lucky-dip",
         "name": "Lucky Dip",
         "version": "0.6.1",
@@ -17809,6 +17884,10 @@
       "cove/peel-club": [
         "design-illustration",
         "photo-video"
+      ],
+      "cove/loop-soup": [
+        "photo-video",
+        "files-conversion"
       ]
     }
   }

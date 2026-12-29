@@ -8518,6 +8518,65 @@
           "bytes": 6136902
         }
       }
+    },
+    "cove/loop-soup": {
+      "screenshots": {
+        "1.1.0": [
+          {
+            "path": "/mini-apps/cove/loop-soup/1.1.0/reaction-b96b53047677.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A startled cat slides across the diner with the caption “I meant to do that.” The Oops! mood and two plays are selected above Save MP4.",
+            "caption": "Write a line and pick a mood for the replay.",
+            "sha256": "b96b5304767791d1edac1b7857008078e2a8d2ac3d0324bda9d1e46933c3b2c5",
+            "bytes": 1425542
+          },
+          {
+            "path": "/mini-apps/cove/loop-soup/1.1.0/stickers-fa1df382534e.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The Text & stickers editor previews “Nailed it.” with a cherry float and a grinning tomato sticker. A tray of six stickers sits below the cat.",
+            "caption": "Put a cherry on that landing.",
+            "sha256": "fa1df382534edca8dbce836702c36e8e9038738da9976c2e35b986194c2668ff",
+            "bytes": 796424
+          },
+          {
+            "path": "/mini-apps/cove/loop-soup/1.1.0/compare-90ec26caf4ed.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "Three previews in dark mode show My cut, Compact and No text. Each has a measured file size, a 512 KiB limit and its own Save MP4 button.",
+            "caption": "Compare three cuts under one size limit.",
+            "sha256": "90ec26caf4ed808c29355143930248ad402dc6d69f29ef0148307e74fc84bd6b",
+            "bytes": 536042
+          },
+          {
+            "path": "/mini-apps/cove/loop-soup/1.1.0/flipbook-0212e04ba7a3.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "An interactive flipbook in Chat keeps “Nailed it.” and its twelve thumbnails. Beside it, the Loop Soup panel previews “Totally planned.” with floating hearts.",
+            "caption": "Keep the original in Chat while you try a new punchline.",
+            "sha256": "0212e04ba7a3c36381661dfa5f47b4c18d0dd5c02058d39c750e383203516881",
+            "bytes": 791116
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/loop-soup/1.1.0/chef-efef1e9c5269.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "A smiling tomato chef winds a strip of cat pictures around a fork above a checkerboard bowl.",
+        "sha256": "efef1e9c5269b523e5740f0bb89529066e4103e8536f4ad4b191f1e3d94177d1",
+        "bytes": 2380124
+      },
+      "videos": {
+        "1.1.0": {
+          "path": "/mini-apps/cove/loop-soup/1.1.0/demo-1b775cb29cae.mp4",
+          "alt": "A cat slips across the diner. The caption “Nailed it.” appears as the editor tries flames and hearts, trims with two forks and picks Rewind. The finished MP4 plays the stunt three times within a 512 KiB limit.",
+          "caption": "One slippery floor. Three perfect replays.",
+          "sha256": "1b775cb29cae749843578ef9529750f79c09490173b5b9a71a563da336af5cfc",
+          "bytes": 14584557
+        }
+      }
     }
   }
 }
