@@ -8633,6 +8633,65 @@
           "bytes": 14584557
         }
       }
+    },
+    "cove/grand-movers": {
+      "screenshots": {
+        "2.5.1": [
+          {
+            "path": "/mini-apps/cove/grand-movers/2.5.1/workshop-bf8f09baf39d.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "Two mole mechanics stand beside a slipper on wheels. The front axle is selected, with controls for radius, suspension and power below.",
+            "caption": "Slide the axles or shape a tire before the first test drive.",
+            "sha256": "bf8f09baf39de1d458fdd108aee83ca582c68ecfb5d0e0409b954da4c82c5f47",
+            "bytes": 1278784
+          },
+          {
+            "path": "/mini-apps/cove/grand-movers/2.5.1/build-lab-90137a0fc995.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "The Build lab shows a driver in a blue mug mounted above a baguette chassis and a hinged wooden trailer.",
+            "caption": "Build an escape pod for the moment your car comes apart.",
+            "sha256": "90137a0fc995d8a2698b959a84f6f62037ff93b3b79f95869aca3f86aaad250a",
+            "bytes": 1451554
+          },
+          {
+            "path": "/mini-apps/cove/grand-movers/2.5.1/toaster-6f813d327068.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A two-level car flies past a teal fridge after launching from a red toaster on the Toast for two course.",
+            "caption": "Drop the trailer and launch from the toaster.",
+            "sha256": "6f813d3270681b55ef4d8c3998718ce5f938fe794e07db839523ba31011c1a40",
+            "bytes": 954700
+          },
+          {
+            "path": "/mini-apps/cove/grand-movers/2.5.1/challenge-d9657190a566.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A dark Cove Chat window shows a banana racer with a teapot trailer, its custom hills and a matching build preview in the side panel.",
+            "caption": "Open a challenge card to inspect the build and track before trying them.",
+            "sha256": "d9657190a566a93b00fb134d97eeef3e7f560ab4a19133ea1f28c77676b5db2c",
+            "bytes": 871632
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/grand-movers/2.5.1/slipper-8de77bc87d77.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "A clay mole steers a rocket-powered plaid slipper over a gap between two wooden ramps.",
+        "sha256": "8de77bc87d7713d2a805ec73524e6d0127b656898cbcf7f7ac7562b23e27b9ce",
+        "bytes": 1014286
+      },
+      "videos": {
+        "2.5.1": {
+          "path": "/mini-apps/cove/grand-movers/2.5.1/escape-ee0672f622e8.mp4",
+          "alt": "Gameplay from a toaster jump to a mail room crash. The driver escapes in a smaller car, salvages a wheel and rolls over before the finish.",
+          "caption": "Watch a baguette escape pod survive a crash, pick up a spare wheel and cross the line.",
+          "sha256": "ee0672f622e88b5dab75041c20221ce48b7d45f1e8c49babcff0f90b22b80f75",
+          "bytes": 10025195
+        }
+      }
     }
   }
 }

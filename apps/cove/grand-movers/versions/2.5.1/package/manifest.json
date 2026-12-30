@@ -1,0 +1,53 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "grand-movers",
+  "name": "Anything Wheels",
+  "version": "2.5.1",
+  "min_host_version": "0.1.0-beta.30",
+  "entry": "index.html",
+  "description": "Build moving machines and escape pods. Scavenge your wreck, rebuild by the roadside and take on 28 clay adventures.",
+  "icon": "icon.png",
+  "capabilities": [
+    "chat.attach"
+  ],
+  "actions": [
+    {
+      "name": "wheels.list",
+      "description": "Review the current factory build and local track records",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assistant": {
+    "guide": "agent.md",
+    "contextAction": "wheels.list",
+    "fields": [
+      {
+        "name": "challenge",
+        "description": "AW2 / AW3 / AW4 / AW5 / AW6 / AW7 code for a factory vehicle, setup and track"
+      },
+      {
+        "name": "result",
+        "description": "Distance, time, brass nuts and awarded stars for this run"
+      }
+    ]
+  },
+  "views": {
+    "page": "index.html",
+    "panel": "index.html",
+    "inline": "inline.html",
+    "accepts": [
+      "text/plain"
+    ],
+    "suggestFor": [
+      "Inspect this AW2 / AW3 / AW4 / AW5 / AW6 / AW7 vehicle challenge.",
+      "查看这条 AW2 / AW3 / AW4 / AW5 / AW6 / AW7 造车挑战。",
+      "AW2 / AW3 / AW4 / AW5 / AW6 / AW7の車体を確認したい。",
+      "AW2 / AW3 / AW4 / AW5 / AW6 / AW7 자동차 도전 확인하기."
+    ]
+  }
+}

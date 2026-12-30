@@ -4969,6 +4969,86 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "grand-movers",
+        "name": "Anything Wheels",
+        "version": "2.5.1",
+        "min_host_version": "0.1.0-beta.30",
+        "entry": "index.html",
+        "description": "Build moving machines and escape pods. Scavenge your wreck, rebuild by the roadside and take on 28 clay adventures.",
+        "icon": "icon.png",
+        "capabilities": [
+          "chat.attach"
+        ],
+        "actions": [
+          {
+            "name": "wheels.list",
+            "description": "Review the current factory build and local track records",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ],
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "wheels.list",
+          "fields": [
+            {
+              "name": "challenge",
+              "description": "AW2 / AW3 / AW4 / AW5 / AW6 / AW7 code for a factory vehicle, setup and track"
+            },
+            {
+              "name": "result",
+              "description": "Distance, time, brass nuts and awarded stars for this run"
+            }
+          ]
+        },
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "inline.html",
+          "accepts": [
+            "text/plain"
+          ],
+          "suggestFor": [
+            "Inspect this AW2 / AW3 / AW4 / AW5 / AW6 / AW7 vehicle challenge.",
+            "查看这条 AW2 / AW3 / AW4 / AW5 / AW6 / AW7 造车挑战。",
+            "AW2 / AW3 / AW4 / AW5 / AW6 / AW7の車体を確認したい。",
+            "AW2 / AW3 / AW4 / AW5 / AW6 / AW7 자동차 도전 확인하기."
+          ]
+        }
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.30",
+      "category": "Entertainment",
+      "artwork": "grand-movers",
+      "features": [
+        "Put wheels on a slipper, baguette, banana or mug. Draw your own chassis or trace an object in a local photo.",
+        "Shape the tires and slide the axles. Link moving sections with belts, pistons and elastic cords, then see how the contraption handles a landing.",
+        "Build a detachable escape pod. If the car comes apart, pick up the pieces and bolt together a new ride by the roadside.",
+        "Take on 28 events, from supermarket steps to a toaster launch. Rewind a close call or race your best run.",
+        "Save builds in the garage and share a factory vehicle and course with a challenge code or a Cove Chat card.",
+        "Play in English, Simplified Chinese, Japanese or Korean."
+      ],
+      "sections": [
+        "Workshop",
+        "Build lab",
+        "Make wheels",
+        "Parts shop",
+        "Crash lab",
+        "Garage"
+      ],
+      "download_url": "/apps/cove/grand-movers/2.5.1.coveapp",
+      "digest": "48938d9f159bdcb53931b6f433f248ffc35497e1b710c514e5399f22ca0107fa",
+      "source_digest": "2853859fc4b86370f87015f91da1e72429ef00d6ed835f763ff2726f405ece63",
+      "bytes": 30399818,
+      "package_blob_path": "mini-app-packages/cove/grand-movers/2.5.1/48938d9f159bdcb53931b6f433f248ffc35497e1b710c514e5399f22ca0107fa/2.5.1.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "guilie",
         "name": "Rowmark · 归列",
         "description": "Turn signup screenshots into a roster, trace each field to its source, and share verified rows in Cove Chat.",
@@ -17976,6 +18056,10 @@
       "cove/loop-soup": [
         "photo-video",
         "files-conversion"
+      ],
+      "cove/grand-movers": [
+        "casual-games",
+        "puzzles-trivia"
       ]
     }
   }
