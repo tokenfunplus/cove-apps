@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Vale · Skirmish</title>
+    <link rel="stylesheet" href="vale.css" />
+    <link rel="stylesheet" href="tech.css" />
+    <link rel="stylesheet" href="showcase.css" />
+    <link rel="stylesheet" href="spell-finder.css" />
+    <link rel="stylesheet" href="combo-hud.css" />
+    <link rel="stylesheet" href="inventory.css" />
+    <link rel="stylesheet" href="title.css" />
+    <link rel="stylesheet" href="adventure.css" />
+    <link rel="stylesheet" href="growth.css" />
+    <link rel="stylesheet" href="finale.css" />
+    <link rel="stylesheet" href="field-guide.css" />
+    <link rel="stylesheet" href="honors.css" />
+    <link rel="stylesheet" href="cove-controls.css" />
+    <script defer src="cove-controls.js"></script>
+    <script src="/cove-sdk.js"></script>
+    <script type="module" src="game.js"></script>
+  </head>
+  <body>
+    <img id="finishes" hidden crossorigin="anonymous" src="finishes.webp" alt="" />
+    <img id="spellwork" hidden crossorigin="anonymous" src="spellwork.webp" alt="" />
+    <img id="ground" hidden crossorigin="anonymous" src="ground.webp" alt="" />
+    <audio id="oath" preload="metadata" src="oath.mp3"></audio>
+    <audio id="crossing" preload="none" src="crossing.mp3"></audio>
+    <audio id="arrival" preload="auto" src="arrival.mp3"></audio>
+    <audio id="rally" preload="auto" src="rally.mp3"></audio>
+    <audio id="victory" preload="auto" src="victory.mp3"></audio>
+    <audio id="defeat" preload="auto" src="defeat.mp3"></audio>
+    <section id="titlePage" aria-labelledby="valeName">
+      <div class="cinders" aria-hidden="true"></div>
+      <div class="opening">
+        <svg class="oathSeal" viewBox="0 0 310 84" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="gilt" x2="0" y2="1">
+              <stop stop-color="#ffe0a2" />
+              <stop offset=".5" stop-color="#ffeec2" />
+              <stop offset="1" stop-color="#bc7930" />
+            </linearGradient>
+            <g id="sunWing" stroke="url(#gilt)">
+              <path
+                d="M130 52L92 34 7 34 84 37 130 55M124 57L85 43H45L86 47 124 57M133 63L95 53H72L100 58 133 63"
+                fill="url(#gilt)"
+                stroke-width=".4"
+              />
+              <path
+                d="M131 43L110 24 86 24 107 27 131 43M136 35L126 12 143 31M139 66L119 66 109 71M144 71L139 79 150 73"
+                fill="url(#gilt)"
+                stroke-width=".6"
+              />
+              <path d="M28 30H97L129 46M60 51H85M106 62L131 65" stroke-width=".85" />
+            </g>
+          </defs>
+          <use href="#sunWing" />
+          <use href="#sunWing" transform="translate(310 0) scale(-1 1)" />
+          <circle cx="155" cy="50" r="24" stroke="url(#gilt)" stroke-width="1.8" />
+          <circle cx="155" cy="50" r="20" stroke="url(#gilt)" stroke-dasharray="1 2.5" />
+          <path
+            fill="url(#gilt)"
+            d="M155 1L160 36 174 29 165 45 184 50 165 55 174 70 160 62 155 83 150 62 136 70 145 55 126 50 145 45 136 29 150 36Z"
+          />
+          <path d="M155 30L164 50 155 68 146 50Z" stroke="#fff1c5" fill="#064355" />
+          <path d="M155 34L161 50 155 61 149 50Z" fill="#63d8d1" />
+        </svg>
+        <h1 id="valeName">VALE</h1>
+        <h2 class="oathName"><span>Oath of Ashes</span></h2>
+        <p id="prologue"></p>
+        <div class="titleActions">
+          <button id="returnMatch" class="trim" hidden></button>
+          <button id="enterVale" class="primary"><span>Enter the Vale</span></button>
+          <div class="titleLibrary">
+            <button id="story"><i data-icon="book"></i>The chronicles</button>
+            <button id="careerKey"><i data-icon="medallion"></i><span></span></button>
+          </div>
+        </div>
+      </div>
+      <div class="edition"><span>Oath of Ashes</span> <b>✦</b> 0.1.17</div>
+    </section>
+    <section id="crossroads" hidden aria-labelledby="pathHeading">
+      <header>
+        <div class="pathBrand">VALE</div>
+        <h1 id="pathHeading">Choose your path</h1>
+      </header>
+      <div id="paths"></div>
+      <div class="savedPaths"></div>
+    </section>
+    <main id="setup" hidden>
+      <div id="scenery"></div>
+      <section id="lobby" aria-label="Skirmish setup">
+        <header class="logo">
+          <h1>VALE</h1>
+          <div class="flourish"><button id="switchMode"></button></div>
+        </header>
+        <div>
+          <h2>
+            Choose your race<button id="showTree">Tech tree</button
+            ><button id="showForces">View roster</button>
+          </h2>
+          <div id="race" class="picks"></div>
+          <p id="perk"></p>
+        </div>
+        <div>
+          <h2>
+            Choose your hero<button id="spellFinder">Spell finder</button
+            ><button id="showSkills">Hero skills</button>
+          </h2>
+          <div id="hero" class="picks"></div>
+          <p id="talent"></p>
+          <p id="passive"></p>
+        </div>
+        <div>
+          <h2>
+            <button id="aboutMap"></button><button id="memories" hidden></button
+            ><button id="selectRule"></button>
+          </h2>
+          <section id="lineup" hidden></section>
+          <div id="mapChoice" class="picks"></div>
+        </div>
+        <div>
+          <h2>
+            <span id="challenge">Computer difficulty</span
+            ><small id="easeHint">Double hero XP · First wave after 4 min</small>
+          </h2>
+          <div id="difficulty" class="picks"></div>
+        </div>
+        <div class="launch">
+          <button class="primary" id="start" disabled><i data-icon="attack"></i>Start battle</button>
+          <button class="trim" id="continue" hidden>Continue battle</button>
+          <div id="storage" role="status"></div>
+        </div>
+      </section>
+      <section id="showcase" aria-label="Hero preview">
+        <header>
+          <div id="heroTitle"></div>
+          <div id="heroRole"></div>
+          <button id="heroStory"><i data-icon="book"></i>Hero story</button>
+        </header>
+        <div id="stage">
+          <canvas id="heroCanvas" tabindex="0"></canvas>
+        </div>
+        <div class="stage-controls">
+          <button id="inspectHero"></button>
+          <button id="zoomHero"></button>
+        </div>
+        <div id="spellStrip"></div>
+        <div id="spellInfo" aria-live="polite"></div>
+      </section>
+      <footer id="place">
+        <i data-icon="map"></i>
+        <div><small id="matchType"></small><span id="placeName">Aster Vale</span></div>
+      </footer>
+    </main>
+    <div id="utility">
+      <button id="home" class="metal" title="Title screen" aria-label="Title screen" hidden>
+        <i data-icon="home"></i>
+      </button>
+      <div id="languages"></div>
+      <button id="music" class="metal" title="Music" aria-label="Music" aria-pressed="true">
+        <i data-icon="music"></i>
+      </button>
+      <button
+        class="metal"
+        id="sound"
+        title="Sound effects"
+        aria-label="Sound effects"
+        aria-pressed="true"
+      ></button>
+      <button class="metal" id="guide" aria-label="Field guide" title="Field guide · ?">
+        <i data-icon="book"></i>
+      </button>
+    </div>
+    <section id="arena" hidden aria-label="Battle">
+      <aside id="ruleNotice" hidden role="status"></aside>
+      <div id="field">
+        <canvas id="world"></canvas
+        ><canvas
+          id="overlay"
+          tabindex="-1"
+          aria-label="Battlefield. Select with left click or drag. Right click to issue orders."
+        ></canvas>
+        <div id="top">
+          <div class="strip economy">
+            <span title="Gold pays for troops, structures and upgrades."
+              ><i data-icon="gold"></i><b id="gold"></b
+            ></span>
+            <span title="Timber pays for construction, upgrades and advanced troops."
+              ><i data-icon="wood"></i><b id="wood"></b
+            ></span>
+            <span title="Supply. Build houses to raise the limit."
+              ><i data-icon="supply"></i><b id="supply"></b
+            ></span>
+          </div>
+          <div id="dial" aria-label="Time of day"><span></span></div>
+          <div class="strip tools">
+            <button id="pause" aria-label="Pause" title="Pause · Esc">Menu <small>F10</small></button>
+            <button id="clickMode" aria-pressed="true" title="Switch between smart and classic clicks">
+              <svg
+                viewBox="0 0 16 20"
+                width="14"
+                height="17"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <rect x="2" y="1" width="12" height="18" rx="6" />
+                <path d="M8 1v7H2" />
+                <path fill="currentColor" d="M8 2v5H3Q3 2 8 2Z" />
+              </svg>
+              <span>Smart click</span>
+            </button>
+            <button id="instructions" title="Field guide · ?">Guide</button>
+            <span id="time"></span>
+            <button id="speed" title="Game speed"></button>
+          </div>
+        </div>
+        <aside id="mission" hidden></aside>
+        <button id="surveyKey" hidden></button>
+        <button id="tracking" title="Follow hero" aria-pressed="true" hidden></button>
+        <nav id="spend" aria-label="Base management">
+          <button data-tab="tech" aria-controls="production" title="Tech tree · Y">
+            <i id="tierBadge">I</i><span>Tech</span><small>Y</small>
+          </button>
+          <button data-tab="build" aria-controls="production" title="Build structures · V">
+            <i id="hammer"></i>Build<small>V</small>
+          </button>
+          <button data-tab="train" aria-controls="production" title="Train troops · N">
+            <i data-icon="attack"></i>Train<small>N</small>
+          </button>
+        </nav>
+        <button id="jobs" title="Show production" hidden></button>
+        <aside id="production" hidden aria-label="Base orders"></aside>
+        <nav id="quick" aria-label="Select and center"></nav>
+        <div id="masterySlot"></div>
+        <div id="fieldTalk" hidden role="status"></div>
+        <aside id="warning" hidden>
+          <span id="threat" role="status"></span>
+          <button id="defend" title="Send the army back to defend your keep">Defend <kbd>F3</kbd></button>
+        </aside>
+        <div id="tips" role="status"></div>
+        <button id="intent" hidden title="Cancel targeting"></button>
+      </div>
+      <section id="hud">
+        <div id="mapFrame">
+          <div id="warWatch"></div>
+          <button class="trim" id="openAtlas" title="Tactical map · G" aria-label="Tactical map">
+            <i data-icon="map"></i><span>Map</span><kbd>G</kbd>
+          </button>
+          <canvas
+            id="mini"
+            width="360"
+            height="296"
+            aria-label="Minimap. Left click to travel, right click to command."
+          ></canvas>
+        </div>
+        <div id="inspect"></div>
+        <div id="packBar" role="group" aria-label="Hero inventory"></div>
+        <div id="orders"></div>
+      </section>
+    </section>
+    <div id="tooltip" hidden></div>
+    <dialog id="modal"><section id="dialogContent"></section></dialog>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+.cv-choice {
+  position: fixed;
+  inset: auto;
+  padding: 4px;
+  margin: 0;
+  background: #10191f;
+  border: 1px solid #bc9658;
+  box-shadow:
+    0 6px 22px #000b,
+    inset 0 0 0 2px #372d1b;
+  max-height: calc(100dvh - 8px);
+  overflow: auto;
+}
+.cv-choice button {
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  margin: 0;
+  padding: 6px 19px;
+  background: transparent;
+  color: #ffe6b5;
+  font: 600 14px/1.2 system-ui;
+  text-align: left;
+  border: 1px solid transparent;
+  box-shadow: none;
+}
+.cv-choice button[aria-selected='true'] {
+  background: #61421f;
+}
+.cv-choice button:is(:hover, :focus-visible) {
+  border-color: #f9d483;
+  background: #44351e;
+  outline: 0;
+}
+#mix {
+  appearance: none;
+  height: 22px;
+  background: linear-gradient(#5e472d, #b69158, #503717) center / 100% 5px no-repeat;
+  cursor: pointer;
+}
+#mix::-webkit-slider-thumb {
+  appearance: none;
+  width: 15px;
+  height: 17px;
+  border: 1px solid #ffe8a6;
+  box-shadow: 0 1px 4px #000;
+  background: linear-gradient(#ffdf8c, #a26725);
+}
+#mix::-moz-range-thumb {
+  width: 15px;
+  height: 17px;
+  border: 1px solid #ffe8a6;
+  background: linear-gradient(#ffdf8c, #a26725);
+}
