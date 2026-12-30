@@ -10422,6 +10422,81 @@
     {
       "manifest": {
         "format": "cove.browser-app/1",
+        "publisher": "cove",
+        "app": "pocket-foley",
+        "name": "Undercover Cats",
+        "description": "Blend into a cartoon diner, a night train or a cruise ship. Pull off a heist, cross-check a witness, or pass a replay to a friend for three guesses.",
+        "version": "2.0.0",
+        "min_host_version": "0.1.0-beta.30",
+        "icon": "icon.png",
+        "entry": "index.html",
+        "capabilities": [
+          "chat.attach"
+        ],
+        "views": {
+          "page": "index.html",
+          "panel": "index.html",
+          "inline": "index.html",
+          "suggestFor": [
+            "Play a diner mystery with me.",
+            "Can you spot the cat that stole the golden can?",
+            "帮我给朋友出一道找猫挑战。"
+          ]
+        },
+        "assistant": {
+          "guide": "agent.md",
+          "contextAction": "cats.cases",
+          "fields": [
+            {
+              "name": "challenge",
+              "description": "Detective challenge. Compare both counter events and check the witness if one is available. Three accusations."
+            },
+            {
+              "name": "film",
+              "description": "Frozen playback data for the app. Do not decode or quote it in the conversation."
+            }
+          ]
+        },
+        "actions": [
+          {
+            "name": "cats.cases",
+            "description": "List the latest replayable challenges, including the demo case if no games are saved.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          }
+        ]
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.30",
+      "category": "Entertainment",
+      "artwork": "pocket-foley",
+      "features": [
+        "Slip past the guards in a midnight diner, switch bags on a night train or steal a pearl on a cruise ship.",
+        "Blend in with another cat, reach for the loot when the guard looks away and copy a new pose to hide it. A distraction bell buys time but puts the guard on alert.",
+        "Play detective with three guesses. Compare two photos, follow a suspect through the crowd and check a witness’s account in slow motion.",
+        "Solve a ten-case shift, earn a black paw for a silent escape or take a detour to collect an illustrated postcard.",
+        "Pass a successful run to a friend on the same device or open a replay challenge in Cove Chat.",
+        "Choose a crowd of 22, 36 or 50 cats. Play in English, Simplified Chinese, Japanese or Korean."
+      ],
+      "sections": [
+        "Undercover",
+        "Detective",
+        "Case files",
+        "Night shift",
+        "Passport"
+      ],
+      "download_url": "/apps/cove/pocket-foley/2.0.0.coveapp",
+      "digest": "93f809777dbf4322d94cd2caf6f8e9ac07ef3389d4634dc002d66e28045438b5",
+      "source_digest": "a6265a50d8d7a95ecc1c9212c0d8a527716ae52a1c50a86a6296de980d614a28",
+      "bytes": 819891,
+      "package_blob_path": "mini-app-packages/cove/pocket-foley/2.0.0/93f809777dbf4322d94cd2caf6f8e9ac07ef3389d4634dc002d66e28045438b5/2.0.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
         "publisher": "personal",
         "app": "poco-steps",
         "name": "Poco Steps",
@@ -18060,6 +18135,11 @@
       "cove/grand-movers": [
         "casual-games",
         "puzzles-trivia"
+      ],
+      "cove/pocket-foley": [
+        "casual-games",
+        "puzzles-trivia",
+        "strategy-games"
       ]
     }
   }

@@ -8692,6 +8692,65 @@
           "bytes": 10025195
         }
       }
+    },
+    "cove/pocket-foley": {
+      "screenshots": {
+        "2.0.0": [
+          {
+            "path": "/mini-apps/cove/pocket-foley/2.0.0/midnight-diner-7a391609f660.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A spotlight picks out the player among 50 cats at the Midnight Diner. The first stop is the till for a ticket.",
+            "caption": "Hide in a crowd of 50 cats. Get your ticket, steal the can and slip past the guards.",
+            "sha256": "7a391609f66019e1ab497e5a7b950e6d15c9cda74dbbbfd5f4f7ccff318a7a25",
+            "bytes": 1510672
+          },
+          {
+            "path": "/mini-apps/cove/pocket-foley/2.0.0/copycat-3262b664d1a4.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "One cat dances while the other reaches for a gold can behind the guard’s back.",
+            "caption": "Reach while the guard looks away. When he turns back, copy the other cat.",
+            "sha256": "3262b664d1a4f41d636711373fc176a1db6573bdc17e98323a33d1f5e8cbe823",
+            "bytes": 1150240
+          },
+          {
+            "path": "/mini-apps/cove/pocket-foley/2.0.0/two-photos-b36f8a67d844.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "Two Ocean Star photos show the same suspect marked in blue at the till and the soda bar. The player has three guesses left.",
+            "caption": "Track a suspect in both photos and check the witness’s account before you accuse.",
+            "sha256": "b36f8a67d8443b36704804a64493a699a8c701377a012b4bc9e09fb2f520f170",
+            "bytes": 980272
+          },
+          {
+            "path": "/mini-apps/cove/pocket-foley/2.0.0/case-in-chat-0e92f6d89479.webp",
+            "width": 3840,
+            "height": 2160,
+            "alt": "A playable diner case in Cove Chat alongside a new undercover round on the Night Express in the side panel.",
+            "caption": "Reopen a saved case in Chat or start another heist in the side panel.",
+            "sha256": "0e92f6d894794960bc43897ed2c54c81d38ab34cb8a0d860c4892b0415f97b0b",
+            "bytes": 1027444
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/pocket-foley/2.0.0/golden-can-edb40bba5a73.webp",
+        "width": 3840,
+        "height": 2160,
+        "alt": "A smiling black-and-white cat slips a tin of fish off the diner counter as a guard shines a flashlight over the crowd.",
+        "sha256": "edb40bba5a7327214324a6613f30669c5f8d75e3fbe72c353a645b67b054019f",
+        "bytes": 2215034
+      },
+      "videos": {
+        "2.0.0": {
+          "path": "/mini-apps/cove/pocket-foley/2.0.0/diner-heist-7f8d6a3e1ee9.mp4",
+          "alt": "A cat collects a ticket, distracts the guards and copies a neighbor to steal the golden can. A detective reviews the same heist.",
+          "caption": "Pull off a midnight heist, then hand the case to a friend.",
+          "sha256": "7f8d6a3e1ee95caec42668e6e28f8073a291d77a123f2eee0e4be6fa04b4c4f1",
+          "bytes": 7387543
+        }
+      }
     }
   }
 }
