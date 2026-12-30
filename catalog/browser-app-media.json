@@ -8751,6 +8751,119 @@
           "bytes": 7387543
         }
       }
+    },
+    "cove/vale": {
+      "screenshots": {
+        "0.1.17": [
+          {
+            "path": "/mini-apps/cove/vale/0.1.17/vale-01-phoenix-f6adfac359d1.webp",
+            "width": 1920,
+            "height": 1080,
+            "alt": "Rook and Skadi defend the bridge in Aster Vale.",
+            "caption": "Storm Phoenix meets Rain of Cinders",
+            "sha256": "f6adfac359d1768a76a5d3a99e636300f471a1b0d02cbe08816db0b82fb73cf8",
+            "bytes": 642020
+          },
+          {
+            "path": "/mini-apps/cove/vale/0.1.17/vale-02-judgment-5a949f19cd14.webp",
+            "width": 1920,
+            "height": 1080,
+            "alt": "Brann and Skadi clash with three enemy heroes as meteors fall on the road.",
+            "caption": "A hammer through the firestorm",
+            "sha256": "5a949f19cd148a18c207551790cb51a25056b0827e03b0bb1be3e59b2c3e5bb9",
+            "bytes": 724342
+          },
+          {
+            "path": "/mini-apps/cove/vale/0.1.17/vale-03-paths-b4e608e90db4.webp",
+            "width": 1920,
+            "height": 1080,
+            "alt": "Select Classic Skirmish, Three Fronts or Story Adventure.",
+            "caption": "Three ways to play",
+            "sha256": "b4e608e90db489c25773deecaa27aaad7d918fbc07e9a5dae8aa864a7cf65048",
+            "bytes": 321312
+          },
+          {
+            "path": "/mini-apps/cove/vale/0.1.17/vale-04-heroes-51b76ca83bf5.webp",
+            "width": 1920,
+            "height": 1080,
+            "alt": "Rook and his five abilities in the Three Fronts hero selection screen.",
+            "caption": "Choose your hero",
+            "sha256": "51b76ca83bf571dfd6e806c1c1c260f3a11b91c93de9f6163298041e49e6f432",
+            "bytes": 348980
+          },
+          {
+            "path": "/mini-apps/cove/vale/0.1.17/vale-05-outpost-1dccdfb027d4.webp",
+            "width": 1920,
+            "height": 1080,
+            "alt": "A new watchtower stands beside the keep, with a knight riding into the field.",
+            "caption": "Build a stronghold",
+            "sha256": "1dccdfb027d4e81395fb7b31ef36c810946fdf9dcc4f6e375f50350ae607c1fa",
+            "bytes": 703868
+          },
+          {
+            "path": "/mini-apps/cove/vale/0.1.17/vale-06-command-75f0e1ccfb1a.webp",
+            "width": 1920,
+            "height": 1080,
+            "alt": "Brann and his soldiers close on the enemy formation.",
+            "caption": "Lead the charge",
+            "sha256": "75f0e1ccfb1a961009c8b376ae4619cfc2a46b2e24cae745f573caef30524627",
+            "bytes": 752580
+          },
+          {
+            "path": "/mini-apps/cove/vale/0.1.17/vale-07-choice-123a7008d8b3.webp",
+            "width": 1920,
+            "height": 1080,
+            "alt": "A scout warns of an attack. Draw the first wave or fire into the trees.",
+            "caption": "Ambush at the ice bridge",
+            "sha256": "123a7008d8b39f3d06dad1f1389df98b8b21a81a615c9910be366a444e2fe8e1",
+            "bytes": 207504
+          },
+          {
+            "path": "/mini-apps/cove/vale/0.1.17/vale-08-cart-ed337fa48aa9.webp",
+            "width": 1920,
+            "height": 1080,
+            "alt": "Brann shields the caravan near the frozen river.",
+            "caption": "Defend the last wagon",
+            "sha256": "ed337fa48aa90bbaff8f17148a80788b22782b1d1c5ebb6dafe387ab4a3948a6",
+            "bytes": 572702
+          },
+          {
+            "path": "/mini-apps/cove/vale/0.1.17/vale-09-rime-ab1d715a4988.webp",
+            "width": 1920,
+            "height": 1080,
+            "alt": "Skadi releases Dragon Winter in the middle of a team fight.",
+            "caption": "A fight for the crossing",
+            "sha256": "ab1d715a498814463b6a3027c3566b3cba3a7cd0417adb6fa43b611931001f12",
+            "bytes": 697776
+          },
+          {
+            "path": "/mini-apps/cove/vale/0.1.17/vale-10-ashwing-7aee55a9ab9f.webp",
+            "width": 1920,
+            "height": 1080,
+            "alt": "Brann calls down his warhammer to free Ashwing.",
+            "caption": "Shatter the last chain",
+            "sha256": "7aee55a9ab9fd6e4c493965383b18a679865ad1e583985f08721833ce9c9b088",
+            "bytes": 616540
+          }
+        ]
+      },
+      "cover": {
+        "path": "/mini-apps/cove/vale/0.1.17/vale-dawn-4e58837bba71.webp",
+        "width": 1920,
+        "height": 1080,
+        "alt": "The Vale title and Oath of Ashes subtitle over a mountain citadel at dawn.",
+        "sha256": "4e58837bba710a17ebcc593488d2c4c455336d50a52ebbfa286a67d8803a4f97",
+        "bytes": 264102
+      },
+      "videos": {
+        "0.1.17": {
+          "path": "/mini-apps/cove/vale/0.1.17/vale-chainbreaker-b8fcdf81cbf0.mp4",
+          "alt": "Six heroes trade spells at a river crossing. A commander raises a watchtower and leads a rescue through a frozen pass.",
+          "caption": "Chainbreaker · Three modes, twenty heroes and a battle for the bridge. Single-player gameplay with an accelerated building sequence.",
+          "sha256": "b8fcdf81cbf0cc457f1af62f9ec8acadd82f40c95f72a537d0959cf5595b479c",
+          "bytes": 19982476
+        }
+      }
     }
   }
 }

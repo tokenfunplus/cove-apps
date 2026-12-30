@@ -1,0 +1,743 @@
+/* Give the result its own stage without disturbing the pause and story dialogs. */
+#modal:has(#finale) {
+  inset: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  background: #070c12;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+}
+#modal:has(#finale)::backdrop {
+  background: #070c12;
+  backdrop-filter: none;
+}
+#modal:has(#finale)::after {
+  display: none;
+}
+#modal #dialogContent:has(#finale) {
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+}
+#finale {
+  --endGem: #298f9c;
+  --endGlow: #ffcb6d;
+  --endAsh: #ffd37d;
+  --endTop: #fef0be;
+  --endBase: #cc8430;
+  --endBackdrop: url('triumph.webp');
+  --endShade: #071425;
+  --endInset: clamp(8px, 2vmin, 28px);
+  --endGold: #e4c58d;
+  --endFont: clamp(14px, min(2.04vh, 2.2vw), 21px);
+  --endPortrait: clamp(96px, min(23vh, 29vw), 263px);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #aa8854 transparent;
+  font-size: var(--endFont);
+  line-height: 1.35;
+  text-align: center;
+  color: #fff2d4;
+  text-shadow:
+    0 2px 5px #000,
+    0 0 21px #000a;
+}
+#finale.ruin {
+  --endGem: #d42d11;
+  --endAsh: #ff742e;
+  --endGlow: #ef7437;
+  --endBase: #c03b17;
+  --endTop: #ffdebf;
+  --endShade: #180c11;
+  --endBackdrop: url('ruin.webp');
+  --endGold: #f1b88a;
+}
+.endStage,
+.endBorder,
+.endDust {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.endStage {
+  z-index: -2;
+  overflow: hidden;
+  background: var(--endShade);
+}
+.endStage::before,
+.endStage::after,
+.endDust::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.endStage::before {
+  background: var(--endBackdrop) center/cover no-repeat;
+  animation: endArrival 5s cubic-bezier(0.13, 0.7, 0.17, 1) both;
+}
+.endStage::after {
+  background:
+    linear-gradient(#060b14ad 0%, transparent 23%, transparent 46%, #04091070 67%, #03070ee8 100%),
+    radial-gradient(
+      ellipse 45% 67% at 50% 55%,
+      #040913f5 8%,
+      #06101aca 41%,
+      #060a1344 79%,
+      transparent 100%
+    ),
+    radial-gradient(ellipse 81% 78% at 50% 48%, transparent 55%, #060a12ba);
+}
+.ruin .endStage::after {
+  background:
+    linear-gradient(#11070ab3, transparent 26%, #15080a36 47%, #090509e8 100%),
+    radial-gradient(ellipse 44% 68% at 50% 55%, #130a10ec 13%, #0b060ad0 40%, transparent 100%),
+    radial-gradient(ellipse 81% 78% at 51% 48%, transparent 48%, #0d080bd1);
+}
+.endBorder {
+  inset: var(--endInset);
+  border: 1px solid #efc27957;
+  box-shadow:
+    0 0 5px #08040980,
+    inset 0 0 18px #1609057a;
+  z-index: 2;
+}
+.endBorder svg {
+  position: absolute;
+  width: min(13vmin, 172px);
+  height: auto;
+  color: var(--endGold);
+  opacity: 0.91;
+  filter: drop-shadow(0 1px 2px black);
+}
+.endBorder svg:nth-child(1) {
+  top: -2px;
+  left: -2px;
+}
+.endBorder svg:nth-child(2) {
+  top: -2px;
+  right: -2px;
+  transform: scaleX(-1);
+}
+.endBorder svg:nth-child(3) {
+  bottom: -2px;
+  left: -2px;
+  transform: scaleY(-1);
+}
+.endBorder svg:nth-child(4) {
+  bottom: -2px;
+  right: -2px;
+  transform: scale(-1);
+}
+.endDust {
+  overflow: hidden;
+  z-index: -1;
+}
+.endDust::before {
+  background: radial-gradient(ellipse 32% 52% at 50% 27%, var(--endGlow), transparent 72%);
+  mix-blend-mode: screen;
+  animation: endBloom 2.2s ease-out both;
+}
+.endDust i {
+  position: absolute;
+  bottom: -8px;
+  width: 3px;
+  height: 4px;
+  border-radius: 80% 10%;
+  background: var(--endAsh);
+  box-shadow:
+    0 0 3px var(--endAsh),
+    0 0 10px var(--endGlow);
+  animation: endDrift linear infinite;
+}
+.endDust i:nth-child(2n) {
+  width: 1px;
+  height: 2px;
+}
+.endDust i:nth-child(5n) {
+  width: 5px;
+  height: 6px;
+  filter: blur(1.8px);
+}
+.endScene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(90vw, 1080px);
+  margin: auto;
+  padding: calc(1.6 * var(--endInset) + 10px) 0;
+}
+.endMode,
+.endHero,
+.endMetric > div,
+.endActions,
+#finale button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.endMode {
+  gap: 1.15em;
+  row-gap: 0.2em;
+  flex-wrap: wrap;
+  text-wrap: balance;
+  text-transform: uppercase;
+  letter-spacing: 0.19em;
+  font-size: max(0.77em, 12px);
+  font-weight: 650;
+  color: #ffebc9;
+  margin: 0 0 clamp(6px, 2.2vh, 30px);
+}
+.endMode span + span::before,
+.endHero span::before {
+  content: '';
+  display: inline-block;
+  width: 0.34em;
+  height: 0.34em;
+  vertical-align: 0.21em;
+  transform: rotate(45deg);
+  background: var(--endGold);
+  margin-right: 1.15em;
+}
+.endMedal {
+  width: calc(var(--endPortrait) * 2.68);
+  height: var(--endPortrait);
+  position: relative;
+  filter: drop-shadow(0 4px 5px #190c07c2);
+  animation: endSeal 0.85s cubic-bezier(0.26, 0.8, 0.26, 1) both;
+}
+.endWings {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.endMedal .art.legend {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  height: 65.5%;
+  width: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #532e12;
+  box-shadow:
+    inset 0 0 0.5em #13080c,
+    inset 0 0 1.1em #3b1d144d;
+}
+.ruin .endWings {
+  filter: saturate(0.18) brightness(0.87) drop-shadow(0 2px 2px #170609);
+}
+.ruin .endMedal .art.legend {
+  filter: saturate(0.78);
+}
+.triumph .endMedal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, #fff6cf 0, transparent 9%),
+    linear-gradient(transparent 48%, #fffbe2 50%, transparent 52%);
+  mask-image: radial-gradient(ellipse at center, black, transparent 65%);
+  height: 26%;
+  width: 34%;
+  margin: 0 auto;
+  animation: endGlint 1.15s 0.55s ease both;
+  opacity: 0;
+}
+#endTitle {
+  display: block;
+  margin: 0 0 0.08em;
+  width: 100%;
+  text-align: center;
+  color: transparent;
+  text-transform: uppercase;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(48px, min(13.7vh, 13vw), 162px);
+  letter-spacing: 0.105em;
+  line-height: 1.12;
+  padding: 0.04em 0 0.04em 0.105em;
+  background: linear-gradient(180deg, #fffef0 9%, var(--endTop) 38%, var(--endBase) 67%, var(--endTop) 87%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  filter: drop-shadow(0 0.026em #6a371b) drop-shadow(0 0.055em 0.07em #000a)
+    drop-shadow(0 0 0.17em #e7b16a33);
+  -webkit-text-stroke: 0.6px var(--endTop);
+  text-shadow: none;
+  animation: endInscription 0.88s 0.1s cubic-bezier(0.16, 0.65, 0.2, 1) both;
+}
+#endTitle::after {
+  display: none;
+}
+#finale.endStory #endTitle {
+  font-size: clamp(27px, min(7.5vh, 5.2vw), 90px);
+  letter-spacing: 0.04em;
+  text-wrap: balance;
+  margin: 0.12em 0 0.21em;
+}
+.endHero {
+  gap: 0.75em;
+  font: 600 1.03em/1.3 var(--serif);
+  color: #f8dca0;
+  width: 100%;
+  text-wrap: balance;
+}
+.endHero::before,
+.endHero::after {
+  content: '';
+  flex: 0 1 6em;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--endGold));
+}
+.endHero::after {
+  transform: scaleX(-1);
+}
+.endHero strong {
+  color: #ffefd2;
+  font-size: 1.26em;
+}
+.endHero span::before {
+  margin-right: 0.8em;
+  width: 0.25em;
+  height: 0.25em;
+}
+#endOverview {
+  width: 100%;
+  animation: endLift 0.66s 0.24s ease-out both;
+}
+#finale .endQuote {
+  max-width: min(95%, 38em);
+  margin: clamp(6px, 1.2vh, 16px) auto clamp(12px, 3.4vh, 45px);
+  text-wrap: balance;
+  color: #f3eade;
+  font: 400 1em/1.45 var(--serif);
+}
+#finale.endStory .endQuote {
+  max-width: min(95%, 42em);
+}
+.endStats {
+  position: relative;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  max-width: 41em;
+  background: linear-gradient(90deg, transparent, #06101bbe 34%, #06101bbe 66%, transparent);
+  padding: clamp(10px, 1.9vh, 25px) 0;
+}
+.ruin .endStats {
+  background: linear-gradient(90deg, transparent, #1d0e12b5, transparent);
+}
+.endStats::before,
+.endStats::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b38747 17%, #eacc95 49%, #b38747 83%, transparent);
+}
+.endStats::after {
+  top: auto;
+  bottom: 0;
+}
+.endMetric {
+  flex: 1 1 0;
+  position: relative;
+  align-self: center;
+}
+.endMetric + .endMetric::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6%;
+  height: 88%;
+  width: 1px;
+  background: linear-gradient(transparent, #fdd79696, transparent);
+}
+.endMetric > div {
+  gap: 0.44em;
+  color: var(--endGold);
+}
+.endMetric strong {
+  font: 600 1.68em/1.1 var(--serif);
+  color: #fff3d5;
+  font-variant-numeric: tabular-nums;
+}
+.endMetric svg {
+  width: 1.21em;
+  height: 1.21em;
+}
+.endMetric span {
+  display: block;
+  margin-top: 0.35em;
+  font-weight: 500;
+  color: #ead6b7;
+  letter-spacing: 0.025em;
+  font-size: max(12px, 0.83em);
+  text-wrap: balance;
+}
+#finale button {
+  margin: 0;
+  gap: 0.6em;
+  min-height: 38px;
+  padding: 0.45em 0.74em;
+  transition:
+    filter 0.15s,
+    background-color 0.15s;
+  font-size: max(0.89em, 13px);
+  font-weight: 600;
+  color: #f9e9c9;
+}
+#finale button:hover {
+  color: #fff5df;
+  text-shadow: 0 0 10px #ffbf65bf;
+}
+#finale button svg {
+  color: var(--endGold);
+  width: 1.32em;
+  height: 1.32em;
+}
+#finale #reportToggle {
+  margin-top: 0.48em;
+  color: #e7cc92;
+}
+.endActions {
+  width: 100%;
+  gap: 1.62em;
+  margin-top: clamp(12px, 2.6vh, 32px);
+  animation: endLift 0.55s 0.35s ease-out both;
+}
+#finale #again {
+  color: #2c1605;
+  min-height: clamp(48px, 6.8vh, 75px);
+  min-width: 11.7em;
+  padding: 0.53em 1.8em;
+  background:
+    linear-gradient(107deg, transparent 22%, #fff3bc8c 43%, transparent 67%),
+    linear-gradient(#ffdf93, #e3ac52 60%, #bd8437);
+  border: 1px solid #ffe29b;
+  box-shadow:
+    0 0 0 2px #482a0a,
+    0 0 0 3px #e6b869,
+    inset 0 0 0 2px #93521f,
+    0 4px 20px #000a;
+  text-shadow: 0 1px #fff6;
+  font: 700 1.07em var(--serif);
+}
+#finale #again svg {
+  color: inherit;
+}
+#finale #again::before,
+#finale #again::after {
+  content: '';
+  position: absolute;
+  left: 0.5em;
+  width: 0.37em;
+  height: 0.37em;
+  transform: rotate(45deg);
+  border: 1px solid #6d411b;
+  background: #ffdf87;
+}
+#finale #again::after {
+  left: auto;
+  right: 0.5em;
+}
+#finale #expedition,
+#finale #end {
+  width: 13.2em;
+}
+#finale #end {
+  order: -1;
+}
+#finale.endStory #end {
+  order: 0;
+  width: auto;
+}
+#finale.withReport {
+  --endPortrait: clamp(85px, min(15vh, 20vw), 147px);
+}
+.withReport .endMode {
+  display: none;
+}
+.withReport #endTitle {
+  font-size: clamp(38px, min(8.2vh, 10vw), 88px);
+}
+.withReport .endHero {
+  display: none;
+}
+#battleReport {
+  width: min(100%, 36em);
+  background: linear-gradient(90deg, transparent, #060d18e8 18%, #060d18e8 82%, transparent);
+  padding: 0.35em 0;
+  margin-top: 0.28em;
+}
+#battleReport table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+}
+#battleReport th,
+#battleReport td {
+  padding: 0.2em 0.25em;
+  vertical-align: middle;
+}
+#battleReport thead {
+  border-bottom: 1px solid #eac47b88;
+}
+#battleReport thead th {
+  font: 600 1.1em var(--serif);
+}
+#battleReport small {
+  display: block;
+  font: 400 0.78em system-ui;
+  color: #fff4e4;
+}
+#battleReport th {
+  font-size: max(13px, 0.87em);
+  font-weight: 500;
+  color: #e8d3b1;
+}
+#battleReport tbody tr:nth-child(even) {
+  background: linear-gradient(90deg, transparent, #fff6e20f, transparent);
+}
+#battleReport tbody td {
+  color: #bdeaff;
+  font-weight: 650;
+}
+#battleReport tbody td:last-child {
+  color: #ffbf9a;
+}
+#battleReport p {
+  margin: 0.6em auto 0;
+  color: #f2dbaf;
+  font-size: 0.89em;
+}
+@media (max-height: 720px) {
+  .withReport .endActions {
+    margin-top: 0.5em;
+  }
+  #battleReport th,
+  #battleReport td {
+    padding-block: 0.13em;
+  }
+}
+@keyframes endArrival {
+  from {
+    transform: scale(1.065);
+    filter: brightness(0.46);
+  }
+  to {
+    transform: none;
+    filter: brightness(1);
+  }
+}
+@keyframes endLift {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes endSeal {
+  from {
+    transform: translateY(-12px) scale(0.68);
+    opacity: 0.1;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes endInscription {
+  from {
+    transform: scale(1.16);
+    filter: blur(5px) brightness(1.8);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes endBloom {
+  from {
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.34;
+  }
+  to {
+    opacity: 0.09;
+  }
+}
+@keyframes endGlint {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.23);
+  }
+}
+@keyframes endDrift {
+  0% {
+    transform: translate(0, 0) rotate(55deg);
+    opacity: 0;
+  }
+  20%,
+  65% {
+    opacity: 0.94;
+  }
+  100% {
+    transform: translate(var(--drift), -103vh) rotate(270deg);
+    opacity: 0;
+  }
+}
+@media (max-width: 690px) {
+  #finale {
+    --endInset: 9px;
+    --endFont: clamp(13px, 3.65vw, 16px);
+  }
+  .endMode {
+    letter-spacing: 0.11em;
+    gap: 0.55em;
+  }
+  .endMode span + span::before {
+    margin-right: 0.55em;
+  }
+  #finale .endActions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8em 0.36em;
+  }
+  #finale #again {
+    grid-column: 1/-1;
+    justify-self: center;
+    min-width: 15em;
+  }
+  #finale #expedition,
+  #finale #end {
+    width: 100%;
+    order: 0;
+    padding-inline: 0.2em;
+  }
+  #finale.endStory #end {
+    grid-column: 1/-1;
+  }
+  .endHero {
+    gap: 0.48em;
+  }
+  .endHero span::before {
+    margin-right: 0.48em;
+  }
+  .endHero::before,
+  .endHero::after {
+    display: none;
+  }
+  .endMetric strong {
+    font-size: 1.38em;
+  }
+  .endMetric svg {
+    display: none;
+  }
+  #finale .endQuote {
+    margin-block: 1em 1.55em;
+  }
+  #finale .endStage::after {
+    background:
+      linear-gradient(#06101b45, #040914cb 55%, #04070ffa),
+      radial-gradient(ellipse 74% 55% at 50% 38%, #06091299, transparent);
+  }
+}
+@media (max-height: 600px) {
+  #finale {
+    --endInset: 7px;
+    --endFont: 13px;
+    --endPortrait: clamp(76px, min(18vh, 24vw), 103px);
+  }
+  .endMode {
+    margin-bottom: 3px;
+    letter-spacing: 0.11em;
+  }
+  .endScene {
+    padding-block: 15px;
+  }
+  #finale .endQuote {
+    margin-block: 4px 9px;
+  }
+  .endStats {
+    padding-block: 8px;
+  }
+  #finale .endActions {
+    margin-top: 10px;
+    gap: 0.72em;
+  }
+  #finale #again {
+    min-height: 37px;
+  }
+  #finale #reportToggle {
+    margin-top: 3px;
+    min-height: 30px;
+  }
+  #battleReport th,
+  #battleReport td {
+    padding-block: 0.09em;
+  }
+}
+@media (max-height: 425px) and (min-width: 620px) {
+  #finale .endMode,
+  #finale.withReport .endMedal,
+  #finale.withReport #endTitle {
+    display: none;
+  }
+  #finale .endActions {
+    display: flex;
+  }
+  #finale #end {
+    order: -1;
+  }
+  #finale #again {
+    min-width: 10em;
+  }
+  #finale #endTitle {
+    font-size: 36px;
+  }
+  .endScene {
+    padding-block: 12px;
+  }
+  #finale .endQuote {
+    max-width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #finale *,
+  #finale *::before,
+  #finale *::after {
+    animation: none;
+    transition: none;
+  }
+  #finale .endDust {
+    display: none;
+  }
+}

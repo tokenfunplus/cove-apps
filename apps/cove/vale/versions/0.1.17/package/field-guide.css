@@ -1,0 +1,100 @@
+.titleLibrary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 0.85em;
+}
+#careerKey {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48em;
+  background: transparent;
+  border: none;
+  padding: 10px 7px;
+  font: 600 clamp(16px, 2.1vh, 22px) var(--tale);
+  letter-spacing: 0.055em;
+  color: #f5d69c;
+  text-shadow: 0 2px 4px #000;
+  box-shadow: none;
+}
+#careerKey i {
+  width: 1.22em;
+  height: 1.22em;
+}
+#careerKey:hover {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#finale .endHonors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5em;
+  margin-top: 0.55em;
+}
+#finale .endHonors button {
+  min-height: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  background: linear-gradient(90deg, transparent, #663f1980, transparent);
+  color: #ffde94;
+  border: none;
+  border-block: 1px solid #b5834257;
+  padding: 0.35em 1.1em;
+  font: 600 max(13px, 0.85em) / 1.35 system-ui;
+}
+#finale .endHonors button:hover {
+  color: white;
+  border-color: #fbe3a6;
+}
+#finale #retryCareer {
+  color: #ffb697;
+}
+#finale .endHonors i {
+  width: 1.4em;
+  height: 1.4em;
+}
+#masterySlot [data-prep] {
+  min-height: 29px;
+  padding: 4px 9px;
+  font: 600 12px/1.3 system-ui;
+  color: #d2fff5;
+  background: linear-gradient(#254347ed, #0a2026fa);
+  border: 1px solid #7eb2aa;
+  box-shadow: 0 2px 6px #0009;
+}
+#masterySlot [data-prep='undo'] {
+  color: #f6dfb3;
+  background: #121c27e0;
+  border-color: #aa8e5e;
+}
+#field #intent {
+  max-width: 54%;
+  cursor: pointer;
+}
+@media (max-height: 640px), (max-width: 760px) {
+  #masterySlot [data-prep] {
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+  .titleLibrary {
+    gap: 0;
+  }
+  .titleLibrary #story,
+  #careerKey {
+    font-size: 14px;
+    letter-spacing: 0;
+    padding: 6px;
+  }
+}
+@media (max-width: 560px) {
+  #field #intent {
+    max-width: 92%;
+    top: auto;
+    bottom: 5px;
+  }
+}

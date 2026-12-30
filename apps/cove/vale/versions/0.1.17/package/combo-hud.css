@@ -1,0 +1,471 @@
+#details:has(.combo-guide) {
+  container-type: inline-size;
+  position: relative;
+  overflow: visible;
+  padding-block: 5px;
+}
+#details:has(.combo-guide) h3 {
+  line-height: 1.1;
+  margin-bottom: 3px;
+  font-size: clamp(16px, 2.25vh, 21px);
+}
+.combo-guide {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  white-space: nowrap;
+  color: var(--gold);
+  font-size: 12px;
+}
+.combo-guide > strong {
+  margin-right: auto;
+}
+.combo-guide > b {
+  margin-left: auto;
+  color: #97ddff;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.combo-guide .short {
+  color: #ffa28a;
+}
+.combo-guide button {
+  width: 29px;
+  height: 24px;
+  background: linear-gradient(#473423, #211a15);
+  color: #ffedc6;
+  border: 1px solid #a0814e;
+  box-shadow: inset 0 0 0 1px #130e0a;
+  font: bold 13px var(--serif);
+}
+.combo-guide i {
+  width: 6px;
+  height: 6px;
+  border: solid #b99b66;
+  border-width: 1px 1px 0 0;
+  transform: translateX(-1px) rotate(45deg);
+}
+.combo-guide .waiting {
+  border-color: #565453;
+  color: #b1aca2;
+  background: linear-gradient(#25252a, #131519);
+}
+.combo-guide .done {
+  border-color: #44897a;
+  color: #76e8c1;
+  background: #0a2a25;
+}
+.combo-guide .done + i {
+  border-color: #76e8c1;
+}
+.combo-guide [aria-current='step']:not(.waiting) {
+  color: #2e1807;
+  background: linear-gradient(#ffedaa, #cd903f);
+  border-color: #ffe2a0;
+  box-shadow: 0 0 8px #f9aa4155;
+}
+.combo-guide .waiting[aria-current='step'] {
+  border-color: #c49c63;
+}
+.combo-guide button:is(:hover, :focus-visible) {
+  border-color: #fff2bb;
+}
+.combo-hint {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: 0;
+  width: min(310px, max(100%, 198px));
+  background: #0a1014f7;
+  color: #f8ecd4;
+  padding: 9px 12px;
+  border: 1px solid #c8a463;
+  box-shadow:
+    0 3px 15px #000c,
+    inset 0 0 0 2px #2e221c;
+  white-space: normal;
+  pointer-events: none;
+  z-index: 15;
+}
+.combo-hint strong {
+  display: block;
+  color: var(--gold);
+  margin-bottom: 3px;
+}
+.combo-guide:is(:hover, :focus-within) .combo-hint {
+  display: block;
+}
+#orders .next-cast kbd {
+  background: #ffda84;
+  color: #301b09;
+  text-shadow: none;
+  box-shadow: 0 0 8px #f6c96b;
+}
+#orders .cmd .tag.legend-time {
+  background: #002c27ef;
+  border-color: #7df3c5;
+  color: #9bffd9;
+}
+@container (max-width: 290px) {
+  .combo-guide {
+    gap: 4px;
+    font-size: 11px;
+  }
+  .combo-guide button {
+    width: 24px;
+  }
+}
+@container (max-width: 248px) {
+  .combo-guide > strong {
+    display: none;
+  }
+  .combo-guide button {
+    width: 22px;
+  }
+}
+@container (max-width: 185px) {
+  .combo-guide > b {
+    display: none;
+  }
+}
+@media (min-width: 611px) {
+  #details:has(.combo-guide) .roster {
+    max-height: 36px;
+    margin-top: 4px;
+  }
+  #details:has(.combo-guide) .groupBtn {
+    width: 26px;
+  }
+  #details:has(.combo-guide) p {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 4px;
+  }
+}
+@media (min-width: 611px) and (max-height: 630px) {
+  #details:has(.roster) .combo-guide {
+    display: none;
+  }
+}
+@media (max-width: 610px) {
+  /* Keep the map launcher clear of both shortcuts and group portraits. */
+  #hud:has(.combo-guide) #openAtlas {
+    bottom: calc(100% + 80px);
+    right: auto;
+    left: 0;
+  }
+  .combo-hint {
+    width: min(310px, calc(100% - 108px));
+  }
+  #details:has(.combo-guide) p,
+  #details:has(.roster) .combo-guide,
+  .combo-guide > strong,
+  .combo-guide > b {
+    display: none;
+  }
+  .combo-guide {
+    grid-column: 1;
+    grid-row: 2/4;
+    gap: 3px;
+    margin-top: 1px;
+  }
+  .combo-guide button {
+    width: min(6.6vw, 29px);
+  }
+  #details:has(.combo-guide) h3 {
+    margin: 0;
+    font-size: 14px;
+  }
+}
+
+/* Talent choices open in the same paused surface as the inventory. */
+#masterySlot {
+  position: absolute;
+  left: 71px;
+  top: 76px;
+  z-index: 1;
+}
+#field:has(#masteryKey) #quick [data-quick='hero'] .quickLabel {
+  top: 0;
+}
+#masteryKey {
+  background: linear-gradient(#382c1de8, #100e0af2);
+  color: #ffe5ac;
+  border: 1px solid #a38252;
+  box-shadow:
+    inset 0 0 0 1px #161313,
+    0 2px 6px #0007;
+  padding: 4px 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font: 600 12px/1.4 system-ui;
+  min-height: 29px;
+}
+#masteryKey b {
+  color: #fcd386;
+}
+#masteryKey kbd {
+  position: static;
+  color: inherit;
+  background: #0a081066;
+  padding: 2px 3px;
+  font: bold 10px/1 system-ui;
+}
+#masteryKey.ready {
+  background: linear-gradient(#ffebb1, #e1a749);
+  color: #361c06;
+  border-color: #fff3b5;
+  box-shadow:
+    inset 0 0 0 1px #a16c28,
+    0 0 13px #ffc33e95;
+}
+#masteryKey.ready b,
+#masteryKey.ready kbd {
+  color: inherit;
+  background: #ffebaf;
+}
+#masteryKey.ready b {
+  padding: 1px 4px;
+}
+dialog:has(#masteryPanel) {
+  width: min(625px, 96vw);
+  padding: clamp(18px, 3vw, 30px);
+}
+#masteryPanel header,
+#masteryPanel footer,
+#masteryPanel h4 {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+#masteryPanel header > span {
+  width: 61px;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  border: 1px solid #e0b46e;
+  box-shadow:
+    0 0 0 2px #100e0a,
+    0 0 0 3px #91663f;
+}
+#masteryPanel header b {
+  color: var(--gold);
+  font-size: 12px;
+}
+#masteryPanel h3 {
+  font-weight: bold;
+  font-size: clamp(19px, 3vw, 28px);
+  margin: 4px 0 0;
+}
+#masteryPanel button {
+  margin: 0;
+}
+#masteryPanel #closeMastery {
+  width: 38px;
+  min-height: 38px;
+  flex-shrink: 0;
+  padding: 0;
+  font-size: 22px;
+  margin-left: auto;
+}
+#masteryPanel p {
+  margin: 17px 0 0;
+  font-size: 14px;
+}
+.talentRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 14px;
+}
+.talentRow h4 {
+  margin: 16px 0 9px;
+  grid-column: 1/-1;
+  color: var(--gold);
+  font: bold 17px var(--serif);
+}
+.talentRow h4::before {
+  content: '';
+  height: 1px;
+  background: linear-gradient(90deg, #bf914f, #93764463);
+  flex: 1;
+  order: 1;
+}
+.talentRow h4 span {
+  order: 2;
+  font: 600 12px system-ui;
+  color: #bcb9ae;
+}
+.talentRow:has(:enabled) h4 span {
+  color: #90efc9;
+}
+.talentRow button {
+  text-align: left;
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  gap: 12px;
+  min-height: 85px;
+  background: linear-gradient(130deg, #29343c, #0e161c);
+  border: 1px solid #856c49;
+  box-shadow:
+    inset 0 0 0 2px #0e1217,
+    0 2px 5px #09090880;
+  color: #ded6c8;
+  font-size: 13px;
+}
+.talentRow :is(button:hover:enabled, button[aria-pressed='true']) {
+  border-color: #ffe3a4;
+  background: linear-gradient(115deg, #62411f, #271a10);
+  color: #fff0d5;
+  opacity: 1;
+}
+.talentRow button[aria-pressed='true']::after {
+  content: '✓';
+  color: #2b1807;
+  background: #fbd381;
+  position: absolute;
+  right: 0;
+  top: 0;
+  font: bold 13px/1.4 system-ui;
+  padding: 0 4px;
+}
+.talentRow strong {
+  display: block;
+  color: #ffe8b2;
+  font: bold 18px var(--serif);
+  margin-bottom: 4px;
+}
+.talentSeal {
+  position: relative;
+  flex: none;
+  width: 48px;
+  aspect-ratio: 1;
+}
+.talentSeal i {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #d6b370;
+  box-shadow: 0 0 0 1px #20160d;
+}
+.talentSeal:has(i + i) i {
+  width: 72%;
+  height: 72%;
+}
+.talentSeal i + i {
+  inset: auto 0 0 auto;
+}
+#masteryPanel footer {
+  margin: 22px 3px 4px;
+  justify-content: end;
+}
+#masteryPanel footer button {
+  width: 30%;
+  min-height: 42px;
+  font-size: 16px;
+  padding: 7px 12px;
+}
+#masteryPanel footer .primary {
+  width: 61%;
+}
+#masteryPanel button:disabled {
+  cursor: default;
+}
+@media (max-width: 900px) {
+  #masterySlot {
+    top: 55px;
+  }
+}
+@media (max-width: 610px) {
+  #masterySlot {
+    left: 52px;
+    top: 43px;
+  }
+  #masteryKey {
+    min-height: 32px;
+  }
+  #masteryKey kbd {
+    display: none;
+  }
+  .talentRow {
+    column-gap: 8px;
+  }
+  #masteryPanel header > span {
+    width: 45px;
+  }
+  .talentRow button {
+    flex-direction: column;
+    text-align: center;
+    gap: 7px;
+    padding: 9px 6px;
+    font-size: 12px;
+  }
+  .talentSeal {
+    width: 37px;
+  }
+  .talentRow strong {
+    font-size: 16px;
+  }
+}
+@media (max-width: 360px) {
+  #masteryKey span {
+    display: none;
+  }
+}
+
+#warWatch {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 4px);
+  display: flex;
+  align-items: stretch;
+  z-index: 4;
+}
+#warWatch button {
+  padding: 4px 3px;
+  font: 700 11px/18px system-ui;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  background: linear-gradient(#19303a, #0c1117);
+  border: 1px solid #816138;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1px #0a0b0e;
+}
+#warWatch button:hover {
+  border-color: #ffde93;
+  background: #374454;
+}
+#warWatch svg {
+  width: 15px;
+  height: 15px;
+  filter: drop-shadow(1px 1px 1px #000);
+}
+#mapFrame #openAtlas {
+  gap: 4px;
+  min-height: 28px;
+  padding: 4px 6px;
+  white-space: nowrap;
+}
+#openAtlas kbd {
+  position: static;
+  padding-inline: 3px;
+}
+@media (max-width: 1150px), (max-height: 730px) {
+  #mapFrame #openAtlas span {
+    display: none;
+  }
+}
+@media (max-width: 850px), (max-height: 580px) {
+  #mapFrame #warWatch [data-watch='0'],
+  #mapFrame #warWatch [data-watch='1'] {
+    display: none;
+  }
+}
+@media (max-width: 670px) {
+  #warWatch {
+    display: none;
+  }
+}
