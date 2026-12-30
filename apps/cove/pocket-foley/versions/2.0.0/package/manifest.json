@@ -1,0 +1,18 @@
+{
+  "format":"cove.browser-app/1",
+  "publisher":"cove",
+  "app":"pocket-foley",
+  "name":"Undercover Cats",
+  "description":"Blend into a cartoon diner, a night train or a cruise ship. Pull off a heist, cross-check a witness, or pass a replay to a friend for three guesses.",
+  "version":"2.0.0",
+  "min_host_version":"0.1.0-beta.30",
+  "icon":"icon.png",
+  "entry":"index.html",
+  "capabilities":["chat.attach"],
+  "views":{"page":"index.html","panel":"index.html","inline":"index.html","suggestFor":["Play a diner mystery with me.","Can you spot the cat that stole the golden can?","帮我给朋友出一道找猫挑战。"]},
+  "assistant":{"guide":"agent.md","contextAction":"cats.cases","fields":[
+    {"name":"challenge","description":"Detective challenge. Compare both counter events and check the witness if one is available. Three accusations."},
+    {"name":"film","description":"Frozen playback data for the app. Do not decode or quote it in the conversation."}
+  ]},
+  "actions":[{"name":"cats.cases","description":"List the latest replayable challenges, including the demo case if no games are saved.","inputSchema":{"type":"object","properties":{},"additionalProperties":false}}]
+}
