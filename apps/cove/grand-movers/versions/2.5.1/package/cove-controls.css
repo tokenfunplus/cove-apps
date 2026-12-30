@@ -1,0 +1,31 @@
+input[type=range]{width:100%;display:block;height:25px;margin:0;cursor:pointer}
+input[type=checkbox]{width:22px;height:22px;accent-color:#276454}
+input[type=range]{appearance:none;background:transparent;accent-color:#fac05f;height:28px}
+input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(#22130f,#835435);border-bottom:2px solid #d09358;border-radius:7px;height:10px}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:27px;height:27px;margin-top:-10px;border-radius:100%;background:#863c16 url(art/dial.webp) center/cover;filter:drop-shadow(0 2px 2px #22120c)}
+input[type=checkbox]{appearance:none;border:2px solid #532e1d;border-radius:20px;width:48px;height:27px;background:#986c4f;box-shadow:inset 0 2px 5px #27120a;cursor:pointer}
+input[type=checkbox]:checked{background:#456a3f}
+input[type=checkbox]::after{content:"";display:block;width:22px;height:22px;border-radius:100%;background:#ffdaa0 url(art/dial.webp) center/cover}
+input[type=checkbox]:checked::after{margin-left:auto}
+
+/* The workshop keeps real select controls. The wheel of choices opens over the bench. */
+dialog.cv-choice {
+  margin:auto; width:min(340px,93vw); max-height:min(78dvh,530px);
+  padding:13px; overflow:auto; overscroll-behavior:contain;
+  background:var(--wood); color:var(--butter);
+  border:2px solid #cb955e; border-radius:16px;
+  box-shadow:0 10px 32px #1c0a03b8;
+}
+.cv-choice header.cv-caption {
+  display:flex; justify-content:space-between; align-items:center;
+  text-align:left; padding:0 0 10px; gap:10px; overflow-wrap:anywhere;
+  background:none; border:0; box-shadow:none; height:auto;
+}
+.cv-choice [role=listbox] {display:grid; grid-template-columns:1fr; gap:6px; padding:4px}
+dialog.cv-choice [role=option] {
+  display:flex; align-items:center; min-height:40px; text-align:left; white-space:normal;
+  line-height:1.2; padding:6px 12px; overflow-wrap:anywhere;
+}
+.cv-choice [role=option]::before {content:"";flex:none;width:19px;height:19px;margin-right:10px}
+.cv-choice [aria-selected=true]::before {background:url(art/dial.webp) center/contain no-repeat}
+.cv-choice [role=option]:focus-visible {outline:3px solid #ffdd86;outline-offset:1px}

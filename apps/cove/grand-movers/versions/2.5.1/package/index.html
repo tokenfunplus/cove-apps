@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anything Wheels</title><link rel="stylesheet" href="cove-controls.css"><link rel="stylesheet" href="pit.css"><script defer src="cove-controls.js"></script>
+<script src="/cove-sdk.js"></script><script defer src="motor.js"></script><script defer src="words.js"></script><script defer src="studio.js"></script><script defer src="rig.js"></script><script defer src="mischief.js"></script><script defer src="circus.js"></script><script defer src="junk.js"></script><script defer src="lathe.js"></script><script defer src="shop.js"></script><script defer src="rescue.js"></script><script defer src="forge.js"></script><script defer src="play.js"></script></head>
+<body><main id="game" inert>
+<header><h1 id="title">Anything Wheels</h1><button id="track"></button><nav><button id="help" class="sq">?</button><button id="mute" class="sq"></button><button id="settings" class="sq">⚙</button></nav></header>
+<section id="set">
+<div id="cutouts"><button id="outlaw" class="green"></button><button id="construct" class="red"></button><button id="kit" class="green"></button><button id="flight" class="red"></button><button id="vault" class="green"></button></div>
+<canvas id="bench" width="1200" height="480" tabindex="0"></canvas>
+<canvas id="race" width="1200" height="510" hidden></canvas>
+<section id="rescueBox" hidden><b id="sos" role="status"></b><button id="rescue" data-input="rescue" class="green"></button><button id="ejectWheel" data-input="eject" class="red"></button></section><div id="dashboard" hidden><b id="timer"></b><b id="coins"></b><b id="dist"></b><button id="slow" hidden>½×</button><button id="pause" class="sq">Ⅱ</button></div>
+</section>
+<section id="rack">
+<div class="slip" id="status" role="status"></div>
+<section id="shop">
+<div id="bodies"></div>
+<div id="tools">
+<div class="axle"><button id="rear"></button><button id="front"></button></div>
+<div id="tune"></div><button id="forge" class="green"></button><button id="tyre"></button><button id="go" class="red"></button>
+</div>
+<footer><button id="reset"></button><button id="replay"></button><button id="code"></button></footer>
+</section>
+<section id="drive" hidden>
+<div id="specials"><button id="auxiliary" data-input="aux" hidden></button><button id="castOff" class="red" data-input="launchPod" hidden></button><button id="field" class="green" hidden></button><button id="care" data-input="care" class="green" hidden></button><button id="release" data-input="release" hidden></button><button id="fire" data-input="fire" class="red" hidden></button><button id="skill" data-input="skill" class="green" hidden></button></div><div id="pedals"><button data-input="up"></button><button data-input="down"></button><button data-input="brake"></button><button class="red" data-input="gas"></button></div>
+<footer><button id="back"></button><button id="restart"></button><button id="ghost"></button></footer>
+</section>
+<p id="store" role="status" hidden></p>
+</section></main>
+<dialog id="dialog" aria-labelledby="heading"><div class="lid"><h2 id="heading"></h2><button id="close" class="sq">×</button></div><div id="inner"></div></dialog></body></html>
