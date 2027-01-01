@@ -1,0 +1,14 @@
+{
+  "name": "@cove-apps/vik",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test ../../../tests/vik-hunts.test.mjs ../../../tests/vik-abilities.test.mjs ../../../tests/vik-backpack.test.mjs ../../../tests/vik-combat.test.mjs ../../../tests/vik-elements.test.mjs ../../../tests/vik-climate.test.mjs ../../../tests/vik-precipitation.test.mjs ../../../tests/vik-schedule.test.mjs ../../../tests/vik-indoors.test.mjs ../../../tests/vik-provisions.test.mjs ../../../tests/vik-engine.test.mjs ../../../tests/vik-frontier.test.mjs ../../../tests/vik-trials.test.mjs ../../../tests/vik-guards.test.mjs ../../../tests/vik-horn.test.mjs ../../../tests/vik-journey.test.mjs ../../../tests/vik-keepers.test.mjs ../../../tests/vik-peninsula.test.mjs ../../../tests/vik-sanctums.test.mjs ../../../tests/vik-sea.test.mjs ../../../tests/vik-seals.test.mjs ../../../tests/vik-timber.test.mjs ../../../tests/vik-vault-combat.test.mjs ../../../tests/vik-vault.test.mjs ../../../tests/vik-wander.test.mjs ../../../tests/vik-wildlife.test.mjs ../../../tests/vik-wind.test.mjs ../../../tests/vik-wonders.test.mjs ../../../tests/vik.test.mjs",
+    "test:browser": "node ../../../tests/vik-browser.mjs",
+    "test:upgrade": "node ../../../tests/vik-browser.mjs --upgrade 0.1.25 && node ../../../tests/vik-browser.mjs --upgrade 0.1.26"
+  },
+  "devDependencies": {
+    "playwright-core": "1.62.1"
+  }
+}

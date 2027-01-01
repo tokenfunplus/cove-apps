@@ -172,6 +172,12 @@ importers:
 
   apps/cove/vale: {}
 
+  apps/cove/vik:
+    devDependencies:
+      playwright-core:
+        specifier: 1.62.1
+        version: 1.62.1
+
   apps/cove/wattline: {}
 
   apps/cove/wilding: {}

@@ -1,0 +1,12 @@
+{
+  "format": "cove.browser-app/1",
+  "publisher": "cove",
+  "app": "vik",
+  "name": "Vik",
+  "version": "1.0.0",
+  "min_host_version": "0.1.0-beta.21",
+  "description": "Roam the alpine pastures above a drowned bell tower. Follow the trails or leave them to find your own lookout.",
+  "entry": "index.html",
+  "icon": "icon.svg",
+  "capabilities": []
+}
