@@ -16586,6 +16586,43 @@
       "manifest": {
         "format": "cove.browser-app/1",
         "publisher": "cove",
+        "app": "vik",
+        "name": "Vik",
+        "version": "1.0.0",
+        "min_host_version": "0.1.0-beta.21",
+        "description": "Roam the alpine pastures above a drowned bell tower. Follow the trails or leave them to find your own lookout.",
+        "entry": "index.html",
+        "icon": "icon.svg",
+        "capabilities": []
+      },
+      "channel": "stable",
+      "host_version": "0.1.0-beta.21",
+      "category": "Entertainment",
+      "artwork": "vik",
+      "features": [
+        "Set out across an alpine valley in a third-person open world. Row to the bell tower in the lake or climb past the snow line to find villages hidden beyond the pass.",
+        "Fell a tree to make a bridge, freeze the water beneath your feet or light dry grass and ride the rising air. Rain changes which routes work.",
+        "Cross a gorge on horseback, dive among sunken ruins on a sea dragon and catch a ride on a cloud whale at sunset.",
+        "Follow clues into hidden caves. Solve each vault's puzzles, dodge its guardian's attacks and bring back gear with new abilities.",
+        "Visit villagers as they cook and shelter from storms. Save your journey locally and play in English, Simplified Chinese or Japanese."
+      ],
+      "sections": [
+        "Alpine exploration",
+        "Elemental interactions",
+        "Mounts and gliding",
+        "Hidden vaults",
+        "Village life"
+      ],
+      "download_url": "/apps/cove/vik/1.0.0.coveapp",
+      "digest": "b981c8bbf2531d0fb798f1fc7c7612852b70738e022a293361e5269c2fd421be",
+      "source_digest": "1126375c0065b3b29591d3e47abd22b80471e1a13f098f8027dafd295df1f524",
+      "bytes": 14349463,
+      "package_blob_path": "mini-app-packages/cove/vik/1.0.0/b981c8bbf2531d0fb798f1fc7c7612852b70738e022a293361e5269c2fd421be/1.0.0.coveapp"
+    },
+    {
+      "manifest": {
+        "format": "cove.browser-app/1",
+        "publisher": "cove",
         "app": "wilding",
         "name": "Wilding",
         "version": "1.3.0",
@@ -17876,6 +17913,10 @@
       ],
       "cove/vale": [
         "strategy-games"
+      ],
+      "cove/vik": [
+        "casual-games",
+        "puzzles-trivia"
       ],
       "epoch-studio/epoch": [
         "study-review",

@@ -8864,6 +8864,110 @@
           "bytes": 19982476
         }
       }
+    },
+    "cove/vik": {
+      "cover": {
+        "path": "/mini-apps/cove/vik/1.0.0/cover-762287656a5c.webp",
+        "width": 1920,
+        "height": 1080,
+        "alt": "A cloud whale swims above sunlit mountain peaks and the gold Vik wordmark.",
+        "sha256": "762287656a5cb1f8855e1076c864a3618c632db8aedf3f1194673bef836f254c",
+        "bytes": 124208
+      },
+      "screenshots": {
+        "1.0.0": [
+          {
+            "path": "/mini-apps/cove/vik/1.0.0/meadow-d161b72a6088.webp",
+            "width": 1920,
+            "height": 1080,
+            "alt": "A traveler runs through wildflowers above a blue lake, with waterfalls on the horizon.",
+            "caption": "Pick a trail through the meadow or head straight for the falls.",
+            "sha256": "d161b72a608825c502d6726093bcdc33ddc6fb11f5ef72998ea75536ed3a3b21",
+            "bytes": 404192
+          },
+          {
+            "path": "/mini-apps/cove/vik/1.0.0/winged-horse-b736adf55ee3.webp",
+            "width": 1920,
+            "height": 1080,
+            "alt": "A white horse spreads its wings above the valley and the bell tower in the lake.",
+            "caption": "Find a winged horse and see the valley from the saddle.",
+            "sha256": "b736adf55ee35fc9cf8edc5eed52e1f1ceb95900dbf4f04a3402fc1ae25ca31e",
+            "bytes": 283270
+          },
+          {
+            "path": "/mini-apps/cove/vik/1.0.0/log-bridge-c48cc30ac854.webp",
+            "width": 1920,
+            "height": 1080,
+            "alt": "A traveler in a green coat carries an axe across a fallen tree by the lake.",
+            "caption": "Fell a tree at the water’s edge and walk along its trunk.",
+            "sha256": "c48cc30ac8548c3e0466dbe1e47d25c0ca0b945ddc2a3a25c7acac2cedd2752f",
+            "bytes": 211172
+          },
+          {
+            "path": "/mini-apps/cove/vik/1.0.0/updraft-211b63bbf61c.webp",
+            "width": 1920,
+            "height": 1080,
+            "alt": "A traveler opens red and gold wings above a strip of burning grass.",
+            "caption": "Light the grass, spread the flames with wind, then catch the rising air.",
+            "sha256": "211b63bbf61c07d56798e896cdc0db11ab65c16dc631e2c7f6473eafa554c174",
+            "bytes": 522100
+          },
+          {
+            "path": "/mini-apps/cove/vik/1.0.0/reef-80a3a61bd746.webp",
+            "width": 1920,
+            "height": 1080,
+            "alt": "A rider on a sea dragon swims through bright fish and shafts of light over coral.",
+            "caption": "Ride a sea dragon below the surface and search for wrecks among the reefs.",
+            "sha256": "80a3a61bd7467cdf374d76d680b910698aa3948f96aa0969f65a35da0aa3ef51",
+            "bytes": 117280
+          },
+          {
+            "path": "/mini-apps/cove/vik/1.0.0/ice-cavern-3c1e311875ca.webp",
+            "width": 1920,
+            "height": 1080,
+            "alt": "A blue-clad swordsman faces an antlered guardian surrounded by shards of ice.",
+            "caption": "Dodge the guardian’s charge and strike back with the Icebreaker greatsword.",
+            "sha256": "3c1e311875cae834577f80eba387253d14bc66f66f1b1fc6a40449775d76cca3",
+            "bytes": 231796
+          },
+          {
+            "path": "/mini-apps/cove/vik/1.0.0/mountain-9167a19a56db.webp",
+            "width": 1920,
+            "height": 1080,
+            "alt": "A snow-covered giant opens its blue eyes above a traveler in the grass.",
+            "caption": "Stay a little longer. That mountain on the horizon just moved.",
+            "sha256": "9167a19a56db46d5a77ac3740ac1e0c088bec778d6d9802a95b5320c408442ee",
+            "bytes": 269152
+          },
+          {
+            "path": "/mini-apps/cove/vik/1.0.0/dragon-2b1bdc29d79b.webp",
+            "width": 1920,
+            "height": 1080,
+            "alt": "A red dragon flies above a ring of basalt columns in the mountains.",
+            "caption": "Watch a dragon take flight from the floor of a rocky gorge.",
+            "sha256": "2b1bdc29d79bed2be6305b5a043c7a7410e66ff986cf698bc7a0eda61f144b1a",
+            "bytes": 142452
+          },
+          {
+            "path": "/mini-apps/cove/vik/1.0.0/cloud-whale-de189adecc83.webp",
+            "width": 1920,
+            "height": 1080,
+            "alt": "A tiny rider stands on a cloud whale above the peaks at sunset.",
+            "caption": "Climb aboard a cloud whale and glide toward the floating islands.",
+            "sha256": "de189adecc83db7f71683c07a85db3af2d6979c6e1e381fd06143bd8ed403630",
+            "bytes": 157116
+          }
+        ]
+      },
+      "videos": {
+        "1.0.0": {
+          "path": "/mini-apps/cove/vik/1.0.0/vik-gameplay-5ac515f9f446.mp4",
+          "alt": "A feather drifts past a cloud whale. The traveler crosses a lake on a fallen tree, dives through ruins, battles an ice guardian and glides over floating islands.",
+          "caption": "Vik · A 72-second tour of the valley, from the lake bed to the clouds. Animated opening followed by in-game footage.",
+          "sha256": "5ac515f9f446f20adc8853da93f2619211c693d790f2359680166fb5ba38c9ff",
+          "bytes": 19683704
+        }
+      }
     }
   }
 }

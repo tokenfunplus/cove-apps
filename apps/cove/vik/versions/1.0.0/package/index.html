@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+    <meta name="theme-color" content="#213e44" />
+    <title>Vik</title>
+    <link rel="icon" href="./icon.svg" />
+    <link rel="stylesheet" href="./vik.css" />
+    <link rel="stylesheet" href="cove-controls.css" />
+    <script defer src="cove-controls.js"></script>
+    <script src="/cove-sdk.js"></script>
+  </head>
+  <body>
+    <canvas
+      id="view"
+      tabindex="0"
+      aria-label="Vik. Use WASD to move, drag to look around, Shift to sprint and Space to jump. Press Escape for controls."
+    ></canvas>
+    <section id="loading">
+      <svg viewBox="0 0 64 40">
+        <path d="M1 36 21 10l7 9L42 2l21 34M20 36l8-17 13 17M35 12l7 6 4-5 11 16" /></svg
+      ><strong>VIK</strong><span data-i18n>Opening the valley…</span>
+    </section>
+    <main id="hud" hidden>
+      <div id="place">
+        <svg viewBox="0 0 48 44">
+          <path d="M3 34 17 14l6 8L32 8l14 26H3Zm12 0 8-12 9 12M28 15l4 4 3-4" />
+          <circle cx="14" cy="8" r="3" />
+        </svg>
+        <span
+          ><small><span id="district">VIK</span><span id="altitude"></span></small
+          ><span id="location">High Pasture</span></span
+        >
+      </div>
+      <div id="compass" aria-hidden="true">
+        <div id="tape"></div>
+        <i></i>
+      </div>
+      <div id="bearing" hidden></div>
+      <button id="weatherBtn" hidden aria-haspopup="dialog" aria-controls="almanac"></button>
+      <nav>
+        <button id="elementBtn" aria-expanded="false" aria-controls="elementTray" hidden></button>
+        <button id="bagBtn" title="Character (P)" aria-label="Character">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M17 8a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM3.5 21a8.7 8.7 0 0 1 17 0Z" />
+          </svg>
+        </button>
+        <button id="mapBtn" title="Trail map (M)" aria-label="Trail map">
+          <svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16" /></svg>
+        </button>
+        <button id="soundBtn" title="Mute music and sound" aria-label="Music and sound" aria-pressed="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9h4l6-5v16l-6-5H3Z" />
+            <path class="off" d="m17 10 5 5m0-5-5 5" />
+            <path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12" />
+          </svg>
+        </button>
+        <button id="pauseBtn" title="Pause & controls (Esc)" aria-label="Pause and controls">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3" /></svg>
+        </button>
+      </nav>
+      <section id="elementTray" hidden>
+        <header>
+          <strong data-i18n>Elements</strong>
+          <button id="bellScore" aria-expanded="false" aria-controls="bellLog" hidden></button>
+          <button id="closeTools" aria-label="Close menu">×</button>
+        </header>
+        <div id="elementRow"></div>
+        <div id="elementHint"></div>
+        <section id="bellLog" aria-labelledby="bellStatus" tabindex="0" hidden>
+          <h2 id="bellStatus"></h2>
+          <ol id="bellPlaces"></ol>
+          <small data-i18n>Stronger updrafts · Longer-lasting ice</small>
+        </section>
+      </section>
+      <div id="elementBar" hidden><button id="elementCast"></button><button id="putAway">×</button></div>
+      <button id="bellInspect" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10l3-3 3 3-3 3z"/>
+        </svg>
+        <span data-i18n>Examine carvings</span><kbd>F</kbd>
+      </button>
+      <div id="tips">
+        <span><kbd id="motionKeys">W A S D</kbd><span id="motion">Move</span></span>
+        <span><kbd>Shift</kbd><span id="pace">Run</span></span>
+        <span><kbd>Space</kbd><span id="leap">Jump</span></span>
+        <span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="5" y="2" width="14" height="20" rx="7" />
+            <path d="M12 6v4" />
+          </svg>
+          <span data-i18n>Drag to look</span>
+        </span>
+      </div>
+      <button id="talk" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 3C6.7 3 2.5 6.5 2.5 11c0 2.6 1.4 4.8 3.7 6.2l-.8 4 4.8-2.4c6 .8 11.3-2.7 11.3-7.8 0-4.5-4.2-8-9.5-8Z"
+          />
+          <path stroke-width="2.5" d="M8 11h.01M12 11h.01M16 11h.01" />
+        </svg>
+        <span></span><kbd>F</kbd>
+      </button>
+      <button id="vaultAction" hidden>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path /></svg><span></span><kbd>F</kbd>
+      </button>
+      <aside id="echoes" role="status" hidden>
+        <div></div>
+        <span></span>
+      </aside>
+      <aside id="lord" hidden>
+        <strong></strong>
+        <div><i></i></div>
+      </aside>
+      <div id="torcWard" hidden>
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path
+            d="M16 2 28 7V15Q28 23 16 30Q4 23 4 15V7Z"
+            fill="#133d63"
+            stroke="#cdfff5"
+            stroke-width="2"
+          />
+          <path d="M16 6 18 14 25 15 18 17 16 25 14 17 7 15 14 14Z" fill="#afffff" />
+        </svg>
+      </div>
+      <div id="riding" hidden>
+        <button id="chest" hidden>
+          <svg viewBox="0 0 24 24">
+            <path d="M2 11V9q0-5 5-5h10q5 0 5 5v11H2ZM2 11h8m4 0h8M10 10h4v4h-4ZM6 4v16M18 4v16" />
+          </svg>
+          <span data-i18n>Open chest</span><kbd>F</kbd>
+        </button>
+        <button id="dial" hidden>
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="m6 18 4-8 8-4-4 8Z" />
+          </svg>
+          <span data-i18n>Take the compass</span><kbd>F</kbd>
+        </button>
+        <button id="feather" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 21 16 8M6 18l.7-7L14 3.8a4.6 4.6 0 0 1 6.4 6.5L17 14h-3l1 1.3-2.4 2.1Z" />
+          </svg>
+          <span data-i18n>Take the feather</span><kbd>F</kbd>
+        </button>
+        <button id="water" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path /></svg><span></span><kbd>F</kbd>
+        </button>
+        <button id="reboard" hidden><span data-i18n>Board</span><kbd>E</kbd></button>
+        <button id="row" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24">
+            <path class="off" d="m4 5 7 7-7 7m9-14 7 7-7 7" />
+            <path class="on" d="M6 6h12v12H6Z" fill="currentColor" /></svg
+          ><span>Auto-row</span><kbd>R</kbd>
+        </button>
+        <button id="cruise" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24">
+            <path class="off" d="m4 5 7 7-7 7m9-14 7 7-7 7" />
+            <path class="on" d="M6 6h12v12H6Z" fill="currentColor" />
+          </svg>
+          <span>Auto-ride</span><kbd>R</kbd>
+        </button>
+        <button id="descend" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7q3-3 6 0t6 0t6 0M12 10v11m-5-5 5 5 5-5"/></svg>
+          <span>Descend</span><kbd>C</kbd>
+        </button>
+        <button id="ascend" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18q3-3 6 0t6 0t6 0M12 14V3m-5 5 5-5 5 5"/></svg>
+          <span>Rise</span><kbd>Space</kbd>
+        </button>
+        <button id="land" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 20h16"/></svg>
+          <span>Land</span><kbd>Space</kbd>
+        </button>
+        <button id="mount" aria-pressed="false" title="Call and mount your horse (F)">
+          <svg viewBox="0 0 28 28" aria-hidden="true">
+            <path
+              d="M6 25c.8-4.2 6.1-6.3 6.4-11l-5.8 2.8-3.4-2.7 6.6-8.3L10 2l4.1 3C21 5.1 24 12.7 24 21l-4-3 .8 6.9H6Z"
+            />
+            <path d="m15 5 3-2.5.8 4M10.5 9.3h.1m-5 2.2 3.7 3.6m2.8-1.1 3.3-.3" />
+          </svg>
+          <span>Ride</span><kbd>F</kbd>
+        </button>
+      </div>
+      <button id="wildAct" class="wildAction" hidden><span></span><kbd>F</kbd></button>
+      <button id="study" class="wildAction" hidden><span></span><kbd>N</kbd></button>
+      <button id="unsheathe" class="wildAction" hidden><span></span><kbd>L</kbd></button>
+      <div id="threat" hidden><b></b><i></i></div>
+      <div id="reticle" hidden></div>
+      <div id="battle" hidden>
+        <div id="wound"></div>
+        <div id="marks"></div>
+        <div id="vitality" role="meter" aria-label="Health" aria-valuemin="0"></div>
+        <div id="techniques">
+          <button id="block" aria-label="Block">
+            <svg viewBox="0 0 28 28"><path d="M14 2 24 6V15Q24 21 14 26Q4 21 4 15V6Z M14 6V22" /></svg
+            ><span data-i18n>Block</span><kbd>C</kbd>
+          </button>
+          <button id="throw" aria-label="Throw">
+            <svg viewBox="0 0 28 28"><path d="M3 25 19 9M24 3 16 6 21 11Z" /></svg
+            ><span data-i18n>Throw</span><kbd>T</kbd>
+          </button>
+          <button id="technique" hidden>
+            <svg viewBox="0 0 28 28" aria-hidden="true"><path /></svg>
+            <span></span><kbd>X</kbd><b></b>
+          </button>
+          <button id="dodge" aria-label="Dodge">
+            <svg viewBox="0 0 32 32">
+              <path d="M3 23 16 8l-2 7 14-6-16 16 2-7Z" fill="currentColor" stroke="none" />
+              <path d="m3 13 6-3m10 14 9-4" />
+            </svg>
+            <span data-i18n>Dodge</span><kbd>K</kbd>
+          </button>
+          <button id="attack" aria-label="Attack">
+            <svg viewBox="0 0 32 32">
+              <path d="m11 18 12-13 5-1-1 5-13 12M7 15l10 10M4 27l7-7M3 25l4 4M13 19 25 7" />
+            </svg>
+            <span data-i18n>Attack</span><kbd>J</kbd>
+          </button>
+        </div>
+      </div>
+      <button id="rematch" hidden><span data-i18n>Wake the guardians again</span><kbd>G</kbd></button>
+      <aside id="found" hidden role="status">
+        <div id="relic"></div>
+        <div>
+          <b></b>
+          <p></p>
+          <button id="inspect">
+            <kbd>B</kbd><span data-i18n>Open backpack</span
+            ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg>
+          </button>
+        </div>
+        <button aria-label="Dismiss">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18" /></svg>
+        </button>
+      </aside>
+      <button id="horn" hidden title="Wind horn (V)" aria-label="Wind horn">
+        <i></i><kbd>V</kbd><span></span>
+      </button>
+      <aside id="sealTip" role="status" hidden>
+        <div><strong></strong><i></i><i></i><i></i></div>
+        <span></span>
+      </aside>
+      <div id="message" role="status"></div>
+      <div id="pad" aria-label="Move"><div></div></div>
+      <button id="jump" aria-label="Jump">
+        <svg viewBox="0 0 24 24"><path d="m5 11 7-7 7 7M12 4v14M4 21h16" /></svg>
+      </button>
+    </main>
+    <dialog id="conversation" aria-labelledby="speaker" aria-describedby="line">
+      <div id="exchange">
+        <div id="words">
+          <div id="attribution">
+            <h2 id="speaker"></h2>
+            <i></i><span id="occupation"></span>
+          </div>
+          <p id="line" aria-live="polite"></p>
+        </div>
+        <div id="answers">
+          <button><kbd>1</kbd><span></span></button>
+          <button><kbd>2</kbd><span></span></button>
+          <button id="goodbye"><kbd>Esc</kbd><span data-i18n>See you around.</span></button>
+        </div>
+      </div>
+    </dialog>
+    <section id="shade" hidden>
+      <section id="almanac" hidden role="dialog" aria-labelledby="watchTitle" aria-modal="true">
+        <header id="watchLandscape">
+          <svg viewBox="0 0 480 150" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+            <defs>
+             <linearGradient id="watchAir" x2="0" y2="1"><stop stop-color="var(--high)"/><stop offset="1" stop-color="var(--low)"/></linearGradient>
+             <radialGradient id="watchHalo"><stop stop-color="#fff1be" stop-opacity=".75"/><stop offset="1" stop-color="#ffdab0" stop-opacity="0"/></radialGradient>
+            </defs>
+            <path d="M0 0H480V150H0Z" fill="url(#watchAir)"/>
+            <circle cx="339" cy="53" r="66" fill="url(#watchHalo)"/>
+            <circle cx="339" cy="53" r="18" fill="#fff3c9"/>
+            <g fill="#daeaf0" opacity=".66"><path d="M220 52l41 -6 32 6zm112 13 62-2 40 3zm-66 7 37-5 24 5z"/></g>
+            <path fill="#809eae" d="M99 111L221 64 245 74 271 59 311 92 332 80 340 81 388 42 429 84 457 65 492 100V150H80Z"/>
+            <path fill="#f0ebdb" d="M349 74L388 42 425 80 391 59 385 70 378 65 360 80 367 64ZM246 74L271 59 298 82 275 71 270 77 265 68Z"/>
+            <path fill="#365668" d="M96 102L200 111 244 90 260 92 285 84 325 108 368 90 398 86 428 72 481 58V151H96Z"/>
+            <path fill="#70909c" d="M157 120L271 109 342 106 393 111 365 116 444 133 456 153H157Z"/>
+            <path fill="#d3c2a7" d="M306 114l36-3 19 3zm10 4 42-1-12 3zm-34 8 76-3 25 3z"/>
+            <path fill="#122e3a" d="M0 74L141 88 269 119 254 126 307 130 323 141 467 150 488 155H0ZM480 85L467 84 460 62 453 83 453 90 444 92 438 76 431 95 424 94 418 83 412 103 383 108 375 113 418 119 387 128 406 135 312 151H480Z"/>
+            <path fill="#2c414a" d="M355 111V98L362 90 369 98V111ZM351 99L362 88 373 99Z"/>
+            <path fill="#ffde8e" d="M360 100H364V106H360Z"/>
+          </svg>
+          <div><small id="watchDay"></small><time id="watchTime"></time><span id="watchSky"></span></div>
+          <button class="close" aria-label="Close">×</button>
+        </header>
+        <div id="watchBody">
+          <h2 id="watchTitle" data-i18n>Local forecast</h2>
+          <div id="outlook"></div>
+          <h2 data-i18n>Wait until</h2>
+          <div id="dayChoices"></div>
+          <div id="frontChoices"></div>
+          <p id="watchNote"></p>
+        </div>
+      </section>
+      <section id="bag" role="dialog" aria-modal="true" aria-labelledby="bagTitle" hidden>
+        <header>
+          <div>
+            <small>VIK &nbsp; / &nbsp; <span id="currentPlace"></span></small>
+            <h1 id="bagTitle" data-i18n>Character</h1>
+          </div>
+          <div id="pages" role="group" aria-label="Character">
+            <button data-page="gear" aria-controls="profile">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m12 2 8 3v7q0 6-8 10-8-4-8-10V5Zm0 5-3 5 3 4 3-4Z" /></svg
+              ><span data-i18n>Equipment</span>
+            </button>
+            <button data-page="dress" aria-controls="profile">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 2 7l2 5 3-2-1 11h12l-1-11 3 2 2-5-6-4q-4 7-8 0ZM8 3l4 9 4-9M12 12v8"/></svg><span data-i18n>Wardrobe</span>
+            </button>
+            <button data-page="rides" aria-controls="profile">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 21q1-5 4-8l-4 2-3-2 5-8V2l4 2q8 0 9 17ZM10 8h.3m4-1q3 2 3 6" /></svg
+              ><span data-i18n>Mounts</span>
+            </button>
+            <button data-page="pack" aria-controls="shelves">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M9 5V4q0-2 3-2t3 2v1M4 11q0-6 6-6h4q6 0 6 6v8q0 3-3 3H7q-3 0-3-3Z M4 11q8 5 16 0 M8 17v1m8-1v1M12 12v4"
+                /></svg
+              ><span data-i18n>Backpack</span>
+            </button>
+          <button data-page="weapons" aria-controls="leaf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 9 15M5 12l7 7m-5-5L17 3l4-1-1 5-10 10" /></svg><span data-i18n>Weapons</span></button>
+          <button data-page="journal" aria-controls="leaf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14" /></svg><span data-i18n>Field notes</span></button>
+          </div>
+          <button class="close" aria-label="Close menu">
+            <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></svg>
+          </button>
+        </header>
+        <section id="profile" hidden>
+          <div id="portraitStage">
+            <div class="sunring"></div>
+            <svg class="ridgeline" viewBox="0 0 400 210" preserveAspectRatio="none" aria-hidden="true">
+              <path
+                fill="#cde7ca"
+                opacity=".22"
+                d="M0 49 27 35 38 40 70 9 117 71 175 61 232 92 260 52 274 59 328 12 349 27 370 23 400 56V210H0Z"
+              />
+              <path
+                fill="#153e48"
+                opacity=".6"
+                d="M0 52 53 72 84 63 111 82 145 85 195 137 242 103 290 93 356 49 400 37V210H0Z"
+              />
+              <path fill="#14383d" opacity=".74" d="M0 85 85 102 175 142 241 146 350 102 400 94V210H0Z" />
+            </svg>
+            <div class="footing"></div>
+            <canvas id="modelView" tabindex="0" aria-label="Drag to rotate"></canvas>
+            <span id="turnHint"
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 8q-5 1-5 4 0 4 10 4t10-4q0-3-5-4m-3 5-3 3 3 3" /></svg
+              ><span data-i18n>Drag to rotate</span></span
+            >
+          </div>
+          <div id="profileDetails">
+            <div id="profileHeading">
+              <h2></h2>
+              <span></span>
+            </div>
+            <div id="choices"></div>
+            <div id="mountStats" hidden></div>
+            <div id="gearTip" hidden></div>
+          </div>
+        </section>
+        <div id="leaf" hidden></div>
+        <div id="shelves">
+          <div>
+            <div id="bagCount"></div>
+            <div id="satchel"></div>
+          </div>
+          <div id="plate">
+            <div id="itemArt"></div>
+            <div>
+              <h2 id="itemName"></h2>
+              <p id="itemDetails"></p>
+            </div>
+            <div id="itemActions">
+              <button id="trackLetter" aria-pressed="false" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9.6" />
+                  <path d="m16.5 6-2.4 8.1L7.5 18l2.4-8.1Z" />
+                  <path d="m16.5 6-2.4 8.1-4.2-4.2Z" fill="currentColor" />
+                </svg>
+                <span></span>
+              </button>
+              <button id="equip" hidden></button>
+            </div>
+          </div>
+        </div>
+        <div id="journal">
+          <div id="saveInfo" role="status" aria-live="polite">
+            <b id="progress"></b><span id="manual"></span>
+          </div>
+          <div id="saveActions">
+            <button id="loadGame" data-i18n>Load</button>
+            <button id="saveGame" data-i18n>Save game</button>
+          </div>
+          <div id="confirmSave" hidden>
+            <button id="cancelSave" data-i18n>Cancel</button>
+            <button id="acceptSave"></button>
+          </div>
+        </div>
+      </section>
+      <div id="guide" role="dialog" aria-label="Paused" aria-modal="true">
+        <header>
+          <div>
+            <small>VIK &nbsp; / &nbsp; <span data-i18n>PAUSED</span></small>
+            <h1 data-i18n>Trail guide</h1>
+          </div>
+          <button class="close" aria-label="Resume">
+            <svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></svg>
+          </button>
+          <div class="languagePicker">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+            <select id="language" aria-label="Language">
+              <option value="en" lang="en">English</option>
+              <option value="zh" lang="zh-Hans">简体中文</option>
+              <option value="ja" lang="ja">日本語</option>
+            </select>
+          </div>
+        </header>
+        <div class="keys">
+          <span data-i18n>Character · Backpack</span><span>P &nbsp; · &nbsp; B</span>
+          <span data-i18n>Elements · Use</span><span>Z &nbsp; · &nbsp; J</span>
+          <span data-i18n>Move · Run</span><span>W A S D &nbsp; · &nbsp; Shift</span>
+          <span data-i18n>Jump · Center camera</span><span>Space &nbsp; · &nbsp; Q</span>
+          <span class="wingKeys" hidden data-i18n>Glide · Fold wings</span
+          ><span class="wingKeys" hidden data-i18n>Space in midair</span>
+          <span class="wingKeys" hidden data-i18n>Bank · Dive</span
+          ><span class="wingKeys" hidden>A D &nbsp; · &nbsp; Shift</span>
+          <span class="wingKeys" hidden data-i18n>Speed up · Slow down</span
+          ><span class="wingKeys" hidden>W &nbsp; · &nbsp; S</span> <span data-i18n>Look around</span
+          ><span data-i18n>Drag or arrow keys</span> <span class="rowKeys" data-i18n>Row · Back up</span
+          ><span class="rowKeys">W · S</span> <span class="rowKeys" data-i18n>Steer · Row faster</span
+          ><span class="rowKeys">A D · Shift</span> <span class="rowKeys" data-i18n>Moor · Auto-row</span
+          ><span class="rowKeys">F · R</span> <span class="horseKeys" data-i18n>Ride · Dismount</span
+          ><span class="horseKeys">F</span>
+          <span class="horseKeys" data-i18n>Auto-ride · Stop</span>
+          <span class="horseKeys" data-i18n>R · Move to take over</span>
+          <span class="depthKeys" hidden data-i18n>Sea dragon · Descend / Rise</span>
+          <span class="depthKeys" hidden data-i18n>Hold C / Space</span>
+          <span data-i18n>Zoom</span><span data-i18n>Scroll or + / −</span>
+          <span data-i18n>Map · Hide interface</span><span>M &nbsp; · &nbsp; H</span>
+        </div>
+        <p id="touchHelp">
+          <span data-i18n>Use the left stick to move. Drag to look and pinch to zoom.</span>
+          <span class="wingKeys" hidden data-i18n
+            >Tap jump again in midair to glide. Push all the way forward to dive.</span
+          >
+          <span class="horseKeys" data-i18n>
+            Tap the horse to ride or choose a destination on the map. Move the stick to take the reins.
+          </span>
+          <span class="depthKeys" hidden data-i18n>
+            Hold Descend in deep water. Hold Rise to surface, or release to hover.
+          </span>
+        </p>
+        <div class="adjustments">
+          <label>
+            <span data-i18n>Look sensitivity</span>
+            <input type="range" id="sensitivity" min="40" max="180" step="5" value="100" />
+          </label>
+          <label>
+            <span data-i18n>Music</span>
+            <input id="music" type="range" min="0" max="100" value="58" />
+          </label>
+          <label>
+            <span data-i18n>Nature &amp; movement</span>
+            <input id="effects" type="range" min="0" max="100" value="78" />
+          </label>
+          <label
+            ><span data-i18n>Turn camera on diagonals</span><input type="checkbox" id="follow"
+          /></label>
+          <label
+            ><span data-i18n>High resolution</span><input type="checkbox" id="quality" checked
+          /></label>
+          <button id="restartGame" type="button" aria-haspopup="dialog" data-i18n>Delete saves and restart</button>
+          <small id="restartUnavailable" role="status" hidden data-i18n>Cannot access saves. Reopen Vik and try again.</small>
+        </div>
+        <div class="actions">
+          <button id="pauseBag" data-i18n>Character</button>
+          <button id="reset" data-i18n>Return to pasture</button>
+          <button id="resume" class="primary" data-i18n>Resume</button>
+        </div>
+      </div>
+      <div id="atlas" role="dialog" aria-label="Trail map" aria-modal="true" hidden>
+        <header>
+          <div>
+            <small id="count">VIK</small>
+            <h1 data-i18n>Trail map</h1>
+          </div>
+          <button class="close" aria-label="Close map">
+            <svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></svg>
+          </button>
+          <button id="places" aria-expanded="false" aria-controls="destinations">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16M8 3v4m8 3v4M9 17v4" /></svg>
+            <span data-i18n>Places</span>
+          </button>
+        </header>
+        <div id="mapArea">
+          <div id="chart"><canvas width="1024" height="1024" aria-hidden="true"></canvas></div>
+          <div id="mapTools">
+            <button id="flagHere" title="Mark where I stand" aria-label="Mark where I stand">
+              <svg viewBox="0 0 24 24"><path d="M5 21V3m0 1c5-4 9 4 15 0v10c-6 4-10-4-15 0" /></svg>
+            </button>
+            <button id="zoomIn" title="Zoom in" aria-label="Zoom in">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg>
+            </button>
+            <button id="zoomOut" title="Zoom out" aria-label="Zoom out">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg>
+            </button>
+            <button id="recenter" title="Center on player" aria-label="Center on player">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="7" />
+                <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+                <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+              </svg>
+            </button>
+          </div>
+          <button id="overview">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9V4h5M16 4h5v5M21 15v5h-5M8 20H3v-5" />
+            </svg>
+            <span data-i18n>Overview</span>
+          </button>
+        </div>
+        <section id="destinations" aria-label="Choose a destination" hidden>
+          <div class="placeTabs">
+            <button data-scope="all" data-i18n>All</button>
+            <button data-scope="visited" data-i18n>Visited</button>
+            <button data-scope="flags" data-i18n>Flags</button>
+          </div>
+          <div class="placeList"></div>
+        </section>
+        <div class="actions">
+          <span id="mapHelp" role="status">Select a place to set a bearing.</span>
+          <button id="removePin" hidden data-i18n>Remove flag</button>
+          <button id="clear" data-i18n>Clear</button>
+          <button id="rideThere" class="primary" hidden data-i18n>Ride there</button>
+          <button id="warp" class="primary" hidden data-i18n>Travel</button>
+        </div>
+      </div>
+    </section>
+    <dialog id="restartDialog" aria-labelledby="restartTitle" aria-describedby="restartWarning">
+      <h2 id="restartTitle" data-i18n>Start over?</h2>
+      <p id="restartWarning" data-i18n>
+        Your autosave and manual save will be permanently deleted. You'll start at High Pasture with your settings intact.
+      </p>
+      <p id="restartError" role="alert" hidden data-i18n>Could not clear your saves. Please try again.</p>
+      <div>
+        <button id="cancelRestart" type="button" autofocus data-i18n>Cancel</button>
+        <button id="confirmRestart" type="button" data-i18n>Delete saves and restart</button>
+      </div>
+    </dialog>
+    <script type="module" src="./vik.js"></script>
+  </body>
+</html>
